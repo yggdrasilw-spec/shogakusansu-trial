@@ -1,0 +1,79 @@
+"use strict";
+
+// Public lesson links. After changing this registry, sync the DB copy (see README).
+const SansuDbLinks = (() => {
+  const appBase = "https://yggdrasilw-spec.github.io/sansu-hitotsuzutsu/";
+  const dbBase = "https://yggdrasilw-spec.github.io/shogakusansu-trial/";
+  const units = {
+    half: "なんじ なんじはん",
+    minutes: "なんじ なんぷん",
+    numbers: "おおきい かず",
+    column: "たし算と ひき算の ひっ算",
+  };
+  const steps = [
+    ["half/1","なんじ？","tb-me1-clock"],
+    ["half/2","なんじはん？","tb-me1-clock"],
+    ["half/3","ながい はりを おこう","tb-me1-clock"],
+    ["half/4","とけいを えらぼう","tb-me1-clock"],
+    ["half/5","ちょうどと はん","tb-me1-clock"],
+    ["minutes/1","ふんの めもり","tb-me1-clock"],
+    ["minutes/2","おおきな めもり","tb-me1-clock"],
+    ["minutes/3","ちいさな めもり","tb-me1-clock"],
+    ["minutes/4","おなじ じこく","tb-me1-clock"],
+    ["minutes/5","ながい はりを おこう","tb-me1-clock"],
+    ["numbers/1","10こずつ まとめよう","s1-tens"],
+    ["numbers/2","10と 1は いくつ？","s1-tens"],
+    ["numbers/3","十のくらいと 一のくらい","tb-n1-two-digit"],
+    ["numbers/4","一のくらいを くらべよう","s1-compare"],
+    ["numbers/5","おおきい かずは どちら？","s1-compare"],
+    ["numbers/6","かずの せんを よもう","s1-order"],
+    ["numbers/7","おおきい かず・ちいさい かず","s1-order"],
+    ["numbers/8","2けたの ならびかた","s1-order"],
+    ["numbers/9","10が 10こで 100","tb-n1-three-digit-simple"],
+    ["numbers/10","100を こえる かず","tb-n1-three-digit-simple"],
+    ["numbers/11","3けたの ならびかた","tb-n1-three-digit-simple"],
+    ["numbers/12","十の まとまりに たそう","tb-o1-addsub-2digit-simple"],
+    ["numbers/13","2けたと 1けたを たそう","tb-o1-addsub-2digit-simple"],
+    ["numbers/14","10の まとまりの たしざん","tb-o1-addsub-2digit-simple"],
+    ["numbers/15","ばらを ぜんぶ ひこう","tb-o1-addsub-2digit-simple"],
+    ["numbers/16","2けたから 1けたを ひこう","tb-o1-addsub-2digit-simple"],
+    ["numbers/17","10の まとまりの ひきざん","tb-o1-addsub-2digit-simple"],
+    ["column/1","十のたばを 百に","tb-n2-unit-ten-hundred-thousand"],
+    ["column/2","百に くり上がる ひっ算","s2-add-column"],
+    ["column/3","2つの くり上がり","s2-add-column"],
+    ["column/4","一のくらいを そろえる","s2-add-column"],
+    ["column/5","あわせた数を 求める","tb-x2-word-op-choice"],
+    ["column/6","百のまとまりを 十に","tb-n2-unit-ten-hundred-thousand"],
+    ["column/7","百から くり下がる ひっ算","s2-sub-column"],
+    ["column/8","2つの くり下がり","s2-sub-column"],
+    ["column/9","十が 0 のとき、どこから？","s2-sub-column","tb-o2-addsub-3simple"],
+    ["column/10","十が 0 の ひっ算","s2-sub-column","tb-o2-addsub-3simple"],
+    ["column/11","のこり・ちがいを 求める","tb-x2-word-op-choice"],
+    ["column/12","さいしょの まちがいを 直す","s2-add-column","s2-sub-column"],
+    ["column/13","くり上がりを ことばに","s2-add-column"],
+    ["column/14","くり下がりを ことばに","s2-sub-column"],
+    ["column/15","3けたの たし算・交かんなし","tb-o2-addsub-3simple"],
+    ["column/16","3けたの たし算・くり上がりを 見分ける","tb-o2-addsub-3simple"],
+    ["column/17","3けたの ひき算・交かんなし","tb-o2-addsub-3simple"],
+    ["column/18","3けたの ひき算・くり下がりを 見分ける","tb-o2-addsub-3simple"],
+  ];
+
+  function appUrl(route, topic) {
+    const url = new URL(appBase);
+    url.searchParams.set("topic", topic);
+    url.hash = route;
+    return url.href;
+  }
+
+  function dbUrl(route, requestedTopic) {
+    const step = steps.find(([id]) => id === route);
+    if (!step) return null;
+    const topics = step.slice(2);
+    const url = new URL(dbBase);
+    url.searchParams.set("topic", topics.includes(requestedTopic) ? requestedTopic : topics[0]);
+    return url.href;
+  }
+
+  return { units, steps, appUrl, dbUrl };
+})();
+if (typeof module === "object") module.exports = SansuDbLinks;

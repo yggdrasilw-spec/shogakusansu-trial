@@ -50,6 +50,6 @@
     "no browser exceptions"
   ],
   "errors": [],
-  "artifact_sha256": "7ffec20fa11aabd1408d27b7ad74ab9cca6664e89a8ce022329d7013c1c834e7",
+  "artifact_sha256": "3b79e29002c35d1101ce398732f3155627a7c86bb6a9cb30915bd91d1aad715b",
   "target": "local candidate"
 }

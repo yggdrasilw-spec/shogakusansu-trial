@@ -3,6 +3,40 @@
   const normalize = value => String(value).normalize('NFKC').toLowerCase().replace(/\s+/g, '');
   let page = 0, signature = '', selected = null;
   const size = 12;
+  const resourceLinks = new Map();
+  for (const [route, title, ...topics] of SansuDbLinks.steps) {
+    for (const topic of topics) {
+      if (!resourceLinks.has(topic)) resourceLinks.set(topic, []);
+      resourceLinks.get(topic).push({ route, title });
+    }
+  }
+
+  function appendResourceLinks(card, topic) {
+    const links = resourceLinks.get(topic);
+    if (!links) return;
+    const details = element('details', '', 'trial-resources');
+    details.append(element('summary', 'さんすう ひとつずつ'));
+    const groups = new Map();
+    for (const entry of links) {
+      const unit = entry.route.split('/')[0];
+      if (!groups.has(unit)) groups.set(unit, []);
+      groups.get(unit).push(entry);
+    }
+    for (const [unit, entries] of groups) {
+      if (groups.size > 1) details.append(element('p', SansuDbLinks.units[unit], 'trial-resource-unit'));
+      const list = element('ul', '');
+      for (const { route, title } of entries) {
+        const item = element('li', '');
+        const link = element('a', title);
+        link.href = SansuDbLinks.appUrl(route, topic);
+        link.dataset.resourceStep = route;
+        item.append(link);
+        list.append(item);
+      }
+      details.append(list);
+    }
+    card.append(details);
+  }
   window.renderTrialCatalog = () => {
     const host = document.getElementById('trial-catalog');
     if (!host || !state) return;
@@ -33,7 +67,9 @@
       });
       launch.dataset.trialTopic = t.id;
       const related = button('前後のつながり', () => openNode(t.id), 'quiet');
-      card.append(meta, title, note, launch, related); host.append(card);
+      card.append(meta, title, note, launch, related);
+      appendResourceLinks(card, t.id);
+      host.append(card);
       if(window.meaningMotion?.topics.includes(t.id))title.append(element('small',' · 動かしてわかる','format'));
     }
     if (!rows.length) host.append(element('p', '見つかりませんでした。別のことばや学年で探してみよう。'));

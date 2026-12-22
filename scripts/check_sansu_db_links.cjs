@@ -1,0 +1,33 @@
+"use strict";
+
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const [packFile, linksFile = "data/resource-catalog/sansu-db-links.js", appFile] = process.argv.slice(2);
+assert.ok(packFile, "Pass the browser-pack.json path");
+const { topics } = JSON.parse(fs.readFileSync(packFile, "utf8"));
+const { units, steps, appUrl, dbUrl } = require(path.resolve(linksFile));
+const grades = { half: 1, minutes: 1, numbers: 1, column: 2 };
+const canonicalFile = path.resolve(__dirname, "../concept-map/index.json");
+const canonicalIds = fs.existsSync(canonicalFile)
+  ? new Set(JSON.parse(fs.readFileSync(canonicalFile, "utf8")).nodes
+    .filter(node => node.active && node.kind === "concept").map(node => node.id))
+  : null;
+
+if (appFile) assert.deepEqual(fs.readFileSync(linksFile), fs.readFileSync(appFile), "Registry differs from the app");
+assert.ok(steps.length > 0);
+assert.equal(new Set(steps.map(([route]) => route)).size, steps.length);
+for (const [route, label, ...ids] of steps) {
+  const [unit] = route.split("/");
+  assert.match(route, /^[a-z][a-z0-9-]*\/[1-9][0-9]*$/);
+  assert.ok(grades[unit] && units[unit] && typeof label === "string" && label.trim() && ids.length, route);
+  for (const id of ids) {
+    const topic = topics[id];
+    assert.ok(topic && topic.grade === grades[unit], route + " -> " + id);
+    if (canonicalIds) assert.ok(canonicalIds.has(topic.owner), topic.owner);
+    assert.equal(new URL(appUrl(route, id)).hash, "#" + route);
+    assert.equal(new URL(dbUrl(route, id)).searchParams.get("topic"), id);
+  }
+}
+console.log("Validated " + steps.length + " steps across " + new Set(steps.flatMap(row => row.slice(2))).size + " DB topics.");
