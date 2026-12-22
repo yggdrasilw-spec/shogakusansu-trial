@@ -11,6 +11,7 @@ const SansuDbLinks = (() => {
     column: "たし算と ひき算の ひっ算",
     place: "3けたの数",
     place4: "4けたの数",
+    diagram: "図をつかって考えよう",
   };
   const steps = [
     ["half/1","なんじ？","tb-me1-clock"],
@@ -83,6 +84,14 @@ const SansuDbLinks = (() => {
     ["place4/13","ちがう くらいを 見つけて くらべよう","s2-four-digit"],
     ["place4/14","カードで いちばん 大きい数・小さい数","s2-four-digit"],
     ["place4/15","百の まとまりを たす・ひく","s2-four-digit"],
+    ["diagram/1","ふえて あとに いくつ？","tb-x2-word-op-choice"],
+    ["diagram/2","ふえた 分は いくつ？","tb-x2-word-op-choice","tb-o2-addsub-properties"],
+    ["diagram/3","ふえる 前は いくつ？","tb-x2-word-op-choice","tb-o2-addsub-properties"],
+    ["diagram/4","へって あとに いくつ？","tb-x2-word-op-choice"],
+    ["diagram/5","へった 分は いくつ？","tb-x2-word-op-choice","tb-o2-addsub-properties"],
+    ["diagram/6","へる 前は いくつ？","tb-x2-word-op-choice","tb-o2-addsub-properties"],
+    ["diagram/7","おなじ 図で □を うつそう","tb-x2-word-op-choice","tb-o2-addsub-properties"],
+    ["diagram/8","お話に あわせて 図と 式を","tb-x2-word-op-choice","tb-o2-addsub-properties"],
   ];
 
   function appUrl(route, topic) {
