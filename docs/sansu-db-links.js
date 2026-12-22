@@ -10,6 +10,7 @@ const SansuDbLinks = (() => {
     numbers: "おおきい かず",
     column: "たし算と ひき算の ひっ算",
     place: "3けたの数",
+    place4: "4けたの数",
   };
   const steps = [
     ["half/1","なんじ？","tb-me1-clock"],
@@ -67,6 +68,21 @@ const SansuDbLinks = (() => {
     ["place/8","数の せんを 1めもりずつ","s2-place"],
     ["place/9","1を たして 交かんしよう","tb-n2-unit-ten-hundred-thousand"],
     ["place/10","十のくらいと 十のまとまり","tb-n2-unit-ten-hundred-thousand","s2-place"],
+    ["place4/1","百の 板を 千に","s2-four-digit","tb-n2-unit-ten-hundred-thousand"],
+    ["place4/2","999の つぎは？","s2-four-digit","tb-n2-unit-ten-hundred-thousand"],
+    ["place4/3","千・百・十・一に 数字を おこう","s2-four-digit"],
+    ["place4/4","漢字の 数を 数字に","s2-four-digit"],
+    ["place4/5","4けたの 数を つくろう","s2-four-digit"],
+    ["place4/6","くらいごとの 数を 式に","s2-four-digit"],
+    ["place4/7","百の まとまりを 数に","s2-four-digit","tb-n2-unit-ten-hundred-thousand"],
+    ["place4/8","百のくらいと 百の まとまり","s2-four-digit","tb-n2-unit-ten-hundred-thousand"],
+    ["place4/9","十のくらいと 十の まとまり","s2-four-digit","tb-n2-unit-ten-hundred-thousand"],
+    ["place4/10","数の せんの めもりを よもう","s2-four-digit"],
+    ["place4/11","千の まとまりを 一万に","s2-four-digit","tb-n2-unit-ten-hundred-thousand"],
+    ["place4/12","すぐ まえと すぐ あと","s2-four-digit"],
+    ["place4/13","ちがう くらいを 見つけて くらべよう","s2-four-digit"],
+    ["place4/14","カードで いちばん 大きい数・小さい数","s2-four-digit"],
+    ["place4/15","百の まとまりを たす・ひく","s2-four-digit"],
   ];
 
   function appUrl(route, topic) {

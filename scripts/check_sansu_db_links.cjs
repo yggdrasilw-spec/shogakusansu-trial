@@ -8,7 +8,7 @@ const [packFile, linksFile = "data/resource-catalog/sansu-db-links.js", appFile]
 assert.ok(packFile, "Pass the browser-pack.json path");
 const { topics } = JSON.parse(fs.readFileSync(packFile, "utf8"));
 const { units, steps, appUrl, dbUrl } = require(path.resolve(linksFile));
-const grades = { half: 1, minutes: 1, numbers: 1, column: 2, place: 2 };
+const grades = { half: 1, minutes: 1, numbers: 1, column: 2, place: 2, place4: 2 };
 const canonicalFile = path.resolve(__dirname, "../concept-map/index.json");
 const canonicalIds = fs.existsSync(canonicalFile)
   ? new Set(JSON.parse(fs.readFileSync(canonicalFile, "utf8")).nodes
