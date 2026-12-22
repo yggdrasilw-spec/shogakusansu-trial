@@ -13,6 +13,7 @@ const SansuDbLinks = (() => {
     place4: "4けたの数",
     diagram: "図をつかって考えよう",
     graph: "グラフとひょう",
+    prep: "ひっ算の じゅんび",
   };
   const steps = [
     ["half/1","なんじ？","tb-me1-clock"],
@@ -101,6 +102,9 @@ const SansuDbLinks = (() => {
     ["graph/6","多い・少ない・同じを くらべよう","tb-d2-table-graph"],
     ["graph/7","ちがいと あわせた 数","tb-d2-table-graph"],
     ["graph/8","絵から グラフまで まとめよう","tb-d2-table-graph"],
+    ["prep/1","横の 式から 一のくらいを","s2-add-column"],
+    ["prep/2","10こを 十の たばに","s2-add-column","tb-n2-unit-ten-hundred-thousand"],
+    ["prep/3","たばと ばらから 答えへ","s2-add-column"],
   ];
 
   function appUrl(route, topic) {
