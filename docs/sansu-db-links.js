@@ -14,6 +14,7 @@ const SansuDbLinks = (() => {
     diagram: "図をつかって考えよう",
     graph: "グラフとひょう",
     prep: "ひっ算の じゅんび",
+    review: "まとめ",
   };
   const steps = [
     ["half/1","なんじ？","tb-me1-clock"],
@@ -105,6 +106,12 @@ const SansuDbLinks = (() => {
     ["prep/1","横の 式から 一のくらいを","s2-add-column"],
     ["prep/2","10こを 十の たばに","s2-add-column","tb-n2-unit-ten-hundred-thousand"],
     ["prep/3","たばと ばらから 答えへ","s2-add-column"],
+    ["review/1","ばらを まとめて 式に","tb-n2-unit-ten-hundred-thousand","s2-add-column"],
+    ["review/2","図の □から 式に","tb-x2-word-op-choice"],
+    ["review/3","へんを しるして 形を 見分ける","tb-g2-tri-quad","tb-g2-elements"],
+    ["review/4","ものさしの どこから どこまで","s2-length"],
+    ["review/5","時こくの あいだを 数える","s2-time"],
+    ["review/6","グラフの ちがいを 式に","tb-d2-table-graph"],
   ];
 
   function appUrl(route, topic) {
