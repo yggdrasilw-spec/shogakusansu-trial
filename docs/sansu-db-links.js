@@ -15,6 +15,7 @@ const SansuDbLinks = (() => {
     graph: "グラフとひょう",
     prep: "ひっ算の じゅんび",
     review: "まとめ",
+    fraction: "分数とは",
   };
   const steps = [
     ["half/1","なんじ？","tb-me1-clock"],
@@ -112,6 +113,13 @@ const SansuDbLinks = (() => {
     ["review/4","ものさしの どこから どこまで","s2-length"],
     ["review/5","時こくの あいだを 数える","s2-time"],
     ["review/6","グラフの ちがいを 式に","tb-d2-table-graph"],
+    ["fraction/1","同じ 大きさに 分ける","tb-f2-simple-frac"],
+    ["fraction/2","図と 分数を よむ","tb-f2-simple-frac"],
+    ["fraction/3","何分の一か 見つける","tb-f2-simple-frac"],
+    ["fraction/4","線を 入れて 一つ分を ぬる","tb-f2-simple-frac"],
+    ["fraction/5","テープの 一つ分を はかる","tb-f2-simple-frac"],
+    ["fraction/6","一つ分から もとの 長さを 作る","tb-f2-simple-frac"],
+    ["fraction/7","くらべる 向きを かえる","tb-f2-simple-frac"],
   ];
 
   function appUrl(route, topic) {
