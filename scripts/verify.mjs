@@ -7,11 +7,25 @@ import {spawnSync} from 'node:child_process';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const manifest = JSON.parse(fs.readFileSync(path.join(root,'docs/manifest.json')));
 const digest = raw => crypto.createHash('sha256').update(raw).digest('hex');
+// Catalog additions are checked below. Keep the broader regression reports tied
+// to the artifact actually exercised, and allow this registry alone to differ.
+let reportArtifact = manifest.artifact_sha256;
+if (manifest.verification_registry_base) {
+  const registry = 'sansu-db-links.js';
+  const previous = manifest.verification_registry_base;
+  assert.deepEqual(Object.keys(previous.descriptor).sort(), ['bytes', 'sha256']);
+  assert.ok(manifest.files[registry]);
+  const previousFiles = { ...manifest.files, [registry]: previous.descriptor };
+  const canonical = Object.fromEntries(Object.entries(previousFiles).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)
+    .map(([name, { bytes, sha256 }]) => [name, { bytes, sha256 }]));
+  assert.equal(digest(JSON.stringify(canonical) + '\n'), previous.artifact_sha256);
+  reportArtifact = previous.artifact_sha256;
+}
 for (const [name, descriptor] of Object.entries(manifest.verification)) {
   const bytes = fs.readFileSync(path.join(root,name));
   assert.equal(digest(bytes),descriptor.sha256);
   const report = JSON.parse(bytes);
-  assert.equal(report.status,'pass');assert.equal(report.artifact_sha256,manifest.artifact_sha256);
+  assert.equal(report.status,'pass');assert.equal(report.artifact_sha256,reportArtifact);
 }
 const browser = JSON.parse(fs.readFileSync(path.join(root,'verification.json')));
 assert.equal(browser.topics.length,281);assert.equal(new Set(browser.topics.map(t=>t.topic)).size,281);

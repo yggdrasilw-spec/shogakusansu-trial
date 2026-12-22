@@ -9,6 +9,7 @@ const SansuDbLinks = (() => {
     minutes: "なんじ なんぷん",
     numbers: "おおきい かず",
     column: "たし算と ひき算の ひっ算",
+    place: "3けたの数",
   };
   const steps = [
     ["half/1","なんじ？","tb-me1-clock"],
@@ -56,6 +57,16 @@ const SansuDbLinks = (() => {
     ["column/16","3けたの たし算・くり上がりを 見分ける","tb-o2-addsub-3simple"],
     ["column/17","3けたの ひき算・交かんなし","tb-o2-addsub-3simple"],
     ["column/18","3けたの ひき算・くり下がりを 見分ける","tb-o2-addsub-3simple"],
+    ["place/1","ばらを 10の たばに","tb-n2-unit-ten-hundred-thousand"],
+    ["place/2","十の たばを 百に","tb-n2-unit-ten-hundred-thousand"],
+    ["place/3","百を 十の たばに","tb-n2-unit-ten-hundred-thousand"],
+    ["place/4","まとまりから 数字へ","s2-place"],
+    ["place/5","空の くらいに 0を おこう","s2-place"],
+    ["place/6","数字から まとまりへ","s2-place"],
+    ["place/7","まとまりを 式で あらわそう","s2-place"],
+    ["place/8","数の せんを 1めもりずつ","s2-place"],
+    ["place/9","1を たして 交かんしよう","tb-n2-unit-ten-hundred-thousand"],
+    ["place/10","十のくらいと 十のまとまり","tb-n2-unit-ten-hundred-thousand","s2-place"],
   ];
 
   function appUrl(route, topic) {
