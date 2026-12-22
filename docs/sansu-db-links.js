@@ -12,6 +12,7 @@ const SansuDbLinks = (() => {
     place: "3けたの数",
     place4: "4けたの数",
     diagram: "図をつかって考えよう",
+    graph: "グラフとひょう",
   };
   const steps = [
     ["half/1","なんじ？","tb-me1-clock"],
@@ -92,6 +93,14 @@ const SansuDbLinks = (() => {
     ["diagram/6","へる 前は いくつ？","tb-x2-word-op-choice","tb-o2-addsub-properties"],
     ["diagram/7","おなじ 図で □を うつそう","tb-x2-word-op-choice","tb-o2-addsub-properties"],
     ["diagram/8","お話に あわせて 図と 式を","tb-x2-word-op-choice","tb-o2-addsub-properties"],
+    ["graph/1","絵を なかまに 分けよう","tb-d2-table-graph"],
+    ["graph/2","しるしを つけて ひょうへ","tb-d2-table-graph"],
+    ["graph/3","0も ひょうに 書こう","tb-d2-table-graph"],
+    ["graph/4","ひょうから グラフを つくろう","tb-d2-table-graph"],
+    ["graph/5","名まえを 見て グラフへ","tb-d2-table-graph"],
+    ["graph/6","多い・少ない・同じを くらべよう","tb-d2-table-graph"],
+    ["graph/7","ちがいと あわせた 数","tb-d2-table-graph"],
+    ["graph/8","絵から グラフまで まとめよう","tb-d2-table-graph"],
   ];
 
   function appUrl(route, topic) {
