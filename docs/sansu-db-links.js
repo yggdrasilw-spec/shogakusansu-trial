@@ -18,6 +18,7 @@ const SansuDbLinks = (() => {
     fraction: "分数とは",
     queue: "たしざんと ひきざん",
     shape: "かたちづくり",
+    group: "なかまづくりと かず",
   };
   const steps = [
     ["half/1","なんじ？","tb-me1-clock"],
@@ -134,6 +135,12 @@ const SansuDbLinks = (() => {
     ["shape/3","つないで かたちを つくる","tb-g1-compose-decompose"],
     ["shape/4","ぼうに しるしを つける","tb-g1-compose-decompose"],
     ["shape/5","てんと てんを むすぶ","tb-g1-compose-decompose"],
+    ["group/1","ひとつに しるしを ひとつ","s1-count-visual","s1-match-visual"],
+    ["group/2","かたちで なかまわけ","tb-d1-picture","s1-count-visual"],
+    ["group/3","かぞえて すうじを いれる","s1-count-visual"],
+    ["group/4","ぜんぶと のこり","as-sub-basic","a-complement"],
+    ["group/5","くみを つくって くらべる","s1-compare-visual","s1-match-visual"],
+    ["group/6","かずの ならびを つなぐ","s1-order"],
   ];
 
   function appUrl(route, topic) {
