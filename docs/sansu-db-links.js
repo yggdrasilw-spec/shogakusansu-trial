@@ -19,6 +19,7 @@ const SansuDbLinks = (() => {
     queue: "たしざんと ひきざん",
     shape: "かたちづくり",
     group: "なかまづくりと かず",
+    ordinal: "なんばんめ",
   };
   const steps = [
     ["half/1","なんじ？","tb-me1-clock"],
@@ -141,6 +142,11 @@ const SansuDbLinks = (() => {
     ["group/4","ぜんぶと のこり","as-sub-basic","a-complement"],
     ["group/5","くみを つくって くらべる","s1-compare-visual","s1-match-visual"],
     ["group/6","かずの ならびを つなぐ","s1-order"],
+    ["ordinal/1","ひだり・みぎから なんばんめ","s1-order"],
+    ["ordinal/2","うえ・したから なんばんめ","s1-order"],
+    ["ordinal/3","まえ・うしろから なんばんめ","s1-order"],
+    ["ordinal/4","ならびを たどって すうじを いれる","s1-order"],
+    ["ordinal/5","なんばんめと なんにん","s1-order","s1-count-visual"],
   ];
 
   function appUrl(route, topic) {
