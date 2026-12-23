@@ -16,6 +16,7 @@ const SansuDbLinks = (() => {
     prep: "ひっ算の じゅんび",
     review: "まとめ",
     fraction: "分数とは",
+    queue: "たしざんと ひきざん",
   };
   const steps = [
     ["half/1","なんじ？","tb-me1-clock"],
@@ -120,6 +121,13 @@ const SansuDbLinks = (() => {
     ["fraction/5","テープの 一つ分を はかる","tb-f2-simple-frac"],
     ["fraction/6","一つ分から もとの 長さを 作る","tb-f2-simple-frac"],
     ["fraction/7","くらべる 向きを かえる","tb-f2-simple-frac"],
+    ["queue/1","まえからの ばんごうと うしろ","tb-x1-picture-to-expression","a-basic"],
+    ["queue/2","うしろに いる かず","tb-x1-picture-to-expression","as-sub-basic"],
+    ["queue/3","ふたつの れつを あわせる","tb-x1-picture-to-expression","a-basic"],
+    ["queue/4","たりない ぶんを みつける","tb-x1-picture-to-expression","as-sub-basic"],
+    ["queue/5","おおい ほうの かず","tb-x1-picture-to-expression","a-basic"],
+    ["queue/6","すくない ほうの かず","tb-x1-picture-to-expression","as-sub-basic"],
+    ["queue/7","まんなかの ひとも いれる","tb-x1-picture-to-expression","s1-three-add"],
   ];
 
   function appUrl(route, topic) {
