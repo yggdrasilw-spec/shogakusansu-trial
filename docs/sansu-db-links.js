@@ -22,6 +22,7 @@ const SansuDbLinks = (() => {
     ordinal: "なんばんめ",
     combine: "あわせて いくつ",
     sort: "わかりやすく せいりしよう",
+    "early-tens": "10より おおきい かず",
   };
   const steps = [
     ["half/1","なんじ？","tb-me1-clock"],
@@ -158,6 +159,10 @@ const SansuDbLinks = (() => {
     ["sort/2","はしを そろえて ならべる","tb-d1-picture","s1-match-visual"],
     ["sort/3","ばしょが かわっても せいりする","tb-d1-picture","s1-count-visual"],
     ["sort/4","ならべて どちらが おおいか","tb-d1-picture","s1-compare-visual","s1-match-visual"],
+    ["early-tens/1","10こを えらんで ひとたばに","s1-tens"],
+    ["early-tens/2","かずを たばと ばらで つくる","s1-tens","tb-n1-two-digit"],
+    ["early-tens/3","めもりを たどって しるしを つける","s1-order"],
+    ["early-tens/4","かずの せんで くらべる","s1-order","s1-compare"],
   ];
 
   function appUrl(route, topic) {
