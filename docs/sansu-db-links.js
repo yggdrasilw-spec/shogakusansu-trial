@@ -5,6 +5,8 @@ const SansuDbLinks = (() => {
   const appBase = "https://yggdrasilw-spec.github.io/sansu-hitotsuzutsu/";
   const dbBase = "https://yggdrasilw-spec.github.io/shogakusansu-trial/";
   const units = {
+    "times-comparison": "倍の計算",
+    "bar-table": "ぼうグラフと表",
     "large-division": "大きい数のわり算,分数とわり算",
     "large-number": "大きい数のしくみ",
     "circle-area": "円の面積",
@@ -547,6 +549,18 @@ const SansuDbLinks = (() => {
     ["large-number/4","ちがう 位で くらべる","s3-large","tb-n3-hundred-million"],
     ["large-number/5","目盛りと 目盛りの 間を たどる","tb-n3-hundred-million","s3-tick-step","s3-tick-visual"],
     ["large-number/6","自分で たしかめよう","s3-large","tb-n3-hundred-million","s3-tick-step","s3-tick-visual"],
+    ["times-comparison/1","1倍に する 方を えらぶ","tb-r3-relative-number","tb-m-relative"],
+    ["times-comparison/2","もとの 長さを くり返し かこむ","tb-r3-relative-number","tb-m-relative"],
+    ["times-comparison/3","何倍かを わり算で 求める","tb-r3-relative-number","tb-m-relative"],
+    ["times-comparison/4","何倍かした 長さを 求める","tb-r3-relative-number","tb-m-relative"],
+    ["times-comparison/5","もとに する 長さを 求める","tb-r3-relative-number","tb-m-relative"],
+    ["times-comparison/6","自分で たしかめよう","tb-r3-relative-number","tb-m-relative"],
+    ["bar-table/1","カードを 分けて 表に まとめる","tb-d3-classify-table"],
+    ["bar-table/2","表で なまえと 数を つなぐ","tb-d3-classify-table"],
+    ["bar-table/3","目盛り 1つ分を 決めて 読む","tb-d3-bar-read","tb-d3-bar-scale"],
+    ["bar-table/4","表から 棒の 高さを えらぶ","tb-d3-bar-create","tb-d3-bar-scale"],
+    ["bar-table/5","棒から ちがいと 合計を 求める","tb-d3-bar","tb-d3-bar-read"],
+    ["bar-table/6","自分で たしかめよう","tb-d3-classify-table","tb-d3-bar","tb-d3-bar-read","tb-d3-bar-scale"],
   ];
 
   const catalog = [...steps, reviewEntry];
