@@ -1,4 +1,5 @@
 /* On-demand immutable pools. A failed fetch never changes the learning record. */
+import {acceptsRecordContract} from './browser-runtime.mjs';
 export function createPackLoader(pack, fetchPool = url => fetch(url)) {
   const pending = new Map();
   async function ensure(topic) {
@@ -32,8 +33,8 @@ export function createPackLoader(pack, fetchPool = url => fetch(url)) {
     try { await task; } finally { pending.delete(topic); }
   }
   async function validate(state, validateState) {
-    // Block old records before any pool fetch. Keep all original bytes for export.
-    if (state?.version !== 'browser-state/1' || state.contract !== pack.contract)
+    // Block incompatible records before any pool fetch. Keep all original bytes for export.
+    if (!acceptsRecordContract(state, pack))
       throw Error('browser_version_stale');
     if (!state.items || typeof state.items !== 'object' || Array.isArray(state.items))
       throw Error('browser_record_corrupt');

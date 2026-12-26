@@ -33,8 +33,27 @@ function button(text,fn,cls='secondary'){const e=element('button',text,cls);e.ty
 function family(t){const o=t.owner;if(o.startsWith('f'))return 2;if(o.startsWith('me')||o.startsWith('g'))return 3;if(o.startsWith('r'))return 4;if(o.startsWith('d'))return 5;if(o.startsWith('x')||o.startsWith('m-'))return 6;if(o.startsWith('i')||o.startsWith('o')&&!/^o[12]-(add|sub|compose|three)/.test(o))return 1;return 0;}
 function openDialog(id){if(!$(id).open)$(id).showModal();}
 function closeSupport(){stopTextbookPlayback();$('support-dialog').close();}
-function navigate(next){if(state?.pending)return;screen=next;$('feedback').hidden=true;render();window.scrollTo(0,0);}
-async function act(action,data={}){
+function navigate(next){if(state?.pending||state?.session?.detour)return;screen=next;$('feedback').hidden=true;render();window.scrollTo(0,0);}
+const detour = () => state.session?.detour;
+const confirmation = () => detour()?.phase === 'confirm';
+const draftStorageKey = 'sansuu-step:guided-draft:' + location.pathname.replace(/index\.html$/, '');
+function keepDraft() {
+  if (!detour() || !draftItem) return;
+  try { sessionStorage.setItem(draftStorageKey,JSON.stringify({item:draftItem,drafts:Object.fromEntries(Object.entries(drafts).map(([key,value])=>[key,value.slice(0,64)])),choice,rationalMode})); } catch {}
+}
+function loadDraft(id) {
+  if (!detour()) return;
+  try {
+    const saved=JSON.parse(sessionStorage.getItem(draftStorageKey));
+    if (saved?.item===id) {
+      for (const key of ['n','d','decimal','value'])
+        if (typeof saved.drafts?.[key]==='string') drafts[key]=saved.drafts[key].slice(0,64);
+      choice=Number.isSafeInteger(saved.choice)?saved.choice:null;
+      rationalMode=saved.rationalMode==='decimal'?'decimal':'fraction';
+    }
+  } catch {}
+}
+async function act(action,data={},after=null){
  if(busy)return;busy=true;const locked=[...document.querySelectorAll('button')].map(b=>[b,b.disabled]);locked.forEach(([b])=>b.disabled=true);$('error').hidden=true;
  try{const result=await learningTransport.action(action,{...data,revision:state.revision});state=result;if(action==='start'||action==='recommended'){draftItem=null;drafts={};}
   if(action==='support'){
@@ -49,17 +68,77 @@ async function act(action,data={}){
    }
    openDialog('support-dialog');
   }
-  else{closeSupport();$('node-dialog').close();render();window.scrollTo(0,0);}
- }catch(e){const messages={v2_event_budget_exceeded:'回答記録が10,000件に達しました。記録は残っています。メニューの「学習記録の書き出し・復元」から保存できます。',browser_pack_unavailable:'教材を読み込めませんでした。通信を確認して、もう一度試してください。学習記録は変えていません。',browser_pack_invalid:'教材データを確認できませんでした。ページを開き直してください。学習記録は変えていません。',relearning_revision_stale:'別のタブで記録が変わりました。読み直したので、今の問題を確認してください。',relearning_attempt_pending:'今の問題を終えてから、えらぼう。',relearning_no_recommendation:'この学年のおさらいは、また今度。ほかの学年もえらべるよ。',browser_storage_full:'保存場所がいっぱいです。回答はまだ保存されていません。空きを作ってもう一度試してください。',browser_record_corrupt:'保存記録を読み取れません。記録は残っています。「このアプリについて」から書き出せます。',browser_version_stale:'以前の版の記録が残っています。自動では消しません。「このアプリについて」から書き出せます。'};$('error').textContent=messages[e.message]||'うまく保存できなかったよ。もう一度ためしてね。';$('error').hidden=false;if(e.message==='relearning_revision_stale'){draftItem=null;drafts={};state=await learningTransport.state();render();}}
- finally{busy=false;locked.forEach(([b,disabled])=>{if(b.isConnected)b.disabled=disabled;});if(state){for(const id of ['go-home','go-map','go-review'])$(id).disabled=!!state.pending||!!state.feedback?.item&&state.session?.stop!=='paused';if(!state.pending)updateRecommendation();}}
+  else{closeSupport();$('node-dialog').close();render(action.startsWith('detour-')||action==='pause');window.scrollTo(0,0);after?.();}
+ }catch(e){const messages={v2_event_budget_exceeded:'回答記録が10,000件に達しました。記録は残っています。メニューの「学習記録の書き出し・復元」から保存できます。',browser_pack_unavailable:'教材を読み込めませんでした。通信を確認して、もう一度試してください。学習記録は変えていません。',browser_pack_invalid:'教材データを確認できませんでした。ページを開き直してください。学習記録は変えていません。',relearning_revision_stale:'別のタブで記録が変わりました。読み直したので、今の問題を確認してください。',relearning_detour_invalid:'続きの画面が変わりました。いま表示されている練習を確認してください。',relearning_attempt_pending:'今の取り組みを終えてから、えらぼう。',relearning_no_recommendation:'この学年のおさらいは、また今度。ほかの学年もえらべるよ。',browser_storage_full:'保存場所がいっぱいです。回答はまだ保存されていません。空きを作ってもう一度試してください。',browser_record_corrupt:'保存記録を読み取れません。記録は残っています。「このアプリについて」から書き出せます。',browser_version_stale:'以前の版の記録が残っています。自動では消しません。「このアプリについて」から書き出せます。'};$('error').textContent=messages[e.message]||'うまく保存できなかったよ。もう一度ためしてね。';$('error').hidden=false;if(e.message==='relearning_revision_stale'){draftItem=null;drafts={};state=await learningTransport.state();render();}}
+ finally{busy=false;locked.forEach(([b,disabled])=>{if(b.isConnected)b.disabled=disabled;});if(state){for(const id of ['go-home','go-map','go-review'])$(id).disabled=!!detour()||!!state.pending||!!state.feedback?.item&&state.session?.stop!=='paused';if(!state.pending)updateRecommendation();}}
 }
 function start(topic,mode='diagnostic'){screen='home';act('start',{topic,mode});}
 function formatAnswer(a){return typeof a==='object'?a.n+'/'+a.d:String(a);}
 function answerLabel(a,item){if(a===null)return '今回は回答なし';const match=[...item.prompt.split('\n図データ：')[0].matchAll(/(?:^|\n)(\d+)[：:]\s*([^\n]+)/g)].find(m=>Number(m[1])===a);return match?friendly(match[2]):formatAnswer(a);}
-function render(){
- const p=state.pending,s=state.session;
+const practiceRoutes = {'s1-tens':'early-tens/1','as-add-transfer':'carry/1'};
+function externalPractice(topic) {
+  const route = practiceRoutes[topic];
+  return typeof SansuDbLinks!=='undefined' && SansuDbLinks.steps.some(([id,,...topics])=>id===route&&topics.includes(topic))
+    ? SansuDbLinks.appUrl(route,topic) : null;
+}
+function renderDetour(d) {
+  const host=$('detour-panel');host.replaceChildren();host.hidden=!d;
+  if(!d)return;
+  const title=d.paused?'途中から続ける':d.phase==='check'?'関係する内容を 1問だけ':confirmation()?'元の内容を 別の問題で確かめる':
+    d.phase==='choose'?'次にすることを選ぶ':d.phase==='external'?'前の内容に戻れます':'元の内容へ戻る';
+  const heading=element('h2',title);heading.id='detour-title';heading.tabIndex=-1;
+  host.append(heading,element('p','元の内容：'+label(d.origin),'detour-origin'));
+  const actions=element('div','','detour-actions');
+  const add=(text,action,data={},href=null,strong=false)=>{
+    const b=button(text,()=>{keepDraft();act(action,data,href?()=>location.assign(href):null);},strong?'detour-primary':'secondary');
+    b.dataset.detourAction=action;if(data.topic)b.dataset.topic=data.topic;
+    actions.append(b);
+  };
+  if(d.paused){
+    host.append(element('p','ここまでの回答を保存しました。'));
+    add('つづきから','detour-resume',{},null,true);
+    add('この取り組みを終える','detour-finish');
+  }else if(d.phase==='check'){
+    add('もとの「'+label(d.origin)+'」へ戻る','detour-return');
+  }else if(confirmation()&&state.return_question){
+    const previous=element('details','','detour-previous');
+    const question=element('p','');
+    const picture=element('div','');
+    const text=renderVisualTask(state.return_question,picture,d.origin);
+    renderMathText(question,friendly(text));
+    previous.append(element('summary','前の問題を見直す'),question,picture);
+    host.append(previous);
+  }else if(!confirmation()){
+    if(d.phase==='choose'||d.phase==='external'){
+      host.append(element('p',d.phase==='choose'?'関係する内容を1問だけ確かめるか、元の内容を別の問題で続けるか、選べます。':
+        '練習のあと、元の内容を別の問題で確かめられます。'));
+      for(const topic of d.phase==='external'?[d.selected]:d.options){
+        const title=label(topic), href=externalPractice(topic);
+        add('「'+title+'」を1問確かめる','detour-check',{topic},null,d.phase==='choose'&&actions.children.length===0);
+        if(href)add('「'+title+'」を「さんすう ひとつずつ」で練習','detour-external',{topic},href);
+      }
+      if(d.phase==='choose'&&d.origin==='c-add'){
+        // concept-map support: f4-frac-mixed → f5-frac-addsub-diffden.
+        host.append(element('p','考え方がつながる内容：帯分数を仮分数に直すと、分母をそろえて計算できます。','detour-related'));
+      }
+    }
+    add('もとの「'+label(d.origin)+'」へ戻る','detour-return',{},null,d.phase!=='choose');
+    add('あとで続ける','pause');
+  }
+  if(actions.children.length)host.append(actions);
+}
+function render(focusDetour=false){
+ const p=state.pending,s=state.session,d=detour();
+ renderDetour(d);
+ if(d?.paused||d?.phase==='external'||(d&&!p&&!state.feedback)){
+  for(const id of ['home','map-screen','review-screen','attempt','feedback','result-screen'])$(id).hidden=true;
+  document.body.classList.remove('learning');
+  for(const id of ['go-home','go-map','go-review'])$(id).disabled=true;
+  if(focusDetour)$('detour-title').focus();
+  return;
+ }
  const completed=state.session?.stop!=='paused'&&state.feedback?.item;
- if(completed){renderResult();return;}
+ if(completed){renderResult();if(d&&!p&&focusDetour)$('detour-title').focus();return;}
  $('result-screen').hidden=true;
  document.body.classList.toggle('learning',!!p);
  for(const [id,key]of [['home','home'],['map-screen','map'],['review-screen','review']])$(id).hidden=!!p||screen!==key;
@@ -67,7 +146,7 @@ function render(){
  for(const [id,key]of [['go-home','home'],['go-map','map'],['go-review','review']]){$(id).classList.toggle('active',!p&&screen===key);$(id).disabled=!!p;}
  $('due-count').textContent=state.due.length||'';
  $('feedback').hidden=true;
- if(p){renderAttempt(p,s);return;}
+ if(p){renderAttempt(p,s);if(d&&focusDetour)$('detour-title').focus();return;}
  stopTextbookPlayback();
  if(screen==='map'){renderMap();return;}
  if(screen==='review'){renderReviews();return;}
@@ -89,9 +168,10 @@ function renderResult(){
  renderVisualTask(f.item,$('result-visual'),f.topic);
  renderMathText($('result-response'),'自分の回答：'+answerLabel(f.response,f.item));
  $('result-evidence').textContent=f.supported?'ヒント・答えを使って取り組みました。':f.recall?'前の問題を思い出す練習を記録しました。':'今回の回答を保存しました。';
+ $('next-question').hidden=!!detour()&&!state.pending;
  $('next-question').textContent=state.pending?'次の問題へ →':'今回の振り返りへ →';
  $('finish-result').hidden=!state.pending;
- $('next-question').focus();
+ ($('next-question').hidden ? $('detour-title') : $('next-question')).focus();
 }
 function renderSummary(){
  const box=$('summary'),rows=state.session_summary||[];box.parentElement.prepend(box);box.replaceChildren(element('h2',state.session.stop==='paused'?'取り組みを保存しました':'今日のステップ、おつかれさまでした！'));
@@ -103,10 +183,10 @@ function updateRecommendation(){const g=$('auto-grade').value;const t=state.next
 function renderTopics(){const old=$('topic').value,g=$('grade').value;const groups=new Map();for(const t of state.topics.filter(t=>!g||String(t.grade)===g)){const key=t.grade?'小'+t.grade+'のめやす':'考え方';if(!groups.has(key)){const group=document.createElement('optgroup');group.label=key;groups.set(key,group);}const option=element('option',label(t.id));option.value=t.id;groups.get(key).append(option);}$('topic').replaceChildren(...groups.values());if([...$('topic').options].some(o=>o.value===old))$('topic').value=old;}
 function renderAttempt(p,s){
  $('mode').textContent=s.automatic?'おまかせコース':p.mode==='recall'?'おさらい':'やってみよう';renderMathText($('topic-title'),label(p.topic));$('counter').textContent=`${s.count+1}問目 / ${s.automatic?6:state.max_questions}問まで`;$('bar').style.width=(s.count/(s.automatic?6:state.max_questions)*100)+'%';
- if(draftItem!==p.item_id){draftItem=p.item_id;drafts={};choice=null;rationalMode='fraction';}const raw=p.item.prompt.split('\n図データ：')[0];const listed=[...raw.matchAll(/\n(\d+)[：:]\s*([^\n]+)/g)].map(m=>({value:Number(m[1]),text:m[2]}));const options=listed.length>=2?listed:[];
+ if(draftItem!==p.item_id){draftItem=p.item_id;drafts={};choice=null;rationalMode='fraction';loadDraft(p.item_id);}const raw=p.item.prompt.split('\n図データ：')[0];const listed=[...raw.matchAll(/\n(\d+)[：:]\s*([^\n]+)/g)].map(m=>({value:Number(m[1]),text:m[2]}));const options=listed.length>=2?listed:[];
  const question=renderVisualTask(p.item,$('visual-task'),p.topic);renderMathText($('question'),friendly(options.length?question.replace(/\n正しいものの番号を入力してください。/g,'').replace(/\n\d+[：:][^\n]*/g,''):question));
  document.querySelector('.problem-scroll').classList.toggle('equation',!options.length&&$('visual-task').hidden&&!question.includes('\n')&&/^[\d\s＋+−×÷=＝\/?.-]+$/.test(question));
- $('choice-answers').hidden=!options.length;$('choice-answers').replaceChildren(...options.map(o=>{const b=button(friendly(o.text),()=>{choice=o.value;$('choice-answers').querySelectorAll('button').forEach(x=>{const selected=x===b;x.classList.toggle('selected',selected);x.setAttribute('aria-pressed',String(selected));});$('format').textContent='選んだら「答えを確かめる」';});b.dataset.value=o.value;b.classList.toggle('selected',choice===o.value);b.setAttribute('aria-pressed',String(choice===o.value));return b;}));
+ $('choice-answers').hidden=!options.length;$('choice-answers').replaceChildren(...options.map(o=>{const b=button(friendly(o.text),()=>{choice=o.value;keepDraft();$('choice-answers').querySelectorAll('button').forEach(x=>{const selected=x===b;x.classList.toggle('selected',selected);x.setAttribute('aria-pressed',String(selected));});$('format').textContent='選んだら「答えを確かめる」';});b.dataset.value=o.value;b.classList.toggle('selected',choice===o.value);b.setAttribute('aria-pressed',String(choice===o.value));return b;}));
  $('answer-fields').hidden=!!options.length;if(options.length){$('answer-fields').replaceChildren();$('format').textContent='答えを選んでください。';}else renderInputs(p.item.response_type==='rational');
  $('reveal').textContent=p.topic.startsWith('tb-')?'答えと図解を見る':'答えと考え方を見る';
  $('steps').replaceChildren(...Array.from({length:s.automatic?6:state.max_questions},(_,i)=>element('span',i<s.count?'✓':String(i+1),i<s.count?'done':i===s.count?'current':'')));
@@ -116,12 +196,12 @@ function renderInputs(rational){
  const host=$('answer-fields');host.replaceChildren();const fields=rational?(rationalMode==='fraction'?[['n','分子'],['d','分母']]:[['decimal','答え']]):[['value','答え']];
  const stack=rational&&rationalMode==='fraction'?element('div','','fraction-input'):host;
  if(stack!==host){stack.setAttribute('role','group');stack.setAttribute('aria-label','分数の答え。上が分子、下が分母');host.append(stack);}
- for(const [id,text]of fields){const l=element('label',''),i=document.createElement('input');l.append(element('span',text,stack!==host?'fraction-field-label':''));i.id=id;i.type='text';i.inputMode='decimal';i.autocomplete='off';i.required=true;i.value=drafts[id]||'';i.oninput=()=>drafts[id]=i.value;l.append(i);stack.append(l);}
+ for(const [id,text]of fields){const l=element('label',''),i=document.createElement('input');l.append(element('span',text,stack!==host?'fraction-field-label':''));i.id=id;i.type='text';i.inputMode='decimal';i.autocomplete='off';i.required=true;i.value=drafts[id]||'';i.oninput=()=>{drafts[id]=i.value;keepDraft();};l.append(i);stack.append(l);}
  const policy=state.pending?.item.form_policy;
- if(rational&&(!policy||policy.kind==='value_only'))host.append(button(rationalMode==='fraction'?'小数・整数で入れる':'分数で入れる',()=>{for(const i of host.querySelectorAll('input'))drafts[i.id]=i.value;rationalMode=rationalMode==='fraction'?'decimal':'fraction';renderInputs(true);},'input-switch'));
+ if(rational&&(!policy||policy.kind==='value_only'))host.append(button(rationalMode==='fraction'?'小数・整数で入れる':'分数で入れる',()=>{for(const i of host.querySelectorAll('input'))drafts[i.id]=i.value;rationalMode=rationalMode==='fraction'?'decimal':'fraction';keepDraft();renderInputs(true);},'input-switch'));
  $('format').textContent=policy?.kind==='required_denominator'?`分母を${state.pending.item.required_denominator}にして、分子と分母を入力してください。`:policy?.kind==='reduced_fraction'?'これ以上約分できない分数で、分子と分母を入力してください。':rational?(rationalMode==='fraction'?'分数で答えよう。':'小数・整数で答えよう。'):'答えを入力してください。';
  // Keep mobile keyboards closed until the learner taps the answer field.
- if(matchMedia('(min-width:701px)').matches)requestAnimationFrame(()=>host.querySelector('input')?.focus());
+ if(!detour()&&matchMedia('(min-width:701px)').matches)requestAnimationFrame(()=>host.querySelector('input')?.focus());
 }
 function connections(){
  const owners=new Map();for(const t of state.topics){if(!owners.has(t.owner))owners.set(t.owner,[]);owners.get(t.owner).push(t.id);}
@@ -164,8 +244,15 @@ function integer(id){const raw=normalized(id);if(!/^-?\d+$/.test(raw))throw Erro
 function decimalResponse(){const raw=normalized('decimal');if(!/^-?\d+(\.\d{1,6})?$/.test(raw))throw Error();const parts=raw.split('.'),d=10**(parts[1]?.length||0),n=Number(parts.join(''));if(!Number.isSafeInteger(n))throw Error();return {n,d};}
 $('answer-form').onsubmit=e=>{e.preventDefault();try{let response;if(!$('choice-answers').hidden){if(choice===null)throw Error();response=choice;}else if(state.pending.item.response_type==='rational'){response=rationalMode==='decimal'?decimalResponse():{n:integer('n'),d:integer('d')};if(response.d<=0)throw Error();}else response=integer('value');act('submit',{item_id:state.pending.item_id,response});}catch{$('error').textContent= !$('choice-answers').hidden?'答えをひとつ選んでください。':'数字を入力してください。分母は1以上だよ。';$('error').hidden=false;}};
 $('start-selected').onclick=()=>start($('topic').value);$('start-recommended').onclick=()=>{screen='home';act('recommended',{grade:$('auto-grade').value?Number($('auto-grade').value):null});};$('auto-grade').onchange=updateRecommendation;$('grade').onchange=renderTopics;$('map-grade').onchange=renderMap;
-$('skip').onclick=()=>act('submit',{item_id:state.pending.item_id,response:null});$('hint').onclick=()=>act('support',{kind:'hint'});$('reveal').onclick=()=>act('support',{kind:'answer'});$('pause').onclick=()=>{screen='home';act('pause');};
+$('skip').onclick=()=>act('submit',{item_id:state.pending.item_id,response:null});$('hint').onclick=()=>act('support',{kind:'hint'});$('reveal').onclick=()=>act('support',{kind:'answer'});$('pause').onclick=()=>{keepDraft();screen='home';act('pause');};
 $('next-question').onclick=()=>act('continue');$('review-answer').onclick=()=>act('support',{kind:'answer',completed:true});
 $('finish-result').onclick=()=>{screen='home';act('pause');};
 $('go-home').onclick=()=>navigate('home');$('go-map').onclick=$('browse').onclick=()=>navigate('map');$('go-review').onclick=()=>navigate('review');$('close-support').onclick=$('back-question').onclick=closeSupport;$('support-dialog').addEventListener('close',stopTextbookPlayback);$('close-node').onclick=()=>$('node-dialog').close();$('node-start').onclick=()=>start(selectedNode);$('about').onclick=()=>openDialog('about-dialog');$('close-about').onclick=()=>$('about-dialog').close();
-learningTransport.state().then(s=>{state=s;render();const topic=new URLSearchParams(location.search).get('topic');if(topic&&state.topics.some(t=>t.id===topic)&&!state.pending){document.querySelector('#home details').open=true;$('topic').value=topic;$('start-selected').focus();}}).catch(e=>{$('error').textContent=e.message==='browser_record_corrupt'?'保存記録を読み取れません。記録は消していません。「このアプリについて」から書き出せます。':e.message==='browser_version_stale'?'以前の版の記録が残っています。自動では消しません。「このアプリについて」から書き出せます。':'読みこめなかったよ。ページを開きなおしてね。';$('error').hidden=false;});
+learningTransport.state().then(s=>{state=s;render();const topic=new URLSearchParams(location.search).get('topic');if(detour())$('detour-title').focus();else if(topic&&state.topics.some(t=>t.id===topic)&&!state.pending){document.querySelector('#home details').open=true;$('topic').value=topic;$('start-selected').focus();}}).catch(e=>{$('error').textContent=e.message==='browser_record_corrupt'?'保存記録を読み取れません。記録は消していません。「このアプリについて」から書き出せます。':e.message==='browser_version_stale'?'以前の版の記録が残っています。自動では消しません。「このアプリについて」から書き出せます。':'読みこめなかったよ。ページを開きなおしてね。';$('error').hidden=false;});
+
+window.addEventListener('pageshow',event=>{
+ if(!event.persisted)return;
+ learningTransport.state().then(s=>{
+  state=s;render(true);
+ }).catch(()=>{$('error').textContent='続きの画面を読み込めませんでした。ページを開き直してください。';$('error').hidden=false;});
+});

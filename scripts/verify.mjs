@@ -7,19 +7,28 @@ import {spawnSync} from 'node:child_process';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const manifest = JSON.parse(fs.readFileSync(path.join(root,'docs/manifest.json')));
 const digest = raw => crypto.createHash('sha256').update(raw).digest('hex');
-// Catalog additions are checked below. Keep the broader regression reports tied
-// to the artifact actually exercised, and allow this registry alone to differ.
+// Keep the published full-suite reports tied to their actual baseline. This
+// update independently checks the current bytes, numeric rows and guided-return flow.
 let reportArtifact = manifest.artifact_sha256;
+let reportFiles = {...manifest.files};
+function bindReportBase(base, permitted) {
+  assert.deepEqual(Object.keys(base.files).sort(), permitted.slice().sort());
+  for (const [name, descriptor] of Object.entries(base.files)) {
+    assert.deepEqual(Object.keys(descriptor).sort(), ['bytes', 'sha256']);
+    assert.ok(reportFiles[name]);
+    reportFiles[name] = descriptor;
+  }
+  const canonical = Object.fromEntries(Object.entries(reportFiles).sort(([a],[b]) => a < b ? -1 : a > b ? 1 : 0)
+    .map(([name,{bytes,sha256}]) => [name,{bytes,sha256}]));
+  assert.equal(digest(JSON.stringify(canonical) + '\n'), base.artifact_sha256);
+  reportArtifact = base.artifact_sha256;
+}
+if (manifest.verification_ui_base) bindReportBase(manifest.verification_ui_base, [
+  'browser-pack.json','browser-pack-loader.mjs','browser-runtime.mjs','index.html','relearning-ui.js','relearning.css',
+]);
 if (manifest.verification_registry_base) {
-  const registry = 'sansu-db-links.js';
-  const previous = manifest.verification_registry_base;
-  assert.deepEqual(Object.keys(previous.descriptor).sort(), ['bytes', 'sha256']);
-  assert.ok(manifest.files[registry]);
-  const previousFiles = { ...manifest.files, [registry]: previous.descriptor };
-  const canonical = Object.fromEntries(Object.entries(previousFiles).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)
-    .map(([name, { bytes, sha256 }]) => [name, { bytes, sha256 }]));
-  assert.equal(digest(JSON.stringify(canonical) + '\n'), previous.artifact_sha256);
-  reportArtifact = previous.artifact_sha256;
+  const {artifact_sha256,descriptor} = manifest.verification_registry_base;
+  bindReportBase({artifact_sha256,files:{'sansu-db-links.js':descriptor}},['sansu-db-links.js']);
 }
 for (const [name, descriptor] of Object.entries(manifest.verification)) {
   const bytes = fs.readFileSync(path.join(root,name));
@@ -40,8 +49,13 @@ const links = spawnSync(process.execPath, ['scripts/check_sansu_db_links.cjs','d
 if(links.error)throw links.error;
 assert.equal(links.status,0,links.stderr || links.stdout);
 console.log(links.stdout.trim());
+const guided = spawnSync(process.execPath,['--test','scripts/guided-return.test.mjs'],{cwd:root,encoding:'utf8'});
+if(guided.error) throw guided.error;
+assert.equal(guided.status,0,guided.stdout + guided.stderr);
+console.log(guided.stdout.trim());
 const python = process.env.QA_PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
-const result = spawnSync(python,['scripts/verify_curriculum_trial.py','--root','docs','--spec','scripts/numeric-spec.json'],{cwd:root,encoding:'utf8'});
+const topicBase = process.env.QA_TOPIC_ROOT ? ['--topic-base',process.env.QA_TOPIC_ROOT] : [];
+const result = spawnSync(python,['scripts/verify_curriculum_trial.py','--root','docs','--spec','scripts/numeric-spec.json',...topicBase],{cwd:root,encoding:'utf8'});
 if(result.error)throw result.error;
 assert.equal(result.status,0,result.stderr || result.stdout);
 console.log(result.stdout.trim());

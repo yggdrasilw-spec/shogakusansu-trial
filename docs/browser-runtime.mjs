@@ -87,8 +87,26 @@ export function newState(pack) {
     events: [], items: {}, reviews: {}, session: null, pending: null, feedback: null,
     plan: null, unavailable_topics: []};
 }
+export function acceptsRecordContract(state, pack) {
+  return state?.version === 'browser-state/1' && (state.contract === pack.contract ||
+    pack.compatible_record_contracts?.includes(state.contract));
+}
+const detourPhases = ['choose','check','external','return','confirm'];
+function validateDetour(state, pack) {
+  const d = state.session?.detour;
+  if (d === undefined) return;
+  const prerequisites = pack.topics[d?.origin]?.prerequisites;
+  if (!prerequisites?.length || state.items[d.returnItem]?.topic !== d.origin || !detourPhases.includes(d.phase) ||
+      !Array.isArray(d.options) || !d.options.length || new Set(d.options).size !== d.options.length ||
+      !d.options.every(t => prerequisites.includes(t)) || typeof d.paused !== 'boolean' ||
+      !(d.selected === null || d.options.includes(d.selected)) ||
+      (['check','external'].includes(d.phase) && d.selected === null) ||
+      (d.phase === 'check' ? state.pending?.topic !== d.selected :
+        d.phase === 'confirm' ? state.pending?.topic !== d.origin : !!state.pending))
+    fail('browser_record_corrupt');
+}
 export function validateState(state, pack) {
-  if (state?.version !== 'browser-state/1' || state.contract !== pack.contract) fail('browser_version_stale');
+  if (!acceptsRecordContract(state, pack)) fail('browser_version_stale');
   if (!Number.isSafeInteger(state.revision) || state.revision < 0 || !Array.isArray(state.events) ||
       state.events.length > MAX_HISTORY_EVENTS || !state.items || !state.reviews || !Array.isArray(state.unavailable_topics)) fail('browser_record_corrupt');
   for (const [id, item] of Object.entries(state.items)) {
@@ -117,6 +135,7 @@ export function validateState(state, pack) {
     if (!pack.topics[topic] || !state.items[review.anchor_item_id] || !Number.isInteger(review.stage) ||
         review.stage < 0 || review.stage > 2 || !Number.isFinite(Date.parse(review.due_at))) fail('browser_record_corrupt');
   }
+  validateDetour(state, pack);
   return state;
 }
 const due = (state, now) => Object.keys(state.reviews).sort((a,b) =>
@@ -162,16 +181,54 @@ function schedule(state, topic, itemId, now, previous = null) {
 }
 function start(state, pack, topic, mode, now, seed, uuid) {
   if (!pack.topics[topic] || !['diagnostic','practice','review'].includes(mode)) fail('relearning_start_invalid');
-  if (state.pending) fail('relearning_attempt_pending');
+  if (state.pending || state.session?.detour) fail('relearning_attempt_pending');
   if (mode === 'review' && !due(state, now).includes(topic)) fail('relearning_review_not_due');
   state.session = {id: uuid(), root: topic, mode, count: 0, queue: [topic], seen: [topic], trace: [], scores: {}, stop: null, started_at: now};
   state.feedback = null;
   offer(state, pack, topic, mode === 'review' ? 'recall' : mode, seed,
     mode === 'review' ? state.items[state.reviews[topic].anchor_item_id] : null);
 }
+function detourAction(state, pack, action, topic, seed) {
+  const s = state.session, d = s?.detour;
+  if (!d) fail('relearning_detour_invalid');
+  if (action === 'detour-resume' || action === 'detour-finish') {
+    if (!d.paused) fail('relearning_detour_invalid');
+    if (action === 'detour-resume') d.paused = false;
+    else {
+      state.pending = null;
+      state.feedback = null;
+      delete s.detour;
+      s.stop = 'paused';
+    }
+    return;
+  }
+  if (d.paused || d.phase === 'confirm') fail('relearning_detour_invalid');
+  if (action === 'detour-return') {
+    state.feedback = null;
+    d.phase = 'confirm';
+    s.mode = 'practice';
+    s.scores[d.origin] = [];
+    offer(state, pack, d.origin, 'practice', seed);
+    if (!state.pending) delete s.detour;
+    return;
+  }
+  if (!d.options.includes(topic) || !(d.phase === 'choose' || d.phase === 'external'))
+    fail('relearning_detour_invalid');
+  state.feedback = null;
+  d.selected = topic;
+  if (action === 'detour-external') d.phase = 'external';
+  else {
+    d.phase = 'check';
+    offer(state, pack, topic, 'practice', seed);
+    if (!state.pending) {
+      d.phase = 'return';
+      s.stop = null;
+    }
+  }
+}
 function submit(state, pack, itemId, response, now, seed, uuid) {
   const p = state.pending, s = state.session;
-  if (!p || p.item_id !== itemId) fail('relearning_submission_stale');
+  if (!p || p.item_id !== itemId || s.detour?.paused) fail('relearning_submission_stale');
   if (response !== null && !rational(response,state.items[itemId].response_type)) fail('v2_event_invalid');
   if (state.events.length >= MAX_HISTORY_EVENTS) fail('v2_event_budget_exceeded');
   const item = state.items[itemId], result = grade(item, response), correct = result.status === 'correct';
@@ -180,10 +237,14 @@ function submit(state, pack, itemId, response, now, seed, uuid) {
   state.events.push({event_id: uuid(), item_id: itemId, session_id: s.id, occurred_at: now,
     semantic_fingerprint: item.semantic_fingerprint, response: clone(response), response_status: result.status,
     observation_codes: result.observation_codes, hint_used: p.hint_used, answer_exposed: p.answer_exposed,
-    independent, phase: s.mode === 'review' ? 'retention' : p.mode === 'practice' ? 'confirm' : 'initial'});
+    independent, phase: s.mode === 'review' ? 'retention' : p.mode === 'practice' && s.detour?.phase !== 'check' ? 'confirm' : 'initial'});
   s.count++; state.pending = null;
   state.feedback = {status: result.status, independent, topic: p.topic, recall: p.mode === 'recall', supported: p.hint_used, item_id: itemId, response: clone(response)};
   const topic = p.topic;
+  if (s.detour?.phase === 'check') {
+    s.detour.phase = 'return';
+    return;
+  }
   if (p.mode === 'recall') {
     s.recall_passed = correct && !p.hint_used;
     if (s.recall_passed) offer(state, pack, topic, 'practice', seed);
@@ -203,13 +264,20 @@ function submit(state, pack, itemId, response, now, seed, uuid) {
     s.trace.push({topic, status: confirmed ? 'answer_confirmed' : scores.includes(null) ? 'needs_check' : 'needs_practice'});
     state.plan = {goal: s.root, remaining: s.trace.filter(r => r.status === 'needs_practice').map(r => r.topic)};
     s.queue = s.queue.filter(t => t !== topic);
+    const options = pack.topics[topic].prerequisites.slice().reverse()
+      .filter(t => !s.seen.includes(t) && !state.unavailable_topics.includes(t));
+    if (!confirmed && !s.automatic && s.count <= 9 && options.length) {
+      s.detour = {origin:topic, returnItem:itemId, options, selected:null, phase:'choose', paused:false};
+      return;
+    }
     if (confirmed) schedule(state, topic, itemId, now);
     else for (const prerequisite of pack.topics[topic].prerequisites) if (!s.seen.includes(prerequisite)) {
       s.seen.push(prerequisite); s.queue.unshift(prerequisite);
     }
   } else if (p.mode === 'practice' && ended) {
     if (confirmed) {
-      schedule(state, topic, itemId, now, s.mode === 'review' && s.recall_passed ? state.reviews[topic]?.stage ?? null : null);
+      if (s.detour?.phase !== 'confirm' || !state.reviews[topic])
+        schedule(state, topic, itemId, now, s.mode === 'review' && s.recall_passed ? state.reviews[topic]?.stage ?? null : null);
       if (state.plan) state.plan.remaining = state.plan.remaining.filter(t => t !== topic);
       s.stop = 'local_confirmation';
     } else {
@@ -227,10 +295,11 @@ function submit(state, pack, itemId, response, now, seed, uuid) {
     if (!state.pending) s.stop = 'automatic_complete';
     return;
   }
-  if (s.stop) return;
-  if (s.count >= (s.automatic ? 6 : 12)) { s.stop = s.automatic ? 'automatic_complete' : 'question_budget'; return; }
+  if (s.stop) { delete s.detour; return; }
+  if (s.count >= (s.automatic ? 6 : 12)) { delete s.detour; s.stop = s.automatic ? 'automatic_complete' : 'question_budget'; return; }
   if (p.mode === 'diagnostic' && !s.queue.length) s.stop = 'diagnostic_complete';
   else offer(state, pack, p.mode === 'diagnostic' ? s.queue[0] : topic, p.mode, seed);
+  if (!state.pending) delete s.detour;
 }
 export function transition(input, pack, action, data, now, {seed, uuid}) {
   validateState(input, pack);
@@ -247,6 +316,9 @@ export function transition(input, pack, action, data, now, {seed, uuid}) {
     state.session.automatic = true; state.session.grade = g;
   } else if (action === 'submit') submit(state, pack, data.item_id, data.response, now, seed, uuid);
   else if (action === 'continue') state.feedback = null;
+  else if (['detour-check','detour-external','detour-return','detour-resume','detour-finish'].includes(action))
+    detourAction(state,pack,action,data.topic,seed);
+  else if (action === 'pause' && state.session?.detour) state.session.detour.paused = true;
   else if (action === 'pause') {
     if (state.pending) {
       if (state.feedback?.item_id && !state.pending.hint_used) state.pending = null;
@@ -254,6 +326,7 @@ export function transition(input, pack, action, data, now, {seed, uuid}) {
     }
     state.pending = null; if (state.session) state.session.stop = 'paused';
   } else if (action === 'support') {
+    if (state.session?.detour?.paused) fail('relearning_detour_invalid');
     let item;
     if (data.completed) {
       if (!state.feedback || data.kind !== 'answer') fail('relearning_support_invalid');
@@ -282,6 +355,7 @@ export function view(state, pack, now) {
     feedback: state.feedback ? {...clone(state.feedback), item: publicItem(state.items[state.feedback.item_id])} : null,
     pending: state.pending ? {...clone(state.pending), item: publicItem(state.items[state.pending.item_id])} : null,
     recommended: state.plan?.remaining || [], next_topics: recommendations(state, pack, now), connections: [],
+    return_question: s?.detour ? publicItem(state.items[s.detour.returnItem]) : null,
     plan: clone(state.plan), max_questions: 12, mastery: 'not_promoted', cause_support: 'not_established',
     session_summary: [...new Set(events.map(e => state.items[e.item_id].topic))].map(topic => {
       const rows = events.filter(e => state.items[e.item_id].topic === topic);
