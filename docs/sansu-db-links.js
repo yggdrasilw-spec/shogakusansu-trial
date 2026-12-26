@@ -5,6 +5,8 @@ const SansuDbLinks = (() => {
   const appBase = "https://yggdrasilw-spec.github.io/sansu-hitotsuzutsu/";
   const dbBase = "https://yggdrasilw-spec.github.io/shogakusansu-trial/";
   const units = {
+    "circle-area": "円の面積",
+    "shape-symmetry": "対称な図形",
     "percentage-ratio": "割合",
     "number-representations": "分数と小数、整数の関係",
     "unit-speed": "単位量あたりの大きさ（速さ）",
@@ -515,6 +517,22 @@ const SansuDbLinks = (() => {
     ["number-representations/5","小数を 分数に 直す","tb-f5-frac-to-dec","tb-f5-frac-meaning-integrate"],
     ["number-representations/6","表し方の ちがう 数を くらべる","tb-f5-frac-to-dec","c-order"],
     ["number-representations/7","別の 数で 表し方を たしかめる","tb-f5-div-as-frac","tb-f5-frac-number-rel","tb-f5-frac-to-dec"],
+    ["circle-area/1","囲まれた面を選ぶ","s6-circle"],
+    ["circle-area/2","扇形に分けて交互に並べる","s6-circle"],
+    ["circle-area/3","並べた図から式を作る","s6-circle"],
+    ["circle-area/4","直径から半径を求める","s6-circle"],
+    ["circle-area/5","円の一部の面積を求める","s6-circle"],
+    ["circle-area/6","輪の面積を引き算で求める","s6-circle"],
+    ["circle-area/7","半径と面積の変わり方を比べる","s6-circle"],
+    ["circle-area/8","別の円で自分で確かめる","s6-circle"],
+    ["shape-symmetry/1","折り返して対称軸を見つける","tb-g6-symmetry"],
+    ["shape-symmetry/2","縦や横の軸から同じ距離に点を置く","tb-g6-symmetry-properties"],
+    ["shape-symmetry/3","ななめの軸の反対側に対応点を置く","tb-g6-symmetry-properties"],
+    ["shape-symmetry/4","半回転させて中心と対応点を結ぶ","tb-g6-symmetry","tb-g6-symmetry-properties"],
+    ["shape-symmetry/5","対応点を置いて図形を完成させる","tb-g6-symmetry-properties"],
+    ["shape-symmetry/6","軸の上や中心そのものにある点を考える","tb-g6-symmetry-properties"],
+    ["shape-symmetry/7","線対称と点対称を区別する","tb-g6-symmetry"],
+    ["shape-symmetry/8","別の図で自分で確かめる","tb-g6-symmetry","tb-g6-symmetry-properties"],
   ];
 
   const catalog = [...steps, reviewEntry];
