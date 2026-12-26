@@ -9,6 +9,7 @@ const SansuDbLinks = (() => {
     minutes: "なんじ なんぷん",
     numbers: "おおきい かず",
     kuku: "かけ算九九",
+    rectangle: "長方形と正方形",
     column: "たし算と ひき算の ひっ算",
     place: "3けたの数",
     place4: "4けたの数",
@@ -231,6 +232,11 @@ const SansuDbLinks = (() => {
     ["kuku/10","9の段を 一組ずつ","s2-kuku","tb-o2-mul-properties"],
     ["kuku/11","九九の表で 一組分の ちがい","tb-r2-product-view","tb-o2-mul-properties"],
     ["kuku/12","じぶんで たしかめよう","tb-o2-mul-expression","s2-kuku"],
+    ["rectangle/1","直角カードを あてる","tb-g2-rect-square-righttri"],
+    ["rectangle/2","直角に しるしを つける","tb-g2-rect-square-righttri"],
+    ["rectangle/3","同じ 長さの 辺を さがす","tb-g2-rect-square-righttri"],
+    ["rectangle/4","まわりを たどって はかる","tb-g2-rect-square-righttri"],
+    ["rectangle/5","じぶんで たしかめよう","tb-g2-rect-square-righttri"],
   ];
 
   const catalog = [...steps, reviewEntry];
