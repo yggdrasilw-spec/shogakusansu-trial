@@ -7,8 +7,8 @@ const path = require("node:path");
 const [packFile, linksFile = "data/resource-catalog/sansu-db-links.js", appFile] = process.argv.slice(2);
 assert.ok(packFile, "Pass the browser-pack.json path");
 const { topics } = JSON.parse(fs.readFileSync(packFile, "utf8"));
-const { units, steps, appUrl, dbUrl } = require(path.resolve(linksFile));
-const grades = { half: 1, minutes: 1, numbers: 1, column: 2, place: 2, place4: 2, diagram: 2, graph: 2, prep: 2, review: 2, fraction: 2, queue: 1, shape: 1, group: 1, ordinal: 1, combine: 1, sort: 1, "early-tens": 1, three: 1, capacity: 1, carry: 1, borrow: 1, remain: 1, length: 1, solid: 1, sugoroku: 1, "make-ten": 1, "take-ten": 1, "ten-bridge": 1 };
+const { units, steps, exerciseSteps, appUrl, dbUrl } = require(path.resolve(linksFile));
+const grades = { half: 1, minutes: 1, numbers: 1, column: 2, place: 2, place4: 2, diagram: 2, graph: 2, prep: 2, review: 2, fraction: 2, queue: 1, shape: 1, group: 1, ordinal: 1, combine: 1, sort: 1, "early-tens": 1, three: 1, capacity: 1, carry: 1, borrow: 1, remain: 1, length: 1, solid: 1, sugoroku: 1, "make-ten": 1, "take-ten": 1, "ten-bridge": 1, "review-one": 1 };
 const canonicalFile = path.resolve(__dirname, "../concept-map/index.json");
 const canonicalIds = fs.existsSync(canonicalFile)
   ? new Set(JSON.parse(fs.readFileSync(canonicalFile, "utf8")).nodes
@@ -30,4 +30,4 @@ for (const [route, label, ...ids] of steps) {
     assert.equal(new URL(dbUrl(route, id)).searchParams.get("topic"), id);
   }
 }
-console.log("Validated " + steps.length + " steps across " + new Set(steps.flatMap(row => row.slice(2))).size + " DB topics.");
+console.log("Validated " + steps.length + " links (" + exerciseSteps.length + " exercise stages) across " + new Set(steps.flatMap(row => row.slice(2))).size + " DB topics.");

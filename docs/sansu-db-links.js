@@ -15,6 +15,7 @@ const SansuDbLinks = (() => {
     graph: "グラフとひょう",
     prep: "ひっ算の じゅんび",
     review: "まとめ",
+    "review-one": "1年生の まとめ",
     fraction: "分数とは",
     queue: "たしざんと ひきざん",
     shape: "かたちづくり",
@@ -35,6 +36,8 @@ const SansuDbLinks = (() => {
     solid: "かたちあそび",
     sugoroku: "すごろくたしざん",
   };
+  const reviewEntry = ["review-one/1", "1年生の まとめ",
+    "s1-count-visual", "tb-me1-clock", "tb-g1-shape-features", "as-sub-transfer"];
   const steps = [
     ["half/1","なんじ？","tb-me1-clock"],
     ["half/2","なんじはん？","tb-me1-clock"],
@@ -217,6 +220,8 @@ const SansuDbLinks = (() => {
     ["sugoroku/4","じぶんで たしかめよう","a-basic"],
   ];
 
+  const catalog = [...steps, reviewEntry];
+
   function appUrl(route, topic) {
     const url = new URL(appBase);
     url.searchParams.set("topic", topic);
@@ -225,7 +230,7 @@ const SansuDbLinks = (() => {
   }
 
   function dbUrl(route, requestedTopic) {
-    const step = steps.find(([id]) => id === route);
+    const step = catalog.find(([id]) => id === route);
     if (!step) return null;
     const topics = step.slice(2);
     const url = new URL(dbBase);
@@ -233,6 +238,6 @@ const SansuDbLinks = (() => {
     return url.href;
   }
 
-  return { units, steps, appUrl, dbUrl };
+  return { units, steps: catalog, exerciseSteps: steps, appUrl, dbUrl };
 })();
 if (typeof module === "object") module.exports = SansuDbLinks;
