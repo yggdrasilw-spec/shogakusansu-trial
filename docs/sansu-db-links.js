@@ -5,6 +5,8 @@ const SansuDbLinks = (() => {
   const appBase = "https://yggdrasilw-spec.github.io/sansu-hitotsuzutsu/";
   const dbBase = "https://yggdrasilw-spec.github.io/shogakusansu-trial/";
   const units = {
+    "angle-size": "角の大きさ",
+    "rounding": "がい数の使い方と表し方",
     "times-comparison": "倍の計算",
     "bar-table": "ぼうグラフと表",
     "large-division": "大きい数のわり算,分数とわり算",
@@ -561,6 +563,32 @@ const SansuDbLinks = (() => {
     ["bar-table/4","表から 棒の 高さを えらぶ","tb-d3-bar-create","tb-d3-bar-scale"],
     ["bar-table/5","棒から ちがいと 合計を 求める","tb-d3-bar","tb-d3-bar-read"],
     ["bar-table/6","自分で たしかめよう","tb-d3-classify-table","tb-d3-bar","tb-d3-bar-read","tb-d3-bar-scale"],
+    ["angle-size/1","辺の 長さと 角の 開きを くらべる","s4-angle"],
+    ["angle-size/2","分度器の 中心と 基準の 辺を 合わせる","s4-angle"],
+    ["angle-size/3","基準の 0°から 内側・外側の 目盛りを 読む","s4-angle"],
+    ["angle-size/4","直角・半回転・1回転を 度で 表す","s4-angle"],
+    ["angle-size/5","短い 辺を のばして 目盛りを 読む","s4-angle"],
+    ["angle-size/6","半回転を こえる 角を はかる","s4-angle"],
+    ["angle-size/7","目盛りに 合わせて 角を 作る","s4-angle"],
+    ["angle-size/8","半回転より 大きい 角を 作る","s4-angle"],
+    ["angle-size/9","三角定規の 角を 合わせたり 重ねたり する","s4-angle"],
+    ["angle-size/10","向かい合う 角を たしかめる","s4-angle"],
+    ["angle-size/11","両はしの 角を 合わせて 三角形を 作る","s4-angle"],
+    ["angle-size/12","別の 角を 自分で はかったり 作ったり する","s4-angle"],
+    ["rounding/1","数直線の 真ん中と 近い 数を 見つける","s4-round"],
+    ["rounding/2","切りすてて きりの よい 数に する","tb-n4-purposeful-rounding"],
+    ["rounding/3","切り上げて きりの よい 数に する","tb-n4-purposeful-rounding"],
+    ["rounding/4","四捨五入で 見る 位を 選ぶ","s4-round"],
+    ["rounding/5","くり上がる 四捨五入を 書く","s4-round"],
+    ["rounding/6","上から 2けたの がい数に する","s4-round"],
+    ["rounding/7","同じ がい数に なる はんいを もとめる","tb-n4-round-meaning"],
+    ["rounding/8","「以上」と「未満」の はしを たしかめる","tb-n4-round-meaning"],
+    ["rounding/9","買い物で 足りる 金がくを 見積もる","tb-n4-purposeful-rounding"],
+    ["rounding/10","丸めてから 合計を 見積もる","s4-round"],
+    ["rounding/11","丸めてから 積を 見積もる","tb-n4-estimate"],
+    ["rounding/12","丸めてから 差を 見積もる","s4-round"],
+    ["rounding/13","丸めてから 何組かの 見当を つける","s4-round"],
+    ["rounding/14","自分で がい数を 使い分ける","s4-round","tb-n4-round-meaning","tb-n4-purposeful-rounding"],
   ];
 
   const catalog = [...steps, reviewEntry];
