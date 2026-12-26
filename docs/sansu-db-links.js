@@ -5,6 +5,11 @@ const SansuDbLinks = (() => {
   const appBase = "https://yggdrasilw-spec.github.io/sansu-hitotsuzutsu/";
   const dbBase = "https://yggdrasilw-spec.github.io/shogakusansu-trial/";
   const units = {
+    "day-span": "1日と 24時間",
+    "case-repair": "場合の数の 記録を 直す",
+    "g5-wari": "割合を 割・分・厘で表す",
+    "g5-tile": "合同な図形で 敷き詰める",
+    "comma-place": "大きな数を 3けたごとに 区切る",
     "data-investigation": "データの調べ方",
     "proportional-change": "比例と反比例",
     "scale-drawings": "拡大図と縮図",
@@ -401,7 +406,7 @@ const SansuDbLinks = (() => {
     ["multiply/4","たてと 横を 入れかえる","tb-m-represent","tb-o2-mul-exchange"],
     ["multiply/5","組の数を 分けて 合わせる","tb-o3-distributive","tb-o2-mul-properties"],
     ["multiply/6","一つ分を 分けて 合わせる","tb-o3-distributive","tb-o2-mul-meaning"],
-    ["multiply/7","0と 1の かけ算を 図にする","tb-m-model","tb-o2-mul-meaning"],
+    ["multiply/7","0と 1の かけ算を 図にする","tb-m-model","tb-o2-mul-meaning","s3-mul-column"],
     ["multiply/8","十の まとまりで かける","tb-o3-distributive","tb-o2-tens-mul"],
     ["multiply/9","10を かけて 位を 動かす","s3-times10"],
     ["multiply/10","自分で たしかめよう","tb-m-model","tb-o3-distributive","s3-times10","tb-o2-mul-exchange","tb-o2-tens-mul"],
@@ -814,6 +819,19 @@ const SansuDbLinks = (() => {
     ["data-investigation/6","最頻値と、代表値に適した見方を選ぶ","tb-d6-mode","tb-d6-stat-choice"],
     ["data-investigation/7","データで言える範囲を選ぶ","tb-d6-critical"],
     ["data-investigation/8","別のデータで自分で確かめる","tb-d6-histogram","tb-d6-distribution","tb-d6-center","tb-d6-median","tb-d6-mode","tb-d6-stat-choice","tb-d6-critical"],
+    ["multiply/11","0が どちらに入るか 自分でたしかめる","s3-mul-column","tb-m-model"],
+    ["comma-place/1","右から数えて 区切りを入れる","tb-n4-oku-cho"],
+    ["comma-place/2","区切りを見て 億や兆で読む","tb-n4-oku-cho"],
+    ["comma-place/3","別の数を 区切って読む","tb-n4-oku-cho"],
+    ["g5-wari/1","1割・1分・1厘を 組み合わせる","tb-r5-percent-expression"],
+    ["g5-wari/2","別の割合を 割・分・厘と％で表す","tb-r5-percent-expression"],
+    ["g5-tile/1","回して となりへ つなげる","tb-g5-congruence"],
+    ["g5-tile/2","別の図形で すき間をうめる","tb-g5-congruence"],
+    ["day-span/1","朝と夜を つないで 1日を作る","s2-time"],
+    ["day-span/2","時と分を 進めて 日が変わる所を 見る","s2-time"],
+    ["day-span/3","別の場面で 日・時・分を たしかめる","s2-time"],
+    ["case-repair/1","記録の 重なりや ぬけを 一つずつ直す","tb-d6-cases-systematic"],
+    ["case-repair/2","別の記録を 自分で 直す","tb-d6-cases-systematic"],
   ];
 
   const catalog = [...steps, reviewEntry];
