@@ -26,6 +26,7 @@ const SansuDbLinks = (() => {
     three: "3つの かずの けいさん",
     capacity: "どちらが おおい",
     carry: "くりあがりの ある たしざん",
+    borrow: "くりさがりの ある ひきざん",
   };
   const steps = [
     ["half/1","なんじ？","tb-me1-clock"],
@@ -178,6 +179,10 @@ const SansuDbLinks = (() => {
     ["carry/2","10を つくり、のこりを はこぶ","as-add-transfer","s1-tens"],
     ["carry/3","ふたつに わけて しきにする","as-add-transfer"],
     ["carry/4","しきだけで たしかめる","as-add-transfer"],
+    ["borrow/1","10の たばを ほどく","as-sub-transfer","s1-tens","as-sub-ten"],
+    ["borrow/2","のこった ばらを あわせる","as-sub-transfer","s1-tens"],
+    ["borrow/3","10と ばらを しきにする","as-sub-transfer"],
+    ["borrow/4","しきだけで のこりを だす","as-sub-transfer"],
   ];
 
   function appUrl(route, topic) {
