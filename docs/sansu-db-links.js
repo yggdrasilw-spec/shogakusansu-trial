@@ -5,6 +5,8 @@ const SansuDbLinks = (() => {
   const appBase = "https://yggdrasilw-spec.github.io/sansu-hitotsuzutsu/";
   const dbBase = "https://yggdrasilw-spec.github.io/shogakusansu-trial/";
   const units = {
+    "large-division": "大きい数のわり算,分数とわり算",
+    "large-number": "大きい数のしくみ",
     "circle-area": "円の面積",
     "shape-symmetry": "対称な図形",
     "percentage-ratio": "割合",
@@ -533,6 +535,18 @@ const SansuDbLinks = (() => {
     ["shape-symmetry/6","軸の上や中心そのものにある点を考える","tb-g6-symmetry-properties"],
     ["shape-symmetry/7","線対称と点対称を区別する","tb-g6-symmetry"],
     ["shape-symmetry/8","別の図で自分で確かめる","tb-g6-symmetry","tb-g6-symmetry-properties"],
+    ["large-division/1","十の たばを わける","b-share","b-basic"],
+    ["large-division/2","百の たばで 考える","b-basic","b-inverse"],
+    ["large-division/3","かけもどして たしかめる","b-basic","b-inverse"],
+    ["large-division/4","1 mを 等しく わける","tb-f3-frac-meaning","c-unit"],
+    ["large-division/5","分けた うちの いくつ分","tb-f3-frac-meaning","c-unit"],
+    ["large-division/6","自分で たしかめよう","b-basic","b-inverse","tb-f3-frac-meaning","c-unit"],
+    ["large-number/1","10こで 上の 位へ","s3-large","tb-n3-hundred-million"],
+    ["large-number/2","万の 右を 4けた 取る","s3-large","tb-n3-hundred-million"],
+    ["large-number/3","空いた 位に 0を 書く","s3-large","tb-n3-hundred-million"],
+    ["large-number/4","ちがう 位で くらべる","s3-large","tb-n3-hundred-million"],
+    ["large-number/5","目盛りと 目盛りの 間を たどる","tb-n3-hundred-million","s3-tick-step","s3-tick-visual"],
+    ["large-number/6","自分で たしかめよう","s3-large","tb-n3-hundred-million","s3-tick-step","s3-tick-visual"],
   ];
 
   const catalog = [...steps, reviewEntry];
