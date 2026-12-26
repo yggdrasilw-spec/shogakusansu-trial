@@ -5,6 +5,8 @@ const SansuDbLinks = (() => {
   const appBase = "https://yggdrasilw-spec.github.io/sansu-hitotsuzutsu/";
   const dbBase = "https://yggdrasilw-spec.github.io/shogakusansu-trial/";
   const units = {
+    "solid-space": "直方体や立方体",
+    "division-column": "わり算の筆算",
     "congruence": "合同な図形",
     "circle-perimeter": "正多角形と円周の長さ",
     "decimal-times": "小数の倍",
@@ -454,6 +456,28 @@ const SansuDbLinks = (() => {
     ["fraction-divide/6","帯分数と小数を分数に直す","tb-f6-frac-dec-mix","s6-frac-div"],
     ["fraction-divide/7","場面からわり算を選ぶ","tb-f6-frac-div-meaning","s6-frac-div"],
     ["fraction-divide/8","新しい問題を自分で解く","s6-frac-div","tb-f6-frac-div-meaning","tb-f6-frac-div-int","tb-f6-frac-dec-mix"],
+    ["solid-space/1","箱を 回して 面を さがす","tb-g4-cube-cuboid"],
+    ["solid-space/2","直方体と 立方体の 長さを くらべる","tb-g4-cube-cuboid"],
+    ["solid-space/3","見えない ところも 面・辺・頂点を 数える","tb-g4-cube-cuboid"],
+    ["solid-space/4","向かい合う 面を 見つける","tb-g4-lines-planes"],
+    ["solid-space/5","辺と 面の 垂直・平行を たしかめる","tb-g4-lines-planes"],
+    ["solid-space/6","6枚を 折って 立方体に なるか しらべる","tb-g4-net-view"],
+    ["solid-space/7","展開図と 箱で 同じ 面を たどる","tb-g4-net-view","tb-g4-lines-planes"],
+    ["solid-space/8","横・たて・高さで 点の 位置を 表す","tb-g4-position-coordinate"],
+    ["solid-space/9","自分で 箱と 展開図を たしかめる","tb-g4-cube-cuboid","tb-g4-net-view","tb-g4-position-coordinate"],
+    ["division-column/1","百の まとまりと ばらに 分けて わる","s4-div-column","tb-o4-four-properties"],
+    ["division-column/2","たてる・かける・ひくを 一けたずつ","s4-div-column"],
+    ["division-column/3","あまりの 右へ 次の 数を おろす","s4-div-column"],
+    ["division-column/4","商の さいしょの 位を 見つける","s4-div-column"],
+    ["division-column/5","商の 途中や 最後に 0を 書く","s4-div-column"],
+    ["division-column/6","商と あまりを 逆の 計算で たしかめる","s4-div-column"],
+    ["division-column/7","二けたの 数で わる","s4-div-column"],
+    ["division-column/8","ためしの 商を 大きく・小さく なおす","s4-div-column"],
+    ["division-column/9","二けたで わって 二けたの 商を 書く","s4-div-column"],
+    ["division-column/10","三けたの 数で わる","s4-div-column"],
+    ["division-column/11","同じ 数で わって、あまりを もどす","s4-div-invariance","tb-o4-div-properties"],
+    ["division-column/12","文章から、商や あまりの 使い方を 決める","s4-div-column"],
+    ["division-column/13","別の わり算を 自分で たしかめる","s4-div-column","s4-div-invariance"],
   ];
 
   const catalog = [...steps, reviewEntry];
