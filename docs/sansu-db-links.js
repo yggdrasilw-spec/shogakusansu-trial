@@ -5,6 +5,8 @@ const SansuDbLinks = (() => {
   const appBase = "https://yggdrasilw-spec.github.io/sansu-hitotsuzutsu/";
   const dbBase = "https://yggdrasilw-spec.github.io/shogakusansu-trial/";
   const units = {
+    "percentage-ratio": "割合",
+    "number-representations": "分数と小数、整数の関係",
     "unit-speed": "単位量あたりの大きさ（速さ）",
     "polygon-area": "四角形と三角形の面積",
     "solid-space": "直方体や立方体",
@@ -498,6 +500,21 @@ const SansuDbLinks = (() => {
     ["polygon-area/7","ひし形の 面積","s5-triangle"],
     ["polygon-area/8","かけた 形と、同じ 底辺の 形","s5-triangle"],
     ["polygon-area/9","別の 図形で 面積を たしかめる","s5-triangle"],
+    ["percentage-ratio/1","もとにする 量を 1と見る","tb-m-reference-unit"],
+    ["percentage-ratio/2","線分の 右はしを 割合に 合わせる","tb-m-reference-unit","tb-r5-percent-expression"],
+    ["percentage-ratio/3","くらべる 量から 割合を 求める","s5-base","s5-part","s5-percent"],
+    ["percentage-ratio/4","小数と 百分率を 行き来する","s5-percent","tb-r5-percent-expression"],
+    ["percentage-ratio/5","割合から くらべる 量を 求める","s5-part"],
+    ["percentage-ratio/6","割合から もとの 量を 求める","s5-base"],
+    ["percentage-ratio/7","減った 割合と 残った 割合","s5-part","s5-percent"],
+    ["percentage-ratio/8","別の 場面で 割合を たしかめる","s5-base","s5-part","tb-r5-percent-expression"],
+    ["number-representations/1","区切りを たどって 分数を 置く","tb-f5-frac-meaning-integrate"],
+    ["number-representations/2","分けた 量を 分数で 書く","tb-f5-div-as-frac","tb-f5-frac-meaning-integrate"],
+    ["number-representations/3","整数を 分数で 書く","tb-f5-frac-number-rel"],
+    ["number-representations/4","分数を 小数に 直す","tb-f5-frac-to-dec"],
+    ["number-representations/5","小数を 分数に 直す","tb-f5-frac-to-dec","tb-f5-frac-meaning-integrate"],
+    ["number-representations/6","表し方の ちがう 数を くらべる","tb-f5-frac-to-dec","c-order"],
+    ["number-representations/7","別の 数で 表し方を たしかめる","tb-f5-div-as-frac","tb-f5-frac-number-rel","tb-f5-frac-to-dec"],
   ];
 
   const catalog = [...steps, reviewEntry];
