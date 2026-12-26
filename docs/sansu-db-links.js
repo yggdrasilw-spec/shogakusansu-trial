@@ -28,6 +28,7 @@ const SansuDbLinks = (() => {
     carry: "くりあがりの ある たしざん",
     borrow: "くりさがりの ある ひきざん",
     remain: "のこりは いくつ",
+    length: "ながさくらべ",
   };
   const steps = [
     ["half/1","なんじ？","tb-me1-clock"],
@@ -188,6 +189,10 @@ const SansuDbLinks = (() => {
     ["remain/2","えを しきに しよう","tb-x1-picture-to-expression","as-sub-basic"],
     ["remain/3","おはなしから しきを つくる","tb-x1-picture-to-expression","as-sub-basic","as-sub-ten"],
     ["remain/4","じぶんで たしかめよう","tb-x1-picture-to-expression","as-sub-basic","as-sub-ten"],
+    ["length/1","はしを そろえる","tb-me1-direct-compare","tb-me1-length-compare"],
+    ["length/2","うつして くらべる","tb-me1-indirect-compare","tb-me1-length-compare"],
+    ["length/3","おなじ こまで はかる","tb-me1-length-compare"],
+    ["length/4","じぶんで たしかめよう","tb-me1-length-compare","tb-me1-direct-compare","tb-me1-indirect-compare"],
   ];
 
   function appUrl(route, topic) {
