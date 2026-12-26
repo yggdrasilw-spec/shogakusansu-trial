@@ -27,6 +27,7 @@ const SansuDbLinks = (() => {
     capacity: "どちらが おおい",
     carry: "くりあがりの ある たしざん",
     borrow: "くりさがりの ある ひきざん",
+    remain: "のこりは いくつ",
   };
   const steps = [
     ["half/1","なんじ？","tb-me1-clock"],
@@ -183,6 +184,10 @@ const SansuDbLinks = (() => {
     ["borrow/2","のこった ばらを あわせる","as-sub-transfer","s1-tens"],
     ["borrow/3","10と ばらを しきにする","as-sub-transfer"],
     ["borrow/4","しきだけで のこりを だす","as-sub-transfer"],
+    ["remain/1","とった ものと のこった もの","as-sub-basic","tb-x1-picture-to-expression"],
+    ["remain/2","えを しきに しよう","tb-x1-picture-to-expression","as-sub-basic"],
+    ["remain/3","おはなしから しきを つくる","tb-x1-picture-to-expression","as-sub-basic","as-sub-ten"],
+    ["remain/4","じぶんで たしかめよう","tb-x1-picture-to-expression","as-sub-basic","as-sub-ten"],
   ];
 
   function appUrl(route, topic) {
