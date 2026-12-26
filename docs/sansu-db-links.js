@@ -5,6 +5,8 @@ const SansuDbLinks = (() => {
   const appBase = "https://yggdrasilw-spec.github.io/sansu-hitotsuzutsu/";
   const dbBase = "https://yggdrasilw-spec.github.io/shogakusansu-trial/";
   const units = {
+    "congruence": "合同な図形",
+    "circle-perimeter": "正多角形と円周の長さ",
     "decimal-times": "小数の倍",
     "shape-angles": "図形の角",
     "parallel-shapes": "垂直、平行と四角形",
@@ -420,6 +422,20 @@ const SansuDbLinks = (() => {
     ["area-measure/10","平方の たんいを なおす","tb-me4-area-unit"],
     ["area-measure/11","aと haで 広い 土地の 面積を 表す","tb-me4-area-a-ha"],
     ["area-measure/12","自分で 面積を たしかめる","s4-area","tb-me4-area-unit","tb-me4-area-a-ha"],
+    ["congruence/1","動かして 回して 重ねる","tb-g5-congruence"],
+    ["congruence/2","裏返して 重ねる","tb-g5-congruence"],
+    ["congruence/3","対応する 頂点を 見つける","tb-g5-congruence"],
+    ["congruence/4","対応する 辺と 角を 見つける","tb-g5-congruence"],
+    ["congruence/5","線で 折って たしかめる","tb-g5-congruence"],
+    ["congruence/6","2つの 長さから 頂点を 決める","tb-g5-congruence"],
+    ["congruence/7","別の 問題で 合同を たしかめる","tb-g5-congruence"],
+    ["circle-perimeter/1","等しい 辺と 角を 見分ける","tb-g5-polygons","tb-g5-regular-polygon"],
+    ["circle-perimeter/2","円周に 頂点を 等間かくで 置く","tb-g5-regular-polygon"],
+    ["circle-perimeter/3","中心を 通る 直径を えらぶ","tb-g5-circumference-diameter"],
+    ["circle-perimeter/4","円周を ほどいて 長さを くらべる","tb-g5-pi"],
+    ["circle-perimeter/5","円周が 直径の 何倍か 調べる","tb-g5-pi"],
+    ["circle-perimeter/6","円周や 直径を 計算する","tb-g5-pi","tb-g5-circumference-diameter"],
+    ["circle-perimeter/7","別の 問題で 形と 円周を たしかめる","tb-g5-regular-polygon","tb-g5-pi","tb-g5-circumference-diameter"],
   ];
 
   const catalog = [...steps, reviewEntry];
