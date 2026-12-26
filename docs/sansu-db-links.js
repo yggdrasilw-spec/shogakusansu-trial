@@ -24,6 +24,7 @@ const SansuDbLinks = (() => {
     sort: "わかりやすく せいりしよう",
     "early-tens": "10より おおきい かず",
     three: "3つの かずの けいさん",
+    capacity: "どちらが おおい",
   };
   const steps = [
     ["half/1","なんじ？","tb-me1-clock"],
@@ -168,6 +169,10 @@ const SansuDbLinks = (() => {
     ["three/2","へらして、もういちど へらす","tb-x1-picture-to-expression","s1-three-add"],
     ["three/3","つぎは ふえる？ へる？","tb-x1-picture-to-expression","s1-three-add"],
     ["three/4","しきから じぶんで けいさん","s1-three-add","tb-x1-picture-to-expression"],
+    ["capacity/1","おなじ いれものに うつす","tb-me1-capacity-compare"],
+    ["capacity/2","1ぱいずつ くんで しきにする","tb-me1-capacity-compare","s1-match-visual","as-sub-basic"],
+    ["capacity/3","3つの かさを くらべる","tb-me1-capacity-compare"],
+    ["capacity/4","かさの かずで たしかめる","tb-me1-capacity-compare","as-sub-basic"],
   ];
 
   function appUrl(route, topic) {
