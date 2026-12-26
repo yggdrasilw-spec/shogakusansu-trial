@@ -5,6 +5,9 @@ const SansuDbLinks = (() => {
   const appBase = "https://yggdrasilw-spec.github.io/sansu-hitotsuzutsu/";
   const dbBase = "https://yggdrasilw-spec.github.io/shogakusansu-trial/";
   const units = {
+    "split-division": "十と一に 分ける わり算",
+    "soroban-g3": "そろばんで たし算・ひき算",
+    "soroban-g4": "そろばんで 大きな数と小数の計算",
     "prism-volume": "角柱・円柱の体積",
     "ratio": "比",
     "box-volume": "直方体や立方体の体積",
@@ -650,6 +653,19 @@ const SansuDbLinks = (() => {
     ["ratio/6","片方の量から、もう片方の量を求める","s6-ratio"],
     ["ratio/7","合わせた量を比で分ける","tb-r6-ratio"],
     ["ratio/8","別の場面で自分で確かめる","tb-r6-ratio-meaning","s6-ratio","tb-r6-ratio"],
+    ["split-division/1","十のたばと ばらを 別々に配る","b-basic","b-group","b-inverse","b-share"],
+    ["split-division/2","十と一を分けて 自分で たしかめる","b-basic","b-group","b-inverse","b-share"],
+    ["soroban-g3/1","珠をそのまま 動かす","tb-o3-soroban"],
+    ["soroban-g3/2","5のまとまりを 入れかえる","tb-o3-soroban"],
+    ["soroban-g3/3","十の位へ くり上げる・くり下げる","tb-o3-soroban"],
+    ["soroban-g3/4","十と一に分けて 計算する","tb-o3-soroban"],
+    ["soroban-g3/5","万の位で 計算する","tb-o3-soroban"],
+    ["soroban-g3/6","十分の一の位で 計算する","tb-o3-soroban"],
+    ["soroban-g3/7","自分で珠を 動かして たしかめる","tb-o3-soroban"],
+    ["soroban-g4/1","2けたの整数を 計算する","tb-o4-soroban"],
+    ["soroban-g4/2","億・兆の位で 計算する","tb-o4-soroban"],
+    ["soroban-g4/3","百分の一の位で 計算する","tb-o4-soroban"],
+    ["soroban-g4/4","自分で珠を 動かして たしかめる","tb-o4-soroban"],
   ];
 
   const catalog = [...steps, reviewEntry];
