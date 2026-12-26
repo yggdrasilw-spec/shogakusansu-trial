@@ -23,6 +23,7 @@ const SansuDbLinks = (() => {
     combine: "あわせて いくつ",
     sort: "わかりやすく せいりしよう",
     "early-tens": "10より おおきい かず",
+    three: "3つの かずの けいさん",
   };
   const steps = [
     ["half/1","なんじ？","tb-me1-clock"],
@@ -163,6 +164,10 @@ const SansuDbLinks = (() => {
     ["early-tens/2","かずを たばと ばらで つくる","s1-tens","tb-n1-two-digit"],
     ["early-tens/3","めもりを たどって しるしを つける","s1-order"],
     ["early-tens/4","かずの せんで くらべる","s1-order","s1-compare"],
+    ["three/1","ふやして、もういちど ふやす","s1-three-add","tb-x1-picture-to-expression"],
+    ["three/2","へらして、もういちど へらす","tb-x1-picture-to-expression","s1-three-add"],
+    ["three/3","つぎは ふえる？ へる？","tb-x1-picture-to-expression","s1-three-add"],
+    ["three/4","しきから じぶんで けいさん","s1-three-add","tb-x1-picture-to-expression"],
   ];
 
   function appUrl(route, topic) {
