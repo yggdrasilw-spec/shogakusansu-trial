@@ -29,6 +29,7 @@ const SansuDbLinks = (() => {
     borrow: "くりさがりの ある ひきざん",
     remain: "のこりは いくつ",
     length: "ながさくらべ",
+    solid: "かたちあそび",
   };
   const steps = [
     ["half/1","なんじ？","tb-me1-clock"],
@@ -193,6 +194,10 @@ const SansuDbLinks = (() => {
     ["length/2","うつして くらべる","tb-me1-indirect-compare","tb-me1-length-compare"],
     ["length/3","おなじ こまで はかる","tb-me1-length-compare"],
     ["length/4","じぶんで たしかめよう","tb-me1-length-compare","tb-me1-direct-compare","tb-me1-indirect-compare"],
+    ["solid/1","かたちの みほんを えらぶ","tb-g1-shape-features"],
+    ["solid/2","まわして たいらな ところを みる","tb-g1-shape-features"],
+    ["solid/3","おなじ かたちの なかまを あつめる","tb-g1-shape-features"],
+    ["solid/4","じぶんで たしかめよう","tb-g1-shape-features"],
   ];
 
   function appUrl(route, topic) {
