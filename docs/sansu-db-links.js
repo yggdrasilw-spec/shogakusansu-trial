@@ -5,6 +5,8 @@ const SansuDbLinks = (() => {
   const appBase = "https://yggdrasilw-spec.github.io/sansu-hitotsuzutsu/";
   const dbBase = "https://yggdrasilw-spec.github.io/shogakusansu-trial/";
   const units = {
+    "unit-speed": "単位量あたりの大きさ（速さ）",
+    "polygon-area": "四角形と三角形の面積",
     "solid-space": "直方体や立方体",
     "division-column": "わり算の筆算",
     "congruence": "合同な図形",
@@ -478,6 +480,24 @@ const SansuDbLinks = (() => {
     ["division-column/11","同じ 数で わって、あまりを もどす","s4-div-invariance","tb-o4-div-properties"],
     ["division-column/12","文章から、商や あまりの 使い方を 決める","s4-div-column"],
     ["division-column/13","別の わり算を 自分で たしかめる","s4-div-column","s4-div-invariance"],
+    ["unit-speed/1","同じ 広さに そろえて くらべる","tb-r5-unitize-per1","s5-unit"],
+    ["unit-speed/2","1 m²あたりの 人数","tb-r5-unitize-per1","s5-unit"],
+    ["unit-speed/3","1人あたりの 広さ","tb-r5-unitize-per1","s5-unit"],
+    ["unit-speed/4","同じ 時間だけ 車を 進める","tb-r5-unitize-per1","s5-speed"],
+    ["unit-speed/5","1秒・1分あたりの 道のり","s5-unit","s5-speed"],
+    ["unit-speed/6","速さの 単位を そろえる","s5-speed","tb-r5-speed-three"],
+    ["unit-speed/7","速さと 時間から 道のりを 求める","tb-r5-speed-three"],
+    ["unit-speed/8","道のりと 速さから 時間を 求める","tb-r5-speed-three"],
+    ["unit-speed/9","別の 問題で 1あたりを たしかめる","s5-unit","s5-speed","tb-r5-speed-three"],
+    ["polygon-area/1","底辺に 直角な 高さを さがす","s5-triangle"],
+    ["polygon-area/2","平行四辺形を 長方形に 変える","s5-triangle"],
+    ["polygon-area/3","平行四辺形の 面積","s5-triangle"],
+    ["polygon-area/4","三角形を 2枚 合わせる","s5-triangle"],
+    ["polygon-area/5","底辺と 高さから 三角形の 面積","s5-triangle"],
+    ["polygon-area/6","台形の 面積","s5-triangle"],
+    ["polygon-area/7","ひし形の 面積","s5-triangle"],
+    ["polygon-area/8","かけた 形と、同じ 底辺の 形","s5-triangle"],
+    ["polygon-area/9","別の 図形で 面積を たしかめる","s5-triangle"],
   ];
 
   const catalog = [...steps, reviewEntry];
