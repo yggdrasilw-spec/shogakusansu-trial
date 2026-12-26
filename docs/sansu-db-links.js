@@ -5,6 +5,8 @@ const SansuDbLinks = (() => {
   const appBase = "https://yggdrasilw-spec.github.io/sansu-hitotsuzutsu/";
   const dbBase = "https://yggdrasilw-spec.github.io/shogakusansu-trial/";
   const units = {
+    "box-volume": "直方体や立方体の体積",
+    "prisms-cylinders": "角柱と円柱",
     "multiples": "倍の見方",
     "calculation-rules": "計算のきまり",
     "angle-size": "角の大きさ",
@@ -615,6 +617,21 @@ const SansuDbLinks = (() => {
     ["calculation-rules/13","同じ 一つ分を 見つけ、二つの 積を まとめる","tb-o4-four-properties"],
     ["calculation-rules/14","何十・何百の まとまりで かける","tb-o4-four-properties"],
     ["calculation-rules/15","自分で 計算の きまりを 使う","s4-order","tb-o4-four-properties"],
+    ["box-volume/1","1 cm³の 立方体を 1こずつ 置く","s5-volume","tb-me5-volume-unit"],
+    ["box-volume/2","奥へ 列を ならべ、底面を うめる","s5-volume"],
+    ["box-volume/3","1段を 重ねて 高さを 作る","s5-volume","tb-me5-volume-prop"],
+    ["box-volume/4","1段から 全体の 体積を 求める","s5-volume"],
+    ["box-volume/5","底面は 同じ、高さだけ 変える","tb-me5-volume-prop"],
+    ["box-volume/6","cm³と m³を つなぐ","tb-me5-volume-unit"],
+    ["box-volume/7","内のりから 容積を 求める","tb-me5-volume-capacity","s5-volume"],
+    ["box-volume/8","別の 箱や 立方体で たしかめる","s5-volume","tb-me5-volume-unit","tb-me5-volume-capacity"],
+    ["prisms-cylinders/1","両はしの 同じ 形を えらぶ","tb-g5-prism-cylinder"],
+    ["prisms-cylinders/2","底面の 形から 名前を 求める","tb-g5-prism-cylinder"],
+    ["prisms-cylinders/3","側面と 辺を 数える","tb-g5-prism-cylinder"],
+    ["prisms-cylinders/4","底面を つないで 展開図を 作る","tb-g5-prism-net","tb-g5-prism-cylinder"],
+    ["prisms-cylinders/5","開いて もどし、立体を たしかめる","tb-g5-prism-net","tb-g5-prism-cylinder"],
+    ["prisms-cylinders/6","円柱を ひらいた 帯の 長さ","tb-g5-prism-cylinder","tb-g5-prism-net"],
+    ["prisms-cylinders/7","向きや 底面が ちがう 図で たしかめる","tb-g5-prism-cylinder","tb-g5-prism-net"],
   ];
 
   const catalog = [...steps, reviewEntry];
