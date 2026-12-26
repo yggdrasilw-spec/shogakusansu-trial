@@ -10,6 +10,7 @@ const SansuDbLinks = (() => {
     numbers: "おおきい かず",
     kuku: "かけ算九九",
     rectangle: "長方形と正方形",
+    water: "水のかさ",
     box: "はこの形",
     column: "たし算と ひき算の ひっ算",
     place: "3けたの数",
@@ -244,6 +245,12 @@ const SansuDbLinks = (() => {
     ["box/4","むかいの 面を さがす","tb-g2-box-shape"],
     ["box/5","くみ立てた はこを そうぞうする","tb-g2-box-shape"],
     ["box/6","じぶんで たしかめよう","tb-g2-box-shape"],
+    ["water/1","1dLずつ はかる","s2-capacity-dl"],
+    ["water/2","ぴったりの たんいを えらぶ","s2-capacity-dl","s2-capacity-ml"],
+    ["water/3","たんいを かえて 同じ かさに","s2-capacity-dl","s2-capacity-ml"],
+    ["water/4","同じ たんい どうしで 計算","s2-capacity-add","s2-capacity-sub"],
+    ["water/5","10dLと 1Lを とりかえて 計算","s2-capacity-add","s2-capacity-sub"],
+    ["water/6","じぶんで たしかめよう","s2-capacity-dl","s2-capacity-ml","s2-capacity-add","s2-capacity-sub"],
   ];
 
   const catalog = [...steps, reviewEntry];
