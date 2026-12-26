@@ -5,6 +5,8 @@ const SansuDbLinks = (() => {
   const appBase = "https://yggdrasilw-spec.github.io/sansu-hitotsuzutsu/";
   const dbBase = "https://yggdrasilw-spec.github.io/shogakusansu-trial/";
   const units = {
+    "multiples": "倍の見方",
+    "calculation-rules": "計算のきまり",
     "angle-size": "角の大きさ",
     "rounding": "がい数の使い方と表し方",
     "times-comparison": "倍の計算",
@@ -589,6 +591,30 @@ const SansuDbLinks = (() => {
     ["rounding/12","丸めてから 差を 見積もる","s4-round"],
     ["rounding/13","丸めてから 何組かの 見当を つける","s4-round"],
     ["rounding/14","自分で がい数を 使い分ける","s4-round","tb-n4-round-meaning","tb-n4-purposeful-rounding"],
+    ["multiples/1","もとに する 一つ分の 帯を えらぶ","tb-r4-base-comparison","tb-r4-find-related-quantity"],
+    ["multiples/2","くらべる 量は 一つ分の 何倍かを もとめる","tb-r4-simple-ratio","tb-r4-find-related-quantity"],
+    ["multiples/3","一つ分を つないで くらべる 量を 作る","tb-r4-find-related-quantity"],
+    ["multiples/4","まとめた 帯を 分けて もとの 量を もとめる","tb-r4-find-related-quantity","tb-r4-simple-ratio"],
+    ["multiples/5","「いくつ 多い」と「何倍」を 使い分ける","tb-r4-difference-or-ratio"],
+    ["multiples/6","同じ 2つの 量で 一つ分を 入れかえる","tb-r4-base-comparison"],
+    ["multiples/7","差が 同じでも 倍が ちがう ことを くらべる","tb-r4-difference-or-ratio","tb-r4-base-comparison"],
+    ["multiples/8","二つの 倍の 関係を つないで 考える","tb-r4-simple-ratio","tb-r4-find-related-quantity"],
+    ["multiples/9","別の 場面で 倍の 関係を 自分で しらべる","tb-r4-base-comparison","tb-r4-simple-ratio","tb-r4-find-related-quantity"],
+    ["calculation-rules/1","かっこの 中を 先に 計算する","s4-order"],
+    ["calculation-rules/2","たし算・ひき算より かけ算・わり算を 先に","s4-order"],
+    ["calculation-rules/3","たす・ひくが ならぶ 式を 左から 進める","s4-order"],
+    ["calculation-rules/4","かける・わるが ならぶ 式を 左から 進める","s4-order"],
+    ["calculation-rules/5","4つの 数の 式を 一手ずつ 短く する","s4-order"],
+    ["calculation-rules/6","一箱分を かっこに 入れて 場面を 式に する","s4-order"],
+    ["calculation-rules/7","たす 順を 入れかえて 100を 作る","tb-o4-four-properties"],
+    ["calculation-rules/8","小数の まとまりで 10を 作る","tb-o4-four-properties"],
+    ["calculation-rules/9","かける 順を 工夫して 100を 作る","tb-o4-four-properties"],
+    ["calculation-rules/10","順を 入れかえられる 計算を 見分ける","tb-o4-four-properties"],
+    ["calculation-rules/11","点の 配列を 分けて 二つの 積を たす","tb-o4-four-properties"],
+    ["calculation-rules/12","取りのぞく 部分を ひいて 積を もとめる","tb-o4-four-properties"],
+    ["calculation-rules/13","同じ 一つ分を 見つけ、二つの 積を まとめる","tb-o4-four-properties"],
+    ["calculation-rules/14","何十・何百の まとまりで かける","tb-o4-four-properties"],
+    ["calculation-rules/15","自分で 計算の きまりを 使う","s4-order","tb-o4-four-properties"],
   ];
 
   const catalog = [...steps, reviewEntry];
