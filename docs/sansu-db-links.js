@@ -8,6 +8,7 @@ const SansuDbLinks = (() => {
     half: "なんじ なんじはん",
     minutes: "なんじ なんぷん",
     numbers: "おおきい かず",
+    kuku: "かけ算九九",
     column: "たし算と ひき算の ひっ算",
     place: "3けたの数",
     place4: "4けたの数",
@@ -218,6 +219,18 @@ const SansuDbLinks = (() => {
     ["sugoroku/2","ついた マスの かずを よむ","a-basic"],
     ["sugoroku/3","すすんだ ことを しきに する","a-basic"],
     ["sugoroku/4","じぶんで たしかめよう","a-basic"],
+    ["kuku/1","一つ分と いくつ分","tb-o2-mul-meaning","tb-o2-mul-expression"],
+    ["kuku/2","1の段を 一組ずつ","s2-kuku","tb-o2-mul-properties"],
+    ["kuku/3","2の段を 一組ずつ","s2-kuku","tb-o2-mul-properties"],
+    ["kuku/4","3の段を 一組ずつ","s2-kuku","tb-o2-mul-properties"],
+    ["kuku/5","4の段を 一組ずつ","s2-kuku","tb-o2-mul-properties"],
+    ["kuku/6","5の段を 一組ずつ","s2-kuku","tb-o2-mul-properties"],
+    ["kuku/7","6の段を 一組ずつ","s2-kuku","tb-o2-mul-properties"],
+    ["kuku/8","7の段を 一組ずつ","s2-kuku","tb-o2-mul-properties"],
+    ["kuku/9","8の段を 一組ずつ","s2-kuku","tb-o2-mul-properties"],
+    ["kuku/10","9の段を 一組ずつ","s2-kuku","tb-o2-mul-properties"],
+    ["kuku/11","九九の表で 一組分の ちがい","tb-r2-product-view","tb-o2-mul-properties"],
+    ["kuku/12","じぶんで たしかめよう","tb-o2-mul-expression","s2-kuku"],
   ];
 
   const catalog = [...steps, reviewEntry];
