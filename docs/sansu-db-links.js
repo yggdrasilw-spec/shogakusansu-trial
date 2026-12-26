@@ -12,6 +12,7 @@ const SansuDbLinks = (() => {
     rectangle: "長方形と正方形",
     water: "水のかさ",
     ruler: "長さのたんい",
+    "long-length": "長いものの長さ",
     box: "はこの形",
     column: "たし算と ひき算の ひっ算",
     place: "3けたの数",
@@ -258,6 +259,12 @@ const SansuDbLinks = (() => {
     ["ruler/4","ななめの 線に ものさしを あてる","s2-length"],
     ["ruler/5","きめた 長さの 線を ひく","tb-me2-length-unit","s2-length"],
     ["ruler/6","じぶんで たしかめよう","tb-me2-length-unit","s2-length"],
+    ["long-length/1","1mを おいて 長さの けんとうを つける","tb-me2-estimate-unit"],
+    ["long-length/2","長い ものさしの めもりを たどる","s2-length"],
+    ["long-length/3","1mと 100cmを 入れかえる","s2-length"],
+    ["long-length/4","mどうし、cmどうしで 計算する","s2-length"],
+    ["long-length/5","1mを 入れかえて 計算する","s2-length"],
+    ["long-length/6","じぶんで たしかめよう","tb-me2-estimate-unit","s2-length"],
   ];
 
   const catalog = [...steps, reviewEntry];
