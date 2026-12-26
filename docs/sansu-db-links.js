@@ -30,6 +30,7 @@ const SansuDbLinks = (() => {
     remain: "のこりは いくつ",
     length: "ながさくらべ",
     solid: "かたちあそび",
+    sugoroku: "すごろくたしざん",
   };
   const steps = [
     ["half/1","なんじ？","tb-me1-clock"],
@@ -198,6 +199,10 @@ const SansuDbLinks = (() => {
     ["solid/2","まわして たいらな ところを みる","tb-g1-shape-features"],
     ["solid/3","おなじ かたちの なかまを あつめる","tb-g1-shape-features"],
     ["solid/4","じぶんで たしかめよう","tb-g1-shape-features"],
+    ["sugoroku/1","はじめの マスから すすむ","s1-order"],
+    ["sugoroku/2","ついた マスの かずを よむ","a-basic"],
+    ["sugoroku/3","すすんだ ことを しきに する","a-basic"],
+    ["sugoroku/4","じぶんで たしかめよう","a-basic"],
   ];
 
   function appUrl(route, topic) {
