@@ -56,11 +56,11 @@ const SansuDbLinks = (() => {
   const reviewEntry = ["review-one/1", "1年生の まとめ",
     "s1-count-visual", "tb-me1-clock", "tb-g1-shape-features", "as-sub-transfer"];
   const steps = [
-    ["half/1","なんじ？","tb-me1-clock"],
-    ["half/2","なんじはん？","tb-me1-clock"],
-    ["half/3","ながい はりを おこう","tb-me1-clock"],
-    ["half/4","とけいを えらぼう","tb-me1-clock"],
-    ["half/5","ちょうどと はん","tb-me1-clock"],
+    ["half/1","みじかい はりを おこう","tb-me1-clock"],
+    ["half/2","ながい はりを おこう","tb-me1-clock"],
+    ["half/3","2ほんの はりを おこう","tb-me1-clock"],
+    ["half/4","とけいを よんで かこう","tb-me1-clock"],
+    ["half/5","じぶんで とけいを よもう","tb-me1-clock"],
     ["minutes/1","ふんの めもり","tb-me1-clock"],
     ["minutes/2","おおきな めもり","tb-me1-clock"],
     ["minutes/3","ちいさな めもり","tb-me1-clock"],
