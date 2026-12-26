@@ -12,6 +12,7 @@ const SansuDbLinks = (() => {
     rectangle: "長方形と正方形",
     water: "水のかさ",
     ruler: "長さのたんい",
+    time: "時こくと 時間",
     "long-length": "長いものの長さ",
     box: "はこの形",
     column: "たし算と ひき算の ひっ算",
@@ -265,6 +266,13 @@ const SansuDbLinks = (() => {
     ["long-length/4","mどうし、cmどうしで 計算する","s2-length"],
     ["long-length/5","1mを 入れかえて 計算する","s2-length"],
     ["long-length/6","じぶんで たしかめよう","tb-me2-estimate-unit","s2-length"],
+    ["time/1","時こくと 時間を くらべる","s2-time"],
+    ["time/2","時を またぐ あいだを はかる","s2-time"],
+    ["time/3","あとの 時こくへ すすむ","s2-time"],
+    ["time/4","まえの 時こくへ もどる","s2-time"],
+    ["time/5","60分を 1時間に まとめる","s2-time"],
+    ["time/6","お昼の 12時を またぐ","s2-time"],
+    ["time/7","じぶんで たしかめよう","s2-time"],
   ];
 
   const catalog = [...steps, reviewEntry];
