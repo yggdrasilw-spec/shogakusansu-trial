@@ -5,6 +5,8 @@ const SansuDbLinks = (() => {
   const appBase = "https://yggdrasilw-spec.github.io/sansu-hitotsuzutsu/";
   const dbBase = "https://yggdrasilw-spec.github.io/shogakusansu-trial/";
   const units = {
+    "decimal-times": "小数の倍",
+    "shape-angles": "図形の角",
     half: "なんじ なんじはん",
     minutes: "なんじ なんぷん",
     numbers: "おおきい かず",
@@ -368,6 +370,20 @@ const SansuDbLinks = (() => {
     ["strategy/5","分けて 何十まで たす","tb-o2-add-assoc","s2-add-column"],
     ["strategy/6","分けて 何十まで ひく","s2-sub-column"],
     ["strategy/7","じぶんで たしかめよう","tb-o2-add-assoc","s2-add-column","s2-sub-column"],
+    ["decimal-times/1","もとにする 長さを えらぶ","tb-m-reference-unit"],
+    ["decimal-times/2","0.1倍ずつ 帯を 伸ばす","tb-f5-dec-mul-meaning"],
+    ["decimal-times/3","1より 小さい 倍の 長さ","tb-f5-dec-mul-meaning","s5-part"],
+    ["decimal-times/4","比べる 長さを 求める","tb-f5-dec-mul-meaning","s5-part"],
+    ["decimal-times/5","何倍かを 求める","tb-f5-dec-div-meaning"],
+    ["decimal-times/6","もとの 長さを 求める","s5-base","tb-f5-dec-div-meaning"],
+    ["decimal-times/7","別の 問題で たしかめる","tb-f5-dec-mul-meaning","tb-f5-dec-div-meaning","s5-base"],
+    ["shape-angles/1","三角形の 残りの 角","s5-tri-angle"],
+    ["shape-angles/2","形の 特ちょうで 角を 求める","s5-tri-angle","tb-g5-angle-sum-quad"],
+    ["shape-angles/3","四角形の 残りの 角","tb-g5-angle-sum-quad"],
+    ["shape-angles/4","対角線で 三角形に 分ける","tb-g5-polygons","tb-g5-angle-sum-quad"],
+    ["shape-angles/5","多角形の 角の 和","tb-g5-polygons","tb-g5-angle-sum-quad"],
+    ["shape-angles/6","正多角形の 1つの 角","tb-g5-polygons","tb-g5-regular-polygon"],
+    ["shape-angles/7","別の 問題で たしかめる","s5-tri-angle","tb-g5-angle-sum-quad","tb-g5-polygons"],
   ];
 
   const catalog = [...steps, reviewEntry];
