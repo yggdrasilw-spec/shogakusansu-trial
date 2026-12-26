@@ -11,6 +11,7 @@ const SansuDbLinks = (() => {
     kuku: "かけ算九九",
     rectangle: "長方形と正方形",
     water: "水のかさ",
+    ruler: "長さのたんい",
     box: "はこの形",
     column: "たし算と ひき算の ひっ算",
     place: "3けたの数",
@@ -251,6 +252,12 @@ const SansuDbLinks = (() => {
     ["water/4","同じ たんい どうしで 計算","s2-capacity-add","s2-capacity-sub"],
     ["water/5","10dLと 1Lを とりかえて 計算","s2-capacity-add","s2-capacity-sub"],
     ["water/6","じぶんで たしかめよう","s2-capacity-dl","s2-capacity-ml","s2-capacity-add","s2-capacity-sub"],
+    ["ruler/1","0を そろえて cmで はかる","tb-me2-length-unit"],
+    ["ruler/2","小さい めもりの あいだを たどる","tb-me2-length-unit","s2-length"],
+    ["ruler/3","cmの まとまりと のこりの mm","tb-me2-length-unit","s2-length"],
+    ["ruler/4","ななめの 線に ものさしを あてる","s2-length"],
+    ["ruler/5","きめた 長さの 線を ひく","tb-me2-length-unit","s2-length"],
+    ["ruler/6","じぶんで たしかめよう","tb-me2-length-unit","s2-length"],
   ];
 
   const catalog = [...steps, reviewEntry];
