@@ -25,6 +25,7 @@ const SansuDbLinks = (() => {
     "early-tens": "10より おおきい かず",
     three: "3つの かずの けいさん",
     capacity: "どちらが おおい",
+    carry: "くりあがりの ある たしざん",
   };
   const steps = [
     ["half/1","なんじ？","tb-me1-clock"],
@@ -173,6 +174,10 @@ const SansuDbLinks = (() => {
     ["capacity/2","1ぱいずつ くんで しきにする","tb-me1-capacity-compare","s1-match-visual","as-sub-basic"],
     ["capacity/3","3つの かさを くらべる","tb-me1-capacity-compare"],
     ["capacity/4","かさの かずで たしかめる","tb-me1-capacity-compare","as-sub-basic"],
+    ["carry/1","あきを うめて 10を つくる","as-add-transfer","s1-tens"],
+    ["carry/2","10を つくり、のこりを はこぶ","as-add-transfer","s1-tens"],
+    ["carry/3","ふたつに わけて しきにする","as-add-transfer"],
+    ["carry/4","しきだけで たしかめる","as-add-transfer"],
   ];
 
   function appUrl(route, topic) {
