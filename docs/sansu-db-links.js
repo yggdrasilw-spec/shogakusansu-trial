@@ -12,6 +12,7 @@ const SansuDbLinks = (() => {
     rectangle: "長方形と正方形",
     water: "水のかさ",
     ruler: "長さのたんい",
+    strategy: "計算の くふう",
     time: "時こくと 時間",
     "long-length": "長いものの長さ",
     box: "はこの形",
@@ -273,6 +274,13 @@ const SansuDbLinks = (() => {
     ["time/5","60分を 1時間に まとめる","s2-time"],
     ["time/6","お昼の 12時を またぐ","s2-time"],
     ["time/7","じぶんで たしかめよう","s2-time"],
+    ["strategy/1","二つを まとめて 何十を 作る","tb-o2-add-assoc","tb-x2-parens-box"],
+    ["strategy/2","はなれた 数を 先に まとめる","tb-o2-add-assoc"],
+    ["strategy/3","何十どうしを 先に たす","tb-o2-add-assoc"],
+    ["strategy/4","何十と いくつに 分ける","s2-add-column","s2-sub-column"],
+    ["strategy/5","分けて 何十まで たす","tb-o2-add-assoc","s2-add-column"],
+    ["strategy/6","分けて 何十まで ひく","s2-sub-column"],
+    ["strategy/7","じぶんで たしかめよう","tb-o2-add-assoc","s2-add-column","s2-sub-column"],
   ];
 
   const catalog = [...steps, reviewEntry];
