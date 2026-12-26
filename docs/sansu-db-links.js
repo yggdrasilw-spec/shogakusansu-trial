@@ -5,6 +5,8 @@ const SansuDbLinks = (() => {
   const appBase = "https://yggdrasilw-spec.github.io/sansu-hitotsuzutsu/";
   const dbBase = "https://yggdrasilw-spec.github.io/shogakusansu-trial/";
   const units = {
+    "prism-volume": "角柱・円柱の体積",
+    "ratio": "比",
     "box-volume": "直方体や立方体の体積",
     "prisms-cylinders": "角柱と円柱",
     "multiples": "倍の見方",
@@ -632,6 +634,22 @@ const SansuDbLinks = (() => {
     ["prisms-cylinders/5","開いて もどし、立体を たしかめる","tb-g5-prism-net","tb-g5-prism-cylinder"],
     ["prisms-cylinders/6","円柱を ひらいた 帯の 長さ","tb-g5-prism-cylinder","tb-g5-prism-net"],
     ["prisms-cylinders/7","向きや 底面が ちがう 図で たしかめる","tb-g5-prism-cylinder","tb-g5-prism-net"],
+    ["prism-volume/1","同じ底面を一層ずつ重ねる","s6-prism"],
+    ["prism-volume/2","底面二つと、底面から底面までの高さ","s6-prism"],
+    ["prism-volume/3","三角柱の底面積を先に求める","s6-prism"],
+    ["prism-volume/4","円柱の底面積と高さをかける","s6-prism"],
+    ["prism-volume/5","台形や切り欠きのある底面","s6-prism"],
+    ["prism-volume/6","底面積と体積から高さを求める","s6-prism"],
+    ["prism-volume/7","向きが変わっても、底面と高さの役割は同じ","s6-prism"],
+    ["prism-volume/8","別の立体で自分で確かめる","s6-prism"],
+    ["ratio/1","同じ組を作り、二つの数を順に読む","tb-r6-ratio-meaning"],
+    ["ratio/2","前項と後項は、ことばの順に書く","tb-r6-ratio-meaning"],
+    ["ratio/3","比の値は前項を後項で割る","tb-r6-ratio-meaning"],
+    ["ratio/4","両方を同じ倍にして等しい比を作る","s6-ratio"],
+    ["ratio/5","整数で簡単な比にする","s6-ratio"],
+    ["ratio/6","片方の量から、もう片方の量を求める","s6-ratio"],
+    ["ratio/7","合わせた量を比で分ける","tb-r6-ratio"],
+    ["ratio/8","別の場面で自分で確かめる","tb-r6-ratio-meaning","s6-ratio","tb-r6-ratio"],
   ];
 
   const catalog = [...steps, reviewEntry];
