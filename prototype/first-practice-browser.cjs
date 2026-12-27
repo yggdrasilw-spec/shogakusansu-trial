@@ -1,9 +1,11 @@
 const assert=require('node:assert/strict');
 const path=require('node:path');
-const {mkdirSync}=require('node:fs');
+const {mkdirSync,readFileSync}=require('node:fs');
 const {execFileSync}=require('node:child_process');
 const pack=require('../docs/browser-pack.json');
 const registry=require('../docs/sansu-db-links.js');
+const assets=readFileSync(path.join(__dirname,'../WORKED-EXAMPLE-ASSETS.tsv'),'utf8').trimEnd().split(/\r?\n/).slice(1);
+const expectedStages=new Map(assets.map(line=>{const row=line.split('\t');return [row[1],row[5]];}));
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 (async()=>{
  const {previewServer}=await import('../prototype/serve-checkup.mjs');
@@ -49,9 +51,13 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
    const first=await dialog.locator('.practice-model-figure').textContent();
    assert.notEqual(first.trim(),problem.trim(),topic+' repeats the practice prompt');
    const link=dialog.getByRole('link',{name:'操作する教材を開く（別タブ）'});
-   if(await link.count()){
+   const expected=expectedStages.get(topic);
+   assert.ok(expected,topic+' is documented');
+   assert.equal(await link.count(),expected==='—'?0:1,topic+' stage visibility');
+   if(expected!=='—'){
     const url=new URL(await link.getAttribute('href'));
     const stage=url.hash.slice(1);
+    assert.equal(stage,expected);
     assert.ok(registry.steps.some(([id,,...topics])=>id===stage&&topics.includes(topic)),topic+' links to '+stage);
     assert.equal(url.searchParams.get('topic'),topic);
     assert.equal(url.searchParams.get('via'),'worked-example');

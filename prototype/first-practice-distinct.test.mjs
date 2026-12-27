@@ -216,3 +216,19 @@ test('grade six numerical worked results stay outside the complete assigned pool
   }
  }
 });
+
+test('a worked frame does not repeat an assigned arithmetic expression', () => {
+ const firstExample=vm.runInContext('firstExample',context);
+ const equation=text=>text.normalize('NFKC').replaceAll('−','-').replace(/\s/g,'')
+  .match(/^(\d+(?:[./]\d+)?(?:[+\-×÷]\d+(?:[./]\d+)?)+)(?==|$)/)?.[1];
+ let checked=0;
+ for(const topic of Object.values(pack.topics)){
+  for(const item of JSON.parse(read(topic.pool.url)).rows){
+   const target=equation(item.prompt.split('\n')[0]);
+   if(!target)continue;
+   assert.ok(firstExample({topic:topic.id,item}).frames.every(([figure])=>equation(figure)!==target),topic.id+' repeats '+target);
+   checked++;
+  }
+ }
+ assert.ok(checked>1000);
+});
