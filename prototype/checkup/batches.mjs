@@ -14,6 +14,14 @@ export const upperBatchFiles=Object.freeze([
 ]);
 
 const establishedStages=new Map([
+  ['A',{target:'me4-area-rect',topic:'s4-area',stage:'area-measure/3'}],
+  ['B',{target:'o2-addsub-column',topic:'s2-sub-column',stage:'strategy/6'}],
+  ['R',{target:'r5-percent',topic:'s5-percent',stage:'percentage-ratio/3'}],
+  ['G3FSUM',{target:'f3-frac-addsub',topic:'c-same',stage:'fraction-add-sub/1'}],
+  ['G3B2SORO',{target:'o3-soroban',topic:'tb-o3-soroban',stage:'soroban-g3/1'}],
+  ['G3B2BOX',{target:'x3-box-expression',topic:'tb-x3-box-expression',stage:'unknown-equation/2'}],
+  ['G3B2REM',{target:'o3-div-rem',topic:'b-ceiling',stage:'division-remainder/5'}],
+  ['G3B3TAPE',{target:'x3-diagram-expression',topic:'tb-x3-diagram-expression',stage:'unknown-equation/4'}],
   ['G4B2TREND',{target:'m-covariation',topic:'tb-m-covariation',stage:'change-patterns/2'}],
   ['G4B2REASON',{target:'m-reasonableness',topic:'tb-m-reasonableness',stage:'concept-bridges/3'}],
   ['G4B4GRAPH',{target:'r4-linegraph-relation',topic:'tb-r4-linegraph-relation',stage:'line-graph/13'}],
@@ -66,4 +74,12 @@ export function withPrimaryComplete(original,batches){
 export function registeredGrade3Step(family,registry){
   if(!family.stage)return undefined;
   return registry?.steps.find(([id,,...topics])=>id===family.stage&&topics.includes(family.topic));
+}
+
+const preferred={T:'early-tens/1',L:'measure-length/7',F:'frac-addsub/1'};
+
+export function resolvedPracticeStep(family,registry){
+  if(family.code.startsWith('G3')||family.stagePolicy==='verified')return registeredGrade3Step(family,registry);
+  const candidates=registry?.steps.filter(([, ,...topics])=>topics.includes(family.topic))||[];
+  return candidates.find(([id])=>id===(family.stage||preferred[family.code]))||candidates[0];
 }

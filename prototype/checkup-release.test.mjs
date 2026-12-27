@@ -4,7 +4,7 @@ import path from 'node:path';
 import test from 'node:test';
 import vm from 'node:vm';
 
-import {grade3BatchFiles,upperBatchFiles,withPrimaryComplete,withReleaseBank,registeredGrade3Step} from './checkup/batches.mjs';
+import {grade3BatchFiles,upperBatchFiles,withPrimaryComplete,withReleaseBank,registeredGrade3Step,resolvedPracticeStep} from './checkup/batches.mjs';
 import {coverage} from './checkup-coverage.mjs';
 import * as engine from './checkup/engine.mjs';
 
@@ -88,6 +88,23 @@ test('Published route metadata keeps existing items and retains the canonical fa
     const withoutBinding={steps:registry.steps.filter(([id])=>id!==stage)};
     assert.equal(registeredGrade3Step(family,withoutBinding),undefined,code);
   }
+});
+
+test('practice opens the measured topic and falls back rather than borrowing another topic',()=>{
+  const synced={
+    A:'area-measure/3', B:'strategy/6', R:'percentage-ratio/3',
+    G3FSUM:'fraction-add-sub/1', G3B2SORO:'soroban-g3/1',
+    G3B2BOX:'unknown-equation/2', G3B2REM:'division-remainder/5',
+    G3B3TAPE:'unknown-equation/4',
+  };
+  for(const [code,stage] of Object.entries(synced)){
+    const family=release.families.find(f=>f.code===code);
+    const selected=resolvedPracticeStep(family,registry);
+    assert.equal(selected?.[0],stage,code);
+    assert.ok(selected.slice(2).includes(family.topic),code);
+    assert.equal(resolvedPracticeStep(family,{steps:[[stage,'other skill','unrelated']]}),undefined,code);
+  }
+  assert.equal(resolvedPracticeStep(release.families.find(f=>f.code==='G3B3EXPR'),registry),undefined);
 });
 
 test('adding the batches preserves a saved pre-release question and the 12-item limit',()=>{
