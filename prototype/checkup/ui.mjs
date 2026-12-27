@@ -110,9 +110,13 @@ function scope(){
   grades.addEventListener('change',updateScope);
   updateScope();
   const persist=check('このブラウザーに続きと結果を保存する',saved,flag=>{
-    if(!flag&&saved){saved=false;s=create();draft={item:null,format:null,values:{},guess:false};storageNote.textContent='この回は画面内だけに記録します。前に保存した結果は残ります。';}
+    if(!flag&&saved){saved=false;s=create();draft={item:null,format:null,values:{},guess:false};storageNote.textContent='一時利用を始めました。前の人の保存記録はそのままです。再読込するとこの回を終了します。';}
     else if(flag&&!saved){saved=true;storageNote.textContent='';s=read();render();document.querySelector('#screen-title').focus();}
   });
+  const storageGuide=el('p','保存して続けると、範囲を変えても前の回答を引き継ぎます。別の人が使うときは、始める前に毎回チェックを外してください。一時利用は再読込で終了します。別の練習アプリは別の保存です。','note');
+  storageGuide.id='checkup-storage-guide';
+  persist.querySelector('input').setAttribute('aria-describedby',storageGuide.id);
+  body.append(persist,storageGuide);
   body.append(actionRow(grades,button('この範囲で始める',()=>dispatch('start',{grade:+grades.value}),true)));
   body.append(scopeNote);
   const details=el('details',undefined,'scope-topics');details.append(el('summary','気になる内容から始める'));
@@ -135,7 +139,7 @@ function scope(){
   });
   menu.append(...[...groups].sort(([a],[b])=>a-b).map(([,group])=>group));
   foundation.append(menuLabel,actionRow(menu,button('この内容を始める',()=>dispatch('start',{code:menu.value}))));
-  const help=el('details');help.append(el('summary','使い方と記録について'),el('p','答えを入力して記録します。迷った問題は保留にでき、人や道具の助けを借りた答えも分けて記録できます。休むと続きから再開できます。'),el('p','確認のまとめでは、その内容についてこのブラウザーに残っている回答も見られます。練習の後、別の問題で確かめられます。'));
+  const help=el('details');help.append(el('summary','使い方と記録について'),el('p','答えを入力して記録します。迷った問題は保留にでき、人や道具の助けを借りた答えも分けて記録できます。休むと続きから再開できます。'),el('p','練習の後、別の問題で確かめられます。'));
   const across=el('details',undefined,'scope-across');
   const acrossFamilies=bank.families.filter(f=>f.grade===null);
   across.append(el('summary','学年を選ばず、数と式を確かめる'),
@@ -150,7 +154,7 @@ function scope(){
     showGrade=flag;
     familyButtons.forEach((b,i)=>{b.textContent=title(original[i]);});
     foundationOptions.forEach(({option,f})=>{option.textContent=title(f);});
-  }),persist,help);
+  }),help);
   frame('どこまで確かめますか',body);
 }
 function fields(form,q) {
@@ -244,7 +248,10 @@ function summary(){
   const table=bank.families.map(f=>({f,o:observation(bank,s,f.code,Date.now())})).filter(x=>s.scope.includes(x.f.code)||x.f.items.some(q=>s.seen.includes(q.id)));
   const hasResponse=o=>o.attempts||o.supportAttempts||o.held.length;
   const ranked=table.sort((a,b)=>b.o.disagreement-a.o.disagreement||Number(a.o.status==='independent')-Number(b.o.status==='independent'));
-  body.append(el('p','この試作の回答を表示します。正答や答えの違いだけでは、理解の範囲や理由までは分かりません。'));
+  const recordScope=saved ? 'このブラウザーに保存した前の回答も含みます。' :
+    '一時利用中の回答です。再読込するとこの回を終了します。';
+  body.append(el('p',recordScope+' 別の練習アプリは別の保存です。','note'));
+  body.append(el('p','正答や答えの違いだけでは、理解の範囲や理由までは分かりません。'));
   const covered=ranked.filter(({o})=>hasResponse(o)).length;
   const untouched=ranked.filter(({o})=>o.status==='unseen'&&!hasResponse(o)).length;
   if(ranked.length)body.append(el('p','表示対象 '+ranked.length+'項目・回答や保留あり '+covered+'項目','note'));
