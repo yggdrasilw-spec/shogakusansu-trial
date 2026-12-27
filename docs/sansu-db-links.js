@@ -5,6 +5,8 @@ const SansuDbLinks = (() => {
   const appBase = "https://yggdrasilw-spec.github.io/sansu-hitotsuzutsu/";
   const dbBase = "https://yggdrasilw-spec.github.io/shogakusansu-trial/";
   const units = {
+    "compare-conditions": "条件を そろえて 結論を 見直す",
+    "concept-bridges": "式の 理由と 答えの たしかめ",
     "fraction-meaning": "分数とは",
     "fraction-add-sub": "分数のたし算・ひき算（帯分数など）",
     "record-context": "記録を 分けて、表と 棒で くらべる",
@@ -324,6 +326,7 @@ const SansuDbLinks = (() => {
     ["rectangle/3","同じ 長さの 辺を さがす","tb-g2-rect-square-righttri"],
     ["rectangle/4","まわりを たどって はかる","tb-g2-rect-square-righttri"],
     ["rectangle/5","じぶんで たしかめよう","tb-g2-rect-square-righttri"],
+    ["rectangle/6","方眼に 辺を かく","tb-g2-rect-square-righttri"],
     ["box/1","面に しるしを つける","tb-g2-box-shape"],
     ["box/2","辺を 1本ずつ たどる","tb-g2-box-shape"],
     ["box/3","ちょう点を ひとつずつ おす","tb-g2-box-shape"],
@@ -476,7 +479,7 @@ const SansuDbLinks = (() => {
     ["parallel-shapes/9","自分で 垂直・平行と 四角形を たしかめる","tb-g4-parallel-perp","tb-g4-quadrilaterals"],
     ["area-measure/1","1 cm²の 正方形で 面積を はかる","tb-me4-area-unit"],
     ["area-measure/2","三角形を 合わせて 正方形の 数で はかる","tb-me4-area-unit"],
-    ["area-measure/3","長方形の マスを 列ごとに 数える","s4-area"],
+    ["area-measure/3","長方形の マスを 列ごとに 数える","s4-area","tb-x4-formula"],
     ["area-measure/4","正方形の 1辺から 面積を もとめる","s4-area"],
     ["area-measure/5","面積から 長方形の 1辺を もとめる","s4-area"],
     ["area-measure/6","L字を 長方形に 分ける 線を 引く","s4-area"],
@@ -651,7 +654,7 @@ const SansuDbLinks = (() => {
     ["calculation-rules/3","たす・ひくが ならぶ 式を 左から 進める","s4-order"],
     ["calculation-rules/4","かける・わるが ならぶ 式を 左から 進める","s4-order"],
     ["calculation-rules/5","4つの 数の 式を 一手ずつ 短く する","s4-order"],
-    ["calculation-rules/6","一箱分を かっこに 入れて 場面を 式に する","s4-order"],
+    ["calculation-rules/6","一箱分を かっこに 入れて 場面を 式に する","s4-order","tb-x-all-model"],
     ["calculation-rules/7","たす 順を 入れかえて 100を 作る","tb-o4-four-properties"],
     ["calculation-rules/8","小数の まとまりで 10を 作る","tb-o4-four-properties"],
     ["calculation-rules/9","かける 順を 工夫して 100を 作る","tb-o4-four-properties"],
@@ -729,7 +732,7 @@ const SansuDbLinks = (() => {
     ["fraction-three/5","分母が 同じ 分数を くらべる","tb-f3-frac-comparable","c-unit"],
     ["fraction-three/6","自分で たしかめよう","c-unit","tb-f3-frac-meaning","tb-f3-frac-comparable"],
     ["change-patterns/1","長方形を 動かして、たてと 横を 表に する","tb-m-corresponding-pairs","tb-r4-covary"],
-    ["change-patterns/2","長方形の 横が どのように へるか","tb-r4-covary","tb-r4-change-feature"],
+    ["change-patterns/2","長方形の 横が どのように へるか","tb-r4-covary","tb-r4-change-feature","tb-m-covariation"],
     ["change-patterns/3","三角形を つないで、外まわりを 表に する","tb-m-corresponding-pairs","tb-r4-covary"],
     ["change-patterns/4","正方形を つなぐ とき、外の 辺と 内の 辺を 分ける","tb-r4-covary","tb-r4-change-feature"],
     ["change-patterns/5","階だんを 1だん ふやした ときの 長さ","tb-r4-covary","tb-r4-change-feature"],
@@ -970,6 +973,12 @@ const SansuDbLinks = (() => {
     ["fraction-add-sub/7","1を 小片に くずして ひく","tb-f4-frac-mixed","c-unit"],
     ["fraction-add-sub/8","整数を 小片に くずして 分数を ひく","tb-f4-frac-mixed","c-unit"],
     ["fraction-add-sub/9","テープの 場面で、式と 答えを 自分で 決める","tb-f4-frac-mixed"],
+    ["concept-bridges/1","長方形を 変えても 使える 面積の 式","tb-x4-formula-generalize","tb-x-all-communicate"],
+    ["concept-bridges/2","○と △を 使って 数の 関係を 式にする","tb-x4-symbol-expression"],
+    ["concept-bridges/3","見積もりと かけ算で わり算の 答えを たしかめる","tb-m-reasonableness","tb-x-all-reflect"],
+    ["compare-conditions/1","記録から 同じ条件のものを えらぶ","tb-d6-stat-choice","tb-d6-critical"],
+    ["compare-conditions/2","条件を そろえ、発表を 見直す","tb-d6-stat-choice","tb-d6-critical"],
+    ["compare-conditions/3","別の記録で 根拠と 結論を たしかめる","tb-d6-stat-choice","tb-d6-critical"],
   ];
 
   const reviewSixEntry = ["review-six/1", "6年生の まとめ",
