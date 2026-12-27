@@ -169,14 +169,20 @@ function fields(form,q) {
     }));
     options.append(row);form.append(options);return;
   }
-  const out=el('div',undefined,'fields');
+  const fraction=draft.format==='fraction';
+  const suffix=fraction ? null : responseUnit(q);
+  const out=fraction ? el('fieldset',undefined,'fields fraction-answer') : el('div',undefined,'fields');
+  if(fraction)out.append(el('legend','答え'));
   const add=(id,text)=>{
     const label=el('label',text),input=el('input');
     input.id=id;input.type='text';input.inputMode=draft.format==='decimal'?'decimal':'numeric';input.autocomplete='off';input.maxLength=24;
     input.value=draft.values[id]||'';
     input.oninput=()=>{draft.values[id]=input.value;keepDraft();};
-    const suffix=id==='value'&&draft.format!=='fraction' ? responseUnit(q) : null;
-    if(suffix){
+    if(fraction){
+      label.htmlFor=id;
+      label.className='fraction-field-name';
+      out.append(label,input);
+    }else if(suffix){
       const row=el('span',undefined,'unit-field');
       const unit=el('span',suffix,'answer-unit');
       unit.id='answer-unit';input.setAttribute('aria-describedby',unit.id);
@@ -187,8 +193,13 @@ function fields(form,q) {
       label.append(input);out.append(label);
     }
   };
-  if(draft.format==='fraction'){add('numerator','分子');add('denominator','分母');}
-  else add('value',responseUnit(q)?'答え（数だけ）':/[％%]/.test(q.prompt)&&q.oracle!=='ratio'?'答え（％の前の数）':'答え');
+  if(fraction){
+    add('numerator','分子');
+    const bar=el('span',undefined,'fraction-answer-bar');
+    bar.setAttribute('aria-hidden','true');
+    out.append(bar);
+    add('denominator','分母');
+  }else add('value',suffix?'答え（数だけ）':/[％%]/.test(q.prompt)&&q.oracle!=='ratio'?'答え（％の前の数）':'答え');
   form.append(out);
 }
 function clockFace([hour,minute]){
