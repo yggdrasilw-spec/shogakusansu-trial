@@ -5,7 +5,7 @@ s2-capacity-dl	me2-capacity-units		me2-capacity	未対応	—
 s2-capacity-ml	me2-capacity-units		me2-capacity	未対応	—
 s2-capacity-sub	me2-capacity	s2-capacity-dl	me1-arbitrary-unit,me1-capacity-compare	未対応	—
 s2-four-digit	n2-four-digit	s2-place	n1-three-digit-simple	さんすうひとつずつ:place4/3	千・百・十・一の欄を作り、ない位にも０を書こう。
-s2-kuku	o2-kuku		o2-mul-meaning	未対応	—
+s2-kuku	o2-kuku		o2-mul-meaning	さんすうひとつずつ:kuku/5	何の段か見て、一つ分ずつ増やそう。前の答えに一つ分を足すと次の答えだよ。
 s2-length	me2-length-cm-mm-m	s1-tens	me2-length-unit	未対応	—
 s2-place	n2-placevalue	s1-tens	n1-three-digit-simple	算数ステップ:個別見本	百・十・一の３つの欄に数字を置こう。百の右となりが十だよ。
 s2-sub-column	o2-addsub-column	as-sub-transfer,s1-tens	o1-addsub-2digit-simple	さんすうひとつずつ:strategy/4	一の位が足りないときは、十の束を一つほどいてから引こう。
@@ -16,9 +16,9 @@ tb-g2-box-shape	g2-box-shape			未対応	—
 tb-g2-elements	g2-elements		g2-tri-quad	未対応	—
 tb-g2-rect-square-righttri	g2-rect-square-righttri		g2-elements,g2-tri-quad	未対応	—
 tb-g2-tri-quad	g2-tri-quad			未対応	—
-tb-m-equalgroups	m-equalgroups			未対応	—
+tb-m-equalgroups	m-equalgroups			算数ステップ:個別見本	一つの袋にある数がどれも同じか見よう。同じなら一袋分を袋の数だけ足そう。
 tb-m-iteration	m-iteration			未対応	—
-tb-m-unitize	m-unitize			未対応	—
+tb-m-unitize	m-unitize			算数ステップ:個別見本	束を一つ開いた中身と、束そのものの個数を分けて数えよう。
 tb-me2-estimate-unit	me2-estimate-unit			未対応	—
 tb-me2-length-unit	me2-length-unit		me1-arbitrary-unit	未対応	—
 tb-n2-add-estimate	n2-add-estimate			算数ステップ:個別見本	二つの数をそれぞれ近い十に直して、その十どうしを足そう。
@@ -30,12 +30,12 @@ tb-o2-add-assoc	o2-add-assoc			さんすうひとつずつ:strategy/7	かっこ�
 tb-o2-add-exchange	o2-add-exchange			算数ステップ:個別見本	二つのまとまりを丸ごと入れ替えよう。中の数を増やしたり取ったりしないよ。
 tb-o2-addsub-3simple	o2-addsub-3simple		o2-addsub-column	算数ステップ:個別見本	百の束が何こあるか見よう。同じ大きさの束どうしを足したり引いたりしよう。
 tb-o2-addsub-properties	o2-addsub-properties		o1-addsub-expression	算数ステップ:個別見本	足した数をもう一度見よう。合計から、その分だけ取りのぞこう。
-tb-o2-mul-exchange	o2-mul-exchange			未対応	—
-tb-o2-mul-expression	o2-mul-expression		o2-mul-meaning	未対応	—
-tb-o2-mul-meaning	o2-mul-meaning			未対応	—
-tb-o2-mul-properties	o2-mul-properties		o2-mul-expression	未対応	—
-tb-o2-tens-mul	o2-tens-mul		o2-kuku	未対応	—
-tb-r2-product-view	r2-product-view			未対応	—
-tb-x2-mul-expression-read	x2-mul-expression-read			未対応	—
-tb-x2-parens-box	x2-parens-box			未対応	—
-tb-x2-word-op-choice	x2-word-op-choice			未対応	—
+tb-o2-mul-exchange	o2-mul-exchange			さんすうひとつずつ:multiply/4	点を並べて、横一列と縦一列を別々に囲もう。囲む向きが変わっても点は動かさないよ。
+tb-o2-mul-expression	o2-mul-expression		o2-mul-meaning	さんすうひとつずつ:kuku/1	「ずつ」の数を×の左、皿の数を×の右に置こう。
+tb-o2-mul-meaning	o2-mul-meaning			さんすうひとつずつ:kuku/1	袋を一つ選んで何こ入っているか数えよう。その袋がいくつあるか、次に数えよう。
+tb-o2-mul-properties	o2-mul-properties		o2-mul-expression	さんすうひとつずつ:kuku/2	増えた皿だけを囲もう。その皿にのっている分が増えた数だよ。
+tb-o2-tens-mul	o2-tens-mul		o2-kuku	さんすうひとつずつ:multiply/8	何十を十の束に直そう。一組の束を数え、組の数だけ集めよう。
+tb-r2-product-view	r2-product-view			算数ステップ:個別見本	九九の表で同じ段のまま、右となりへ一つ進もう。増えた数を二つの積でくらべよう。
+tb-x2-mul-expression-read	x2-mul-expression-read			算数ステップ:個別見本	×の左を「一つに何こ」、右を「何組」に言いかえよう。
+tb-x2-parens-box	x2-parens-box			算数ステップ:個別見本	かっこの中から足して、一つの数にしよう。□は全体までに足りない分だよ。
+tb-x2-word-op-choice	x2-word-op-choice			算数ステップ:個別見本	袋ごとに同じ数が入っているか確かめよう。同じなら「一袋分×袋の数」の式をさがそう。
