@@ -1,0 +1,60 @@
+topic_id	concept_id	trial_prerequisites	db_hard_prerequisites	practice_resource	first_hint
+b-basic	o3-div-basic	b-inverse	o2-kuku,o3-div-meaning	さんすうひとつずつ:division/8	わる数の段で、全部の数になるかけ算を探そう。
+b-ceiling	o3-div-rem	b-quotient,b-remainder	o3-div-basic	さんすうひとつずつ:division-remainder/5	いっぱいになった車を数えたあと、残った人も乗る車が必要か確かめよう。
+b-group	o3-div-meaning	b-basic		さんすうひとつずつ:division/4	一袋分の個数を先に決めよう。同じ個数を入れ終えた袋を数えよう。
+b-inverse	o3-div-relations		o3-div-meaning	さんすうひとつずつ:division/9	かける数の段を読もう。右の数になるときの、かける回数を見つけよう。
+b-one	o3-div-basic		o2-kuku,o3-div-meaning	さんすうひとつずつ:division/7	「一つずつ」のときは、もの一つと入れもの一つが組だよ。
+b-quotient	o3-div-rem	b-basic	o3-div-basic	さんすうひとつずつ:division-remainder/1	決めた数が入った組だけを先に数えよう。残ったばらは商に入れないよ。
+b-remainder	o3-div-rem	b-quotient,as-sub-basic	o3-div-basic	さんすうひとつずつ:division-remainder/3	商×わる数は組に入った分。全部からそれをひいた分を数えよう。
+b-share	o3-div-meaning	b-basic		さんすうひとつずつ:division/1	配る相手を先に並べて、一人ずつに同じ回数だけ配ろう。
+b-zero	o3-div-basic		o2-kuku,o3-div-meaning	さんすうひとつずつ:division/7	はじめの数が０なら、配る物がないよ。配り先の数とは区別しよう。
+c-same	f3-frac-addsub	c-unit,a-basic	f3-unit-frac	未対応	—
+c-unit	f3-unit-frac		f3-frac-meaning	未対応	—
+s3-dec-add	f3-dec-addsub	s3-dec-unit,s2-add-column	f3-dec-meaning	未対応	—
+s3-dec-sub	f3-dec-addsub	s3-dec-unit,s2-sub-column	f3-dec-meaning	未対応	—
+s3-dec-unit	f3-dec-unit			未対応	—
+s3-elapsed	me3-timecalc	s2-time	me2-time-units	未対応	—
+s3-km	me3-length-km		me2-length-cm-mm-m	未対応	—
+s3-large	n3-man	s2-place	n2-four-digit	さんすうひとつずつ:large-number/1	「１万」が何こあるかを先に読もう。一万ずつ束を置こう。
+s3-mul-carry	o3-mul-column	s2-kuku	o2-kuku	さんすうひとつずつ:written-multiply/3	一の積に含まれる十の束だけを、十の位の上へうつそう。
+s3-mul-column	o3-mul-column	s2-kuku,s1-tens	o2-kuku	さんすうひとつずつ:written-multiply/5	位をそろえ、一の位からかけよう。繰り上げた束は次の位に足そう。
+s3-mul-ones-product	o3-mul-column	s2-kuku	o2-kuku	さんすうひとつずつ:written-multiply/2	いまは一の位の数字だけを見よう。一の積と、答え欄に書く数字を区別しよう。
+s3-mul-tens-value	o3-mul-column	s2-kuku	o2-kuku	さんすうひとつずつ:written-multiply/4	十の位の積に、一から繰り上げた束を足そう。
+s3-mul-two	o3-mul-column	s3-mul-column	o2-kuku	さんすうひとつずつ:written-multiply/6	かける数の一の位と十の位で、別々に一行ずつ書こう。
+s3-mul-write	o3-mul-column	s2-kuku	o2-kuku	さんすうひとつずつ:written-multiply/3	一の積を十の束とばらに分け、ばらの数だけを一の位に書こう。
+s3-seconds	me3-second		me2-time-units	未対応	—
+s3-tick-step	me3-instrument			未対応	—
+s3-tick-value	me3-instrument	s3-tick-step		未対応	—
+s3-tick-visual	me3-instrument	s3-tick-step		未対応	—
+s3-times10	n3-times10	s2-place	n3-man	算数ステップ:個別見本	数字を構成する量を10倍すると、それぞれ左の位にうつるよ。
+s3-weight	me3-weight-gkg		me3-weight-measure	未対応	—
+tb-d3-bar	d3-bar			未対応	—
+tb-d3-bar-create	d3-bar-create		d3-bar	未対応	—
+tb-d3-bar-read	d3-bar-read		d3-bar	未対応	—
+tb-d3-bar-scale	d3-bar-scale		d3-bar	未対応	—
+tb-d3-classify-table	d3-classify-table			未対応	—
+tb-f3-dec-frac-tenth	f3-dec-frac-tenth		f3-dec-unit,f3-unit-frac	未対応	—
+tb-f3-dec-meaning	f3-dec-meaning		f3-dec-unit	未対応	—
+tb-f3-frac-comparable	f3-frac-comparable		f3-unit-frac	未対応	—
+tb-f3-frac-meaning	f3-frac-meaning		n1-equal-share	未対応	—
+tb-g3-angle	g3-angle			未対応	—
+tb-g3-circle-elements	g3-circle-elements			未対応	—
+tb-g3-isosceles-equilateral	g3-isosceles-equilateral		g2-tri-quad	未対応	—
+tb-g3-sphere	g3-sphere			未対応	—
+tb-m-inverse-operation	m-inverse-operation			未対応	—
+tb-m-model	m-model			未対応	—
+tb-m-relative	m-relative			未対応	—
+tb-m-represent	m-represent			未対応	—
+tb-me3-length-measure	me3-length-measure		me2-length-unit	未対応	—
+tb-me3-metric-prefix	me3-metric-prefix			未対応	—
+tb-me3-metric-structure	me3-metric-structure			未対応	—
+tb-me3-weight-measure	me3-weight-measure			未対応	—
+tb-n3-hundred-million	n3-hundred-million		n3-man	さんすうひとつずつ:large-number/3	「万」の単位を保ったまま、1000万を何こ足すか見よう。
+tb-o3-addsub-large	o3-addsub-large		o2-addsub-3simple	さんすうひとつずつ:written/3	同じ位どうしを縦にそろえよう。10まいになった位を一つ左へ交換しよう。
+tb-o3-check-strategy	o3-check-strategy			未対応	—
+tb-o3-distributive	o3-distributive		o2-mul-properties	さんすうひとつずつ:multiply/6	かっこの中の二つに同じ数をかけて、できた二つの積を足そう。
+tb-o3-estimate	o3-estimate			算数ステップ:個別見本	計算前に、近い十のまとまりへ直した数を確認しよう。
+tb-o3-soroban	o3-soroban			さんすうひとつずつ:soroban-g3/1	梁に付いた玉だけ読もう。上の玉は５、下の玉は一つで１。
+tb-r3-relative-number	r3-relative-number			未対応	—
+tb-x3-box-expression	x3-box-expression			未対応	—
+tb-x3-diagram-expression	x3-diagram-expression			未対応	—
