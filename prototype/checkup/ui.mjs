@@ -327,8 +327,13 @@ function question(){
   body.append(help);
   if(currentProgress){
     const details=el('details',undefined,'survey-progress');
+    const states=currentProgress.concepts.map(concept=>concept.state);
+    const indirect=states.filter(state=>state==='indirect-consistent').length;
+    const forReview=states.filter(state=>state==='check-again'||state==='mixed').length;
+    const unconfirmed=states.filter(state=>state==='unconfirmed').length;
     details.append(el('summary','ここまでの進み方'),
       el('p','この回：'+currentProgress.answeredThisRound+'問を記録。範囲内で直接確かめた内容 '+currentProgress.direct+'件、直接の確認がまだ '+currentProgress.withoutDirect+'件。','note'),
+      el('p','関連する問題から推定 '+indirect+'件、追加確認の候補 '+forReview+'件、未確認 '+unconfirmed+'件。','note survey-evidence'),
       button('ここまでの結果を見る',()=>dispatch('finish')));
     body.append(details);
   }

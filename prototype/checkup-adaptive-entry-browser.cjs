@@ -5,7 +5,7 @@ const {pathToFileURL}=require('node:url');
 const {execFileSync}=require('node:child_process');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 
-const root=path.resolve(__dirname,'../docs');
+const root=path.resolve(process.env.CHECKUP_PUBLICATION_ROOT||path.join(__dirname,'../docs'));
 const entrance='https://yggdrasilw-spec.github.io/shogakusansu-trial/';
 const prefix=new URL(entrance).pathname;
 const mime={'.html':'text/html','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.svg':'image/svg+xml'};
@@ -20,7 +20,7 @@ async function fixture(context,candidate){
     if(!fs.existsSync(file)||!fs.statSync(file).isFile())return route.fulfill({status:404});
     const type=mime[path.extname(file)]||'application/octet-stream';
     const body=!candidate&&['checkup/engine.mjs','checkup/ui.mjs'].includes(relative)
-      ? execFileSync('git',['show','bdba3cf:docs/'+relative],{cwd:path.dirname(root)})
+      ? execFileSync('git',['show','bdba3cf:docs/'+relative],{cwd:path.resolve(__dirname,'..')})
       : fs.readFileSync(file);
     return route.fulfill({status:200,body,contentType:type+'; charset=utf-8'});
   });
@@ -113,6 +113,8 @@ async function branch(browser,bank,held){
     assert.equal(next.answers[0].result,held?'held':'wrong');
     await page.getByText('ここまでの進み方',{exact:true}).press('Enter');
     await page.getByText(/この回：1問を記録。/).waitFor();
+    await page.locator('.survey-evidence').filter({hasText:'追加確認の候補 '+(held?0:1)+'件'}).waitFor();
+    await page.locator('.survey-evidence').filter({hasText:/未確認 [1-9]/}).waitFor();
     await button('ここまでの結果を見る').press('Enter');
     const row=page.locator('[data-family="'+first.focus+'"]');
     await row.getByText(held?'保留':'追加確認の候補',{exact:true}).waitFor();
@@ -151,7 +153,10 @@ async function inference(browser,bank){
     await status('f5-common-denom').getByText('追加確認の候補',{exact:true}).waitFor();
     await related.getByText('観察の根拠を見る',{exact:true}).press('Enter');
     await related.getByText(/確認した問題は全バンクで 20問/).waitFor();
-    console.log('1024px keyboard: two independent contexts, tentative related inference, and explanation');
+    await button('残りの総チェックを続ける').press('Enter');
+    await page.getByText('ここまでの進み方',{exact:true}).press('Enter');
+    await page.locator('.survey-evidence').filter({hasText:/関連する問題から推定 [1-9]/}).waitFor();
+    console.log('1024px keyboard: two independent contexts, tentative related inference, progress, and explanation');
   }finally{await context.close();}
 }
 (async()=>{
