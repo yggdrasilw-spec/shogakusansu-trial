@@ -1,0 +1,62 @@
+topic_id	concept_id	trial_prerequisites	db_hard_prerequisites	practice_resource	first_hint
+c-add	f5-frac-addsub-diffden	c-same,c-common	f3-frac-addsub,f5-common-denom	未対応	—
+c-common	f5-common-denom	c-equivalent	f5-frac-equivalence-order	未対応	—
+c-equivalent	f5-frac-equivalence-order	c-unit,b-inverse	f4-equivalent-frac	未対応	—
+c-mixed-add	f5-frac-addsub-diffden	c-add	f3-frac-addsub,f5-common-denom	未対応	—
+c-mixed-sub	f5-frac-addsub-diffden	c-sub	f3-frac-addsub,f5-common-denom	未対応	—
+c-order	f5-frac-equivalence-order	c-unit,c-common	f4-equivalent-frac	未対応	—
+c-reduce	f5-reduce	c-equivalent,b-basic	f5-frac-equivalence-order	未対応	—
+c-sub	f5-frac-addsub-diffden	c-common,as-sub-basic	f3-frac-addsub,f5-common-denom	未対応	—
+s5-average	d5-average	b-basic		さんすうひとつずつ:average/1	一番多いところから少ないところへ動かし、全部を同じ個数にしよう。
+s5-base	r5-ratio-meaning	s5-part,s5-dec-div	r4-base-comparison,r4-simple-ratio	さんすうひとつずつ:percentage-ratio/6	比べる量が帯のどこに来るか置いてから、帯全体を求めよう。
+s5-dec-div	f5-dec-div	s4-dec-div	f5-dec-div-meaning,o4-div-column	未対応	—
+s5-dec-mul	f5-dec-mul	s4-dec-mul	f5-dec-mul-meaning,o3-mul-column	未対応	—
+s5-divisor	i5-divisor	b-remainder		未対応	—
+s5-gcd	i5-gcd	b-basic	i5-divisor	未対応	—
+s5-lcm	i5-lcm	s2-kuku	i5-multiple	未対応	—
+s5-multiple	i5-multiple	s2-kuku		未対応	—
+s5-parity	i5-even-odd			未対応	—
+s5-part	r5-ratio-meaning	s5-percent,s4-dec-mul	r4-base-comparison,r4-simple-ratio	さんすうひとつずつ:percentage-ratio/5	もとの量を帯全体に置き、求める割合までの部分を取り出そう。
+s5-percent	r5-percent		r5-ratio-meaning	さんすうひとつずつ:percentage-ratio/4	％の数字を、全体を100としたときの個数として分数に置こう。
+s5-scale-tenth	n5-scale10	s3-dec-unit	n3-times10	未対応	—
+s5-speed	r5-speed	s5-unit	r5-per-unit	さんすうひとつずつ:unit-speed/6	道のりと時間を横に並べ、時間を１にしたときの道のりを読もう。
+s5-tri-angle	g5-angle-sum-tri	s4-angle		未対応	—
+s5-triangle	me5-area-polygons	s4-area	me4-area-rect	未対応	—
+s5-unit	r5-per-unit	b-basic	r5-unitize-per1	さんすうひとつずつ:unit-speed/2	全体の人数と面積を並べ、面積が１になる倍率で人数も変えよう。
+s5-volume	me5-volume-box	s4-area	me5-volume-unit	未対応	—
+tb-d5-pie-band	d5-pie-band			さんすうひとつずつ:part-graphs/1	帯全部が何人かを見つけ、色の部分を全体の何倍として取り出そう。
+tb-d5-pie-band-create	d5-pie-band-create		d5-pie-band	さんすうひとつずつ:part-graphs/2	人数を「全体で割った割合」にして、帯のどこで色を切り替えるか決めよう。
+tb-d5-pie-band-read	d5-pie-band-read		d5-pie-band	さんすうひとつずつ:part-graphs/3	色が切り替わる場所を見つけ、真下の目盛りまで線をたどろう。
+tb-d5-stat-analyze	d5-stat-analyze			算数ステップ:個別見本	知りたいのが時間の変化、全体での割合、量の大小のどれかを先に言葉にしよう。
+tb-d5-stat-conclude	d5-stat-conclude			算数ステップ:個別見本	「調べた範囲」と「言える結論」を同じ文に入れよう。
+tb-d5-stat-cycle	d5-stat-cycle			算数ステップ:個別見本	何を知りたいかを決め、調べ方・記録・見せ方・答えの順にたどろう。
+tb-d5-stat-plan	d5-stat-plan			未対応	—
+tb-d5-stat-problem	d5-stat-problem			未対応	—
+tb-f5-dec-div-meaning	f5-dec-div-meaning		f4-dec-times	未対応	—
+tb-f5-dec-mul-meaning	f5-dec-mul-meaning		f4-dec-times	未対応	—
+tb-f5-div-as-frac	f5-div-as-frac		f3-frac-meaning,o3-div-meaning	未対応	—
+tb-f5-frac-meaning-integrate	f5-frac-meaning-integrate		f3-frac-meaning,f5-div-as-frac	未対応	—
+tb-f5-frac-number-rel	f5-frac-number-rel		f3-dec-meaning,f3-frac-meaning	未対応	—
+tb-f5-frac-order-diffden	f5-frac-order-diffden		f5-frac-equivalence-order	未対応	—
+tb-f5-frac-to-dec	f5-frac-to-dec		f5-div-as-frac	未対応	—
+tb-g5-angle-sum-quad	g5-angle-sum-quad		g5-angle-sum-tri	未対応	—
+tb-g5-circumference-diameter	g5-circumference-diameter		g5-pi	未対応	—
+tb-g5-congruence	g5-congruence			未対応	—
+tb-g5-pi	g5-pi		g3-circle-elements	未対応	—
+tb-g5-polygons	g5-polygons		g2-tri-quad	未対応	—
+tb-g5-prism-cylinder	g5-prism-cylinder			未対応	—
+tb-g5-prism-net	g5-prism-net			未対応	—
+tb-g5-regular-polygon	g5-regular-polygon		g5-polygons	未対応	—
+tb-m-equivalence	m-equivalence			未対応	—
+tb-m-reference-unit	m-reference-unit			さんすうひとつずつ:decimal-times/1	基準に決めた帯を「１」と書き、その長さが比べる帯にいくつ入るか見よう。
+tb-me5-volume-capacity	me5-volume-capacity		me5-volume-unit	未対応	—
+tb-me5-volume-prop	me5-volume-prop			未対応	—
+tb-me5-volume-unit	me5-volume-unit			未対応	—
+tb-o5-dec-properties	o5-dec-properties			未対応	—
+tb-r5-percent-expression	r5-percent-expression		r5-ratio-meaning	さんすうひとつずつ:g5-wari/2	基準１を100%と書き、もとの小数にも同じ換算をしよう。
+tb-r5-proportional-assumption	r5-proportional-assumption			さんすうひとつずつ:simple-proportion/6	表で二倍のときにもう一方も二倍か、０のとき０かを確かめよう。
+tb-r5-simple-prop	r5-simple-prop		r4-table-expression	さんすうひとつずつ:simple-proportion/3	対応する２つの量を縦にそろえ、一方を何倍したかをもう一方にも使おう。
+tb-r5-speed-three	r5-speed-three		r5-speed	さんすうひとつずつ:unit-speed/7	１時間に進む道のりを一つ分とし、実際の時間の分だけ並べよう。
+tb-r5-unitize-per1	r5-unitize-per1			さんすうひとつずつ:g5-choose-unit/1	比較したい物差しを一つ選び、同じ１あたりにそろえよう。
+tb-x5-expression-read-general	x5-expression-read-general			さんすうひとつずつ:simple-proportion/9	式の「１mの重さ」と「長さ」の場所に、それぞれの数の札を置こう。
+tb-x5-quantity-expression	x5-quantity-expression			さんすうひとつずつ:simple-proportion/8	求める「１m分」が何組分の中に入っているかを見て、式を組み立てよう。

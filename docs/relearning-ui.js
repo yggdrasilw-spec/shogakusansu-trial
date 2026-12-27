@@ -188,6 +188,26 @@ function updateRecommendation(){const g=$('auto-grade').value;const t=state.next
 function renderTopics(){const old=$('topic').value,g=$('grade').value;const groups=new Map();for(const t of state.topics.filter(t=>!g||String(t.grade)===g)){const key=t.grade?'小'+t.grade+'のめやす':'考え方';if(!groups.has(key)){const group=document.createElement('optgroup');group.label=key;groups.set(key,group);}const option=element('option',label(t.id));option.value=t.id;groups.get(key).append(option);}$('topic').replaceChildren(...groups.values());if([...$('topic').options].some(o=>o.value===old))$('topic').value=old;}
 // Short examples use separate objects and numbers from the practice prompt.
 const firstExamples={
+ 's5-average':{cue:'一番多いところから少ないところへ動かし、全部を同じ個数にしよう。',step:'average/1',frames:[["箱A18こ・箱B12こ・箱C15こ","全部で45こ。箱は三つです。"],["AからBへ３こ移す → 15、15、15","移す前後で全体は45このままです。"],["45÷3＝15こ","平均は、同じ合計を三つに等しく配った一つ分です。"]]},
+ 's5-base':{cue:'比べる量が帯のどこに来るか置いてから、帯全体を求めよう。',step:'percentage-ratio/6',frames:[["125m は全体の25%","長さが分かる125mは、全体を四つに分けたうちの一つです。"],["【125】【125】【125】【125】","125mの区間を四つつなぐと、100%の右はしに届きます。"],["125÷0.25＝500m","求めたのは全体。500mの25%が125mに戻るか確かめます。"]]},
+ 's5-part':{cue:'もとの量を帯全体に置き、求める割合までの部分を取り出そう。',step:'percentage-ratio/5',frames:[["全体240枚。求めるのは全体の３割","240枚を書いた帯を10等分します。"],["一つ分24枚。３区間を選ぶ","全体を１としたときの0.3までを見ます。"],["240×0.3＝72枚","比べる量は、帯全体のうち選んだ部分です。"]]},
+ 's5-percent':{cue:'％の数字を、全体を100としたときの個数として分数に置こう。',step:'percentage-ratio/4',frames:[["12.5% → 100のうち12.5","全体を100と見ると、12.5の場所を指します。"],["12.5÷100","100を１に直すので、同じように12.5も100で割ります。"],["12.5%＝0.125","百分率と小数で同じ割合を表します。"]]},
+ 's5-unit':{cue:'全体の人数と面積を並べ、面積が１になる倍率で人数も変えよう。',step:'unit-speed/2',frames:[["２m²に156粒の種","1m²ずつ二つの同じ場所に分けます。"],["面積２→１ ／ 粒数156→78","面積も粒数も２で割ります。"],["１m²あたり78粒","面積を１にしたときの粒数を答えます。"]]},
+ 's5-speed':{cue:'道のりと時間を横に並べ、時間を１にしたときの道のりを読もう。',step:'unit-speed/6',frames:[["２時間で135km、同じ速さで走る","２時間を同じ長さの１時間ずつに分けます。"],["135kmを二つに等しく分ける","時間と道のりをどちらも２で割ると、１時間分になります。"],["135÷2＝67.5km/時","67.5kmは１時間分の道のりです。"]]},
+ 'tb-d5-pie-band':{cue:'帯全部が何人かを見つけ、色の部分を全体の何倍として取り出そう。',step:'part-graphs/1',frames:[["全体250人。色付きは帯の40%","250人が100%です。色が変わる場所を探します。"],["帯を10等分すると、25人の区間が４つ","色をつけた四つの区間を数えます。"],["250×0.4＝100人","40%は割合、100人は色の部分の人数です。"]]},
+ 'tb-d5-pie-band-create':{cue:'人数を「全体で割った割合」にして、帯のどこで色を切り替えるか決めよう。',step:'part-graphs/2',frames:[["全体20人のうち７人が図書係","帯を横20等分したと考えます。"],["左から７区間をぬる","全体20区間のうち、色付きが７区間です。"],["7/20、つまり35%のところで区切る","残りの13人は同じ帯の左から35%より右です。"]]},
+ 'tb-d5-pie-band-read':{cue:'色が切り替わる場所を見つけ、真下の目盛りまで線をたどろう。',step:'part-graphs/3',frames:[["帯全体を100%にする","左は０%、右は100%です。"],["0% ├── 色つき ──┼── 残り ──┤ 100%","色の右はしは60%と70%のちょうど真ん中です。"],["色つきは65%","左の０から65%まで塗られています。"]]},
+ 'tb-m-reference-unit':{cue:'基準に決めた帯を「１」と書き、その長さが比べる帯にいくつ入るか見よう。',step:'decimal-times/1',frames:[["３mの帯を１と決める","長さは３mでも、割合の基準に置く数字は１です。"],["21mを３mずつ区切る","同じ長さの帯が七つ入ります。"],["21÷3＝7倍","長さの単位mと、基準の何倍かを区別します。"]]},
+ 'tb-r5-percent-expression':{cue:'基準１を100%と書き、もとの小数にも同じ換算をしよう。',step:'g5-wari/2',frames:[["割合1.275","１のまとまりが一つと、0.275があります。"],["１は100%、0.275は27.5%","それぞれ100をかけて％の数に直します。"],["1.275＝127.5%","基準１より大きい割合は100%をこえます。"]]},
+ 'tb-r5-proportional-assumption':{cue:'表で二倍のときにもう一方も二倍か、０のとき０かを確かめよう。',step:'simple-proportion/6',frames:[["工房でカードを印刷。１枚30円と準備料70円","枚数と全部の代金を表の二段に書きます。"],["１枚100円、２枚130円 ／ ０枚でも申し込めば70円","代金に毎回同じ70円が一度だけ入ります。"],["枚数が２倍でも代金は２倍にならない","１枚分の30円と最初の70円を分けて見ます。"]]},
+ 'tb-r5-simple-prop':{cue:'対応する２つの量を縦にそろえ、一方を何倍したかをもう一方にも使おう。',step:'simple-proportion/3',frames:[["３mの布が66g。同じ布を12m使う","布の長さと重さが比例する場面です。"],["３mから12mは４倍 ／ 66gも４倍","長さと重さを同じ数倍にします。"],["66×4＝264g","元の布と同じ種類・厚さなので、この計算ができます。"]]},
+ 'tb-r5-speed-three':{cue:'１時間に進む道のりを一つ分とし、実際の時間の分だけ並べよう。',step:'unit-speed/7',frames:[["時速24kmで３時間こぐ","一つの１時間区間は24kmです。"],["【24km】【24km】【24km】","同じ区間を３本つなぎます。"],["24×3＝72km","１時間あたりの道のりに時間の数をかけました。"]]},
+ 'tb-r5-unitize-per1':{cue:'比較したい物差しを一つ選び、同じ１あたりにそろえよう。',step:'g5-choose-unit/1',frames:[["長さ４mで52gのひも。１m分を知りたい","長さ４mを同じ１mの四区間に切り分けます。"],["52gを四つに等しく分ける","各区間の重さは同じです。"],["52÷4＝13g/m","重さを１gにそろえると別の量になるので、今回は長さを１にします。"]]},
+ 'tb-x5-expression-read-general':{cue:'式の「１mの重さ」と「長さ」の場所に、それぞれの数の札を置こう。',step:'simple-proportion/9',frames:[["重さ＝１mの重さ×長さ ／ １m分は11g、長さ７m","11は重さの札、７は長さの札です。"],["重さ＝【11g/m】×【7m】","何個分なのかを見る場所は右の７です。"],["11×7＝77g","求めた量は重さなのでgで答えます。"]]},
+ 'tb-x5-quantity-expression':{cue:'求める「１m分」が何組分の中に入っているかを見て、式を組み立てよう。',step:'simple-proportion/8',frames:[["８mのテープが56g","１m区間が八つ。各区間の重さを□gと置きます。"],["□×8＝56","１m分を八つ合わせると56gになる図です。"],["□＝56÷8＝7g","何が分からないかで、かけ算の式をわり算に戻します。"]]},
+ 'tb-d5-stat-analyze':{cue:'知りたいのが時間の変化、全体での割合、量の大小のどれかを先に言葉にしよう。',frames:[["3店舗の売れた冊数：21冊、14冊、32冊","同じ日の店舗どうしで冊数の大小を比べたい場面です。"],["店の名前を下に置き、上に冊数の棒を立てる","同じ高さの目盛りを使えば、店どうしを比べられます。"],["この問いには棒グラフが合う","気温のように時刻を順に追うなら折れ線が合うことがあります。"]]},
+ 'tb-d5-stat-conclude':{cue:'「調べた範囲」と「言える結論」を同じ文に入れよう。',frames:[["水曜に公園の入口で、自転車と徒歩を数えた","水曜の16〜17時、その入口だけを調べたと記録します。"],["自転車９人、徒歩14人","この１時間に、この入口で観察した人数の比較です。"],["その時間と場所では徒歩が多かった","曜日や場所を変えた場合には、別の記録が必要です。"]]},
+ 'tb-d5-stat-cycle':{cue:'何を知りたいかを決め、調べ方・記録・見せ方・答えの順にたどろう。',frames:[["校庭の水たまりは何時ごろ小さくなる？","先に知りたいことを決めます。"],["同じ水たまりを１時間ごとに測ると計画し、記録する","場所と測り方をそろえてからデータを集めます。"],["時刻順に並べ、どこで小さくなったか説明する","結論まで、計画と実際の記録をつなぎます。"]]},
  'tb-m-corresponding-pairs':{cue:'表の同じ列にそろった本数と代金を組にし、一本の列を作ろう。',step:'change-patterns/1',frames:[["３本　→　36円","本数３本と代金36円は、同じ買い物の組です。"],["36円を３本分に等しく分ける","代金の段だけを３で割るのと同時に、本数も３から１に変えます。"],["１本　→　12円","対応する二つの値は同じ列に書きます。"]]},
  'tb-m-covariation':{cue:'一本の値段はそのまま。本数の「あと何本」が代金に何個分加わるか見よう。',step:'change-patterns/2',frames:[["１本13円の色えんぴつを２本 → ５本","最初と後の本数の間に３本増えます。"],["追加の代金：【13】【13】【13】","前からあった２本分は、そのままです。"],["増えたのは３本分、39円","５本分の合計65円とは区別します。"]]},
  'tb-m-reasonableness':{cue:'答えと同じ桁くらいになるか、丸い数でざっと計算して確かめよう。',step:'concept-bridges/3',frames:[["398＋296の答えが694と出た","398は400の近く、296は300の近くです。"],["400＋300＝700","細かい差を丸めて、全体のおおよその大きさを出します。"],["694は700に近い","6900なら桁が違うので、位のそろえ方から見直します。"]]},
@@ -415,6 +435,22 @@ function firstExampleScenes(topic,nums){
  const areas=nums[0]*nums[1]===77?9:7;
  const known=(nums.includes(81)||nums.includes(99))?42:81;
  const scenes={
+  's5-average':[{kind:'average-boxes',counts:[18,12,15]},{kind:'average-boxes',counts:[15,15,15],transfer:true},{kind:'average-boxes',counts:[15,15,15]}],
+  's5-base':[null,{kind:'percent',percent:25,phase:1},table([['割合','25%','100%'],['長さ','125m','500m']])],
+  's5-part':[{kind:'percent',percent:0},{kind:'percent',percent:30,phase:1},table([['割合','30%','100%'],['枚数',72,240]])],
+  's5-percent':[null,{kind:'percent',percent:12.5},table([['百分率','100%','12.5%'],['小数',1,0.125]])],
+  's5-unit':[table([['面積','2m²','1m²'],['種の数',156,'？']]),table([['面積','2m²','1m²'],['種の数',156,78]])],
+  's5-speed':[table([['時間','２時間','１時間'],['道のり','135km','？']]),table([['時間','２時間','１時間'],['道のり','135km','67.5km']])],
+  'tb-d5-pie-band':[{kind:'percent',percent:40},{kind:'percent',percent:40,phase:1}],
+  'tb-d5-pie-band-create':[null,{kind:'percent',percent:35},{kind:'percent',percent:35,phase:1}],
+  'tb-d5-pie-band-read':[{kind:'percent',percent:65},{kind:'percent',percent:65},{kind:'percent',percent:65,phase:1}],
+  'tb-m-reference-unit':[null,{kind:'ratio',a:1,b:7,phase:1}],
+  'tb-r5-percent-expression':[table([['小数',1,0.275,1.275],['百分率','100%','？','？']]),table([['小数',1,0.275,1.275],['百分率','100%','27.5%','127.5%']])],
+  'tb-r5-proportional-assumption':[null,table([['枚数',0,1,2],['代金（円）',70,100,130]])],
+  'tb-r5-simple-prop':[table([['長さ','3m','12m'],['重さ','66g','？']]),table([['長さ','3m','12m'],['重さ','66g','264g']])],
+  'tb-r5-unitize-per1':[null,table([['長さ','4m','1m'],['重さ','52g','13g']])],
+  'tb-x5-quantity-expression':[null,table([['長さ','1m','8m'],['重さ','□g','56g']])],
+  'tb-d5-stat-analyze':[null,{kind:'bar',values:[21,14,32],step:5}],
   'tb-n4-round-meaning':[null,{kind:'numberline',start:120,end:140,target:130,phase:1}],
   'tb-m-corresponding-pairs':[table([['本数','３本'],['代金','36円']]),table([['本数','３本','１本'],['代金','36円','？']])],
   'tb-m-covariation':[table([['本数','２本','５本'],['代金','26円','65円']]),{kind:'groups',a:13,b:3,unit:'円',phase:1}],
@@ -723,6 +759,29 @@ function showGroupingPractice(host,topic,grouping){
  toggle.focus();
 }
 
+function drawAverageBoxes(scene,host){
+ const ns='http://www.w3.org/2000/svg';
+ function node(tag,attrs,content){
+  const item=document.createElementNS(ns,tag);
+  for(const [key,value] of Object.entries(attrs))item.setAttribute(key,value);
+  if(content)item.textContent=content;
+  return item;
+ }
+ const label='箱A、B、Cの個数は順に'+scene.counts.join('、')+'。合計は45こ。'+(scene.transfer?'AからBへ３こ移しました。':'');
+ const svg=node('svg',{viewBox:'0 0 390 170',role:'img','aria-label':label});
+ scene.counts.forEach((count,row)=>{
+  const y=28+row*43;
+  svg.append(node('text',{x:10,y:y+5,fill:'#183334','font-size':16},'ABC'[row]));
+  for(let i=0;i<count;i++){
+   const moved=scene.transfer&&row===1&&i>=12;
+   svg.append(node('circle',{cx:34+17*i,cy:y,r:6,fill:moved?'white':'#176659',stroke:moved?'#924602':'#176659','stroke-width':moved?3:1}));
+  }
+  svg.append(node('text',{x:350,y:y+5,fill:'#183334','font-size':17},String(count)));
+ });
+ if(scene.transfer)svg.append(node('text',{x:24,y:152,fill:'#183334','font-size':17},'白い３こを A から B へ'));
+ host.append(svg);
+}
+
 function drawStraightAngle(scene,host){
  const ns='http://www.w3.org/2000/svg';
  function node(tag,attrs,content){
@@ -762,6 +821,7 @@ function showFirstExample(model,topic) {
   if(scene){
    clock.className='visual-board';
    if(scene.kind==='straight-angle')drawStraightAngle(scene,clock);
+   else if(scene.kind==='average-boxes')drawAverageBoxes(scene,clock);
    else drawTextbookScene(scene,clock,topic);
   }
   else if(model.clock)renderVisualTask({prompt:'見本\n図データ：'+JSON.stringify({kind:'clock',hour:model.clock,minute:0})},clock,'tb-me1-clock');
