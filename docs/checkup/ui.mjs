@@ -1,0 +1,314 @@
+import {create,current,nextCheck,observation,transition,version,inGradeScope} from './engine.mjs';
+import {grade3BatchFiles,upperBatchFiles,withPublishedBank,registeredGrade3Step} from './batches.mjs';
+const main=document.querySelector('#checkup'), storageNote=document.querySelector('#storage-note');
+const key='sansu-step:checkup:1', draftKey=key+':draft';
+let bank, pack, saved=true, busy=false, showGrade=false, s, draft={item:null,format:null,values:{},guess:false};
+
+function read() {
+  try {
+    const raw=localStorage.getItem(key);
+    const value=raw ? JSON.parse(raw) : create();
+    if(value.version===version&&Number.isInteger(value.revision)&&
+      ['scope','question','summary','practice','paused'].includes(value.step)&&
+      ['scope','queue','seen','answers','practice'].every(k=>Array.isArray(value[k]))) return value;
+    throw Error('record');
+  } catch {
+    saved=false;
+    storageNote.textContent='保存済みの記録を読み込めません。この回は画面内だけに記録します。';
+    return create();
+  }
+}
+function el(tag,text,cls) {
+  const node=document.createElement(tag);
+  if(text!==undefined) node.textContent=text;
+  if(cls) node.className=cls;
+  return node;
+}
+function link(text,href) {
+  const a=el('a',text,'button');a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a;
+}
+function button(text,fn,primary=false) {
+  const b=el('button',text,primary?'primary':null);b.type='button';b.onclick=fn;return b;
+}
+function report(text) {
+  const node=document.querySelector('#message');if(node)node.textContent=text;
+}
+function keepDraft() {
+  if(!saved)return;
+  try {sessionStorage.setItem(draftKey,JSON.stringify(draft));}catch{}
+}
+function prepareDraft(q) {
+  if(draft.item===q.id)return;
+  draft={item:q.id,format:q.format,values:{},guess:false};
+  if(!saved)return;
+  try {
+    const d=JSON.parse(sessionStorage.getItem(draftKey));
+    if(d?.item===q.id && ['integer','decimal','fraction'].includes(d.format)) draft=d;
+  }catch{}
+}
+async function dispatch(action,args={},after) {
+  if(busy)return;
+  busy=true;
+  try{
+    const apply=()=>{
+      if(saved){
+        const latest=read();
+        if(saved&&latest.revision!==s.revision){s=latest;render();report('別の画面で続きが変わりました。いまの問題を確認してください。');return;}
+      }
+      const next=transition(bank,s,action,{...args,revision:s.revision});
+      if(saved){
+        try{localStorage.setItem(key,JSON.stringify(next));}
+        catch{saved=false;storageNote.textContent='保存できません。この回は画面内だけに記録します。';}
+      }
+      s=next;
+      if(action!=='external'){
+        render();
+        document.querySelector('#screen-title')?.focus();
+      }
+      after?.();
+    };
+    if(saved&&navigator.locks) await navigator.locks.request(key,apply);
+    else apply();
+  } catch(error){
+    const message={invalid_input:current(bank,s)?.choices?'答えを一つ選んでください。':'数を確認してください。分数の下の数は1以上です。',exhausted:'この試作でまだ出していない問題がありません。',not_due:'前の確認から2日あけて、もう一度見られます。'};
+    report(message[error.message]||'選んだ操作を続けられません。いまの画面をご確認ください。');
+  }finally{busy=false;}
+}
+const family=code=>bank.families.find(f=>f.code===code);
+const gradeLabel=f=>showGrade&&Number.isInteger(f.grade)?'（小'+f.grade+'年のめやす）':'';
+const title=f=>f.title+gradeLabel(f);
+const actionRow=(...buttons)=>{
+  const row=el('div',undefined,'actions');row.append(...buttons);return row;
+};
+function check(text,checked,onchange){
+  const label=el('label',undefined,'toggle');
+  const input=el('input');input.type='checkbox';input.checked=checked;input.onchange=()=>onchange(input.checked);
+  label.append(input,el('span',text));return label;
+}
+function frame(heading,content){
+  const card=el('section',undefined,'card');
+  const h=el('h1',heading);h.id='screen-title';h.tabIndex=-1;
+  const message=el('p',undefined,'status');message.id='message';message.setAttribute('role','status');
+  card.append(h,content,message);
+  main.replaceChildren(card);
+}
+function scope(){
+  const body=el('div');
+  body.append(el('p','試作の'+bank.families.length+'項目を確かめられます。1回は最大12問です。追加の問題は必要なときだけ出ます。時間は測りません。'));
+  const grades=el('select');grades.id='grade-scope';grades.setAttribute('aria-label','学年の範囲');
+  for(let n=1;n<=6;n++){const option=el('option',n+'年生まで');option.value=n;grades.append(option);}
+  grades.value='6';
+  const scopeNote=el('p',undefined,'note');
+  scopeNote.setAttribute('role','status');
+  grades.setAttribute('aria-describedby','grade-scope-note');
+  scopeNote.id='grade-scope-note';
+  const updateScope=()=>{
+    const highest=Number(grades.value);
+    const count=bank.families.filter(f=>inGradeScope(f,highest)).length;
+    scopeNote.textContent=count+'項目から出題します。まだ問題のない内容もあります。';
+  };
+  grades.addEventListener('change',updateScope);
+  updateScope();
+  const persist=check('このブラウザーに続きと結果を保存する',saved,flag=>{
+    if(!flag&&saved){saved=false;s=create();draft={item:null,format:null,values:{},guess:false};storageNote.textContent='この回は画面内だけに記録します。前に保存した結果は残ります。';}
+    else if(flag&&!saved){saved=true;storageNote.textContent='';s=read();render();document.querySelector('#screen-title').focus();}
+  });
+  body.append(actionRow(grades,button('この範囲で始める',()=>dispatch('start',{grade:+grades.value}),true)));
+  body.append(scopeNote);
+  const details=el('details',undefined,'scope-topics');details.append(el('summary','気になる内容から始める'));
+  const original=bank.families.filter(f=>!f.models);
+  const familyButtons=original.map(f=>button(title(f),()=>dispatch('start',{code:f.code})));
+  details.append(actionRow(...familyButtons));
+  const foundation=el('details',undefined,'scope-foundations');
+  foundation.append(el('summary','学年のめやすから内容を選ぶ'));
+  const menu=el('select');menu.id='foundation-topic';
+  const menuLabel=el('label','確かめたい内容');menuLabel.htmlFor=menu.id;
+  const groups=new Map();
+  const foundationOptions=bank.families.filter(f=>f.models&&Number.isInteger(f.grade)).map(f=>{
+    if(!groups.has(f.grade)){
+      const group=el('optgroup');group.label=f.grade+'年のめやす';
+      groups.set(f.grade,group);
+    }
+    const option=el('option',title(f));option.value=f.code;
+    groups.get(f.grade).append(option);
+    return {option,f};
+  });
+  menu.append(...[...groups].sort(([a],[b])=>a-b).map(([,group])=>group));
+  foundation.append(menuLabel,actionRow(menu,button('この内容を始める',()=>dispatch('start',{code:menu.value}))));
+  const help=el('details');help.append(el('summary','使い方と記録について'),el('p','答えを入力して記録します。迷った問題は保留にでき、人や道具の助けを借りた答えも分けて記録できます。休むと続きから再開できます。'),el('p','結果には今回の回答だけを表示します。練習の後、別の問題で確かめられます。'));
+  const across=el('details',undefined,'scope-across');
+  const acrossFamilies=bank.families.filter(f=>f.grade===null);
+  across.append(el('summary','学年を選ばず、数と式を確かめる'),
+    actionRow(button('数と式の確認を始める',()=>dispatch('start',{crossGrade:true}),true)));
+  const acrossMenu=el('select');acrossMenu.id='across-topic';
+  const acrossLabel=el('label','一つ選んで確かめる');acrossLabel.htmlFor=acrossMenu.id;
+  for(const f of acrossFamilies){
+    const option=el('option',title(f));option.value=f.code;acrossMenu.append(option);
+  }
+  across.append(acrossLabel,actionRow(acrossMenu,button('選んだ内容を始める',()=>dispatch('start',{code:acrossMenu.value}))));
+  body.append(foundation,details,across,check('内容名の横に学年のめやすを表示',showGrade,flag=>{
+    showGrade=flag;
+    familyButtons.forEach((b,i)=>{b.textContent=title(original[i]);});
+    foundationOptions.forEach(({option,f})=>{option.textContent=title(f);});
+  }),persist,help);
+  frame('どこまで確かめますか',body);
+}
+function fields(form,q) {
+  if(q.choices){
+    const options=el('fieldset');options.append(el('legend','答えを一つ選ぶ'));
+    const row=actionRow(...q.choices.map(value=>{
+      const label=el('label',undefined,'button toggle');
+      const radio=el('input');radio.type='radio';radio.name='choice';radio.value=value;
+      radio.checked=draft.values.value===value;
+      radio.onchange=()=>{draft.values.value=value;keepDraft();};
+      label.append(radio,el('span',value));return label;
+    }));
+    options.append(row);form.append(options);return;
+  }
+  const out=el('div',undefined,'fields');
+  const add=(id,text)=>{
+    const label=el('label',text),input=el('input');
+    input.id=id;input.type='text';input.inputMode=draft.format==='decimal'?'decimal':'numeric';input.autocomplete='off';input.maxLength=24;
+    input.value=draft.values[id]||'';
+    input.oninput=()=>{draft.values[id]=input.value;keepDraft();};
+    label.append(input);out.append(label);
+  };
+  if(draft.format==='fraction'){add('numerator','分子');add('denominator','分母');}
+  else add('value',/[％%]/.test(q.prompt)&&q.oracle!=='ratio'?'答え（％の前の数）':'答え');
+  form.append(out);
+}
+function clockFace([hour,minute]){
+  const dial=el('div',undefined,'check-clock');
+  dial.setAttribute('role','img');
+  const next=hour===12?1:hour+1;
+  const short=minute===0?hour+'の位置':hour+'と'+next+'の間';
+  dial.setAttribute('aria-label','時計。短い針は'+short+'。長い針は'+(minute===0?12:6)+'の位置。');
+  for(let n=1;n<=12;n++){
+    const digit=el('span',String(n),'clock-digit');
+    const theta=n*Math.PI/6;
+    digit.style.left=(50+40*Math.sin(theta))+'%';
+    digit.style.top=(50-40*Math.cos(theta))+'%';
+    dial.append(digit);
+  }
+  const hands=[['short',hour*30+minute/2],['long',minute*6]];
+  for(const [kind,angle] of hands){
+    const needle=el('span',undefined,'clock-hand '+kind);
+    needle.style.transform='translateX(-50%) rotate('+angle+'deg)';
+    dial.append(needle);
+  }
+  dial.append(el('span',undefined,'clock-pin'));
+  return dial;
+}
+function question(){
+  const q=current(bank,s);
+  if(!q){summary();return;}
+  prepareDraft(q);
+  const body=el('div'),form=el('form'),next=el('button','回答を記録','primary');
+  const label=q.role==='anchor'?'まずは1問':q.role==='probe'||q.role==='replicate'?'別の数でもう1問':q.role==='delayed'?'日をあけて確認':'別の問題で確認';
+  const f=family(s.focus);
+  const heading=label+gradeLabel(f);
+  const inSurvey=['anchor','probe','replicate'].includes(q.role);
+  const progress=inSurvey ? 'この回の '+(s.scanCount+1)+' 問目・最大12問' : q.role==='delayed' ? 'あとで試す新しい問題' : q.role==='transfer' ? '別の場面の問題' : '練習と別の問題';
+  body.append(el('p',title(f)+' ｜ '+progress,'note'),el('p',q.prompt,'prompt'));
+  if(q.oracle==='clockPart')body.append(clockFace(q.args));
+  fields(form,q);
+  if(q.format==='fraction'&&!q.choices) form.append(button(draft.format==='fraction'?'小数で入力する':'分数で入力する',()=>{
+    draft.format=draft.format==='fraction'?'decimal':'fraction';keepDraft();question();document.querySelector('.fields input').focus();
+  }));
+  const mode=el('select');mode.id='answer-mode';
+  const modeLabel=el('label','この答えは');modeLabel.htmlFor=mode.id;
+  const modes={own:'自分で考えた',support:'人や道具の助けを使った',guess:'見当で答えた（結果は保留）'};
+  for(const [value,text] of Object.entries(modes)){const option=el('option',text);option.value=value;mode.append(option);}
+  mode.value=draft.mode||(draft.guess?'guess':'own');
+  mode.onchange=()=>{draft.mode=mode.value;keepDraft();};
+  form.append(actionRow(modeLabel,mode));
+  next.type='submit';form.append(next);
+  form.onkeydown=event=>{if(event.key==='Enter'&&(event.isComposing||event.keyCode===229))event.preventDefault();};
+  form.onsubmit=e=>{
+    e.preventDefault();
+    const value=draft.format==='fraction'&&!q.choices
+      ? (draft.values.numerator||'').trim()+'/'+(draft.values.denominator||'').trim()
+      : draft.values.value||'';
+    dispatch('answer',{value,reason:mode.value==='own'?null:mode.value});
+  };
+  body.append(form,actionRow(button('後で考える',()=>dispatch('answer',{reason:'skip'})),button('手がかりを見る',()=>dispatch('hint')),button('休む',()=>dispatch('pause'))));
+  const help=el('details');help.append(el('summary','読み方や入力が気になる'));
+  help.append(actionRow(button('文の読み方を確認したい',()=>dispatch('answer',{reason:'reading'})),button('入力を確認したい',()=>dispatch('answer',{reason:'input'}))));
+  body.append(help);
+  frame(heading,body);
+}
+const statusLabels={independent:'自力確認',supported:'支援の記録あり',unseen:'未確認',more:'追加確認',delayed:'後日の問題でも正答'};
+const heldLabels={guess:'見当で答えた',reading:'読み方の確認',input:'入力の確認',skip:'後で考える',hint:'手がかりを開いた'};
+function summary(){
+  const body=el('div'), rows=el('div',undefined,'observations');
+  const table=bank.families.map(f=>({f,o:observation(bank,s,f.code,Date.now())})).filter(x=>s.scope.includes(x.f.code)||x.f.items.some(q=>s.seen.includes(q.id)));
+  const ranked=table.sort((a,b)=>b.o.disagreement-a.o.disagreement||Number(a.o.status==='independent')-Number(b.o.status==='independent'));
+  body.append(el('p','この試作の回答を表示します。正答や答えの違いだけでは、理解の範囲や理由までは分かりません。'));
+  const covered=ranked.filter(({o})=>o.attempts||o.supportAttempts||o.held.length).length;
+  if(ranked.length)body.append(el('p',ranked.length+'項目中、記録あり '+covered+'項目','note'));
+  if(s.queue.length)body.append(button('残りの総チェックを続ける',()=>dispatch('survey'),true));
+  if(!ranked.length)body.append(el('p','まだ回答がありません。'));
+  for(const {f,o} of ranked){
+    const item=el('article',undefined,'observation');item.dataset.family=f.code;
+    item.append(el('h2',title(f)),el('p',statusLabels[o.status],'tag '+o.status));
+    if(o.attempts)item.append(el('p','自力：'+o.attempts+'問中 '+o.correct+'問正答','note'));
+    if(o.relatedItems)item.append(el('p','この記録には、関連する内容の対照問 '+o.relatedItems+'問を含みます。','note'));
+    if(o.supportAttempts)item.append(el('p','支援あり：'+o.supportAttempts+'問中 '+o.supportCorrect+'問正答','note'));
+    if(o.status==='supported'&&!o.supportAttempts)item.append(el('p','練習・手がかりを開いた記録があります。','note'));
+    if(o.held.length)item.append(el('p','保留 '+o.held.length+'問（'+[...new Set(o.held.map(e=>heldLabels[e.reason]).filter(Boolean))].join('・')+'）','note'));
+    if(['independent','delayed'].includes(o.status))item.append(el('p','新しい2つの場面で自分で正答しました。','note'));
+    if(o.delayedResult&&o.delayedResult!=='correct')item.append(el('p','後日の問題では自力での正答を確認できませんでした。練習を選べます。','note'));
+    if(o.pendingDate) item.append(el('p','後日復習：'+new Date(o.pendingDate).toLocaleDateString('ja-JP')+' から','note'));
+    const next=actionRow(button('練習を選ぶ',()=>dispatch('practice',{code:f.code}),o.disagreement>=2));
+    if(nextCheck(f,s))next.append(button('別の問題を試す',()=>dispatch('independent',{code:f.code})));
+    else if(!o.pendingDate)item.append(el('p','この試作で今出せる新問はここまでです。練習は続けられます。','note'));
+    if(o.canDelay)next.append(button('後日復習を始める',()=>dispatch('delayed',{code:f.code})));
+    item.append(next);rows.append(item);
+  }
+  body.append(rows,actionRow(button('範囲・内容を選び直す',()=>dispatch('scope'))));
+  frame('ここまでの確認と次の練習',body);
+}
+const preferred={T:'early-tens/1',B:'borrow/1',L:'measure-length/7',A:'area/1',F:'frac-addsub/1'};
+function practice(){
+  const f=family(s.focus),body=el('div');
+  if(!f){summary();return;}
+  body.append(el('p',f.practice,'prompt'));
+  const registry=typeof SansuDbLinks!=='undefined' ? SansuDbLinks : null;
+  const related=Object.values(pack.topics).find(t=>t.owner===f.related)?.id;
+  const candidates=registry?.steps.filter(([, ,...topics])=>topics.includes(f.topic)||!f.models&&topics.includes(related))||[];
+  const step=f.code.startsWith('G3')||f.stagePolicy==='verified' ? registeredGrade3Step(f,registry)
+    : candidates.find(([id])=>id===(f.stage||preferred[f.code]))||candidates[0];
+  const local=topic=>'../?topic='+encodeURIComponent(topic);
+  const href=step ? registry.appUrl(step[0],f.models?f.topic:step[2]) : local(f.topic);
+  const out=link(f.grade===null
+    ? '関連する練習：'+pack.topics[f.topic].label+'（別タブ）'
+    : step?'さんすうひとつずつで練習（別タブ）':'算数ステップで練習（別タブ）',href);
+  const links=[out];
+  if(f.models&&related&&related!==f.topic){
+    links.push(link('関連する練習：'+pack.topics[related].label+'（別タブ）',local(related)));
+  }
+  // Open in the click gesture. Logging never copies the other app's results.
+  links.forEach(a=>a.onclick=()=>{void dispatch('external');});
+  body.append(el('p','別タブで練習し、終わったらこのタブに戻ってください。','note'),actionRow(...links));
+  const controls=actionRow(button('確認のまとめへ戻る',()=>dispatch('summary')));
+  if(nextCheck(f,s))controls.prepend(button('元の内容を別の問題で確かめる',()=>dispatch('independent'),true));
+  else body.append(el('p','この試作で今出せる新問はここまでです。まとめから他の内容を選べます。','note'));
+  controls.append(button('休む',()=>dispatch('pause')));
+  body.append(controls);frame(title(f)+'の練習',body);
+}
+function render(){
+  if(s.step==='question')question();
+  else if(s.step==='summary')summary();
+  else if(s.step==='practice')practice();
+  else if(s.step==='paused')frame('途中から続ける',actionRow(
+    button('つづきから',()=>dispatch('resume'),true)));
+  else scope();
+}
+Promise.all([
+  fetch('./bank.json').then(r=>r.json()),
+  fetch(new URL('../browser-pack.json',import.meta.url)).then(r=>r.json()),
+  Promise.all(grade3BatchFiles.map(file=>fetch('./'+file).then(r=>r.json()))),
+  Promise.all(upperBatchFiles.map(file=>fetch('./'+file).then(r=>r.json()))),
+])
+  .then(([b,p,g3,upper])=>{bank=withPublishedBank(b,g3,upper);pack=p;s=read();render();})
+  .catch(()=>frame('総チェックを読み込めませんでした',el('p','ページを開き直してください。')));

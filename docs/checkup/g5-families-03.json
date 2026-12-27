@@ -1,0 +1,2161 @@
+[
+  {
+    "code": "G5B3BAND",
+    "grade": 5,
+    "target": "d5-pie-band-create",
+    "topic": "tb-d5-pie-band-create",
+    "related": "d5-pie-band",
+    "stage": "part-graphs/2",
+    "stagePolicy": "verified",
+    "title": "人数を全体100%の帯の幅に直す",
+    "claim": "人数を全体100%の帯の幅に直す",
+    "hypotheses": [
+      "人数をそのまま百分率にする",
+      "選ばなかった人の割合を答える"
+    ],
+    "practice": "人数を全体でわり、一つ分の幅を全体100%の帯に置く。",
+    "process": "自分で幅と境界を置き、全体を使い切るか観察する。自動判定は指定部分の割合だけ。",
+    "models": "人数をそのまま百分率にする／選ばなかった人の割合を答える",
+    "interpretation": "複数の反応を照合するための問いです。単発の回答や速度で判断せず、作業や理由は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G5B3BAND-1",
+        "role": "anchor",
+        "target": "d5-pie-band-create",
+        "context": "代表・読書の希望調査",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "読書の希望調査。\n全体 30 人のうち 9 人が選びました。帯グラフでこの部分は全体の何%になりますか。",
+        "answer": "30",
+        "oracle": "pct",
+        "args": [
+          9,
+          30
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "9",
+          "H2": "70"
+        }
+      },
+      {
+        "id": "G5B3BAND-2",
+        "role": "probe",
+        "target": "d5-pie-band-create",
+        "context": "対照A・好きな果物の調査",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "好きな果物の調査。\n全体 100 人のうち 24 人が選びました。帯グラフでこの部分は全体の何%になりますか。",
+        "answer": "24",
+        "oracle": "pct",
+        "args": [
+          24,
+          100
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "24",
+          "H2": "76"
+        }
+      },
+      {
+        "id": "G5B3BAND-3",
+        "role": "probe",
+        "target": "d5-pie-band-create",
+        "context": "対照B・希望する係の調査",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "希望する係の調査。\n全体 36 人のうち 18 人が選びました。帯グラフでこの部分は全体の何%になりますか。",
+        "answer": "50",
+        "oracle": "pct",
+        "args": [
+          18,
+          36
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "18",
+          "H2": "50"
+        }
+      },
+      {
+        "id": "G5B3BAND-4",
+        "role": "replicate",
+        "target": "d5-pie-band-create",
+        "context": "再確認・はじめの図書調査を別に確かめる",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "はじめの図書調査を別に確かめる。\n全体 40 人のうち 14 人が選びました。帯グラフでこの部分は全体の何%になりますか。",
+        "answer": "35",
+        "oracle": "pct",
+        "args": [
+          14,
+          40
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "14",
+          "H2": "65"
+        }
+      },
+      {
+        "id": "G5B3BAND-5",
+        "role": "independent",
+        "target": "d5-pie-band-create",
+        "context": "自力別問・自由研究のテーマ調査",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "自由研究のテーマ調査。\n全体 60 人のうち 24 人が選びました。帯グラフでこの部分は全体の何%になりますか。",
+        "answer": "40",
+        "oracle": "pct",
+        "args": [
+          24,
+          60
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G5B3BAND-6",
+        "role": "transfer",
+        "target": "d5-pie-band-create",
+        "context": "別場面・通学方法の記録",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "通学方法の記録。\n全体 80 人のうち 32 人が選びました。帯グラフでこの部分は全体の何%になりますか。",
+        "answer": "40",
+        "oracle": "pct",
+        "args": [
+          32,
+          80
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G5B3BAND-7",
+        "role": "delayed",
+        "target": "d5-pie-band-create",
+        "context": "後日・集める材料の調査",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "集める材料の調査。\n全体 45 人のうち 27 人が選びました。帯グラフでこの部分は全体の何%になりますか。",
+        "answer": "60",
+        "oracle": "pct",
+        "args": [
+          27,
+          45
+        ],
+        "format": "integer",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G5B3ANALYZE",
+    "grade": 5,
+    "target": "d5-stat-analyze",
+    "topic": "tb-d5-stat-analyze",
+    "related": "d5-stat-analyze",
+    "stagePolicy": "verified",
+    "title": "問いに合う分析方法を選ぶ",
+    "claim": "問いに合う分析方法を選ぶ",
+    "hypotheses": [
+      "どの問いにも平均を使う",
+      "どの問いにも内訳の割合を使う"
+    ],
+    "practice": "問いのことばを内訳・時間による変化・一回あたりに分け、必要な整理を一つ選ぶ。",
+    "process": "方法の選択を採点する。実際に表を整理し、合わなかった方法の理由は観察する。",
+    "models": "どの問いにも平均を使う／どの問いにも内訳の割合を使う",
+    "interpretation": "複数の反応を照合するための問いです。単発の回答や速度で判断せず、作業や理由は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G5B3ANALYZE-1",
+        "role": "anchor",
+        "target": "d5-stat-analyze",
+        "context": "代表・時こくごとの図書室の来室記録",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "時こくごとの図書室の来室記録。\nいつ増え、いつ減ったかを知りたいです。この問いに直接合う調べ方は？\n1：時こく順の増え方・減り方を調べる\n2：一回あたりの平均を出す\n3：項目ごとの割合を比べる",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G5B3ANALYZE-2",
+        "role": "probe",
+        "target": "d5-stat-analyze",
+        "context": "対照A・好きな遊びの種類別記録",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "好きな遊びの種類別記録。\n各種類が全体のうちどのくらいをしめるかを知りたいです。この問いに直接合う調べ方は？\n1：項目ごとの割合を比べる\n2：時こく順の増え方・減り方を調べる\n3：一回あたりの平均を出す",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G5B3ANALYZE-3",
+        "role": "probe",
+        "target": "d5-stat-analyze",
+        "context": "対照B・一日ごとの水やり回数の記録",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "一日ごとの水やり回数の記録。\n一回あたりの代表となる量を知りたいです。この問いに直接合う調べ方は？\n1：一回あたりの平均を出す\n2：項目ごとの割合を比べる\n3：時こく順の増え方・減り方を調べる",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G5B3ANALYZE-4",
+        "role": "replicate",
+        "target": "d5-stat-analyze",
+        "context": "再確認・時こくごとの入口の通過人数",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "時こくごとの入口の通過人数。\nいつ増え、いつ減ったかを知りたいです。この問いに直接合う調べ方は？\n1：時こく順の増え方・減り方を調べる\n2：一回あたりの平均を出す\n3：項目ごとの割合を比べる",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G5B3ANALYZE-5",
+        "role": "independent",
+        "target": "d5-stat-analyze",
+        "context": "自力別問・種類別に集めた再利用品",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "種類別に集めた再利用品。\n各種類が全体のうちどのくらいをしめるかを知りたいです。この問いに直接合う調べ方は？\n1：項目ごとの割合を比べる\n2：時こく順の増え方・減り方を調べる\n3：一回あたりの平均を出す",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G5B3ANALYZE-6",
+        "role": "transfer",
+        "target": "d5-stat-analyze",
+        "context": "別場面・一週間の運動時間の日ごとの記録",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "一週間の運動時間の日ごとの記録。\n一回あたりの代表となる量を知りたいです。この問いに直接合う調べ方は？\n1：一回あたりの平均を出す\n2：項目ごとの割合を比べる\n3：時こく順の増え方・減り方を調べる",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G5B3ANALYZE-7",
+        "role": "delayed",
+        "target": "d5-stat-analyze",
+        "context": "後日・授業中の時こくごとの室温",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "授業中の時こくごとの室温。\nいつ増え、いつ減ったかを知りたいです。この問いに直接合う調べ方は？\n1：時こく順の増え方・減り方を調べる\n2：一回あたりの平均を出す\n3：項目ごとの割合を比べる",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G5B3CONCLUDE",
+    "grade": 5,
+    "target": "d5-stat-conclude",
+    "topic": "tb-d5-stat-conclude",
+    "related": "d5-stat-conclude",
+    "stagePolicy": "verified",
+    "title": "記録の分母をそろえて結論と結ぶ",
+    "claim": "記録の分母をそろえて結論と結ぶ",
+    "hypotheses": [
+      "選んだ人数の多い方を割合が高いとする",
+      "全体人数の多い方を割合が高いとする"
+    ],
+    "practice": "各班の割合を同じ形で書き、調べた人について言えることを一文にする。",
+    "process": "自動判定は割合比較。児童が二つの分母を根拠にし、対象外に結論を広げないか観察する。",
+    "models": "選んだ人数の多い方を割合が高いとする／全体人数の多い方を割合が高いとする",
+    "interpretation": "複数の反応を照合するための問いです。単発の回答や速度で判断せず、作業や理由は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G5B3CONCLUDE-1",
+        "role": "anchor",
+        "target": "d5-stat-conclude",
+        "context": "代表・放課後の活動を選ぶ調査",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "放課後の活動を選ぶ調査。\nA班 20 人のうち 12 人、B班 40 人のうち 16 人が一つの項目を選びました。調べた人の中で、選んだ割合について言えることは？\n1：A班の割合が高い\n2：同じ割合\n3：B班の割合が高い",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G5B3CONCLUDE-2",
+        "role": "probe",
+        "target": "d5-stat-conclude",
+        "context": "対照A・休み時間の遊びの調査",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "休み時間の遊びの調査。\nA班 25 人のうち 10 人、B班 25 人のうち 15 人が一つの項目を選びました。調べた人の中で、選んだ割合について言えることは？\n1：同じ割合\n2：B班の割合が高い\n3：A班の割合が高い",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G5B3CONCLUDE-3",
+        "role": "probe",
+        "target": "d5-stat-conclude",
+        "context": "対照B・展示の希望調査",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "展示の希望調査。\nA班 30 人のうち 15 人、B班 40 人のうち 20 人が一つの項目を選びました。調べた人の中で、選んだ割合について言えることは？\n1：B班の割合が高い\n2：A班の割合が高い\n3：同じ割合",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G5B3CONCLUDE-4",
+        "role": "replicate",
+        "target": "d5-stat-conclude",
+        "context": "再確認・好きな本を選ぶ調査",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "好きな本を選ぶ調査。\nA班 30 人のうち 21 人、B班 60 人のうち 24 人が一つの項目を選びました。調べた人の中で、選んだ割合について言えることは？\n1：A班の割合が高い\n2：同じ割合\n3：B班の割合が高い",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G5B3CONCLUDE-5",
+        "role": "independent",
+        "target": "d5-stat-conclude",
+        "context": "自力別問・用具を選ぶ調査",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "用具を選ぶ調査。\nA班 24 人のうち 18 人、B班 20 人のうち 12 人が一つの項目を選びました。調べた人の中で、選んだ割合について言えることは？\n1：同じ割合\n2：B班の割合が高い\n3：A班の割合が高い",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G5B3CONCLUDE-6",
+        "role": "transfer",
+        "target": "d5-stat-conclude",
+        "context": "別場面・催しの希望を選ぶ調査",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "催しの希望を選ぶ調査。\nA班 50 人のうち 23 人、B班 40 人のうち 12 人が一つの項目を選びました。調べた人の中で、選んだ割合について言えることは？\n1：B班の割合が高い\n2：A班の割合が高い\n3：同じ割合",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G5B3CONCLUDE-7",
+        "role": "delayed",
+        "target": "d5-stat-conclude",
+        "context": "後日・使いたい係の道具の別日調査",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "使いたい係の道具の別日調査。\nA班 20 人のうち 15 人、B班 32 人のうち 24 人が一つの項目を選びました。調べた人の中で、選んだ割合について言えることは？\n1：A班の割合が高い\n2：同じ割合\n3：B班の割合が高い",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G5B3CYCLE",
+    "grade": 5,
+    "target": "d5-stat-cycle",
+    "topic": "tb-d5-stat-cycle",
+    "related": "d5-pie-band",
+    "stagePolicy": "verified",
+    "title": "調査の進み具合から次の工程を選ぶ",
+    "claim": "調査の進み具合から次の工程を選ぶ",
+    "hypotheses": [
+      "工程を一つ飛ばして次へ進む",
+      "終わった工程を次の工程として選ぶ"
+    ],
+    "practice": "問い、計画、収集、分析、結論、振り返りのカードを分け、どこまで終えたか印を付ける。",
+    "process": "選択だけを採点する。予定を作り、実際に繰り返し計画を直す様子は観察する。",
+    "models": "工程を一つ飛ばして次へ進む／終わった工程を次の工程として選ぶ",
+    "interpretation": "複数の反応を照合するための問いです。単発の回答や速度で判断せず、作業や理由は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G5B3CYCLE-1",
+        "role": "anchor",
+        "target": "d5-stat-cycle",
+        "context": "代表・校庭の混み方の調査",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "校庭の混み方の調査。\n調べる問いが決まりました。調査を一通り進める手順で、次に行うことは？\n1：調べ方を決める\n2：調べる問いを決める\n3：計画に沿ってデータを集める",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G5B3CYCLE-2",
+        "role": "probe",
+        "target": "d5-stat-cycle",
+        "context": "対照A・ペットボトル回収の調査",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "ペットボトル回収の調査。\n調べ方を決めました。調査を一通り進める手順で、次に行うことは？\n1：調べ方を決める\n2：データを整理し、問いに合う方法で比べる\n3：計画に沿ってデータを集める",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G5B3CYCLE-3",
+        "role": "probe",
+        "target": "d5-stat-cycle",
+        "context": "対照B・休み時間の読書場所の調査",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "休み時間の読書場所の調査。\n必要なデータを集め終わりました。調査を一通り進める手順で、次に行うことは？\n1：結果をもとに結論を伝える\n2：データを整理し、問いに合う方法で比べる\n3：計画に沿ってデータを集める",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G5B3CYCLE-4",
+        "role": "replicate",
+        "target": "d5-stat-cycle",
+        "context": "再確認・係の仕事にかかる時間の調査",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "係の仕事にかかる時間の調査。\nデータを整理して比べ終わりました。調査を一通り進める手順で、次に行うことは？\n1：結果をもとに結論を伝える\n2：データを整理し、問いに合う方法で比べる\n3：問いや調べ方をふり返る",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G5B3CYCLE-5",
+        "role": "independent",
+        "target": "d5-stat-cycle",
+        "context": "自力別問・図書室の利用の調査",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "図書室の利用の調査。\n結論を伝え終わりました。調査を一通り進める手順で、次に行うことは？\n1：結果をもとに結論を伝える\n2：調べる問いを決める\n3：問いや調べ方をふり返る",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G5B3CYCLE-6",
+        "role": "transfer",
+        "target": "d5-stat-cycle",
+        "context": "別場面・地域の信号を待つ時間の調査",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "地域の信号を待つ時間の調査。\n調べ方を決めました。調査を一通り進める手順で、次に行うことは？\n1：データを整理し、問いに合う方法で比べる\n2：計画に沿ってデータを集める\n3：調べ方を決める",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G5B3CYCLE-7",
+        "role": "delayed",
+        "target": "d5-stat-cycle",
+        "context": "後日・別の日の草花の記録",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の日の草花の記録。\n必要なデータを集め終わりました。調査を一通り進める手順で、次に行うことは？\n1：データを整理し、問いに合う方法で比べる\n2：計画に沿ってデータを集める\n3：結果をもとに結論を伝える",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G5B3PLAN",
+    "grade": 5,
+    "target": "d5-stat-plan",
+    "topic": "tb-d5-stat-plan",
+    "related": "d5-stat-plan",
+    "stagePolicy": "verified",
+    "title": "比べる条件と参加機会をそろえる",
+    "claim": "比べる条件と参加機会をそろえる",
+    "hypotheses": [
+      "調べやすい人だけの記録で代表させる",
+      "二組で測る決め方を変えてもよいとする"
+    ],
+    "practice": "対象、測る時刻や道具、参加機会を二列で対応させ、違ってよいものとそろえるものを分ける。",
+    "process": "自動判定は提示された条件の選択。実際に対象を選ぶ操作と、残る偏りは教師が確認する。",
+    "models": "調べやすい人だけの記録で代表させる／二組で測る決め方を変えてもよいとする",
+    "interpretation": "複数の反応を照合するための問いです。単発の回答や速度で判断せず、作業や理由は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G5B3PLAN-1",
+        "role": "anchor",
+        "target": "d5-stat-plan",
+        "context": "代表・二学級の通学調査",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "二学級の通学調査。\nA組とB組 を公平に比べたいです。全員に同じ参加の機会があり、同じ決め方で記録する計画は？\n1：両方で全員に同じ機会を用意し、家から学校までの時間 を同じ決め方で記録する\n2：近くに住む人 だけ都合のよい人から記録を集める\n3：両方で全員を調べるが、家から学校までの時間 の決め方はそれぞれで変える",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G5B3PLAN-2",
+        "role": "probe",
+        "target": "d5-stat-plan",
+        "context": "対照A・二つの係の作業調査",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "二つの係の作業調査。\n係Aと係B を公平に比べたいです。全員に同じ参加の機会があり、同じ決め方で記録する計画は？\n1：すぐ集まった人 だけ都合のよい人から記録を集める\n2：両方で全員を調べるが、一回の片付け時間 の決め方はそれぞれで変える\n3：両方で全員に同じ機会を用意し、一回の片付け時間 を同じ決め方で記録する",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G5B3PLAN-3",
+        "role": "probe",
+        "target": "d5-stat-plan",
+        "context": "対照B・二つの公園の来場記録",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "二つの公園の来場記録。\n公園Aの利用者と公園Bの利用者 を公平に比べたいです。全員に同じ参加の機会があり、同じ決め方で記録する計画は？\n1：両方で全員を調べるが、利用した時間帯 の決め方はそれぞれで変える\n2：両方で全員に同じ機会を用意し、利用した時間帯 を同じ決め方で記録する\n3：朝に来た人 だけ都合のよい人から記録を集める",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G5B3PLAN-4",
+        "role": "replicate",
+        "target": "d5-stat-plan",
+        "context": "再確認・二組の練習調査",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "二組の練習調査。\n班Aと班B を公平に比べたいです。全員に同じ参加の機会があり、同じ決め方で記録する計画は？\n1：両方で全員に同じ機会を用意し、一回の試技の回数 を同じ決め方で記録する\n2：上手な人 だけ都合のよい人から記録を集める\n3：両方で全員を調べるが、一回の試技の回数 の決め方はそれぞれで変える",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G5B3PLAN-5",
+        "role": "independent",
+        "target": "d5-stat-plan",
+        "context": "自力別問・二学級の読書の調査",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "二学級の読書の調査。\nA組とB組 を公平に比べたいです。全員に同じ参加の機会があり、同じ決め方で記録する計画は？\n1：読書が好きな人 だけ都合のよい人から記録を集める\n2：両方で全員を調べるが、家で読んだ時間 の決め方はそれぞれで変える\n3：両方で全員に同じ機会を用意し、家で読んだ時間 を同じ決め方で記録する",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G5B3PLAN-6",
+        "role": "transfer",
+        "target": "d5-stat-plan",
+        "context": "別場面・二つの施設の借出調査",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "二つの施設の借出調査。\n施設Aと施設B を公平に比べたいです。全員に同じ参加の機会があり、同じ決め方で記録する計画は？\n1：両方で全員を調べるが、一人が借りた冊数 の決め方はそれぞれで変える\n2：両方で全員に同じ機会を用意し、一人が借りた冊数 を同じ決め方で記録する\n3：長く利用している人 だけ都合のよい人から記録を集める",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G5B3PLAN-7",
+        "role": "delayed",
+        "target": "d5-stat-plan",
+        "context": "後日・別の日の読書調査",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の日の読書調査。\nA組とB組 を公平に比べたいです。全員に同じ参加の機会があり、同じ決め方で記録する計画は？\n1：両方で全員に同じ機会を用意し、読書の時間 を同じ決め方で記録する\n2：読書を好きな人 だけ都合のよい人から記録を集める\n3：両方で全員を調べるが、読書の時間 の決め方はそれぞれで変える",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G5B3PROBLEM",
+    "grade": 5,
+    "target": "d5-stat-problem",
+    "topic": "tb-d5-stat-problem",
+    "related": "d5-stat-cycle",
+    "stagePolicy": "verified",
+    "title": "記録だけから調べられる問いを選ぶ",
+    "claim": "記録だけから調べられる問いを選ぶ",
+    "hypotheses": [
+      "記録の対象外まで同じと考える",
+      "観察していない理由や未来を記録だけで答えられると考える"
+    ],
+    "practice": "記録の対象・範囲・項目に線を引き、答えがその中で確かめられる問いを作る。",
+    "process": "選択だけを採点し、児童自身が問いを作る場面と対象を限定する理由は観察する。",
+    "models": "記録の対象外まで同じと考える／観察していない理由や未来を記録だけで答えられると考える",
+    "interpretation": "複数の反応を照合するための問いです。単発の回答や速度で判断せず、作業や理由は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G5B3PROBLEM-1",
+        "role": "anchor",
+        "target": "d5-stat-problem",
+        "context": "代表・A組の読書記録",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "A組の読書記録。\n使える記録は「A組の今週の読書時間」です。この記録だけで答えを調べられる問いは？\n1：A組で今週、最も長く読んだ時間は何分か\n2：全国の小学生の読書時間は何分か\n3：長く読んだ理由は何か",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G5B3PROBLEM-2",
+        "role": "probe",
+        "target": "d5-stat-problem",
+        "context": "対照A・花だんの測定",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "花だんの測定。\n使える記録は「学校の花だんで今月測った草の高さ」です。この記録だけで答えを調べられる問いは？\n1：市内のすべての草の高さは何cmか\n2：来年の草は何cmになるか\n3：測った草のうち最も高かったのは何cmか",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G5B3PROBLEM-3",
+        "role": "probe",
+        "target": "d5-stat-problem",
+        "context": "対照B・通学の記録",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "通学の記録。\n使える記録は「A組で月曜日に記録した通学手段」です。この記録だけで答えを調べられる問いは？\n1：A組の人が徒歩を選んだ理由は何か\n2：月曜日のA組で徒歩の人は何人か\n3：市のすべての学校で徒歩の人は何人か",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G5B3PROBLEM-4",
+        "role": "replicate",
+        "target": "d5-stat-problem",
+        "context": "再確認・温度の記録",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "温度の記録。\n使える記録は「一つの教室で今日1時間ごとに測った室温」です。この記録だけで答えを調べられる問いは？\n1：今日の測定で一番高い室温は何度か\n2：他の学校の最高室温は何度か\n3：明日の最高室温は何度か",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G5B3PROBLEM-5",
+        "role": "independent",
+        "target": "d5-stat-problem",
+        "context": "自力別問・箱の重さの記録",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "箱の重さの記録。\n使える記録は「工房で今日量った箱の重さ」です。この記録だけで答えを調べられる問いは？\n1：町中の箱で一番重いのは何kgか\n2：その箱が重くなった理由は何か\n3：今日量った箱で一番重いのは何kgか",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G5B3PROBLEM-6",
+        "role": "transfer",
+        "target": "d5-stat-problem",
+        "context": "別場面・運動の記録",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "運動の記録。\n使える記録は「班Aが今日測った走行時間」です。この記録だけで答えを調べられる問いは？\n1：来月の班Aの最短時間は何秒か\n2：今日の班Aの最短時間は何秒か\n3：他校の児童の最短時間は何秒か",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G5B3PROBLEM-7",
+        "role": "delayed",
+        "target": "d5-stat-problem",
+        "context": "後日・作品の記録",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "作品の記録。\n使える記録は「図工室に今週置いた作品の種類」です。この記録だけで答えを調べられる問いは？\n1：今週置いた作品のうち紙の作品は何点か\n2：市内の紙の作品は何点か\n3：紙を選んだ理由は何か",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G5B3FRACMEAN",
+    "grade": 5,
+    "target": "f5-frac-meaning-integrate",
+    "topic": "tb-f5-frac-meaning-integrate",
+    "related": "f5-div-as-frac",
+    "stage": "number-representations/5",
+    "stagePolicy": "verified",
+    "title": "分数を割合・商・量の場面で結び直す",
+    "claim": "分数を割合・商・量の場面で結び直す",
+    "hypotheses": [
+      "比べる量と基準量、またはわられる数とわる数を逆にする",
+      "分数の部分を捨てて整数だけを書く"
+    ],
+    "practice": "量の単位を書いた帯と比の表を並べ、分子・分母がどの量かを確かめる。",
+    "process": "場面で何が1とした量か、商の場合の単位を説明できるか見る。",
+    "models": "比べる量と基準量、またはわられる数とわる数を逆にする／分数の部分を捨てて整数だけを書く",
+    "interpretation": "複数の反応を照合するための問いです。単発の回答や速度で判断せず、作業や理由は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G5B3FRACMEAN-1",
+        "role": "anchor",
+        "target": "f5-frac-meaning-integrate",
+        "context": "代表・リボンの使用量",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "リボンの使用量。\n全体 9 m のうち 4 m を使いました。使った割合は全体の何分のいくつですか。",
+        "answer": "4/9",
+        "oracle": "quot",
+        "args": [
+          4,
+          9
+        ],
+        "format": "fraction",
+        "predictions": {
+          "H1": "9/4",
+          "H2": "0"
+        }
+      },
+      {
+        "id": "G5B3FRACMEAN-2",
+        "role": "probe",
+        "target": "f5-frac-meaning-integrate",
+        "context": "対照A・容器から分ける水",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "容器から分ける水。\n12 L を 4 人に同じ量ずつ分けました。一人分の量は何 L ですか。分数で答えましょう。",
+        "answer": "12/4",
+        "oracle": "quot",
+        "args": [
+          12,
+          4
+        ],
+        "format": "fraction",
+        "predictions": {
+          "H1": "4/12",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G5B3FRACMEAN-3",
+        "role": "probe",
+        "target": "f5-frac-meaning-integrate",
+        "context": "対照B・二人の進む道のり",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "二人の進む道のり。\n同じ時間に A は 3 m、B は 8 m 進みました。Aの道のりはBの何倍ですか。分数で答えましょう。",
+        "answer": "3/8",
+        "oracle": "quot",
+        "args": [
+          3,
+          8
+        ],
+        "format": "fraction",
+        "predictions": {
+          "H1": "8/3",
+          "H2": "0"
+        }
+      },
+      {
+        "id": "G5B3FRACMEAN-4",
+        "role": "replicate",
+        "target": "f5-frac-meaning-integrate",
+        "context": "再確認・花だんを区切るひも",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "花だんを区切るひも。\n全体 11 m のうち 7 m を使いました。使った割合は全体の何分のいくつですか。",
+        "answer": "7/11",
+        "oracle": "quot",
+        "args": [
+          7,
+          11
+        ],
+        "format": "fraction",
+        "predictions": {
+          "H1": "11/7",
+          "H2": "0"
+        }
+      },
+      {
+        "id": "G5B3FRACMEAN-5",
+        "role": "independent",
+        "target": "f5-frac-meaning-integrate",
+        "context": "自力別問・別の水の分け方",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の水の分け方。\n9 L を 14 人に同じ量ずつ分けました。一人分の量は何 L ですか。分数で答えましょう。",
+        "answer": "9/14",
+        "oracle": "quot",
+        "args": [
+          9,
+          14
+        ],
+        "format": "fraction",
+        "predictions": {}
+      },
+      {
+        "id": "G5B3FRACMEAN-6",
+        "role": "transfer",
+        "target": "f5-frac-meaning-integrate",
+        "context": "別場面・競走で進んだ道のり",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "競走で進んだ道のり。\n同じ時間に A は 13 m、B は 18 m 進みました。Aの道のりはBの何倍ですか。分数で答えましょう。",
+        "answer": "13/18",
+        "oracle": "quot",
+        "args": [
+          13,
+          18
+        ],
+        "format": "fraction",
+        "predictions": {}
+      },
+      {
+        "id": "G5B3FRACMEAN-7",
+        "role": "delayed",
+        "target": "f5-frac-meaning-integrate",
+        "context": "後日・別の日の作業で使ったひも",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の日の作業で使ったひも。\n全体 15 m のうち 8 m を使いました。使った割合は全体の何分のいくつですか。",
+        "answer": "8/15",
+        "oracle": "quot",
+        "args": [
+          8,
+          15
+        ],
+        "format": "fraction",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G5B3FRACORDER",
+    "grade": 5,
+    "target": "f5-frac-order-diffden",
+    "topic": "tb-f5-frac-order-diffden",
+    "related": "f5-frac-equivalence-order",
+    "stagePolicy": "verified",
+    "title": "異分母の分数を同じ単位分数で比べる",
+    "claim": "異分母の分数を同じ単位分数で比べる",
+    "hypotheses": [
+      "分子の大小だけで決める",
+      "分母が小さい方をいつも大きいとする"
+    ],
+    "practice": "同じ長さの帯を共通の区切りにし、色の長さを比べる。",
+    "process": "必要なら1/2や1を目安にした別の方法も認め、使った根拠を観察する。",
+    "models": "分子の大小だけで決める／分母が小さい方をいつも大きいとする",
+    "interpretation": "複数の反応を照合するための問いです。単発の回答や速度で判断せず、作業や理由は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G5B3FRACORDER-1",
+        "role": "anchor",
+        "target": "f5-frac-order-diffden",
+        "context": "代表・二つの着色した帯",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "二つの着色した帯。\n4/9 と 3/5 を比べると？\n1：左の分数が大きい\n2：等しい\n3：右の分数が大きい",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G5B3FRACORDER-2",
+        "role": "probe",
+        "target": "f5-frac-order-diffden",
+        "context": "対照A・二本のひもの使用割合",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "二本のひもの使用割合。\n5/8 と 5/13 を比べると？\n1：等しい\n2：右の分数が大きい\n3：左の分数が大きい",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G5B3FRACORDER-3",
+        "role": "probe",
+        "target": "f5-frac-order-diffden",
+        "context": "対照B・二種類の工作用紙の使用割合",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "二種類の工作用紙の使用割合。\n8/11 と 3/7 を比べると？\n1：右の分数が大きい\n2：左の分数が大きい\n3：等しい",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G5B3FRACORDER-4",
+        "role": "replicate",
+        "target": "f5-frac-order-diffden",
+        "context": "再確認・数直線に置く分数",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "数直線に置く分数。\n7/12 と 5/8 を比べると？\n1：左の分数が大きい\n2：等しい\n3：右の分数が大きい",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G5B3FRACORDER-5",
+        "role": "independent",
+        "target": "f5-frac-order-diffden",
+        "context": "自力別問・別の二つの分数",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の二つの分数。\n4/15 と 5/18 を比べると？\n1：等しい\n2：右の分数が大きい\n3：左の分数が大きい",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G5B3FRACORDER-6",
+        "role": "transfer",
+        "target": "f5-frac-order-diffden",
+        "context": "別場面・同じ全体から使った割合",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "同じ全体から使った割合。\n5/14 と 7/19 を比べると？\n1：右の分数が大きい\n2：左の分数が大きい\n3：等しい",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G5B3FRACORDER-7",
+        "role": "delayed",
+        "target": "f5-frac-order-diffden",
+        "context": "後日・別の日に比べる二つの分数",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の日に比べる二つの分数。\n5/16 と 6/19 を比べると？\n1：左の分数が大きい\n2：等しい\n3：右の分数が大きい",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G5B3FRACDEC",
+    "grade": 5,
+    "target": "f5-frac-to-dec",
+    "topic": "tb-f5-frac-to-dec",
+    "related": "f5-div-as-frac",
+    "stage": "number-representations/4",
+    "stagePolicy": "verified",
+    "title": "分子を分母で割って小数に直す",
+    "claim": "分子を分母で割って小数に直す",
+    "hypotheses": [
+      "分母を分子で割る",
+      "分子をいつも10で割る"
+    ],
+    "practice": "分母が10・100になる同値分数を作るか、分子を分母で割って確かめる。",
+    "process": "どちらを割る数にしたかと、小数点を置いた位置を確かめる。",
+    "models": "分母を分子で割る／分子をいつも10で割る",
+    "interpretation": "複数の反応を照合するための問いです。単発の回答や速度で判断せず、作業や理由は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G5B3FRACDEC-1",
+        "role": "anchor",
+        "target": "f5-frac-to-dec",
+        "context": "代表・分数カードの表し方",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "分数カードの表し方。\n7/20 を小数で表しましょう。",
+        "answer": "0.35",
+        "oracle": "quot",
+        "args": [
+          7,
+          20
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "20/7",
+          "H2": "0.7"
+        }
+      },
+      {
+        "id": "G5B3FRACDEC-2",
+        "role": "probe",
+        "target": "f5-frac-to-dec",
+        "context": "対照A・工作用のテープ",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "工作用のテープ。\n3/10 を小数で表しましょう。",
+        "answer": "0.3",
+        "oracle": "quot",
+        "args": [
+          3,
+          10
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "10/3",
+          "H2": "0.3"
+        }
+      },
+      {
+        "id": "G5B3FRACDEC-3",
+        "role": "probe",
+        "target": "f5-frac-to-dec",
+        "context": "対照B・測った長さのカード",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "測った長さのカード。\n27/100 を小数で表しましょう。",
+        "answer": "0.27",
+        "oracle": "quot",
+        "args": [
+          27,
+          100
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "100/27",
+          "H2": "2.7"
+        }
+      },
+      {
+        "id": "G5B3FRACDEC-4",
+        "role": "replicate",
+        "target": "f5-frac-to-dec",
+        "context": "再確認・分母が4の分数",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "分母が4の分数。\n3/4 を小数で表しましょう。",
+        "answer": "0.75",
+        "oracle": "quot",
+        "args": [
+          3,
+          4
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "4/3",
+          "H2": "0.3"
+        }
+      },
+      {
+        "id": "G5B3FRACDEC-5",
+        "role": "independent",
+        "target": "f5-frac-to-dec",
+        "context": "自力別問・分母が25の分数",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "分母が25の分数。\n16/25 を小数で表しましょう。",
+        "answer": "0.64",
+        "oracle": "quot",
+        "args": [
+          16,
+          25
+        ],
+        "format": "decimal",
+        "predictions": {}
+      },
+      {
+        "id": "G5B3FRACDEC-6",
+        "role": "transfer",
+        "target": "f5-frac-to-dec",
+        "context": "別場面・同じ長さを小数でも表す",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "同じ長さを小数でも表す。\n11/50 を小数で表しましょう。",
+        "answer": "0.22",
+        "oracle": "quot",
+        "args": [
+          11,
+          50
+        ],
+        "format": "decimal",
+        "predictions": {}
+      },
+      {
+        "id": "G5B3FRACDEC-7",
+        "role": "delayed",
+        "target": "f5-frac-to-dec",
+        "context": "後日・別の日に数直線へ置く分数",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の日に数直線へ置く分数。\n13/20 を小数で表しましょう。",
+        "answer": "0.65",
+        "oracle": "quot",
+        "args": [
+          13,
+          20
+        ],
+        "format": "decimal",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G5B3QUAD",
+    "grade": 5,
+    "target": "g5-angle-sum-quad",
+    "topic": "tb-g5-angle-sum-quad",
+    "related": "g5-angle-sum-tri",
+    "stage": "shape-angles/3",
+    "stagePolicy": "verified",
+    "title": "四角形の内角和で残りの角を求める",
+    "claim": "四角形の内角和で残りの角を求める",
+    "hypotheses": [
+      "360°から既知の角を二つだけ引く",
+      "分かっている角の和をそのまま答える"
+    ],
+    "practice": "対角線を1本引いて三角形が二つでき、合計360°になることを図で確かめる。",
+    "process": "対角線をどこに引き、既知の三角を全部使ったか観察する。",
+    "models": "360°から既知の角を二つだけ引く／分かっている角の和をそのまま答える",
+    "interpretation": "複数の反応を照合するための問いです。単発の回答や速度で判断せず、作業や理由は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G5B3QUAD-1",
+        "role": "anchor",
+        "target": "g5-angle-sum-quad",
+        "context": "代表・紙の四角形",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "紙の四角形。\nへこんでいない四角形の内角が 84°、96°、112° と分かりました。残りの内角は何度ですか。",
+        "answer": "68",
+        "oracle": "sub",
+        "args": [
+          360,
+          292
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "180",
+          "H2": "292"
+        }
+      },
+      {
+        "id": "G5B3QUAD-2",
+        "role": "probe",
+        "target": "g5-angle-sum-quad",
+        "context": "対照A・直角を二つ含む四角形",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "直角を二つ含む四角形。\nへこんでいない四角形の内角が 90°、90°、108° と分かりました。残りの内角は何度ですか。",
+        "answer": "72",
+        "oracle": "sub",
+        "args": [
+          360,
+          288
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "180",
+          "H2": "288"
+        }
+      },
+      {
+        "id": "G5B3QUAD-3",
+        "role": "probe",
+        "target": "g5-angle-sum-quad",
+        "context": "対照B・三つの角が等しい四角形",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "三つの角が等しい四角形。\nへこんでいない四角形の内角が 88°、88°、88° と分かりました。残りの内角は何度ですか。",
+        "answer": "96",
+        "oracle": "sub",
+        "args": [
+          360,
+          264
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "184",
+          "H2": "264"
+        }
+      },
+      {
+        "id": "G5B3QUAD-4",
+        "role": "replicate",
+        "target": "g5-angle-sum-quad",
+        "context": "再確認・窓枠の四角形",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "窓枠の四角形。\nへこんでいない四角形の内角が 72°、110°、94° と分かりました。残りの内角は何度ですか。",
+        "answer": "84",
+        "oracle": "sub",
+        "args": [
+          360,
+          276
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "178",
+          "H2": "276"
+        }
+      },
+      {
+        "id": "G5B3QUAD-5",
+        "role": "independent",
+        "target": "g5-angle-sum-quad",
+        "context": "自力別問・別の多角形カード",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の多角形カード。\nへこんでいない四角形の内角が 75°、95°、125° と分かりました。残りの内角は何度ですか。",
+        "answer": "65",
+        "oracle": "sub",
+        "args": [
+          360,
+          295
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G5B3QUAD-6",
+        "role": "transfer",
+        "target": "g5-angle-sum-quad",
+        "context": "別場面・板で作る四角い枠",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "板で作る四角い枠。\nへこんでいない四角形の内角が 68°、102°、118° と分かりました。残りの内角は何度ですか。",
+        "answer": "72",
+        "oracle": "sub",
+        "args": [
+          360,
+          288
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G5B3QUAD-7",
+        "role": "delayed",
+        "target": "g5-angle-sum-quad",
+        "context": "後日・別の日に測った四角形",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の日に測った四角形。\nへこんでいない四角形の内角が 82°、98°、105° と分かりました。残りの内角は何度ですか。",
+        "answer": "75",
+        "oracle": "sub",
+        "args": [
+          360,
+          285
+        ],
+        "format": "integer",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G5B3DIAM",
+    "grade": 5,
+    "target": "g5-circumference-diameter",
+    "topic": "tb-g5-circumference-diameter",
+    "related": "g5-pi",
+    "stage": "circle-perimeter/6",
+    "stagePolicy": "verified",
+    "title": "円周を円周率で割って直径を求める",
+    "claim": "円周を円周率で割って直径を求める",
+    "hypotheses": [
+      "直径を求めた後さらに2で割る",
+      "円周に3.14を掛ける"
+    ],
+    "practice": "円周が直径の3.14倍と書いてから、未知の直径に戻る操作を考える。",
+    "process": "図で直径と半径を指し、掛けるか割るかを式から説明する。",
+    "models": "直径を求めた後さらに2で割る／円周に3.14を掛ける",
+    "interpretation": "複数の反応を照合するための問いです。単発の回答や速度で判断せず、作業や理由は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G5B3DIAM-1",
+        "role": "anchor",
+        "target": "g5-circumference-diameter",
+        "context": "代表・丸い紙のふち",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "丸い紙のふち。\n円周は 37.68 cm です。円周率を3.14として、直径は何cmですか。",
+        "answer": "12",
+        "oracle": "quot",
+        "args": [
+          3768,
+          314
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "6",
+          "H2": "118.3152"
+        }
+      },
+      {
+        "id": "G5B3DIAM-2",
+        "role": "probe",
+        "target": "g5-circumference-diameter",
+        "context": "対照A・車輪のふち",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "車輪のふち。\n円周は 47.1 cm です。円周率を3.14として、直径は何cmですか。",
+        "answer": "15",
+        "oracle": "quot",
+        "args": [
+          4710,
+          314
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "7.5",
+          "H2": "147.894"
+        }
+      },
+      {
+        "id": "G5B3DIAM-3",
+        "role": "probe",
+        "target": "g5-circumference-diameter",
+        "context": "対照B・丸い容器のふた",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "丸い容器のふた。\n円周は 23.55 cm です。円周率を3.14として、直径は何cmですか。",
+        "answer": "7.5",
+        "oracle": "quot",
+        "args": [
+          2355,
+          314
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "3.75",
+          "H2": "73.947"
+        }
+      },
+      {
+        "id": "G5B3DIAM-4",
+        "role": "replicate",
+        "target": "g5-circumference-diameter",
+        "context": "再確認・丸いふたの縁",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "丸いふたの縁。\n円周は 53.38 cm です。円周率を3.14として、直径は何cmですか。",
+        "answer": "17",
+        "oracle": "quot",
+        "args": [
+          5338,
+          314
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "8.5",
+          "H2": "167.6132"
+        }
+      },
+      {
+        "id": "G5B3DIAM-5",
+        "role": "independent",
+        "target": "g5-circumference-diameter",
+        "context": "自力別問・円形の工作材料",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "円形の工作材料。\n円周は 62.8 cm です。円周率を3.14として、直径は何cmですか。",
+        "answer": "20",
+        "oracle": "quot",
+        "args": [
+          6280,
+          314
+        ],
+        "format": "decimal",
+        "predictions": {}
+      },
+      {
+        "id": "G5B3DIAM-6",
+        "role": "transfer",
+        "target": "g5-circumference-diameter",
+        "context": "別場面・丸い台に巻いたひも",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "丸い台に巻いたひも。\n円周は 76.93 cm です。円周率を3.14として、直径は何cmですか。",
+        "answer": "24.5",
+        "oracle": "quot",
+        "args": [
+          7693,
+          314
+        ],
+        "format": "decimal",
+        "predictions": {}
+      },
+      {
+        "id": "G5B3DIAM-7",
+        "role": "delayed",
+        "target": "g5-circumference-diameter",
+        "context": "後日・別の日に測った円のふち",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の日に測った円のふち。\n円周は 91.06 cm です。円周率を3.14として、直径は何cmですか。",
+        "answer": "29",
+        "oracle": "quot",
+        "args": [
+          9106,
+          314
+        ],
+        "format": "decimal",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G5B3CONGR",
+    "grade": 5,
+    "target": "g5-congruence",
+    "topic": "tb-g5-congruence",
+    "related": "g4-quadrilaterals",
+    "stage": "congruence/4",
+    "stagePolicy": "verified",
+    "title": "合同な三角形の対応順から辺を選ぶ",
+    "claim": "合同な三角形の対応順から辺を選ぶ",
+    "hypotheses": [
+      "右側の頂点を文字順に並べ替えて対応させる",
+      "対応した頂点から出る隣の辺を選ぶ"
+    ],
+    "practice": "重ねた図に対応する頂点を順に結び、両端が対応する辺に印を付ける。",
+    "process": "採点は対応する辺の長さ。重ねる操作や回転後の対応の説明は観察する。",
+    "models": "右側の頂点を文字順に並べ替えて対応させる／対応した頂点から出る隣の辺を選ぶ",
+    "interpretation": "複数の反応を照合するための問いです。単発の回答や速度で判断せず、作業や理由は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G5B3CONGR-1",
+        "role": "anchor",
+        "target": "g5-congruence",
+        "context": "代表・合同なカードA",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "合同なカードA。\n△ABC と △QRP は、書いた頂点の順に対応して合同です。QR=7 cm、RP=8 cm、PQ=9 cm。辺 AB の長さは何cmですか。",
+        "answer": "7",
+        "oracle": "stated",
+        "args": [
+          7
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "9",
+          "H2": "9"
+        }
+      },
+      {
+        "id": "G5B3CONGR-2",
+        "role": "probe",
+        "target": "g5-congruence",
+        "context": "対照A・合同なカードB",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "合同なカードB。\n△DEF と △STU は、書いた頂点の順に対応して合同です。ST=8 cm、TU=10 cm、US=11 cm。辺 EF の長さは何cmですか。",
+        "answer": "10",
+        "oracle": "stated",
+        "args": [
+          10
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "10",
+          "H2": "8"
+        }
+      },
+      {
+        "id": "G5B3CONGR-3",
+        "role": "probe",
+        "target": "g5-congruence",
+        "context": "対照B・合同なカードC",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "合同なカードC。\n△GHI と △YWX は、書いた頂点の順に対応して合同です。YW=9 cm、WX=11 cm、XY=12 cm。辺 IG の長さは何cmですか。",
+        "answer": "12",
+        "oracle": "stated",
+        "args": [
+          12
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "9",
+          "H2": "11"
+        }
+      },
+      {
+        "id": "G5B3CONGR-4",
+        "role": "replicate",
+        "target": "g5-congruence",
+        "context": "再確認・回転させたカード",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "回転させたカード。\n△ABC と △RPQ は、書いた頂点の順に対応して合同です。RP=10 cm、PQ=11 cm、QR=13 cm。辺 BC の長さは何cmですか。",
+        "answer": "11",
+        "oracle": "stated",
+        "args": [
+          11
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "13",
+          "H2": "10"
+        }
+      },
+      {
+        "id": "G5B3CONGR-5",
+        "role": "independent",
+        "target": "g5-congruence",
+        "context": "自力別問・別の紙の三角形",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の紙の三角形。\n△DEF と △UST は、書いた頂点の順に対応して合同です。US=11 cm、ST=13 cm、TU=14 cm。辺 DE の長さは何cmですか。",
+        "answer": "11",
+        "oracle": "stated",
+        "args": [
+          11
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G5B3CONGR-6",
+        "role": "transfer",
+        "target": "g5-congruence",
+        "context": "別場面・三角形の同じ部品",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "三角形の同じ部品。\n△GHI と △XYW は、書いた頂点の順に対応して合同です。XY=12 cm、YW=14 cm、WX=15 cm。辺 IG の長さは何cmですか。",
+        "answer": "15",
+        "oracle": "stated",
+        "args": [
+          15
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G5B3CONGR-7",
+        "role": "delayed",
+        "target": "g5-congruence",
+        "context": "後日・別の日に重ねる部品",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の日に重ねる部品。\n△ABC と △PRQ は、書いた頂点の順に対応して合同です。PR=13 cm、RQ=15 cm、QP=16 cm。辺 AB の長さは何cmですか。",
+        "answer": "13",
+        "oracle": "stated",
+        "args": [
+          13
+        ],
+        "format": "integer",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G5B3NET",
+    "grade": 5,
+    "target": "g5-prism-net",
+    "topic": "tb-g5-prism-net",
+    "related": "g5-prism-cylinder",
+    "stage": "prisms-cylinders/6",
+    "stagePolicy": "verified",
+    "title": "角柱の展開図に必要な底面と側面の枚数を選ぶ",
+    "claim": "角柱の展開図に必要な底面と側面の枚数を選ぶ",
+    "hypotheses": [
+      "底面は一枚で閉じられるとする",
+      "側面は底面の辺の数より一枚多いとする"
+    ],
+    "practice": "上下の底面を別々に置き、底面の周りの各辺に側面を一枚ずつ対応させる。",
+    "process": "自動判定は必要枚数だけ。どの辺をつなげば重ならずに閉じるかは、実際に折る場面で観察する。",
+    "models": "底面は一枚で閉じられるとする／側面は底面の辺の数より一枚多いとする",
+    "interpretation": "複数の反応を照合するための問いです。単発の回答や速度で判断せず、作業や理由は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G5B3NET-1",
+        "role": "anchor",
+        "target": "g5-prism-net",
+        "context": "代表・三角形の底面",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "三角形の底面。\n三角形を底面に持つ角柱の展開図を用意します。長方形の側面と三角形の底面は何枚ずつ必要ですか。並べ方はここでは問いません。\n1：側面 3 枚・底面 2 枚\n2：側面 3 枚・底面 1 枚\n3：側面 4 枚・底面 2 枚",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G5B3NET-2",
+        "role": "probe",
+        "target": "g5-prism-net",
+        "context": "対照A・四角形の底面",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "四角形の底面。\n四角形を底面に持つ角柱の展開図を用意します。長方形の側面と四角形の底面は何枚ずつ必要ですか。並べ方はここでは問いません。\n1：側面 4 枚・底面 1 枚\n2：側面 5 枚・底面 2 枚\n3：側面 4 枚・底面 2 枚",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G5B3NET-3",
+        "role": "probe",
+        "target": "g5-prism-net",
+        "context": "対照B・五角形の底面",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "五角形の底面。\n五角形を底面に持つ角柱の展開図を用意します。長方形の側面と五角形の底面は何枚ずつ必要ですか。並べ方はここでは問いません。\n1：側面 6 枚・底面 2 枚\n2：側面 5 枚・底面 2 枚\n3：側面 5 枚・底面 1 枚",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G5B3NET-4",
+        "role": "replicate",
+        "target": "g5-prism-net",
+        "context": "再確認・六角形の底面",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "六角形の底面。\n六角形を底面に持つ角柱の展開図を用意します。長方形の側面と六角形の底面は何枚ずつ必要ですか。並べ方はここでは問いません。\n1：側面 6 枚・底面 2 枚\n2：側面 6 枚・底面 1 枚\n3：側面 7 枚・底面 2 枚",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G5B3NET-5",
+        "role": "independent",
+        "target": "g5-prism-net",
+        "context": "自力別問・七角形の底面",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "七角形の底面。\n七角形を底面に持つ角柱の展開図を用意します。長方形の側面と七角形の底面は何枚ずつ必要ですか。並べ方はここでは問いません。\n1：側面 7 枚・底面 1 枚\n2：側面 8 枚・底面 2 枚\n3：側面 7 枚・底面 2 枚",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G5B3NET-6",
+        "role": "transfer",
+        "target": "g5-prism-net",
+        "context": "別場面・八角形の箱を作る材料",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "八角形の箱を作る材料。\n八角形を底面に持つ角柱の展開図を用意します。長方形の側面と八角形の底面は何枚ずつ必要ですか。並べ方はここでは問いません。\n1：側面 9 枚・底面 2 枚\n2：側面 8 枚・底面 2 枚\n3：側面 8 枚・底面 1 枚",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G5B3NET-7",
+        "role": "delayed",
+        "target": "g5-prism-net",
+        "context": "後日・別の日に作る九角形の筒",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の日に作る九角形の筒。\n九角形を底面に持つ角柱の展開図を用意します。長方形の側面と九角形の底面は何枚ずつ必要ですか。並べ方はここでは問いません。\n1：側面 9 枚・底面 2 枚\n2：側面 9 枚・底面 1 枚\n3：側面 10 枚・底面 2 枚",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      }
+    ]
+  }
+]

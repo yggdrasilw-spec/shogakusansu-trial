@@ -1,0 +1,2003 @@
+[
+  {
+    "code": "G3FSUM",
+    "grade": 3,
+    "title": "同じ分母の分数を足す",
+    "topic": "c-same",
+    "target": "f3-frac-addsub",
+    "related": "f3-frac-addsub",
+    "claim": "同じ大きさの一つ分をあわせて表せるか",
+    "required": [
+      "同じ分母",
+      "何こ分"
+    ],
+    "strategies": [
+      "同じ一つ分の個数だけを足す"
+    ],
+    "hypotheses": [
+      "分母も足す",
+      "分子どうしを引く"
+    ],
+    "noise": [
+      "分数の表記",
+      "＋と−の読み"
+    ],
+    "practice": "同じ長さの帯を同じ数に等分して、二つの着色分を一つの帯に並べ、一つ分の大きさと個数を言い分ける。",
+    "process": "同じ長さの帯を同じ数に等分して、二つの着色分を一つの帯に並べ、一つ分の大きさと個数を言い分ける。",
+    "models": "分母も足す／分子どうしを引く",
+    "interpretation": "対照の答えが仮説の予測と合わなければ、その場面では仮説は支持されない。合っても原因とは決めない。",
+    "items": [
+      {
+        "id": "G3FSUM-1",
+        "role": "anchor",
+        "target": "f3-frac-addsub",
+        "scope": "focus",
+        "load": "core",
+        "context": "同じ五等分",
+        "prompt": "1/5 ＋ 3/5 は いくつですか。分数で 書きましょう。",
+        "oracle": "frac",
+        "args": [
+          1,
+          5,
+          3,
+          5
+        ],
+        "answer": "4/5",
+        "format": "fraction",
+        "predictions": {
+          "H1": "4/10",
+          "H2": "2/5"
+        }
+      },
+      {
+        "id": "G3FSUM-2",
+        "role": "probe",
+        "target": "f3-frac-addsub",
+        "scope": "focus",
+        "load": "reduced",
+        "context": "同じ七等分",
+        "prompt": "2/7 ＋ 3/7 は いくつですか。分数で 書きましょう。",
+        "oracle": "frac",
+        "args": [
+          2,
+          7,
+          3,
+          7
+        ],
+        "answer": "5/7",
+        "format": "fraction",
+        "predictions": {
+          "H1": "5/14",
+          "H2": "1/7"
+        }
+      },
+      {
+        "id": "G3FSUM-3",
+        "role": "probe",
+        "target": "f3-frac-addsub",
+        "scope": "focus",
+        "load": "reduced",
+        "context": "0を足す対照",
+        "prompt": "3/8 ＋ 0/8 は いくつですか。分数で 書きましょう。",
+        "oracle": "frac",
+        "args": [
+          3,
+          8,
+          0,
+          8
+        ],
+        "answer": "3/8",
+        "format": "fraction",
+        "predictions": {
+          "H1": "3/16",
+          "H2": "3/8"
+        }
+      },
+      {
+        "id": "G3FSUM-4",
+        "role": "replicate",
+        "target": "f3-frac-addsub",
+        "scope": "focus",
+        "load": "core",
+        "context": "同じ九等分",
+        "prompt": "2/9 ＋ 5/9 は いくつですか。分数で 書きましょう。",
+        "oracle": "frac",
+        "args": [
+          2,
+          9,
+          5,
+          9
+        ],
+        "answer": "7/9",
+        "format": "fraction",
+        "predictions": {
+          "H1": "7/18",
+          "H2": "3/9"
+        }
+      },
+      {
+        "id": "G3FSUM-5",
+        "role": "independent",
+        "target": "f3-frac-addsub",
+        "scope": "focus",
+        "load": "core",
+        "context": "同じ六等分",
+        "prompt": "2/6 ＋ 3/6 は いくつですか。分数で 書きましょう。",
+        "oracle": "frac",
+        "args": [
+          2,
+          6,
+          3,
+          6
+        ],
+        "answer": "5/6",
+        "format": "fraction",
+        "predictions": {}
+      },
+      {
+        "id": "G3FSUM-6",
+        "role": "transfer",
+        "target": "f3-frac-addsub",
+        "scope": "focus",
+        "load": "core",
+        "context": "帯の場面",
+        "prompt": "同じ大きさをもとにした 8分の1 と 8分の5を あわせます。何分のいくつですか。",
+        "oracle": "frac",
+        "args": [
+          1,
+          8,
+          5,
+          8
+        ],
+        "answer": "6/8",
+        "format": "fraction",
+        "predictions": {}
+      },
+      {
+        "id": "G3FSUM-7",
+        "role": "delayed",
+        "target": "f3-frac-addsub",
+        "scope": "focus",
+        "load": "core",
+        "context": "同じ八等分",
+        "prompt": "3/8 ＋ 4/8 は いくつですか。分数で 書きましょう。",
+        "oracle": "frac",
+        "args": [
+          3,
+          8,
+          4,
+          8
+        ],
+        "answer": "7/8",
+        "format": "fraction",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G3FUNIT",
+    "grade": 3,
+    "title": "単位分数のいくつ分",
+    "topic": "c-unit",
+    "target": "f3-unit-frac",
+    "related": "f3-unit-frac",
+    "stage": "fraction-three/2",
+    "claim": "一つ分と一つ分の個数を区別できるか",
+    "required": [
+      "分母",
+      "分子"
+    ],
+    "strategies": [
+      "分子を一つ分の個数として読む"
+    ],
+    "hypotheses": [
+      "分母を個数として答える",
+      "始めの一つを数えずに一つ引く"
+    ],
+    "noise": [
+      "分数の読み方",
+      "いくつ分の読み"
+    ],
+    "practice": "同じ帯を等分して一つ分を取り、その一つ分だけを順に並べて印をつける。",
+    "process": "同じ帯を等分して一つ分を取り、その一つ分だけを順に並べて印をつける。",
+    "models": "分母を個数として答える／始めの一つを数えずに一つ引く",
+    "interpretation": "対照の答えが仮説の予測と合わなければ、その場面では仮説は支持されない。合っても原因とは決めない。",
+    "items": [
+      {
+        "id": "G3FUNIT-1",
+        "role": "anchor",
+        "target": "f3-unit-frac",
+        "scope": "focus",
+        "load": "core",
+        "context": "八等分のうち三つ",
+        "prompt": "8分の3 は、8分の1 が いくつ分ですか。",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "answer": "3",
+        "format": "integer",
+        "predictions": {
+          "H1": "8",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G3FUNIT-2",
+        "role": "probe",
+        "target": "f3-unit-frac",
+        "scope": "focus",
+        "load": "reduced",
+        "context": "七等分のうち五つ",
+        "prompt": "7分の5 は、7分の1 が いくつ分ですか。",
+        "oracle": "stated",
+        "args": [
+          5
+        ],
+        "answer": "5",
+        "format": "integer",
+        "predictions": {
+          "H1": "7",
+          "H2": "4"
+        }
+      },
+      {
+        "id": "G3FUNIT-3",
+        "role": "probe",
+        "target": "f3-unit-frac",
+        "scope": "focus",
+        "load": "reduced",
+        "context": "全体になる対照",
+        "prompt": "6分の6 は、6分の1 が いくつ分ですか。",
+        "oracle": "stated",
+        "args": [
+          6
+        ],
+        "answer": "6",
+        "format": "integer",
+        "predictions": {
+          "H1": "6",
+          "H2": "5"
+        }
+      },
+      {
+        "id": "G3FUNIT-4",
+        "role": "replicate",
+        "target": "f3-unit-frac",
+        "scope": "focus",
+        "load": "core",
+        "context": "九等分のうち四つ",
+        "prompt": "9分の4 は、9分の1 が いくつ分ですか。",
+        "oracle": "stated",
+        "args": [
+          4
+        ],
+        "answer": "4",
+        "format": "integer",
+        "predictions": {
+          "H1": "9",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G3FUNIT-5",
+        "role": "independent",
+        "target": "f3-unit-frac",
+        "scope": "focus",
+        "load": "core",
+        "context": "六等分のうち二つ",
+        "prompt": "6分の2 は、6分の1 が いくつ分ですか。",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "answer": "2",
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G3FUNIT-6",
+        "role": "transfer",
+        "target": "f3-unit-frac",
+        "scope": "focus",
+        "load": "core",
+        "context": "ひもを部分に分ける",
+        "prompt": "10分の8 mの ひもを、10分の1 mずつの 部分に 分けます。いくつ分ですか。",
+        "oracle": "stated",
+        "args": [
+          8
+        ],
+        "answer": "8",
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G3FUNIT-7",
+        "role": "delayed",
+        "target": "f3-unit-frac",
+        "scope": "focus",
+        "load": "core",
+        "context": "十等分のうち七つ",
+        "prompt": "10分の7 は、10分の1 が いくつ分ですか。",
+        "oracle": "stated",
+        "args": [
+          7
+        ],
+        "answer": "7",
+        "format": "integer",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G3FWHOLE",
+    "grade": 3,
+    "title": "指定された全体を分数で表す",
+    "topic": "tb-f3-frac-meaning",
+    "target": "f3-frac-meaning",
+    "related": "f3-frac-meaning",
+    "stage": "fraction-three/2",
+    "claim": "指定された全体を分母の基準にできるか",
+    "required": [
+      "指定された全体",
+      "印のある部分"
+    ],
+    "strategies": [
+      "指定された行にだけ注目して全体と部分を数える"
+    ],
+    "hypotheses": [
+      "別の帯の全体を使う",
+      "印がない部分の割合を答える"
+    ],
+    "noise": [
+      "行名の読み",
+      "記号の見え方"
+    ],
+    "practice": "全体のわくを先に囲む。同じ長さの小片を並べ、わく内の全部と印がある部分を別々に数える。",
+    "process": "全体のわくを先に囲む。同じ長さの小片を並べ、わく内の全部と印がある部分を別々に数える。",
+    "models": "別の帯の全体を使う／印がない部分の割合を答える",
+    "interpretation": "対照の答えが仮説の予測と合わなければ、その場面では仮説は支持されない。合っても原因とは決めない。",
+    "items": [
+      {
+        "id": "G3FWHOLE-1",
+        "role": "anchor",
+        "target": "f3-frac-meaning",
+        "scope": "focus",
+        "load": "core",
+        "context": "長さの違う帯",
+        "prompt": "一つ分の はばは どちらも 同じです。■は 印のある 部分です。青い帯の 印のある 部分は、青い帯全体の 何分のいくつですか。\nもう一方　□ □ □ □ □\n青い帯　■ ■ ■ □ □ □ □ □",
+        "oracle": "ratio",
+        "args": [
+          3,
+          8
+        ],
+        "answer": "3/8",
+        "format": "fraction",
+        "predictions": {
+          "H1": "3/5",
+          "H2": "5/8"
+        }
+      },
+      {
+        "id": "G3FWHOLE-2",
+        "role": "probe",
+        "target": "f3-frac-meaning",
+        "scope": "focus",
+        "load": "reduced",
+        "context": "指定側が短い",
+        "prompt": "一つ分の はばは どちらも 同じです。■は 印のある 部分です。赤い帯の 印のある 部分は、赤い帯全体の 何分のいくつですか。\nもう一方　□ □ □ □ □ □ □ □ □\n赤い帯　■ ■ □ □ □ □ □",
+        "oracle": "ratio",
+        "args": [
+          2,
+          7
+        ],
+        "answer": "2/7",
+        "format": "fraction",
+        "predictions": {
+          "H1": "2/9",
+          "H2": "5/7"
+        }
+      },
+      {
+        "id": "G3FWHOLE-3",
+        "role": "probe",
+        "target": "f3-frac-meaning",
+        "scope": "focus",
+        "load": "reduced",
+        "context": "全体の長さが同じ対照",
+        "prompt": "一つ分の はばは どちらも 同じです。■は 印のある 部分です。白い帯の 印のある 部分は、白い帯全体の 何分のいくつですか。\nもう一方　□ □ □ □ □ □\n白い帯　■ ■ □ □ □ □",
+        "oracle": "ratio",
+        "args": [
+          2,
+          6
+        ],
+        "answer": "2/6",
+        "format": "fraction",
+        "predictions": {
+          "H1": "2/6",
+          "H2": "4/6"
+        }
+      },
+      {
+        "id": "G3FWHOLE-4",
+        "role": "replicate",
+        "target": "f3-frac-meaning",
+        "scope": "focus",
+        "load": "core",
+        "context": "二本の札",
+        "prompt": "一つ分の はばは どちらも 同じです。■は 印のある 部分です。右の札の 印のある 部分は、右の札全体の 何分のいくつですか。\nもう一方　□ □ □ □\n右の札　■ ■ ■ ■ □ □ □ □ □",
+        "oracle": "ratio",
+        "args": [
+          4,
+          9
+        ],
+        "answer": "4/9",
+        "format": "fraction",
+        "predictions": {
+          "H1": "4/4",
+          "H2": "5/9"
+        }
+      },
+      {
+        "id": "G3FWHOLE-5",
+        "role": "independent",
+        "target": "f3-frac-meaning",
+        "scope": "focus",
+        "load": "core",
+        "context": "厚紙の帯",
+        "prompt": "一つ分の はばは どちらも 同じです。■は 印のある 部分です。しまの帯の 印のある 部分は、しまの帯全体の 何分のいくつですか。\nもう一方　□ □ □\nしまの帯　■ ■ ■ ■ ■ □ □ □",
+        "oracle": "ratio",
+        "args": [
+          5,
+          8
+        ],
+        "answer": "5/8",
+        "format": "fraction",
+        "predictions": {}
+      },
+      {
+        "id": "G3FWHOLE-6",
+        "role": "transfer",
+        "target": "f3-frac-meaning",
+        "scope": "focus",
+        "load": "core",
+        "context": "見本とひも",
+        "prompt": "見本は 同じ 長さの 小片8本分。丸印のひもは 小片6本分で、その うち 4本に 印が あります。丸印のひも全体を もとにすると、印の 部分は 何分のいくつですか。",
+        "oracle": "ratio",
+        "args": [
+          4,
+          6
+        ],
+        "answer": "4/6",
+        "format": "fraction",
+        "predictions": {}
+      },
+      {
+        "id": "G3FWHOLE-7",
+        "role": "delayed",
+        "target": "f3-frac-meaning",
+        "scope": "focus",
+        "load": "core",
+        "context": "紙テープ",
+        "prompt": "一つ分の はばは どちらも 同じです。■は 印のある 部分です。下のテープの 印のある 部分は、下のテープ全体の 何分のいくつですか。\nもう一方　□ □ □ □ □ □ □\n下のテープ　■ ■ □ □ □ □ □ □ □ □",
+        "oracle": "ratio",
+        "args": [
+          2,
+          10
+        ],
+        "answer": "2/10",
+        "format": "fraction",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G3BAR",
+    "grade": 3,
+    "title": "棒グラフの二項目の差と合計",
+    "topic": "tb-d3-bar",
+    "target": "d3-bar",
+    "related": "d3-bar",
+    "stage": "bar-table/5",
+    "claim": "棒から読んだ二つの数を、聞かれた差か合計にできるか",
+    "required": [
+      "1目盛り分",
+      "二つの棒",
+      "差と合計"
+    ],
+    "strategies": [
+      "目盛りを数に直してから合計か差かを選ぶ"
+    ],
+    "hypotheses": [
+      "多い方の数をそのまま答える",
+      "いつも二つの数を足す"
+    ],
+    "noise": [
+      "目盛りを読む力",
+      "ちがいという語"
+    ],
+    "practice": "何個分の棒かを先に確かめ、長い棒と短い棒の先の間だけを指し示す。合計のときは二つとも使う。",
+    "process": "何個分の棒かを先に確かめ、長い棒と短い棒の先の間だけを指し示す。合計のときは二つとも使う。",
+    "models": "多い方の数をそのまま答える／いつも二つの数を足す",
+    "interpretation": "対照の答えが仮説の予測と合わなければ、その場面では仮説は支持されない。合っても原因とは決めない。",
+    "items": [
+      {
+        "id": "G3BAR-1",
+        "role": "anchor",
+        "target": "d3-bar",
+        "scope": "focus",
+        "load": "core",
+        "context": "図書の差",
+        "prompt": "貸し出した 本の 数です。棒の ■1こ分は 2さつです。 二つの ちがいは いくつですか。\nA　■ ■ ■\nB　■ ■ ■ ■ ■ ■",
+        "oracle": "sub",
+        "args": [
+          12,
+          6
+        ],
+        "answer": "6",
+        "format": "integer",
+        "predictions": {
+          "H1": "12",
+          "H2": "18"
+        }
+      },
+      {
+        "id": "G3BAR-2",
+        "role": "probe",
+        "target": "d3-bar",
+        "scope": "focus",
+        "load": "reduced",
+        "context": "行を入れ替えた差",
+        "prompt": "観察カードの 数です。棒の ■1こ分は 3まいです。 二つの ちがいは いくつですか。\nA　■ ■ ■ ■ ■ ■ ■\nB　■ ■",
+        "oracle": "sub",
+        "args": [
+          21,
+          6
+        ],
+        "answer": "15",
+        "format": "integer",
+        "predictions": {
+          "H1": "21",
+          "H2": "27"
+        }
+      },
+      {
+        "id": "G3BAR-3",
+        "role": "probe",
+        "target": "d3-bar",
+        "scope": "focus",
+        "load": "reduced",
+        "context": "合計を聞く対照",
+        "prompt": "回収した びんの 数です。棒の ■1こ分は 4本です。 二つの 合計は いくつですか。\nA　■ ■ ■ ■\nB　■ ■",
+        "oracle": "add",
+        "args": [
+          16,
+          8
+        ],
+        "answer": "24",
+        "format": "integer",
+        "predictions": {
+          "H1": "16",
+          "H2": "24"
+        }
+      },
+      {
+        "id": "G3BAR-4",
+        "role": "replicate",
+        "target": "d3-bar",
+        "scope": "focus",
+        "load": "core",
+        "context": "紙工作の差",
+        "prompt": "紙工作の 数です。棒の ■1こ分は 5こです。 二つの ちがいは いくつですか。\nA　■ ■ ■ ■ ■ ■\nB　■ ■ ■",
+        "oracle": "sub",
+        "args": [
+          30,
+          15
+        ],
+        "answer": "15",
+        "format": "integer",
+        "predictions": {
+          "H1": "30",
+          "H2": "45"
+        }
+      },
+      {
+        "id": "G3BAR-5",
+        "role": "independent",
+        "target": "d3-bar",
+        "scope": "focus",
+        "load": "core",
+        "context": "参加者の差",
+        "prompt": "参加した 人の 数です。棒の ■1こ分は 4人です。 二つの ちがいは いくつですか。\nA　■ ■\nB　■ ■ ■ ■ ■",
+        "oracle": "sub",
+        "args": [
+          20,
+          8
+        ],
+        "answer": "12",
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G3BAR-6",
+        "role": "transfer",
+        "target": "d3-bar",
+        "scope": "focus",
+        "load": "core",
+        "context": "目盛りが変わった合計",
+        "prompt": "色紙の 数です。棒の ■1こ分は 6まいです。 二つの 合計は いくつですか。\nA　■ ■\nB　■ ■ ■ ■",
+        "oracle": "add",
+        "args": [
+          12,
+          24
+        ],
+        "answer": "36",
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G3BAR-7",
+        "role": "delayed",
+        "target": "d3-bar",
+        "scope": "focus",
+        "load": "core",
+        "context": "同じ高さの差",
+        "prompt": "花の なえの 数です。棒の ■1こ分は 3本です。 二つの ちがいは いくつですか。\nA　■ ■ ■ ■\nB　■ ■ ■ ■",
+        "oracle": "sub",
+        "args": [
+          12,
+          12
+        ],
+        "answer": "0",
+        "format": "integer",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G3DMEAN",
+    "grade": 3,
+    "title": "一より小さい量を小数で書く",
+    "topic": "tb-f3-dec-meaning",
+    "target": "f3-dec-meaning",
+    "related": "f3-dec-meaning",
+    "stage": "decimal-meaning/1",
+    "claim": "10等分した部分の量を0.1の個数として小数に表せるか",
+    "required": [
+      "もとの1",
+      "10等分",
+      "取った部分"
+    ],
+    "strategies": [
+      "一つ分は0.1ととらえて数える"
+    ],
+    "hypotheses": [
+      "0.1の個数を整数で答える",
+      "残ったほうを小数で答える"
+    ],
+    "noise": [
+      "数字と小数点の入力",
+      "白黒の見分け"
+    ],
+    "practice": "1の全体を10個の等しい区画に分け、一つに0.1を対応させてから色部分を一つずつ数える。",
+    "process": "1の全体を10個の等しい区画に分け、一つに0.1を対応させてから色部分を一つずつ数える。",
+    "models": "0.1の個数を整数で答える／残ったほうを小数で答える",
+    "interpretation": "対照の答えが仮説の予測と合わなければ、その場面では仮説は支持されない。合っても原因とは決めない。",
+    "items": [
+      {
+        "id": "G3DMEAN-1",
+        "role": "anchor",
+        "target": "f3-dec-meaning",
+        "scope": "focus",
+        "load": "core",
+        "context": "長さの帯",
+        "prompt": "1 mを 10等分した 帯です。■の 部分を 読みます。\n■ ■ ■ □ □ □ □ □ □ □\n何 mですか。あてはまる 数を えらびましょう。",
+        "oracle": "ratio",
+        "args": [
+          3,
+          10
+        ],
+        "answer": "0.3",
+        "format": "decimal",
+        "choices": [
+          "0.3",
+          "3",
+          "0.7"
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "0.7"
+        }
+      },
+      {
+        "id": "G3DMEAN-2",
+        "role": "probe",
+        "target": "f3-dec-meaning",
+        "scope": "focus",
+        "load": "reduced",
+        "context": "かさの帯",
+        "prompt": "1 Lを 10等分した 帯です。■の 部分を 読みます。\n■ ■ ■ ■ ■ ■ ■ □ □ □\n何 Lですか。あてはまる 数を えらびましょう。",
+        "oracle": "ratio",
+        "args": [
+          7,
+          10
+        ],
+        "answer": "0.7",
+        "format": "decimal",
+        "choices": [
+          "7",
+          "0.3",
+          "0.7"
+        ],
+        "predictions": {
+          "H1": "7",
+          "H2": "0.3"
+        }
+      },
+      {
+        "id": "G3DMEAN-3",
+        "role": "probe",
+        "target": "f3-dec-meaning",
+        "scope": "focus",
+        "load": "reduced",
+        "context": "半分で残りも同じ対照",
+        "prompt": "1 cmを 10等分した 帯です。■の 部分を 読みます。\n■ ■ ■ ■ ■ □ □ □ □ □\n何 cmですか。あてはまる 数を えらびましょう。",
+        "oracle": "ratio",
+        "args": [
+          5,
+          10
+        ],
+        "answer": "0.5",
+        "format": "decimal",
+        "choices": [
+          "5",
+          "0.5"
+        ],
+        "predictions": {
+          "H1": "5",
+          "H2": "0.5"
+        }
+      },
+      {
+        "id": "G3DMEAN-4",
+        "role": "replicate",
+        "target": "f3-dec-meaning",
+        "scope": "focus",
+        "load": "core",
+        "context": "紙の長さ",
+        "prompt": "1 mを 10等分した 帯です。■の 部分を 読みます。\n■ ■ ■ ■ ■ ■ ■ ■ □ □\n何 mですか。あてはまる 数を えらびましょう。",
+        "oracle": "ratio",
+        "args": [
+          8,
+          10
+        ],
+        "answer": "0.8",
+        "format": "decimal",
+        "choices": [
+          "0.2",
+          "0.8",
+          "8"
+        ],
+        "predictions": {
+          "H1": "8",
+          "H2": "0.2"
+        }
+      },
+      {
+        "id": "G3DMEAN-5",
+        "role": "independent",
+        "target": "f3-dec-meaning",
+        "scope": "focus",
+        "load": "core",
+        "context": "文章での等分",
+        "prompt": "1 cmを 10等分し、その 2つ分を 取りました。何 cmですか。あてはまる 数を えらびましょう。",
+        "oracle": "ratio",
+        "args": [
+          2,
+          10
+        ],
+        "answer": "0.2",
+        "format": "decimal",
+        "choices": [
+          "0.8",
+          "0.2",
+          "2"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G3DMEAN-6",
+        "role": "transfer",
+        "target": "f3-dec-meaning",
+        "scope": "focus",
+        "load": "core",
+        "context": "液体の等分",
+        "prompt": "1 Lを 10等分し、その 9つ分を 取りました。何 Lですか。あてはまる 数を えらびましょう。",
+        "oracle": "ratio",
+        "args": [
+          9,
+          10
+        ],
+        "answer": "0.9",
+        "format": "decimal",
+        "choices": [
+          "0.9",
+          "9",
+          "0.1"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G3DMEAN-7",
+        "role": "delayed",
+        "target": "f3-dec-meaning",
+        "scope": "focus",
+        "load": "core",
+        "context": "幅の帯",
+        "prompt": "1 cmを 10等分した 帯です。■の 部分を 読みます。\n■ ■ ■ ■ □ □ □ □ □ □\n何 cmですか。あてはまる 数を えらびましょう。",
+        "oracle": "ratio",
+        "args": [
+          4,
+          10
+        ],
+        "answer": "0.4",
+        "format": "decimal",
+        "choices": [
+          "4",
+          "0.6",
+          "0.4"
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G3DUNIT",
+    "grade": 3,
+    "title": "1をこえる小数と0.1の個数",
+    "topic": "s3-dec-unit",
+    "target": "f3-dec-unit",
+    "related": "f3-dec-unit",
+    "stage": "decimal-meaning/2",
+    "claim": "1のまとまりを0.1の10こ分として通算できるか",
+    "required": [
+      "1を0.1の10こに交換",
+      "0.1の部分"
+    ],
+    "strategies": [
+      "整数部の1を10こずつに換算して残りを足す"
+    ],
+    "hypotheses": [
+      "小数点の右の数字だけを答える",
+      "整数部の数字だけを答える"
+    ],
+    "noise": [
+      "「いくつ分」の読み",
+      "単位を見落とす"
+    ],
+    "practice": "1を0.1の10こに交換してから、ばらの0.1と一緒に数える。",
+    "process": "1を0.1の10こに交換してから、ばらの0.1と一緒に数える。",
+    "models": "小数点の右の数字だけを答える／整数部の数字だけを答える",
+    "interpretation": "対照の答えが仮説の予測と合わなければ、その場面では仮説は支持されない。合っても原因とは決めない。",
+    "items": [
+      {
+        "id": "G3DUNIT-1",
+        "role": "anchor",
+        "target": "f3-dec-unit",
+        "scope": "focus",
+        "load": "core",
+        "context": "1と0.4",
+        "prompt": "1.4 mは、0.1 mが いくつ分ですか。",
+        "oracle": "stated",
+        "args": [
+          14
+        ],
+        "answer": "14",
+        "format": "integer",
+        "predictions": {
+          "H1": "4",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G3DUNIT-2",
+        "role": "probe",
+        "target": "f3-dec-unit",
+        "scope": "focus",
+        "load": "reduced",
+        "context": "2と0.3",
+        "prompt": "2.3 cmは、0.1 cmが いくつ分ですか。",
+        "oracle": "stated",
+        "args": [
+          23
+        ],
+        "answer": "23",
+        "format": "integer",
+        "predictions": {
+          "H1": "3",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G3DUNIT-3",
+        "role": "probe",
+        "target": "f3-dec-unit",
+        "scope": "focus",
+        "load": "reduced",
+        "context": "一より小さい対照",
+        "prompt": "0.6 mは、0.1 mが いくつ分ですか。",
+        "oracle": "stated",
+        "args": [
+          6
+        ],
+        "answer": "6",
+        "format": "integer",
+        "predictions": {
+          "H1": "6",
+          "H2": "0"
+        }
+      },
+      {
+        "id": "G3DUNIT-4",
+        "role": "replicate",
+        "target": "f3-dec-unit",
+        "scope": "focus",
+        "load": "core",
+        "context": "1と0.8",
+        "prompt": "1.8 Lは、0.1 Lが いくつ分ですか。",
+        "oracle": "stated",
+        "args": [
+          18
+        ],
+        "answer": "18",
+        "format": "integer",
+        "predictions": {
+          "H1": "8",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G3DUNIT-5",
+        "role": "independent",
+        "target": "f3-dec-unit",
+        "scope": "focus",
+        "load": "core",
+        "context": "2と0.7",
+        "prompt": "2.7 cmは、0.1 cmが いくつ分ですか。",
+        "oracle": "stated",
+        "args": [
+          27
+        ],
+        "answer": "27",
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G3DUNIT-6",
+        "role": "transfer",
+        "target": "f3-dec-unit",
+        "scope": "focus",
+        "load": "core",
+        "context": "0.1 Lをくり返し入れる",
+        "prompt": "水を 3.2 L 入れます。0.1 Lずつ 入れると、何回で 同じ かさに なりますか。",
+        "oracle": "stated",
+        "args": [
+          32
+        ],
+        "answer": "32",
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G3DUNIT-7",
+        "role": "delayed",
+        "target": "f3-dec-unit",
+        "scope": "focus",
+        "load": "core",
+        "context": "整数ちょうど",
+        "prompt": "4.0 mは、0.1 mが いくつ分ですか。",
+        "oracle": "stated",
+        "args": [
+          40
+        ],
+        "answer": "40",
+        "format": "integer",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G3CLASS",
+    "grade": 3,
+    "title": "分類して指定された数を読む",
+    "topic": "tb-d3-classify-table",
+    "target": "d3-classify-table",
+    "related": "d3-classify-table",
+    "stage": "bar-table/1",
+    "claim": "全部や先頭の仲間と、指定された仲間の数を区別できるか",
+    "required": [
+      "分類名",
+      "指定された行"
+    ],
+    "strategies": [
+      "札を分類名ごとに一枚ずつ並べて指定された仲間だけ数える"
+    ],
+    "hypotheses": [
+      "最初に挙げた仲間の数を答える",
+      "全部の札を数える"
+    ],
+    "noise": [
+      "短い分類名の読み分け",
+      "重複して数える"
+    ],
+    "practice": "三つの名前の列を作り、札を一枚ずつ移す。指定された名前の列に指を置いてから数を書く。",
+    "process": "三つの名前の列を作り、札を一枚ずつ移す。指定された名前の列に指を置いてから数を書く。",
+    "models": "最初に挙げた仲間の数を答える／全部の札を数える",
+    "interpretation": "対照の答えが仮説の予測と合わなければ、その場面では仮説は支持されない。合っても原因とは決めない。",
+    "items": [
+      {
+        "id": "G3CLASS-1",
+        "role": "anchor",
+        "target": "d3-classify-table",
+        "scope": "focus",
+        "load": "core",
+        "context": "色の札",
+        "prompt": "仲間は 赤・青・白の 三つです。持ってきた 札を 仲間ごとに 数えます。青の 札は 何まいですか。\n白　赤　青　白　赤　赤",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "answer": "1",
+        "format": "integer",
+        "predictions": {
+          "H1": "3",
+          "H2": "6"
+        }
+      },
+      {
+        "id": "G3CLASS-2",
+        "role": "probe",
+        "target": "d3-classify-table",
+        "scope": "focus",
+        "load": "reduced",
+        "context": "並べ替わった形",
+        "prompt": "仲間は 丸・星・角の 三つです。持ってきた 札を 仲間ごとに 数えます。角の 札は 何まいですか。\n星　丸　角　星　星　角",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "answer": "2",
+        "format": "integer",
+        "predictions": {
+          "H1": "1",
+          "H2": "6"
+        }
+      },
+      {
+        "id": "G3CLASS-3",
+        "role": "probe",
+        "target": "d3-classify-table",
+        "scope": "focus",
+        "load": "reduced",
+        "context": "先頭が指定された対照",
+        "prompt": "仲間は 鳥・花・木の 三つです。持ってきた 札を 仲間ごとに 数えます。鳥の 札は 何まいですか。\n花　鳥　花　鳥　木　花",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "answer": "2",
+        "format": "integer",
+        "predictions": {
+          "H1": "2",
+          "H2": "6"
+        }
+      },
+      {
+        "id": "G3CLASS-4",
+        "role": "replicate",
+        "target": "d3-classify-table",
+        "scope": "focus",
+        "load": "core",
+        "context": "二つの分類が同じ数",
+        "prompt": "仲間は 春・夏・秋の 三つです。持ってきた 札を 仲間ごとに 数えます。秋の 札は 何まいですか。\n夏　春　春　秋　夏　夏　秋",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "answer": "2",
+        "format": "integer",
+        "predictions": {
+          "H1": "2",
+          "H2": "7"
+        }
+      },
+      {
+        "id": "G3CLASS-5",
+        "role": "independent",
+        "target": "d3-classify-table",
+        "scope": "focus",
+        "load": "core",
+        "context": "該当する札がない",
+        "prompt": "仲間は 石・葉・枝の 三つです。持ってきた 札を 仲間ごとに 数えます。葉の 札は 何まいですか。\n枝　石　石　枝　石",
+        "oracle": "stated",
+        "args": [
+          0
+        ],
+        "answer": "0",
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G3CLASS-6",
+        "role": "transfer",
+        "target": "d3-classify-table",
+        "scope": "focus",
+        "load": "core",
+        "context": "館内の担当札",
+        "prompt": "仲間は 音・図・本の 三つです。持ってきた 札を 仲間ごとに 数えます。本の 札は 何まいですか。\n音　本　図　本　図　本　図　本",
+        "oracle": "stated",
+        "args": [
+          4
+        ],
+        "answer": "4",
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G3CLASS-7",
+        "role": "delayed",
+        "target": "d3-classify-table",
+        "scope": "focus",
+        "load": "core",
+        "context": "かざりの種類",
+        "prompt": "仲間は 旗・鈴・輪の 三つです。持ってきた 札を 仲間ごとに 数えます。鈴の 札は 何まいですか。\n鈴　輪　旗　鈴　輪　旗　鈴　旗",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "answer": "3",
+        "format": "integer",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G3FCMP",
+    "grade": 3,
+    "title": "もとの1が同じ単位分数の大小",
+    "topic": "tb-f3-frac-comparable",
+    "target": "f3-frac-comparable",
+    "related": "f3-frac-comparable",
+    "stage": "fraction-three/4",
+    "claim": "等分の数が多いほど一つ分が小さいと考えられるか",
+    "required": [
+      "もとの量は同じ",
+      "分母と一つ分"
+    ],
+    "strategies": [
+      "同じ長さの帯を分けて一つ分を見比べる"
+    ],
+    "hypotheses": [
+      "分母が大きい方を大きいとする",
+      "いつも左を選ぶ"
+    ],
+    "noise": [
+      "分数の読み順",
+      "選択肢の左右習慣"
+    ],
+    "practice": "同じ長さの帯を別々の個数に等分して、一つ分ずつを左端にそろえて比べる。",
+    "process": "同じ長さの帯を別々の個数に等分して、一つ分ずつを左端にそろえて比べる。",
+    "models": "分母が大きい方を大きいとする／いつも左を選ぶ",
+    "interpretation": "対照の答えが仮説の予測と合わなければ、その場面では仮説は支持されない。合っても原因とは決めない。",
+    "items": [
+      {
+        "id": "G3FCMP-1",
+        "role": "anchor",
+        "target": "f3-frac-comparable",
+        "scope": "focus",
+        "load": "core",
+        "context": "大きい分母が先",
+        "prompt": "1/7 と 1/3の うち、大きいほうの 分数を えらびましょう。",
+        "oracle": "ratio",
+        "args": [
+          1,
+          3
+        ],
+        "answer": "1/3",
+        "format": "fraction",
+        "choices": [
+          "1/7",
+          "1/3"
+        ],
+        "predictions": {
+          "H1": "1/7",
+          "H2": "1/7"
+        }
+      },
+      {
+        "id": "G3FCMP-2",
+        "role": "probe",
+        "target": "f3-frac-comparable",
+        "scope": "focus",
+        "load": "reduced",
+        "context": "小さい分母が先",
+        "prompt": "1/4 と 1/9の うち、大きいほうの 分数を えらびましょう。",
+        "oracle": "ratio",
+        "args": [
+          1,
+          4
+        ],
+        "answer": "1/4",
+        "format": "fraction",
+        "choices": [
+          "1/4",
+          "1/9"
+        ],
+        "predictions": {
+          "H1": "1/9",
+          "H2": "1/4"
+        }
+      },
+      {
+        "id": "G3FCMP-3",
+        "role": "probe",
+        "target": "f3-frac-comparable",
+        "scope": "focus",
+        "load": "reduced",
+        "context": "同分母の対照",
+        "prompt": "2/8 と 5/8の うち、大きいほうの 分数を えらびましょう。",
+        "oracle": "ratio",
+        "args": [
+          5,
+          8
+        ],
+        "answer": "5/8",
+        "format": "fraction",
+        "choices": [
+          "2/8",
+          "5/8"
+        ],
+        "predictions": {
+          "H1": "5/8",
+          "H2": "2/8"
+        }
+      },
+      {
+        "id": "G3FCMP-4",
+        "role": "replicate",
+        "target": "f3-frac-comparable",
+        "scope": "focus",
+        "load": "core",
+        "context": "二つの帯",
+        "prompt": "1/8 と 1/5の うち、大きいほうの 分数を えらびましょう。",
+        "oracle": "ratio",
+        "args": [
+          1,
+          5
+        ],
+        "answer": "1/5",
+        "format": "fraction",
+        "choices": [
+          "1/8",
+          "1/5"
+        ],
+        "predictions": {
+          "H1": "1/8",
+          "H2": "1/8"
+        }
+      },
+      {
+        "id": "G3FCMP-5",
+        "role": "independent",
+        "target": "f3-frac-comparable",
+        "scope": "focus",
+        "load": "core",
+        "context": "隣り合う分母",
+        "prompt": "1/6 と 1/7の うち、大きいほうの 分数を えらびましょう。",
+        "oracle": "ratio",
+        "args": [
+          1,
+          6
+        ],
+        "answer": "1/6",
+        "format": "fraction",
+        "choices": [
+          "1/6",
+          "1/7"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G3FCMP-6",
+        "role": "transfer",
+        "target": "f3-frac-comparable",
+        "scope": "focus",
+        "load": "core",
+        "context": "長さの比較",
+        "prompt": "長さは 10分の1 mと 7分の1 mです。長いほうを えらびましょう。",
+        "oracle": "ratio",
+        "args": [
+          1,
+          7
+        ],
+        "answer": "1/7",
+        "format": "fraction",
+        "choices": [
+          "1/10",
+          "1/7"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G3FCMP-7",
+        "role": "delayed",
+        "target": "f3-frac-comparable",
+        "scope": "focus",
+        "load": "core",
+        "context": "一つ分が違う二本",
+        "prompt": "1/2 と 1/8の うち、大きいほうの 分数を えらびましょう。",
+        "oracle": "ratio",
+        "args": [
+          1,
+          2
+        ],
+        "answer": "1/2",
+        "format": "fraction",
+        "choices": [
+          "1/2",
+          "1/8"
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G3CIRCLE",
+    "grade": 3,
+    "title": "半径と直径の対応",
+    "topic": "tb-g3-circle-elements",
+    "target": "g3-circle-elements",
+    "related": "g3-circle-elements",
+    "stage": "circle/3",
+    "claim": "与えられた量によって半径と直径を行き来できるか",
+    "required": [
+      "半径の意味",
+      "直径の意味"
+    ],
+    "strategies": [
+      "中心から両端への二つの半径に分ける"
+    ],
+    "hypotheses": [
+      "与えられた数をそのまま答える",
+      "どちら向きでも二倍する"
+    ],
+    "noise": [
+      "半径と直径の読み",
+      "2でわる計算"
+    ],
+    "practice": "円の中心に印をつけ、中心からふちまでを二つつなぐと直径になることを、線分を重ねて確かめる。",
+    "process": "円の中心に印をつけ、中心からふちまでを二つつなぐと直径になることを、線分を重ねて確かめる。",
+    "models": "与えられた数をそのまま答える／どちら向きでも二倍する",
+    "interpretation": "対照の答えが仮説の予測と合わなければ、その場面では仮説は支持されない。合っても原因とは決めない。",
+    "items": [
+      {
+        "id": "G3CIRCLE-1",
+        "role": "anchor",
+        "target": "g3-circle-elements",
+        "scope": "focus",
+        "load": "core",
+        "context": "直径から半径",
+        "prompt": "直径が 12 cmの 円を かきました。半径は 何 cmですか。",
+        "oracle": "quot",
+        "args": [
+          12,
+          2
+        ],
+        "answer": "6",
+        "format": "integer",
+        "predictions": {
+          "H1": "12",
+          "H2": "24"
+        }
+      },
+      {
+        "id": "G3CIRCLE-2",
+        "role": "probe",
+        "target": "g3-circle-elements",
+        "scope": "focus",
+        "load": "reduced",
+        "context": "別の直径から半径",
+        "prompt": "直径が 18 cmの 円を かきました。半径は 何 cmですか。",
+        "oracle": "quot",
+        "args": [
+          18,
+          2
+        ],
+        "answer": "9",
+        "format": "integer",
+        "predictions": {
+          "H1": "18",
+          "H2": "36"
+        }
+      },
+      {
+        "id": "G3CIRCLE-3",
+        "role": "probe",
+        "target": "g3-circle-elements",
+        "scope": "focus",
+        "load": "reduced",
+        "context": "半径から直径の対照",
+        "prompt": "半径が 7 cmの 円を かきました。直径は 何 cmですか。",
+        "oracle": "mul",
+        "args": [
+          7,
+          2
+        ],
+        "answer": "14",
+        "format": "integer",
+        "predictions": {
+          "H1": "7",
+          "H2": "14"
+        }
+      },
+      {
+        "id": "G3CIRCLE-4",
+        "role": "replicate",
+        "target": "g3-circle-elements",
+        "scope": "focus",
+        "load": "core",
+        "context": "数字を変えて半径",
+        "prompt": "直径が 16 cmの 円を かきました。半径は 何 cmですか。",
+        "oracle": "quot",
+        "args": [
+          16,
+          2
+        ],
+        "answer": "8",
+        "format": "integer",
+        "predictions": {
+          "H1": "16",
+          "H2": "32"
+        }
+      },
+      {
+        "id": "G3CIRCLE-5",
+        "role": "independent",
+        "target": "g3-circle-elements",
+        "scope": "focus",
+        "load": "core",
+        "context": "円の直径を求める",
+        "prompt": "半径が 11 cmの 円を かきました。直径は 何 cmですか。",
+        "oracle": "mul",
+        "args": [
+          11,
+          2
+        ],
+        "answer": "22",
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G3CIRCLE-6",
+        "role": "transfer",
+        "target": "g3-circle-elements",
+        "scope": "focus",
+        "load": "core",
+        "context": "丸い板の半径",
+        "prompt": "丸い板の 直径は 26 cmです。半径は 何 cmですか。",
+        "oracle": "quot",
+        "args": [
+          26,
+          2
+        ],
+        "answer": "13",
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G3CIRCLE-7",
+        "role": "delayed",
+        "target": "g3-circle-elements",
+        "scope": "focus",
+        "load": "core",
+        "context": "丸い板の直径",
+        "prompt": "丸い板の 半径は 13 cmです。直径は 何 cmですか。",
+        "oracle": "mul",
+        "args": [
+          13,
+          2
+        ],
+        "answer": "26",
+        "format": "integer",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G3MAN",
+    "grade": 3,
+    "title": "万のまとまりと下4けた",
+    "topic": "s3-large",
+    "target": "n3-man",
+    "related": "n3-man",
+    "stage": "large-number/3",
+    "claim": "万より下を4けた分確保して数を作れるか",
+    "required": [
+      "1万",
+      "右の4けた",
+      "空いている位の0"
+    ],
+    "strategies": [
+      "万の部分に右4桁を位置を保ってつなぐ"
+    ],
+    "hypotheses": [
+      "下4けたの先頭の0を落としてつなぐ",
+      "万までの部分だけを答える"
+    ],
+    "noise": [
+      "桁が多い数字の入力",
+      "読点の入力"
+    ],
+    "practice": "万の札と千・百・十・一の四つの欄を分け、何もない欄には0を入れてからつなぐ。",
+    "process": "万の札と千・百・十・一の四つの欄を分け、何もない欄には0を入れてからつなぐ。",
+    "models": "下4けたの先頭の0を落としてつなぐ／万までの部分だけを答える",
+    "interpretation": "対照の答えが仮説の予測と合わなければ、その場面では仮説は支持されない。合っても原因とは決めない。",
+    "items": [
+      {
+        "id": "G3MAN-1",
+        "role": "anchor",
+        "target": "n3-man",
+        "scope": "focus",
+        "load": "core",
+        "context": "三つの空の位",
+        "prompt": "26万 と 7を あわせた 数を、数字で 書きましょう。",
+        "oracle": "add",
+        "args": [
+          260000,
+          7
+        ],
+        "answer": "260007",
+        "format": "integer",
+        "predictions": {
+          "H1": "267",
+          "H2": "260000"
+        }
+      },
+      {
+        "id": "G3MAN-2",
+        "role": "probe",
+        "target": "n3-man",
+        "scope": "focus",
+        "load": "reduced",
+        "context": "下が二けた",
+        "prompt": "74万 と 53を あわせた 数を、数字で 書きましょう。",
+        "oracle": "add",
+        "args": [
+          740000,
+          53
+        ],
+        "answer": "740053",
+        "format": "integer",
+        "predictions": {
+          "H1": "7453",
+          "H2": "740000"
+        }
+      },
+      {
+        "id": "G3MAN-3",
+        "role": "probe",
+        "target": "n3-man",
+        "scope": "focus",
+        "load": "reduced",
+        "context": "下が四けたの対照",
+        "prompt": "18万 と 4623を あわせた 数を、数字で 書きましょう。",
+        "oracle": "add",
+        "args": [
+          180000,
+          4623
+        ],
+        "answer": "184623",
+        "format": "integer",
+        "predictions": {
+          "H1": "184623",
+          "H2": "180000"
+        }
+      },
+      {
+        "id": "G3MAN-4",
+        "role": "replicate",
+        "target": "n3-man",
+        "scope": "focus",
+        "load": "core",
+        "context": "下に0を含む",
+        "prompt": "63万 と 204を あわせた 数を、数字で 書きましょう。",
+        "oracle": "add",
+        "args": [
+          630000,
+          204
+        ],
+        "answer": "630204",
+        "format": "integer",
+        "predictions": {
+          "H1": "63204",
+          "H2": "630000"
+        }
+      },
+      {
+        "id": "G3MAN-5",
+        "role": "independent",
+        "target": "n3-man",
+        "scope": "focus",
+        "load": "core",
+        "context": "万が三けた",
+        "prompt": "145万 と 82を あわせた 数を、数字で 書きましょう。",
+        "oracle": "add",
+        "args": [
+          1450000,
+          82
+        ],
+        "answer": "1450082",
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G3MAN-6",
+        "role": "transfer",
+        "target": "n3-man",
+        "scope": "focus",
+        "load": "core",
+        "context": "本数の場面",
+        "prompt": "毛糸の 工場に 32万本の 分と、別に 408本が あります。全部で 何本ですか。",
+        "oracle": "add",
+        "args": [
+          320000,
+          408
+        ],
+        "answer": "320408",
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G3MAN-7",
+        "role": "delayed",
+        "target": "n3-man",
+        "scope": "focus",
+        "load": "core",
+        "context": "万が四けた",
+        "prompt": "1026万 と 9を あわせた 数を、数字で 書きましょう。",
+        "oracle": "add",
+        "args": [
+          10260000,
+          9
+        ],
+        "answer": "10260009",
+        "format": "integer",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G3MCOL",
+    "grade": 3,
+    "title": "二けたをかけたときの十の行",
+    "topic": "s3-mul-two",
+    "target": "o3-mul-column",
+    "related": "o3-mul-column",
+    "stage": "written-multiply/7",
+    "claim": "かける数の十の位を十のまとまりとして計算に使えるか",
+    "required": [
+      "十の位の価値",
+      "二つの部分積"
+    ],
+    "strategies": [
+      "一の位と十の位の部分積を分け、十の行を正しい位置に置く"
+    ],
+    "hypotheses": [
+      "十の位を一の数として足す",
+      "一の位の部分積だけを答える"
+    ],
+    "noise": [
+      "九九",
+      "部分積の足し算"
+    ],
+    "practice": "同じ一組分を積み、かける数の十の位が「10組ずつ」を表すことを確認してから筆算に置く。",
+    "process": "同じ一組分を積み、かける数の十の位が「10組ずつ」を表すことを確認してから筆算に置く。",
+    "models": "十の位を一の数として足す／一の位の部分積だけを答える",
+    "interpretation": "対照の答えが仮説の予測と合わなければ、その場面では仮説は支持されない。合っても原因とは決めない。",
+    "items": [
+      {
+        "id": "G3MCOL-1",
+        "role": "anchor",
+        "target": "o3-mul-column",
+        "scope": "focus",
+        "load": "core",
+        "context": "十の行が必要",
+        "prompt": "24 × 13 を 計算しましょう。",
+        "oracle": "mul",
+        "args": [
+          24,
+          13
+        ],
+        "answer": "312",
+        "format": "integer",
+        "predictions": {
+          "H1": "96",
+          "H2": "72"
+        }
+      },
+      {
+        "id": "G3MCOL-2",
+        "role": "probe",
+        "target": "o3-mul-column",
+        "scope": "focus",
+        "load": "reduced",
+        "context": "一の位が0",
+        "prompt": "16 × 30 を 計算しましょう。",
+        "oracle": "mul",
+        "args": [
+          16,
+          30
+        ],
+        "answer": "480",
+        "format": "integer",
+        "predictions": {
+          "H1": "48",
+          "H2": "0"
+        }
+      },
+      {
+        "id": "G3MCOL-3",
+        "role": "probe",
+        "target": "o3-mul-column",
+        "scope": "focus",
+        "load": "reduced",
+        "context": "一けたをかける対照",
+        "prompt": "27 × 3 を 計算しましょう。",
+        "oracle": "mul",
+        "args": [
+          27,
+          3
+        ],
+        "answer": "81",
+        "format": "integer",
+        "predictions": {
+          "H1": "81",
+          "H2": "81"
+        }
+      },
+      {
+        "id": "G3MCOL-4",
+        "role": "replicate",
+        "target": "o3-mul-column",
+        "scope": "focus",
+        "load": "core",
+        "context": "十の行を再確認",
+        "prompt": "35 × 12 を 計算しましょう。",
+        "oracle": "mul",
+        "args": [
+          35,
+          12
+        ],
+        "answer": "420",
+        "format": "integer",
+        "predictions": {
+          "H1": "105",
+          "H2": "70"
+        }
+      },
+      {
+        "id": "G3MCOL-5",
+        "role": "independent",
+        "target": "o3-mul-column",
+        "scope": "focus",
+        "load": "core",
+        "context": "両方に繰り上がり",
+        "prompt": "28 × 26 を 計算しましょう。",
+        "oracle": "mul",
+        "args": [
+          28,
+          26
+        ],
+        "answer": "728",
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G3MCOL-6",
+        "role": "transfer",
+        "target": "o3-mul-column",
+        "scope": "focus",
+        "load": "core",
+        "context": "箱の枚数に移す",
+        "prompt": "折り紙が 1箱に 17まい 入っています。23箱では 全部で 何まいですか。",
+        "oracle": "mul",
+        "args": [
+          17,
+          23
+        ],
+        "answer": "391",
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G3MCOL-7",
+        "role": "delayed",
+        "target": "o3-mul-column",
+        "scope": "focus",
+        "load": "core",
+        "context": "十の行が3まとまり",
+        "prompt": "32 × 34 を 計算しましょう。",
+        "oracle": "mul",
+        "args": [
+          32,
+          34
+        ],
+        "answer": "1088",
+        "format": "integer",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G3DECOP",
+    "grade": 3,
+    "title": "小数点をそろえる加減",
+    "topic": "s3-dec-add",
+    "target": "f3-dec-addsub",
+    "related": "f3-dec-addsub",
+    "stage": "decimal-add-sub/1",
+    "claim": "整数と小数を、同じ位どうしで計算できるか",
+    "required": [
+      "小数点の位置",
+      "1の位・0.1の位"
+    ],
+    "strategies": [
+      "整数の下げたい位は小数点で確認し、各位で計算する"
+    ],
+    "hypotheses": [
+      "整数の右端を0.1の位にそろえる",
+      "最初の数の0.1の位を落として計算する"
+    ],
+    "noise": [
+      "繰り下がり",
+      "小数の入力"
+    ],
+    "practice": "位の表で1と0.1を分けて置き、小数点をたてにそろえる。整数は0.1が0こであることを確認する。",
+    "process": "位の表で1と0.1を分けて置き、小数点をたてにそろえる。整数は0.1が0こであることを確認する。",
+    "models": "整数の右端を0.1の位にそろえる／最初の数の0.1の位を落として計算する",
+    "interpretation": "対照の答えが仮説の予測と合わなければ、その場面では仮説は支持されない。合っても原因とは決めない。",
+    "items": [
+      {
+        "id": "G3DECOP-1",
+        "role": "anchor",
+        "target": "f3-dec-addsub",
+        "scope": "focus",
+        "load": "core",
+        "context": "整数を足す",
+        "prompt": "3.4 ＋ 2 を 小数で 計算しましょう。",
+        "oracle": "ratio",
+        "args": [
+          54,
+          10
+        ],
+        "answer": "5.4",
+        "format": "decimal",
+        "predictions": {
+          "H1": "3.6",
+          "H2": "5.0"
+        }
+      },
+      {
+        "id": "G3DECOP-2",
+        "role": "probe",
+        "target": "f3-dec-addsub",
+        "scope": "focus",
+        "load": "reduced",
+        "context": "整数を引く",
+        "prompt": "6.7 − 3 を 小数で 計算しましょう。",
+        "oracle": "ratio",
+        "args": [
+          37,
+          10
+        ],
+        "answer": "3.7",
+        "format": "decimal",
+        "predictions": {
+          "H1": "6.4",
+          "H2": "3.0"
+        }
+      },
+      {
+        "id": "G3DECOP-3",
+        "role": "probe",
+        "target": "f3-dec-addsub",
+        "scope": "focus",
+        "load": "reduced",
+        "context": "二数とも小数の対照",
+        "prompt": "4.7 ＋ 1.3 を 小数で 計算しましょう。",
+        "oracle": "ratio",
+        "args": [
+          60,
+          10
+        ],
+        "answer": "6.0",
+        "format": "decimal",
+        "predictions": {
+          "H1": "6.0",
+          "H2": "5.3"
+        }
+      },
+      {
+        "id": "G3DECOP-4",
+        "role": "replicate",
+        "target": "f3-dec-addsub",
+        "scope": "focus",
+        "load": "core",
+        "context": "違う整数を足す",
+        "prompt": "2.6 ＋ 4 を 小数で 計算しましょう。",
+        "oracle": "ratio",
+        "args": [
+          66,
+          10
+        ],
+        "answer": "6.6",
+        "format": "decimal",
+        "predictions": {
+          "H1": "3.0",
+          "H2": "6.0"
+        }
+      },
+      {
+        "id": "G3DECOP-5",
+        "role": "independent",
+        "target": "f3-dec-addsub",
+        "scope": "focus",
+        "load": "core",
+        "context": "小数どうしの加法",
+        "prompt": "2.8 ＋ 3.7 を 小数で 計算しましょう。",
+        "oracle": "ratio",
+        "args": [
+          65,
+          10
+        ],
+        "answer": "6.5",
+        "format": "decimal",
+        "predictions": {}
+      },
+      {
+        "id": "G3DECOP-6",
+        "role": "transfer",
+        "target": "f3-dec-addsub",
+        "scope": "focus",
+        "load": "core",
+        "context": "水を使った残り",
+        "prompt": "5.4 Lの 水から 2 Lを 使います。のこりは 何 Lですか。",
+        "oracle": "ratio",
+        "args": [
+          34,
+          10
+        ],
+        "answer": "3.4",
+        "format": "decimal",
+        "predictions": {}
+      },
+      {
+        "id": "G3DECOP-7",
+        "role": "delayed",
+        "target": "f3-dec-addsub",
+        "scope": "focus",
+        "load": "core",
+        "context": "整数と小数の合計",
+        "prompt": "水が 7.9 Lと 1 Lあります。合計は 何 Lですか。",
+        "oracle": "ratio",
+        "args": [
+          89,
+          10
+        ],
+        "answer": "8.9",
+        "format": "decimal",
+        "predictions": {}
+      }
+    ]
+  }
+]
