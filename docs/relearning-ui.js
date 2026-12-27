@@ -188,6 +188,25 @@ function updateRecommendation(){const g=$('auto-grade').value;const t=state.next
 function renderTopics(){const old=$('topic').value,g=$('grade').value;const groups=new Map();for(const t of state.topics.filter(t=>!g||String(t.grade)===g)){const key=t.grade?'小'+t.grade+'のめやす':'考え方';if(!groups.has(key)){const group=document.createElement('optgroup');group.label=key;groups.set(key,group);}const option=element('option',label(t.id));option.value=t.id;groups.get(key).append(option);}$('topic').replaceChildren(...groups.values());if([...$('topic').options].some(o=>o.value===old))$('topic').value=old;}
 // Short examples use separate objects and numbers from the practice prompt.
 const firstExamples={
+ 's4-angle':{cue:'まっすぐな線の半回転を、二つの開きに分けて見よう。',step:'angle-size/4',frames:[["左 ←────────●────────→ 右","頂点を●に置き、右の線から左の線まで半回転します。"],["右から上の線まで81°、上の線から左まで□°","二つの開きを足すと半回転の180°です。"],["180−81＝99°","分度器では、最初の線に合う0°から読みます。"]]},
+ 's4-area':{cue:'横一列の1cm²のますを数え、同じ列が縦に何列あるか見よう。',step:'area-measure/3',frames:[["横11cm・縦7cmの紙","辺に沿って1cmずつ区切り、同じ大きさの正方形を敷きます。"],["横一列に11ます、その列が７列","横の長さと縦の長さは、ますを数える二つの向きです。"],["11×7＝77cm²","たて×横でも同じますを数えます。周りの長さとは単位が違います。"]]},
+ 's4-dec-div':{cue:'同じ大きさの0.1の札に分けて、一人分の札を小数に戻そう。',step:'decimal-divide/1',frames:[["8.4Lを２人で同じ量ずつ","１Lの札を0.1Lの10枚に取り替え、全部で84枚にします。"],["【42枚】【42枚】","84枚を２人に分けると、一人42枚です。"],["42×0.1＝4.2L","一人分を２倍すると元の8.4Lに戻ります。"]]},
+ 's4-dec-mul':{cue:'0.01の札が一つ分に何枚あるかを見て、同じ組を集めよう。',step:'decimal-multiply/2',frames:[["0.14m のリボンを３本","一本分は0.01mの小片14枚です。"],["【14枚】【14枚】【14枚】","14×3で、小片は42枚になります。"],["42×0.01＝0.42m","小片一枚の長さが0.01mなので、42mにはなりません。"]]},
+ 's4-div-column':{cue:'先頭の位から、商を書く・かける・ひく。余りがあれば、次の数字をおろそう。',step:'division-column/3',frames:[["1272÷6　まず「12百」","千の1だけは６で分けられないので、12百を見ます。商の百の位に２を書きます。"],["12−12＝0 ／ 次の７をおろす","７十には６十が一組。商の十の位に１、余った１十を１の位へ送ります。"],["12を６でわる → 商212","商の一の位に２。212×6＝1272で確かめます。"]]},
+ 's4-div-invariance':{cue:'同じ組の絵を丸ごと増やそう。全部の数と一組の数を同時に変えるよ。',step:'division-column/11',frames:[["69÷3＝23組","一組３この箱が23組あります。"],["一箱に同じものをもう３こずつ足す","一箱が６こ、全部が138こ。箱の数は増えません。"],["138÷6＝23組","全体も一組分も２倍にしたので商は同じです。"]]},
+ 's4-order':{cue:'先にまとめるかけ算に指を置き、その積を書いてから外のたし算をしよう。',step:'calculation-rules/2',frames:[["24＋12×8","12こ入りの箱が８箱と、ばら24こです。"],["24＋【12×8】 → 24＋96","箱の中の個数を全部出します。"],["24＋96＝120","ここではかけ算が先。かっこがあるときはその中を先に見ます。"]]},
+ 's4-round':{cue:'前後の10の倍数を見つけて、真ん中のどちら側か数直線で見よう。',step:'rounding/1',frames:[["1030 ├────┼────┤ 1040","1037を十の位までの概数にします。真ん中は1035です。"],["1030 … 1035 … ●1037 … 1040","1037は真ん中より右。1040まで３、1030までは７です。"],["1037 → 約1040","ちょうど真ん中の1035も、大きい方の1040にします。"]]},
+ 'tb-f4-dec-addsub':{cue:'同じ0.01を合わせ、10枚になったところを0.1に取り替えよう。',step:'grade-four-decimal-add-sub/3',frames:[["7/100＋12/100","百分の一を７枚と12枚に分けて並べます。"],["【10枚】＋９枚","合わせて19枚。十枚の山一つは0.1です。"],["19/100＝0.19","分数でも小数でも、同じ量を表します。"]]},
+ 'tb-f4-dec-relative':{cue:'0.01のますを並べ、小数が同じます何こ分か数えよう。',step:'decimal-place/2',frames:[["0.04の帯：▮▮▮▮","一ますは0.01。左から４ます分を見ます。"],["0.03の帯：▮▮▮","0.04と同じ幅のますを使い、３つ並べます。"],["0.04は0.01の４こ分 ／ 0.03は３こ分","小数点の下二つ目の位は、0.01の個数を表します。"]]},
+ 'tb-f4-dec-times':{cue:'同じ数字が表す量を10倍にすると、一つ左の位で読めるよ。',step:'decimal-place/9',frames:[["0.37 → 0.3と0.07","３は十分の一の位、７は百分の一の位です。"],["0.3を10倍すると３ ／ 0.07を10倍すると0.7","３はいちの位へ、７は十分の一の位へ移ります。"],["0.37×10＝3.7","数字を増やすのでなく、それぞれの位を左へ一つ移します。"]]},
+ 'tb-f4-equivalent-frac':{cue:'色の長さを動かさず、色あり・なし全部のマスを同じ数に切り分けよう。',step:'g4-fraction-build/1',frames:[["3/5：■■■□□","同じ長さの５区画のうち３区画を色づけします。"],["一つの区画を３つに切る","全部は５×３区画、色は３×３区画。色の長さは同じです。"],["3/5＝9/15","分子・分母を同じ３倍にすると、元と同じ量です。"]]},
+ 'tb-f4-frac-mixed':{cue:'まるごとの１を、残りと同じ大きさの小片に取り替えよう。',step:'fraction-meaning/7',frames:[["１と4/7","１本の帯と、別の同じ帯を７等分した４枚です。"],["【７枚】＋【４枚】","最初の１本も７等分すると、全部で11枚です。"],["1と4/7＝11/7","小片の数を上、もとの帯を何等分したかを下に書きます。"]]},
+ 'tb-f4-fraction-types':{cue:'数直線の１の印まで届くか、一片ずつたどろう。',step:'fraction-meaning/10',frames:[["同じ長さの帯を８等分","８枚で同じ長さの帯が１本になります。"],["6/8は１の手前、8/8でちょうど１、9/8は１の先","同じ幅の小片を、１の左から順に並べました。"],["１より小さい → 真分数 ／ １以上 → 仮分数","分子と分母が等しいときも仮分数です。"]]},
+ 'tb-me4-area-a-ha':{cue:'10m四方の土地を１aとして、100m四方の中に横と縦に何区画か見よう。',step:'area-measure/11',frames:[["100m四方の土地１区画＝1ha","１aは10m×10mの正方形です。"],["横に10区画、同じ列が10列","一辺の100mに10mが十こ入り、縦も同じです。"],["10haは100aが10区画 → 1000a","１haは縦にも横にも10区画ずつ。10haなら同じまとまりが十こです。"]]},
+ 'tb-me4-area-unit':{cue:'長さの単位を二つの向きで直してから、1cm²のますを数えよう。',step:'area-measure/10',frames:[["横0.5m と 縦1m の板","横を50cm、縦を100cmにそろえます。"],["一列50ます × 100列","一ますは1cm×1cm。横だけを直すと列を数え忘れます。"],["50×100＝5000cm²","1m四方なら横も縦も100ますずつです。"]]},
+ 'tb-o4-div-properties':{cue:'どちらも同じ倍率にできるか、わられる数とわる数に同じ印をつけよう。',step:'division-column/11',frames:[["48÷4","一組４こ、全部で48こです。"],["両方を３倍 → 144÷12","一組も全部も３倍。組の数は変わりません。"],["144÷12＝48÷4＝12","どちらかだけを変えると、同じ商にはなりません。"]]},
+ 'tb-o4-four-properties':{cue:'一つ分の数が同じ二つの積は、組の数を合わせて書き直そう。',step:'calculation-rules/13',frames:[["12×3＋12×5","12こ入りが３箱と５箱。箱の中身はどれも12こです。"],["12×(3＋5)","箱を一列に並べ、箱の数だけを足します。"],["12×8＝96","両方の積にある12は、一箱分です。"]]},
+ 'tb-o4-soroban':{cue:'定位点のある軸を一の位とし、右の二本を0.1、0.01として読もう。',step:'soroban-g4/3',frames:[["軸：一 ｜ 十分の一 ｜ 百分の一","定位点の右隣が十分の一です。もう一本右に進みます。"],["十分の一は一珠２こ ／ 百分の一は五珠１こと一珠１こ","梁についている珠だけを読みます。左から０、２、６です。"],["0.2＋0.06＝0.26","五珠の５も、軸が違えば表す大きさが変わります。"]]},
  'tb-d3-bar':{cue:'二本のぼうの先を同じ目盛りにそろえて、長い方の先から短い方までを見よう。',step:'bar-table/5',frames:[["赤  ██████ 24\n青  ████ 16","一目盛りは４人。赤の棒と青の棒の先を見ます。"],["16 ├── 20 ──┤ 24","青の先から赤の先まで２区間あります。"],["24−16＝8人","１区間４人の２区間分です。"]]},
  'tb-d3-bar-create':{cue:'１区間の数を先に見て、表の数まで四角を積み上げよう。',step:'bar-table/4',frames:[["図書室　貸し出し 28冊","ぼうグラフの一目盛りを４冊に決めます。"],["0 → 4 → 8 → 12 → 16 → 20 → 24 → 28","４冊ずつ７区間上がります。"],["28の線まで棒をのばす","線の本数ではなく、０からの区間を数えました。"]]},
  'tb-d3-bar-read':{cue:'先に下の名前をさがそう。その棒の先から左の目盛りへ目を動かそう。',step:'bar-table/3',frames:[["月：████  ／ 火：██████","1区間４冊。火曜日を知りたいので右の棒を選びます。"],["火の棒の先 ───→ 目盛り24","上から読むので、月曜日16冊の棒は使いません。"],["火曜日は24冊","棒の高さが冊数です。"]]},
@@ -356,6 +375,34 @@ const firstExamples={
 };
 
 // If the pending item has the same quantities, use a second, distinct example.
+function firstExampleScenes(topic,nums){
+ const grid=(a,b,phase=0)=>({kind:'area',a,b,phase,note:'一ますは1cm²'});
+ const fraction=(numerator,denominator)=>({kind:'fraction',numerator,denominator});
+ const table=(rows)=>({kind:'table',table:rows});
+ const areas=nums[0]*nums[1]===77?9:7;
+ const known=nums.includes(81)?42:81;
+ const scenes={
+  's4-angle':[{kind:'straight-angle'},{kind:'straight-angle',known},{kind:'straight-angle',known,complete:true}],
+  's4-area':[grid(11,areas),grid(11,areas,1),grid(11,areas)],
+  's4-dec-mul':[null,{kind:'groups',a:14,b:3,phase:1,unit:'枚'}],
+  's4-div-column':[
+   table([['位','千','百','十','一'],['わられる数',1,2,7,2],['商','','','','']]),
+   table([['位','千','百','十','一'],['わられる数',1,2,7,2],['商','',2,1,'']]),
+   table([['位','千','百','十','一'],['わられる数',1,2,7,2],['商','',2,1,2]])
+  ],
+  'tb-f4-dec-times':[
+   table([['一','十分の一','百分の一'],[0,3,7]]),
+   table([['もとの位','','十分の一','百分の一'],['10倍した位','','一','十分の一']]),
+   table([['一','十分の一','百分の一'],[3,7,0]])
+  ],
+  'tb-f4-equivalent-frac':[fraction(3,5),fraction(9,15),fraction(9,15)],
+  'tb-f4-frac-mixed':[null,fraction(11,7),fraction(11,7)],
+  'tb-f4-fraction-types':[null,{kind:'fraction',numerator:6,denominator:8,second_numerator:9,second_denominator:8}],
+  'tb-me4-area-a-ha':[{kind:'area',a:10,b:10,note:'一ますは1a（10m×10m）'},{kind:'area',a:10,b:10,phase:1,note:'一列10区画、縦にも10列'}]
+ };
+ return scenes[topic];
+}
+
 function firstExample(p){
  const model=firstExamples[p?.topic];
  if(!model)return null;
@@ -368,6 +415,10 @@ function firstExample(p){
  const count=char=>prompt.split(char).length-1;
  const nums=[...prompt.split('\n図データ：')[0].matchAll(/\d+/g)].map(m=>+m[0]);
  const alternate={
+  's4-angle':nums.includes(81)?[
+   ['←────────●────────→','まっすぐの開きは半回転です。'],['42°と□°を合わせると180°','片方の開きの分だけ180°から取り除きます。'],['180−42＝138°','残った開きがもう片方の角です。']]:null,
+  's4-area':nums[0]*nums[1]===77?[
+   ['横11cm・縦9cmの紙','1cm四方のますを敷きます。'],['一列11ますが９列','同じ個数の列を合わせます。'],['11×9＝99cm²','正方形99ます分の面積です。']]:null,
   'c-same':nums[1]===7&&nums[3]===7&&[nums[0],nums[2]].sort().join()==='1,2'?[
    ['2/7 ＋ 3/7','一片が七分の一です。'],['■■ ＋ ■■■','同じ大きさの小片を寄せます。'],['5/7','五片なので分子は５。分母は７のままです。']]:null,
   'c-unit':nums.slice(0,3).join()==='1,4,3'?[
@@ -488,7 +539,8 @@ function firstExample(p){
   'tb-n2-group-count-strategy':[3,3],
   'tb-o2-mul-exchange':[4,2]
  }[p.topic];
- return {...model,frames:alternate||model.frames,grouping};
+ const scenes=firstExampleScenes(p.topic,nums);
+ return {...model,frames:alternate||model.frames,grouping,scenes};
 }
 
 function exampleResource(model,topic){
@@ -607,6 +659,27 @@ function showGroupingPractice(host,topic,grouping){
  toggle.focus();
 }
 
+function drawStraightAngle(scene,host){
+ const ns='http://www.w3.org/2000/svg';
+ function node(tag,attrs,content){
+  const item=document.createElementNS(ns,tag);
+  for(const [name,value] of Object.entries(attrs))item.setAttribute(name,value);
+  if(content)item.textContent=content;
+  return item;
+ }
+ const description=scene.known?'180度の直線の角を'+scene.known+'度と'+(scene.complete?(180-scene.known)+'度':'もう一方の角')+'に分けた図。':'180度を表す、まっすぐな角。';
+ const svg=node('svg',{viewBox:'0 0 360 170',role:'img','aria-label':description});
+ svg.append(node('path',{d:'M 30 139 H 330 M 128 139 A 52 52 0 0 1 232 139',stroke:'#183334',fill:'none','stroke-width':2}));
+ svg.append(node('circle',{cx:180,cy:139,r:4,fill:'#183334'}));
+ if(scene.known){
+  const a=scene.known*Math.PI/180;
+  svg.append(node('line',{x1:180,y1:139,x2:180+116*Math.cos(a),y2:139-116*Math.sin(a),stroke:'#176659','stroke-width':3}));
+  svg.append(node('text',{x:240,y:111,fill:'#183334','font-size':18},scene.known+'°'));
+  svg.append(node('text',{x:62,y:111,fill:'#183334','font-size':18},scene.complete?(180-scene.known)+'°':'□°'));
+ }else svg.append(node('text',{x:156,y:66,fill:'#183334','font-size':18},'180°'));
+ host.append(svg);
+}
+
 function showFirstExample(model,topic) {
  const host=$('textbook-lesson');
  stopTextbookPlayback();
@@ -621,7 +694,13 @@ function showFirstExample(model,topic) {
    index=(index+1)%model.frames.length;draw(true);
   });
   const clock=element('div','');
-  if(model.clock)renderVisualTask({prompt:'見本\n図データ：'+JSON.stringify({kind:'clock',hour:model.clock,minute:0})},clock,'tb-me1-clock');
+  const scene=model.scenes?.[index];
+  if(scene){
+   clock.className='visual-board';
+   if(scene.kind==='straight-angle')drawStraightAngle(scene,clock);
+   else drawTextbookScene(scene,clock,topic);
+  }
+  else if(model.clock)renderVisualTask({prompt:'見本\n図データ：'+JSON.stringify({kind:'clock',hour:model.clock,minute:0})},clock,'tb-me1-clock');
   else if(topic==='tb-me3-length-measure'){
    renderVisualTask({prompt:'見本\n図データ：'+JSON.stringify({kind:'ruler',a:3,b:8,start:3,step:1,unit:'cm'})},clock,topic);
   }else if(topic==='tb-me3-weight-measure'){
