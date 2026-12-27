@@ -5,6 +5,8 @@ const SansuDbLinks = (() => {
   const appBase = "https://yggdrasilw-spec.github.io/sansu-hitotsuzutsu/";
   const dbBase = "https://yggdrasilw-spec.github.io/shogakusansu-trial/";
   const units = {
+    "g2-factor-pairs": "同じ 数を ちがう かけ算で",
+    "g2-tiling": "正方形と 長方形を しきつめる",
     "paired-bars": "二つの 棒グラフを 組み合わせて 読む",
     "fraction-distributive": "分数の分配法則",
     "compare-conditions": "条件を そろえて 結論を 見直す",
@@ -552,6 +554,7 @@ const SansuDbLinks = (() => {
     ["unit-speed/7","速さと 時間から 道のりを 求める","tb-r5-speed-three"],
     ["unit-speed/8","道のりと 速さから 時間を 求める","tb-r5-speed-three"],
     ["unit-speed/9","別の 問題で 1あたりを たしかめる","s5-unit","s5-speed","tb-r5-speed-three"],
+    ["unit-speed/10","単位を そろえて くらべる","tb-m-equivalence"],
     ["polygon-area/1","底辺に 直角な 高さを さがす","s5-triangle"],
     ["polygon-area/2","平行四辺形を 長方形に 変える","s5-triangle"],
     ["polygon-area/3","平行四辺形の 面積","s5-triangle"],
@@ -808,6 +811,8 @@ const SansuDbLinks = (() => {
     ["simple-proportion/5","全部からまとまりの数を求める","tb-r5-simple-prop"],
     ["simple-proportion/6","同じ増え方でも比例するか","tb-r5-simple-prop","tb-r5-proportional-assumption"],
     ["simple-proportion/7","新しい場面で比例をたしかめる","tb-r5-simple-prop","tb-r5-proportional-assumption"],
+    ["simple-proportion/8","1袋分と 袋の数を 式にする","tb-x5-quantity-expression"],
+    ["simple-proportion/9","式の 数と 場面を むすぶ","tb-x5-expression-read-general"],
     ["scale-drawings/1","元の点と、形が広がった先の点を結ぶ","tb-g6-scale-correspondence"],
     ["scale-drawings/2","二つの端から対応する辺を見つける","tb-g6-scale-correspondence","tb-g6-scale-shape"],
     ["scale-drawings/3","対応する辺の長さから倍率を求める","tb-g6-scale-correspondence","tb-g6-scale-shape"],
@@ -926,6 +931,7 @@ const SansuDbLinks = (() => {
     ["fraction-add-subtract/5","通分してひき算","c-sub","c-common"],
     ["fraction-add-subtract/6","帯分数を仮分数に直して計算する","c-mixed-add","c-mixed-sub"],
     ["fraction-add-subtract/7","別の分数で確かめる","c-add","c-sub","c-reduce","c-common","c-mixed-add","c-mixed-sub"],
+    ["fraction-add-subtract/8","分母を そろえて 大小を くらべる","tb-f5-frac-order-diffden"],
     ["approximate-measures/1","形に重ねる長方形と面積の単位を選ぶ","tb-me6-approx-area"],
     ["approximate-measures/2","内側と外側を重ね、たてと横を測る","tb-me6-approx-area"],
     ["approximate-measures/3","一ますの面積から、上下の目安を求める","tb-me6-approx-area"],
@@ -987,6 +993,11 @@ const SansuDbLinks = (() => {
     ["paired-bars/1","同じ なまえの 二つの 棒を 見つける","tb-d3-bar-read","tb-d3-bar-scale"],
     ["paired-bars/2","1目盛りが 20や50の 棒を 読む","tb-d3-bar-read","tb-d3-bar-scale"],
     ["paired-bars/3","別の 図の 棒を 選び、数を くらべる","tb-d3-bar-read","tb-d3-bar-scale"],
+    ["g2-factor-pairs/1","同じ 数に なる まとまりを 作る","tb-r2-product-view","tb-o2-mul-expression"],
+    ["g2-factor-pairs/2","ちがう かけ算を 自分で 二つ 作る","tb-r2-product-view","tb-o2-mul-expression"],
+    ["g2-tiling/1","正方形を すき間なく 置く","tb-g2-rect-square-righttri"],
+    ["g2-tiling/2","長方形を 回して しきつめる","tb-g2-rect-square-righttri"],
+    ["g2-tiling/3","別の わくを 自分で うめる","tb-g2-rect-square-righttri"],
   ];
 
   const reviewSixEntry = ["review-six/1", "6年生の まとめ",
