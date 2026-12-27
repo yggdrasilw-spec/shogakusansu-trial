@@ -356,7 +356,9 @@ async function exercise(browser,base,width,touch) {
         await click("元の内容を別の問題で確かめる");
         await waitQuestion(f.items[4]);await submit(f.items[4]);
         await waitQuestion(f.items[5]);await submit(f.items[5]);
-        await waitText('[data-family="'+f.code+'"]',"自力確認");
+        const result='[data-family="'+f.code+'"]';
+        await waitText(result,f.code==="G3B3BARMAKE"?"目盛りの計算のみ確認":"自力確認");
+        await waitText(result,"新しい2つの場面で自分で正答しました。");
       }else{
         assert.ok(anchor.choices);
         const answer=choose(anchor);
