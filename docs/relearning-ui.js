@@ -265,7 +265,7 @@ const firstExamples={
  's2-kuku':{step:'kuku/5',cue:'何の段か見て、一つ分ずつ増やそう。前の答えに一つ分を足すと次の答えだよ。',frames:[['●●●● ｜ ●●●●','４の段。２組で８こです。'],['●●●● ｜ ●●●● ｜ ●●●●','もう１組増やすと４こ増えます。'],['4×3＝8＋4＝12','一つ分の４は同じで、組だけが増えます。']]},
  'tb-o2-mul-meaning':{step:'kuku/1',cue:'袋を一つ選んで何こ入っているか数えよう。その袋がいくつあるか、次に数えよう。',frames:[['袋A【🍎🍐🍊】　袋B【🍌🍓🍇】','くだものの種類は違っても、一袋３こずつです。'],['３こ ｜ ３こ','同じ個数の袋が２つあります。'],['3×2＝6','一袋分の３を２回合わせると６こです。']]},
  'tb-o2-mul-expression':{step:'kuku/1',cue:'「ずつ」の数を×の左、皿の数を×の右に置こう。',frames:[['皿【●●●】　皿【●●●】　皿【●●●】　皿【●●●】','一皿に３こ、皿が４まいです。'],['一皿３こ × ４まい','皿が増えても、一皿分の３はそのまま。'],['3×4','右の４は、皿の枚数を表しています。']]},
- 'tb-o2-mul-properties':{step:'kuku/2',cue:'増えた皿だけを囲もう。その皿にのっている分が増えた数だよ。',frames:[['●●● ｜ ●●●','一皿３こで２皿です。'],['●●● ｜ ●●● ｜【●●●】','３皿目だけを加えます。'],['3×3 − 3×2＝3','差は、新しく増えた皿１まい分の３こです。']]},
+ 'tb-o2-mul-properties':{step:'kuku/2',cue:'新しく増えた皿を見よう。その皿にのっている分が増えた数だよ。',frames:[['●●● ｜ ●●●','一皿３こで２皿です。'],['●●● ｜ ●●● ｜【●●●】','３皿目だけを加えます。'],['3×3 − 3×2＝3','差は、新しく増えた皿１まい分の３こです。']]},
  'tb-o2-mul-exchange':{step:'multiply/4',cue:'点を並べて、横一列と縦一列を別々に囲もう。囲む向きが変わっても点は動かさないよ。',frames:[['●●●●\n●●●●','横４こが２列です。'],['横で４こずつ → 縦で２こずつ','今度は縦に囲むと、２こが４列です。'],['4×2＝2×4＝8','点を足し引きしていないので、どちらで数えても８こです。']]},
  'tb-o2-tens-mul':{step:'multiply/8',cue:'何十を十の束に直そう。一組の束を数え、組の数だけ集めよう。',frames:[['30こ＝【10】【10】【10】','一組に、十の束が３つです。'],['３束と３束と３束','同じ組を３つ並べます。'],['30×3＝90','束が９つで、ばらに直せば90こです。']]},
  'tb-m-equalgroups':{cue:'一つの袋にある数がどれも同じか見よう。同じなら一袋分を袋の数だけ足そう。',frames:[['袋A【●●】　袋B【●●】　袋C【●●】','どの袋にも２こずつ入っています。'],['2 ＋ 2 ＋ 2','袋を一つ開けるたびに２こ足します。'],['2×3＝6','全部で６こ。同じ数なので、かけ算でも表せます。']]},
@@ -467,7 +467,12 @@ function firstExample(p){
   'tb-n1-equal-share':nums[0]===6&&nums[1]===3?[
    ['● ● ● ●   →   □ □','４こを二人に分けます。'],['【●】 【●】   まだ ● ●','二人に１こずつ配ります。'],['【●●】 【●●】','もう一周で、一人２こです。']]:null,
  }[p.topic];
- return alternate?{...model,frames:alternate}:model;
+ const grouping={
+  'b-group':nums[0]===8&&nums[1]===4?[3,2]:[4,2],
+  'tb-n2-group-count-strategy':[3,3],
+  'tb-o2-mul-exchange':[4,2]
+ }[p.topic];
+ return {...model,frames:alternate||model.frames,grouping};
 }
 
 function exampleResource(model,topic){
@@ -479,6 +484,113 @@ function exampleResource(model,topic){
  link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';
  return link;
 }
+function showGroupingPractice(host,topic,grouping){
+ const exchange=topic==='tb-o2-mul-exchange';
+ const [columns,rows]=grouping;
+ const points=Array.from({length:columns*rows},(_,id)=>({
+  id,x:170+id%columns*660/(columns-1),y:rows===2?280+Math.floor(id/columns)*440:240+Math.floor(id/columns)*260
+ }));
+ const ns='http://www.w3.org/2000/svg';
+ function node(tag,attrs){
+  const item=document.createElementNS(ns,tag);
+  for(const [key,value] of Object.entries(attrs))item.setAttribute(key,value);
+  return item;
+ }
+ const panel=element('section','','practice-enclosure');
+ const instruction=element('p','');
+ const status=element('p','');
+ status.setAttribute('role','status');
+ const svg=node('svg',{viewBox:'0 0 1000 1000',preserveAspectRatio:'none','aria-label':'まとまりを作る点の図',role:'img'});
+ const outlines=node('g',{'data-enclosure-outlines':''});
+ const dots=points.map(({id,x,y})=>node('circle',{'data-enclose-object':id,cx:x,cy:y,r:26,fill:'#155f58'}));
+ const trail=node('polyline',{fill:'none',stroke:'#924602','stroke-width':4,'vector-effect':'non-scaling-stroke'});
+ svg.append(outlines,...dots,trail);
+ const choices=element('div','','practice-enclosure-choices');
+ let phase=0,mode='model',groups=[],selected=[],stroke='';
+ const direction=()=>exchange&&phase===1?'縦':'横';
+ const size=()=>direction()==='縦'?rows:columns;
+ const axis=id=>direction()==='縦'?id%columns:Math.floor(id/columns);
+ const example=()=>points.filter(p=>axis(p.id)===0).map(p=>p.id);
+ function guide(ids,drawn){
+  if(drawn)return node('polygon',{points:drawn,fill:'#d4ebe2',stroke:'#176659','stroke-width':3,'vector-effect':'non-scaling-stroke'});
+  const xs=ids.map(id=>points[id].x),ys=ids.map(id=>points[id].y);
+  return node('ellipse',{cx:(Math.min(...xs)+Math.max(...xs))/2,cy:(Math.min(...ys)+Math.max(...ys))/2,
+   rx:(Math.max(...xs)-Math.min(...xs))/2+85,ry:(Math.max(...ys)-Math.min(...ys))/2+115,
+   fill:'#d4ebe2',stroke:'#176659','stroke-width':3,'vector-effect':'non-scaling-stroke'});
+ }
+ function refresh(){
+  const marked=groups.flatMap(group=>group.ids);
+  const done=marked.length===points.length;
+  const task=exchange?direction()+'一列を'+size()+'こずつ':size()+'こずつ';
+  svg.dataset.mode=mode;
+  instruction.textContent=mode==='model'?'線の見本。'+task+'、点をまとめます。':
+   mode==='tap'?'補助モード。点の番号を'+size()+'こ選んで、一組にします。':task+'、線で囲もう。';
+  outlines.replaceChildren(...(mode==='model'?[guide(example())]:groups.map(group=>guide(group.ids,group.drawn))));
+  dots.forEach((dot,id)=>dot.setAttribute('fill',marked.includes(id)?'#153a31':'#155f58'));
+  choices.hidden=mode!=='tap';
+  choices.querySelectorAll('[data-target]').forEach((b,id)=>{
+   b.disabled=marked.includes(id);
+   b.setAttribute('aria-pressed',String(selected.includes(id)));
+  });
+  confirm.disabled=selected.length===0;
+  undo.disabled=!groups.length||mode==='model';
+  reset.disabled=!groups.length&&!selected.length;
+  swap.hidden=!exchange||!done||phase===1;
+  toggle.textContent=mode==='tap'?'手描きに切り替える':mode==='model'?'見本を外して描く':'点を選ぶ補助に切り替える';
+ }
+ function accept(ids,drawn=''){
+  if(mode==='model')return;
+  if(!ids?.length){status.textContent=ids?'点を入れて囲もう。':'線の終わりを、始めたところに近づけよう。';return;}
+  if(ids.some(id=>groups.some(group=>group.ids.includes(id)))){
+   status.textContent='もう組にした点があります。まだ組にしていない点を選ぼう。';return;
+  }
+  if(ids.length!==size()){
+   status.textContent=ids.length+'こ入りました。一組は'+size()+'こです。';return;
+  }
+  if(exchange&&ids.some(id=>axis(id)!==axis(ids[0]))){
+   status.textContent=direction()+'一列の点を選ぼう。';return;
+  }
+  groups.push({ids,drawn});
+  selected=[];
+  refresh();
+  status.textContent=groups.length*size()===points.length
+   ?(exchange&&phase===0?groups.length+'組。今度は同じ点を縦に分けよう。':groups.length+'組。全部の点が入りました。')
+   :groups.length+'組できました。';
+ }
+ dots.forEach((_,id)=>{
+  const b=button(String(id+1),()=>{
+   selected=selected.includes(id)?selected.filter(value=>value!==id):[...selected,id];
+   refresh();
+  });
+  b.dataset.target=id;
+  b.setAttribute('aria-label',(Math.floor(id/columns)+1)+'行'+(id%columns+1)+'列の点');
+  choices.append(b);
+ });
+ choices.style.setProperty('--columns',columns);
+ const confirm=button('この点を一組にする',()=>accept(selected));
+ choices.append(confirm);
+ const toggle=button('',()=>{
+  mode=mode==='draw'?'tap':'draw';selected=[];status.textContent='';refresh();
+ });
+ const undo=button('一つ戻す',()=>{
+  groups.pop();selected=[];refresh();status.textContent='最後の組を外しました。';
+ });
+ const reset=button('全部やり直す',()=>{
+  groups=[];selected=[];refresh();status.textContent='組を全部外しました。';
+ });
+ const swap=button('同じ点を縦に見る',()=>{
+  phase=1;groups=[];selected=[];mode='model';status.textContent='';refresh();toggle.focus();
+ });
+ svg.addEventListener('pointerup',()=>{stroke=trail.getAttribute('points')||'';},true);
+ EnclosureInput.attach(svg,dots,ids=>{if(mode==='draw')accept(ids,stroke);});
+ const controls=element('div','','practice-enclosure-tools');
+ controls.append(toggle,undo,reset,swap);
+ panel.append(instruction,svg,choices,controls,status);
+ host.append(panel);
+ refresh();
+ toggle.focus();
+}
+
 function showFirstExample(model,topic) {
  const host=$('textbook-lesson');
  stopTextbookPlayback();
@@ -509,6 +621,13 @@ function showFirstExample(model,topic) {
   host.replaceChildren(step,clock,figure,element('p',caption),next);
   const resource=exampleResource(model,topic);
   if(resource)host.append(element('p',''),resource);
+  if(model.grouping&&index===model.frames.length-1){
+   const launch=button('別の図で まとまりを作る',()=>{
+    launch.remove();
+    showGroupingPractice(host,topic,model.grouping);
+   });
+   host.append(launch);
+  }
   if(focus)step.focus();
  }
  draw();

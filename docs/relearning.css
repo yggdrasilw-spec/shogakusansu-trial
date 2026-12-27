@@ -109,3 +109,10 @@ select,input{min-height:44px}#answer-fields input:focus{border-color:var(--accen
 .learning-entry ~ p:has(> a[href="./checkup/"]){display:none}
 
 .practice-first-example{margin:.35rem 0 .65rem}.practice-first-example p{margin:0 0 .4rem}.practice-model-figure{white-space:pre-wrap;overflow-wrap:anywhere;font-size:clamp(1.05rem,4.6vw,1.55rem);line-height:1.6;background:#eef6f8;padding:.6rem .8rem;border-radius:.55rem}
+.practice-enclosure { margin-top: 0.8rem; }
+.practice-enclosure svg { display: block; width: 100%; max-width: 480px; height: clamp(154px, 52vw, 240px); border: 1px solid #729a91; border-radius: 0.6rem; background: #f5fcf9; }
+.practice-enclosure svg[data-mode="draw"] { touch-action: none; cursor: crosshair; }
+.practice-enclosure-tools { display: flex; gap: 0.35rem; flex-wrap: wrap; margin-top: 0.5rem; }
+.practice-enclosure-choices:not([hidden]) { display: grid; gap: 0.35rem; grid-template-columns: repeat(var(--columns), minmax(0,1fr)); margin-top: 0.5rem; }
+.practice-enclosure-choices button:last-child { grid-column: 1 / -1; }
+.practice-enclosure-choices [aria-pressed="true"] { outline: 3px solid #155f58; outline-offset: -3px; font-weight: 700; }

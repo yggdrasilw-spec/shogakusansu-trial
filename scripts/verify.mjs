@@ -11,6 +11,13 @@ const digest = raw => crypto.createHash('sha256').update(raw).digest('hex');
 // update independently checks the current bytes, numeric rows and guided-return flow.
 let reportArtifact = manifest.artifact_sha256;
 let reportFiles = {...manifest.files};
+// Added after the archived reports. The current manifest and the frozen source
+// revision both attest to the bytes of this separately shared asset.
+const enclosureCore = 'enclosure-input.js';
+if (manifest.files[enclosureCore]) {
+  assert.equal(manifest.files[enclosureCore].sha256, '59cdd9c277d466ab3b32101b9ec548ab5b0c299d8683698b452612f62e5201fb');
+  delete reportFiles[enclosureCore];
+}
 function bindReportBase(base, permitted) {
   assert.deepEqual(Object.keys(base.files).sort(), permitted.slice().sort());
   for (const [name, descriptor] of Object.entries(base.files)) {
