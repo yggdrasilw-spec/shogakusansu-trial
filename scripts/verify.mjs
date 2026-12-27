@@ -30,13 +30,13 @@ function bindReportBase(base, permitted) {
   assert.equal(digest(JSON.stringify(canonical) + '\n'), base.artifact_sha256);
   reportArtifact = base.artifact_sha256;
 }
-if (manifest.verification_ui_base) bindReportBase(manifest.verification_ui_base, [
-  'browser-pack.json','browser-pack-loader.mjs','browser-runtime.mjs','index.html','relearning-ui.js','relearning.css',
-]);
 if (manifest.verification_registry_base) {
   const {artifact_sha256,descriptor} = manifest.verification_registry_base;
   bindReportBase({artifact_sha256,files:{'sansu-db-links.js':descriptor}},['sansu-db-links.js']);
 }
+if (manifest.verification_ui_base) bindReportBase(manifest.verification_ui_base, [
+  'browser-pack.json','browser-pack-loader.mjs','browser-runtime.mjs','index.html','relearning-ui.js','relearning.css',
+]);
 for (const [name, descriptor] of Object.entries(manifest.verification)) {
   const bytes = fs.readFileSync(path.join(root,name));
   assert.equal(digest(bytes),descriptor.sha256);
