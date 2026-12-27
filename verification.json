@@ -1,7 +1,7 @@
 {
   "status": "pass",
   "target": "local candidate",
-  "artifact_sha256": "b7e95d196acf0187995058811a0fc748ab8f263f6109d16beae0a2a9dfd05051",
+  "artifact_sha256": "f1846c3f6410ab7eb064a0ebcc434e189491de7a941dff1c91de1b7bb3eab309",
   "checks": [
     "all 281 contents selectable",
     "search catalog connects all contents",
