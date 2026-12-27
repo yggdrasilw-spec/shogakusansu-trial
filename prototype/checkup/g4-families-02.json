@@ -1,0 +1,2406 @@
+[
+  {
+    "code": "G4B2QUAD",
+    "grade": 4,
+    "target": "g4-quadrilaterals",
+    "topic": "tb-g4-quadrilaterals",
+    "related": "g4-quadrilaterals",
+    "stagePolicy": "verified",
+    "stage": "parallel-shapes/6",
+    "title": "平行な辺の組で四角形を分ける",
+    "claim": "平行な辺の組で四角形を分ける",
+    "hypotheses": [
+      "示した最初の組だけを見る",
+      "平行が一組あれば二組とする"
+    ],
+    "practice": "向かい合う二組に別々の印をつけ、順に調べる。",
+    "process": "向かい合う二組に別々の印をつけ、順に調べる。",
+    "models": "示した最初の組だけを見る／平行が一組あれば二組とする",
+    "interpretation": "数値と選択を記録します。図にした手順や考えた理由は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G4B2QUAD-1",
+        "role": "anchor",
+        "target": "g4-quadrilaterals",
+        "context": "QUAD-1",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "工作の 四角形を 調べました。\nABとCD：平行ではない\nADとBC：平行\n平行が ちょうど一組なら台形、二組なら平行四辺形です。この四角形は どれですか。\n1：台形\n2：平行四辺形\n3：どちらでもない",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G4B2QUAD-2",
+        "role": "probe",
+        "target": "g4-quadrilaterals",
+        "context": "QUAD-2",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "かざりの 四角形を 調べました。\nABとCD：平行\nADとBC：平行ではない\n平行が ちょうど一組なら台形、二組なら平行四辺形です。この四角形は どれですか。\n1：台形\n2：平行四辺形\n3：どちらでもない",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G4B2QUAD-3",
+        "role": "probe",
+        "target": "g4-quadrilaterals",
+        "context": "QUAD-3",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "板の 四角形を 調べました。\nABとCD：平行\nADとBC：平行\n平行が ちょうど一組なら台形、二組なら平行四辺形です。この四角形は どれですか。\n1：台形\n2：平行四辺形\n3：どちらでもない",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G4B2QUAD-4",
+        "role": "replicate",
+        "target": "g4-quadrilaterals",
+        "context": "QUAD-4",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "画用紙の 四角形を 調べました。\nABとCD：平行ではない\nADとBC：平行\n平行が ちょうど一組なら台形、二組なら平行四辺形です。この四角形は どれですか。\n1：台形\n2：平行四辺形\n3：どちらでもない",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G4B2QUAD-5",
+        "role": "independent",
+        "target": "g4-quadrilaterals",
+        "context": "QUAD-5",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "形の カードの 四角形を 調べました。\nABとCD：平行ではない\nADとBC：平行ではない\n平行が ちょうど一組なら台形、二組なら平行四辺形です。この四角形は どれですか。\n1：台形\n2：平行四辺形\n3：どちらでもない",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B2QUAD-6",
+        "role": "transfer",
+        "target": "g4-quadrilaterals",
+        "context": "QUAD-6",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "しおりの 四角形を 調べました。\nABとCD：平行ではない\nADとBC：平行\n平行が ちょうど一組なら台形、二組なら平行四辺形です。この四角形は どれですか。\n1：台形\n2：平行四辺形\n3：どちらでもない",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B2QUAD-7",
+        "role": "delayed",
+        "target": "g4-quadrilaterals",
+        "context": "QUAD-7",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "旗の 四角形を 調べました。\nABとCD：平行\nADとBC：平行ではない\n平行が ちょうど一組なら台形、二組なら平行四辺形です。この四角形は どれですか。\n1：台形\n2：平行四辺形\n3：どちらでもない",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4B2ROUND",
+    "grade": 4,
+    "target": "n4-round",
+    "topic": "s4-round",
+    "related": "n4-round",
+    "stagePolicy": "verified",
+    "stage": "rounding/4",
+    "title": "四捨五入で見る位を選ぶ",
+    "claim": "四捨五入で見る位を選ぶ",
+    "hypotheses": [
+      "下の位をそのまま捨てる",
+      "一の位だけを見て丸める"
+    ],
+    "practice": "残す位のすぐ右の数字に印をつけ、4以下か5以上かを見てから書く。",
+    "process": "残す位のすぐ右の数字に印をつけ、4以下か5以上かを見てから書く。",
+    "models": "下の位をそのまま捨てる／一の位だけを見て丸める",
+    "interpretation": "数値と選択を記録します。図にした手順や考えた理由は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G4B2ROUND-1",
+        "role": "anchor",
+        "target": "n4-round",
+        "context": "ROUND-1",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "3460 を 四捨五入して 百の 位までの がい数に しましょう。",
+        "answer": "3500",
+        "oracle": "stated",
+        "args": [
+          3500
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "3400",
+          "H2": "3400"
+        }
+      },
+      {
+        "id": "G4B2ROUND-2",
+        "role": "probe",
+        "target": "n4-round",
+        "context": "ROUND-2",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "2549 を 四捨五入して 百の 位までの がい数に しましょう。",
+        "answer": "2500",
+        "oracle": "stated",
+        "args": [
+          2500
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "2500",
+          "H2": "2600"
+        }
+      },
+      {
+        "id": "G4B2ROUND-3",
+        "role": "probe",
+        "target": "n4-round",
+        "context": "ROUND-3",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "1787 を 四捨五入して 百の 位までの がい数に しましょう。",
+        "answer": "1800",
+        "oracle": "stated",
+        "args": [
+          1800
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "1700",
+          "H2": "1800"
+        }
+      },
+      {
+        "id": "G4B2ROUND-4",
+        "role": "replicate",
+        "target": "n4-round",
+        "context": "ROUND-4",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "8670 を 四捨五入して 千の 位までの がい数に しましょう。",
+        "answer": "9000",
+        "oracle": "stated",
+        "args": [
+          9000
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "8000",
+          "H2": "8000"
+        }
+      },
+      {
+        "id": "G4B2ROUND-5",
+        "role": "independent",
+        "target": "n4-round",
+        "context": "ROUND-5",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "9952 を 四捨五入して 百の 位までの がい数に しましょう。",
+        "answer": "10000",
+        "oracle": "stated",
+        "args": [
+          10000
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G4B2ROUND-6",
+        "role": "transfer",
+        "target": "n4-round",
+        "context": "ROUND-6",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "町の 人数です。24807 を 四捨五入して 千の 位までの がい数に しましょう。",
+        "answer": "25000",
+        "oracle": "stated",
+        "args": [
+          25000
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G4B2ROUND-7",
+        "role": "delayed",
+        "target": "n4-round",
+        "context": "ROUND-7",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "3724 を 四捨五入して 百の 位までの がい数に しましょう。",
+        "answer": "3700",
+        "oracle": "stated",
+        "args": [
+          3700
+        ],
+        "format": "integer",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4B2DIV",
+    "grade": 4,
+    "target": "o4-div-column",
+    "topic": "s4-div-column",
+    "related": "o4-div-column",
+    "stagePolicy": "verified",
+    "stage": "division-column/5",
+    "title": "商の途中の0を位に書く",
+    "claim": "商の途中の0を位に書く",
+    "hypotheses": [
+      "商にある0を書かない",
+      "商の最初の数字だけを書く"
+    ],
+    "practice": "商を入れる位の欄を先に書き、商が0の位にも数字を置く。",
+    "process": "商を入れる位の欄を先に書き、商が0の位にも数字を置く。",
+    "models": "商にある0を書かない／商の最初の数字だけを書く",
+    "interpretation": "数値と選択を記録します。図にした手順や考えた理由は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G4B2DIV-1",
+        "role": "anchor",
+        "target": "o4-div-column",
+        "context": "DIV-1",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "408 ÷ 2 の 商を 整数で 書きましょう。あまりは 書きません。",
+        "answer": "204",
+        "oracle": "stated",
+        "args": [
+          204
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "24",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G4B2DIV-2",
+        "role": "probe",
+        "target": "o4-div-column",
+        "context": "DIV-2",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "201 ÷ 3 の 商を 整数で 書きましょう。あまりは 書きません。",
+        "answer": "67",
+        "oracle": "stated",
+        "args": [
+          67
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "67",
+          "H2": "6"
+        }
+      },
+      {
+        "id": "G4B2DIV-3",
+        "role": "probe",
+        "target": "o4-div-column",
+        "context": "DIV-3",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "1237 ÷ 4 の 商を 整数で 書きましょう。あまりは 書きません。",
+        "answer": "309",
+        "oracle": "stated",
+        "args": [
+          309
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "39",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G4B2DIV-4",
+        "role": "replicate",
+        "target": "o4-div-column",
+        "context": "DIV-4",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "720 ÷ 6 の 商を 整数で 書きましょう。あまりは 書きません。",
+        "answer": "120",
+        "oracle": "stated",
+        "args": [
+          120
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "12",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G4B2DIV-5",
+        "role": "independent",
+        "target": "o4-div-column",
+        "context": "DIV-5",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "1442 ÷ 7 の 商を 整数で 書きましょう。あまりは 書きません。",
+        "answer": "206",
+        "oracle": "stated",
+        "args": [
+          206
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G4B2DIV-6",
+        "role": "transfer",
+        "target": "o4-div-column",
+        "context": "DIV-6",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "袋の 分け方を たしかめます。3243 ÷ 8 の 商を 整数で 書きましょう。あまりは 書きません。",
+        "answer": "405",
+        "oracle": "stated",
+        "args": [
+          405
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G4B2DIV-7",
+        "role": "delayed",
+        "target": "o4-div-column",
+        "context": "DIV-7",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "2774 ÷ 9 の 商を 整数で 書きましょう。あまりは 書きません。",
+        "answer": "308",
+        "oracle": "stated",
+        "args": [
+          308
+        ],
+        "format": "integer",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4B2DIVPROP",
+    "grade": 4,
+    "target": "o4-div-properties",
+    "topic": "tb-o4-div-properties",
+    "related": "o4-div-properties",
+    "stagePolicy": "verified",
+    "stage": "division-column/11",
+    "title": "両方を同じ数で割って商を保つ",
+    "claim": "両方を同じ数で割って商を保つ",
+    "hypotheses": [
+      "割る数だけを小さくする",
+      "割られる数だけを小さくする"
+    ],
+    "practice": "割る数と割られる数を同時に同じ数で割り、何組できるかを前後の図で比べる。",
+    "process": "割る数と割られる数を同時に同じ数で割り、何組できるかを前後の図で比べる。",
+    "models": "割る数だけを小さくする／割られる数だけを小さくする",
+    "interpretation": "数値と選択を記録します。図にした手順や考えた理由は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G4B2DIVPROP-1",
+        "role": "anchor",
+        "target": "o4-div-properties",
+        "context": "DIVPROP-1",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "84 ÷ 12 と 商が 同じで、わる数が 6 の 式は どれですか。\n1：84 ÷ 6\n2：42 ÷ 6\n3：42 ÷ 12",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G4B2DIVPROP-2",
+        "role": "probe",
+        "target": "o4-div-properties",
+        "context": "DIVPROP-2",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "96 ÷ 16 と 商が 同じで、わる数が 4 の 式は どれですか。\n1：24 ÷ 4\n2：96 ÷ 4\n3：24 ÷ 16",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G4B2DIVPROP-3",
+        "role": "probe",
+        "target": "o4-div-properties",
+        "context": "DIVPROP-3",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "126 ÷ 18 と 商が 同じで、わる数が 6 の 式は どれですか。\n1：126 ÷ 6\n2：42 ÷ 18\n3：42 ÷ 6",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G4B2DIVPROP-4",
+        "role": "replicate",
+        "target": "o4-div-properties",
+        "context": "DIVPROP-4",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "144 ÷ 24 と 商が 同じで、わる数が 4 の 式は どれですか。\n1：24 ÷ 24\n2：24 ÷ 4\n3：144 ÷ 4",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G4B2DIVPROP-5",
+        "role": "independent",
+        "target": "o4-div-properties",
+        "context": "DIVPROP-5",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "216 ÷ 36 と 商が 同じで、わる数が 4 の 式は どれですか。\n1：24 ÷ 4\n2：216 ÷ 4\n3：24 ÷ 36",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B2DIVPROP-6",
+        "role": "transfer",
+        "target": "o4-div-properties",
+        "context": "DIVPROP-6",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "まとまりの 数を 比べます。240 ÷ 40 と 商が 同じで、わる数が 8 の 式は どれですか。\n1：240 ÷ 8\n2：48 ÷ 40\n3：48 ÷ 8",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B2DIVPROP-7",
+        "role": "delayed",
+        "target": "o4-div-properties",
+        "context": "DIVPROP-7",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "180 ÷ 30 と 商が 同じで、わる数が 3 の 式は どれですか。\n1：180 ÷ 3\n2：18 ÷ 3\n3：18 ÷ 30",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4B2RELATED",
+    "grade": 4,
+    "target": "r4-find-related-quantity",
+    "topic": "tb-r4-find-related-quantity",
+    "related": "r4-find-related-quantity",
+    "stagePolicy": "verified",
+    "stage": "multiples/1",
+    "title": "比べるときに1倍とする量を選ぶ",
+    "claim": "比べるときに1倍とする量を選ぶ",
+    "hypotheses": [
+      "いちばん大きい長さを基準にする",
+      "いちばん小さい長さを基準にする"
+    ],
+    "practice": "文の「もとにする」ものに印をつけ、その長さに1の札を置く。",
+    "process": "文の「もとにする」ものに印をつけ、その長さに1の札を置く。",
+    "models": "いちばん大きい長さを基準にする／いちばん小さい長さを基準にする",
+    "interpretation": "数値と選択を記録します。図にした手順や考えた理由は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G4B2RELATED-1",
+        "role": "anchor",
+        "target": "r4-find-related-quantity",
+        "context": "RELATED-1",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "用意した ひもに 使う 三つの 長さです。\nA：6 cm　B：9 cm　C：14 cm\nBを もとの 長さに します。ほかの 長さと 比べるとき、1倍に する 長さは いくつですか。\n1：6 cm\n2：9 cm\n3：14 cm",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G4B2RELATED-2",
+        "role": "probe",
+        "target": "r4-find-related-quantity",
+        "context": "RELATED-2",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "工作の 棒に 使う 三つの 長さです。\nA：7 cm　B：18 cm　C：12 cm\nBを もとの 長さに します。ほかの 長さと 比べるとき、1倍に する 長さは いくつですか。\n1：7 cm\n2：18 cm\n3：12 cm",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G4B2RELATED-3",
+        "role": "probe",
+        "target": "r4-find-related-quantity",
+        "context": "RELATED-3",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "紙テープに 使う 三つの 長さです。\nA：4 cm　B：10 cm　C：16 cm\nAを もとの 長さに します。ほかの 長さと 比べるとき、1倍に する 長さは いくつですか。\n1：4 cm\n2：10 cm\n3：16 cm",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G4B2RELATED-4",
+        "role": "replicate",
+        "target": "r4-find-related-quantity",
+        "context": "RELATED-4",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "リボンに 使う 三つの 長さです。\nA：20 cm　B：9 cm　C：13 cm\nCを もとの 長さに します。ほかの 長さと 比べるとき、1倍に する 長さは いくつですか。\n1：20 cm\n2：9 cm\n3：13 cm",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G4B2RELATED-5",
+        "role": "independent",
+        "target": "r4-find-related-quantity",
+        "context": "RELATED-5",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "布の 帯に 使う 三つの 長さです。\nA：15 cm　B：8 cm　C：19 cm\nAを もとの 長さに します。ほかの 長さと 比べるとき、1倍に する 長さは いくつですか。\n1：15 cm\n2：8 cm\n3：19 cm",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B2RELATED-6",
+        "role": "transfer",
+        "target": "r4-find-related-quantity",
+        "context": "RELATED-6",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "運動会の なわに 使う 三つの 長さです。\nA：11 cm　B：17 cm　C：25 cm\nBを もとの 長さに します。ほかの 長さと 比べるとき、1倍に する 長さは いくつですか。\n1：11 cm\n2：17 cm\n3：25 cm",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B2RELATED-7",
+        "role": "delayed",
+        "target": "r4-find-related-quantity",
+        "context": "RELATED-7",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "工作の 板に 使う 三つの 長さです。\nA：22 cm　B：14 cm　C：18 cm\nCを もとの 長さに します。ほかの 長さと 比べるとき、1倍に する 長さは いくつですか。\n1：22 cm\n2：14 cm\n3：18 cm",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4B2PAIRS",
+    "grade": 4,
+    "target": "m-corresponding-pairs",
+    "topic": "tb-m-corresponding-pairs",
+    "related": "m-corresponding-pairs",
+    "stagePolicy": "verified",
+    "stage": "change-patterns/1",
+    "title": "表の同じ列にある値を見つける",
+    "claim": "表の同じ列にある値を見つける",
+    "hypotheses": [
+      "答える行の最初の値を読む",
+      "問われた値を写す"
+    ],
+    "practice": "指定された値に指を置き、指を横に動かさず対応する真下・真上を見る。",
+    "process": "指定された値に指を置き、指を横に動かさず対応する真下・真上を見る。",
+    "models": "答える行の最初の値を読む／問われた値を写す",
+    "interpretation": "数値と選択を記録します。図にした手順や考えた理由は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G4B2PAIRS-1",
+        "role": "anchor",
+        "target": "m-corresponding-pairs",
+        "context": "PAIRS-1",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "かざりの 表です。\n組の 数：1｜3｜6\n品物の 数：4｜10｜19\n組の 数が 3 の とき、品物の 数は いくつですか。",
+        "answer": "10",
+        "oracle": "stated",
+        "args": [
+          10
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "4",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G4B2PAIRS-2",
+        "role": "probe",
+        "target": "m-corresponding-pairs",
+        "context": "PAIRS-2",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "工作の 表です。\n組の 数：2｜5｜7\n品物の 数：9｜18｜24\n組の 数が 2 の とき、品物の 数は いくつですか。",
+        "answer": "9",
+        "oracle": "stated",
+        "args": [
+          9
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "9",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G4B2PAIRS-3",
+        "role": "probe",
+        "target": "m-corresponding-pairs",
+        "context": "PAIRS-3",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "整理の 表です。\n組の 数：3｜5｜8\n品物の 数：1｜5｜11\n組の 数が 5 の とき、品物の 数は いくつですか。",
+        "answer": "5",
+        "oracle": "stated",
+        "args": [
+          5
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "1",
+          "H2": "5"
+        }
+      },
+      {
+        "id": "G4B2PAIRS-4",
+        "role": "replicate",
+        "target": "m-corresponding-pairs",
+        "context": "PAIRS-4",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "パズルの 表です。\n組の 数：1｜4｜7\n品物の 数：6｜18｜30\n品物の 数が 30 の とき、組の 数は いくつですか。",
+        "answer": "7",
+        "oracle": "stated",
+        "args": [
+          7
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "1",
+          "H2": "30"
+        }
+      },
+      {
+        "id": "G4B2PAIRS-5",
+        "role": "independent",
+        "target": "m-corresponding-pairs",
+        "context": "PAIRS-5",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "カードの 表です。\n組の 数：2｜4｜9\n品物の 数：7｜13｜28\n組の 数が 4 の とき、品物の 数は いくつですか。",
+        "answer": "13",
+        "oracle": "stated",
+        "args": [
+          13
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G4B2PAIRS-6",
+        "role": "transfer",
+        "target": "m-corresponding-pairs",
+        "context": "PAIRS-6",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "展示の 表です。\n組の 数：3｜7｜10\n品物の 数：8｜17｜26\n品物の 数が 26 の とき、組の 数は いくつですか。",
+        "answer": "10",
+        "oracle": "stated",
+        "args": [
+          10
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G4B2PAIRS-7",
+        "role": "delayed",
+        "target": "m-corresponding-pairs",
+        "context": "PAIRS-7",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "配る 札の 表です。\n組の 数：5｜8｜11\n品物の 数：12｜18｜24\n組の 数が 11 の とき、品物の 数は いくつですか。",
+        "answer": "24",
+        "oracle": "stated",
+        "args": [
+          24
+        ],
+        "format": "integer",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4B2TREND",
+    "grade": 4,
+    "target": "m-covariation",
+    "topic": "tb-m-covariation",
+    "related": "m-covariation",
+    "stagePolicy": "verified",
+    "title": "もう一方が増える・減る・変わらないを分ける",
+    "claim": "もう一方が増える・減る・変わらないを分ける",
+    "hypotheses": [
+      "一方が増えると他方も必ず増える",
+      "一方が増えると他方は必ず減る"
+    ],
+    "practice": "上と下の行に別々の矢印を書き、増減と変化なしを比べる。",
+    "process": "上と下の行に別々の矢印を書き、増減と変化なしを比べる。",
+    "models": "一方が増えると他方も必ず増える／一方が増えると他方は必ず減る",
+    "interpretation": "数値と選択を記録します。図にした手順や考えた理由は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G4B2TREND-1",
+        "role": "anchor",
+        "target": "m-covariation",
+        "context": "TREND-1",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "正方形を 一列に 並べる 図の 表です。\n枚数：2｜5\nたての 長さ：7｜7\n左の 列から 右の 列へ うつると、たての 長さは どう 変わりますか。\n1：ふえる\n2：へる\n3：変わらない",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G4B2TREND-2",
+        "role": "probe",
+        "target": "m-covariation",
+        "context": "TREND-2",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "絵を 並べる 図の 表です。\n枚数：3｜6\n絵の 数：9｜18\n左の 列から 右の 列へ うつると、絵の 数は どう 変わりますか。\n1：ふえる\n2：へる\n3：変わらない",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G4B2TREND-3",
+        "role": "probe",
+        "target": "m-covariation",
+        "context": "TREND-3",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "使った 紙の 表の 表です。\n枚数：4｜8\nのこりの 枚数：15｜11\n左の 列から 右の 列へ うつると、のこりの 枚数は どう 変わりますか。\n1：ふえる\n2：へる\n3：変わらない",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G4B2TREND-4",
+        "role": "replicate",
+        "target": "m-covariation",
+        "context": "TREND-4",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "板を 一列に 並べる 図の 表です。\n枚数：1｜4\nたての 長さ：6｜6\n左の 列から 右の 列へ うつると、たての 長さは どう 変わりますか。\n1：ふえる\n2：へる\n3：変わらない",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G4B2TREND-5",
+        "role": "independent",
+        "target": "m-covariation",
+        "context": "TREND-5",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "紙を 配る 表の 表です。\n枚数：5｜7\nのこりの 枚数：12｜10\n左の 列から 右の 列へ うつると、のこりの 枚数は どう 変わりますか。\n1：ふえる\n2：へる\n3：変わらない",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B2TREND-6",
+        "role": "transfer",
+        "target": "m-covariation",
+        "context": "TREND-6",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "厚紙を つなぐ 表の 表です。\n枚数：2｜4\n横の 長さ：8｜16\n左の 列から 右の 列へ うつると、横の 長さは どう 変わりますか。\n1：ふえる\n2：へる\n3：変わらない",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B2TREND-7",
+        "role": "delayed",
+        "target": "m-covariation",
+        "context": "TREND-7",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "カードを つなぐ 図の 表です。\n枚数：6｜9\nたての 長さ：5｜5\n左の 列から 右の 列へ うつると、たての 長さは どう 変わりますか。\n1：ふえる\n2：へる\n3：変わらない",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4B2REASON",
+    "grade": 4,
+    "target": "m-reasonableness",
+    "topic": "tb-m-reasonableness",
+    "related": "m-reasonableness",
+    "stagePolicy": "verified",
+    "title": "答えが入り得る見当の範囲を選ぶ",
+    "claim": "答えが入り得る見当の範囲を選ぶ",
+    "hypotheses": [
+      "一組分の範囲をそのまま使う",
+      "一つ上の十の範囲を掛ける"
+    ],
+    "practice": "一組分の下と上の見当を、それぞれ同じ組数ぶん集める。",
+    "process": "一組分の下と上の見当を、それぞれ同じ組数ぶん集める。",
+    "models": "一組分の範囲をそのまま使う／一つ上の十の範囲を掛ける",
+    "interpretation": "数値と選択を記録します。図にした手順や考えた理由は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G4B2REASON-1",
+        "role": "anchor",
+        "target": "m-reasonableness",
+        "context": "REASON-1",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "青い カードが 一組に 24こ、3組 あります。一組分は 20こ以上 30こ未満です。全部の 数が 必ず 入る はんいは どれですか。\n1：20こ以上 30こ未満\n2：60こ以上 90こ未満\n3：90こ以上 120こ未満",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G4B2REASON-2",
+        "role": "probe",
+        "target": "m-reasonableness",
+        "context": "REASON-2",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "小さな かざりが 一組に 37こ、2組 あります。一組分は 30こ以上 40こ未満です。全部の 数が 必ず 入る はんいは どれですか。\n1：60こ以上 80こ未満\n2：30こ以上 40こ未満\n3：80こ以上 100こ未満",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G4B2REASON-3",
+        "role": "probe",
+        "target": "m-reasonableness",
+        "context": "REASON-3",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "色の 札が 一組に 48こ、4組 あります。一組分は 40こ以上 50こ未満です。全部の 数が 必ず 入る はんいは どれですか。\n1：40こ以上 50こ未満\n2：200こ以上 240こ未満\n3：160こ以上 200こ未満",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G4B2REASON-4",
+        "role": "replicate",
+        "target": "m-reasonableness",
+        "context": "REASON-4",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "ビー玉が 一組に 16こ、5組 あります。一組分は 10こ以上 20こ未満です。全部の 数が 必ず 入る はんいは どれですか。\n1：100こ以上 150こ未満\n2：50こ以上 100こ未満\n3：10こ以上 20こ未満",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G4B2REASON-5",
+        "role": "independent",
+        "target": "m-reasonableness",
+        "context": "REASON-5",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "工作の ねじが 一組に 52こ、6組 あります。一組分は 50こ以上 60こ未満です。全部の 数が 必ず 入る はんいは どれですか。\n1：300こ以上 360こ未満\n2：50こ以上 60こ未満\n3：360こ以上 420こ未満",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B2REASON-6",
+        "role": "transfer",
+        "target": "m-reasonableness",
+        "context": "REASON-6",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "細い ボタンが 一組に 63こ、3組 あります。一組分は 60こ以上 70こ未満です。全部の 数が 必ず 入る はんいは どれですか。\n1：60こ以上 70こ未満\n2：210こ以上 240こ未満\n3：180こ以上 210こ未満",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B2REASON-7",
+        "role": "delayed",
+        "target": "m-reasonableness",
+        "context": "REASON-7",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "木の 実が 一組に 28こ、7組 あります。一組分は 20こ以上 30こ未満です。全部の 数が 必ず 入る はんいは どれですか。\n1：20こ以上 30こ未満\n2：140こ以上 210こ未満\n3：210こ以上 280こ未満",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4B2AREA",
+    "grade": 4,
+    "target": "me4-area-unit",
+    "topic": "tb-me4-area-unit",
+    "related": "me4-area-unit",
+    "stagePolicy": "verified",
+    "stage": "area-measure/10",
+    "title": "平方単位をそろえる",
+    "claim": "平方単位をそろえる",
+    "hypotheses": [
+      "辺の単位の倍率を一回だけ掛ける",
+      "単位だけ読み替えて数をそのままにする"
+    ],
+    "practice": "たて横を同じ小さい単位で表し、たてと横の個数の両方から面積を数える。",
+    "process": "たて横を同じ小さい単位で表し、たてと横の個数の両方から面積を数える。",
+    "models": "辺の単位の倍率を一回だけ掛ける／単位だけ読み替えて数をそのままにする",
+    "interpretation": "数値と選択を記録します。図にした手順や考えた理由は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G4B2AREA-1",
+        "role": "anchor",
+        "target": "me4-area-unit",
+        "context": "AREA-1",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "3 m² は 何 cm² ですか。",
+        "answer": "30000",
+        "oracle": "mul",
+        "args": [
+          3,
+          10000
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "300",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G4B2AREA-2",
+        "role": "probe",
+        "target": "me4-area-unit",
+        "context": "AREA-2",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "6 cm² は 何 mm² ですか。",
+        "answer": "600",
+        "oracle": "mul",
+        "args": [
+          6,
+          100
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "60",
+          "H2": "6"
+        }
+      },
+      {
+        "id": "G4B2AREA-3",
+        "role": "probe",
+        "target": "me4-area-unit",
+        "context": "AREA-3",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "8 m² は 何 cm² ですか。",
+        "answer": "80000",
+        "oracle": "mul",
+        "args": [
+          8,
+          10000
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "800",
+          "H2": "8"
+        }
+      },
+      {
+        "id": "G4B2AREA-4",
+        "role": "replicate",
+        "target": "me4-area-unit",
+        "context": "AREA-4",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "12 cm² は 何 mm² ですか。",
+        "answer": "1200",
+        "oracle": "mul",
+        "args": [
+          12,
+          100
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "120",
+          "H2": "12"
+        }
+      },
+      {
+        "id": "G4B2AREA-5",
+        "role": "independent",
+        "target": "me4-area-unit",
+        "context": "AREA-5",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "板の 面積です。9 m² は 何 cm² ですか。",
+        "answer": "90000",
+        "oracle": "mul",
+        "args": [
+          9,
+          10000
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G4B2AREA-6",
+        "role": "transfer",
+        "target": "me4-area-unit",
+        "context": "AREA-6",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "紙片の 面積です。15 cm² は 何 mm² ですか。",
+        "answer": "1500",
+        "oracle": "mul",
+        "args": [
+          15,
+          100
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G4B2AREA-7",
+        "role": "delayed",
+        "target": "me4-area-unit",
+        "context": "AREA-7",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "11 m² は 何 cm² ですか。",
+        "answer": "110000",
+        "oracle": "mul",
+        "args": [
+          11,
+          10000
+        ],
+        "format": "integer",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4B2PLOT",
+    "grade": 4,
+    "target": "d4-line-create",
+    "topic": "tb-d4-line-create",
+    "related": "d4-line-create",
+    "stagePolicy": "verified",
+    "stage": "line-graph/1",
+    "title": "表に合う折れ線グラフの点の位置を選ぶ",
+    "claim": "表に合う折れ線グラフの点の位置を選ぶ",
+    "hypotheses": [
+      "正しい高さを一つ前の列に置く",
+      "一つ前の列の高さを使う"
+    ],
+    "practice": "横の列を見つけ、次に表の数の高さを見つけ、交わった所に点を打つ。",
+    "process": "横の列を見つけ、次に表の数の高さを見つけ、交わった所に点を打つ。",
+    "models": "正しい高さを一つ前の列に置く／一つ前の列の高さを使う",
+    "interpretation": "数値と選択を記録します。図にした手順や考えた理由は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G4B2PLOT-1",
+        "role": "anchor",
+        "target": "d4-line-create",
+        "context": "PLOT-1",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "水の 深さの 記録です。\nA：7 cm　B：11 cm　C：13 cm\nBの 点を どこに 打ちますか。\n1：Aの 列、11 cmの 高さ\n2：Bの 列、11 cmの 高さ\n3：Bの 列、7 cmの 高さ",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G4B2PLOT-2",
+        "role": "probe",
+        "target": "d4-line-create",
+        "context": "PLOT-2",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "苗の 高さの 記録です。\nA：9 cm　B：9 cm　C：14 cm\nBの 点を どこに 打ちますか。\n1：Bの 列、9 cmの 高さ\n2：Aの 列、9 cmの 高さ\n3：Bの 列、10 cmの 高さ",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G4B2PLOT-3",
+        "role": "probe",
+        "target": "d4-line-create",
+        "context": "PLOT-3",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "カップの 水の 記録です。\nA：6 mL　B：15 mL　C：10 mL\nCの 点を どこに 打ちますか。\n1：Bの 列、10 mLの 高さ\n2：Cの 列、15 mLの 高さ\n3：Cの 列、10 mLの 高さ",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G4B2PLOT-4",
+        "role": "replicate",
+        "target": "d4-line-create",
+        "context": "PLOT-4",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "箱の 重さの 記録です。\nA：8 g　B：12 g　C：18 g\nCの 点を どこに 打ちますか。\n1：Cの 列、12 gの 高さ\n2：Cの 列、18 gの 高さ\n3：Bの 列、18 gの 高さ",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G4B2PLOT-5",
+        "role": "independent",
+        "target": "d4-line-create",
+        "context": "PLOT-5",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "ボウルの 水の 記録です。\nA：12 mL　B：7 mL　C：4 mL\nAの 点を どこに 打ちますか。\n1：Aの 列、12 mLの 高さ\n2：Cの 列、12 mLの 高さ\n3：Aの 列、4 mLの 高さ",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B2PLOT-6",
+        "role": "transfer",
+        "target": "d4-line-create",
+        "context": "PLOT-6",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "紙の 幅の 記録です。\nA：9 cm　B：16 cm　C：22 cm\nBの 点を どこに 打ちますか。\n1：Aの 列、16 cmの 高さ\n2：Bの 列、9 cmの 高さ\n3：Bの 列、16 cmの 高さ",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B2PLOT-7",
+        "role": "delayed",
+        "target": "d4-line-create",
+        "context": "PLOT-7",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "ふくろの 重さの 記録です。\nA：17 g　B：13 g　C：6 g\nCの 点を どこに 打ちますか。\n1：Bの 列、6 gの 高さ\n2：Cの 列、6 gの 高さ\n3：Cの 列、13 gの 高さ",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4B2READ",
+    "grade": 4,
+    "target": "d4-line-read",
+    "topic": "tb-d4-line-read",
+    "related": "d4-line-read",
+    "stagePolicy": "verified",
+    "stage": "line-graph/6",
+    "title": "目盛りに合わせて一つの点の値を読む",
+    "claim": "目盛りに合わせて一つの点の値を読む",
+    "hypotheses": [
+      "目盛りの数だけを答える",
+      "一つ前の列の点を読む"
+    ],
+    "practice": "横の列に印をつけ、点から横にたどってたて軸の値を読む。",
+    "process": "横の列に印をつけ、点から横にたどってたて軸の値を読む。",
+    "models": "目盛りの数だけを答える／一つ前の列の点を読む",
+    "interpretation": "数値と選択を記録します。図にした手順や考えた理由は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G4B2READ-1",
+        "role": "anchor",
+        "target": "d4-line-read",
+        "context": "READ-1",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "苗の 高さを 表した グラフです。たての 数の 単位は cm です。\n10｜・ ・ ・ ╱ ●\n08｜・ ・ ● ・ ・\n06｜・ ╱ ・ ・ ・\n04｜・ ・ ・ ・ ・\n02｜● ・ ・ ・ ・\n00｜・ ・ ・ ・ ・\n    A　 B　 C\nBの 点は いくつですか。",
+        "answer": "8",
+        "oracle": "stated",
+        "args": [
+          8
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "4",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G4B2READ-2",
+        "role": "probe",
+        "target": "d4-line-read",
+        "context": "READ-2",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "水の 量を 表した グラフです。たての 数の 単位は L です。\n06｜・ ・ ・ ・ ●\n05｜・ ・ ・ ╱ ・\n04｜・ ・ ● ・ ・\n03｜・ ╱ ・ ・ ・\n02｜● ・ ・ ・ ・\n01｜・ ・ ・ ・ ・\n00｜・ ・ ・ ・ ・\n    A　 B　 C\nBの 点は いくつですか。",
+        "answer": "4",
+        "oracle": "stated",
+        "args": [
+          4
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "4",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G4B2READ-3",
+        "role": "probe",
+        "target": "d4-line-read",
+        "context": "READ-3",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "部屋の 温度を 表した グラフです。たての 数の 単位は 度 です。\n12｜・ ・ ● ─ ●\n10｜・ ╱ ・ ・ ・\n08｜● ・ ・ ・ ・\n06｜・ ・ ・ ・ ・\n    A　 B　 C\nCの 点は いくつですか。",
+        "answer": "12",
+        "oracle": "stated",
+        "args": [
+          12
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "3",
+          "H2": "12"
+        }
+      },
+      {
+        "id": "G4B2READ-4",
+        "role": "replicate",
+        "target": "d4-line-read",
+        "context": "READ-4",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "外の 温度を 表した グラフです。たての 数の 単位は 度 です。\n15｜・ ・ ● ╲ ・\n12｜・ ╱ ・ ・ ●\n09｜● ・ ・ ・ ・\n06｜・ ・ ・ ・ ・\n    A　 B　 C\nBの 点は いくつですか。",
+        "answer": "15",
+        "oracle": "stated",
+        "args": [
+          15
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "3",
+          "H2": "9"
+        }
+      },
+      {
+        "id": "G4B2READ-5",
+        "role": "independent",
+        "target": "d4-line-read",
+        "context": "READ-5",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "植物の 高さを 表した グラフです。たての 数の 単位は cm です。\n21｜・ ・ ・ ╱ ●\n18｜・ ╱ ● ・ ・\n15｜● ・ ・ ・ ・\n12｜・ ・ ・ ・ ・\n    A　 B　 C\nAの 点は いくつですか。",
+        "answer": "15",
+        "oracle": "stated",
+        "args": [
+          15
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G4B2READ-6",
+        "role": "transfer",
+        "target": "d4-line-read",
+        "context": "READ-6",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "水の 温度を 表した グラフです。たての 数の 単位は 度 です。\n14｜・ ・ ・ ・ ●\n12｜● ・ ・ ╱ ・\n10｜・ ╲ ・ ・ ・\n08｜・ ・ ● ・ ・\n06｜・ ・ ・ ・ ・\n    A　 B　 C\nCの 点は いくつですか。",
+        "answer": "14",
+        "oracle": "stated",
+        "args": [
+          14
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G4B2READ-7",
+        "role": "delayed",
+        "target": "d4-line-read",
+        "context": "READ-7",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "水そうの 深さを 表した グラフです。たての 数の 単位は cm です。\n18｜・ ・ ・ ・ ●\n16｜・ ・ ・ ╱ ・\n14｜・ ・ ● ・ ・\n12｜・ ╱ ・ ・ ・\n10｜・ ・ ・ ・ ・\n08｜● ・ ・ ・ ・\n06｜・ ・ ・ ・ ・\n    A　 B　 C\nBの 点は いくつですか。",
+        "answer": "14",
+        "oracle": "stated",
+        "args": [
+          14
+        ],
+        "format": "integer",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4B2TWO",
+    "grade": 4,
+    "target": "d4-multiseries",
+    "topic": "tb-d4-multiseries",
+    "related": "d4-multiseries",
+    "stagePolicy": "verified",
+    "stage": "line-graph/9",
+    "title": "二本の折れ線を同じ時点で比べる",
+    "claim": "二本の折れ線を同じ時点で比べる",
+    "hypotheses": [
+      "同じ線の二つの時点の差を答える",
+      "二つの点の高い方をそのまま答える"
+    ],
+    "practice": "同じ列の●と○を探して高さを読み、差を求める。",
+    "process": "同じ列の●と○を探して高さを読み、差を求める。",
+    "models": "同じ線の二つの時点の差を答える／二つの点の高い方をそのまま答える",
+    "interpretation": "数値と選択を記録します。図にした手順や考えた理由は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G4B2TWO-1",
+        "role": "anchor",
+        "target": "d4-multiseries",
+        "context": "TWO-1",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "箱に 入れた 数の 記録です。●は 1組、○は 2組、◎は 同じ 値です。単位は こ です。\n12｜・ ・ ・ ・ ○\n10｜・ ・ ・ ┼ ●\n08｜・ ・ ● ・ ・\n06｜・ ┼ ○ ・ ・\n04｜○ ・ ・ ・ ・\n02｜● ・ ・ ・ ・\n00｜・ ・ ・ ・ ・\n    A　 B　 C\nBで、1組と 2組の 差は いくつですか。",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "6",
+          "H2": "8"
+        }
+      },
+      {
+        "id": "G4B2TWO-2",
+        "role": "probe",
+        "target": "d4-multiseries",
+        "context": "TWO-2",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "とんだ 回数の 記録です。●は 1組、○は 2組、◎は 同じ 値です。単位は 回 です。\n10｜・ ・ ・ ・ ●\n08｜・ ・ ・ ╱ ○\n06｜・ ╱ ● ╱ ・\n04｜● ╱ ○ ・ ・\n02｜○ ・ ・ ・ ・\n00｜・ ・ ・ ・ ・\n    A　 B　 C\nBで、1組と 2組の 差は いくつですか。",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "2",
+          "H2": "6"
+        }
+      },
+      {
+        "id": "G4B2TWO-3",
+        "role": "probe",
+        "target": "d4-multiseries",
+        "context": "TWO-3",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "集めた 札の 記録です。●は 1組、○は 2組、◎は 同じ 値です。単位は まい です。\n06｜・ ・ ・ ╱ ●\n04｜・ ╱ ● ・ ○\n02｜◎ ╲ ・ ╱ ・\n00｜・ ・ ○ ・ ・\n    A　 B　 C\nBで、1組と 2組の 差は いくつですか。",
+        "answer": "4",
+        "oracle": "stated",
+        "args": [
+          4
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "2",
+          "H2": "4"
+        }
+      },
+      {
+        "id": "G4B2TWO-4",
+        "role": "replicate",
+        "target": "d4-multiseries",
+        "context": "TWO-4",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "的に 入れた 回数の 記録です。●は 1組、○は 2組、◎は 同じ 値です。単位は 回 です。\n12｜・ ・ ○ ・ ・\n09｜・ ╱ ・ ┼ ●\n06｜○ ╱ ● ・ ・\n03｜● ・ ・ ・ ○\n00｜・ ・ ・ ・ ・\n    A　 B　 C\nBで、1組と 2組の 差は いくつですか。",
+        "answer": "6",
+        "oracle": "stated",
+        "args": [
+          6
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "3",
+          "H2": "12"
+        }
+      },
+      {
+        "id": "G4B2TWO-5",
+        "role": "independent",
+        "target": "d4-multiseries",
+        "context": "TWO-5",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "植物の 高さの 記録です。●は 1組、○は 2組、◎は 同じ 値です。単位は cm です。\n21｜・ ・ ・ ・ ●\n18｜・ ・ ・ ┼ ○\n15｜・ ╱ ◎ ・ ・\n12｜● ╱ ・ ・ ・\n09｜○ ・ ・ ・ ・\n    A　 B　 C\nBで、1組と 2組の 差は いくつですか。",
+        "answer": "0",
+        "oracle": "stated",
+        "args": [
+          0
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G4B2TWO-6",
+        "role": "transfer",
+        "target": "d4-multiseries",
+        "context": "TWO-6",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "水の 温度の 記録です。●は 1組、○は 2組、◎は 同じ 値です。単位は 度 です。\n18｜・ ・ ・ ・ ●\n16｜・ ・ ・ ╱ ○\n14｜・ ・ ● ╱ ・\n12｜○ ┼ ・ ・ ・\n10｜● ・ ○ ・ ・\n08｜・ ・ ・ ・ ・\n    A　 B　 C\nCで、1組と 2組の 差は いくつですか。",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G4B2TWO-7",
+        "role": "delayed",
+        "target": "d4-multiseries",
+        "context": "TWO-7",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "集めた 紙の 記録です。●は 1組、○は 2組、◎は 同じ 値です。単位は まい です。\n16｜・ ・ ・ ・ ●\n14｜・ ・ ○ ┼ ・\n12｜・ ・ ● ・ ○\n10｜・ ┼ ・ ・ ・\n08｜● ・ ・ ・ ・\n06｜○ ・ ・ ・ ・\n    A　 B　 C\nCで、1組と 2組の 差は いくつですか。",
+        "answer": "4",
+        "oracle": "stated",
+        "args": [
+          4
+        ],
+        "format": "integer",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4B2CROSS",
+    "grade": 4,
+    "target": "d4-two-criteria",
+    "topic": "tb-d4-two-criteria",
+    "related": "d4-two-criteria",
+    "stagePolicy": "verified",
+    "stage": "line-graph/10",
+    "title": "二つの条件が交わる一マスを読む",
+    "claim": "二つの条件が交わる一マスを読む",
+    "hypotheses": [
+      "一つ目の条件の行をすべて足す",
+      "二つ目の条件の列をすべて足す"
+    ],
+    "practice": "色の行と形の列に線を引き、交差した一マスだけを読む。",
+    "process": "色の行と形の列に線を引き、交差した一マスだけを読む。",
+    "models": "一つ目の条件の行をすべて足す／二つ目の条件の列をすべて足す",
+    "interpretation": "数値と選択を記録します。図にした手順や考えた理由は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G4B2CROSS-1",
+        "role": "anchor",
+        "target": "d4-two-criteria",
+        "context": "CROSS-1",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "かざりの 札を 二つの 条件で 分けました。\n色 ＼ 形｜丸｜星｜四角\n赤｜3｜2｜1\n青｜4｜5｜2\n白｜2｜1｜3\n色が「青」で 形が「星」は 何こですか。",
+        "answer": "5",
+        "oracle": "stated",
+        "args": [
+          5
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "11",
+          "H2": "8"
+        }
+      },
+      {
+        "id": "G4B2CROSS-2",
+        "role": "probe",
+        "target": "d4-two-criteria",
+        "context": "CROSS-2",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "色紙を 二つの 条件で 分けました。\n色 ＼ 形｜丸｜星｜四角\n赤｜0｜6｜0\n青｜1｜2｜3\n白｜3｜4｜5\n色が「赤」で 形が「星」は 何こですか。",
+        "answer": "6",
+        "oracle": "stated",
+        "args": [
+          6
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "6",
+          "H2": "12"
+        }
+      },
+      {
+        "id": "G4B2CROSS-3",
+        "role": "probe",
+        "target": "d4-two-criteria",
+        "context": "CROSS-3",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "ボタンを 二つの 条件で 分けました。\n色 ＼ 形｜丸｜星｜四角\n赤｜0｜4｜3\n青｜7｜5｜1\n白｜0｜6｜2\n色が「青」で 形が「丸」は 何こですか。",
+        "answer": "7",
+        "oracle": "stated",
+        "args": [
+          7
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "13",
+          "H2": "7"
+        }
+      },
+      {
+        "id": "G4B2CROSS-4",
+        "role": "replicate",
+        "target": "d4-two-criteria",
+        "context": "CROSS-4",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "工作の 部品を 二つの 条件で 分けました。\n色 ＼ 形｜丸｜星｜四角\n赤｜8｜2｜4\n青｜1｜4｜3\n白｜2｜3｜6\n色が「白」で 形が「四角」は 何こですか。",
+        "answer": "6",
+        "oracle": "stated",
+        "args": [
+          6
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "11",
+          "H2": "13"
+        }
+      },
+      {
+        "id": "G4B2CROSS-5",
+        "role": "independent",
+        "target": "d4-two-criteria",
+        "context": "CROSS-5",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "しおりを 二つの 条件で 分けました。\n色 ＼ 形｜丸｜星｜四角\n赤｜3｜4｜2\n青｜5｜0｜1\n白｜7｜6｜4\n色が「青」で 形が「星」は 何こですか。",
+        "answer": "0",
+        "oracle": "stated",
+        "args": [
+          0
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G4B2CROSS-6",
+        "role": "transfer",
+        "target": "d4-two-criteria",
+        "context": "CROSS-6",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "箱の マークを 二つの 条件で 分けました。\n色 ＼ 形｜丸｜星｜四角\n赤｜9｜2｜5\n青｜4｜8｜2\n白｜3｜4｜7\n色が「白」で 形が「星」は 何こですか。",
+        "answer": "4",
+        "oracle": "stated",
+        "args": [
+          4
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G4B2CROSS-7",
+        "role": "delayed",
+        "target": "d4-two-criteria",
+        "context": "CROSS-7",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "かざりを 二つの 条件で 分けました。\n色 ＼ 形｜丸｜星｜四角\n赤｜3｜9｜4\n青｜6｜5｜8\n白｜2｜7｜3\n色が「赤」で 形が「星」は 何こですか。",
+        "answer": "9",
+        "oracle": "stated",
+        "args": [
+          9
+        ],
+        "format": "integer",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4B2DECOPS",
+    "grade": 4,
+    "target": "f4-dec-addsub",
+    "topic": "tb-f4-dec-addsub",
+    "related": "f4-dec-addsub",
+    "stagePolicy": "verified",
+    "stage": "decimal-add-sub/1",
+    "title": "小数第2位まで位をそろえて加減する",
+    "claim": "小数第2位まで位をそろえて加減する",
+    "hypotheses": [
+      "右の小数の末尾を百分の一にそろえる",
+      "左の小数の百分の一を落とす"
+    ],
+    "practice": "1、十分の一、百分の一を分け、小数点と同じ位をそろえる。",
+    "process": "1、十分の一、百分の一を分け、小数点と同じ位をそろえる。",
+    "models": "右の小数の末尾を百分の一にそろえる／左の小数の百分の一を落とす",
+    "interpretation": "数値と選択を記録します。図にした手順や考えた理由は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G4B2DECOPS-1",
+        "role": "anchor",
+        "target": "f4-dec-addsub",
+        "context": "DECOPS-1",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "2.47 ＋ 0.8 を 計算しましょう。",
+        "answer": "3.27",
+        "oracle": "ratio",
+        "args": [
+          327,
+          100
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "2.55",
+          "H2": "3.2"
+        }
+      },
+      {
+        "id": "G4B2DECOPS-2",
+        "role": "probe",
+        "target": "f4-dec-addsub",
+        "context": "DECOPS-2",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "5.38 − 0.24 を 計算しましょう。",
+        "answer": "5.14",
+        "oracle": "ratio",
+        "args": [
+          514,
+          100
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "5.14",
+          "H2": "5.06"
+        }
+      },
+      {
+        "id": "G4B2DECOPS-3",
+        "role": "probe",
+        "target": "f4-dec-addsub",
+        "context": "DECOPS-3",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "4.2 ＋ 0.6 を 計算しましょう。",
+        "answer": "4.8",
+        "oracle": "ratio",
+        "args": [
+          480,
+          100
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "4.26",
+          "H2": "4.8"
+        }
+      },
+      {
+        "id": "G4B2DECOPS-4",
+        "role": "replicate",
+        "target": "f4-dec-addsub",
+        "context": "DECOPS-4",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "3.65 − 0.3 を 計算しましょう。",
+        "answer": "3.35",
+        "oracle": "ratio",
+        "args": [
+          335,
+          100
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "3.62",
+          "H2": "3.3"
+        }
+      },
+      {
+        "id": "G4B2DECOPS-5",
+        "role": "independent",
+        "target": "f4-dec-addsub",
+        "context": "DECOPS-5",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "1.84 ＋ 2.16 を 計算しましょう。",
+        "answer": "4",
+        "oracle": "ratio",
+        "args": [
+          400,
+          100
+        ],
+        "format": "decimal",
+        "predictions": {}
+      },
+      {
+        "id": "G4B2DECOPS-6",
+        "role": "transfer",
+        "target": "f4-dec-addsub",
+        "context": "DECOPS-6",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "バケツの 水は 5.73 L あります。0.9 L を 使う と 何 L に なりますか。",
+        "answer": "4.83",
+        "oracle": "ratio",
+        "args": [
+          483,
+          100
+        ],
+        "format": "decimal",
+        "predictions": {}
+      },
+      {
+        "id": "G4B2DECOPS-7",
+        "role": "delayed",
+        "target": "f4-dec-addsub",
+        "context": "DECOPS-7",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "2.81 ＋ 2.5 を 計算しましょう。",
+        "answer": "5.31",
+        "oracle": "ratio",
+        "args": [
+          531,
+          100
+        ],
+        "format": "decimal",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4B2DECDIV",
+    "grade": 4,
+    "target": "f4-dec-div-int",
+    "topic": "s4-dec-div",
+    "related": "f4-dec-div-int",
+    "stagePolicy": "verified",
+    "stage": "decimal-divide/3",
+    "title": "小数を整数で割って一つ分を求める",
+    "claim": "小数を整数で割って一つ分を求める",
+    "hypotheses": [
+      "小数点を消して整数として割る",
+      "商の小数部分を捨てる"
+    ],
+    "practice": "1と十分の一を分けて同じ数ずつ配り、余った十分の一は百分の一に替えて配る。",
+    "process": "1と十分の一を分けて同じ数ずつ配り、余った十分の一は百分の一に替えて配る。",
+    "models": "小数点を消して整数として割る／商の小数部分を捨てる",
+    "interpretation": "数値と選択を記録します。図にした手順や考えた理由は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G4B2DECDIV-1",
+        "role": "anchor",
+        "target": "f4-dec-div-int",
+        "context": "DECDIV-1",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "8.4 ÷ 4 を 計算しましょう。",
+        "answer": "2.1",
+        "oracle": "ratio",
+        "args": [
+          210,
+          100
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "84/4",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G4B2DECDIV-2",
+        "role": "probe",
+        "target": "f4-dec-div-int",
+        "context": "DECDIV-2",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "9 ÷ 3 を 計算しましょう。",
+        "answer": "3",
+        "oracle": "ratio",
+        "args": [
+          300,
+          100
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "9/3",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G4B2DECDIV-3",
+        "role": "probe",
+        "target": "f4-dec-div-int",
+        "context": "DECDIV-3",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "1.56 ÷ 4 を 計算しましょう。",
+        "answer": "0.39",
+        "oracle": "ratio",
+        "args": [
+          39,
+          100
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "156/4",
+          "H2": "0"
+        }
+      },
+      {
+        "id": "G4B2DECDIV-4",
+        "role": "replicate",
+        "target": "f4-dec-div-int",
+        "context": "DECDIV-4",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "6.48 ÷ 6 を 計算しましょう。",
+        "answer": "1.08",
+        "oracle": "ratio",
+        "args": [
+          108,
+          100
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "648/6",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G4B2DECDIV-5",
+        "role": "independent",
+        "target": "f4-dec-div-int",
+        "context": "DECDIV-5",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "9.72 ÷ 9 を 計算しましょう。",
+        "answer": "1.08",
+        "oracle": "ratio",
+        "args": [
+          108,
+          100
+        ],
+        "format": "decimal",
+        "predictions": {}
+      },
+      {
+        "id": "G4B2DECDIV-6",
+        "role": "transfer",
+        "target": "f4-dec-div-int",
+        "context": "DECDIV-6",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "リボンの 長さは 全部で 7.28 m です。7等分すると、一つ分は 何 m ですか。",
+        "answer": "1.04",
+        "oracle": "ratio",
+        "args": [
+          104,
+          100
+        ],
+        "format": "decimal",
+        "predictions": {}
+      },
+      {
+        "id": "G4B2DECDIV-7",
+        "role": "delayed",
+        "target": "f4-dec-div-int",
+        "context": "DECDIV-7",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "5.44 ÷ 8 を 計算しましょう。",
+        "answer": "0.68",
+        "oracle": "ratio",
+        "args": [
+          68,
+          100
+        ],
+        "format": "decimal",
+        "predictions": {}
+      }
+    ]
+  }
+]

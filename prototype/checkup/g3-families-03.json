@@ -1,0 +1,2818 @@
+[
+  {
+    "code": "G3B3UNDO",
+    "grade": 3,
+    "target": "m-inverse-operation",
+    "related": "m-inverse-operation",
+    "topic": "tb-m-inverse-operation",
+    "title": "二つの変化を逆にたどる",
+    "claim": "二つの変化を逆にたどる",
+    "hypotheses": [
+      "変化を前と同じ順で同じ演算にする",
+      "最後の変化だけを元に戻す"
+    ],
+    "practice": "変化の矢印を右から戻る。引いた分を足し、足した分を引いて、元の向きでも確かめる。",
+    "process": "変化の矢印を右から戻る。引いた分を足し、足した分を引いて、元の向きでも確かめる。",
+    "models": "変化を前と同じ順で同じ演算にする／最後の変化だけを元に戻す",
+    "interpretation": "答えは仮説を照合する手がかりです。説明や操作の理由は、答えだけで判定しません。",
+    "items": [
+      {
+        "id": "G3B3UNDO-1",
+        "role": "anchor",
+        "target": "m-inverse-operation",
+        "context": "二つの変化",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "はじめの 数に 8 を 足し、そのあと 3 を 引いたら 19 に なりました。はじめの 数は いくつですか。",
+        "answer": "14",
+        "format": "integer",
+        "oracle": "balance",
+        "args": [
+          19,
+          3,
+          8
+        ],
+        "predictions": {
+          "H1": "24",
+          "H2": "22"
+        }
+      },
+      {
+        "id": "G3B3UNDO-2",
+        "role": "probe",
+        "target": "m-inverse-operation",
+        "context": "増減が同じ対照",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "はじめの 数に 5 を 足し、そのあと 5 を 引いたら 14 に なりました。はじめの 数は いくつですか。",
+        "answer": "14",
+        "format": "integer",
+        "oracle": "balance",
+        "args": [
+          14,
+          5,
+          5
+        ],
+        "predictions": {
+          "H1": "14",
+          "H2": "19"
+        }
+      },
+      {
+        "id": "G3B3UNDO-3",
+        "role": "probe",
+        "target": "m-inverse-operation",
+        "context": "引いた方が多い",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "はじめの 数に 4 を 足し、そのあと 7 を 引いたら 16 に なりました。はじめの 数は いくつですか。",
+        "answer": "19",
+        "format": "integer",
+        "oracle": "balance",
+        "args": [
+          16,
+          7,
+          4
+        ],
+        "predictions": {
+          "H1": "13",
+          "H2": "23"
+        }
+      },
+      {
+        "id": "G3B3UNDO-4",
+        "role": "replicate",
+        "target": "m-inverse-operation",
+        "context": "両方の逆を再確認",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "はじめの 数に 6 を 足し、そのあと 2 を 引いたら 22 に なりました。はじめの 数は いくつですか。",
+        "answer": "18",
+        "format": "integer",
+        "oracle": "balance",
+        "args": [
+          22,
+          2,
+          6
+        ],
+        "predictions": {
+          "H1": "26",
+          "H2": "24"
+        }
+      },
+      {
+        "id": "G3B3UNDO-5",
+        "role": "independent",
+        "target": "m-inverse-operation",
+        "context": "異なる数で戻る",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "はじめの 数に 9 を 足し、そのあと 4 を 引いたら 24 に なりました。はじめの 数は いくつですか。",
+        "answer": "19",
+        "format": "integer",
+        "oracle": "balance",
+        "args": [
+          24,
+          4,
+          9
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G3B3UNDO-6",
+        "role": "transfer",
+        "target": "m-inverse-operation",
+        "context": "得点の変化",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "ゲームの 点です。はじめの 数に 3 を 足し、そのあと 8 を 引いたら 31 に なりました。はじめの 数は いくつですか。",
+        "answer": "36",
+        "format": "integer",
+        "oracle": "balance",
+        "args": [
+          31,
+          8,
+          3
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G3B3UNDO-7",
+        "role": "delayed",
+        "target": "m-inverse-operation",
+        "context": "別の日の確認",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "はじめの 数に 7 を 足し、そのあと 11 を 引いたら 28 に なりました。はじめの 数は いくつですか。",
+        "answer": "32",
+        "format": "integer",
+        "oracle": "balance",
+        "args": [
+          28,
+          11,
+          7
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G3B3EXPR",
+    "grade": 3,
+    "target": "m-represent",
+    "related": "m-represent",
+    "topic": "tb-m-represent",
+    "title": "変化の図を式にする",
+    "claim": "変化の図を式にする",
+    "hypotheses": [
+      "増えたと減ったを逆に読む",
+      "番号1を選ぶ"
+    ],
+    "practice": "はじめ・変わった分・あとを順に指し、矢印が示す増減を式の記号と結びつける。",
+    "process": "はじめ・変わった分・あとを順に指し、矢印が示す増減を式の記号と結びつける。",
+    "models": "増えたと減ったを逆に読む／番号1を選ぶ",
+    "interpretation": "答えは仮説を照合する手がかりです。説明や操作の理由は、答えだけで判定しません。",
+    "items": [
+      {
+        "id": "G3B3EXPR-1",
+        "role": "anchor",
+        "target": "m-represent",
+        "context": "増えた図",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "シールの 数が かわりました。\nはじめ 18こ → ふえた 数 7こ → あと □こ\nあとの 数を 求める 式の 番号は どれですか。\n1：18 − 7 ＝ □\n2：18 ＋ 7 ＝ □\n3：7 × 18 ＝ □",
+        "answer": "2",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G3B3EXPR-2",
+        "role": "probe",
+        "target": "m-represent",
+        "context": "正しい式が最初",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "折り紙の 数が かわりました。\nはじめ 30こ → へった 数 8こ → あと □こ\nあとの 数を 求める 式の 番号は どれですか。\n1：30 − 8 ＝ □\n2：30 ＋ 8 ＝ □\n3：8 × 30 ＝ □",
+        "answer": "1",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G3B3EXPR-3",
+        "role": "probe",
+        "target": "m-represent",
+        "context": "正しい式が最後",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "ボールの 数が かわりました。\nはじめ 24こ → ふえた 数 5こ → あと □こ\nあとの 数を 求める 式の 番号は どれですか。\n1：24 − 5 ＝ □\n2：5 × 24 ＝ □\n3：24 ＋ 5 ＝ □",
+        "answer": "3",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G3B3EXPR-4",
+        "role": "replicate",
+        "target": "m-represent",
+        "context": "別の減った図",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "チップの 数が かわりました。\nはじめ 41こ → へった 数 9こ → あと □こ\nあとの 数を 求める 式の 番号は どれですか。\n1：41 ＋ 9 ＝ □\n2：41 − 9 ＝ □\n3：9 × 41 ＝ □",
+        "answer": "2",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G3B3EXPR-5",
+        "role": "independent",
+        "target": "m-represent",
+        "context": "新しい増え方",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "カードの 数が かわりました。\nはじめ 26こ → ふえた 数 6こ → あと □こ\nあとの 数を 求める 式の 番号は どれですか。\n1：26 ＋ 6 ＝ □\n2：26 − 6 ＝ □\n3：6 × 26 ＝ □",
+        "answer": "1",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G3B3EXPR-6",
+        "role": "transfer",
+        "target": "m-represent",
+        "context": "場面を変えた図",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "教室の えんぴつの 数が かわりました。\nはじめ 53こ → へった 数 12こ → あと □こ\nあとの 数を 求める 式の 番号は どれですか。\n1：53 ＋ 12 ＝ □\n2：12 × 53 ＝ □\n3：53 − 12 ＝ □",
+        "answer": "3",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G3B3EXPR-7",
+        "role": "delayed",
+        "target": "m-represent",
+        "context": "あとの図",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "工作の 部品の 数が かわりました。\nはじめ 37こ → ふえた 数 4こ → あと □こ\nあとの 数を 求める 式の 番号は どれですか。\n1：37 − 4 ＝ □\n2：37 ＋ 4 ＝ □\n3：4 × 37 ＝ □",
+        "answer": "2",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G3B3MODEL",
+    "grade": 3,
+    "target": "m-model",
+    "related": "m-model",
+    "topic": "tb-m-model",
+    "stage": "multiply/2",
+    "title": "同じ大きさの組を式に対応させる",
+    "claim": "同じ大きさの組を式に対応させる",
+    "hypotheses": [
+      "合計が同じもののうち最初を選ぶ",
+      "二つの数の和を合計とする"
+    ],
+    "practice": "一組の個数と組の数を別々に数える。合計が同じでも一組ずつ同じか、囲んだ組を確かめる。",
+    "process": "一組の個数と組の数を別々に数える。合計が同じでも一組ずつ同じか、囲んだ組を確かめる。",
+    "models": "合計が同じもののうち最初を選ぶ／二つの数の和を合計とする",
+    "interpretation": "答えは仮説を照合する手がかりです。説明や操作の理由は、答えだけで判定しません。",
+    "items": [
+      {
+        "id": "G3B3MODEL-1",
+        "role": "anchor",
+        "target": "m-model",
+        "context": "同じ組と不ぞろいな組",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "どんぐりの 全体を 「一組の数 × 組の数」で 表します。4 × 3 の 式で 表せる 入れ方の 番号は どれですか。\n1：組によって 入っている 数が ちがう：3・5・4こ\n2：同じ 4こ入りが 3組\n3：全部で 7こ：一組に ぜんぶ 入れる",
+        "answer": "2",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G3B3MODEL-2",
+        "role": "probe",
+        "target": "m-model",
+        "context": "正答が最初",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "石の 全体を 「一組の数 × 組の数」で 表します。3 × 4 の 式で 表せる 入れ方の 番号は どれですか。\n1：同じ 3こ入りが 4組\n2：組によって 入っている 数が ちがう：2・4・3・3こ\n3：全部で 7こ：一組に ぜんぶ 入れる",
+        "answer": "1",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G3B3MODEL-3",
+        "role": "probe",
+        "target": "m-model",
+        "context": "正答が最後",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "カードの 全体を 「一組の数 × 組の数」で 表します。4 × 5 の 式で 表せる 入れ方の 番号は どれですか。\n1：組によって 入っている 数が ちがう：3・5・4・4・4こ\n2：全部で 9こ：一組に ぜんぶ 入れる\n3：同じ 4こ入りが 5組",
+        "answer": "3",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G3B3MODEL-4",
+        "role": "replicate",
+        "target": "m-model",
+        "context": "別の組",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "ボタンの 全体を 「一組の数 × 組の数」で 表します。7 × 3 の 式で 表せる 入れ方の 番号は どれですか。\n1：組によって 入っている 数が ちがう：6・8・7こ\n2：同じ 7こ入りが 3組\n3：全部で 10こ：一組に ぜんぶ 入れる",
+        "answer": "2",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G3B3MODEL-5",
+        "role": "independent",
+        "target": "m-model",
+        "context": "大きい組へ",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "クリップの 全体を 「一組の数 × 組の数」で 表します。6 × 4 の 式で 表せる 入れ方の 番号は どれですか。\n1：組によって 入っている 数が ちがう：5・7・6・6こ\n2：全部で 10こ：一組に ぜんぶ 入れる\n3：同じ 6こ入りが 4組",
+        "answer": "3",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G3B3MODEL-6",
+        "role": "transfer",
+        "target": "m-model",
+        "context": "収穫物",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "みかんの 全体を 「一組の数 × 組の数」で 表します。5 × 5 の 式で 表せる 入れ方の 番号は どれですか。\n1：同じ 5こ入りが 5組\n2：組によって 入っている 数が ちがう：4・6・5・5・5こ\n3：全部で 10こ：一組に ぜんぶ 入れる",
+        "answer": "1",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G3B3MODEL-7",
+        "role": "delayed",
+        "target": "m-model",
+        "context": "後日の組",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "ビーズの 全体を 「一組の数 × 組の数」で 表します。8 × 2 の 式で 表せる 入れ方の 番号は どれですか。\n1：組によって 入っている 数が ちがう：7・9こ\n2：同じ 8こ入りが 2組\n3：全部で 10こ：一組に ぜんぶ 入れる",
+        "answer": "2",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G3B3BARMAKE",
+    "grade": 3,
+    "target": "d3-bar-create",
+    "related": "d3-bar-create",
+    "topic": "tb-d3-bar-create",
+    "stage": "bar-table/4",
+    "title": "表の値から棒の高さを決める",
+    "claim": "表の値から棒の高さを決める",
+    "hypotheses": [
+      "表の値をそのまま区間数にする",
+      "0の線も一つの区間に数える"
+    ],
+    "practice": "目もり一つ分ずつを棒に置き、表の数に届くまで間をぬる。0の線そのものはぬらない。",
+    "process": "目もり一つ分ずつを棒に置き、表の数に届くまで間をぬる。0の線そのものはぬらない。",
+    "models": "表の値をそのまま区間数にする／0の線も一つの区間に数える",
+    "interpretation": "答えは仮説を照合する手がかりです。説明や操作の理由は、答えだけで判定しません。",
+    "items": [
+      {
+        "id": "G3B3BARMAKE-1",
+        "role": "anchor",
+        "target": "d3-bar-create",
+        "context": "表の値から高さ",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "表から 棒グラフを かきます。\n表の 木の 実：18こ\n1目もり分は 3こ です。0から 何区間 ぬりますか。",
+        "answer": "6",
+        "format": "integer",
+        "oracle": "quot",
+        "args": [
+          18,
+          3
+        ],
+        "predictions": {
+          "H1": "18",
+          "H2": "7"
+        }
+      },
+      {
+        "id": "G3B3BARMAKE-2",
+        "role": "probe",
+        "target": "d3-bar-create",
+        "context": "1こ目もりの対照",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "表から 棒グラフを かきます。\n表の シール：7こ\n1目もり分は 1こ です。0から 何区間 ぬりますか。",
+        "answer": "7",
+        "format": "integer",
+        "oracle": "quot",
+        "args": [
+          7,
+          1
+        ],
+        "predictions": {
+          "H1": "7",
+          "H2": "8"
+        }
+      },
+      {
+        "id": "G3B3BARMAKE-3",
+        "role": "probe",
+        "target": "d3-bar-create",
+        "context": "目もりを大きく",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "表から 棒グラフを かきます。\n表の 旗：20こ\n1目もり分は 5こ です。0から 何区間 ぬりますか。",
+        "answer": "4",
+        "format": "integer",
+        "oracle": "quot",
+        "args": [
+          20,
+          5
+        ],
+        "predictions": {
+          "H1": "20",
+          "H2": "5"
+        }
+      },
+      {
+        "id": "G3B3BARMAKE-4",
+        "role": "replicate",
+        "target": "d3-bar-create",
+        "context": "新しい表",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "表から 棒グラフを かきます。\n表の 星の 札：18こ\n1目もり分は 2こ です。0から 何区間 ぬりますか。",
+        "answer": "9",
+        "format": "integer",
+        "oracle": "quot",
+        "args": [
+          18,
+          2
+        ],
+        "predictions": {
+          "H1": "18",
+          "H2": "10"
+        }
+      },
+      {
+        "id": "G3B3BARMAKE-5",
+        "role": "independent",
+        "target": "d3-bar-create",
+        "context": "一つ分だけぬる",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "棒を ぬって 表します。\n表の 石：8こ\n1目もり分は 8こ です。0から 何区間 ぬりますか。",
+        "answer": "1",
+        "format": "integer",
+        "oracle": "quot",
+        "args": [
+          8,
+          8
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G3B3BARMAKE-6",
+        "role": "transfer",
+        "target": "d3-bar-create",
+        "context": "表を離れた描画場面",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "棒を ぬって 表します。\n表の 葉：20こ\n1目もり分は 4こ です。0から 何区間 ぬりますか。",
+        "answer": "5",
+        "format": "integer",
+        "oracle": "quot",
+        "args": [
+          20,
+          4
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G3B3BARMAKE-7",
+        "role": "delayed",
+        "target": "d3-bar-create",
+        "context": "後日の表",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "表から 棒グラフを かきます。\n表の カード：48こ\n1目もり分は 6こ です。0から 何区間 ぬりますか。",
+        "answer": "8",
+        "format": "integer",
+        "oracle": "quot",
+        "args": [
+          48,
+          6
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G3B3BARREAD",
+    "grade": 3,
+    "target": "d3-bar-read",
+    "related": "d3-bar-read",
+    "topic": "tb-d3-bar-read",
+    "stage": "bar-table/3",
+    "title": "棒一つが表す値を読む",
+    "claim": "棒一つが表す値を読む",
+    "hypotheses": [
+      "色の区間数をそのまま答える",
+      "0からの最初の線も一区間に入れる"
+    ],
+    "practice": "一つの■に目もりの値を対応させ、0のすぐ後から順に数を重ねる。",
+    "process": "一つの■に目もりの値を対応させ、0のすぐ後から順に数を重ねる。",
+    "models": "色の区間数をそのまま答える／0からの最初の線も一区間に入れる",
+    "interpretation": "答えは仮説を照合する手がかりです。説明や操作の理由は、答えだけで判定しません。",
+    "items": [
+      {
+        "id": "G3B3BARREAD-1",
+        "role": "anchor",
+        "target": "d3-bar-read",
+        "context": "最初の棒",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "図工の 材料の 棒グラフです。■一つが 2こを 表します。\n0 → ■ ■ ■ ■ ■ ■\nこの 棒は 何こを 表しますか。",
+        "answer": "12",
+        "format": "integer",
+        "oracle": "mul",
+        "args": [
+          2,
+          6
+        ],
+        "predictions": {
+          "H1": "6",
+          "H2": "14"
+        }
+      },
+      {
+        "id": "G3B3BARREAD-2",
+        "role": "probe",
+        "target": "d3-bar-read",
+        "context": "1こ目もりの対照",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "くじの 棒グラフです。■一つが 1こを 表します。\n0 → ■ ■ ■ ■ ■ ■ ■ ■\nこの 棒は 何こを 表しますか。",
+        "answer": "8",
+        "format": "integer",
+        "oracle": "mul",
+        "args": [
+          1,
+          8
+        ],
+        "predictions": {
+          "H1": "8",
+          "H2": "9"
+        }
+      },
+      {
+        "id": "G3B3BARREAD-3",
+        "role": "probe",
+        "target": "d3-bar-read",
+        "context": "別の縮尺",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "回収した かんの 棒グラフです。■一つが 4こを 表します。\n0 → ■ ■ ■\nこの 棒は 何こを 表しますか。",
+        "answer": "12",
+        "format": "integer",
+        "oracle": "mul",
+        "args": [
+          4,
+          3
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "16"
+        }
+      },
+      {
+        "id": "G3B3BARREAD-4",
+        "role": "replicate",
+        "target": "d3-bar-read",
+        "context": "もう一つの棒",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "色の 札の 棒グラフです。■一つが 5こを 表します。\n0 → ■ ■ ■ ■ ■\nこの 棒は 何こを 表しますか。",
+        "answer": "25",
+        "format": "integer",
+        "oracle": "mul",
+        "args": [
+          5,
+          5
+        ],
+        "predictions": {
+          "H1": "5",
+          "H2": "30"
+        }
+      },
+      {
+        "id": "G3B3BARREAD-5",
+        "role": "independent",
+        "target": "d3-bar-read",
+        "context": "短い棒",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "回収した 紙の 棒グラフです。■一つが 9こを 表します。\n0 → ■ ■\nこの 棒は 何こを 表しますか。",
+        "answer": "18",
+        "format": "integer",
+        "oracle": "mul",
+        "args": [
+          9,
+          2
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G3B3BARREAD-6",
+        "role": "transfer",
+        "target": "d3-bar-read",
+        "context": "記録を読む",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "公園の 花の 棒グラフです。■一つが 3こを 表します。\n0 → ■ ■ ■ ■ ■ ■ ■\nこの 棒は 何こを 表しますか。",
+        "answer": "21",
+        "format": "integer",
+        "oracle": "mul",
+        "args": [
+          3,
+          7
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G3B3BARREAD-7",
+        "role": "delayed",
+        "target": "d3-bar-read",
+        "context": "後日の棒",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "見つけた 石の 棒グラフです。■一つが 6こを 表します。\n0 → ■ ■ ■ ■\nこの 棒は 何こを 表しますか。",
+        "answer": "24",
+        "format": "integer",
+        "oracle": "mul",
+        "args": [
+          6,
+          4
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G3B3BARSCALE",
+    "grade": 3,
+    "target": "d3-bar-scale",
+    "related": "d3-bar-scale",
+    "topic": "tb-d3-bar-scale",
+    "stage": "bar-table/3",
+    "title": "棒グラフ一目もりの値を決める",
+    "claim": "棒グラフ一目もりの値を決める",
+    "hypotheses": [
+      "両端の差をそのまま一目もりとする",
+      "区間ではなく線の本数で割る"
+    ],
+    "practice": "両端の差を数で取り出し、線と線の間だけを指しながら等しく分ける。",
+    "process": "両端の差を数で取り出し、線と線の間だけを指しながら等しく分ける。",
+    "models": "両端の差をそのまま一目もりとする／区間ではなく線の本数で割る",
+    "interpretation": "答えは仮説を照合する手がかりです。説明や操作の理由は、答えだけで判定しません。",
+    "items": [
+      {
+        "id": "G3B3BARSCALE-1",
+        "role": "anchor",
+        "target": "d3-bar-scale",
+        "context": "0からの目もり",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "回収した びんを 表す 棒グラフの たての 目もりです。線の 間かくは 同じです。\nはじめの 線 0こ、終わりの 線 36こ\n│ │ │ │\n1目もり分は 何こですか。",
+        "answer": "12",
+        "format": "integer",
+        "oracle": "quot",
+        "args": [
+          36,
+          3
+        ],
+        "predictions": {
+          "H1": "36",
+          "H2": "9"
+        }
+      },
+      {
+        "id": "G3B3BARSCALE-2",
+        "role": "probe",
+        "target": "d3-bar-scale",
+        "context": "一つの区間の対照",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "観察した 鳥を 表す 棒グラフの たての 目もりです。線の 間かくは 同じです。\nはじめの 線 0こ、終わりの 線 20こ\n│ │\n1目もり分は 何こですか。",
+        "answer": "20",
+        "format": "integer",
+        "oracle": "quot",
+        "args": [
+          20,
+          1
+        ],
+        "predictions": {
+          "H1": "20",
+          "H2": "10"
+        }
+      },
+      {
+        "id": "G3B3BARSCALE-3",
+        "role": "probe",
+        "target": "d3-bar-scale",
+        "context": "0でない左端",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "紙の 作品を 表す 棒グラフの たての 目もりです。線の 間かくは 同じです。\nはじめの 線 10こ、終わりの 線 70こ\n│ │ │ │ │\n1目もり分は 何こですか。",
+        "answer": "15",
+        "format": "integer",
+        "oracle": "quot",
+        "args": [
+          60,
+          4
+        ],
+        "predictions": {
+          "H1": "60",
+          "H2": "12"
+        }
+      },
+      {
+        "id": "G3B3BARSCALE-4",
+        "role": "replicate",
+        "target": "d3-bar-scale",
+        "context": "別の区間数",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "色紙の 枚数を 表す 棒グラフの たての 目もりです。線の 間かくは 同じです。\nはじめの 線 0こ、終わりの 線 56こ\n│ │ │ │ │ │ │ │\n1目もり分は 何こですか。",
+        "answer": "8",
+        "format": "integer",
+        "oracle": "quot",
+        "args": [
+          56,
+          7
+        ],
+        "predictions": {
+          "H1": "56",
+          "H2": "7"
+        }
+      },
+      {
+        "id": "G3B3BARSCALE-5",
+        "role": "independent",
+        "target": "d3-bar-scale",
+        "context": "ここからここまで",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "かざりを 表す 棒グラフの たての 目もりです。線の 間かくは 同じです。\nはじめの 線 18こ、終わりの 線 36こ\n│ │ │\n1目もり分は 何こですか。",
+        "answer": "9",
+        "format": "integer",
+        "oracle": "quot",
+        "args": [
+          18,
+          2
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G3B3BARSCALE-6",
+        "role": "transfer",
+        "target": "d3-bar-scale",
+        "context": "場面が変わった目もり",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "来た 人を 表す 棒グラフの たての 目もりです。線の 間かくは 同じです。\nはじめの 線 5こ、終わりの 線 45こ\n│ │ │ │ │\n1目もり分は 何こですか。",
+        "answer": "10",
+        "format": "integer",
+        "oracle": "quot",
+        "args": [
+          40,
+          4
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G3B3BARSCALE-7",
+        "role": "delayed",
+        "target": "d3-bar-scale",
+        "context": "後日の目もり",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "集めた びんを 表す 棒グラフの たての 目もりです。線の 間かくは 同じです。\nはじめの 線 20こ、終わりの 線 80こ\n│ │ │ │ │ │\n1目もり分は 何こですか。",
+        "answer": "12",
+        "format": "integer",
+        "oracle": "quot",
+        "args": [
+          60,
+          5
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G3B3SPHERE",
+    "grade": 3,
+    "target": "g3-sphere",
+    "related": "g3-sphere",
+    "topic": "tb-g3-sphere",
+    "stage": "circle/7",
+    "title": "向きを変えて球を見分ける",
+    "claim": "向きを変えて球を見分ける",
+    "hypotheses": [
+      "一方向でも円に見えたもののうち最初を選ぶ",
+      "いつも番号1を選ぶ"
+    ],
+    "practice": "円い板やかんを横から見てから、ボールも向きを変える。どの向きでも円に見えるかを比べる。",
+    "process": "円い板やかんを横から見てから、ボールも向きを変える。どの向きでも円に見えるかを比べる。",
+    "models": "一方向でも円に見えたもののうち最初を選ぶ／いつも番号1を選ぶ",
+    "interpretation": "答えは仮説を照合する手がかりです。説明や操作の理由は、答えだけで判定しません。",
+    "items": [
+      {
+        "id": "G3B3SPHERE-1",
+        "role": "anchor",
+        "target": "g3-sphere",
+        "context": "上から円に見えるかん",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "形を くらべます。下に、それぞれを いろいろな 向きから 見たときの 形を 書きました。球は どちらですか。\n1：円い かん／上から 円・横から 四角\n2：テニス ボール／どの向きからも 円",
+        "answer": "2",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "choices": [
+          "1",
+          "2"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G3B3SPHERE-2",
+        "role": "probe",
+        "target": "g3-sphere",
+        "context": "円い板と球を比べる",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "机の 上の 形です。下に、それぞれを いろいろな 向きから 見たときの 形を 書きました。球は どちらですか。\n1：円い 板／上から 円・横から 四角\n2：ビー玉／どの向きからも 円",
+        "answer": "2",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "choices": [
+          "1",
+          "2"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G3B3SPHERE-3",
+        "role": "probe",
+        "target": "g3-sphere",
+        "context": "しかくと球を比べる",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "二つの 模型です。下に、それぞれを いろいろな 向きから 見たときの 形を 書きました。球は どちらですか。\n1：立方体の 箱／正面から 四角\n2：まん丸に 作った 模型／どの向きからも 円",
+        "answer": "2",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "choices": [
+          "1",
+          "2"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G3B3SPHERE-4",
+        "role": "replicate",
+        "target": "g3-sphere",
+        "context": "別の丸い見え方",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "工作の 道具です。下に、それぞれを いろいろな 向きから 見たときの 形を 書きました。球は どちらですか。\n1：円すいの 型／下から 円・横から 三角\n2：丸く けずった 発ぽう材／どの向きからも 円",
+        "answer": "2",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "choices": [
+          "1",
+          "2"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G3B3SPHERE-5",
+        "role": "independent",
+        "target": "g3-sphere",
+        "context": "球を先にして選ぶ",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "かざりを くらべます。下に、それぞれを いろいろな 向きから 見たときの 形を 書きました。球は どちらですか。\n1：まん丸の かざり／どの向きからも 円\n2：三角の つみ木／手前から 三角・横から 四角",
+        "answer": "1",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "choices": [
+          "1",
+          "2"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G3B3SPHERE-6",
+        "role": "transfer",
+        "target": "g3-sphere",
+        "context": "形を別の場面へ",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "遊び道具を くらべます。下に、それぞれを いろいろな 向きから 見たときの 形を 書きました。球は どちらですか。\n1：立方体の さいころ／正面から 四角\n2：穴のない 丸い ビーズ／どの向きからも 円",
+        "answer": "2",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "choices": [
+          "1",
+          "2"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G3B3SPHERE-7",
+        "role": "delayed",
+        "target": "g3-sphere",
+        "context": "見え方をまた確認",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "道具の 形を くらべます。下に、それぞれを いろいろな 向きから 見たときの 形を 書きました。球は どちらですか。\n1：丸い 筒／上から 円・横から 四角\n2：台から 外した 地球ぎ／どの向きからも 円",
+        "answer": "2",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "choices": [
+          "1",
+          "2"
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G3B3TICKS",
+    "grade": 3,
+    "target": "me3-instrument",
+    "related": "me3-instrument",
+    "topic": "s3-tick-visual",
+    "stage": "large-number/5",
+    "title": "0から始まらない長さを読む",
+    "claim": "0から始まらない長さを読む",
+    "hypotheses": [
+      "Bの位置の値を物の長さにする",
+      "区間の数をそのまま長さにする"
+    ],
+    "practice": "Aの位置からBの位置までをなぞる。Bの値からAの値を引くと、ものの長さになる。",
+    "process": "Aの位置からBの位置までをなぞる。Bの値からAの値を引くと、ものの長さになる。",
+    "models": "Bの位置の値を物の長さにする／区間の数をそのまま長さにする",
+    "interpretation": "答えは仮説を照合する手がかりです。説明や操作の理由は、答えだけで判定しません。",
+    "items": [
+      {
+        "id": "G3B3TICKS-1",
+        "role": "anchor",
+        "target": "me3-instrument",
+        "context": "途中から測る",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "リボンは Aから Bまで です。下の ものさしの 線の まは 同じ 長さです。\n左はし 0 cm、右はし 14 cm\n│ │ A │ │ │ B │\nAから Bまでは 何 cm ですか。",
+        "answer": "8",
+        "format": "integer",
+        "oracle": "mul",
+        "args": [
+          4,
+          2
+        ],
+        "predictions": {
+          "H1": "12",
+          "H2": "4"
+        }
+      },
+      {
+        "id": "G3B3TICKS-2",
+        "role": "probe",
+        "target": "me3-instrument",
+        "context": "1 cm区間の対照",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "紙テープは Aから Bまで です。下の ものさしの 線の まは 同じ 長さです。\n左はし 0 cm、右はし 9 cm\n│ │ │ A │ │ │ B │ │\nAから Bまでは 何 cm ですか。",
+        "answer": "4",
+        "format": "integer",
+        "oracle": "mul",
+        "args": [
+          4,
+          1
+        ],
+        "predictions": {
+          "H1": "7",
+          "H2": "4"
+        }
+      },
+      {
+        "id": "G3B3TICKS-3",
+        "role": "probe",
+        "target": "me3-instrument",
+        "context": "目もりの表示が0でない",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "針金は Aから Bまで です。下の ものさしの 線の まは 同じ 長さです。\n左はし 10 cm、右はし 40 cm\n│ A │ │ B │ │\nAから Bまでは 何 cm ですか。",
+        "answer": "15",
+        "format": "integer",
+        "oracle": "mul",
+        "args": [
+          3,
+          5
+        ],
+        "predictions": {
+          "H1": "30",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G3B3TICKS-4",
+        "role": "replicate",
+        "target": "me3-instrument",
+        "context": "両端が違う物",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "木の 棒は Aから Bまで です。下の ものさしの 線の まは 同じ 長さです。\n左はし 0 cm、右はし 24 cm\n│ │ A │ │ │ │ B │\nAから Bまでは 何 cm ですか。",
+        "answer": "15",
+        "format": "integer",
+        "oracle": "mul",
+        "args": [
+          5,
+          3
+        ],
+        "predictions": {
+          "H1": "21",
+          "H2": "5"
+        }
+      },
+      {
+        "id": "G3B3TICKS-5",
+        "role": "independent",
+        "target": "me3-instrument",
+        "context": "左の表示付き",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "布は Aから Bまで です。下の ものさしの 線の まは 同じ 長さです。\n左はし 20 cm、右はし 48 cm\n│ A │ │ │ B │ │\nAから Bまでは 何 cm ですか。",
+        "answer": "16",
+        "format": "integer",
+        "oracle": "mul",
+        "args": [
+          4,
+          4
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G3B3TICKS-6",
+        "role": "transfer",
+        "target": "me3-instrument",
+        "context": "別の測定",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "太い ひもは Aから Bまで です。下の ものさしの 線の まは 同じ 長さです。\n左はし 5 cm、右はし 47 cm\n│ │ A │ │ B │ │\nAから Bまでは 何 cm ですか。",
+        "answer": "18",
+        "format": "integer",
+        "oracle": "mul",
+        "args": [
+          3,
+          6
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G3B3TICKS-7",
+        "role": "delayed",
+        "target": "me3-instrument",
+        "context": "後日の測定",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "画用紙は Aから Bまで です。下の ものさしの 線の まは 同じ 長さです。\n左はし 12 cm、右はし 33 cm\n│ A │ │ │ B │ │\nAから Bまでは 何 cm ですか。",
+        "answer": "12",
+        "format": "integer",
+        "oracle": "mul",
+        "args": [
+          4,
+          3
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G3B3KILO",
+    "grade": 3,
+    "target": "me3-metric-prefix",
+    "related": "me3-metric-prefix",
+    "topic": "tb-me3-metric-prefix",
+    "title": "kのまとまりを1000の単位で考える",
+    "claim": "kのまとまりを1000の単位で考える",
+    "hypotheses": [
+      "kを100倍として計算する",
+      "量の数が違っても1000倍と答える"
+    ],
+    "practice": "まず1 kmは1000 m、1 kgは1000 gと単位をそろえる。その後で二つの量の倍を求める。",
+    "process": "まず1 kmは1000 m、1 kgは1000 gと単位をそろえる。その後で二つの量の倍を求める。",
+    "models": "kを100倍として計算する／量の数が違っても1000倍と答える",
+    "interpretation": "答えは仮説を照合する手がかりです。説明や操作の理由は、答えだけで判定しません。",
+    "items": [
+      {
+        "id": "G3B3KILO-1",
+        "role": "anchor",
+        "target": "me3-metric-prefix",
+        "context": "kgとgの比較",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "2 kg は 4 g の 何倍ですか。",
+        "answer": "500",
+        "format": "integer",
+        "oracle": "quot",
+        "args": [
+          2000,
+          4
+        ],
+        "predictions": {
+          "H1": "50",
+          "H2": "1000"
+        }
+      },
+      {
+        "id": "G3B3KILO-2",
+        "role": "probe",
+        "target": "me3-metric-prefix",
+        "context": "数が同じ対照",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "3 km は 3 m の 何倍ですか。",
+        "answer": "1000",
+        "format": "integer",
+        "oracle": "quot",
+        "args": [
+          3000,
+          3
+        ],
+        "predictions": {
+          "H1": "100",
+          "H2": "1000"
+        }
+      },
+      {
+        "id": "G3B3KILO-3",
+        "role": "probe",
+        "target": "me3-metric-prefix",
+        "context": "数が違う道のり",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "4 km は 8 m の 何倍ですか。",
+        "answer": "500",
+        "format": "integer",
+        "oracle": "quot",
+        "args": [
+          4000,
+          8
+        ],
+        "predictions": {
+          "H1": "50",
+          "H2": "1000"
+        }
+      },
+      {
+        "id": "G3B3KILO-4",
+        "role": "replicate",
+        "target": "me3-metric-prefix",
+        "context": "別の重さの比較",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "9 kg は 3 g の 何倍ですか。",
+        "answer": "3000",
+        "format": "integer",
+        "oracle": "quot",
+        "args": [
+          9000,
+          3
+        ],
+        "predictions": {
+          "H1": "300",
+          "H2": "1000"
+        }
+      },
+      {
+        "id": "G3B3KILO-5",
+        "role": "independent",
+        "target": "me3-metric-prefix",
+        "context": "分けて比較",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "5 km は 2 m の 何倍ですか。",
+        "answer": "2500",
+        "format": "integer",
+        "oracle": "quot",
+        "args": [
+          5000,
+          2
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G3B3KILO-6",
+        "role": "transfer",
+        "target": "me3-metric-prefix",
+        "context": "道のりへ移す",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "3 km は 6 m の 何倍ですか。",
+        "answer": "500",
+        "format": "integer",
+        "oracle": "quot",
+        "args": [
+          3000,
+          6
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G3B3KILO-7",
+        "role": "delayed",
+        "target": "me3-metric-prefix",
+        "context": "別日の重さ",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "7 kg は 5 g の 何倍ですか。",
+        "answer": "1400",
+        "format": "integer",
+        "oracle": "quot",
+        "args": [
+          7000,
+          5
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G3B3METRIC",
+    "grade": 3,
+    "target": "me3-metric-structure",
+    "related": "me3-metric-structure",
+    "topic": "tb-me3-metric-structure",
+    "title": "単位の組によって何倍かを変える",
+    "claim": "単位の組によって何倍かを変える",
+    "hypotheses": [
+      "単位をそろえるときいつも1000倍する",
+      "単位をそろえるときいつも100倍する"
+    ],
+    "practice": "1 kgは1000 g、1 mは100 cm、1 cmは10 mm。どの組の交換か確かめてから量を数える。",
+    "process": "1 kgは1000 g、1 mは100 cm、1 cmは10 mm。どの組の交換か確かめてから量を数える。",
+    "models": "単位をそろえるときいつも1000倍する／単位をそろえるときいつも100倍する",
+    "interpretation": "答えは仮説を照合する手がかりです。説明や操作の理由は、答えだけで判定しません。",
+    "items": [
+      {
+        "id": "G3B3METRIC-1",
+        "role": "anchor",
+        "target": "me3-metric-structure",
+        "context": "cmとmm",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "長さです。8 cm は 何 mm ですか。",
+        "answer": "80",
+        "format": "integer",
+        "oracle": "mul",
+        "args": [
+          8,
+          10
+        ],
+        "predictions": {
+          "H1": "8000",
+          "H2": "800"
+        }
+      },
+      {
+        "id": "G3B3METRIC-2",
+        "role": "probe",
+        "target": "me3-metric-structure",
+        "context": "1000倍の組",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "重さです。4 kg は 何 g ですか。",
+        "answer": "4000",
+        "format": "integer",
+        "oracle": "mul",
+        "args": [
+          4,
+          1000
+        ],
+        "predictions": {
+          "H1": "4000",
+          "H2": "400"
+        }
+      },
+      {
+        "id": "G3B3METRIC-3",
+        "role": "probe",
+        "target": "me3-metric-structure",
+        "context": "100倍の組",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "長さです。6 m は 何 cm ですか。",
+        "answer": "600",
+        "format": "integer",
+        "oracle": "mul",
+        "args": [
+          6,
+          100
+        ],
+        "predictions": {
+          "H1": "6000",
+          "H2": "600"
+        }
+      },
+      {
+        "id": "G3B3METRIC-4",
+        "role": "replicate",
+        "target": "me3-metric-structure",
+        "context": "別の小さい目もり",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "板の 幅です。12 cm は 何 mm ですか。",
+        "answer": "120",
+        "format": "integer",
+        "oracle": "mul",
+        "args": [
+          12,
+          10
+        ],
+        "predictions": {
+          "H1": "12000",
+          "H2": "1200"
+        }
+      },
+      {
+        "id": "G3B3METRIC-5",
+        "role": "independent",
+        "target": "me3-metric-structure",
+        "context": "別の重さ",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "荷物の 重さです。7 kg は 何 g ですか。",
+        "answer": "7000",
+        "format": "integer",
+        "oracle": "mul",
+        "args": [
+          7,
+          1000
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G3B3METRIC-6",
+        "role": "transfer",
+        "target": "me3-metric-structure",
+        "context": "道のりの単位",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "道のりです。9 km は 何 m ですか。",
+        "answer": "9000",
+        "format": "integer",
+        "oracle": "mul",
+        "args": [
+          9,
+          1000
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G3B3METRIC-7",
+        "role": "delayed",
+        "target": "me3-metric-structure",
+        "context": "別の日の長さ",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "ひもの 長さです。5 m は 何 cm ですか。",
+        "answer": "500",
+        "format": "integer",
+        "oracle": "mul",
+        "args": [
+          5,
+          100
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G3B3SEC",
+    "grade": 3,
+    "target": "me3-second",
+    "related": "me3-second",
+    "topic": "s3-seconds",
+    "stage": "time-calc/8",
+    "title": "分と秒を秒にそろえる",
+    "claim": "分と秒を秒にそろえる",
+    "hypotheses": [
+      "1分を100秒とする",
+      "何秒かの端数を足さない"
+    ],
+    "practice": "1分の札を60秒の札に取り替え、まだ分にしていない秒と合わせる。",
+    "process": "1分の札を60秒の札に取り替え、まだ分にしていない秒と合わせる。",
+    "models": "1分を100秒とする／何秒かの端数を足さない",
+    "interpretation": "答えは仮説を照合する手がかりです。説明や操作の理由は、答えだけで判定しません。",
+    "items": [
+      {
+        "id": "G3B3SEC-1",
+        "role": "anchor",
+        "target": "me3-second",
+        "context": "分と端数の秒",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "リレーに 2分 17秒 かかりました。ぜんぶで 何秒ですか。",
+        "answer": "137",
+        "format": "integer",
+        "oracle": "units",
+        "args": [
+          2,
+          60,
+          17
+        ],
+        "predictions": {
+          "H1": "217",
+          "H2": "120"
+        }
+      },
+      {
+        "id": "G3B3SEC-2",
+        "role": "probe",
+        "target": "me3-second",
+        "context": "0分の対照",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "短い 発表に 0分 38秒 かかりました。ぜんぶで 何秒ですか。",
+        "answer": "38",
+        "format": "integer",
+        "oracle": "units",
+        "args": [
+          0,
+          60,
+          38
+        ],
+        "predictions": {
+          "H1": "38",
+          "H2": "0"
+        }
+      },
+      {
+        "id": "G3B3SEC-3",
+        "role": "probe",
+        "target": "me3-second",
+        "context": "秒の端数なし",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "体そうに 3分 0秒 かかりました。ぜんぶで 何秒ですか。",
+        "answer": "180",
+        "format": "integer",
+        "oracle": "units",
+        "args": [
+          3,
+          60,
+          0
+        ],
+        "predictions": {
+          "H1": "300",
+          "H2": "180"
+        }
+      },
+      {
+        "id": "G3B3SEC-4",
+        "role": "replicate",
+        "target": "me3-second",
+        "context": "別の分秒",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "そうじに 4分 29秒 かかりました。ぜんぶで 何秒ですか。",
+        "answer": "269",
+        "format": "integer",
+        "oracle": "units",
+        "args": [
+          4,
+          60,
+          29
+        ],
+        "predictions": {
+          "H1": "429",
+          "H2": "240"
+        }
+      },
+      {
+        "id": "G3B3SEC-5",
+        "role": "independent",
+        "target": "me3-second",
+        "context": "分が多いとき",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "読書に 6分 7秒 かかりました。ぜんぶで 何秒ですか。",
+        "answer": "367",
+        "format": "integer",
+        "oracle": "units",
+        "args": [
+          6,
+          60,
+          7
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G3B3SEC-6",
+        "role": "transfer",
+        "target": "me3-second",
+        "context": "別の場面",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "紙を 折る 作業に 1分 43秒 かかりました。ぜんぶで 何秒ですか。",
+        "answer": "103",
+        "format": "integer",
+        "oracle": "units",
+        "args": [
+          1,
+          60,
+          43
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G3B3SEC-7",
+        "role": "delayed",
+        "target": "me3-second",
+        "context": "後日の問題",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "準備に 5分 11秒 かかりました。ぜんぶで 何秒ですか。",
+        "answer": "311",
+        "format": "integer",
+        "oracle": "units",
+        "args": [
+          5,
+          60,
+          11
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G3B3OKU",
+    "grade": 3,
+    "target": "n3-hundred-million",
+    "related": "n3-hundred-million",
+    "topic": "tb-n3-hundred-million",
+    "stage": "large-number/3",
+    "title": "億と万の間のまとまりを数える",
+    "claim": "億と万の間のまとまりを数える",
+    "hypotheses": [
+      "1億は1000万とする",
+      "万の余りを数えない"
+    ],
+    "practice": "万の札を10枚ずつ4回まとめると1億になることを位の表で確かめ、残りの万の札を加える。",
+    "process": "万の札を10枚ずつ4回まとめると1億になることを位の表で確かめ、残りの万の札を加える。",
+    "models": "1億は1000万とする／万の余りを数えない",
+    "interpretation": "答えは仮説を照合する手がかりです。説明や操作の理由は、答えだけで判定しません。",
+    "items": [
+      {
+        "id": "G3B3OKU-1",
+        "role": "anchor",
+        "target": "n3-hundred-million",
+        "context": "億に万が付く",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "集めた 点の 数は 2億 と 160万 です。1万の まとまり いくつ分ですか。",
+        "answer": "20160",
+        "format": "integer",
+        "oracle": "units",
+        "args": [
+          2,
+          10000,
+          160
+        ],
+        "predictions": {
+          "H1": "2160",
+          "H2": "20000"
+        }
+      },
+      {
+        "id": "G3B3OKU-2",
+        "role": "probe",
+        "target": "n3-hundred-million",
+        "context": "万の端数なし",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "記録の 点の 数は 3億 と 0万 です。1万の まとまり いくつ分ですか。",
+        "answer": "30000",
+        "format": "integer",
+        "oracle": "units",
+        "args": [
+          3,
+          10000,
+          0
+        ],
+        "predictions": {
+          "H1": "3000",
+          "H2": "30000"
+        }
+      },
+      {
+        "id": "G3B3OKU-3",
+        "role": "probe",
+        "target": "n3-hundred-million",
+        "context": "億が0の対照",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "まとまりの 数は 0億 と 2800万 です。1万の まとまり いくつ分ですか。",
+        "answer": "2800",
+        "format": "integer",
+        "oracle": "units",
+        "args": [
+          0,
+          10000,
+          2800
+        ],
+        "predictions": {
+          "H1": "2800",
+          "H2": "0"
+        }
+      },
+      {
+        "id": "G3B3OKU-4",
+        "role": "replicate",
+        "target": "n3-hundred-million",
+        "context": "桁を変えて再確認",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "計算した 点の 数は 4億 と 72万 です。1万の まとまり いくつ分ですか。",
+        "answer": "40072",
+        "format": "integer",
+        "oracle": "units",
+        "args": [
+          4,
+          10000,
+          72
+        ],
+        "predictions": {
+          "H1": "4072",
+          "H2": "40000"
+        }
+      },
+      {
+        "id": "G3B3OKU-5",
+        "role": "independent",
+        "target": "n3-hundred-million",
+        "context": "万の四けたがある",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "数えた 点の 数は 6億 と 3021万 です。1万の まとまり いくつ分ですか。",
+        "answer": "63021",
+        "format": "integer",
+        "oracle": "units",
+        "args": [
+          6,
+          10000,
+          3021
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G3B3OKU-6",
+        "role": "transfer",
+        "target": "n3-hundred-million",
+        "context": "券の数に移す",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "数字の 書かれた 券の 数は 5億 と 900万 です。1万の まとまり いくつ分ですか。",
+        "answer": "50900",
+        "format": "integer",
+        "oracle": "units",
+        "args": [
+          5,
+          10000,
+          900
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G3B3OKU-7",
+        "role": "delayed",
+        "target": "n3-hundred-million",
+        "context": "別の日の数",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "書き写した 点の 数は 7億 と 56万 です。1万の まとまり いくつ分ですか。",
+        "answer": "70056",
+        "format": "integer",
+        "oracle": "units",
+        "args": [
+          7,
+          10000,
+          56
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G3B3BIGCALC",
+    "grade": 3,
+    "target": "o3-addsub-large",
+    "related": "o3-addsub-large",
+    "topic": "tb-o3-addsub-large",
+    "stage": "written/9",
+    "title": "大きい数の加法と減法を区別する",
+    "claim": "大きい数の加法と減法を区別する",
+    "hypotheses": [
+      "千より小さい位を捨てて計算する",
+      "増える場合にも引き算にする"
+    ],
+    "practice": "位の欄をそろえ、百が千になる所と、千を百にくずす所を見つけて計算する。",
+    "process": "位の欄をそろえ、百が千になる所と、千を百にくずす所を見つけて計算する。",
+    "models": "千より小さい位を捨てて計算する／増える場合にも引き算にする",
+    "interpretation": "答えは仮説を照合する手がかりです。説明や操作の理由は、答えだけで判定しません。",
+    "items": [
+      {
+        "id": "G3B3BIGCALC-1",
+        "role": "anchor",
+        "target": "o3-addsub-large",
+        "context": "位をまたぐたし算",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "4380 ＋ 2750 を 計算しましょう。",
+        "answer": "7130",
+        "format": "integer",
+        "oracle": "add",
+        "args": [
+          4380,
+          2750
+        ],
+        "predictions": {
+          "H1": "6000",
+          "H2": "1630"
+        }
+      },
+      {
+        "id": "G3B3BIGCALC-2",
+        "role": "probe",
+        "target": "o3-addsub-large",
+        "context": "千だけのたし算",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "6000 ＋ 3000 を 計算しましょう。",
+        "answer": "9000",
+        "format": "integer",
+        "oracle": "add",
+        "args": [
+          6000,
+          3000
+        ],
+        "predictions": {
+          "H1": "9000",
+          "H2": "3000"
+        }
+      },
+      {
+        "id": "G3B3BIGCALC-3",
+        "role": "probe",
+        "target": "o3-addsub-large",
+        "context": "引き算を聞く対照",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "7040 − 2640 を 計算しましょう。",
+        "answer": "4400",
+        "format": "integer",
+        "oracle": "sub",
+        "args": [
+          7040,
+          2640
+        ],
+        "predictions": {
+          "H1": "5000",
+          "H2": "4400"
+        }
+      },
+      {
+        "id": "G3B3BIGCALC-4",
+        "role": "replicate",
+        "target": "o3-addsub-large",
+        "context": "別のたし算",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "8625 ＋ 3782 を 計算しましょう。",
+        "answer": "12407",
+        "format": "integer",
+        "oracle": "add",
+        "args": [
+          8625,
+          3782
+        ],
+        "predictions": {
+          "H1": "11000",
+          "H2": "4843"
+        }
+      },
+      {
+        "id": "G3B3BIGCALC-5",
+        "role": "independent",
+        "target": "o3-addsub-large",
+        "context": "0の位をまたぐ",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "9006 − 3789 を 計算しましょう。",
+        "answer": "5217",
+        "format": "integer",
+        "oracle": "sub",
+        "args": [
+          9006,
+          3789
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G3B3BIGCALC-6",
+        "role": "transfer",
+        "target": "o3-addsub-large",
+        "context": "合計の場面",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "集めた びんが 5732こ と 2949こ あります。あわせて 何こですか。",
+        "answer": "8681",
+        "format": "integer",
+        "oracle": "add",
+        "args": [
+          5732,
+          2949
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G3B3BIGCALC-7",
+        "role": "delayed",
+        "target": "o3-addsub-large",
+        "context": "残りの場面",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "かざりが 8304こ あり、1978こ 使いました。のこりは 何こですか。",
+        "answer": "6326",
+        "format": "integer",
+        "oracle": "sub",
+        "args": [
+          8304,
+          1978
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G3B3CHECK",
+    "grade": 3,
+    "target": "o3-check-strategy",
+    "related": "o3-check-strategy",
+    "topic": "tb-o3-check-strategy",
+    "title": "商とあまりからはじめの数を確かめる",
+    "claim": "商とあまりからはじめの数を確かめる",
+    "hypotheses": [
+      "かけ戻した後にあまりを足さない",
+      "かけ算の代わりに組数と一組の数を足す"
+    ],
+    "practice": "一組の数と組の数をかけ、どの組にも入っていない余りを隣に置いて全体に戻す。",
+    "process": "一組の数と組の数をかけ、どの組にも入っていない余りを隣に置いて全体に戻す。",
+    "models": "かけ戻した後にあまりを足さない／かけ算の代わりに組数と一組の数を足す",
+    "interpretation": "答えは仮説を照合する手がかりです。説明や操作の理由は、答えだけで判定しません。",
+    "items": [
+      {
+        "id": "G3B3CHECK-1",
+        "role": "anchor",
+        "target": "o3-check-strategy",
+        "context": "余りがある",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "カードを 5こずつ 分けたら、7組できて、あまりは 3こ でした。かけ算と あまりで かくにんします。はじめは 何こ ありましたか。",
+        "answer": "38",
+        "format": "integer",
+        "oracle": "units",
+        "args": [
+          5,
+          7,
+          3
+        ],
+        "predictions": {
+          "H1": "35",
+          "H2": "15"
+        }
+      },
+      {
+        "id": "G3B3CHECK-2",
+        "role": "probe",
+        "target": "o3-check-strategy",
+        "context": "端数のない対照",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "ボタンを 8こずつ 分けたら、4組できて、あまりは 0こ でした。かけ算と あまりで かくにんします。はじめは 何こ ありましたか。",
+        "answer": "32",
+        "format": "integer",
+        "oracle": "units",
+        "args": [
+          8,
+          4,
+          0
+        ],
+        "predictions": {
+          "H1": "32",
+          "H2": "12"
+        }
+      },
+      {
+        "id": "G3B3CHECK-3",
+        "role": "probe",
+        "target": "o3-check-strategy",
+        "context": "積と和が一致する対照",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "おはじきを 2こずつ 分けたら、2組できて、あまりは 1こ でした。かけ算と あまりで かくにんします。はじめは 何こ ありましたか。",
+        "answer": "5",
+        "format": "integer",
+        "oracle": "units",
+        "args": [
+          2,
+          2,
+          1
+        ],
+        "predictions": {
+          "H1": "4",
+          "H2": "5"
+        }
+      },
+      {
+        "id": "G3B3CHECK-4",
+        "role": "replicate",
+        "target": "o3-check-strategy",
+        "context": "余りを変える",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "石を 6こずつ 分けたら、4組できて、あまりは 5こ でした。かけ算と あまりで かくにんします。はじめは 何こ ありましたか。",
+        "answer": "29",
+        "format": "integer",
+        "oracle": "units",
+        "args": [
+          6,
+          4,
+          5
+        ],
+        "predictions": {
+          "H1": "24",
+          "H2": "15"
+        }
+      },
+      {
+        "id": "G3B3CHECK-5",
+        "role": "independent",
+        "target": "o3-check-strategy",
+        "context": "商を変える",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "短冊を 7こずつ 分けたら、3組できて、あまりは 2こ でした。かけ算と あまりで かくにんします。はじめは 何こ ありましたか。",
+        "answer": "23",
+        "format": "integer",
+        "oracle": "units",
+        "args": [
+          7,
+          3,
+          2
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G3B3CHECK-6",
+        "role": "transfer",
+        "target": "o3-check-strategy",
+        "context": "別の分け方",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "木の 実を 4こずつ 分けたら、9組できて、あまりは 1こ でした。かけ算と あまりで かくにんします。はじめは 何こ ありましたか。",
+        "answer": "37",
+        "format": "integer",
+        "oracle": "units",
+        "args": [
+          4,
+          9,
+          1
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G3B3CHECK-7",
+        "role": "delayed",
+        "target": "o3-check-strategy",
+        "context": "後日の検算",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "ビーズを 9こずつ 分けたら、5組できて、あまりは 4こ でした。かけ算と あまりで かくにんします。はじめは 何こ ありましたか。",
+        "answer": "49",
+        "format": "integer",
+        "oracle": "units",
+        "args": [
+          9,
+          5,
+          4
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G3B3DIST",
+    "grade": 3,
+    "target": "o3-distributive",
+    "related": "o3-distributive",
+    "topic": "tb-o3-distributive",
+    "stage": "multiply/6",
+    "title": "一つ分を分けた二つの部分積",
+    "claim": "一つ分を分けた二つの部分積",
+    "hypotheses": [
+      "最初の部分だけを組の数でかける",
+      "後半を一組分だけ足す"
+    ],
+    "practice": "左右をおおう紙を順にずらし、前の部分にも後ろの部分にも同じ組の数をかけてから合わせる。",
+    "process": "左右をおおう紙を順にずらし、前の部分にも後ろの部分にも同じ組の数をかけてから合わせる。",
+    "models": "最初の部分だけを組の数でかける／後半を一組分だけ足す",
+    "interpretation": "答えは仮説を照合する手がかりです。説明や操作の理由は、答えだけで判定しません。",
+    "items": [
+      {
+        "id": "G3B3DIST-1",
+        "role": "anchor",
+        "target": "o3-distributive",
+        "context": "二つの部分に分ける",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "ビーズの ふくろは、一組に 10こ と 3こ 入っています。同じ 組が 4組 あります。全部で 何こですか。",
+        "answer": "52",
+        "format": "integer",
+        "oracle": "mul",
+        "args": [
+          13,
+          4
+        ],
+        "predictions": {
+          "H1": "40",
+          "H2": "43"
+        }
+      },
+      {
+        "id": "G3B3DIST-2",
+        "role": "probe",
+        "target": "o3-distributive",
+        "context": "前半が0の対照",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "ペンの 箱は、一組に 0こ と 8こ 入っています。同じ 組が 5組 あります。全部で 何こですか。",
+        "answer": "40",
+        "format": "integer",
+        "oracle": "mul",
+        "args": [
+          8,
+          5
+        ],
+        "predictions": {
+          "H1": "0",
+          "H2": "8"
+        }
+      },
+      {
+        "id": "G3B3DIST-3",
+        "role": "probe",
+        "target": "o3-distributive",
+        "context": "一組だけの対照",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "木の 実の かごは、一組に 6こ と 2こ 入っています。同じ 組が 1組 あります。全部で 何こですか。",
+        "answer": "8",
+        "format": "integer",
+        "oracle": "mul",
+        "args": [
+          8,
+          1
+        ],
+        "predictions": {
+          "H1": "6",
+          "H2": "8"
+        }
+      },
+      {
+        "id": "G3B3DIST-4",
+        "role": "replicate",
+        "target": "o3-distributive",
+        "context": "後半を変えて再確認",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "ねじの ふくろは、一組に 12こ と 4こ 入っています。同じ 組が 3組 あります。全部で 何こですか。",
+        "answer": "48",
+        "format": "integer",
+        "oracle": "mul",
+        "args": [
+          16,
+          3
+        ],
+        "predictions": {
+          "H1": "36",
+          "H2": "40"
+        }
+      },
+      {
+        "id": "G3B3DIST-5",
+        "role": "independent",
+        "target": "o3-distributive",
+        "context": "別の組数にする",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "文ぼう具の 箱は、一組に 11こ と 7こ 入っています。同じ 組が 5組 あります。全部で 何こですか。",
+        "answer": "90",
+        "format": "integer",
+        "oracle": "mul",
+        "args": [
+          18,
+          5
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G3B3DIST-6",
+        "role": "transfer",
+        "target": "o3-distributive",
+        "context": "色別の場面",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "色カードの 組は、一組に 9こ と 8こ 入っています。同じ 組が 6組 あります。全部で 何こですか。",
+        "answer": "102",
+        "format": "integer",
+        "oracle": "mul",
+        "args": [
+          17,
+          6
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G3B3DIST-7",
+        "role": "delayed",
+        "target": "o3-distributive",
+        "context": "後日の組",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "つみ木の セットは、一組に 20こ と 5こ 入っています。同じ 組が 7組 あります。全部で 何こですか。",
+        "answer": "175",
+        "format": "integer",
+        "oracle": "mul",
+        "args": [
+          25,
+          7
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G3B3EST",
+    "grade": 3,
+    "target": "o3-estimate",
+    "related": "o3-estimate",
+    "topic": "tb-o3-estimate",
+    "title": "一組分を近い10にして見当を出す",
+    "claim": "一組分を近い10にして見当を出す",
+    "hypotheses": [
+      "いつも小さい方の10にする",
+      "近い10にせず正確な積を計算する"
+    ],
+    "practice": "一つ分の数を数直線の二つの10の間に置き、近い側に寄せてから組の数をかける。",
+    "process": "一つ分の数を数直線の二つの10の間に置き、近い側に寄せてから組の数をかける。",
+    "models": "いつも小さい方の10にする／近い10にせず正確な積を計算する",
+    "interpretation": "答えは仮説を照合する手がかりです。説明や操作の理由は、答えだけで判定しません。",
+    "items": [
+      {
+        "id": "G3B3EST-1",
+        "role": "anchor",
+        "target": "o3-estimate",
+        "context": "次の十に近い",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "丸い シールが 一組に 18こ、4組 あります。一組の 数を いちばん 近い 10の まとまりに 直してから かけます。見当は 何こですか。",
+        "answer": "80",
+        "format": "integer",
+        "oracle": "mul",
+        "args": [
+          20,
+          4
+        ],
+        "predictions": {
+          "H1": "40",
+          "H2": "72"
+        }
+      },
+      {
+        "id": "G3B3EST-2",
+        "role": "probe",
+        "target": "o3-estimate",
+        "context": "下の十に近い対照",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "小さな 札が 一組に 23こ、3組 あります。一組の 数を いちばん 近い 10の まとまりに 直してから かけます。見当は 何こですか。",
+        "answer": "60",
+        "format": "integer",
+        "oracle": "mul",
+        "args": [
+          20,
+          3
+        ],
+        "predictions": {
+          "H1": "60",
+          "H2": "69"
+        }
+      },
+      {
+        "id": "G3B3EST-3",
+        "role": "probe",
+        "target": "o3-estimate",
+        "context": "上の十に近い対照",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "紙の かざりが 一組に 47こ、2組 あります。一組の 数を いちばん 近い 10の まとまりに 直してから かけます。見当は 何こですか。",
+        "answer": "100",
+        "format": "integer",
+        "oracle": "mul",
+        "args": [
+          50,
+          2
+        ],
+        "predictions": {
+          "H1": "80",
+          "H2": "94"
+        }
+      },
+      {
+        "id": "G3B3EST-4",
+        "role": "replicate",
+        "target": "o3-estimate",
+        "context": "別の十に近い",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "小石が 一組に 28こ、5組 あります。一組の 数を いちばん 近い 10の まとまりに 直してから かけます。見当は 何こですか。",
+        "answer": "150",
+        "format": "integer",
+        "oracle": "mul",
+        "args": [
+          30,
+          5
+        ],
+        "predictions": {
+          "H1": "100",
+          "H2": "140"
+        }
+      },
+      {
+        "id": "G3B3EST-5",
+        "role": "independent",
+        "target": "o3-estimate",
+        "context": "組が多い場面",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "紙の 部品が 一組に 36こ、7組 あります。一組の 数を いちばん 近い 10の まとまりに 直してから かけます。見当は 何こですか。",
+        "answer": "280",
+        "format": "integer",
+        "oracle": "mul",
+        "args": [
+          40,
+          7
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G3B3EST-6",
+        "role": "transfer",
+        "target": "o3-estimate",
+        "context": "集めたものの場面",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "木の 実が 一組に 49こ、4組 あります。一組の 数を いちばん 近い 10の まとまりに 直してから かけます。見当は 何こですか。",
+        "answer": "200",
+        "format": "integer",
+        "oracle": "mul",
+        "args": [
+          50,
+          4
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G3B3EST-7",
+        "role": "delayed",
+        "target": "o3-estimate",
+        "context": "別日のまとまり",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "カードが 一組に 62こ、6組 あります。一組の 数を いちばん 近い 10の まとまりに 直してから かけます。見当は 何こですか。",
+        "answer": "360",
+        "format": "integer",
+        "oracle": "mul",
+        "args": [
+          60,
+          6
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G3B3REL",
+    "grade": 3,
+    "target": "r3-relative-number",
+    "related": "r3-relative-number",
+    "topic": "tb-r3-relative-number",
+    "stage": "times-comparison/5",
+    "title": "何倍かした量からもとの量を求める",
+    "claim": "何倍かした量からもとの量を求める",
+    "hypotheses": [
+      "比べられる量にもう一度倍をかける",
+      "量から倍の数字だけを引く"
+    ],
+    "practice": "Bの帯を示された倍の数に等分し、その一つ分をもとのAの長さに戻す。",
+    "process": "Bの帯を示された倍の数に等分し、その一つ分をもとのAの長さに戻す。",
+    "models": "比べられる量にもう一度倍をかける／量から倍の数字だけを引く",
+    "interpretation": "答えは仮説を照合する手がかりです。説明や操作の理由は、答えだけで判定しません。",
+    "items": [
+      {
+        "id": "G3B3REL-1",
+        "role": "anchor",
+        "target": "r3-relative-number",
+        "context": "もとの長さ",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "リボンの Bは 24 cm で、Aの 4倍です。もとの Aは 何 cm ですか。",
+        "answer": "6",
+        "format": "integer",
+        "oracle": "quot",
+        "args": [
+          24,
+          4
+        ],
+        "predictions": {
+          "H1": "96",
+          "H2": "20"
+        }
+      },
+      {
+        "id": "G3B3REL-2",
+        "role": "probe",
+        "target": "r3-relative-number",
+        "context": "引き算と一致する対照",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "紙テープの Bは 4 cm で、Aの 2倍です。もとの Aは 何 cm ですか。",
+        "answer": "2",
+        "format": "integer",
+        "oracle": "quot",
+        "args": [
+          4,
+          2
+        ],
+        "predictions": {
+          "H1": "8",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G3B3REL-3",
+        "role": "probe",
+        "target": "r3-relative-number",
+        "context": "三倍へ変える",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "木の 棒の Bは 33 cm で、Aの 3倍です。もとの Aは 何 cm ですか。",
+        "answer": "11",
+        "format": "integer",
+        "oracle": "quot",
+        "args": [
+          33,
+          3
+        ],
+        "predictions": {
+          "H1": "99",
+          "H2": "30"
+        }
+      },
+      {
+        "id": "G3B3REL-4",
+        "role": "replicate",
+        "target": "r3-relative-number",
+        "context": "元に戻す再確認",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "なわの Bは 35 m で、Aの 5倍です。もとの Aは 何 m ですか。",
+        "answer": "7",
+        "format": "integer",
+        "oracle": "quot",
+        "args": [
+          35,
+          5
+        ],
+        "predictions": {
+          "H1": "175",
+          "H2": "30"
+        }
+      },
+      {
+        "id": "G3B3REL-5",
+        "role": "independent",
+        "target": "r3-relative-number",
+        "context": "違う倍の数",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "川ぞいの 道の Bは 42 m で、Aの 7倍です。もとの Aは 何 m ですか。",
+        "answer": "6",
+        "format": "integer",
+        "oracle": "quot",
+        "args": [
+          42,
+          7
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G3B3REL-6",
+        "role": "transfer",
+        "target": "r3-relative-number",
+        "context": "水量の場面",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "水の かさの Bは 64 L で、Aの 8倍です。もとの Aは 何 L ですか。",
+        "answer": "8",
+        "format": "integer",
+        "oracle": "quot",
+        "args": [
+          64,
+          8
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G3B3REL-7",
+        "role": "delayed",
+        "target": "r3-relative-number",
+        "context": "別の日の量",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "布の 幅の Bは 54 cm で、Aの 6倍です。もとの Aは 何 cm ですか。",
+        "answer": "9",
+        "format": "integer",
+        "oracle": "quot",
+        "args": [
+          54,
+          6
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G3B3TAPE",
+    "grade": 3,
+    "target": "x3-diagram-expression",
+    "related": "x3-diagram-expression",
+    "topic": "tb-x3-diagram-expression",
+    "title": "テープ図から知らない部分を求める",
+    "claim": "テープ図から知らない部分を求める",
+    "hypotheses": [
+      "全体と分かった部分を足す",
+      "示された部分と□の部分が同じとする"
+    ],
+    "practice": "全体の枠を先に指し、数が書いてある区間に印をつける。全体からその長さを引いて、□だけを確かめる。",
+    "process": "全体の枠を先に指し、数が書いてある区間に印をつける。全体からその長さを引いて、□だけを確かめる。",
+    "models": "全体と分かった部分を足す／示された部分と□の部分が同じとする",
+    "interpretation": "答えは仮説を照合する手がかりです。説明や操作の理由は、答えだけで判定しません。",
+    "items": [
+      {
+        "id": "G3B3TAPE-1",
+        "role": "anchor",
+        "target": "x3-diagram-expression",
+        "context": "右の部分を読む",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "長い 布を テープ図に しました。\n全体 29 cm\n［8 cm｜□ cm］\n□ の 部分は 何 cm ですか。",
+        "answer": "21",
+        "format": "integer",
+        "oracle": "sub",
+        "args": [
+          29,
+          8
+        ],
+        "predictions": {
+          "H1": "37",
+          "H2": "8"
+        }
+      },
+      {
+        "id": "G3B3TAPE-2",
+        "role": "probe",
+        "target": "x3-diagram-expression",
+        "context": "二つが同じ対照",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "二枚の 紙テープを テープ図に しました。\n全体 30 cm\n［□ cm｜15 cm］\n□ の 部分は 何 cm ですか。",
+        "answer": "15",
+        "format": "integer",
+        "oracle": "sub",
+        "args": [
+          30,
+          15
+        ],
+        "predictions": {
+          "H1": "45",
+          "H2": "15"
+        }
+      },
+      {
+        "id": "G3B3TAPE-3",
+        "role": "probe",
+        "target": "x3-diagram-expression",
+        "context": "□の位置が逆",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "二本の ひもを テープ図に しました。\n全体 42 cm\n［□ cm｜17 cm］\n□ の 部分は 何 cm ですか。",
+        "answer": "25",
+        "format": "integer",
+        "oracle": "sub",
+        "args": [
+          42,
+          17
+        ],
+        "predictions": {
+          "H1": "59",
+          "H2": "17"
+        }
+      },
+      {
+        "id": "G3B3TAPE-4",
+        "role": "replicate",
+        "target": "x3-diagram-expression",
+        "context": "長さを変えて再確認",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "二本の 棒を テープ図に しました。\n全体 58 cm\n［23 cm｜□ cm］\n□ の 部分は 何 cm ですか。",
+        "answer": "35",
+        "format": "integer",
+        "oracle": "sub",
+        "args": [
+          58,
+          23
+        ],
+        "predictions": {
+          "H1": "81",
+          "H2": "23"
+        }
+      },
+      {
+        "id": "G3B3TAPE-5",
+        "role": "independent",
+        "target": "x3-diagram-expression",
+        "context": "新しい図を読む",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "道のりを テープ図に しました。\n全体 77 m\n［□ m｜39 m］\n□ の 部分は 何 m ですか。",
+        "answer": "38",
+        "format": "integer",
+        "oracle": "sub",
+        "args": [
+          77,
+          39
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G3B3TAPE-6",
+        "role": "transfer",
+        "target": "x3-diagram-expression",
+        "context": "全体を重さへ移す",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "二つの 袋を テープ図に しました。\n全体 95 g\n［41 g｜□ g］\n□ の 部分は 何 g ですか。",
+        "answer": "54",
+        "format": "integer",
+        "oracle": "sub",
+        "args": [
+          95,
+          41
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G3B3TAPE-7",
+        "role": "delayed",
+        "target": "x3-diagram-expression",
+        "context": "別の日に読む",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "二本の リボンを テープ図に しました。\n全体 82 cm\n［□ cm｜37 cm］\n□ の 部分は 何 cm ですか。",
+        "answer": "45",
+        "format": "integer",
+        "oracle": "sub",
+        "args": [
+          82,
+          37
+        ],
+        "predictions": {}
+      }
+    ]
+  }
+]

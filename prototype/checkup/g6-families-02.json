@@ -1,0 +1,1557 @@
+[
+  {
+    "code": "G6CRIT",
+    "grade": 6,
+    "target": "d6-critical",
+    "topic": "tb-d6-critical",
+    "related": "d6-stat-choice",
+    "stage": "data-investigation/7",
+    "stagePolicy": "verified",
+    "title": "記録から言える範囲",
+    "claim": "記録から言える範囲",
+    "hypotheses": [
+      "調べなかった人にも広げる",
+      "別の日の結果も同じと考える"
+    ],
+    "practice": "誰を・いつ測ったかを線で囲み、書いてある範囲でだけ比較する。",
+    "process": "式や図のどこを使ったかを指さし・説明で確認し、入力・読解・方略を区別する。",
+    "models": "調べなかった人にも広げる／別の日の結果も同じと考える",
+    "interpretation": "数字や選択の回答は仮説を照合する手がかりです。実際の考え方は教師の観察で確かめます。",
+    "items": [
+      {
+        "prompt": "使った遊具についてです。 公園で、今日だけ、一部の人を調べました。 調べた 12 人のうち、条件を満たしたのは各調査日とも 5 人です。条件を満たした人数について、記録で確認できる最も広い範囲を選びましょう。\n1：今日、調べた人だけ\n2：今日、この組の全員\n3：昨日と今日、調べた人だけ",
+        "answer": "1",
+        "predictions": {
+          "H1": "2",
+          "H2": "3"
+        },
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "id": "G6CRIT-1",
+        "target": "d6-critical",
+        "role": "anchor",
+        "context": "代表",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          1,
+          1
+        ]
+      },
+      {
+        "prompt": "しおりの使い方を調べました。 教室で、今日だけ、この組の全員を調べました。 調べた 9 人のうち、条件を満たしたのは各調査日とも 3 人です。条件を満たした人数について、記録で確認できる最も広い範囲を選びましょう。\n1：今日、この組の全員\n2：昨日と今日、調べた人だけ\n3：今日、調べた人だけ",
+        "answer": "1",
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        },
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "id": "G6CRIT-2",
+        "target": "d6-critical",
+        "role": "probe",
+        "context": "対照1",
+        "scope": "focus",
+        "load": "reduced",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          1,
+          1
+        ]
+      },
+      {
+        "prompt": "走った回数の調査です。 校庭で、昨日と今日の両方で同じ一部の人を調べました。 調べた 16 人のうち、条件を満たしたのは各調査日とも 11 人です。条件を満たした人数について、記録で確認できる最も広い範囲を選びましょう。\n1：昨日と今日、調べた人だけ\n2：今日、調べた人だけ\n3：今日、この組の全員",
+        "answer": "1",
+        "predictions": {
+          "H1": "3",
+          "H2": "1"
+        },
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "id": "G6CRIT-3",
+        "target": "d6-critical",
+        "role": "probe",
+        "context": "対照2",
+        "scope": "focus",
+        "load": "reduced",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          1,
+          1
+        ]
+      },
+      {
+        "prompt": "借りた本を調べました。 図書室で、今日だけ、一部の人を調べました。 調べた 14 人のうち、条件を満たしたのは各調査日とも 6 人です。条件を満たした人数について、記録で確認できる最も広い範囲を選びましょう。\n1：今日、この組の全員\n2：昨日と今日、調べた人だけ\n3：今日、調べた人だけ",
+        "answer": "3",
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        },
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "id": "G6CRIT-4",
+        "target": "d6-critical",
+        "role": "replicate",
+        "context": "再確認",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          3,
+          1
+        ]
+      },
+      {
+        "prompt": "練習の様子を見ました。 体育館で、今日だけ、一部の人を調べました。 調べた 13 人のうち、条件を満たしたのは各調査日とも 8 人です。条件を満たした人数について、記録で確認できる最も広い範囲を選びましょう。\n1：昨日と今日、調べた人だけ\n2：今日、調べた人だけ\n3：今日、この組の全員",
+        "answer": "2",
+        "predictions": {},
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "id": "G6CRIT-5",
+        "target": "d6-critical",
+        "role": "independent",
+        "context": "支援後",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          2,
+          1
+        ]
+      },
+      {
+        "prompt": "花を観察した人を調べました。 花壇で、今日だけ、一部の人を調べました。 調べた 10 人のうち、条件を満たしたのは各調査日とも 2 人です。条件を満たした人数について、記録で確認できる最も広い範囲を選びましょう。\n1：今日、調べた人だけ\n2：今日、この組の全員\n3：昨日と今日、調べた人だけ",
+        "answer": "1",
+        "predictions": {},
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "id": "G6CRIT-6",
+        "target": "d6-critical",
+        "role": "transfer",
+        "context": "別場面",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          1,
+          1
+        ]
+      },
+      {
+        "prompt": "通った時刻を調べました。 渡り廊下で、今日だけ、一部の人を調べました。 調べた 19 人のうち、条件を満たしたのは各調査日とも 7 人です。条件を満たした人数について、記録で確認できる最も広い範囲を選びましょう。\n1：今日、この組の全員\n2：昨日と今日、調べた人だけ\n3：今日、調べた人だけ",
+        "answer": "3",
+        "predictions": {},
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "id": "G6CRIT-7",
+        "target": "d6-critical",
+        "role": "delayed",
+        "context": "後日",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          3,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "code": "G6SPREAD",
+    "grade": 6,
+    "target": "d6-distribution",
+    "topic": "tb-d6-distribution",
+    "related": "d6-dotplot",
+    "stage": "data-investigation/3",
+    "stagePolicy": "verified",
+    "title": "値の広がり",
+    "claim": "値の広がり",
+    "hypotheses": [
+      "最大値だけを答える",
+      "記録の個数を答える"
+    ],
+    "practice": "いちばん小さい値と大きい値を指して、二つの間を測る。",
+    "process": "式や図のどこを使ったかを指さし・説明で確認し、入力・読解・方略を区別する。",
+    "models": "最大値だけを答える／記録の個数を答える",
+    "interpretation": "数字や選択の回答は仮説を照合する手がかりです。実際の考え方は教師の観察で確かめます。",
+    "items": [
+      {
+        "prompt": "模型を測ります。 記録：5、9、8、14。 最大値と最小値の差は何 cm ですか。",
+        "answer": "9",
+        "predictions": {
+          "H1": "14",
+          "H2": "4"
+        },
+        "id": "G6SPREAD-1",
+        "target": "d6-distribution",
+        "role": "anchor",
+        "context": "代表",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          9,
+          1
+        ]
+      },
+      {
+        "prompt": "花の記録です。 記録：0、3、5、9。 最大値と最小値の差は何 cm ですか。",
+        "answer": "9",
+        "predictions": {
+          "H1": "9",
+          "H2": "4"
+        },
+        "id": "G6SPREAD-2",
+        "target": "d6-distribution",
+        "role": "probe",
+        "context": "対照1",
+        "scope": "focus",
+        "load": "reduced",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          9,
+          1
+        ]
+      },
+      {
+        "prompt": "昼休みの観察です。 記録：8、10、12、13、14、15、12。 最大値と最小値の差は何 cm ですか。",
+        "answer": "7",
+        "predictions": {
+          "H1": "15",
+          "H2": "7"
+        },
+        "id": "G6SPREAD-3",
+        "target": "d6-distribution",
+        "role": "probe",
+        "context": "対照2",
+        "scope": "focus",
+        "load": "reduced",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          7,
+          1
+        ]
+      },
+      {
+        "prompt": "板の計測です。 記録：3、4、9、11。 最大値と最小値の差は何 cm ですか。",
+        "answer": "8",
+        "predictions": {
+          "H1": "11",
+          "H2": "4"
+        },
+        "id": "G6SPREAD-4",
+        "target": "d6-distribution",
+        "role": "replicate",
+        "context": "再確認",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          8,
+          1
+        ]
+      },
+      {
+        "prompt": "庭の観察です。 記録：5、7、14、19。 最大値と最小値の差は何 cm ですか。",
+        "answer": "14",
+        "predictions": {},
+        "id": "G6SPREAD-5",
+        "target": "d6-distribution",
+        "role": "independent",
+        "context": "支援後",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          14,
+          1
+        ]
+      },
+      {
+        "prompt": "棚を調べました。 記録：2、6、17、21。 最大値と最小値の差は何 cm ですか。",
+        "answer": "19",
+        "predictions": {},
+        "id": "G6SPREAD-6",
+        "target": "d6-distribution",
+        "role": "transfer",
+        "context": "別場面",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          19,
+          1
+        ]
+      },
+      {
+        "prompt": "箱の大きさを測りました。 記録：1、9、12、18。 最大値と最小値の差は何 cm ですか。",
+        "answer": "17",
+        "predictions": {},
+        "id": "G6SPREAD-7",
+        "target": "d6-distribution",
+        "role": "delayed",
+        "context": "後日",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          17,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "code": "G6DOT",
+    "grade": 6,
+    "target": "d6-dotplot",
+    "topic": "tb-d6-dotplot",
+    "related": "d6-distribution",
+    "stage": "data-investigation/3",
+    "stagePolicy": "verified",
+    "title": "同じ値に重なる点の数",
+    "claim": "同じ値に重なる点の数",
+    "hypotheses": [
+      "すべての点を数える",
+      "目盛りの値を人数として読む"
+    ],
+    "practice": "指定された目盛りをまず探して、その値の点だけを数える。",
+    "process": "式や図のどこを使ったかを指さし・説明で確認し、入力・読解・方略を区別する。",
+    "models": "すべての点を数える／目盛りの値を人数として読む",
+    "interpretation": "数字や選択の回答は仮説を照合する手がかりです。実際の考え方は教師の観察で確かめます。",
+    "items": [
+      {
+        "prompt": "本を借りた回数です。\n3｜●\n4｜●●●\n7｜●\n●一つが一人です。記録が 4 回だったのは何人ですか。",
+        "answer": "3",
+        "predictions": {
+          "H1": "5",
+          "H2": "4"
+        },
+        "id": "G6DOT-1",
+        "target": "d6-dotplot",
+        "role": "anchor",
+        "context": "代表",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          3,
+          1
+        ]
+      },
+      {
+        "prompt": "練習した回数です。\n8｜●●●\n●一つが一人です。記録が 8 回だったのは何人ですか。",
+        "answer": "3",
+        "predictions": {
+          "H1": "3",
+          "H2": "8"
+        },
+        "id": "G6DOT-2",
+        "target": "d6-dotplot",
+        "role": "probe",
+        "context": "対照1",
+        "scope": "focus",
+        "load": "reduced",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          3,
+          1
+        ]
+      },
+      {
+        "prompt": "音を聞いた回数です。\n3｜●●●\n4｜●\n6｜●\n●一つが一人です。記録が 3 回だったのは何人ですか。",
+        "answer": "3",
+        "predictions": {
+          "H1": "5",
+          "H2": "3"
+        },
+        "id": "G6DOT-3",
+        "target": "d6-dotplot",
+        "role": "probe",
+        "context": "対照2",
+        "scope": "focus",
+        "load": "reduced",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          3,
+          1
+        ]
+      },
+      {
+        "prompt": "拾った石を数えた回数です。\n2｜●\n5｜●●●●\n7｜●\n●一つが一人です。記録が 5 回だったのは何人ですか。",
+        "answer": "4",
+        "predictions": {
+          "H1": "6",
+          "H2": "5"
+        },
+        "id": "G6DOT-4",
+        "target": "d6-dotplot",
+        "role": "replicate",
+        "context": "再確認",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          4,
+          1
+        ]
+      },
+      {
+        "prompt": "遊具を使った回数です。\n2｜●●●\n3｜●●\n●一つが一人です。記録が 2 回だったのは何人ですか。",
+        "answer": "3",
+        "predictions": {},
+        "id": "G6DOT-5",
+        "target": "d6-dotplot",
+        "role": "independent",
+        "context": "支援後",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          3,
+          1
+        ]
+      },
+      {
+        "prompt": "声に出して読んだ回数です。\n7｜●●●\n8｜●\n12｜●\n●一つが一人です。記録が 7 回だったのは何人ですか。",
+        "answer": "3",
+        "predictions": {},
+        "id": "G6DOT-6",
+        "target": "d6-dotplot",
+        "role": "transfer",
+        "context": "別場面",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          3,
+          1
+        ]
+      },
+      {
+        "prompt": "観察に出かけた回数です。\n1｜●\n2｜●\n4｜●●●●\n8｜●\n●一つが一人です。記録が 4 回だったのは何人ですか。",
+        "answer": "4",
+        "predictions": {},
+        "id": "G6DOT-7",
+        "target": "d6-dotplot",
+        "role": "delayed",
+        "context": "後日",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          4,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "code": "G6HIST",
+    "grade": 6,
+    "target": "d6-histogram",
+    "topic": "tb-d6-histogram",
+    "related": "d6-distribution",
+    "stage": "data-investigation/1",
+    "stagePolicy": "verified",
+    "title": "階級の境界で値を分類",
+    "claim": "階級の境界で値を分類",
+    "hypotheses": [
+      "右端も入れる",
+      "両端を除いて数える"
+    ],
+    "practice": "下側の境界を含め、上側の境界は次の階級に入れる。",
+    "process": "式や図のどこを使ったかを指さし・説明で確認し、入力・読解・方略を区別する。",
+    "models": "右端も入れる／両端を除いて数える",
+    "interpretation": "数字や選択の回答は仮説を照合する手がかりです。実際の考え方は教師の観察で確かめます。",
+    "items": [
+      {
+        "prompt": "草の丈です。 記録：10、12、14、20、20、21。 10 cm以上 20 cm未満の階級は何件ですか。",
+        "answer": "3",
+        "predictions": {
+          "H1": "5",
+          "H2": "2"
+        },
+        "id": "G6HIST-1",
+        "target": "d6-histogram",
+        "role": "anchor",
+        "context": "代表",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          3,
+          1
+        ]
+      },
+      {
+        "prompt": "切りそろえた棒です。 記録：4、5、8、11。 5 cm以上 10 cm未満の階級は何件ですか。",
+        "answer": "2",
+        "predictions": {
+          "H1": "2",
+          "H2": "1"
+        },
+        "id": "G6HIST-2",
+        "target": "d6-histogram",
+        "role": "probe",
+        "context": "対照1",
+        "scope": "focus",
+        "load": "reduced",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          2,
+          1
+        ]
+      },
+      {
+        "prompt": "作ったリボンです。 記録：21、22、27、30、30。 20 cm以上 30 cm未満の階級は何件ですか。",
+        "answer": "3",
+        "predictions": {
+          "H1": "5",
+          "H2": "3"
+        },
+        "id": "G6HIST-3",
+        "target": "d6-histogram",
+        "role": "probe",
+        "context": "対照2",
+        "scope": "focus",
+        "load": "reduced",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          3,
+          1
+        ]
+      },
+      {
+        "prompt": "板の横幅です。 記録：40、41、46、50、53。 40 cm以上 50 cm未満の階級は何件ですか。",
+        "answer": "3",
+        "predictions": {
+          "H1": "4",
+          "H2": "2"
+        },
+        "id": "G6HIST-4",
+        "target": "d6-histogram",
+        "role": "replicate",
+        "context": "再確認",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          3,
+          1
+        ]
+      },
+      {
+        "prompt": "書いた紙札です。 記録：6、8、10、10、11、14。 8 cm以上 11 cm未満の階級は何件ですか。",
+        "answer": "3",
+        "predictions": {},
+        "id": "G6HIST-5",
+        "target": "d6-histogram",
+        "role": "independent",
+        "context": "支援後",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          3,
+          1
+        ]
+      },
+      {
+        "prompt": "箱の高さです。 記録：7、10、15、16、20、20。 10 cm以上 20 cm未満の階級は何件ですか。",
+        "answer": "3",
+        "predictions": {},
+        "id": "G6HIST-6",
+        "target": "d6-histogram",
+        "role": "transfer",
+        "context": "別場面",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          3,
+          1
+        ]
+      },
+      {
+        "prompt": "花の茎の長さです。 記録：24、25、29、30、34、35。 25 cm以上 35 cm未満の階級は何件ですか。",
+        "answer": "4",
+        "predictions": {},
+        "id": "G6HIST-7",
+        "target": "d6-histogram",
+        "role": "delayed",
+        "context": "後日",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          4,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "code": "G6MIX",
+    "grade": 6,
+    "target": "f6-frac-dec-mix",
+    "topic": "tb-f6-frac-dec-mix",
+    "related": "f5-frac-number-rel",
+    "stage": "fraction-multiply/6",
+    "stagePolicy": "verified",
+    "title": "分数と小数をそろえてかける",
+    "claim": "分数と小数をそろえてかける",
+    "hypotheses": [
+      "小数点を取って整数としてかける",
+      "掛ける代わりに足す"
+    ],
+    "practice": "小数を10分のいくつに直したうえで、分数の積にする。",
+    "process": "式や図のどこを使ったかを指さし・説明で確認し、入力・読解・方略を区別する。",
+    "models": "小数点を取って整数としてかける／掛ける代わりに足す",
+    "interpretation": "数字や選択の回答は仮説を照合する手がかりです。実際の考え方は教師の観察で確かめます。",
+    "items": [
+      {
+        "prompt": "積や商を求める式です。 3/7 × 0.6 を計算します。答えは何ですか。",
+        "answer": "18/70",
+        "predictions": {
+          "H1": "18/7",
+          "H2": "72/70"
+        },
+        "id": "G6MIX-1",
+        "target": "f6-frac-dec-mix",
+        "role": "anchor",
+        "context": "代表",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          18,
+          70
+        ]
+      },
+      {
+        "prompt": "分数の計算カードです。 4/2 × 2.0 を計算します。答えは何ですか。",
+        "answer": "80/20",
+        "predictions": {
+          "H1": "80/2",
+          "H2": "80/20"
+        },
+        "id": "G6MIX-2",
+        "target": "f6-frac-dec-mix",
+        "role": "probe",
+        "context": "対照1",
+        "scope": "focus",
+        "load": "reduced",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          80,
+          20
+        ]
+      },
+      {
+        "prompt": "別の計算カードです。 2/9 × 0.0 を計算します。答えは何ですか。",
+        "answer": "0/90",
+        "predictions": {
+          "H1": "0/9",
+          "H2": "20/90"
+        },
+        "id": "G6MIX-3",
+        "target": "f6-frac-dec-mix",
+        "role": "probe",
+        "context": "対照2",
+        "scope": "focus",
+        "load": "reduced",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          0,
+          90
+        ]
+      },
+      {
+        "prompt": "数を替えて確かめます。 7/12 × 0.4 を計算します。答えは何ですか。",
+        "answer": "28/120",
+        "predictions": {
+          "H1": "28/12",
+          "H2": "118/120"
+        },
+        "id": "G6MIX-4",
+        "target": "f6-frac-dec-mix",
+        "role": "replicate",
+        "context": "再確認",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          28,
+          120
+        ]
+      },
+      {
+        "prompt": "自分で計算します。 4/15 × 0.9 を計算します。答えは何ですか。",
+        "answer": "36/150",
+        "predictions": {},
+        "id": "G6MIX-5",
+        "target": "f6-frac-dec-mix",
+        "role": "independent",
+        "context": "支援後",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          36,
+          150
+        ]
+      },
+      {
+        "prompt": "ノートの式を計算します。 8/13 × 0.5 を計算します。答えは何ですか。",
+        "answer": "40/130",
+        "predictions": {},
+        "id": "G6MIX-6",
+        "target": "f6-frac-dec-mix",
+        "role": "transfer",
+        "context": "別場面",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          40,
+          130
+        ]
+      },
+      {
+        "prompt": "日をあけて確かめます。 5/14 × 1.2 を計算します。答えは何ですか。",
+        "answer": "60/140",
+        "predictions": {},
+        "id": "G6MIX-7",
+        "target": "f6-frac-dec-mix",
+        "role": "delayed",
+        "context": "後日",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          60,
+          140
+        ]
+      }
+    ]
+  },
+  {
+    "code": "G6FDIV",
+    "grade": 6,
+    "target": "f6-frac-div",
+    "topic": "s6-frac-div",
+    "related": "f6-frac-div-meaning",
+    "stage": "fraction-divide/4",
+    "stagePolicy": "verified",
+    "title": "割る分数だけを逆数にする",
+    "claim": "割る分数だけを逆数にする",
+    "hypotheses": [
+      "分数をそのままかける",
+      "割られる分数を逆数にする"
+    ],
+    "practice": "割る数を囲み、その数だけ逆数にして積に直す。",
+    "process": "式や図のどこを使ったかを指さし・説明で確認し、入力・読解・方略を区別する。",
+    "models": "分数をそのままかける／割られる分数を逆数にする",
+    "interpretation": "数字や選択の回答は仮説を照合する手がかりです。実際の考え方は教師の観察で確かめます。",
+    "items": [
+      {
+        "prompt": "積や商を求める式です。 4/9 ÷ 2/3 を計算します。答えは何ですか。",
+        "answer": "12/18",
+        "predictions": {
+          "H1": "8/27",
+          "H2": "27/8"
+        },
+        "id": "G6FDIV-1",
+        "target": "f6-frac-div",
+        "role": "anchor",
+        "context": "代表",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          12,
+          18
+        ]
+      },
+      {
+        "prompt": "分数の計算カードです。 8/5 ÷ 3/3 を計算します。答えは何ですか。",
+        "answer": "24/15",
+        "predictions": {
+          "H1": "24/15",
+          "H2": "15/24"
+        },
+        "id": "G6FDIV-2",
+        "target": "f6-frac-div",
+        "role": "probe",
+        "context": "対照1",
+        "scope": "focus",
+        "load": "reduced",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          24,
+          15
+        ]
+      },
+      {
+        "prompt": "別の計算カードです。 4/4 ÷ 5/7 を計算します。答えは何ですか。",
+        "answer": "28/20",
+        "predictions": {
+          "H1": "20/28",
+          "H2": "28/20"
+        },
+        "id": "G6FDIV-3",
+        "target": "f6-frac-div",
+        "role": "probe",
+        "context": "対照2",
+        "scope": "focus",
+        "load": "reduced",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          28,
+          20
+        ]
+      },
+      {
+        "prompt": "数を替えて確かめます。 7/12 ÷ 3/8 を計算します。答えは何ですか。",
+        "answer": "56/36",
+        "predictions": {
+          "H1": "21/96",
+          "H2": "96/21"
+        },
+        "id": "G6FDIV-4",
+        "target": "f6-frac-div",
+        "role": "replicate",
+        "context": "再確認",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          56,
+          36
+        ]
+      },
+      {
+        "prompt": "自分で計算します。 8/11 ÷ 5/9 を計算します。答えは何ですか。",
+        "answer": "72/55",
+        "predictions": {},
+        "id": "G6FDIV-5",
+        "target": "f6-frac-div",
+        "role": "independent",
+        "context": "支援後",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          72,
+          55
+        ]
+      },
+      {
+        "prompt": "ノートの式を計算します。 9/7 ÷ 3/5 を計算します。答えは何ですか。",
+        "answer": "45/21",
+        "predictions": {},
+        "id": "G6FDIV-6",
+        "target": "f6-frac-div",
+        "role": "transfer",
+        "context": "別場面",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          45,
+          21
+        ]
+      },
+      {
+        "prompt": "日をあけて確かめます。 5/18 ÷ 2/9 を計算します。答えは何ですか。",
+        "answer": "45/36",
+        "predictions": {},
+        "id": "G6FDIV-7",
+        "target": "f6-frac-div",
+        "role": "delayed",
+        "context": "後日",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          45,
+          36
+        ]
+      }
+    ]
+  },
+  {
+    "code": "G6FDIVINT",
+    "grade": 6,
+    "target": "f6-frac-div-int",
+    "topic": "tb-f6-frac-div-int",
+    "related": "f4-fraction-types",
+    "stage": "fraction-divide/2",
+    "stagePolicy": "verified",
+    "title": "分数を整数で等分する",
+    "claim": "分数を整数で等分する",
+    "hypotheses": [
+      "整数をかける",
+      "整数までで答えを切り捨てる"
+    ],
+    "practice": "全体の帯を分母で分けたあと、指定された組数に等分する。",
+    "process": "式や図のどこを使ったかを指さし・説明で確認し、入力・読解・方略を区別する。",
+    "models": "整数をかける／整数までで答えを切り捨てる",
+    "interpretation": "数字や選択の回答は仮説を照合する手がかりです。実際の考え方は教師の観察で確かめます。",
+    "items": [
+      {
+        "prompt": "積や商を求める式です。 5/7 ÷ 3 を計算します。答えは何ですか。",
+        "answer": "5/21",
+        "predictions": {
+          "H1": "15/7",
+          "H2": "0"
+        },
+        "id": "G6FDIVINT-1",
+        "target": "f6-frac-div-int",
+        "role": "anchor",
+        "context": "代表",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          5,
+          21
+        ]
+      },
+      {
+        "prompt": "分数の計算カードです。 7/4 ÷ 1 を計算します。答えは何ですか。",
+        "answer": "7/4",
+        "predictions": {
+          "H1": "7/4",
+          "H2": "1"
+        },
+        "id": "G6FDIVINT-2",
+        "target": "f6-frac-div-int",
+        "role": "probe",
+        "context": "対照1",
+        "scope": "focus",
+        "load": "reduced",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          7,
+          4
+        ]
+      },
+      {
+        "prompt": "別の計算カードです。 12/2 ÷ 3 を計算します。答えは何ですか。",
+        "answer": "12/6",
+        "predictions": {
+          "H1": "36/2",
+          "H2": "2"
+        },
+        "id": "G6FDIVINT-3",
+        "target": "f6-frac-div-int",
+        "role": "probe",
+        "context": "対照2",
+        "scope": "focus",
+        "load": "reduced",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          12,
+          6
+        ]
+      },
+      {
+        "prompt": "数を替えて確かめます。 7/10 ÷ 4 を計算します。答えは何ですか。",
+        "answer": "7/40",
+        "predictions": {
+          "H1": "28/10",
+          "H2": "0"
+        },
+        "id": "G6FDIVINT-4",
+        "target": "f6-frac-div-int",
+        "role": "replicate",
+        "context": "再確認",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          7,
+          40
+        ]
+      },
+      {
+        "prompt": "自分で計算します。 9/2 ÷ 6 を計算します。答えは何ですか。",
+        "answer": "9/12",
+        "predictions": {},
+        "id": "G6FDIVINT-5",
+        "target": "f6-frac-div-int",
+        "role": "independent",
+        "context": "支援後",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          9,
+          12
+        ]
+      },
+      {
+        "prompt": "ノートの式を計算します。 11/8 ÷ 2 を計算します。答えは何ですか。",
+        "answer": "11/16",
+        "predictions": {},
+        "id": "G6FDIVINT-6",
+        "target": "f6-frac-div-int",
+        "role": "transfer",
+        "context": "別場面",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          11,
+          16
+        ]
+      },
+      {
+        "prompt": "日をあけて確かめます。 13/9 ÷ 5 を計算します。答えは何ですか。",
+        "answer": "13/45",
+        "predictions": {},
+        "id": "G6FDIVINT-7",
+        "target": "f6-frac-div-int",
+        "role": "delayed",
+        "context": "後日",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          13,
+          45
+        ]
+      }
+    ]
+  },
+  {
+    "code": "G6FMULINT",
+    "grade": 6,
+    "target": "f6-frac-mul-int",
+    "topic": "tb-f6-frac-mul-int",
+    "related": "f4-fraction-types",
+    "stage": "fraction-multiply/3",
+    "stagePolicy": "verified",
+    "title": "分数を整数倍する",
+    "claim": "分数を整数倍する",
+    "hypotheses": [
+      "分数と整数を足す",
+      "分母にも同じ数をかけて元の大きさを保つ"
+    ],
+    "practice": "同じ大きさの分数を指定回数だけ並べる。",
+    "process": "式や図のどこを使ったかを指さし・説明で確認し、入力・読解・方略を区別する。",
+    "models": "分数と整数を足す／分母にも同じ数をかけて元の大きさを保つ",
+    "interpretation": "数字や選択の回答は仮説を照合する手がかりです。実際の考え方は教師の観察で確かめます。",
+    "items": [
+      {
+        "prompt": "積や商を求める式です。 5/14 × 3 を計算します。答えは何ですか。",
+        "answer": "15/14",
+        "predictions": {
+          "H1": "47/14",
+          "H2": "5/14"
+        },
+        "id": "G6FMULINT-1",
+        "target": "f6-frac-mul-int",
+        "role": "anchor",
+        "context": "代表",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          15,
+          14
+        ]
+      },
+      {
+        "prompt": "分数の計算カードです。 6/3 × 2 を計算します。答えは何ですか。",
+        "answer": "12/3",
+        "predictions": {
+          "H1": "12/3",
+          "H2": "6/3"
+        },
+        "id": "G6FMULINT-2",
+        "target": "f6-frac-mul-int",
+        "role": "probe",
+        "context": "対照1",
+        "scope": "focus",
+        "load": "reduced",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          12,
+          3
+        ]
+      },
+      {
+        "prompt": "別の計算カードです。 9/11 × 1 を計算します。答えは何ですか。",
+        "answer": "9/11",
+        "predictions": {
+          "H1": "20/11",
+          "H2": "9/11"
+        },
+        "id": "G6FMULINT-3",
+        "target": "f6-frac-mul-int",
+        "role": "probe",
+        "context": "対照2",
+        "scope": "focus",
+        "load": "reduced",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          9,
+          11
+        ]
+      },
+      {
+        "prompt": "数を替えて確かめます。 11/12 × 5 を計算します。答えは何ですか。",
+        "answer": "55/12",
+        "predictions": {
+          "H1": "71/12",
+          "H2": "11/12"
+        },
+        "id": "G6FMULINT-4",
+        "target": "f6-frac-mul-int",
+        "role": "replicate",
+        "context": "再確認",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          55,
+          12
+        ]
+      },
+      {
+        "prompt": "自分で計算します。 4/13 × 8 を計算します。答えは何ですか。",
+        "answer": "32/13",
+        "predictions": {},
+        "id": "G6FMULINT-5",
+        "target": "f6-frac-mul-int",
+        "role": "independent",
+        "context": "支援後",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          32,
+          13
+        ]
+      },
+      {
+        "prompt": "ノートの式を計算します。 12/5 × 4 を計算します。答えは何ですか。",
+        "answer": "48/5",
+        "predictions": {},
+        "id": "G6FMULINT-6",
+        "target": "f6-frac-mul-int",
+        "role": "transfer",
+        "context": "別場面",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          48,
+          5
+        ]
+      },
+      {
+        "prompt": "日をあけて確かめます。 7/20 × 6 を計算します。答えは何ですか。",
+        "answer": "42/20",
+        "predictions": {},
+        "id": "G6FMULINT-7",
+        "target": "f6-frac-mul-int",
+        "role": "delayed",
+        "context": "後日",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          42,
+          20
+        ]
+      }
+    ]
+  },
+  {
+    "code": "G6SURVEY",
+    "grade": 6,
+    "target": "g6-scale-survey",
+    "topic": "s6-scale",
+    "related": "g6-scale-correspondence",
+    "stage": "scale-drawings/7",
+    "stagePolicy": "verified",
+    "title": "縮尺から実際の長さを出す",
+    "claim": "縮尺から実際の長さを出す",
+    "hypotheses": [
+      "指定単位への変換を忘れる",
+      "図の数字をそのまま答える"
+    ],
+    "practice": "図の長さに縮尺の分母をかけ、指定された長さの単位に直す。",
+    "process": "式や図のどこを使ったかを指さし・説明で確認し、入力・読解・方略を区別する。",
+    "models": "指定単位への変換を忘れる／図の数字をそのまま答える",
+    "interpretation": "数字や選択の回答は仮説を照合する手がかりです。実際の考え方は教師の観察で確かめます。",
+    "items": [
+      {
+        "prompt": "観察路の地図です。 縮尺 1：250 の図で 8 cm です。実際の長さは何 m ですか。",
+        "answer": "2000/100",
+        "predictions": {
+          "H1": "2000",
+          "H2": "8"
+        },
+        "id": "G6SURVEY-1",
+        "target": "g6-scale-survey",
+        "role": "anchor",
+        "context": "代表",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          2000,
+          100
+        ]
+      },
+      {
+        "prompt": "小さな模型の図です。 縮尺 1：80 の図で 3 cm です。実際の長さは何 cm ですか。",
+        "answer": "240/1",
+        "predictions": {
+          "H1": "240",
+          "H2": "3"
+        },
+        "id": "G6SURVEY-2",
+        "target": "g6-scale-survey",
+        "role": "probe",
+        "context": "対照1",
+        "scope": "focus",
+        "load": "reduced",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          240,
+          1
+        ]
+      },
+      {
+        "prompt": "会場への道の図です。 縮尺 1：100 の図で 9 cm です。実際の長さは何 m ですか。",
+        "answer": "900/100",
+        "predictions": {
+          "H1": "900",
+          "H2": "9"
+        },
+        "id": "G6SURVEY-3",
+        "target": "g6-scale-survey",
+        "role": "probe",
+        "context": "対照2",
+        "scope": "focus",
+        "load": "reduced",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          900,
+          100
+        ]
+      },
+      {
+        "prompt": "植栽場所の図です。 縮尺 1：700 の図で 5 cm です。実際の長さは何 m ですか。",
+        "answer": "3500/100",
+        "predictions": {
+          "H1": "3500",
+          "H2": "5"
+        },
+        "id": "G6SURVEY-4",
+        "target": "g6-scale-survey",
+        "role": "replicate",
+        "context": "再確認",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          3500,
+          100
+        ]
+      },
+      {
+        "prompt": "歩道の工事図です。 縮尺 1：450 の図で 12 cm です。実際の長さは何 m ですか。",
+        "answer": "5400/100",
+        "predictions": {},
+        "id": "G6SURVEY-5",
+        "target": "g6-scale-survey",
+        "role": "independent",
+        "context": "支援後",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          5400,
+          100
+        ]
+      },
+      {
+        "prompt": "模型の配置図です。 縮尺 1：125 の図で 7 cm です。実際の長さは何 cm ですか。",
+        "answer": "875/1",
+        "predictions": {},
+        "id": "G6SURVEY-6",
+        "target": "g6-scale-survey",
+        "role": "transfer",
+        "context": "別場面",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          875,
+          1
+        ]
+      },
+      {
+        "prompt": "広場の設計図です。 縮尺 1：400 の図で 11 cm です。実際の長さは何 m ですか。",
+        "answer": "4400/100",
+        "predictions": {},
+        "id": "G6SURVEY-7",
+        "target": "g6-scale-survey",
+        "role": "delayed",
+        "context": "後日",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          4400,
+          100
+        ]
+      }
+    ]
+  },
+  {
+    "code": "G6AXIS",
+    "grade": 6,
+    "target": "g6-symmetry-properties",
+    "topic": "tb-g6-symmetry-properties",
+    "related": "g6-symmetry",
+    "stage": "shape-symmetry/2",
+    "stagePolicy": "verified",
+    "title": "対称軸と対応点の距離",
+    "claim": "対称軸と対応点の距離",
+    "hypotheses": [
+      "点の横の座標を答える",
+      "いつも対応する二点の間を答える"
+    ],
+    "practice": "どこからどこまでの長さかを先に印し、軸からの距離と二点の間を比べる。",
+    "process": "式や図のどこを使ったかを指さし・説明で確認し、入力・読解・方略を区別する。",
+    "models": "点の横の座標を答える／いつも対応する二点の間を答える",
+    "interpretation": "数字や選択の回答は仮説を照合する手がかりです。実際の考え方は教師の観察で確かめます。",
+    "items": [
+      {
+        "prompt": "紙を折る目印です。 縦の対称軸は x＝4。右の点Pの横の座標は 9 cm です。Pから対称軸までの長さは何 cm ですか。",
+        "answer": "5",
+        "predictions": {
+          "H1": "9",
+          "H2": "10"
+        },
+        "id": "G6AXIS-1",
+        "target": "g6-symmetry-properties",
+        "role": "anchor",
+        "context": "代表",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          5,
+          1
+        ]
+      },
+      {
+        "prompt": "縦の折り線を原点にした配置です。 縦の対称軸は x＝0。右の点Pの横の座標は 6 cm です。Pから対称軸までの長さは何 cm ですか。",
+        "answer": "6",
+        "predictions": {
+          "H1": "6",
+          "H2": "12"
+        },
+        "id": "G6AXIS-2",
+        "target": "g6-symmetry-properties",
+        "role": "probe",
+        "context": "対照1",
+        "scope": "focus",
+        "load": "reduced",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          6,
+          1
+        ]
+      },
+      {
+        "prompt": "印を対にした方眼です。 縦の対称軸は x＝3。右の点Pの横の座標は 10 cm です。Pと対応する点P′の間の長さは何 cm ですか。",
+        "answer": "14",
+        "predictions": {
+          "H1": "10",
+          "H2": "14"
+        },
+        "id": "G6AXIS-3",
+        "target": "g6-symmetry-properties",
+        "role": "probe",
+        "context": "対照2",
+        "scope": "focus",
+        "load": "reduced",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          14,
+          1
+        ]
+      },
+      {
+        "prompt": "模様の左右を比べます。 縦の対称軸は x＝2。右の点Pの横の座標は 8 cm です。Pから対称軸までの長さは何 cm ですか。",
+        "answer": "6",
+        "predictions": {
+          "H1": "8",
+          "H2": "12"
+        },
+        "id": "G6AXIS-4",
+        "target": "g6-symmetry-properties",
+        "role": "replicate",
+        "context": "再確認",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          6,
+          1
+        ]
+      },
+      {
+        "prompt": "板に点を打ちます。 縦の対称軸は x＝5。右の点Pの横の座標は 12 cm です。Pから対称軸までの長さは何 cm ですか。",
+        "answer": "7",
+        "predictions": {},
+        "id": "G6AXIS-5",
+        "target": "g6-symmetry-properties",
+        "role": "independent",
+        "context": "支援後",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          7,
+          1
+        ]
+      },
+      {
+        "prompt": "鏡に映した位置です。 縦の対称軸は x＝6。右の点Pの横の座標は 14 cm です。Pと対応する点P′の間の長さは何 cm ですか。",
+        "answer": "16",
+        "predictions": {},
+        "id": "G6AXIS-6",
+        "target": "g6-symmetry-properties",
+        "role": "transfer",
+        "context": "別場面",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          16,
+          1
+        ]
+      },
+      {
+        "prompt": "図案の左右の印です。 縦の対称軸は x＝1。右の点Pの横の座標は 11 cm です。Pから対称軸までの長さは何 cm ですか。",
+        "answer": "10",
+        "predictions": {},
+        "id": "G6AXIS-7",
+        "target": "g6-symmetry-properties",
+        "role": "delayed",
+        "context": "後日",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          10,
+          1
+        ]
+      }
+    ]
+  }
+]

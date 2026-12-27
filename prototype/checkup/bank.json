@@ -1,0 +1,1338 @@
+{
+  "version": "diagnostic-lab/0.1",
+  "source": "4.4-final",
+  "calibration": "unvalidated",
+  "comparison": "exploratory",
+  "mastery_export": false,
+  "cause_support": "not_established",
+  "families": [
+    {
+      "code": "T",
+      "grade": 1,
+      "title": "十のまとまり",
+      "topic": "s1-tens",
+      "target": "n1-tens-unit",
+      "claim": "束とばらから総数を出せるか",
+      "required": [
+        "束の個数",
+        "ばらの個数"
+      ],
+      "strategies": [
+        "10ずつ数えて足す",
+        "十の位と一の位に置く"
+      ],
+      "hypotheses": [
+        "束を1個として加算",
+        "十と一を逆に連結"
+      ],
+      "noise": [
+        "束の数え方",
+        "数字の順序"
+      ],
+      "process": "束を丸で囲み、同じ総数を別の並べ方にする",
+      "related": "n1-count",
+      "practice": "束を一つずつ開いて数え直す。最後に10本の束に戻す",
+      "interpretation": "7ならT3へ。52なら数詞では順序を保てる。25なら逆順の見直し。T2の2だけでは両者が衝突。T4で再現しなければ保留。数詞の読みの影響は別に聞く。",
+      "items": [
+        {
+          "id": "T1",
+          "role": "anchor",
+          "target": "n1-tens-unit",
+          "scope": "focus",
+          "context": "束＋ばら",
+          "prompt": "10ぽんの たばが 3つ、ばらが 4ほん。ぜんぶで なんぼん？",
+          "oracle": "tens",
+          "args": [
+            3,
+            4
+          ],
+          "answer": "34",
+          "format": "integer",
+          "load": "core",
+          "predictions": {
+            "H1": "7",
+            "H2": "43"
+          }
+        },
+        {
+          "id": "T2",
+          "role": "probe",
+          "target": "n1-tens-unit",
+          "scope": "focus",
+          "context": "ばらなし",
+          "prompt": "10ぽんの たばが 2つ。ばらは 0ほん。ぜんぶで なんぼん？",
+          "oracle": "tens",
+          "args": [
+            2,
+            0
+          ],
+          "answer": "20",
+          "format": "integer",
+          "load": "reduced",
+          "predictions": {
+            "H1": "2",
+            "H2": "2"
+          }
+        },
+        {
+          "id": "T3",
+          "role": "probe",
+          "target": "n1-tens-unit",
+          "scope": "focus",
+          "context": "数詞",
+          "prompt": "ごじゅう と に。すうじで かくと いくつ？",
+          "oracle": "tens",
+          "args": [
+            5,
+            2
+          ],
+          "answer": "52",
+          "format": "integer",
+          "load": "core",
+          "predictions": {
+            "H1": "52",
+            "H2": "25"
+          }
+        },
+        {
+          "id": "T4",
+          "role": "replicate",
+          "target": "n1-tens-unit",
+          "scope": "focus",
+          "context": "束＋ばら",
+          "prompt": "10まいの たばが 4つ、ばらが 1まい。ぜんぶで なんまい？",
+          "oracle": "tens",
+          "args": [
+            4,
+            1
+          ],
+          "answer": "41",
+          "format": "integer",
+          "load": "core",
+          "predictions": {
+            "H1": "5",
+            "H2": "14"
+          }
+        },
+        {
+          "id": "T5",
+          "role": "independent",
+          "target": "n1-tens-unit",
+          "scope": "focus",
+          "context": "束＋ばら",
+          "prompt": "10ほんの たばが 2つ、ばらが 7ほん。ぜんぶで なんぼん？",
+          "oracle": "tens",
+          "args": [
+            2,
+            7
+          ],
+          "answer": "27",
+          "format": "integer",
+          "load": "core",
+          "predictions": {}
+        },
+        {
+          "id": "T6",
+          "role": "transfer",
+          "target": "n1-tens-unit",
+          "scope": "focus",
+          "context": "袋",
+          "prompt": "シールが 10まいずつ 6ふくろ。あと 3まい。ぜんぶで なんまい？",
+          "oracle": "tens",
+          "args": [
+            6,
+            3
+          ],
+          "answer": "63",
+          "format": "integer",
+          "load": "contextual",
+          "predictions": {}
+        },
+        {
+          "id": "T7",
+          "role": "delayed",
+          "target": "n1-tens-unit",
+          "scope": "focus",
+          "context": "箱",
+          "prompt": "10こずつ 4はこ と、のこり 8こ。あわせて なんこ？",
+          "oracle": "tens",
+          "args": [
+            4,
+            8
+          ],
+          "answer": "48",
+          "format": "integer",
+          "load": "contextual",
+          "predictions": {}
+        }
+      ]
+    },
+    {
+      "code": "B",
+      "grade": 2,
+      "title": "繰り下がるひき算",
+      "topic": "s2-sub-column",
+      "target": "o2-addsub-column",
+      "claim": "一の位で交換が必要な差を出せるか。筆算の手順自体は未確認",
+      "required": [
+        "十進位取り",
+        "差の意味"
+      ],
+      "strategies": [
+        "十の束をほどく",
+        "補って差を数える"
+      ],
+      "hypotheses": [
+        "各位で大きい方から小さい方を引く",
+        "一に10を足して十を減らさない"
+      ],
+      "noise": [
+        "数字の上下",
+        "語の読み落とし"
+      ],
+      "process": "十の束をほどいた直後に残る束の個数を記録",
+      "related": "n1-tens-unit",
+      "practice": "十の束を一つほどき、残った十と一を並べ直す",
+      "interpretation": "36ならB3の24、34なら26を予測。B2が44でも両規則が通る。B2も崩れるなら交換だけに絞らず位合わせと一桁の差を別々に。暗算正答を筆算の証拠にしない。",
+      "items": [
+        {
+          "id": "B1",
+          "role": "anchor",
+          "target": "o2-addsub-column",
+          "scope": "focus",
+          "context": "横式",
+          "prompt": "52 − 28 は？",
+          "oracle": "sub",
+          "args": [
+            52,
+            28
+          ],
+          "answer": "24",
+          "format": "integer",
+          "load": "core",
+          "predictions": {
+            "H1": "36",
+            "H2": "34"
+          }
+        },
+        {
+          "id": "B2",
+          "role": "probe",
+          "target": "o2-addsub-column",
+          "scope": "focus",
+          "context": "交換不要",
+          "prompt": "76 − 32 は？",
+          "oracle": "sub",
+          "args": [
+            76,
+            32
+          ],
+          "answer": "44",
+          "format": "integer",
+          "load": "reduced",
+          "predictions": {
+            "H1": "44",
+            "H2": "44"
+          }
+        },
+        {
+          "id": "B3",
+          "role": "probe",
+          "target": "o2-addsub-column",
+          "scope": "focus",
+          "context": "横式",
+          "prompt": "63 − 47 は？",
+          "oracle": "sub",
+          "args": [
+            63,
+            47
+          ],
+          "answer": "16",
+          "format": "integer",
+          "load": "core",
+          "predictions": {
+            "H1": "24",
+            "H2": "26"
+          }
+        },
+        {
+          "id": "B4",
+          "role": "replicate",
+          "target": "o2-addsub-column",
+          "scope": "focus",
+          "context": "横式",
+          "prompt": "81 − 35 は？",
+          "oracle": "sub",
+          "args": [
+            81,
+            35
+          ],
+          "answer": "46",
+          "format": "integer",
+          "load": "core",
+          "predictions": {
+            "H1": "54",
+            "H2": "56"
+          }
+        },
+        {
+          "id": "B5",
+          "role": "independent",
+          "target": "o2-addsub-column",
+          "scope": "focus",
+          "context": "横式",
+          "prompt": "74 − 38 は？",
+          "oracle": "sub",
+          "args": [
+            74,
+            38
+          ],
+          "answer": "36",
+          "format": "integer",
+          "load": "core",
+          "predictions": {}
+        },
+        {
+          "id": "B6",
+          "role": "transfer",
+          "target": "o2-addsub-column",
+          "scope": "focus",
+          "context": "残り",
+          "prompt": "53まい あります。29まい つかうと、のこりは なんまい？",
+          "oracle": "sub",
+          "args": [
+            53,
+            29
+          ],
+          "answer": "24",
+          "format": "integer",
+          "load": "contextual",
+          "predictions": {}
+        },
+        {
+          "id": "B7",
+          "role": "delayed",
+          "target": "o2-addsub-column",
+          "scope": "focus",
+          "context": "残り",
+          "prompt": "62こから 17こ とりました。のこりは なんこ？",
+          "oracle": "sub",
+          "args": [
+            62,
+            17
+          ],
+          "answer": "45",
+          "format": "integer",
+          "load": "contextual",
+          "predictions": {}
+        }
+      ]
+    },
+    {
+      "code": "L",
+      "grade": 3,
+      "title": "途中から測る長さ",
+      "topic": "tb-me3-length-measure",
+      "target": "me3-length-measure",
+      "claim": "始点が0でないとき両端の差を出せるか。実物の読みは未確認",
+      "required": [
+        "長さの単位",
+        "目盛りの位置"
+      ],
+      "strategies": [
+        "両端の差",
+        "区間を数える"
+      ],
+      "hypotheses": [
+        "終点を長さとする",
+        "両端を含め線の本数を数える"
+      ],
+      "noise": [
+        "始点の読み飛ばし",
+        "cmとmm"
+      ],
+      "process": "どの区間を1 cmとして数えたか印を付ける",
+      "related": "me2-length-unit",
+      "practice": "初めの1 cmだけを囲み、線と線の間を数える",
+      "interpretation": "11と9をL2で比較。原点からなら終点読みでも6、線の数なら7。L3は両者とも9で識別不能。L4で9なら固定規則を弱める。差の計算だけも別問で試す。",
+      "items": [
+        {
+          "id": "L1",
+          "role": "anchor",
+          "target": "me3-length-measure",
+          "scope": "focus",
+          "context": "両端",
+          "prompt": "テープの両端はものさしの3 cmと11 cm。長さは何cm？",
+          "oracle": "gap",
+          "args": [
+            3,
+            11
+          ],
+          "answer": "8",
+          "format": "integer",
+          "load": "core",
+          "predictions": {
+            "H1": "11",
+            "H2": "9"
+          }
+        },
+        {
+          "id": "L2",
+          "role": "probe",
+          "target": "me3-length-measure",
+          "scope": "focus",
+          "context": "原点",
+          "prompt": "ひもの両端は0 cmと6 cm。長さは何cm？",
+          "oracle": "gap",
+          "args": [
+            0,
+            6
+          ],
+          "answer": "6",
+          "format": "integer",
+          "load": "reduced",
+          "predictions": {
+            "H1": "6",
+            "H2": "7"
+          }
+        },
+        {
+          "id": "L3",
+          "role": "probe",
+          "target": "me3-length-measure",
+          "scope": "focus",
+          "context": "始点1",
+          "prompt": "紙の左はしは1 cm、右はしは9 cm。長さは何cm？",
+          "oracle": "gap",
+          "args": [
+            1,
+            9
+          ],
+          "answer": "8",
+          "format": "integer",
+          "load": "core",
+          "predictions": {
+            "H1": "9",
+            "H2": "9"
+          }
+        },
+        {
+          "id": "L4",
+          "role": "replicate",
+          "target": "me3-length-measure",
+          "scope": "focus",
+          "context": "両端",
+          "prompt": "線の両端は4 cmと13 cm。長さは何cm？",
+          "oracle": "gap",
+          "args": [
+            4,
+            13
+          ],
+          "answer": "9",
+          "format": "integer",
+          "load": "core",
+          "predictions": {
+            "H1": "13",
+            "H2": "10"
+          }
+        },
+        {
+          "id": "L5",
+          "role": "independent",
+          "target": "me3-length-measure",
+          "scope": "focus",
+          "context": "両端",
+          "prompt": "鉛筆の両端は2 cmと14 cm。長さは何cm？",
+          "oracle": "gap",
+          "args": [
+            2,
+            14
+          ],
+          "answer": "12",
+          "format": "integer",
+          "load": "core",
+          "predictions": {}
+        },
+        {
+          "id": "L6",
+          "role": "transfer",
+          "target": "me3-length-measure",
+          "scope": "focus",
+          "context": "塗った区間",
+          "prompt": "巻きじゃくの25 cmから40 cmまで色をぬった。何cm分？",
+          "oracle": "gap",
+          "args": [
+            25,
+            40
+          ],
+          "answer": "15",
+          "format": "integer",
+          "load": "contextual",
+          "predictions": {}
+        },
+        {
+          "id": "L7",
+          "role": "delayed",
+          "target": "me3-length-measure",
+          "scope": "focus",
+          "context": "両端",
+          "prompt": "板の左はしは7 cm、右はしは20 cm。板の長さは何cm？",
+          "oracle": "gap",
+          "args": [
+            7,
+            20
+          ],
+          "answer": "13",
+          "format": "integer",
+          "load": "contextual",
+          "predictions": {}
+        }
+      ]
+    },
+    {
+      "code": "A",
+      "grade": 4,
+      "title": "長方形の面積",
+      "topic": "s4-area",
+      "target": "me4-area-rect",
+      "claim": "同じ単位の辺から広さを出せるか。平方単位の説明は別",
+      "required": [
+        "縦横の対応",
+        "平方単位"
+      ],
+      "strategies": [
+        "一列分を反復加算",
+        "縦と横を乗算"
+      ],
+      "hypotheses": [
+        "周りの長さを出す",
+        "二辺の和を出す"
+      ],
+      "noise": [
+        "面積と周長の用語",
+        "単位の入力"
+      ],
+      "process": "1 cm²をどこに何枚置いたかを示す",
+      "related": "o2-kuku",
+      "practice": "内側の1列を正方形で埋め、周りをなぞる操作と比べる",
+      "interpretation": "22なら周長、11なら二辺の和が候補。A3の16と8を比べ、A2が不正解なら乗算も候補に残す。A6だけ成功なら敷きつめから寸法へ戻す。4×4では周長と面積の数値がともに16になる。",
+      "items": [
+        {
+          "id": "A1",
+          "role": "anchor",
+          "target": "me4-area-rect",
+          "scope": "focus",
+          "context": "寸法",
+          "prompt": "縦4 cm、横7 cmの長方形。面積は何cm²？",
+          "oracle": "area",
+          "args": [
+            4,
+            7
+          ],
+          "answer": "28",
+          "format": "integer",
+          "load": "core",
+          "predictions": {
+            "H1": "22",
+            "H2": "11"
+          }
+        },
+        {
+          "id": "A2",
+          "role": "probe",
+          "target": "o2-kuku",
+          "scope": "component",
+          "context": "積のみ",
+          "prompt": "3 × 8 は？",
+          "oracle": "mul",
+          "args": [
+            3,
+            8
+          ],
+          "answer": "24",
+          "format": "integer",
+          "load": "reduced",
+          "predictions": {
+            "H1": "24",
+            "H2": "24"
+          }
+        },
+        {
+          "id": "A3",
+          "role": "probe",
+          "target": "me4-area-rect",
+          "scope": "focus",
+          "context": "寸法",
+          "prompt": "縦3 cm、横5 cmの長方形。面積は何cm²？",
+          "oracle": "area",
+          "args": [
+            3,
+            5
+          ],
+          "answer": "15",
+          "format": "integer",
+          "load": "core",
+          "predictions": {
+            "H1": "16",
+            "H2": "8"
+          }
+        },
+        {
+          "id": "A4",
+          "role": "replicate",
+          "target": "me4-area-rect",
+          "scope": "focus",
+          "context": "寸法",
+          "prompt": "縦6 cm、横4 cmの長方形。面積は何cm²？",
+          "oracle": "area",
+          "args": [
+            6,
+            4
+          ],
+          "answer": "24",
+          "format": "integer",
+          "load": "core",
+          "predictions": {
+            "H1": "20",
+            "H2": "10"
+          }
+        },
+        {
+          "id": "A5",
+          "role": "independent",
+          "target": "me4-area-rect",
+          "scope": "focus",
+          "context": "寸法",
+          "prompt": "縦5 cm、横7 cmの長方形。面積は何cm²？",
+          "oracle": "area",
+          "args": [
+            5,
+            7
+          ],
+          "answer": "35",
+          "format": "integer",
+          "load": "core",
+          "predictions": {}
+        },
+        {
+          "id": "A6",
+          "role": "transfer",
+          "target": "me4-area-rect",
+          "scope": "focus",
+          "context": "敷きつめ",
+          "prompt": "長方形の床に1 m²の正方形タイルを横に9枚ずつ4列、すき間も重なりもなく敷きつめた。床は何m²？",
+          "oracle": "tile",
+          "args": [
+            9,
+            4
+          ],
+          "answer": "36",
+          "format": "integer",
+          "load": "contextual",
+          "predictions": {}
+        },
+        {
+          "id": "A7",
+          "role": "delayed",
+          "target": "me4-area-rect",
+          "scope": "focus",
+          "context": "花だん",
+          "prompt": "長方形の花だんは縦8 m、横6 m。広さは何m²？",
+          "oracle": "area",
+          "args": [
+            8,
+            6
+          ],
+          "answer": "48",
+          "format": "integer",
+          "load": "contextual",
+          "predictions": {}
+        }
+      ]
+    },
+    {
+      "code": "F",
+      "grade": 5,
+      "title": "異分母のたし算",
+      "topic": "c-add",
+      "target": "f5-frac-addsub-diffden",
+      "claim": "単位の違う分数を足せるか。約分は求めない",
+      "required": [
+        "分数の大きさ",
+        "加法の意味"
+      ],
+      "strategies": [
+        "同じ分母に直す",
+        "等分した図でまとめる"
+      ],
+      "hypotheses": [
+        "分子と分母をそれぞれ足す",
+        "分母を最小公倍数にして元の分子を足す"
+      ],
+      "noise": [
+        "分数欄の上下",
+        "同値表記"
+      ],
+      "process": "そろえた一片の大きさと個数を別々に示す",
+      "related": "f3-frac-addsub",
+      "practice": "同じ長さの帯を8等分し、1/2と1/4がそれぞれ何片か確かめる",
+      "interpretation": "2/5ならF2で3/14が再現するか。F2で3/7でも異分母限定の規則は残る。F3で2/6と2/4を比較し、F4で再現しなければ保留。通分後の分子更新だけを『2/3＝□/12』（8）で別途確認。4/10と2/5の値は同じだが書いた形は異なる。",
+      "items": [
+        {
+          "id": "F1",
+          "role": "anchor",
+          "target": "f5-frac-addsub-diffden",
+          "scope": "focus",
+          "context": "式",
+          "prompt": "1/2 ＋ 1/3 はいくつ？",
+          "oracle": "frac",
+          "args": [
+            1,
+            2,
+            1,
+            3
+          ],
+          "answer": "5/6",
+          "format": "fraction",
+          "load": "core",
+          "predictions": {
+            "H1": "2/5",
+            "H2": "2/6"
+          }
+        },
+        {
+          "id": "F2",
+          "role": "probe",
+          "target": "f3-frac-addsub",
+          "scope": "component",
+          "context": "同分母",
+          "prompt": "1/7 ＋ 2/7 はいくつ？",
+          "oracle": "frac",
+          "args": [
+            1,
+            7,
+            2,
+            7
+          ],
+          "answer": "3/7",
+          "format": "fraction",
+          "load": "reduced",
+          "predictions": {
+            "H1": "3/14",
+            "H2": "3/7"
+          }
+        },
+        {
+          "id": "F3",
+          "role": "probe",
+          "target": "f5-frac-addsub-diffden",
+          "scope": "focus",
+          "context": "倍数関係",
+          "prompt": "1/4 ＋ 1/2 はいくつ？",
+          "oracle": "frac",
+          "args": [
+            1,
+            4,
+            1,
+            2
+          ],
+          "answer": "3/4",
+          "format": "fraction",
+          "load": "core",
+          "predictions": {
+            "H1": "2/6",
+            "H2": "2/4"
+          }
+        },
+        {
+          "id": "F4",
+          "role": "replicate",
+          "target": "f5-frac-addsub-diffden",
+          "scope": "focus",
+          "context": "式",
+          "prompt": "1/3 ＋ 2/5 はいくつ？",
+          "oracle": "frac",
+          "args": [
+            1,
+            3,
+            2,
+            5
+          ],
+          "answer": "11/15",
+          "format": "fraction",
+          "load": "core",
+          "predictions": {
+            "H1": "3/8",
+            "H2": "3/15"
+          }
+        },
+        {
+          "id": "F5",
+          "role": "independent",
+          "target": "f5-frac-addsub-diffden",
+          "scope": "focus",
+          "context": "式",
+          "prompt": "1/4 ＋ 1/3 はいくつ？",
+          "oracle": "frac",
+          "args": [
+            1,
+            4,
+            1,
+            3
+          ],
+          "answer": "7/12",
+          "format": "fraction",
+          "load": "core",
+          "predictions": {}
+        },
+        {
+          "id": "F6",
+          "role": "transfer",
+          "target": "f5-frac-addsub-diffden",
+          "scope": "focus",
+          "context": "体積",
+          "prompt": "水を2/5 Lと1/4 L合わせると何L？",
+          "oracle": "frac",
+          "args": [
+            2,
+            5,
+            1,
+            4
+          ],
+          "answer": "13/20",
+          "format": "fraction",
+          "load": "contextual",
+          "predictions": {}
+        },
+        {
+          "id": "F7",
+          "role": "delayed",
+          "target": "f5-frac-addsub-diffden",
+          "scope": "focus",
+          "context": "距離",
+          "prompt": "午前に3/8 km、午後に1/6 km歩いた。全部で何km？",
+          "oracle": "frac",
+          "args": [
+            3,
+            8,
+            1,
+            6
+          ],
+          "answer": "13/24",
+          "format": "fraction",
+          "load": "contextual",
+          "predictions": {}
+        }
+      ]
+    },
+    {
+      "code": "R",
+      "grade": 5,
+      "title": "百分率",
+      "topic": "s5-percent",
+      "target": "r5-percent",
+      "claim": "全体と部分から百分率を出せるか",
+      "required": [
+        "基準量と比較量",
+        "比の表現"
+      ],
+      "strategies": [
+        "小数倍から百分率",
+        "100にそろえる"
+      ],
+      "hypotheses": [
+        "倍率をそのまま％欄へ",
+        "全体を部分で割り100倍"
+      ],
+      "noise": [
+        "％欄の見落とし",
+        "部分と残りの取り違え"
+      ],
+      "process": "100％に当たる量を先に指す",
+      "related": "r5-ratio-meaning",
+      "practice": "全体の帯に100％を付け、半分とその半分を対応させる",
+      "interpretation": "0.25ならR2が0.6か60か、400ならR3が4か0.25かを見る。両方通るなら文脈や欄の取り違えを残す。75なら残りの率の可能性もあり『40人中10人が出席。欠席は何人？』（30）で求める量を聞き直す。",
+      "items": [
+        {
+          "id": "R1",
+          "role": "anchor",
+          "target": "r5-percent",
+          "scope": "focus",
+          "context": "部分と全体",
+          "prompt": "80枚中20枚が青。青は全体の何％？",
+          "oracle": "pct",
+          "args": [
+            20,
+            80
+          ],
+          "answer": "25",
+          "format": "decimal",
+          "load": "core",
+          "predictions": {
+            "H1": "0.25",
+            "H2": "400"
+          }
+        },
+        {
+          "id": "R2",
+          "role": "probe",
+          "target": "r5-percent",
+          "scope": "component",
+          "context": "換算のみ",
+          "prompt": "0.6を百分率で表すと何％？",
+          "oracle": "conv",
+          "args": [
+            6,
+            10
+          ],
+          "answer": "60",
+          "format": "decimal",
+          "load": "reduced",
+          "predictions": {
+            "H1": "0.6",
+            "H2": "60"
+          }
+        },
+        {
+          "id": "R3",
+          "role": "probe",
+          "target": "r5-ratio-meaning",
+          "scope": "component",
+          "context": "倍率のみ",
+          "prompt": "30は120の何倍？",
+          "oracle": "ratio",
+          "args": [
+            30,
+            120
+          ],
+          "answer": "0.25",
+          "format": "decimal",
+          "load": "core",
+          "predictions": {
+            "H1": "0.25",
+            "H2": "4"
+          }
+        },
+        {
+          "id": "R4",
+          "role": "replicate",
+          "target": "r5-percent",
+          "scope": "focus",
+          "context": "部分と全体",
+          "prompt": "60人中12人が徒歩。徒歩は全体の何％？",
+          "oracle": "pct",
+          "args": [
+            12,
+            60
+          ],
+          "answer": "20",
+          "format": "decimal",
+          "load": "core",
+          "predictions": {
+            "H1": "0.2",
+            "H2": "500"
+          }
+        },
+        {
+          "id": "R5",
+          "role": "independent",
+          "target": "r5-percent",
+          "scope": "focus",
+          "context": "部分と全体",
+          "prompt": "90個中45個が白。白は全体の何％？",
+          "oracle": "pct",
+          "args": [
+            45,
+            90
+          ],
+          "answer": "50",
+          "format": "decimal",
+          "load": "core",
+          "predictions": {}
+        },
+        {
+          "id": "R6",
+          "role": "transfer",
+          "target": "r5-percent",
+          "scope": "focus",
+          "context": "定員",
+          "prompt": "定員150人の会場に60人がいる。定員の何％が埋まっている？",
+          "oracle": "pct",
+          "args": [
+            60,
+            150
+          ],
+          "answer": "40",
+          "format": "decimal",
+          "load": "contextual",
+          "predictions": {}
+        },
+        {
+          "id": "R7",
+          "role": "delayed",
+          "target": "r5-percent",
+          "scope": "focus",
+          "context": "進捗",
+          "prompt": "目標は200 km、進んだのは70 km。目標の何％進んだ？",
+          "oracle": "pct",
+          "args": [
+            70,
+            200
+          ],
+          "answer": "35",
+          "format": "decimal",
+          "load": "contextual",
+          "predictions": {}
+        }
+      ]
+    },
+    {
+      "code": "P",
+      "grade": 6,
+      "title": "比例の求値",
+      "topic": "s6-proportion",
+      "target": "r6-proportion",
+      "claim": "比例すると分かっているとき対応値を求められるか",
+      "required": [
+        "対応する二量",
+        "等しい倍率"
+      ],
+      "strategies": [
+        "1あたりを求める",
+        "入力の倍率を出力に使う"
+      ],
+      "hypotheses": [
+        "同じ差を加える",
+        "入力の倍率を逆に使う"
+      ],
+      "noise": [
+        "表の行列",
+        "比例の条件の見落とし"
+      ],
+      "process": "対応する二組を線で結び、倍率をかいた向きを記録",
+      "related": "r5-simple-prop",
+      "practice": "2列の対応表で、入力を2倍にした箇所と出力を比べる",
+      "interpretation": "16ならP3の25、6なら60が予測。P2正解でも比例は保留。別枠で『料金は基本料50円と1回20円の合計。回数と料金は比例する？』を確認。1回70円、2回90円で比例しない。比例を仮定する問題の合否と混ぜない。",
+      "items": [
+        {
+          "id": "P1",
+          "role": "anchor",
+          "target": "r6-proportion",
+          "scope": "focus",
+          "context": "増加",
+          "prompt": "yはxに比例。xが4のときyは12。xが8のときyは？",
+          "oracle": "prop",
+          "args": [
+            4,
+            12,
+            8
+          ],
+          "answer": "24",
+          "format": "integer",
+          "load": "core",
+          "predictions": {
+            "H1": "16",
+            "H2": "6"
+          }
+        },
+        {
+          "id": "P2",
+          "role": "probe",
+          "target": "o3-div-basic",
+          "scope": "component",
+          "context": "除法のみ",
+          "prompt": "18 ÷ 6 は？",
+          "oracle": "div",
+          "args": [
+            18,
+            6
+          ],
+          "answer": "3",
+          "format": "integer",
+          "load": "reduced",
+          "predictions": {
+            "H1": "3",
+            "H2": "3"
+          }
+        },
+        {
+          "id": "P3",
+          "role": "probe",
+          "target": "r6-proportion",
+          "scope": "focus",
+          "context": "減少",
+          "prompt": "yはxに比例。xが10のときyは30。xが5のときyは？",
+          "oracle": "prop",
+          "args": [
+            10,
+            30,
+            5
+          ],
+          "answer": "15",
+          "format": "integer",
+          "load": "core",
+          "predictions": {
+            "H1": "25",
+            "H2": "60"
+          }
+        },
+        {
+          "id": "P4",
+          "role": "replicate",
+          "target": "r6-proportion",
+          "scope": "focus",
+          "context": "増加",
+          "prompt": "yはxに比例。xが3のときyは18。xが9のときyは？",
+          "oracle": "prop",
+          "args": [
+            3,
+            18,
+            9
+          ],
+          "answer": "54",
+          "format": "integer",
+          "load": "core",
+          "predictions": {
+            "H1": "24",
+            "H2": "6"
+          }
+        },
+        {
+          "id": "P5",
+          "role": "independent",
+          "target": "r6-proportion",
+          "scope": "focus",
+          "context": "非整数倍",
+          "prompt": "yはxに比例。xが6のときyは24。xが9のときyは？",
+          "oracle": "prop",
+          "args": [
+            6,
+            24,
+            9
+          ],
+          "answer": "36",
+          "format": "integer",
+          "load": "core",
+          "predictions": {}
+        },
+        {
+          "id": "P6",
+          "role": "transfer",
+          "target": "r6-proportion",
+          "scope": "focus",
+          "context": "重さ",
+          "prompt": "重さが長さに比例する針金。5 mで35 gなら8 mで何g？",
+          "oracle": "prop",
+          "args": [
+            5,
+            35,
+            8
+          ],
+          "answer": "56",
+          "format": "integer",
+          "load": "contextual",
+          "predictions": {}
+        },
+        {
+          "id": "P7",
+          "role": "delayed",
+          "target": "r6-proportion",
+          "scope": "focus",
+          "context": "料金",
+          "prompt": "料金は使った量に比例する。4 Lで60円なら10 Lで何円？",
+          "oracle": "prop",
+          "args": [
+            4,
+            60,
+            10
+          ],
+          "answer": "150",
+          "format": "integer",
+          "load": "contextual",
+          "predictions": {}
+        }
+      ]
+    },
+    {
+      "code": "D",
+      "grade": 6,
+      "title": "中央値",
+      "topic": "tb-d6-median",
+      "target": "d6-median",
+      "claim": "並べ替えて中央を求められるか。外れ値の解釈は別",
+      "required": [
+        "大小の順序",
+        "中央の位置"
+      ],
+      "strategies": [
+        "順に並べる",
+        "両端を対で除く"
+      ],
+      "hypotheses": [
+        "平均値を出す",
+        "提示順の中央を取る"
+      ],
+      "noise": [
+        "列の改行",
+        "同じ値の脱落"
+      ],
+      "process": "並べた結果と中央に選んだ位置を記録",
+      "related": "d5-average",
+      "practice": "値を一つずつカードにし、両端から同数ずつ外す",
+      "interpretation": "8ならD2の6、9ならD3の1を確認。D3の5は平均でも出る。D2の4は並べ替えを省いても出る。D4の7なら固定的に平均・未整列で解く見方を弱める。D6のみ崩れたら偶数個の扱いに限定して戻す。",
+      "items": [
+        {
+          "id": "D1",
+          "role": "anchor",
+          "target": "d6-median",
+          "scope": "focus",
+          "context": "未整列",
+          "prompt": "2、4、9、6、19 の中央値は？",
+          "oracle": "med",
+          "args": [
+            2,
+            4,
+            9,
+            6,
+            19
+          ],
+          "answer": "6",
+          "format": "integer",
+          "load": "core",
+          "predictions": {
+            "H1": "8",
+            "H2": "9"
+          }
+        },
+        {
+          "id": "D2",
+          "role": "probe",
+          "target": "d6-median",
+          "scope": "focus",
+          "context": "整列済み",
+          "prompt": "1、3、4、5、17 の中央値は？",
+          "oracle": "med",
+          "args": [
+            1,
+            3,
+            4,
+            5,
+            17
+          ],
+          "answer": "4",
+          "format": "integer",
+          "load": "reduced",
+          "predictions": {
+            "H1": "6",
+            "H2": "4"
+          }
+        },
+        {
+          "id": "D3",
+          "role": "probe",
+          "target": "d6-median",
+          "scope": "focus",
+          "context": "平均と一致",
+          "prompt": "9、3、1、5、7 の中央値は？",
+          "oracle": "med",
+          "args": [
+            9,
+            3,
+            1,
+            5,
+            7
+          ],
+          "answer": "5",
+          "format": "integer",
+          "load": "core",
+          "predictions": {
+            "H1": "5",
+            "H2": "1"
+          }
+        },
+        {
+          "id": "D4",
+          "role": "replicate",
+          "target": "d6-median",
+          "scope": "focus",
+          "context": "未整列",
+          "prompt": "3、8、2、7、20 の中央値は？",
+          "oracle": "med",
+          "args": [
+            3,
+            8,
+            2,
+            7,
+            20
+          ],
+          "answer": "7",
+          "format": "integer",
+          "load": "core",
+          "predictions": {
+            "H1": "8",
+            "H2": "2"
+          }
+        },
+        {
+          "id": "D5",
+          "role": "independent",
+          "target": "d6-median",
+          "scope": "focus",
+          "context": "未整列",
+          "prompt": "4、20、3、8、10 の中央値は？",
+          "oracle": "med",
+          "args": [
+            4,
+            20,
+            3,
+            8,
+            10
+          ],
+          "answer": "8",
+          "format": "integer",
+          "load": "core",
+          "predictions": {}
+        },
+        {
+          "id": "D6",
+          "role": "transfer",
+          "target": "d6-median",
+          "scope": "focus",
+          "context": "偶数個",
+          "prompt": "4日間の来客は12、4、6、20人。中央値は何人？",
+          "oracle": "med",
+          "args": [
+            12,
+            4,
+            6,
+            20
+          ],
+          "answer": "9",
+          "format": "integer",
+          "load": "contextual",
+          "predictions": {}
+        },
+        {
+          "id": "D7",
+          "role": "delayed",
+          "target": "d6-median",
+          "scope": "focus",
+          "context": "重複あり",
+          "prompt": "5回の記録は4、7、12、4、18秒。中央値は何秒？",
+          "oracle": "med",
+          "args": [
+            4,
+            7,
+            12,
+            4,
+            18
+          ],
+          "answer": "7",
+          "format": "integer",
+          "load": "contextual",
+          "predictions": {}
+        }
+      ]
+    }
+  ]
+}

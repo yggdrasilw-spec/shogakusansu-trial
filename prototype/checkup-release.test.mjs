@@ -1,0 +1,94 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+import vm from 'node:vm';
+
+import {grade3BatchFiles,upperBatchFiles,withPrimaryComplete,withReleaseBank,registeredGrade3Step} from './checkup/batches.mjs';
+import {coverage} from './checkup-coverage.mjs';
+import * as engine from './checkup/engine.mjs';
+
+const read=file=>JSON.parse(fs.readFileSync(file,'utf8'));
+const readBank=file=>read(new URL('./checkup/'+file,import.meta.url));
+const original=readBank('bank.json');
+const grade3=grade3BatchFiles.map(readBank);
+const upper=upperBatchFiles.map(readBank);
+const baseline=withPrimaryComplete(original,grade3);
+const prior=withReleaseBank(original,grade3,upper.slice(0,2));
+const release=withReleaseBank(original,grade3,upper);
+const additions=release.families.slice(baseline.families.length);
+const publication=process.env.CHECKUP_PUBLICATION_ROOT||'docs';
+const pack=read(path.join(publication,'browser-pack.json'));
+const registry=vm.runInNewContext(fs.readFileSync(path.join(publication,'sansu-db-links.js'),'utf8')+'\nSansuDbLinks',{URL});
+const db=read(path.join(process.env.QA_DB_ROOT||'../shogakusansuDB','concept-map/index.json'));
+const roles=['anchor','probe','probe','replicate','independent','transfer','delayed'];
+
+test('all upper-grade batches extend the existing bank without ID collisions or coverage changes below grade 4',()=>{
+  const omitRoute=({stage,stagePolicy,...family})=>family;
+  assert.deepEqual(release.families.slice(0,118).map(omitRoute),baseline.families.map(omitRoute));
+  assert.deepEqual(release.families.slice(0,145),prior.families);
+  assert.deepEqual(upper.map(batch=>batch.length),[12,15,15,12,12,14,14,10,8,13,13]);
+  assert.equal(release.families.length,256);
+  assert.equal(release.families.flatMap(f=>f.items).length,1792);
+  assert.throws(()=>withReleaseBank(original,grade3,[...upper,upper[0]]));
+  const rows=coverage(release,db,pack,{all:true});
+  assert.equal(rows.length,260);
+  assert.equal(rows.filter(row=>row.evidence==='family-target').length,256);
+  const byGrade=grade=>rows.filter(row=>row.grade===grade&&row.evidence==='family-target').length;
+  assert.deepEqual([1,2,3,4,5,6].map(byGrade),[30,37,46,52,56,35]);
+  assert.ok(rows.filter(row=>row.grade!==null).every(row=>row.evidence==='family-target'));
+  assert.deepEqual(rows.filter(row=>row.evidence!=='family-target').map(row=>row.id).sort(),
+    ['n1-number-as-sumdiff','o1-add-meaning','o1-addsub-expression','o1-sub-meaning']);
+});
+
+test('all authored upper-grade items score exactly with the existing scorer and use valid trial topics and verified routes',()=>{
+  for(const f of additions){
+    assert.equal(pack.topics[f.topic]?.owner,f.target,f.code);
+    assert.equal(pack.topics[f.topic]?.grade,f.grade,f.code);
+    assert.equal(f.stagePolicy,'verified');
+    assert.deepEqual(f.items.map(q=>q.role),roles);
+    assert.equal(new Set(f.items.map(q=>q.prompt)).size,7);
+    const stage=registeredGrade3Step(f,registry);
+    if(stage)assert.equal(new URL(registry.appUrl(stage[0],f.topic)).searchParams.get('topic'),f.topic);
+    assert.equal(registeredGrade3Step(f,{steps:[['unconfirmed',null,f.topic]]}),undefined);
+    for(const q of f.items){
+      const [n,d]=engine.oracle(q);
+      assert.ok(engine.equalValue(n+'/'+d,q.answer),q.id);
+      if(q.choices)assert.equal(q.choices.filter(value=>engine.equalValue(value,q.answer)).length,1,q.id);
+    }
+  }
+  console.log('Upper-grade direct stages:', additions.filter(f=>registeredGrade3Step(f,registry)).length);
+});
+
+test('Published route metadata keeps existing items and retains the canonical fallback on missing routes',()=>{
+  for(const code of ['P','D','G4EQUIV','G4FRACFORM','G4B2DECOPS']){
+    const f=release.families.find(f=>f.code===code);
+    const authored=[...baseline.families,...upper.flat()].find(f=>f.code===code);
+    assert.deepEqual(f.items,authored.items);
+    assert.ok(f.stage);
+    assert.equal(f.stagePolicy,'verified');
+    assert.equal(registeredGrade3Step(f,{steps:[[f.stage,'Same stage, different topic','other']]}),undefined);
+  }
+  for(const code of ['G4B2TREND','G4B2REASON','G4B4EXPLAIN','G4B4MODEL','G4B4REFLECT','G4B4FORM','G4B4GENERAL','G4B4SYM']){
+    const pending=release.families.find(f=>f.code===code);
+    assert.ok(pack.topics[pending.topic],code);
+    assert.equal(registeredGrade3Step(pending,registry),undefined,code);
+  }
+  const fraction=release.families.find(f=>f.code==='G6FRULE');
+  assert.ok(pack.topics[fraction.topic]);
+  assert.equal(registeredGrade3Step(fraction,registry),undefined);
+});
+
+test('adding the batches preserves a saved pre-release question and the 12-item limit',()=>{
+  const start=(bank,state,action,args={})=>engine.transition(bank,state,action,{revision:state.revision,...args},1800000000000);
+  let active=start(prior,engine.create(),'start',{code:'G6RUNIT'});
+  const pending=engine.current(prior,active);
+  active=start(prior,active,'pause');
+  active=start(release,JSON.parse(JSON.stringify(active)),'resume');
+  assert.deepEqual(engine.current(release,active),pending);
+  let survey=start(release,engine.create(),'start',{grade:6});
+  for(let i=0;i<12;i++)survey=start(release,survey,'answer',{reason:'skip'});
+  assert.equal(survey.scanCount,12);
+  assert.equal(survey.step,'summary');
+  assert.ok(survey.queue.length>0);
+});

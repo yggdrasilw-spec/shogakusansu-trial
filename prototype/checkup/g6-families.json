@@ -1,0 +1,2436 @@
+[
+  {
+    "code": "G6RUNIT",
+    "grade": 6,
+    "target": "r6-ratio-meaning",
+    "topic": "tb-r6-ratio-meaning",
+    "related": "r5-ratio-meaning",
+    "stage": "ratio/3",
+    "stagePolicy": "verified",
+    "title": "単位をそろえて基準を1にする",
+    "claim": "単位をそろえて基準を1にする",
+    "hypotheses": [
+      "AとBを逆の順で割る",
+      "単位をそろえず表示された数だけを割る"
+    ],
+    "practice": "gとkgをそろえ、基準にする量を先に指してから、比べる量を基準の量で割る。",
+    "process": "どちらの量を1としたかと、単位をそろえた記録を聞き取る。",
+    "models": "AとBを逆の順で割る／単位をそろえず表示された数だけを割る",
+    "interpretation": "数字や選択の回答は誤答仮説を照合する手がかりです。操作・理由・読解は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G6RUNIT-1",
+        "role": "anchor",
+        "target": "r6-ratio-meaning",
+        "context": "代表",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "種の重さを比べます。 Aは 2 kg、Bは 5200 g です。Aを1とすると、Bの重さはAの何倍ですか。",
+        "answer": "13/5",
+        "format": "fraction",
+        "predictions": {
+          "H1": "5/13",
+          "H2": "2600"
+        },
+        "oracle": "ratio",
+        "args": [
+          13,
+          5
+        ]
+      },
+      {
+        "id": "G6RUNIT-2",
+        "role": "probe",
+        "target": "r6-ratio-meaning",
+        "context": "対照1",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "二つの工作箱です。 Aは 3 kg、Bは 3000 g です。Aを1とすると、Bの重さはAの何倍ですか。",
+        "answer": "1",
+        "format": "fraction",
+        "predictions": {
+          "H1": "1",
+          "H2": "1000"
+        },
+        "oracle": "ratio",
+        "args": [
+          1,
+          1
+        ]
+      },
+      {
+        "id": "G6RUNIT-3",
+        "role": "probe",
+        "target": "r6-ratio-meaning",
+        "context": "対照2",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "二種類のねん土です。 Aは 450 g、Bは 1200 g です。Aを1とすると、Bの重さはAの何倍ですか。",
+        "answer": "8/3",
+        "format": "fraction",
+        "predictions": {
+          "H1": "3/8",
+          "H2": "8/3"
+        },
+        "oracle": "ratio",
+        "args": [
+          8,
+          3
+        ]
+      },
+      {
+        "id": "G6RUNIT-4",
+        "role": "replicate",
+        "target": "r6-ratio-meaning",
+        "context": "再確認",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "資材を量りました。 Aは 1500 g、Bは 3 kg です。Aを1とすると、Bの重さはAの何倍ですか。",
+        "answer": "2",
+        "format": "fraction",
+        "predictions": {
+          "H1": "1/2",
+          "H2": "1/500"
+        },
+        "oracle": "ratio",
+        "args": [
+          2,
+          1
+        ]
+      },
+      {
+        "id": "G6RUNIT-5",
+        "role": "independent",
+        "target": "r6-ratio-meaning",
+        "context": "支援後の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "二つの補充袋です。 Aは 4 kg、Bは 7000 g です。Aを1とすると、Bの重さはAの何倍ですか。",
+        "answer": "7/4",
+        "format": "fraction",
+        "predictions": {},
+        "oracle": "ratio",
+        "args": [
+          7,
+          4
+        ]
+      },
+      {
+        "id": "G6RUNIT-6",
+        "role": "transfer",
+        "target": "r6-ratio-meaning",
+        "context": "別場面の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "収穫した芋の重さです。 Aは 6 kg、Bは 9 kg です。Aを1とすると、Bの重さはAの何倍ですか。",
+        "answer": "3/2",
+        "format": "fraction",
+        "predictions": {},
+        "oracle": "ratio",
+        "args": [
+          3,
+          2
+        ]
+      },
+      {
+        "id": "G6RUNIT-7",
+        "role": "delayed",
+        "target": "r6-ratio-meaning",
+        "context": "後日の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "運搬する容器です。 Aは 3200 g、Bは 2 kg です。Aを1とすると、Bの重さはAの何倍ですか。",
+        "answer": "5/8",
+        "format": "fraction",
+        "predictions": {},
+        "oracle": "ratio",
+        "args": [
+          5,
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "code": "G6SCALE",
+    "grade": 6,
+    "target": "g6-scale-shape",
+    "topic": "tb-g6-scale-shape",
+    "related": "g5-congruence",
+    "stage": "scale-drawings/5",
+    "stagePolicy": "verified",
+    "title": "図を変えたときの対応辺の長さ",
+    "claim": "図を変えたときの対応辺の長さ",
+    "hypotheses": [
+      "元の辺に倍率の数字を足す",
+      "長さにも倍率の2乗をかける"
+    ],
+    "practice": "元の辺と対応する辺を対に置き、長さに倍率を一度かける。",
+    "process": "同じ辺の両端をたどれるか、面積の倍率を混同していないかを観察する。",
+    "models": "元の辺に倍率の数字を足す／長さにも倍率の2乗をかける",
+    "interpretation": "数字や選択の回答は誤答仮説を照合する手がかりです。操作・理由・読解は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G6SCALE-1",
+        "role": "anchor",
+        "target": "g6-scale-shape",
+        "context": "代表",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "展示用の型紙です。 元の図で 7 cm の辺があります。すべての長さを 3 倍した図で、その辺に対応する辺は何 cm ですか。",
+        "answer": "21",
+        "format": "decimal",
+        "predictions": {
+          "H1": "10",
+          "H2": "63"
+        },
+        "oracle": "ratio",
+        "args": [
+          21,
+          1
+        ]
+      },
+      {
+        "id": "G6SCALE-2",
+        "role": "probe",
+        "target": "g6-scale-shape",
+        "context": "対照1",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "作図カードです。 元の図で 2 cm の辺があります。すべての長さを 2 倍した図で、その辺に対応する辺は何 cm ですか。",
+        "answer": "4",
+        "format": "decimal",
+        "predictions": {
+          "H1": "4",
+          "H2": "8"
+        },
+        "oracle": "ratio",
+        "args": [
+          4,
+          1
+        ]
+      },
+      {
+        "id": "G6SCALE-3",
+        "role": "probe",
+        "target": "g6-scale-shape",
+        "context": "対照2",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "同じ大きさに写した図です。 元の図で 9 cm の辺があります。すべての長さを 1 倍した図で、その辺に対応する辺は何 cm ですか。",
+        "answer": "9",
+        "format": "decimal",
+        "predictions": {
+          "H1": "10",
+          "H2": "9"
+        },
+        "oracle": "ratio",
+        "args": [
+          9,
+          1
+        ]
+      },
+      {
+        "id": "G6SCALE-4",
+        "role": "replicate",
+        "target": "g6-scale-shape",
+        "context": "再確認",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "木札の設計図です。 元の図で 12 cm の辺があります。すべての長さを 3/2 倍した図で、その辺に対応する辺は何 cm ですか。",
+        "answer": "18",
+        "format": "decimal",
+        "predictions": {
+          "H1": "13.5",
+          "H2": "27"
+        },
+        "oracle": "ratio",
+        "args": [
+          18,
+          1
+        ]
+      },
+      {
+        "id": "G6SCALE-5",
+        "role": "independent",
+        "target": "g6-scale-shape",
+        "context": "支援後の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "小さく写した版画の下絵です。 元の図で 18 cm の辺があります。すべての長さを 1/2 倍した図で、その辺に対応する辺は何 cm ですか。",
+        "answer": "9",
+        "format": "decimal",
+        "predictions": {},
+        "oracle": "ratio",
+        "args": [
+          9,
+          1
+        ]
+      },
+      {
+        "id": "G6SCALE-6",
+        "role": "transfer",
+        "target": "g6-scale-shape",
+        "context": "別場面の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "会場図を見やすく直します。 元の図で 16 cm の辺があります。すべての長さを 5/4 倍した図で、その辺に対応する辺は何 cm ですか。",
+        "answer": "20",
+        "format": "decimal",
+        "predictions": {},
+        "oracle": "ratio",
+        "args": [
+          20,
+          1
+        ]
+      },
+      {
+        "id": "G6SCALE-7",
+        "role": "delayed",
+        "target": "g6-scale-shape",
+        "context": "後日の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "看板の模型を拡げます。 元の図で 11 cm の辺があります。すべての長さを 4 倍した図で、その辺に対応する辺は何 cm ですか。",
+        "answer": "44",
+        "format": "decimal",
+        "predictions": {},
+        "oracle": "ratio",
+        "args": [
+          44,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "code": "G6RSHARE",
+    "grade": 6,
+    "target": "r6-ratio",
+    "topic": "tb-r6-ratio",
+    "related": "r6-ratio-equivalent",
+    "stage": "ratio/7",
+    "stagePolicy": "verified",
+    "title": "全部の量と片方の量を区別して配分する",
+    "claim": "全部の量と片方の量を区別して配分する",
+    "hypotheses": [
+      "提示された量に直接 A/B をかける",
+      "提示された数を合計と見てBの部分を答える"
+    ],
+    "practice": "等しい大きさの区画にAとBを分け、提示された数が全部かBだけか印を付ける。",
+    "process": "どの部分を1区画としたかと、AとBの選択を別に観察する。",
+    "models": "提示された量に直接 A/B をかける／提示された数を合計と見てBの部分を答える",
+    "interpretation": "数字や選択の回答は誤答仮説を照合する手がかりです。操作・理由・読解は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G6RSHARE-1",
+        "role": "anchor",
+        "target": "r6-ratio",
+        "context": "代表",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "展示の札を二組に配ります。 AとBに、A：B＝2：5 の比で分けます。全部で 70 個あります。 Aの分は何個ですか。",
+        "answer": "20",
+        "format": "integer",
+        "predictions": {
+          "H1": "28",
+          "H2": "50"
+        },
+        "oracle": "ratio",
+        "args": [
+          20,
+          1
+        ]
+      },
+      {
+        "id": "G6RSHARE-2",
+        "role": "probe",
+        "target": "r6-ratio",
+        "context": "対照1",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "二つのかごに木の実を入れます。 AとBに、A：B＝3：2 の比で分けます。Bの分は 20 個です。 Aの分は何個ですか。",
+        "answer": "30",
+        "format": "integer",
+        "predictions": {
+          "H1": "30",
+          "H2": "8"
+        },
+        "oracle": "ratio",
+        "args": [
+          30,
+          1
+        ]
+      },
+      {
+        "id": "G6RSHARE-3",
+        "role": "probe",
+        "target": "r6-ratio",
+        "context": "対照2",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "二班にカードを分けます。 AとBに、A：B＝4：4 の比で分けます。全部で 48 個あります。 Aの分は何個ですか。",
+        "answer": "24",
+        "format": "integer",
+        "predictions": {
+          "H1": "48",
+          "H2": "24"
+        },
+        "oracle": "ratio",
+        "args": [
+          24,
+          1
+        ]
+      },
+      {
+        "id": "G6RSHARE-4",
+        "role": "replicate",
+        "target": "r6-ratio",
+        "context": "再確認",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "見本を二会場に配ります。 AとBに、A：B＝3：7 の比で分けます。全部で 140 個あります。 Aの分は何個ですか。",
+        "answer": "42",
+        "format": "integer",
+        "predictions": {
+          "H1": "60",
+          "H2": "98"
+        },
+        "oracle": "ratio",
+        "args": [
+          42,
+          1
+        ]
+      },
+      {
+        "id": "G6RSHARE-5",
+        "role": "independent",
+        "target": "r6-ratio",
+        "context": "支援後の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "記念のしおりを二列に配ります。 AとBに、A：B＝5：4 の比で分けます。全部で 72 個あります。 Aの分は何個ですか。",
+        "answer": "40",
+        "format": "integer",
+        "predictions": {},
+        "oracle": "ratio",
+        "args": [
+          40,
+          1
+        ]
+      },
+      {
+        "id": "G6RSHARE-6",
+        "role": "transfer",
+        "target": "r6-ratio",
+        "context": "別場面の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "二つの収納箱に部品を入れます。 AとBに、A：B＝7：3 の比で分けます。Bの分は 27 個です。 Aの分は何個ですか。",
+        "answer": "63",
+        "format": "integer",
+        "predictions": {},
+        "oracle": "ratio",
+        "args": [
+          63,
+          1
+        ]
+      },
+      {
+        "id": "G6RSHARE-7",
+        "role": "delayed",
+        "target": "r6-ratio",
+        "context": "後日の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "二色の箱に種の袋を振り分けます。 AとBに、A：B＝5：6 の比で分けます。全部で 99 個あります。 Aの分は何個ですか。",
+        "answer": "45",
+        "format": "integer",
+        "predictions": {},
+        "oracle": "ratio",
+        "args": [
+          45,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "code": "G6PAIR",
+    "grade": 6,
+    "target": "d6-cases",
+    "topic": "tb-d6-cases",
+    "related": "d3-classify-table",
+    "stage": "counting-cases/4",
+    "stagePolicy": "verified",
+    "title": "2つを選ぶときに順と重複を区別する",
+    "claim": "2つを選ぶときに順と重複を区別する",
+    "hypotheses": [
+      "異なる二つの順をいつも別に数える",
+      "同じ種類を二度選べると扱う"
+    ],
+    "practice": "先に「順が意味を持つか」と「同じ種類を使えるか」を確認してから、最初の種類を固定して列挙する。",
+    "process": "順を入れ替えた組や同じ種類を二度使った組を指して、数える理由を聞く。",
+    "models": "異なる二つの順をいつも別に数える／同じ種類を二度選べると扱う",
+    "interpretation": "数字や選択の回答は誤答仮説を照合する手がかりです。操作・理由・読解は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G6PAIR-1",
+        "role": "anchor",
+        "target": "d6-cases",
+        "context": "代表",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "飾り模様を選びます。 5 種類あります。違う種類を二つ選びます。選ぶ順は区別しません。 選び方は何通りですか。",
+        "answer": "10",
+        "format": "integer",
+        "predictions": {
+          "H1": "20",
+          "H2": "15"
+        },
+        "oracle": "ratio",
+        "args": [
+          10,
+          1
+        ]
+      },
+      {
+        "id": "G6PAIR-2",
+        "role": "probe",
+        "target": "d6-cases",
+        "context": "対照1",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "作品の最初と最後に色札を置きます。 4 種類あります。前と後の二つの場所に置き、入れ替えた並びは別。同じ種類は一度だけ使えます。 選び方は何通りですか。",
+        "answer": "12",
+        "format": "integer",
+        "predictions": {
+          "H1": "12",
+          "H2": "16"
+        },
+        "oracle": "ratio",
+        "args": [
+          12,
+          1
+        ]
+      },
+      {
+        "id": "G6PAIR-3",
+        "role": "probe",
+        "target": "d6-cases",
+        "context": "対照2",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "お祝い用の紙を二枚選びます。 6 種類あります。二つ選びます。順は区別せず、同じ種類を二つ選んでもかまいません。 選び方は何通りですか。",
+        "answer": "21",
+        "format": "integer",
+        "predictions": {
+          "H1": "30",
+          "H2": "21"
+        },
+        "oracle": "ratio",
+        "args": [
+          21,
+          1
+        ]
+      },
+      {
+        "id": "G6PAIR-4",
+        "role": "replicate",
+        "target": "d6-cases",
+        "context": "再確認",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "見学する場所を選びます。 7 種類あります。違う種類を二つ選びます。選ぶ順は区別しません。 選び方は何通りですか。",
+        "answer": "21",
+        "format": "integer",
+        "predictions": {
+          "H1": "42",
+          "H2": "28"
+        },
+        "oracle": "ratio",
+        "args": [
+          21,
+          1
+        ]
+      },
+      {
+        "id": "G6PAIR-5",
+        "role": "independent",
+        "target": "d6-cases",
+        "context": "支援後の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "折り紙の色を選びます。 8 種類あります。違う種類を二つ選びます。選ぶ順は区別しません。 選び方は何通りですか。",
+        "answer": "28",
+        "format": "integer",
+        "predictions": {},
+        "oracle": "ratio",
+        "args": [
+          28,
+          1
+        ]
+      },
+      {
+        "id": "G6PAIR-6",
+        "role": "transfer",
+        "target": "d6-cases",
+        "context": "別場面の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "合図の一つ目と二つ目に音を選びます。 5 種類あります。前と後の二つの場所に置き、入れ替えた並びは別。同じ種類は一度だけ使えます。 選び方は何通りですか。",
+        "answer": "20",
+        "format": "integer",
+        "predictions": {},
+        "oracle": "ratio",
+        "args": [
+          20,
+          1
+        ]
+      },
+      {
+        "id": "G6PAIR-7",
+        "role": "delayed",
+        "target": "d6-cases",
+        "context": "後日の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "掲示する写真の種類を選びます。 9 種類あります。違う種類を二つ選びます。選ぶ順は区別しません。 選び方は何通りですか。",
+        "answer": "36",
+        "format": "integer",
+        "predictions": {},
+        "oracle": "ratio",
+        "args": [
+          36,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "code": "G6MODE",
+    "grade": 6,
+    "target": "d6-mode",
+    "topic": "tb-d6-mode",
+    "related": "d6-mode",
+    "stage": "data-investigation/6",
+    "stagePolicy": "verified",
+    "title": "最も多く現れる値を答える",
+    "claim": "最も多く現れる値を答える",
+    "hypotheses": [
+      "値ではなく、その値が出た回数を答える",
+      "データの最大値を答える"
+    ],
+    "practice": "同じ値に印を集め、印が最大の位置に書いてある「値」を読む。",
+    "process": "度数と値をそれぞれ指せるか、一番大きい値を選んだ理由を確認する。",
+    "models": "値ではなく、その値が出た回数を答える／データの最大値を答える",
+    "interpretation": "数字や選択の回答は誤答仮説を照合する手がかりです。操作・理由・読解は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G6MODE-1",
+        "role": "anchor",
+        "target": "d6-mode",
+        "context": "代表",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "貸し出した本の冊数です。 7、5、7、9、5、7、6 冊。最頻値は何 冊 ですか。",
+        "answer": "7",
+        "format": "integer",
+        "predictions": {
+          "H1": "3",
+          "H2": "9"
+        },
+        "oracle": "ratio",
+        "args": [
+          7,
+          1
+        ]
+      },
+      {
+        "id": "G6MODE-2",
+        "role": "probe",
+        "target": "d6-mode",
+        "context": "対照1",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "収穫した実の個数です。 3、5、3、8、3、4 個。最頻値は何 個 ですか。",
+        "answer": "3",
+        "format": "integer",
+        "predictions": {
+          "H1": "3",
+          "H2": "8"
+        },
+        "oracle": "ratio",
+        "args": [
+          3,
+          1
+        ]
+      },
+      {
+        "id": "G6MODE-3",
+        "role": "probe",
+        "target": "d6-mode",
+        "context": "対照2",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "空き箱の重さです。 6、9、8、9、6、9、5 g。最頻値は何 g ですか。",
+        "answer": "9",
+        "format": "integer",
+        "predictions": {
+          "H1": "3",
+          "H2": "9"
+        },
+        "oracle": "ratio",
+        "args": [
+          9,
+          1
+        ]
+      },
+      {
+        "id": "G6MODE-4",
+        "role": "replicate",
+        "target": "d6-mode",
+        "context": "再確認",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "集めたどんぐりの個数です。 12、10、12、17、15、12、11 個。最頻値は何 個 ですか。",
+        "answer": "12",
+        "format": "integer",
+        "predictions": {
+          "H1": "3",
+          "H2": "17"
+        },
+        "oracle": "ratio",
+        "args": [
+          12,
+          1
+        ]
+      },
+      {
+        "id": "G6MODE-5",
+        "role": "independent",
+        "target": "d6-mode",
+        "context": "支援後の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "遊具を使った人数です。 4、8、11、8、4、8、6 人。最頻値は何 人 ですか。",
+        "answer": "8",
+        "format": "integer",
+        "predictions": {},
+        "oracle": "ratio",
+        "args": [
+          8,
+          1
+        ]
+      },
+      {
+        "id": "G6MODE-6",
+        "role": "transfer",
+        "target": "d6-mode",
+        "context": "別場面の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "散歩に使った時間です。 15、18、15、24、17、15、18 分。最頻値は何 分 ですか。",
+        "answer": "15",
+        "format": "integer",
+        "predictions": {},
+        "oracle": "ratio",
+        "args": [
+          15,
+          1
+        ]
+      },
+      {
+        "id": "G6MODE-7",
+        "role": "delayed",
+        "target": "d6-mode",
+        "context": "後日の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "花の茎を測った長さです。 21、25、21、20、24、25、21 cm。最頻値は何 cm ですか。",
+        "answer": "21",
+        "format": "integer",
+        "predictions": {},
+        "oracle": "ratio",
+        "args": [
+          21,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "code": "G6REP",
+    "grade": 6,
+    "target": "d6-stat-choice",
+    "topic": "tb-d6-stat-choice",
+    "related": "d5-stat-cycle",
+    "stage": "data-investigation/6",
+    "stagePolicy": "verified",
+    "title": "求める目的に合う代表値を選ぶ",
+    "claim": "求める目的に合う代表値を選ぶ",
+    "hypotheses": [
+      "目的を問わず平均値を選ぶ",
+      "目的を問わず最頻値を選ぶ"
+    ],
+    "practice": "等しく分けた一人分、順に並べた中央、いちばん多い値のどれを知りたいかを先に確認する。",
+    "process": "選んだ代表値を実際に求めたか、説明中の言葉だけで決めたかを聞き取る。",
+    "models": "目的を問わず平均値を選ぶ／目的を問わず最頻値を選ぶ",
+    "interpretation": "数字や選択の回答は誤答仮説を照合する手がかりです。操作・理由・読解は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G6REP-1",
+        "role": "anchor",
+        "target": "d6-stat-choice",
+        "context": "代表",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "図書室で調べた冊数です。 記録は 2、3、3、6、26 です。値を小さい順に並べたとき、中央あたりの値を知りたい。 使う値を選びましょう。\n1：平均値\n2：中央値\n3：最頻値",
+        "answer": "2",
+        "format": "integer",
+        "predictions": {
+          "H1": "1",
+          "H2": "3"
+        },
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "oracle": "ratio",
+        "args": [
+          2,
+          1
+        ]
+      },
+      {
+        "id": "G6REP-2",
+        "role": "probe",
+        "target": "d6-stat-choice",
+        "context": "対照1",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "持ち寄ったカードの枚数です。 記録は 2、2、4、6、11 です。合計を人数で等しく分けたら、一人分はいくつになるかを知りたい。 使う値を選びましょう。\n1：最頻値\n2：平均値\n3：中央値",
+        "answer": "2",
+        "format": "integer",
+        "predictions": {
+          "H1": "2",
+          "H2": "1"
+        },
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "oracle": "ratio",
+        "args": [
+          2,
+          1
+        ]
+      },
+      {
+        "id": "G6REP-3",
+        "role": "probe",
+        "target": "d6-stat-choice",
+        "context": "対照2",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "注文した箱の大きさの番号です。 記録は 4、8、4、9、6 です。どの値がいちばん多く出てきたかを知りたい。 使う値を選びましょう。\n1：中央値\n2：最頻値\n3：平均値",
+        "answer": "2",
+        "format": "integer",
+        "predictions": {
+          "H1": "3",
+          "H2": "2"
+        },
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "oracle": "ratio",
+        "args": [
+          2,
+          1
+        ]
+      },
+      {
+        "id": "G6REP-4",
+        "role": "replicate",
+        "target": "d6-stat-choice",
+        "context": "再確認",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "班で測った区間の長さです。 記録は 12、13、13、14、67 です。値を小さい順に並べたとき、中央あたりの値を知りたい。 使う値を選びましょう。\n1：最頻値\n2：平均値\n3：中央値",
+        "answer": "3",
+        "format": "integer",
+        "predictions": {
+          "H1": "2",
+          "H2": "1"
+        },
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "oracle": "ratio",
+        "args": [
+          3,
+          1
+        ]
+      },
+      {
+        "id": "G6REP-5",
+        "role": "independent",
+        "target": "d6-stat-choice",
+        "context": "支援後の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "録音した声の長さの記録です。 記録は 4、4、6、7、14、33 です。値を小さい順に並べたとき、中央あたりの値を知りたい。 使う値を選びましょう。\n1：中央値\n2：最頻値\n3：平均値",
+        "answer": "1",
+        "format": "integer",
+        "predictions": {},
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "oracle": "ratio",
+        "args": [
+          1,
+          1
+        ]
+      },
+      {
+        "id": "G6REP-6",
+        "role": "transfer",
+        "target": "d6-stat-choice",
+        "context": "別場面の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "歩いた時間の記録です。 記録は 9、9、14、17、29 です。どの値がいちばん多く出てきたかを知りたい。 使う値を選びましょう。\n1：平均値\n2：中央値\n3：最頻値",
+        "answer": "3",
+        "format": "integer",
+        "predictions": {},
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "oracle": "ratio",
+        "args": [
+          3,
+          1
+        ]
+      },
+      {
+        "id": "G6REP-7",
+        "role": "delayed",
+        "target": "d6-stat-choice",
+        "context": "後日の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "分ける前の材料の個数です。 記録は 2、5、5、7、16 です。合計を人数で等しく分けたら、一人分はいくつになるかを知りたい。 使う値を選びましょう。\n1：中央値\n2：最頻値\n3：平均値",
+        "answer": "3",
+        "format": "integer",
+        "predictions": {},
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "oracle": "ratio",
+        "args": [
+          3,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "code": "G6DIVMEAN",
+    "grade": 6,
+    "target": "f6-frac-div-meaning",
+    "topic": "tb-f6-frac-div-meaning",
+    "related": "f5-dec-div-meaning",
+    "stage": "fraction-multiples/5",
+    "stagePolicy": "verified",
+    "title": "分数倍された値から基準に戻る",
+    "claim": "分数倍された値から基準に戻る",
+    "hypotheses": [
+      "逆に戻す場面でも倍率をかける",
+      "分子だけで割って分母の役割を落とす"
+    ],
+    "practice": "1をもとの量の位置に置き、今の量が分数倍の位置にあることを確かめて、逆の計算で戻る。",
+    "process": "もとの量と今の量の大小を、計算前にどう見当づけたかを聞く。",
+    "models": "逆に戻す場面でも倍率をかける／分子だけで割って分母の役割を落とす",
+    "interpretation": "数字や選択の回答は誤答仮説を照合する手がかりです。操作・理由・読解は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G6DIVMEAN-1",
+        "role": "anchor",
+        "target": "f6-frac-div-meaning",
+        "context": "代表",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "短い帯は長い帯の一部です。 今の量は、もとの量の 3/4 倍です。今の量が 21 cm のとき、もとの量は何 cm ですか。",
+        "answer": "28",
+        "format": "fraction",
+        "predictions": {
+          "H1": "63/4",
+          "H2": "7"
+        },
+        "oracle": "ratio",
+        "args": [
+          28,
+          1
+        ]
+      },
+      {
+        "id": "G6DIVMEAN-2",
+        "role": "probe",
+        "target": "f6-frac-div-meaning",
+        "context": "対照1",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "大きさを保った複製の台紙です。 今の量は、もとの量の 2/2 倍です。今の量が 32 cm のとき、もとの量は何 cm ですか。",
+        "answer": "32",
+        "format": "fraction",
+        "predictions": {
+          "H1": "32",
+          "H2": "16"
+        },
+        "oracle": "ratio",
+        "args": [
+          32,
+          1
+        ]
+      },
+      {
+        "id": "G6DIVMEAN-3",
+        "role": "probe",
+        "target": "f6-frac-div-meaning",
+        "context": "対照2",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "試作の棚は元より高くしました。 今の量は、もとの量の 3/1 倍です。今の量が 27 cm のとき、もとの量は何 cm ですか。",
+        "answer": "9",
+        "format": "fraction",
+        "predictions": {
+          "H1": "81",
+          "H2": "9"
+        },
+        "oracle": "ratio",
+        "args": [
+          9,
+          1
+        ]
+      },
+      {
+        "id": "G6DIVMEAN-4",
+        "role": "replicate",
+        "target": "f6-frac-div-meaning",
+        "context": "再確認",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "今回の水の量を比べます。 今の量は、もとの量の 7/5 倍です。今の量が 42 mL のとき、もとの量は何 mL ですか。",
+        "answer": "30",
+        "format": "fraction",
+        "predictions": {
+          "H1": "294/5",
+          "H2": "6"
+        },
+        "oracle": "ratio",
+        "args": [
+          30,
+          1
+        ]
+      },
+      {
+        "id": "G6DIVMEAN-5",
+        "role": "independent",
+        "target": "f6-frac-div-meaning",
+        "context": "支援後の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "短い棒ともとの棒です。 今の量は、もとの量の 4/7 倍です。今の量が 24 cm のとき、もとの量は何 cm ですか。",
+        "answer": "42",
+        "format": "fraction",
+        "predictions": {},
+        "oracle": "ratio",
+        "args": [
+          42,
+          1
+        ]
+      },
+      {
+        "id": "G6DIVMEAN-6",
+        "role": "transfer",
+        "target": "f6-frac-div-meaning",
+        "context": "別場面の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "設定を変えた後の距離です。 今の量は、もとの量の 9/5 倍です。今の量が 45 m のとき、もとの量は何 m ですか。",
+        "answer": "25",
+        "format": "fraction",
+        "predictions": {},
+        "oracle": "ratio",
+        "args": [
+          25,
+          1
+        ]
+      },
+      {
+        "id": "G6DIVMEAN-7",
+        "role": "delayed",
+        "target": "f6-frac-div-meaning",
+        "context": "後日の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "手元に残ったひもの長さです。 今の量は、もとの量の 7/9 倍です。今の量が 63 cm のとき、もとの量は何 cm ですか。",
+        "answer": "81",
+        "format": "fraction",
+        "predictions": {},
+        "oracle": "ratio",
+        "args": [
+          81,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "code": "G6FMUL",
+    "grade": 6,
+    "target": "f6-frac-mul",
+    "topic": "s6-frac-mul",
+    "related": "f6-frac-mul-meaning",
+    "stage": "fraction-multiply/4",
+    "stagePolicy": "verified",
+    "title": "分子どうしと分母どうしの積を求める",
+    "claim": "分子どうしと分母どうしの積を求める",
+    "hypotheses": [
+      "二つの分数を足してしまう",
+      "二つ目の分数の分母を使わず分子だけをかける"
+    ],
+    "practice": "面積の重なりで、横の区切りと縦の区切りを両方数え、分母を決める。",
+    "process": "分母が表す面積の区切りが式のどこと対応するか、指さしで確認する。",
+    "models": "二つの分数を足してしまう／二つ目の分数の分母を使わず分子だけをかける",
+    "interpretation": "数字や選択の回答は誤答仮説を照合する手がかりです。操作・理由・読解は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G6FMUL-1",
+        "role": "anchor",
+        "target": "f6-frac-mul",
+        "context": "代表",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "かけ算の式です。 2/7 × 3/5 を計算します。答えを書きましょう。",
+        "answer": "6/35",
+        "format": "fraction",
+        "predictions": {
+          "H1": "31/35",
+          "H2": "6/7"
+        },
+        "oracle": "ratio",
+        "args": [
+          6,
+          35
+        ]
+      },
+      {
+        "id": "G6FMUL-2",
+        "role": "probe",
+        "target": "f6-frac-mul",
+        "context": "対照1",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "仮分数を含む式です。 4/2 × 6/3 を計算します。答えを書きましょう。",
+        "answer": "4",
+        "format": "fraction",
+        "predictions": {
+          "H1": "4",
+          "H2": "12"
+        },
+        "oracle": "ratio",
+        "args": [
+          4,
+          1
+        ]
+      },
+      {
+        "id": "G6FMUL-3",
+        "role": "probe",
+        "target": "f6-frac-mul",
+        "context": "対照2",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "二つ目が整数と等しい式です。 3/8 × 5/1 を計算します。答えを書きましょう。",
+        "answer": "15/8",
+        "format": "fraction",
+        "predictions": {
+          "H1": "43/8",
+          "H2": "15/8"
+        },
+        "oracle": "ratio",
+        "args": [
+          15,
+          8
+        ]
+      },
+      {
+        "id": "G6FMUL-4",
+        "role": "replicate",
+        "target": "f6-frac-mul",
+        "context": "再確認",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "二つの分母が異なる式です。 3/11 × 5/6 を計算します。答えを書きましょう。",
+        "answer": "5/22",
+        "format": "fraction",
+        "predictions": {
+          "H1": "73/66",
+          "H2": "15/11"
+        },
+        "oracle": "ratio",
+        "args": [
+          5,
+          22
+        ]
+      },
+      {
+        "id": "G6FMUL-5",
+        "role": "independent",
+        "target": "f6-frac-mul",
+        "context": "支援後の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "積を求める式です。 5/12 × 7/10 を計算します。答えを書きましょう。",
+        "answer": "7/24",
+        "format": "fraction",
+        "predictions": {},
+        "oracle": "ratio",
+        "args": [
+          7,
+          24
+        ]
+      },
+      {
+        "id": "G6FMUL-6",
+        "role": "transfer",
+        "target": "f6-frac-mul",
+        "context": "別場面の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "1より大きい分数を含む式です。 7/5 × 4/9 を計算します。答えを書きましょう。",
+        "answer": "28/45",
+        "format": "fraction",
+        "predictions": {},
+        "oracle": "ratio",
+        "args": [
+          28,
+          45
+        ]
+      },
+      {
+        "id": "G6FMUL-7",
+        "role": "delayed",
+        "target": "f6-frac-mul",
+        "context": "後日の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "間をあけて計算する問題です。 11/12 × 3/14 を計算します。答えを書きましょう。",
+        "answer": "11/56",
+        "format": "fraction",
+        "predictions": {},
+        "oracle": "ratio",
+        "args": [
+          11,
+          56
+        ]
+      }
+    ]
+  },
+  {
+    "code": "G6FMULMEAN",
+    "grade": 6,
+    "target": "f6-frac-mul-meaning",
+    "topic": "tb-f6-frac-mul-meaning",
+    "related": "f5-dec-mul-meaning",
+    "stage": "fraction-multiples/2",
+    "stagePolicy": "verified",
+    "title": "もとの量を決めて分数倍する",
+    "claim": "もとの量を決めて分数倍する",
+    "hypotheses": [
+      "分数倍を求めるのに倍率で割る",
+      "分母で等分せず分子の数だけもとの量を集める"
+    ],
+    "practice": "もとの量を1とした帯を分母の数で等分し、分子の数だけ重ねる。",
+    "process": "1より小さい倍と大きい倍で、結果がどちらに動くかを説明してもらう。",
+    "models": "分数倍を求めるのに倍率で割る／分母で等分せず分子の数だけもとの量を集める",
+    "interpretation": "数字や選択の回答は誤答仮説を照合する手がかりです。操作・理由・読解は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G6FMULMEAN-1",
+        "role": "anchor",
+        "target": "f6-frac-mul-meaning",
+        "context": "代表",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "リボンの見本です。 もとの量は 35 cm です。その 3/5 倍の量は何 cm ですか。",
+        "answer": "21",
+        "format": "fraction",
+        "predictions": {
+          "H1": "175/3",
+          "H2": "105"
+        },
+        "oracle": "ratio",
+        "args": [
+          21,
+          1
+        ]
+      },
+      {
+        "id": "G6FMULMEAN-2",
+        "role": "probe",
+        "target": "f6-frac-mul-meaning",
+        "context": "対照1",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "厚紙を同じ長さに写します。 もとの量は 42 cm です。その 3/3 倍の量は何 cm ですか。",
+        "answer": "42",
+        "format": "fraction",
+        "predictions": {
+          "H1": "42",
+          "H2": "126"
+        },
+        "oracle": "ratio",
+        "args": [
+          42,
+          1
+        ]
+      },
+      {
+        "id": "G6FMULMEAN-3",
+        "role": "probe",
+        "target": "f6-frac-mul-meaning",
+        "context": "対照2",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "制作に使う部品の数を比べます。 もとの量は 19 個 です。その 3/1 倍の量は何 個 ですか。",
+        "answer": "57",
+        "format": "fraction",
+        "predictions": {
+          "H1": "19/3",
+          "H2": "57"
+        },
+        "oracle": "ratio",
+        "args": [
+          57,
+          1
+        ]
+      },
+      {
+        "id": "G6FMULMEAN-4",
+        "role": "replicate",
+        "target": "f6-frac-mul-meaning",
+        "context": "再確認",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "貯水容器の量を比べます。 もとの量は 44 mL です。その 5/4 倍の量は何 mL ですか。",
+        "answer": "55",
+        "format": "fraction",
+        "predictions": {
+          "H1": "176/5",
+          "H2": "220"
+        },
+        "oracle": "ratio",
+        "args": [
+          55,
+          1
+        ]
+      },
+      {
+        "id": "G6FMULMEAN-5",
+        "role": "independent",
+        "target": "f6-frac-mul-meaning",
+        "context": "支援後の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "予定した道の長さです。 もとの量は 81 m です。その 2/9 倍の量は何 m ですか。",
+        "answer": "18",
+        "format": "fraction",
+        "predictions": {},
+        "oracle": "ratio",
+        "args": [
+          18,
+          1
+        ]
+      },
+      {
+        "id": "G6FMULMEAN-6",
+        "role": "transfer",
+        "target": "f6-frac-mul-meaning",
+        "context": "別場面の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "端材から用意する板です。 もとの量は 64 cm です。その 7/8 倍の量は何 cm ですか。",
+        "answer": "56",
+        "format": "fraction",
+        "predictions": {},
+        "oracle": "ratio",
+        "args": [
+          56,
+          1
+        ]
+      },
+      {
+        "id": "G6FMULMEAN-7",
+        "role": "delayed",
+        "target": "f6-frac-mul-meaning",
+        "context": "後日の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "台を高くした後の高さです。 もとの量は 63 cm です。その 8/7 倍の量は何 cm ですか。",
+        "answer": "72",
+        "format": "fraction",
+        "predictions": {},
+        "oracle": "ratio",
+        "args": [
+          72,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "code": "G6CORR",
+    "grade": 6,
+    "target": "g6-scale-correspondence",
+    "topic": "tb-g6-scale-correspondence",
+    "related": "g6-scale-shape",
+    "stage": "scale-drawings/3",
+    "stagePolicy": "verified",
+    "title": "対応する辺から変化の倍率を求める",
+    "claim": "対応する辺から変化の倍率を求める",
+    "hypotheses": [
+      "元の辺をできた図の辺で割る",
+      "対応辺の長さの差を倍率とみなす"
+    ],
+    "practice": "元の辺の両端をたどって対応辺を見つけ、後の長さを元の長さで割る。",
+    "process": "どちらを元としたか、別の辺の値を使っていないかを実際に確かめる。",
+    "models": "元の辺をできた図の辺で割る／対応辺の長さの差を倍率とみなす",
+    "interpretation": "数字や選択の回答は誤答仮説を照合する手がかりです。操作・理由・読解は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G6CORR-1",
+        "role": "anchor",
+        "target": "g6-scale-correspondence",
+        "context": "代表",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "設計図と拡げた図です。 元の図の AB と、できた図の PQ が対応します。長さは順に 3 cm と 9 cm です。できた図には別の辺もあり、その長さは 12 cm です。できた図の対応辺は、元の図の対応辺の何倍ですか。",
+        "answer": "3",
+        "format": "fraction",
+        "predictions": {
+          "H1": "1/3",
+          "H2": "6"
+        },
+        "oracle": "ratio",
+        "args": [
+          3,
+          1
+        ]
+      },
+      {
+        "id": "G6CORR-2",
+        "role": "probe",
+        "target": "g6-scale-correspondence",
+        "context": "対照1",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "同じ大きさに写した図です。 元の図の BC と、できた図の RS が対応します。長さは順に 7 cm と 7 cm です。できた図には別の辺もあり、その長さは 10 cm です。できた図の対応辺は、元の図の対応辺の何倍ですか。",
+        "answer": "1",
+        "format": "fraction",
+        "predictions": {
+          "H1": "1",
+          "H2": "0"
+        },
+        "oracle": "ratio",
+        "args": [
+          1,
+          1
+        ]
+      },
+      {
+        "id": "G6CORR-3",
+        "role": "probe",
+        "target": "g6-scale-correspondence",
+        "context": "対照2",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "方眼で辺を拡げました。 元の図の DE と、できた図の ST が対応します。長さは順に 2 cm と 4 cm です。できた図には別の辺もあり、その長さは 7 cm です。できた図の対応辺は、元の図の対応辺の何倍ですか。",
+        "answer": "2",
+        "format": "fraction",
+        "predictions": {
+          "H1": "1/2",
+          "H2": "2"
+        },
+        "oracle": "ratio",
+        "args": [
+          2,
+          1
+        ]
+      },
+      {
+        "id": "G6CORR-4",
+        "role": "replicate",
+        "target": "g6-scale-correspondence",
+        "context": "再確認",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "札の輪郭を拡げます。 元の図の AB と、できた図の UV が対応します。長さは順に 4 cm と 10 cm です。できた図には別の辺もあり、その長さは 15 cm です。できた図の対応辺は、元の図の対応辺の何倍ですか。",
+        "answer": "5/2",
+        "format": "fraction",
+        "predictions": {
+          "H1": "2/5",
+          "H2": "6"
+        },
+        "oracle": "ratio",
+        "args": [
+          5,
+          2
+        ]
+      },
+      {
+        "id": "G6CORR-5",
+        "role": "independent",
+        "target": "g6-scale-correspondence",
+        "context": "支援後の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "図案を小さくしました。 元の図の JK と、できた図の MN が対応します。長さは順に 12 cm と 8 cm です。できた図には別の辺もあり、その長さは 10 cm です。できた図の対応辺は、元の図の対応辺の何倍ですか。",
+        "answer": "2/3",
+        "format": "fraction",
+        "predictions": {},
+        "oracle": "ratio",
+        "args": [
+          2,
+          3
+        ]
+      },
+      {
+        "id": "G6CORR-6",
+        "role": "transfer",
+        "target": "g6-scale-correspondence",
+        "context": "別場面の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "切り抜きの型を拡げます。 元の図の FG と、できた図の GH が対応します。長さは順に 5 cm と 15 cm です。できた図には別の辺もあり、その長さは 18 cm です。できた図の対応辺は、元の図の対応辺の何倍ですか。",
+        "answer": "3",
+        "format": "fraction",
+        "predictions": {},
+        "oracle": "ratio",
+        "args": [
+          3,
+          1
+        ]
+      },
+      {
+        "id": "G6CORR-7",
+        "role": "delayed",
+        "target": "g6-scale-correspondence",
+        "context": "後日の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "標識の図を小さく写します。 元の図の OP と、できた図の QR が対応します。長さは順に 14 cm と 6 cm です。できた図には別の辺もあり、その長さは 9 cm です。できた図の対応辺は、元の図の対応辺の何倍ですか。",
+        "answer": "3/7",
+        "format": "fraction",
+        "predictions": {},
+        "oracle": "ratio",
+        "args": [
+          3,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "code": "G6SYM",
+    "grade": 6,
+    "target": "g6-symmetry",
+    "topic": "tb-g6-symmetry",
+    "related": "g5-congruence",
+    "stage": "shape-symmetry/7",
+    "stagePolicy": "verified",
+    "title": "線対称と点対称を別々に確かめる",
+    "claim": "線対称と点対称を別々に確かめる",
+    "hypotheses": [
+      "片方で重なれば両方で重なると考える",
+      "半回転を確かめず縦の折り返しだけで分類する"
+    ],
+    "practice": "縦の線に対して折り返した位置と、中心をはさんで同じ距離の位置を別々に指す。",
+    "process": "重ならない点を一つ示せるか、折り返しと半回転の操作を区別できるかを観察する。",
+    "models": "片方で重なれば両方で重なると考える／半回転を確かめず縦の折り返しだけで分類する",
+    "interpretation": "数字や選択の回答は誤答仮説を照合する手がかりです。操作・理由・読解は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G6SYM-1",
+        "role": "anchor",
+        "target": "g6-symmetry",
+        "context": "代表",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "点を置いた方眼紙です。 ●が印です。縦の線 x＝3 で折る場合と、中心 (3, 3) の周りで半回転する場合を、それぞれ比べます。合う説明を選びましょう。\n6｜・ ・ ・ ・ ・ ・ ・\n5｜・ ● ● ・ ・ ・ ・\n4｜・ ・ ・ ・ ・ ・ ・\n3｜・ ・ ・ ● ・ ・ ・\n2｜・ ・ ・ ・ ・ ・ ・\n1｜・ ・ ・ ・ ● ● ・\n0｜・ ・ ・ ・ ・ ・ ・\n横  0 1 2 3 4 5 6\n1：縦の線でも、半回転でも重なる\n2：縦の線で折るときだけ重なる\n3：半回転するときだけ重なる\n4：どちらでも重ならない",
+        "answer": "3",
+        "format": "integer",
+        "predictions": {
+          "H1": "1",
+          "H2": "4"
+        },
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "oracle": "ratio",
+        "args": [
+          3,
+          1
+        ]
+      },
+      {
+        "id": "G6SYM-2",
+        "role": "probe",
+        "target": "g6-symmetry",
+        "context": "対照1",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "配置を写した方眼です。 ●が印です。縦の線 x＝3 で折る場合と、中心 (3, 3) の周りで半回転する場合を、それぞれ比べます。合う説明を選びましょう。\n6｜・ ・ ・ ・ ・ ・ ・\n5｜・ ● ・ ・ ・ ● ・\n4｜・ ・ ・ ● ・ ・ ・\n3｜・ ・ ・ ・ ・ ・ ・\n2｜・ ・ ・ ● ・ ・ ・\n1｜・ ・ ・ ・ ・ ・ ・\n0｜・ ・ ・ ・ ・ ・ ・\n横  0 1 2 3 4 5 6\n1：半回転するときだけ重なる\n2：どちらでも重ならない\n3：縦の線でも、半回転でも重なる\n4：縦の線で折るときだけ重なる",
+        "answer": "4",
+        "format": "integer",
+        "predictions": {
+          "H1": "3",
+          "H2": "4"
+        },
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "oracle": "ratio",
+        "args": [
+          4,
+          1
+        ]
+      },
+      {
+        "id": "G6SYM-3",
+        "role": "probe",
+        "target": "g6-symmetry",
+        "context": "対照2",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "ボードの穴の配置です。 ●が印です。縦の線 x＝3 で折る場合と、中心 (3, 3) の周りで半回転する場合を、それぞれ比べます。合う説明を選びましょう。\n6｜・ ・ ・ ・ ・ ・ ・\n5｜・ ・ ・ ・ ・ ・ ・\n4｜● ・ ・ ・ ・ ・ ●\n3｜・ ・ ・ ● ・ ・ ・\n2｜● ・ ・ ・ ・ ・ ●\n1｜・ ・ ・ ・ ・ ・ ・\n0｜・ ・ ・ ・ ・ ・ ・\n横  0 1 2 3 4 5 6\n1：縦の線でも、半回転でも重なる\n2：縦の線で折るときだけ重なる\n3：半回転するときだけ重なる\n4：どちらでも重ならない",
+        "answer": "1",
+        "format": "integer",
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        },
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "oracle": "ratio",
+        "args": [
+          1,
+          1
+        ]
+      },
+      {
+        "id": "G6SYM-4",
+        "role": "replicate",
+        "target": "g6-symmetry",
+        "context": "再確認",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "シールを貼った方眼です。 ●が印です。縦の線 x＝3 で折る場合と、中心 (3, 3) の周りで半回転する場合を、それぞれ比べます。合う説明を選びましょう。\n6｜・ ・ ● ・ ● ・ ・\n5｜・ ・ ・ ・ ・ ・ ・\n4｜・ ● ・ ・ ・ ・ ・\n3｜・ ・ ・ ・ ・ ・ ・\n2｜・ ・ ・ ● ・ ・ ・\n1｜・ ・ ・ ・ ・ ・ ・\n0｜・ ・ ・ ・ ・ ・ ・\n横  0 1 2 3 4 5 6\n1：半回転するときだけ重なる\n2：どちらでも重ならない\n3：縦の線でも、半回転でも重なる\n4：縦の線で折るときだけ重なる",
+        "answer": "2",
+        "format": "integer",
+        "predictions": {
+          "H1": "2",
+          "H2": "2"
+        },
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "oracle": "ratio",
+        "args": [
+          2,
+          1
+        ]
+      },
+      {
+        "id": "G6SYM-5",
+        "role": "independent",
+        "target": "g6-symmetry",
+        "context": "支援後の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "印刷用の配置図です。 ●が印です。縦の線 x＝3 で折る場合と、中心 (3, 3) の周りで半回転する場合を、それぞれ比べます。合う説明を選びましょう。\n6｜・ ・ ・ ・ ・ ・ ・\n5｜・ ・ ・ ・ ● ・ ・\n4｜・ ● ・ ・ ・ ・ ・\n3｜・ ・ ・ ・ ・ ・ ・\n2｜・ ・ ・ ・ ・ ● ・\n1｜・ ・ ● ・ ・ ・ ・\n0｜・ ・ ・ ・ ・ ・ ・\n横  0 1 2 3 4 5 6\n1：半回転するときだけ重なる\n2：どちらでも重ならない\n3：縦の線でも、半回転でも重なる\n4：縦の線で折るときだけ重なる",
+        "answer": "1",
+        "format": "integer",
+        "predictions": {},
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "oracle": "ratio",
+        "args": [
+          1,
+          1
+        ]
+      },
+      {
+        "id": "G6SYM-6",
+        "role": "transfer",
+        "target": "g6-symmetry",
+        "context": "別場面の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "ランプの位置を表した方眼です。 ●が印です。縦の線 x＝3 で折る場合と、中心 (3, 3) の周りで半回転する場合を、それぞれ比べます。合う説明を選びましょう。\n6｜・ ・ ・ ・ ・ ・ ・\n5｜・ ・ ● ・ ● ・ ・\n4｜● ・ ・ ・ ・ ・ ●\n3｜・ ・ ・ ・ ・ ・ ・\n2｜・ ・ ・ ・ ・ ・ ・\n1｜・ ・ ・ ● ・ ・ ・\n0｜・ ・ ・ ・ ・ ・ ・\n横  0 1 2 3 4 5 6\n1：縦の線でも、半回転でも重なる\n2：縦の線で折るときだけ重なる\n3：半回転するときだけ重なる\n4：どちらでも重ならない",
+        "answer": "2",
+        "format": "integer",
+        "predictions": {},
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "oracle": "ratio",
+        "args": [
+          2,
+          1
+        ]
+      },
+      {
+        "id": "G6SYM-7",
+        "role": "delayed",
+        "target": "g6-symmetry",
+        "context": "後日の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "ピンの場所を示した方眼です。 ●が印です。縦の線 x＝3 で折る場合と、中心 (3, 3) の周りで半回転する場合を、それぞれ比べます。合う説明を選びましょう。\n6｜・ ・ ● ・ ● ・ ・\n5｜・ ・ ・ ・ ・ ・ ・\n4｜・ ・ ・ ・ ・ ・ ・\n3｜・ ・ ・ ● ・ ・ ・\n2｜・ ・ ・ ・ ・ ・ ・\n1｜・ ・ ・ ・ ・ ・ ・\n0｜・ ・ ● ・ ● ・ ・\n横  0 1 2 3 4 5 6\n1：半回転するときだけ重なる\n2：どちらでも重ならない\n3：縦の線でも、半回転でも重なる\n4：縦の線で折るときだけ重なる",
+        "answer": "3",
+        "format": "integer",
+        "predictions": {},
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "oracle": "ratio",
+        "args": [
+          3,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "code": "G6REQ",
+    "grade": 6,
+    "target": "r6-ratio-equivalent",
+    "topic": "s6-ratio",
+    "related": "r6-ratio-meaning",
+    "stage": "ratio/4",
+    "stagePolicy": "verified",
+    "title": "両方を同じ倍にして等しい比にする",
+    "claim": "両方を同じ倍にして等しい比にする",
+    "hypotheses": [
+      "前に足した数と同じ数を後にも足す",
+      "前の目標値を倍率と取り違える"
+    ],
+    "practice": "対応表の前の値にかけた倍率を見つけ、後の値にもその倍率をかける。",
+    "process": "足した差ではなく倍率を使った根拠を、対応表の両方に軽く印を付けて確認する。",
+    "models": "前に足した数と同じ数を後にも足す／前の目標値を倍率と取り違える",
+    "interpretation": "数字や選択の回答は誤答仮説を照合する手がかりです。操作・理由・読解は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G6REQ-1",
+        "role": "anchor",
+        "target": "r6-ratio-equivalent",
+        "context": "代表",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "同じ割合の配合です。 3：7 と同じ比を 12：□ と書きます。□はいくつですか。",
+        "answer": "28",
+        "format": "integer",
+        "predictions": {
+          "H1": "16",
+          "H2": "84"
+        },
+        "oracle": "ratio",
+        "args": [
+          28,
+          1
+        ]
+      },
+      {
+        "id": "G6REQ-2",
+        "role": "probe",
+        "target": "r6-ratio-equivalent",
+        "context": "対照1",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "同じ比になる材料です。 5：5 と同じ比を 15：□ と書きます。□はいくつですか。",
+        "answer": "15",
+        "format": "integer",
+        "predictions": {
+          "H1": "15",
+          "H2": "75"
+        },
+        "oracle": "ratio",
+        "args": [
+          15,
+          1
+        ]
+      },
+      {
+        "id": "G6REQ-3",
+        "role": "probe",
+        "target": "r6-ratio-equivalent",
+        "context": "対照2",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "同じ割合の数量です。 1：4 と同じ比を 9：□ と書きます。□はいくつですか。",
+        "answer": "36",
+        "format": "integer",
+        "predictions": {
+          "H1": "12",
+          "H2": "36"
+        },
+        "oracle": "ratio",
+        "args": [
+          36,
+          1
+        ]
+      },
+      {
+        "id": "G6REQ-4",
+        "role": "replicate",
+        "target": "r6-ratio-equivalent",
+        "context": "再確認",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "見本と同じ割合の配合です。 4：9 と同じ比を 20：□ と書きます。□はいくつですか。",
+        "answer": "45",
+        "format": "integer",
+        "predictions": {
+          "H1": "25",
+          "H2": "180"
+        },
+        "oracle": "ratio",
+        "args": [
+          45,
+          1
+        ]
+      },
+      {
+        "id": "G6REQ-5",
+        "role": "independent",
+        "target": "r6-ratio-equivalent",
+        "context": "支援後の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "同じ割合で二種類を箱に入れます。 6：5 と同じ比を 18：□ と書きます。□はいくつですか。",
+        "answer": "15",
+        "format": "integer",
+        "predictions": {},
+        "oracle": "ratio",
+        "args": [
+          15,
+          1
+        ]
+      },
+      {
+        "id": "G6REQ-6",
+        "role": "transfer",
+        "target": "r6-ratio-equivalent",
+        "context": "別場面の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "同じ割合の配置を広げます。 7：3 と同じ比を 42：□ と書きます。□はいくつですか。",
+        "answer": "18",
+        "format": "integer",
+        "predictions": {},
+        "oracle": "ratio",
+        "args": [
+          18,
+          1
+        ]
+      },
+      {
+        "id": "G6REQ-7",
+        "role": "delayed",
+        "target": "r6-ratio-equivalent",
+        "context": "後日の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "同じ割合で紙を分けます。 8：11 と同じ比を 24：□ と書きます。□はいくつですか。",
+        "answer": "33",
+        "format": "integer",
+        "predictions": {},
+        "oracle": "ratio",
+        "args": [
+          33,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "code": "G6LETTER",
+    "grade": 6,
+    "target": "x6-letter-meaning",
+    "topic": "tb-x6-letter-meaning",
+    "related": "x5-quantity-expression",
+    "stage": "letter-expressions/1",
+    "stagePolicy": "verified",
+    "title": "文字が表す量を式から説明する",
+    "claim": "文字が表す量を式から説明する",
+    "hypotheses": [
+      "文字はいつも求める結果だと考える",
+      "文字はいつも最初からある量だと考える"
+    ],
+    "practice": "一つずつ量の名前を式の位置に対応させ、文字と量の役割を指さして確かめる。",
+    "process": "文字が示す量を場面の言葉で言えるか。計算の正誤と分けて観察する。",
+    "models": "文字はいつも求める結果だと考える／文字はいつも最初からある量だと考える",
+    "interpretation": "数字や選択の回答は誤答仮説を照合する手がかりです。操作・理由・読解は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G6LETTER-1",
+        "role": "anchor",
+        "target": "x6-letter-meaning",
+        "context": "代表",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "カードの枚数の式です。 家にあったカードの枚数 と もらったカードの枚数 を合わせます。y＝a＋x と表します。この式の左側は合わせた量、右側は書いた順に二つの量です。文字 x は何を表していますか。\n1：家にあったカードの枚数\n2：もらったカードの枚数\n3：二つを合わせた量",
+        "answer": "2",
+        "format": "integer",
+        "predictions": {
+          "H1": "3",
+          "H2": "1"
+        },
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "oracle": "ratio",
+        "args": [
+          2,
+          1
+        ]
+      },
+      {
+        "id": "G6LETTER-2",
+        "role": "probe",
+        "target": "x6-letter-meaning",
+        "context": "対照1",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "花びんの水の量です。 最初に入れた水の量 と つぎに入れた水の量 を合わせます。x＝a＋b と表します。この式の左側は合わせた量、右側は書いた順に二つの量です。文字 x は何を表していますか。\n1：二つを合わせた量\n2：最初に入れた水の量\n3：つぎに入れた水の量",
+        "answer": "1",
+        "format": "integer",
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        },
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "oracle": "ratio",
+        "args": [
+          1,
+          1
+        ]
+      },
+      {
+        "id": "G6LETTER-3",
+        "role": "probe",
+        "target": "x6-letter-meaning",
+        "context": "対照2",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "荷物の数を表す式です。 はじめに届いた箱の数 と あとで届いた箱の数 を合わせます。y＝x＋b と表します。この式の左側は合わせた量、右側は書いた順に二つの量です。文字 x は何を表していますか。\n1：二つを合わせた量\n2：はじめに届いた箱の数\n3：あとで届いた箱の数",
+        "answer": "2",
+        "format": "integer",
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        },
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "oracle": "ratio",
+        "args": [
+          2,
+          1
+        ]
+      },
+      {
+        "id": "G6LETTER-4",
+        "role": "replicate",
+        "target": "x6-letter-meaning",
+        "context": "再確認",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "図書室の冊数です。 棚にあった本の冊数 と 追加した本の冊数 を合わせます。y＝a＋x と表します。この式の左側は合わせた量、右側は書いた順に二つの量です。文字 x は何を表していますか。\n1：二つを合わせた量\n2：棚にあった本の冊数\n3：追加した本の冊数",
+        "answer": "3",
+        "format": "integer",
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        },
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "oracle": "ratio",
+        "args": [
+          3,
+          1
+        ]
+      },
+      {
+        "id": "G6LETTER-5",
+        "role": "independent",
+        "target": "x6-letter-meaning",
+        "context": "支援後の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "観察した鳥の数です。 朝に数えた鳥の数 と あとから飛んで来た鳥の数 を合わせます。x＝a＋b と表します。この式の左側は合わせた量、右側は書いた順に二つの量です。文字 x は何を表していますか。\n1：朝に数えた鳥の数\n2：あとから飛んで来た鳥の数\n3：二つを合わせた量",
+        "answer": "3",
+        "format": "integer",
+        "predictions": {},
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "oracle": "ratio",
+        "args": [
+          3,
+          1
+        ]
+      },
+      {
+        "id": "G6LETTER-6",
+        "role": "transfer",
+        "target": "x6-letter-meaning",
+        "context": "別場面の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "長さを表す式です。 本体の長さ と つけ足す部分の長さ を合わせます。y＝x＋b と表します。この式の左側は合わせた量、右側は書いた順に二つの量です。文字 x は何を表していますか。\n1：本体の長さ\n2：つけ足す部分の長さ\n3：二つを合わせた量",
+        "answer": "1",
+        "format": "integer",
+        "predictions": {},
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "oracle": "ratio",
+        "args": [
+          1,
+          1
+        ]
+      },
+      {
+        "id": "G6LETTER-7",
+        "role": "delayed",
+        "target": "x6-letter-meaning",
+        "context": "後日の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "試合の得点の式です。 前半の得点 と 後半で加えた得点 を合わせます。y＝a＋x と表します。この式の左側は合わせた量、右側は書いた順に二つの量です。文字 x は何を表していますか。\n1：二つを合わせた量\n2：前半の得点\n3：後半で加えた得点",
+        "answer": "3",
+        "format": "integer",
+        "predictions": {},
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "oracle": "ratio",
+        "args": [
+          3,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "code": "G6LIST",
+    "grade": 6,
+    "target": "d6-cases-systematic",
+    "topic": "tb-d6-cases-systematic",
+    "related": "d6-cases",
+    "stage": "counting-cases/5",
+    "stagePolicy": "verified",
+    "title": "列挙の重複と抜けを確かめる",
+    "claim": "列挙の重複と抜けを確かめる",
+    "hypotheses": [
+      "行数が足りなければ抜けを探すが、行数が合えば重複を確認しない",
+      "先と後を区別する場合も順を逆にした札を同一視する"
+    ],
+    "practice": "最初の札ごとに記録をそろえ、各行を一度だけ照合して、重複と欠落を別に印する。",
+    "process": "記録を並べ替えたこと、重複に印を付けたこと、抜けを指したことを別々に観察する。",
+    "models": "行数が足りなければ抜けを探すが、行数が合えば重複を確認しない／先と後を区別する場合も順を逆にした札を同一視する",
+    "interpretation": "数字や選択の回答は誤答仮説を照合する手がかりです。操作・理由・読解は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G6LIST-1",
+        "role": "anchor",
+        "target": "d6-cases-systematic",
+        "context": "代表",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "放送の先・後の順を決めます。 札は「ア」「イ」「ウ」。違う2枚を使い、先・後が入れ替われば別に数えます。\n記録：アイ、アウ、イウ、ウア、ウイ、アイ\n足りないものが一つある場合は選び、すべてあれば「なし」を選びましょう。\n1：なし\n2：アイ\n3：イア\n4：ウア",
+        "answer": "3",
+        "format": "integer",
+        "predictions": {
+          "H1": "1",
+          "H2": "1"
+        },
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "oracle": "ratio",
+        "args": [
+          3,
+          1
+        ]
+      },
+      {
+        "id": "G6LIST-2",
+        "role": "probe",
+        "target": "d6-cases-systematic",
+        "context": "対照1",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "紙に見本を先・後の順で貼ります。 札は「カ」「キ」「ク」。違う2枚を使い、先・後が入れ替われば別に数えます。\n記録：カキ、カク、キカ、キク、クカ\n足りないものが一つある場合は選び、すべてあれば「なし」を選びましょう。\n1：カキ\n2：なし\n3：クキ\n4：カク",
+        "answer": "3",
+        "format": "integer",
+        "predictions": {
+          "H1": "3",
+          "H2": "2"
+        },
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "oracle": "ratio",
+        "args": [
+          3,
+          1
+        ]
+      },
+      {
+        "id": "G6LIST-3",
+        "role": "probe",
+        "target": "d6-cases-systematic",
+        "context": "対照2",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "二つの札を組にします。 札は「サ」「シ」「ス」。違う2枚を使い、順を入れ替えた組は一つと数えます。\n記録：サシ、シス、サシ\n足りないものが一つある場合は選び、すべてあれば「なし」を選びましょう。\n1：サシ\n2：なし\n3：サス\n4：シス",
+        "answer": "3",
+        "format": "integer",
+        "predictions": {
+          "H1": "2",
+          "H2": "3"
+        },
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "oracle": "ratio",
+        "args": [
+          3,
+          1
+        ]
+      },
+      {
+        "id": "G6LIST-4",
+        "role": "replicate",
+        "target": "d6-cases-systematic",
+        "context": "再確認",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "二つの合図を順に決めます。 札は「タ」「チ」「ツ」。違う2枚を使い、先・後が入れ替われば別に数えます。\n記録：タチ、タツ、チタ、チツ、ツチ、タチ\n足りないものが一つある場合は選び、すべてあれば「なし」を選びましょう。\n1：ツタ\n2：ツチ\n3：なし\n4：タチ",
+        "answer": "1",
+        "format": "integer",
+        "predictions": {
+          "H1": "3",
+          "H2": "3"
+        },
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "oracle": "ratio",
+        "args": [
+          1,
+          1
+        ]
+      },
+      {
+        "id": "G6LIST-5",
+        "role": "independent",
+        "target": "d6-cases-systematic",
+        "context": "支援後の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "二場面の順を決めます。 札は「ナ」「ニ」「ヌ」。違う2枚を使い、先・後が入れ替われば別に数えます。\n記録：ナニ、ナヌ、ニナ、ニヌ、ヌナ、ナニ\n足りないものが一つある場合は選び、すべてあれば「なし」を選びましょう。\n1：ナニ\n2：ヌナ\n3：ヌニ\n4：なし",
+        "answer": "3",
+        "format": "integer",
+        "predictions": {},
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "oracle": "ratio",
+        "args": [
+          3,
+          1
+        ]
+      },
+      {
+        "id": "G6LIST-6",
+        "role": "transfer",
+        "target": "d6-cases-systematic",
+        "context": "別場面の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "二色の飾りを選びます。 札は「ハ」「ヒ」「フ」。違う2枚を使い、順を入れ替えた組は一つと数えます。\n記録：ハヒ、ハフ\n足りないものが一つある場合は選び、すべてあれば「なし」を選びましょう。\n1：ハフ\n2：ハヒ\n3：なし\n4：ヒフ",
+        "answer": "4",
+        "format": "integer",
+        "predictions": {},
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "oracle": "ratio",
+        "args": [
+          4,
+          1
+        ]
+      },
+      {
+        "id": "G6LIST-7",
+        "role": "delayed",
+        "target": "d6-cases-systematic",
+        "context": "後日の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "部品を先と後に置きます。 札は「マ」「ミ」「ム」。違う2枚を使い、先・後が入れ替われば別に数えます。\n記録：マミ、ミマ、ミム、ムマ、ムミ、マミ\n足りないものが一つある場合は選び、すべてあれば「なし」を選びましょう。\n1：ムマ\n2：なし\n3：マミ\n4：マム",
+        "answer": "4",
+        "format": "integer",
+        "predictions": {},
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "oracle": "ratio",
+        "args": [
+          4,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "code": "G6MEAN",
+    "grade": 6,
+    "target": "d6-center",
+    "topic": "tb-d6-center",
+    "related": "d5-average",
+    "stage": "data-investigation/4",
+    "stagePolicy": "verified",
+    "title": "代表値としての平均を求める",
+    "claim": "代表値としての平均を求める",
+    "hypotheses": [
+      "並べたときの中央の値を平均とみなす",
+      "最大値と最小値だけを足して2で割る"
+    ],
+    "practice": "全部を一度集め、データと同じ個数の入れ物に同じ量ずつ戻す。合計と個数を確かめる。",
+    "process": "端の二つだけか全データを使ったかと、分けた個数を観察する。",
+    "models": "並べたときの中央の値を平均とみなす／最大値と最小値だけを足して2で割る",
+    "interpretation": "数字や選択の回答は誤答仮説を照合する手がかりです。操作・理由・読解は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G6MEAN-1",
+        "role": "anchor",
+        "target": "d6-center",
+        "context": "代表",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "読書に使った時間です。 3、3、7、11、16 分。平均は何 分 ですか。",
+        "answer": "8",
+        "format": "decimal",
+        "predictions": {
+          "H1": "7",
+          "H2": "9.5"
+        },
+        "oracle": "ratio",
+        "args": [
+          8,
+          1
+        ]
+      },
+      {
+        "id": "G6MEAN-2",
+        "role": "probe",
+        "target": "d6-center",
+        "context": "対照1",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "配られた付せんの枚数です。 1、4、6、9、10 枚。平均は何 枚 ですか。",
+        "answer": "6",
+        "format": "decimal",
+        "predictions": {
+          "H1": "6",
+          "H2": "5.5"
+        },
+        "oracle": "ratio",
+        "args": [
+          6,
+          1
+        ]
+      },
+      {
+        "id": "G6MEAN-3",
+        "role": "probe",
+        "target": "d6-center",
+        "context": "対照2",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "練習で続けてできた回数です。 0、1、6、8、10 回。平均は何 回 ですか。",
+        "answer": "5",
+        "format": "decimal",
+        "predictions": {
+          "H1": "6",
+          "H2": "5"
+        },
+        "oracle": "ratio",
+        "args": [
+          5,
+          1
+        ]
+      },
+      {
+        "id": "G6MEAN-4",
+        "role": "replicate",
+        "target": "d6-center",
+        "context": "再確認",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "植えた苗の本数です。 2、4、9、11、19 本。平均は何 本 ですか。",
+        "answer": "9",
+        "format": "decimal",
+        "predictions": {
+          "H1": "9",
+          "H2": "10.5"
+        },
+        "oracle": "ratio",
+        "args": [
+          9,
+          1
+        ]
+      },
+      {
+        "id": "G6MEAN-5",
+        "role": "independent",
+        "target": "d6-center",
+        "context": "支援後の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "方眼を使って測った長さです。 6、9、12、17、21 cm。平均は何 cm ですか。",
+        "answer": "13",
+        "format": "decimal",
+        "predictions": {},
+        "oracle": "ratio",
+        "args": [
+          13,
+          1
+        ]
+      },
+      {
+        "id": "G6MEAN-6",
+        "role": "transfer",
+        "target": "d6-center",
+        "context": "別場面の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "作った輪の個数です。 2、4、6、7、21 個。平均は何 個 ですか。",
+        "answer": "8",
+        "format": "decimal",
+        "predictions": {},
+        "oracle": "ratio",
+        "args": [
+          8,
+          1
+        ]
+      },
+      {
+        "id": "G6MEAN-7",
+        "role": "delayed",
+        "target": "d6-center",
+        "context": "後日の未出問",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "一回ごとに拾った石の個数です。 1、8、10、13、18 個。平均は何 個 ですか。",
+        "answer": "10",
+        "format": "decimal",
+        "predictions": {},
+        "oracle": "ratio",
+        "args": [
+          10,
+          1
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,1253 @@
+[
+  {
+    "code": "G6APPROX",
+    "grade": 6,
+    "target": "me6-approx-area",
+    "topic": "tb-me6-approx-area",
+    "related": "me5-area-polygons",
+    "stage": "approximate-measures/3",
+    "stagePolicy": "verified",
+    "title": "方眼で内側と外側の面積の目安",
+    "claim": "方眼で内側と外側の面積の目安",
+    "hypotheses": [
+      "境界を通るますをいつも含める",
+      "一ますを一辺の数と同じ大きさとみなす"
+    ],
+    "practice": "全部入るますと境界のますを分け、一ますの一辺を二回かけて面積へ直す。",
+    "process": "式や図のどこを使ったかを指さし・説明で確認し、入力・読解・方略を区別する。",
+    "models": "境界を通るますをいつも含める／一ますを一辺の数と同じ大きさとみなす",
+    "interpretation": "数字や選択の回答は仮説を照合する手がかりです。実際の考え方は教師の観察で確かめます。",
+    "items": [
+      {
+        "prompt": "花壇を方眼に写しました。 一辺 2 m の方眼で、全部入るますが 8 個、境界を通るますが 4 個あります。全部入るますだけ数えた面積は何 m² ですか。",
+        "answer": "32",
+        "predictions": {
+          "H1": "48",
+          "H2": "16"
+        },
+        "id": "G6APPROX-1",
+        "target": "me6-approx-area",
+        "role": "anchor",
+        "context": "代表",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          32,
+          1
+        ]
+      },
+      {
+        "prompt": "表示板を方眼で囲みました。 一辺 2 m の方眼で、全部入るますが 9 個、境界を通るますが 3 個あります。全部入るますと境界を通るますを合わせた面積は何 m² ですか。",
+        "answer": "48",
+        "predictions": {
+          "H1": "48",
+          "H2": "24"
+        },
+        "id": "G6APPROX-2",
+        "target": "me6-approx-area",
+        "role": "probe",
+        "context": "対照1",
+        "scope": "focus",
+        "load": "reduced",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          48,
+          1
+        ]
+      },
+      {
+        "prompt": "池を方眼に写しました。 一辺 1 m の方眼で、全部入るますが 12 個、境界を通るますが 5 個あります。全部入るますだけ数えた面積は何 m² ですか。",
+        "answer": "12",
+        "predictions": {
+          "H1": "17",
+          "H2": "12"
+        },
+        "id": "G6APPROX-3",
+        "target": "me6-approx-area",
+        "role": "probe",
+        "context": "対照2",
+        "scope": "focus",
+        "load": "reduced",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          12,
+          1
+        ]
+      },
+      {
+        "prompt": "砂場を方眼で囲みました。 一辺 3 m の方眼で、全部入るますが 7 個、境界を通るますが 6 個あります。全部入るますだけ数えた面積は何 m² ですか。",
+        "answer": "63",
+        "predictions": {
+          "H1": "117",
+          "H2": "21"
+        },
+        "id": "G6APPROX-4",
+        "target": "me6-approx-area",
+        "role": "replicate",
+        "context": "再確認",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          63,
+          1
+        ]
+      },
+      {
+        "prompt": "作品台の紙を方眼に写しました。 一辺 2 m の方眼で、全部入るますが 11 個、境界を通るますが 4 個あります。全部入るますだけ数えた面積は何 m² ですか。",
+        "answer": "44",
+        "predictions": {},
+        "id": "G6APPROX-5",
+        "target": "me6-approx-area",
+        "role": "independent",
+        "context": "支援後",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          44,
+          1
+        ]
+      },
+      {
+        "prompt": "広場を方眼で囲みました。 一辺 4 m の方眼で、全部入るますが 13 個、境界を通るますが 3 個あります。全部入るますと境界を通るますを合わせた面積は何 m² ですか。",
+        "answer": "256",
+        "predictions": {},
+        "id": "G6APPROX-6",
+        "target": "me6-approx-area",
+        "role": "transfer",
+        "context": "別場面",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          256,
+          1
+        ]
+      },
+      {
+        "prompt": "水そうの底を方眼に写しました。 一辺 2 m の方眼で、全部入るますが 16 個、境界を通るますが 6 個あります。全部入るますだけ数えた面積は何 m² ですか。",
+        "answer": "64",
+        "predictions": {},
+        "id": "G6APPROX-7",
+        "target": "me6-approx-area",
+        "role": "delayed",
+        "context": "後日",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          64,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "code": "G6CIRCLE",
+    "grade": 6,
+    "target": "me6-area-circle",
+    "topic": "s6-circle",
+    "related": "g5-pi",
+    "stage": "circle-area/4",
+    "stagePolicy": "verified",
+    "title": "円に必要な半径と面積の式",
+    "claim": "円に必要な半径と面積の式",
+    "hypotheses": [
+      "円周を求める式を使う",
+      "与えられた長さをいつも半径とみなす"
+    ],
+    "practice": "中心を指して半径だけを取り、半径×半径×円周率を使う。",
+    "process": "式や図のどこを使ったかを指さし・説明で確認し、入力・読解・方略を区別する。",
+    "models": "円周を求める式を使う／与えられた長さをいつも半径とみなす",
+    "interpretation": "数字や選択の回答は仮説を照合する手がかりです。実際の考え方は教師の観察で確かめます。",
+    "items": [
+      {
+        "prompt": "円形の紙を切ります。 直径は 8 cm です。円周率を3.14とすると、円の面積は何 cm² ですか。",
+        "answer": "5024/100",
+        "predictions": {
+          "H1": "2512/100",
+          "H2": "20096/100"
+        },
+        "id": "G6CIRCLE-1",
+        "target": "me6-area-circle",
+        "role": "anchor",
+        "context": "代表",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          5024,
+          100
+        ]
+      },
+      {
+        "prompt": "円形の台紙です。 直径は 4 cm です。円周率を3.14とすると、円の面積は何 cm² ですか。",
+        "answer": "1256/100",
+        "predictions": {
+          "H1": "1256/100",
+          "H2": "5024/100"
+        },
+        "id": "G6CIRCLE-2",
+        "target": "me6-area-circle",
+        "role": "probe",
+        "context": "対照1",
+        "scope": "focus",
+        "load": "reduced",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          1256,
+          100
+        ]
+      },
+      {
+        "prompt": "丸い鏡です。 半径は 7 cm です。円周率を3.14とすると、円の面積は何 cm² ですか。",
+        "answer": "15386/100",
+        "predictions": {
+          "H1": "4396/100",
+          "H2": "15386/100"
+        },
+        "id": "G6CIRCLE-3",
+        "target": "me6-area-circle",
+        "role": "probe",
+        "context": "対照2",
+        "scope": "focus",
+        "load": "reduced",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          15386,
+          100
+        ]
+      },
+      {
+        "prompt": "円形に焼いた生地です。 直径は 12 cm です。円周率を3.14とすると、円の面積は何 cm² ですか。",
+        "answer": "11304/100",
+        "predictions": {
+          "H1": "3768/100",
+          "H2": "45216/100"
+        },
+        "id": "G6CIRCLE-4",
+        "target": "me6-area-circle",
+        "role": "replicate",
+        "context": "再確認",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          11304,
+          100
+        ]
+      },
+      {
+        "prompt": "丸い敷物です。 直径は 18 cm です。円周率を3.14とすると、円の面積は何 cm² ですか。",
+        "answer": "25434/100",
+        "predictions": {},
+        "id": "G6CIRCLE-5",
+        "target": "me6-area-circle",
+        "role": "independent",
+        "context": "支援後",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          25434,
+          100
+        ]
+      },
+      {
+        "prompt": "円形の皿の面です。 半径は 5 cm です。円周率を3.14とすると、円の面積は何 cm² ですか。",
+        "answer": "7850/100",
+        "predictions": {},
+        "id": "G6CIRCLE-6",
+        "target": "me6-area-circle",
+        "role": "transfer",
+        "context": "別場面",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          7850,
+          100
+        ]
+      },
+      {
+        "prompt": "円形の標識です。 直径は 22 cm です。円周率を3.14とすると、円の面積は何 cm² ですか。",
+        "answer": "37994/100",
+        "predictions": {},
+        "id": "G6CIRCLE-7",
+        "target": "me6-area-circle",
+        "role": "delayed",
+        "context": "後日",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          37994,
+          100
+        ]
+      }
+    ]
+  },
+  {
+    "code": "G6PRISM",
+    "grade": 6,
+    "target": "me6-volume-prism",
+    "topic": "s6-prism",
+    "related": "me5-volume-box",
+    "stage": "prism-volume/4",
+    "stagePolicy": "verified",
+    "title": "底面積と垂直な高さで体積を求める",
+    "claim": "底面積と垂直な高さで体積を求める",
+    "hypotheses": [
+      "底面積と高さを足す",
+      "高さではなく別の寸法をかける"
+    ],
+    "practice": "同じ底面を積む向きを見つけて、底面に垂直な高さを選ぶ。",
+    "process": "式や図のどこを使ったかを指さし・説明で確認し、入力・読解・方略を区別する。",
+    "models": "底面積と高さを足す／高さではなく別の寸法をかける",
+    "interpretation": "数字や選択の回答は仮説を照合する手がかりです。実際の考え方は教師の観察で確かめます。",
+    "items": [
+      {
+        "prompt": "模型の柱です。 底面積 18 cm²、底面に垂直な高さ 5 cm、別の横の長さ 7 cm の柱体です。体積は何 cm³ ですか。",
+        "answer": "90",
+        "predictions": {
+          "H1": "23",
+          "H2": "126"
+        },
+        "id": "G6PRISM-1",
+        "target": "me6-volume-prism",
+        "role": "anchor",
+        "context": "代表",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          90,
+          1
+        ]
+      },
+      {
+        "prompt": "小さな箱です。 底面積 2 cm²、底面に垂直な高さ 2 cm、別の横の長さ 3 cm の柱体です。体積は何 cm³ ですか。",
+        "answer": "4",
+        "predictions": {
+          "H1": "4",
+          "H2": "6"
+        },
+        "id": "G6PRISM-2",
+        "target": "me6-volume-prism",
+        "role": "probe",
+        "context": "対照1",
+        "scope": "focus",
+        "load": "reduced",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          4,
+          1
+        ]
+      },
+      {
+        "prompt": "台を支える柱です。 底面積 11 cm²、底面に垂直な高さ 8 cm、別の横の長さ 8 cm の柱体です。体積は何 cm³ ですか。",
+        "answer": "88",
+        "predictions": {
+          "H1": "19",
+          "H2": "88"
+        },
+        "id": "G6PRISM-3",
+        "target": "me6-volume-prism",
+        "role": "probe",
+        "context": "対照2",
+        "scope": "focus",
+        "load": "reduced",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          88,
+          1
+        ]
+      },
+      {
+        "prompt": "観察用の柱体です。 底面積 20 cm²、底面に垂直な高さ 9 cm、別の横の長さ 5 cm の柱体です。体積は何 cm³ ですか。",
+        "answer": "180",
+        "predictions": {
+          "H1": "29",
+          "H2": "100"
+        },
+        "id": "G6PRISM-4",
+        "target": "me6-volume-prism",
+        "role": "replicate",
+        "context": "再確認",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          180,
+          1
+        ]
+      },
+      {
+        "prompt": "作品を置く台です。 底面積 24 cm²、底面に垂直な高さ 6 cm、別の横の長さ 16 cm の柱体です。体積は何 cm³ ですか。",
+        "answer": "144",
+        "predictions": {},
+        "id": "G6PRISM-5",
+        "target": "me6-volume-prism",
+        "role": "independent",
+        "context": "支援後",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          144,
+          1
+        ]
+      },
+      {
+        "prompt": "標本を入れる箱です。 底面積 15 cm²、底面に垂直な高さ 11 cm、別の横の長さ 4 cm の柱体です。体積は何 cm³ ですか。",
+        "answer": "165",
+        "predictions": {},
+        "id": "G6PRISM-6",
+        "target": "me6-volume-prism",
+        "role": "transfer",
+        "context": "別場面",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          165,
+          1
+        ]
+      },
+      {
+        "prompt": "工作の容器です。 底面積 28 cm²、底面に垂直な高さ 7 cm、別の横の長さ 9 cm の柱体です。体積は何 cm³ ですか。",
+        "answer": "196",
+        "predictions": {},
+        "id": "G6PRISM-7",
+        "target": "me6-volume-prism",
+        "role": "delayed",
+        "context": "後日",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          196,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "code": "G6FRULE",
+    "grade": 6,
+    "target": "o6-frac-properties",
+    "topic": "tb-o6-frac-properties",
+    "related": "f6-frac-mul",
+    "stage": null,
+    "stagePolicy": "verified",
+    "title": "分数にも分配法則を使う",
+    "claim": "分数にも分配法則を使う",
+    "hypotheses": [
+      "括弧の前の分数を一方にだけかける",
+      "加法とかけ算を取り違える"
+    ],
+    "practice": "括弧の外の数から、括弧内の二つの数へ矢印を引き、足す二項を書く。",
+    "process": "式や図のどこを使ったかを指さし・説明で確認し、入力・読解・方略を区別する。",
+    "models": "括弧の前の分数を一方にだけかける／加法とかけ算を取り違える",
+    "interpretation": "数字や選択の回答は仮説を照合する手がかりです。実際の考え方は教師の観察で確かめます。",
+    "items": [
+      {
+        "prompt": "式の形を変えます。 3/5 ×（7 ＋ 4）を、かっこの外の分数を中の数にそれぞれかける形に変えます。合う式を選びましょう。\n1：3/5 × 7 ＋ 3/5 × 4\n2：3/5 × 7 ＋ 4\n3：（3/5 ＋ 7）× 4",
+        "answer": "1",
+        "predictions": {
+          "H1": "2",
+          "H2": "3"
+        },
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "id": "G6FRULE-1",
+        "target": "o6-frac-properties",
+        "role": "anchor",
+        "context": "代表",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          1,
+          1
+        ]
+      },
+      {
+        "prompt": "別の分数を使います。 4/7 ×（9 ＋ 3）を、かっこの外の分数を中の数にそれぞれかける形に変えます。合う式を選びましょう。\n1：4/7 × 9 ＋ 3\n2：（4/7 ＋ 9）× 3\n3：4/7 × 9 ＋ 4/7 × 3",
+        "answer": "3",
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        },
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "id": "G6FRULE-2",
+        "target": "o6-frac-properties",
+        "role": "probe",
+        "context": "対照1",
+        "scope": "focus",
+        "load": "reduced",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          3,
+          1
+        ]
+      },
+      {
+        "prompt": "二つの数をまとめた式です。 5/9 ×（3 ＋ 8）を、かっこの外の分数を中の数にそれぞれかける形に変えます。合う式を選びましょう。\n1：（5/9 ＋ 3）× 8\n2：5/9 × 3 ＋ 5/9 × 8\n3：5/9 × 3 ＋ 8",
+        "answer": "2",
+        "predictions": {
+          "H1": "3",
+          "H2": "1"
+        },
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "id": "G6FRULE-3",
+        "target": "o6-frac-properties",
+        "role": "probe",
+        "context": "対照2",
+        "scope": "focus",
+        "load": "reduced",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          2,
+          1
+        ]
+      },
+      {
+        "prompt": "かっこのある式です。 2/11 ×（5 ＋ 6）を、かっこの外の分数を中の数にそれぞれかける形に変えます。合う式を選びましょう。\n1：2/11 × 5 ＋ 2/11 × 6\n2：2/11 × 5 ＋ 6\n3：（2/11 ＋ 5）× 6",
+        "answer": "1",
+        "predictions": {
+          "H1": "2",
+          "H2": "3"
+        },
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "id": "G6FRULE-4",
+        "target": "o6-frac-properties",
+        "role": "replicate",
+        "context": "再確認",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          1,
+          1
+        ]
+      },
+      {
+        "prompt": "作業メモの式です。 7/12 ×（11 ＋ 5）を、かっこの外の分数を中の数にそれぞれかける形に変えます。合う式を選びましょう。\n1：7/12 × 11 ＋ 5\n2：（7/12 ＋ 11）× 5\n3：7/12 × 11 ＋ 7/12 × 5",
+        "answer": "3",
+        "predictions": {},
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "id": "G6FRULE-5",
+        "target": "o6-frac-properties",
+        "role": "independent",
+        "context": "支援後",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          3,
+          1
+        ]
+      },
+      {
+        "prompt": "長さの計算に使う式です。 8/13 ×（6 ＋ 9）を、かっこの外の分数を中の数にそれぞれかける形に変えます。合う式を選びましょう。\n1：（8/13 ＋ 6）× 9\n2：8/13 × 6 ＋ 8/13 × 9\n3：8/13 × 6 ＋ 9",
+        "answer": "2",
+        "predictions": {},
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "id": "G6FRULE-6",
+        "target": "o6-frac-properties",
+        "role": "transfer",
+        "context": "別場面",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          2,
+          1
+        ]
+      },
+      {
+        "prompt": "計算の形を見直します。 6/19 ×（7 ＋ 12）を、かっこの外の分数を中の数にそれぞれかける形に変えます。合う式を選びましょう。\n1：6/19 × 7 ＋ 6/19 × 12\n2：6/19 × 7 ＋ 12\n3：（6/19 ＋ 7）× 12",
+        "answer": "1",
+        "predictions": {},
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "id": "G6FRULE-7",
+        "target": "o6-frac-properties",
+        "role": "delayed",
+        "context": "後日",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "code": "G6INV",
+    "grade": 6,
+    "target": "r6-inverse-prop",
+    "topic": "s6-inverse",
+    "related": "r6-proportion",
+    "stage": "proportional-change/5",
+    "stagePolicy": "verified",
+    "title": "反比例で積を一定にする",
+    "claim": "反比例で積を一定にする",
+    "hypotheses": [
+      "比例のように同じ倍率をかける",
+      "xの増加分だけyを減らす"
+    ],
+    "practice": "もとの組で x×y を求め、次の x で割る。商でなく積が一定か確かめる。",
+    "process": "式や図のどこを使ったかを指さし・説明で確認し、入力・読解・方略を区別する。",
+    "models": "比例のように同じ倍率をかける／xの増加分だけyを減らす",
+    "interpretation": "数字や選択の回答は仮説を照合する手がかりです。実際の考え方は教師の観察で確かめます。",
+    "items": [
+      {
+        "prompt": "同じ量を等しく分けます。 xと y は反比例します。x が 3 のとき y は 12。x が 6 のとき y はいくつですか。",
+        "answer": "36/6",
+        "predictions": {
+          "H1": "72/3",
+          "H2": "9"
+        },
+        "id": "G6INV-1",
+        "target": "r6-inverse-prop",
+        "role": "anchor",
+        "context": "代表",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          36,
+          6
+        ]
+      },
+      {
+        "prompt": "面積が同じ長方形です。 xと y は反比例します。x が 7 のとき y は 16。x が 7 のとき y はいくつですか。",
+        "answer": "112/7",
+        "predictions": {
+          "H1": "112/7",
+          "H2": "16"
+        },
+        "id": "G6INV-2",
+        "target": "r6-inverse-prop",
+        "role": "probe",
+        "context": "対照1",
+        "scope": "focus",
+        "load": "reduced",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          112,
+          7
+        ]
+      },
+      {
+        "prompt": "水を同じ総量だけ分けます。 xと y は反比例します。x が 4 のとき y は 10。x が 10 のとき y はいくつですか。",
+        "answer": "40/10",
+        "predictions": {
+          "H1": "100/4",
+          "H2": "4"
+        },
+        "id": "G6INV-3",
+        "target": "r6-inverse-prop",
+        "role": "probe",
+        "context": "対照2",
+        "scope": "focus",
+        "load": "reduced",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          40,
+          10
+        ]
+      },
+      {
+        "prompt": "同じ仕事量を分担します。 xと y は反比例します。x が 6 のとき y は 20。x が 10 のとき y はいくつですか。",
+        "answer": "120/10",
+        "predictions": {
+          "H1": "200/6",
+          "H2": "16"
+        },
+        "id": "G6INV-4",
+        "target": "r6-inverse-prop",
+        "role": "replicate",
+        "context": "再確認",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          120,
+          10
+        ]
+      },
+      {
+        "prompt": "反比例の表を作ります。 xと y は反比例します。x が 8 のとき y は 15。x が 12 のとき y はいくつですか。",
+        "answer": "120/12",
+        "predictions": {},
+        "id": "G6INV-5",
+        "target": "r6-inverse-prop",
+        "role": "independent",
+        "context": "支援後",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          120,
+          12
+        ]
+      },
+      {
+        "prompt": "一定の面積を保ちます。 xと y は反比例します。x が 5 のとき y は 18。x が 9 のとき y はいくつですか。",
+        "answer": "90/9",
+        "predictions": {},
+        "id": "G6INV-6",
+        "target": "r6-inverse-prop",
+        "role": "transfer",
+        "context": "別場面",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          90,
+          9
+        ]
+      },
+      {
+        "prompt": "反比例する数の組です。 xと y は反比例します。x が 9 のとき y は 14。x が 21 のとき y はいくつですか。",
+        "answer": "126/21",
+        "predictions": {},
+        "id": "G6INV-7",
+        "target": "r6-inverse-prop",
+        "role": "delayed",
+        "context": "後日",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          126,
+          21
+        ]
+      }
+    ]
+  },
+  {
+    "code": "G6PROP",
+    "grade": 6,
+    "target": "r6-prop-apply",
+    "topic": "tb-r6-prop-apply",
+    "related": "r6-proportion",
+    "stage": "proportional-change/3",
+    "stagePolicy": "verified",
+    "title": "一定の割合で別の値を求める",
+    "claim": "一定の割合で別の値を求める",
+    "hypotheses": [
+      "時間の差をそのまま距離に足す",
+      "時間の比を逆に使う"
+    ],
+    "practice": "一分の距離を出してから、求めたい時間をかける。",
+    "process": "式や図のどこを使ったかを指さし・説明で確認し、入力・読解・方略を区別する。",
+    "models": "時間の差をそのまま距離に足す／時間の比を逆に使う",
+    "interpretation": "数字や選択の回答は仮説を照合する手がかりです。実際の考え方は教師の観察で確かめます。",
+    "items": [
+      {
+        "prompt": "荷物を運ぶ台車です。 同じ割合で進みます。4 分で 36 m 進みます。7 分では何 m 進みますか。",
+        "answer": "252/4",
+        "predictions": {
+          "H1": "39",
+          "H2": "144/7"
+        },
+        "id": "G6PROP-1",
+        "target": "r6-prop-apply",
+        "role": "anchor",
+        "context": "代表",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          252,
+          4
+        ]
+      },
+      {
+        "prompt": "工作のモーターが動きます。 同じ割合で進みます。9 分で 9 m 進みます。12 分では何 m 進みますか。",
+        "answer": "108/9",
+        "predictions": {
+          "H1": "12",
+          "H2": "81/12"
+        },
+        "id": "G6PROP-2",
+        "target": "r6-prop-apply",
+        "role": "probe",
+        "context": "対照1",
+        "scope": "focus",
+        "load": "reduced",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          108,
+          9
+        ]
+      },
+      {
+        "prompt": "ゆっくり進む模型です。 同じ割合で進みます。7 分で 56 m 進みます。7 分では何 m 進みますか。",
+        "answer": "392/7",
+        "predictions": {
+          "H1": "56",
+          "H2": "392/7"
+        },
+        "id": "G6PROP-3",
+        "target": "r6-prop-apply",
+        "role": "probe",
+        "context": "対照2",
+        "scope": "focus",
+        "load": "reduced",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          392,
+          7
+        ]
+      },
+      {
+        "prompt": "模型がまっすぐ進みます。 同じ割合で進みます。5 分で 45 m 進みます。11 分では何 m 進みますか。",
+        "answer": "495/5",
+        "predictions": {
+          "H1": "51",
+          "H2": "225/11"
+        },
+        "id": "G6PROP-4",
+        "target": "r6-prop-apply",
+        "role": "replicate",
+        "context": "再確認",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          495,
+          5
+        ]
+      },
+      {
+        "prompt": "ベルトの移動です。 同じ割合で進みます。8 分で 104 m 進みます。13 分では何 m 進みますか。",
+        "answer": "1352/8",
+        "predictions": {},
+        "id": "G6PROP-5",
+        "target": "r6-prop-apply",
+        "role": "independent",
+        "context": "支援後",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          1352,
+          8
+        ]
+      },
+      {
+        "prompt": "糸が送り出されます。 同じ割合で進みます。12 分で 168 m 進みます。17 分では何 m 進みますか。",
+        "answer": "2856/12",
+        "predictions": {},
+        "id": "G6PROP-6",
+        "target": "r6-prop-apply",
+        "role": "transfer",
+        "context": "別場面",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          2856,
+          12
+        ]
+      },
+      {
+        "prompt": "ベルトで材料を運びます。 同じ割合で進みます。11 分で 88 m 進みます。15 分では何 m 進みますか。",
+        "answer": "1320/11",
+        "predictions": {},
+        "id": "G6PROP-7",
+        "target": "r6-prop-apply",
+        "role": "delayed",
+        "context": "後日",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          1320,
+          11
+        ]
+      }
+    ]
+  },
+  {
+    "code": "G6RSCALE",
+    "grade": 6,
+    "target": "r6-scale",
+    "topic": "tb-r6-scale",
+    "related": "r6-ratio",
+    "stage": "scale-drawings/7",
+    "stagePolicy": "verified",
+    "title": "実際の長さと図の長さを対応づける",
+    "claim": "実際の長さと図の長さを対応づける",
+    "hypotheses": [
+      "実際の数字を図の長さに写す",
+      "差が同じだと考えて足す"
+    ],
+    "practice": "既知の実際と図の対応をそろえて、比例で別の実際の長さを図に移す。",
+    "process": "式や図のどこを使ったかを指さし・説明で確認し、入力・読解・方略を区別する。",
+    "models": "実際の数字を図の長さに写す／差が同じだと考えて足す",
+    "interpretation": "数字や選択の回答は仮説を照合する手がかりです。実際の考え方は教師の観察で確かめます。",
+    "items": [
+      {
+        "prompt": "展示会場の見取り図です。 実際の 12 m が図の 3 cm に当たります。実際の 32 m は同じ図で何 cm になりますか。",
+        "answer": "96/12",
+        "predictions": {
+          "H1": "32",
+          "H2": "23"
+        },
+        "id": "G6RSCALE-1",
+        "target": "r6-scale",
+        "role": "anchor",
+        "context": "代表",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          96,
+          12
+        ]
+      },
+      {
+        "prompt": "模型の台の図です。 実際の 6 m が図の 6 cm に当たります。実際の 11 m は同じ図で何 cm になりますか。",
+        "answer": "66/6",
+        "predictions": {
+          "H1": "11",
+          "H2": "11"
+        },
+        "id": "G6RSCALE-2",
+        "target": "r6-scale",
+        "role": "probe",
+        "context": "対照1",
+        "scope": "focus",
+        "load": "reduced",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          66,
+          6
+        ]
+      },
+      {
+        "prompt": "花壇の配置図です。 実際の 14 m が図の 5 cm に当たります。実際の 14 m は同じ図で何 cm になりますか。",
+        "answer": "70/14",
+        "predictions": {
+          "H1": "14",
+          "H2": "5"
+        },
+        "id": "G6RSCALE-3",
+        "target": "r6-scale",
+        "role": "probe",
+        "context": "対照2",
+        "scope": "focus",
+        "load": "reduced",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          70,
+          14
+        ]
+      },
+      {
+        "prompt": "教室の並びを図にします。 実際の 15 m が図の 4 cm に当たります。実際の 45 m は同じ図で何 cm になりますか。",
+        "answer": "180/15",
+        "predictions": {
+          "H1": "45",
+          "H2": "34"
+        },
+        "id": "G6RSCALE-4",
+        "target": "r6-scale",
+        "role": "replicate",
+        "context": "再確認",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          180,
+          15
+        ]
+      },
+      {
+        "prompt": "散歩道を図に描きます。 実際の 27 m が図の 9 cm に当たります。実際の 48 m は同じ図で何 cm になりますか。",
+        "answer": "432/27",
+        "predictions": {},
+        "id": "G6RSCALE-5",
+        "target": "r6-scale",
+        "role": "independent",
+        "context": "支援後",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          432,
+          27
+        ]
+      },
+      {
+        "prompt": "二つの花壇を同じ縮め方で描きます。 実際の 35 m が図の 7 cm に当たります。実際の 85 m は同じ図で何 cm になりますか。",
+        "answer": "595/35",
+        "predictions": {},
+        "id": "G6RSCALE-6",
+        "target": "r6-scale",
+        "role": "transfer",
+        "context": "別場面",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          595,
+          35
+        ]
+      },
+      {
+        "prompt": "小さな案内図を作ります。 実際の 42 m が図の 6 cm に当たります。実際の 105 m は同じ図で何 cm になりますか。",
+        "answer": "630/42",
+        "predictions": {},
+        "id": "G6RSCALE-7",
+        "target": "r6-scale",
+        "role": "delayed",
+        "context": "後日",
+        "scope": "focus",
+        "load": "core",
+        "format": "fraction",
+        "oracle": "ratio",
+        "args": [
+          630,
+          42
+        ]
+      }
+    ]
+  },
+  {
+    "code": "G6SUBST",
+    "grade": 6,
+    "target": "x6-letter-expression",
+    "topic": "s6-letter",
+    "related": "x6-letter-meaning",
+    "stage": "letter-expressions/2",
+    "stagePolicy": "verified",
+    "title": "文字に数を入れて式全体の値を求める",
+    "claim": "文字に数を入れて式全体の値を求める",
+    "hypotheses": [
+      "足す数をかけ算の括弧に入れる",
+      "かけ算を足し算として扱う"
+    ],
+    "practice": "指定された数を文字の枠に置き、かけ算を先にしてから残りを足す。",
+    "process": "式や図のどこを使ったかを指さし・説明で確認し、入力・読解・方略を区別する。",
+    "models": "足す数をかけ算の括弧に入れる／かけ算を足し算として扱う",
+    "interpretation": "数字や選択の回答は仮説を照合する手がかりです。実際の考え方は教師の観察で確かめます。",
+    "items": [
+      {
+        "prompt": "袋に入った個数の式です。 式は 4 × x ＋ 3 です。x に 5 を入れると、式の値はいくつですか。",
+        "answer": "23",
+        "predictions": {
+          "H1": "35",
+          "H2": "12"
+        },
+        "id": "G6SUBST-1",
+        "target": "x6-letter-expression",
+        "role": "anchor",
+        "context": "代表",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          23,
+          1
+        ]
+      },
+      {
+        "prompt": "型紙の幅を表す式です。 式は 7 × x ＋ 9 です。x に 1 を入れると、式の値はいくつですか。",
+        "answer": "16",
+        "predictions": {
+          "H1": "16",
+          "H2": "17"
+        },
+        "id": "G6SUBST-2",
+        "target": "x6-letter-expression",
+        "role": "probe",
+        "context": "対照1",
+        "scope": "focus",
+        "load": "reduced",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          16,
+          1
+        ]
+      },
+      {
+        "prompt": "個数を合わせる式です。 式は 2 × x ＋ 13 です。x に 2 を入れると、式の値はいくつですか。",
+        "answer": "17",
+        "predictions": {
+          "H1": "30",
+          "H2": "17"
+        },
+        "id": "G6SUBST-3",
+        "target": "x6-letter-expression",
+        "role": "probe",
+        "context": "対照2",
+        "scope": "focus",
+        "load": "reduced",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          17,
+          1
+        ]
+      },
+      {
+        "prompt": "順に並べた数の式です。 式は 8 × x ＋ 6 です。x に 3 を入れると、式の値はいくつですか。",
+        "answer": "30",
+        "predictions": {
+          "H1": "42",
+          "H2": "17"
+        },
+        "id": "G6SUBST-4",
+        "target": "x6-letter-expression",
+        "role": "replicate",
+        "context": "再確認",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          30,
+          1
+        ]
+      },
+      {
+        "prompt": "組の数に応じた式です。 式は 11 × x ＋ 4 です。x に 6 を入れると、式の値はいくつですか。",
+        "answer": "70",
+        "predictions": {},
+        "id": "G6SUBST-5",
+        "target": "x6-letter-expression",
+        "role": "independent",
+        "context": "支援後",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          70,
+          1
+        ]
+      },
+      {
+        "prompt": "作業の材料の数です。 式は 9 × x ＋ 8 です。x に 7 を入れると、式の値はいくつですか。",
+        "answer": "71",
+        "predictions": {},
+        "id": "G6SUBST-6",
+        "target": "x6-letter-expression",
+        "role": "transfer",
+        "context": "別場面",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          71,
+          1
+        ]
+      },
+      {
+        "prompt": "集めた物の数を表す式です。 式は 12 × x ＋ 5 です。x に 4 を入れると、式の値はいくつですか。",
+        "answer": "53",
+        "predictions": {},
+        "id": "G6SUBST-7",
+        "target": "x6-letter-expression",
+        "role": "delayed",
+        "context": "後日",
+        "scope": "focus",
+        "load": "core",
+        "format": "integer",
+        "oracle": "ratio",
+        "args": [
+          53,
+          1
+        ]
+      }
+    ]
+  }
+]
