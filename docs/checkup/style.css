@@ -20,3 +20,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .clock-hand.short{width:.32rem;height:25%}
 .clock-hand.long{width:.19rem;height:34%}
 .clock-pin{left:50%;top:50%;width:.42rem;height:.42rem;border-radius:50%;background:currentColor}
+
+.check-ruler{display:block;width:min(100%,390px);height:auto;margin:.25rem 0 .85rem;color:#172e3e}
+.check-ruler text{fill:currentColor;font-variant-numeric:tabular-nums}
+.ruler-object,.ruler-number{font-size:15px;font-weight:650}.ruler-unit{font-size:12px}
+.ruler-body{fill:#fff5d6;stroke:#977e3e}.ruler-span{fill:#8bcbd1;stroke:#18576b}
+.ruler-tick{stroke:currentColor;stroke-width:1.15}
+.unit-field{display:flex;align-items:center;gap:.55rem}.unit-field input{min-width:0}.answer-unit{font-weight:650;white-space:nowrap}
+.fields.with-unit{display:grid;justify-items:start;gap:.18rem}

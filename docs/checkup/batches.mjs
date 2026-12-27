@@ -119,3 +119,35 @@ export function resolvedPracticeStep(family,registry){
   const candidates=registry?.steps.filter(([, ,...topics])=>topics.includes(family.topic))||[];
   return candidates.find(([id])=>id===(family.stage||preferred[family.code]))||candidates[0];
 }
+
+const unitSymbols=new Map(Object.entries({
+  mm2:'mm²',cm2:'cm²',m2:'m²',km2:'km²',cm3:'cm³',m3:'m³',
+  平方ミリメートル:'mm²',平方センチメートル:'cm²',平方メートル:'m²',平方キロメートル:'km²',
+  立方センチメートル:'cm³',立方メートル:'m³',キログラム:'kg',グラム:'g',
+  ミリリットル:'mL',デシリットル:'dL',リットル:'L',ml:'mL',dl:'dL',l:'L',
+  キロメートル:'km',ミリメートル:'mm',センチメートル:'cm',メートル:'m',パーセント:'%',
+}));
+const unitRequest=/(?:(秒速|分速|時速)\s*)?(?:何|なん)\s*(平方ミリメートル|平方センチメートル|平方メートル|平方キロメートル|立方センチメートル|立方メートル|キログラム|グラム|ミリリットル|デシリットル|リットル|キロメートル|ミリメートル|センチメートル|メートル|パーセント|km2|cm2|mm2|m2|cm3|m3|km\/h|m\/s|m\/分|km|cm|mm|mL|ml|dL|dl|L|l|kg|g|ha|m|t|a|%|円|分|秒|時間|度|倍|点)(?=\s*(?:ぐらい|くらい|分|に|で|を|と|か|でしょう|です|ある|あれば|あります|必要|[？?。！!、]|$))/gu;
+
+export function responseUnit(q){
+  if(q.choices||!['integer','decimal'].includes(q.format))return null;
+  const asks=[...q.prompt.normalize('NFKC').matchAll(unitRequest)];
+  if(asks.length!==1)return null;
+  const [,rate,token]=asks[0];
+  const unit=unitSymbols.get(token)||token;
+  if(rate&&!['m','km','cm','mm'].includes(unit))return null;
+  return rate ? unit+({秒速:'/s',分速:'/分',時速:'/h'}[rate]) : unit;
+}
+
+const rulerWindows=Object.freeze({
+  L1:[0,12,'テープ'],L2:[0,8,'ひも'],L3:[0,10,'紙'],L4:[0,14,'線'],
+  L5:[0,15,'鉛筆'],L6:[24,41,'色をぬった部分',5],L7:[5,21,'板',5],
+});
+
+export function rulerFigure(q){
+  if(q.oracle!=='gap'||q.target!=='me3-length-measure'||!Object.hasOwn(rulerWindows,q.id))return null;
+  const [min,max,object,labelEvery=1]=rulerWindows[q.id];
+  const [start,end]=q.args;
+  if(!Number.isInteger(start)||!Number.isInteger(end)||start<min||end>max||start>=end)return null;
+  return {min,max,start,end,object,labelEvery};
+}

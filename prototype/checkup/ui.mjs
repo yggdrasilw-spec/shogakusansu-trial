@@ -1,5 +1,5 @@
 import {create,current,nextCheck,observation,transition,version,inGradeScope} from './engine.mjs';
-import {grade3BatchFiles,upperBatchFiles,withPublishedBank,resolvedPracticeStep} from './batches.mjs';
+import {grade3BatchFiles,upperBatchFiles,withPublishedBank,resolvedPracticeStep,responseUnit,rulerFigure} from './batches.mjs';
 const main=document.querySelector('#checkup'), storageNote=document.querySelector('#storage-note');
 const key='sansu-step:checkup:1', draftKey=key+':draft';
 let bank, pack, saved=true, busy=false, showGrade=false, s, draft={item:null,format:null,values:{},guess:false};
@@ -175,10 +175,20 @@ function fields(form,q) {
     input.id=id;input.type='text';input.inputMode=draft.format==='decimal'?'decimal':'numeric';input.autocomplete='off';input.maxLength=24;
     input.value=draft.values[id]||'';
     input.oninput=()=>{draft.values[id]=input.value;keepDraft();};
-    label.append(input);out.append(label);
+    const suffix=id==='value'&&draft.format!=='fraction' ? responseUnit(q) : null;
+    if(suffix){
+      const row=el('span',undefined,'unit-field');
+      const unit=el('span',suffix,'answer-unit');
+      unit.id='answer-unit';input.setAttribute('aria-describedby',unit.id);
+      label.htmlFor=input.id;
+      row.append(input,unit);out.append(label,row);
+      out.classList.add('with-unit');
+    }else{
+      label.append(input);out.append(label);
+    }
   };
   if(draft.format==='fraction'){add('numerator','分子');add('denominator','分母');}
-  else add('value',/[％%]/.test(q.prompt)&&q.oracle!=='ratio'?'答え（％の前の数）':'答え');
+  else add('value',responseUnit(q)?'答え（数だけ）':/[％%]/.test(q.prompt)&&q.oracle!=='ratio'?'答え（％の前の数）':'答え');
   form.append(out);
 }
 function clockFace([hour,minute]){
@@ -203,6 +213,29 @@ function clockFace([hour,minute]){
   dial.append(el('span',undefined,'clock-pin'));
   return dial;
 }
+function rulerSvg({min,max,start,end,object,labelEvery}){
+  const ns='http://www.w3.org/2000/svg';
+  const make=(name,attrs,text)=>{
+    const node=document.createElementNS(ns,name);
+    for(const [key,value] of Object.entries(attrs))node.setAttribute(key,value);
+    if(text!==undefined)node.textContent=text;
+    return node;
+  };
+  const x=n=>14+(n-min)*260/(max-min);
+  const svg=make('svg',{viewBox:'0 0 288 107',class:'check-ruler',role:'img',
+    'aria-label':object+'と目盛。左の端は'+start+'センチメートル、右の端は'+end+'センチメートル。'});
+  svg.append(
+    make('text',{x:14,y:16,class:'ruler-object'},object),
+    make('rect',{x:x(start),y:23,width:x(end)-x(start),height:17,class:'ruler-span'}),
+    make('rect',{x:12,y:47,width:264,height:56,rx:4,class:'ruler-body'}));
+  for(let n=min;n<=max;n++){
+    const marked=n%labelEvery===0||n===start||n===end;
+    svg.append(make('line',{x1:x(n),x2:x(n),y1:48,y2:marked?67:59,class:'ruler-tick'}));
+    if(marked)svg.append(make('text',{x:x(n),y:84,'text-anchor':'middle',class:'ruler-number'},String(n)));
+  }
+  svg.append(make('text',{x:273,y:98,'text-anchor':'end',class:'ruler-unit'},'cm'));
+  return svg;
+}
 function question(){
   const q=current(bank,s);
   if(!q){summary();return;}
@@ -214,6 +247,8 @@ function question(){
   const inSurvey=['anchor','probe','replicate'].includes(q.role);
   const progress=inSurvey ? 'この回の '+(s.scanCount+1)+' 問目・最大12問' : q.role==='delayed' ? 'あとで試す新しい問題' : q.role==='transfer' ? '別の場面の問題' : '練習と別の問題';
   body.append(el('p',title(f)+' ｜ '+progress,'note'),el('p',q.prompt,'prompt'));
+  const ruler=rulerFigure(q);
+  if(ruler)body.append(rulerSvg(ruler));
   if(q.oracle==='clockPart')body.append(clockFace(q.args));
   fields(form,q);
   if(q.format==='fraction'&&!q.choices) form.append(button(draft.format==='fraction'?'小数で入力する':'分数で入力する',()=>{
