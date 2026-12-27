@@ -5,7 +5,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||"playwright");
 
 (async()=>{
   const {previewServer}=await import("./serve-checkup.mjs");
-  const docs=path.resolve(__dirname,"../docs");
+  const docs=path.resolve(process.env.CHECKUP_PUBLICATION_ROOT||path.join(__dirname,"../docs"));
   const server=previewServer(docs,docs);
   await new Promise(res=>server.listen(0,"127.0.0.1",res));
   let browser;
