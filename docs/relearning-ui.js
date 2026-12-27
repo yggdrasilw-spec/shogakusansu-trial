@@ -188,6 +188,16 @@ function updateRecommendation(){const g=$('auto-grade').value;const t=state.next
 function renderTopics(){const old=$('topic').value,g=$('grade').value;const groups=new Map();for(const t of state.topics.filter(t=>!g||String(t.grade)===g)){const key=t.grade?'小'+t.grade+'のめやす':'考え方';if(!groups.has(key)){const group=document.createElement('optgroup');group.label=key;groups.set(key,group);}const option=element('option',label(t.id));option.value=t.id;groups.get(key).append(option);}$('topic').replaceChildren(...groups.values());if([...$('topic').options].some(o=>o.value===old))$('topic').value=old;}
 // Short examples use separate objects and numbers from the practice prompt.
 const firstExamples={
+ 'tb-d1-picture':{cue:'上の丸を数えたら、その続きから下の四角を数えよう。上下をどちらも数えよう。',
+   frames:[['上：●\n下：■■■','絵の列を上と下に分けて見ます。'],['上：①\n下：②③④','下を１から数え直さず、上の続きから数えます。'],['1 ＋ 3 ＝ 4','二つの列を合わせると４こです。']]},
+ 'tb-m-conservation':{cue:'並べ方が変わったら、増やしたか取ったかを先に見よう。動かしただけのときも数え直せるよ。',
+   frames:[['●●●●●●●●','ビーズは８こ。全部に名前をつけるつもりで見ます。'],['● ● ● ● ● ● ● ●','一つずつ横にずらしました。一つも足したり取ったりしていません。'],['同じ８こ　→　１こ足すと９こ','広がり方と個数はべつ。足したときはじめて個数が変わります。']]},
+ 'tb-m-partwhole':{cue:'全部の数だけ場所を作ろう。左に置いた数をそこから分け、右に残る場所を数えよう。',
+   frames:[['全部：● ● ●','全部が３こ入るわくを作ります。'],['左：● ｜ 右：● ●','左に置く１こを分けます。'],['3 − 1 ＝ 2','左に入らなかった２こが右にあります。']]},
+ 'tb-x1-picture-to-expression':{cue:'一つ目のまとまりの数、つぎのまとまりの数を見よう。合わせるので、二つの数に「＋」をはさもう。',
+   frames:[['赤：◆　青：●●●','赤い飾りが１こ、青い飾りが３こ。'],['◆ ＋ ●●●','二つを同じ箱に入れます。だから「＋」です。'],['1 ＋ 3 ＝ 4','「１と３を合わせると４」を式で書けます。']]},
+ 'tb-x1-read-expression':{cue:'「＋」の左と右の数に、それぞれ何が当たるか見よう。二つを合わせたのが答えだよ。',
+   frames:[['1 ＋ 5','左が１、右が５。何を合わせるか、お話にしてみます。'],['かごにある ○　＋　今入れる ●●●●●','１この実があるかごに、５こ入れます。'],['かご：○●●●●●\n1 ＋ 5 ＝ 6','式が表していたのは、かごに入った全部の６こです。']]},
  'tb-g1-compose-decompose':{cue:'一まいごとに、向かい合う角を線で結ぼう。線の両側にできる三角を数えよう。',
    frames:[['□','四角い紙の、左上と右下の角を見ます。'],['◣◥','二つの角を結ぶ線で切ると、一まいから三角が２まい。'],['◣◥ ｜ ◣◥','別の紙でも同じ。２まい切ると三角が４まいです。']]},
  'tb-g1-position':{cue:'左はしを１ばん目にしよう。指す点も数えてから、その点より右の点を足そう。',
