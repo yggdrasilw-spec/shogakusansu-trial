@@ -188,6 +188,26 @@ function updateRecommendation(){const g=$('auto-grade').value;const t=state.next
 function renderTopics(){const old=$('topic').value,g=$('grade').value;const groups=new Map();for(const t of state.topics.filter(t=>!g||String(t.grade)===g)){const key=t.grade?'小'+t.grade+'のめやす':'考え方';if(!groups.has(key)){const group=document.createElement('optgroup');group.label=key;groups.set(key,group);}const option=element('option',label(t.id));option.value=t.id;groups.get(key).append(option);}$('topic').replaceChildren(...groups.values());if([...$('topic').options].some(o=>o.value===old))$('topic').value=old;}
 // Short examples use separate objects and numbers from the practice prompt.
 const firstExamples={
+ 'c-same':{cue:'分母が同じなら、同じ大きさの小片が何こあるか合わせよう。',step:'fraction-three/7',frames:[["1/7 ＋ 2/7","一枚の帯を７等分し、そのうちの一片を使います。"],["■ ＋ ■■","同じ大きさの小片を一つずつ寄せます。"],["3/7","集まったのは３こ。一片の大きさが七分の一なので、分母は７のままです。"]]},
+ 'c-unit':{cue:'全体を何等分したかを下、集めた小片の数を上に書こう。',step:'fraction-three/2',frames:[["一枚の帯 → 同じ大きさの４片","一片を指します。これが四分の一。"],["■ ■ ■ □","その一片を３こ集めます。"],["3/4","４等分の「４」と、３片の「３」を別々に読みます。"]]},
+ 's3-dec-add':{cue:'小数点をそろえて、一の位と0.1の位を別々に足そう。',step:'decimal-add-sub/2',frames:[["12.7＋1.6","一の位を上下でそろえ、0.1の位もそろえます。"],["７片＋６片＝13片","0.1が10こで１になるので、１を一の位に移します。"],["12.7＋1.6＝14.3","一の数と、残った0.1が３こです。"]]},
+ 's3-dec-sub':{cue:'0.1の位が足りないときは、一の位の１を0.1の10こに分けよう。',step:'decimal-add-sub/4',frames:[["14.2−1.8","0.1が２こしかなく８こ取れません。"],["14→13と、0.1の２こ→12こ","一の位から１をほどきます。"],["13−1＝12 ／ 12−8＝4","整数部分が12、0.1が４こなので12.4です。"]]},
+ 's3-dec-unit':{cue:'0.1を十こずつまとめよう。できた「１」の数と、ばらの0.1の数を書くよ。',step:'decimal-add-sub/2',frames:[["0.1 の札が 54枚","同じ札を十枚ずつ重ねます。"],["【10枚】×５山＋４枚","十枚の山一つが１です。"],["5.4","１が５つ、0.1が４こです。"]]},
+ 'tb-f3-dec-frac-tenth':{cue:'十分の一の小片を、分数と小数の二つの呼び方で読もう。',frames:[["１を 10 等分した帯","一マスが1/10で、小数では0.1です。"],["■ ■ ■ ■ ■ □ □ □ □ □","同じ一マスを５こ取ります。"],["5/10＝0.5","どちらの表記も同じ５マス分を表します。"]]},
+ 'tb-f3-dec-meaning':{cue:'1Lの線を十に分けた、一つ分が0.1L。水面までの区間を数えよう。',frames:[["１ L の計量容器","満水までを十の同じ目盛りに分けます。"],["一目盛り：１ L の 1/10","小数で0.1L分です。"],["７目盛りまで → 0.7 L","目盛り線の本数ではなく、底から水面までの区間を数えました。"]]},
+ 'tb-f3-frac-comparable':{cue:'二本の帯を同じ長さ・同じ分け方にそろえ、色がはみ出す区間の数を数えよう。',step:'fraction-three/6',frames:[["■ ■ ■ ■ □ □ □ □","上の帯は８等分の４片です。"],["■ ■ □ □ □ □ □ □","下の帯は同じ８等分の２片。左はしをそろえます。"],["色の差は２片 → 2/8","一片の大きさは共通なので、差も８分のいくつで表します。"]]},
+ 'tb-f3-frac-meaning':{cue:'１mを同じ長さに何等分したか見て、そのうち取った小片を数えよう。',step:'fraction-three/2',frames:[["１ mのひも → 同じ長さの７片","小片一つは七分の一mです。"],["■■■□□□□","その小片を３つ選びます。"],["3/7 m","「全体の何等分か」と「何こ集めたか」を分数に入れます。"]]},
+ 's3-elapsed':{cue:'時をまたぐときは、次のちょうどの時で区切ろう。前と後の分をたそう。',step:'time-calc/3',frames:[["8:48 ── 9:00 ── 9:15","時計の９時ちょうどに印をつけます。"],["8:48→9:00 は12分 ／ 9:00→9:15 は15分","二つの区間を別々に読みます。"],["12＋15＝27分","時こくの数字そのものではなく、二つの間隔を足します。"]]},
+ 's3-km':{cue:'kmを1000mずつのまとまりに直して、残りのmを足そう。',frames:[["2 km と 35 m","大きな区間と残りの距離を分けます。"],["【1000m】【1000m】＋ 35m","2kmを2つの1000mに置き換えます。"],["2035 m","mどうしなら、そのまま足せます。"]]},
+ 's3-seconds':{cue:'１分は60秒。分の数だけ60秒を並べ、余った秒を足そう。',step:'time-calc/9',frames:[["2分 57秒","秒に直すのは、分の部分です。"],["【60秒】【60秒】＋57秒","１分ずつを60秒に置き換えます。"],["177秒","同じ秒の単位で合わせます。"]]},
+ 's3-tick-step':{cue:'目盛り線の本数ではなく、線と線の「間」を何つ通るかを数えよう。',step:'large-number/5',frames:[["10 ├──┼──┼──┤ 25","両端の値の差を見ます。"],["15を３区間で等しく分ける","線は４本でも、間は３つです。"],["15÷3＝5","一つの区間で５ずつ増えます。"]]},
+ 's3-tick-value':{cue:'左端の値を出発点にして、一目盛りずつ同じ数を足そう。',frames:[["12 ├──┼──┼──▲","出発点は０ではなく12です。"],["12 → 16 → 20 → 24","一目盛り４ずつ、右へ３区間進みます。"],["12＋4×3＝24","出発点の12も答えに含めます。"]]},
+ 's3-tick-visual':{cue:'両端の差を間の数で分け、それから左から印までをたどろう。',step:'large-number/5',frames:[["10 ├──┼──▲──┤ 25","両端の差は15、間は三つ。"],["10 → 15 → 20 → 25","一つの間は５ずつです。"],["▲は20","左の10から二つ右へ進んだ場所を読みました。"]]},
+ 's3-weight':{cue:'kgを1000gずつに替えてから、元のgと合わせよう。',step:'weight/6',frames:[["2kg と 37g","まずkgのところだけを見ます。"],["【1000g】【1000g】＋37g","二つの大きなまとまりをgに直します。"],["2037g","残りの37gをたして、gで答えます。"]]},
+ 'tb-me3-length-measure':{cue:'棒が０から始まっていないときは、右の目盛りから左の目盛りをひこう。',frames:[["3cm ├─────┤ 11cm","棒の左端は３、右端は11です。"],["棒があるのは３から１１まで","棒のない０から３までは数えません。"],["11−3＝8cm","二つの端の差が棒の長さです。"]]},
+ 'tb-me3-metric-prefix':{cue:'キロは1000まとまり。mが1000集まると1kmだよ。',step:'g3-metric-compare/1',frames:[["1000 m の道を一本にまとめる","大きくまとめて１kmと呼びます。"],["【1000m】を２本分","1kmを２つ並べます。"],["2km＝2000m","キロの数と、細かい単位での数を区別します。"]]},
+ 'tb-me3-metric-structure':{cue:'何を測る量か先に見よう。重さなら同じ「g」どうしで考えよう。',step:'g3-metric-compare/1',frames:[["【1000 g】→【1 kg】","重さの、大きい単位への交換です。"],["【1 kg】【1 kg】","同じ1000gのまとまりが二つ。"],["2kg＝2000g","長さのmや、かさのLと混ぜず、重さのgで表します。"]]},
+ 'tb-me3-weight-measure':{cue:'左の値から出発し、一目盛りの重さを、印までの区間数だけ足そう。',step:'weight/8',frames:[["15g ├──┼──▲","左は15g、一区間は５gです。"],["15 → 20 → 25g","印は２区間右にあります。"],["15＋5×2＝25g","０から数え直さず、左の15gを含めます。"]]},
  'b-basic':{cue:'わる数の段で、全部の数になるかけ算を探そう。',step:'division/8',frames:[["42 ÷ 6","６をいくつ集めれば42でしょう。"],["6×6＝36 → 6×7＝42","九九の６の段を一つずつ進みます。"],["42 ÷ 6＝7","42に届いた７が商です。"]]},
  'b-ceiling':{cue:'いっぱいになった車を数えたあと、残った人も乗る車が必要か確かめよう。',step:'division-remainder/5',frames:[["13人を１台に4人まで","４人そろうたびに一台を使います。"],["【４】【４】【４】残り１人","満員の車は３台です。"],["３台＋あと１台＝４台","残った一人も乗るので、もう一台を使います。"]]},
  'b-group':{cue:'一袋分の個数を先に決めよう。同じ個数を入れ終えた袋を数えよう。',step:'division/4',frames:[["18この木の実 ／ 一袋３こ","３こ入るごとに袋を一つ横へ移します。"],["【３】【３】【３】【３】【３】【３】","３こずつ入った袋が６つできました。"],["18÷3＝6袋","わる数は一袋分、答えは袋の数です。"]]},
@@ -457,7 +477,11 @@ function showFirstExample(model,topic) {
   });
   const clock=element('div','');
   if(model.clock)renderVisualTask({prompt:'見本\n図データ：'+JSON.stringify({kind:'clock',hour:model.clock,minute:0})},clock,'tb-me1-clock');
-  else clock.hidden=true;
+  else if(topic==='tb-me3-length-measure'){
+   renderVisualTask({prompt:'見本\n図データ：'+JSON.stringify({kind:'ruler',a:3,b:8,start:3,step:1,unit:'cm'})},clock,topic);
+  }else if(topic==='tb-me3-weight-measure'){
+   renderVisualTask({prompt:'見本\n図データ：'+JSON.stringify({kind:'ruler',a:1,b:2,start:15,step:5,unit:'g'})},clock,topic);
+  }else clock.hidden=true;
   host.replaceChildren(step,clock,figure,element('p',caption),next);
   const resource=exampleResource(model,topic);
   if(resource)host.append(element('p',''),resource);
