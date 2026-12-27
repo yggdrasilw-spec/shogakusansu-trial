@@ -1,6 +1,6 @@
 {
   "status": "pass",
-  "artifact_sha256": "46f17bad75c61c87b51712d772e10ed4dad8c457c376eadba033e822f5d11e7d",
+  "artifact_sha256": "6b07fd0ca772d33800a236f761f1a98168ca1942981010f94f98308980fb8edd",
   "rows": 1411,
   "topics": [
     "a-basic",

@@ -104,3 +104,6 @@ select,input{min-height:44px}#answer-fields input:focus{border-color:var(--accen
 .node-practice p{margin:0 0 6px}
 #practice-topics{scroll-margin-top:75px}
 @media(max-width:420px){.learning-entry-options{display:grid}.learning-entry-options button{text-align:left}.learning-entry-primary{width:100%}}
+
+/* The DB generator keeps its original checkup entry beside the summary. */
+.learning-entry ~ p:has(> a[href="./checkup/"]){display:none}

@@ -7,7 +7,7 @@ const site="https://yggdrasilw-spec.github.io";
 async function run(browser,width,touch){
   const context=await browser.newContext({viewport:{width,height:760},hasTouch:touch,isMobile:touch});
   try{
-    const roots={"/shogakusansu-trial/":path.resolve(__dirname,"../docs"),"/sansu-hitotsuzutsu/":path.resolve(process.env.QA_APP_ROOT)};
+    const roots={"/shogakusansu-trial/":path.resolve(process.env.CHECKUP_PUBLICATION_ROOT||path.join(__dirname,"../docs")),"/sansu-hitotsuzutsu/":path.resolve(process.env.QA_APP_ROOT)};
     await context.route("**/*",route=>{
       const u=new URL(route.request().url());
       const prefix=Object.keys(roots).find(k=>u.pathname.startsWith(k));
@@ -25,10 +25,14 @@ async function run(browser,width,touch){
     const check=()=>p.getByRole("link",{name:"総チェックを はじめる",exact:true});
     const popup=async link=>(await Promise.all([p.waitForEvent("popup"),act(link)]))[0];
     await p.goto(home);
+    assert.equal(await p.locator('a[href="./checkup/"]:visible').count(),1);
     const cta=await check().boundingBox();
     assert.ok(cta.height>=54&&cta.y+cta.height<600);
     assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width);
     assert.ok(await p.getByRole("heading",{name:"おすすめの練習"}).count());
+    if(process.env.QA_INTEGRATED_SCREENSHOTS) {
+      await p.screenshot({path:path.join(process.env.QA_INTEGRATED_SCREENSHOTS,width+"-home.png")});
+    }
     await act(p.locator('#browse'));
     await act(p.locator('#full-map > summary'));
     const node=p.locator('.tree-node[data-id="s1-tens"]').first();
@@ -36,6 +40,7 @@ async function run(browser,width,touch){
     const mapLesson=await popup(p.locator('#node-practice-link'));
     await mapLesson.getByText(/もとの 学びのマップの タブへ/).waitFor();
     assert.equal(new URL(mapLesson.url()).searchParams.get("topic"),"s1-tens");
+    assert.equal(new URL(mapLesson.url()).searchParams.get("via"),"map");
     await mapLesson.close();
     await p.locator('#node-dialog').waitFor();
     await act(p.locator('#close-node'));
@@ -50,6 +55,7 @@ async function run(browser,width,touch){
     const lesson=await popup(p.getByRole("link",{name:"さんすうひとつずつで練習（別タブ）",exact:true}));
     await lesson.getByText(/もとの 総チェックの タブへ/).waitFor();
     assert.equal(new URL(lesson.url()).hash,"#equation-scene/1");
+    assert.equal(new URL(lesson.url()).searchParams.get("via"),"checkup");
     const direct=lesson.locator(".lesson-db a").first();
     assert.equal(new URL(await direct.getAttribute("href")).searchParams.get("topic"),"tb-x1-read-expression");
     await lesson.close();
@@ -60,6 +66,9 @@ async function run(browser,width,touch){
     const back=p.getByRole("link",{name:"算数ステップの 入口",exact:true});
     await back.waitFor();
     assert.equal(await back.getAttribute("href"),home);
+    assert.equal(await check().getAttribute("href"),home+"checkup/");
+    await p.goto(site+"/sansu-hitotsuzutsu/#grade/1/equation-scene");
+    await p.locator('details[data-unit="equation-scene"][open]').waitFor();
     assert.equal(await check().getAttribute("href"),home+"checkup/");
     await act(back);await check().waitFor();
     await act(p.locator("#start-recommended"));
