@@ -1,9 +1,9 @@
 topic	concept	grade	pool_rows	worked_rows	storyboard_rows	diagram_rows	guidance_screen	priority	existing_guidance	representative_fingerprint
-a-basic	o1-add-basic	1	64	64	0	0	manual-review	next-g1	最初の数の次から、足す個数だけ進む。0なら量は変わらない。	b38101da074d8df6e6e9b8ab3b1100c474738cfb6642e8032141f7a2905c994f
+a-basic	o1-add-basic	1	64	64	0	0	manual-review	implemented	最初の数の次から、足す個数だけ進む。0なら量は変わらない。	b38101da074d8df6e6e9b8ab3b1100c474738cfb6642e8032141f7a2905c994f
 a-complement	o1-compose10	1	9	9	0	0	action-words	implemented	10個の場所に今ある量を置き、空いている場所を数える。	1fac2e9d6e5d0d3d7f89a624ce857a04772817fc951f78bcb4970a744b71a86e
 as-add-transfer	o1-add-basic	1	36	36	0	0	manual-review	implemented	不足分と残りを分け、10と残りを合わせる。5のまとまり等の別方略も認める。	86d04cc03b426aa7ee083a69e37aca4c7e266998e27394c9acacb04800f2668a
-as-sub-basic	o1-sub-basic	1	55	55	0	0	action-words	next-g1	引く数が0なら元の量、全部を引いたら0。数え戻しの開始位置を確認する。	6249ae9be5393a1853929457079407fd047c0be83fa785d940f9dbf681f75036
-as-sub-ten	o1-compose10	1	11	11	0	0	manual-review	next-g1	10を引く量と残りの二部分として確かめる。0と10も別に確認する。	70c310be0de945e70e24ee6ca748ffaed36ae181d93b85977856449ccde68f64
+as-sub-basic	o1-sub-basic	1	55	55	0	0	action-words	implemented	引く数が0なら元の量、全部を引いたら0。数え戻しの開始位置を確認する。	6249ae9be5393a1853929457079407fd047c0be83fa785d940f9dbf681f75036
+as-sub-ten	o1-compose10	1	11	11	0	0	manual-review	implemented	10を引く量と残りの二部分として確かめる。0と10も別に確認する。	70c310be0de945e70e24ee6ca748ffaed36ae181d93b85977856449ccde68f64
 as-sub-transfer	o1-sub-basic	1	36	36	0	0	manual-review	implemented	支援を隠した新問で回答し、元の数との大小も確認する。	4a1a655830aeb66fa13888540e30de994908cf336550a6dfaeb0967818b36b87
 b-inverse	o3-div-relations	3	72	72	0	0	manual-review	later	一つ分×群数が全体になることを図と式で確かめる。	18087ba4dbed70ba758de416abb06708c4f2dfa37457fb25566ea63ccbdac362
 b-basic	o3-div-basic	3	72	72	0	0	manual-review	later	商を掛け戻して全体と一致するか確かめる。	18087ba4dbed70ba758de416abb06708c4f2dfa37457fb25566ea63ccbdac362
@@ -25,8 +25,8 @@ c-reduce	f5-reduce	5	198	198	0	0	manual-review	later	分子分母を同じ共通
 c-mixed-add	f5-frac-addsub-diffden	5	510	510	0	0	manual-review	later	整数部分も同じ全体の量として保存し、仮分数または整数部分と分数部分で計算する。	780e69ba1c094751eb5d020e8e645a75487ef5b2960c83726973c23ed9cde0f5
 c-mixed-sub	f5-frac-addsub-diffden	5	240	240	0	0	manual-review	later	整数の1を共通分母の分数として分け、分数部分から引く。答えを元の量と比べる。	64f7b7ffa7c7efa1819fe1ac10f29300f8388f19a3b789fd3780d5ebd575d800
 s1-tens	n1-tens-unit	1	90	90	0	0	manual-review	implemented	10のまとまりの個数を10倍し、ばらの個数と合わせる。	9722b71cc05f45c38b90679ea0f39cc209c5a548226bda8303208b83ad282bbd
-s1-order	n1-orderline	1	98	98	0	0	action-words	next-g1	数直線で1だけ大きい数を確かめる。	2ad568df80ef29626c38e73edf0349c0f5fa5d7fe2560d9e4db36c4947397dd0
-s1-three-add	o1-three-num	1	343	343	0	0	manual-review	next-g1	二つを合わせ、その結果に残りの数を足す。	d28cf5a2046c70faf0d598fc28a6a15a9683e4fb666c2020ff5dbf7893ef5c67
+s1-order	n1-orderline	1	98	98	0	0	action-words	implemented	数直線で1だけ大きい数を確かめる。	2ad568df80ef29626c38e73edf0349c0f5fa5d7fe2560d9e4db36c4947397dd0
+s1-three-add	o1-three-num	1	343	343	0	0	manual-review	implemented	二つを合わせ、その結果に残りの数を足す。	d28cf5a2046c70faf0d598fc28a6a15a9683e4fb666c2020ff5dbf7893ef5c67
 s2-place	n2-placevalue	2	900	900	0	0	manual-review	next-g2	各数字が表す量を100倍、10倍、1倍として合わせる。	11706261a8353dcfcd103cb84e10eca19163ddd1ea3fc2207d044c7160a7006a
 s2-add-column	o2-addsub-column	2	2700	2700	0	0	manual-review	next-g2	一の位どうし、十の位どうしを合わせる。10個の一を1個の十に交換する。	49718c8cd3e278b5bfaa06b3cfef8a83caa8574bc7ae7acbcec7d9ca7115b0e8
 s2-sub-column	o2-addsub-column	2	2265	2265	0	0	action-words	next-g2	位をそろえる。一の位が足りないときは1個の十を10個の一に交換する。	7a506e97215e044b3a66d8a403d18ad1538d86991fe4bc2d90f550f81817efe8
@@ -70,7 +70,7 @@ s6-circle	me6-area-circle	6	20	20	0	0	manual-review	later	面積＝半径×半�
 s6-prism	me6-volume-prism	6	800	800	0	0	manual-review	later	体積＝底面積×高さ。底面の形が変わっても同じ式になる。	1b64510df0e5ed36df8954d4356c5b8e32d410b986f93f3bff7a161aaca08a9f
 s6-scale	g6-scale-survey	6	180	180	0	0	manual-review	later	地図上のcmに縮尺の分母を掛けて実際のcmを求め、100で割ってmに直す。	44d662d96e02d8b365571445129e2ce64b748d6a28df72b55b975de3118e34e2
 s6-letter	x6-letter-expression	6	5670	5670	0	0	action-words	later	文字に指定された値を入れ、掛け算を先に計算する。	96c52a0599713de3627dd41b5553675bd9cc21909050f8de8748232f8816e126
-s1-compare	n1-compare	1	441	441	0	0	manual-review	next-g1	桁数を比べ、同じなら大きい位から順に比べる。等しい場合も確認する。	17a1af1e62a1da1a9c9a0feb2270c2044b97e87fa5c5acb479c62816dcf9d28f
+s1-compare	n1-compare	1	441	441	0	0	manual-review	implemented	桁数を比べ、同じなら大きい位から順に比べる。等しい場合も確認する。	17a1af1e62a1da1a9c9a0feb2270c2044b97e87fa5c5acb479c62816dcf9d28f
 s2-four-digit	n2-four-digit	2	90	90	0	0	action-words	next-g2	千・百・十・一の量を合わせる。空の位にも0を書く。	c96934fb832d375c36001833f9953664e19219cb5e7630987657b82f9f991b7b
 s3-times10	n3-times10	3	99	99	0	0	manual-review	later	数字の表す量が10倍になり、それぞれ一つ上の位になる。	60121b0c02e23f19049024f60558cf8bedb1949ee7144bd353317561962e1409
 s5-scale-tenth	n5-scale10	5	99	99	0	0	manual-review	later	各数字が表す量が10分の1になり、一つ下の位になる。	055cec2690cb47620442fa8f24967ac862c9a0065c1f2f3c8ba3bbcd2183e198
@@ -91,7 +91,7 @@ s3-mul-carry	o3-mul-column	3	720	720	0	0	action-words	later	一の位の積を10
 s3-mul-write	o3-mul-column	3	720	720	0	0	action-words	later	一の位の積を10で分け、書く一の位と次の位へ渡す量を区別する。	2e1d336b8fda6fac585dbd21336bdc1c9c110d61c61ebfdc0a93723df5d9a70b
 s3-mul-tens-value	o3-mul-column	3	720	720	0	0	action-words	later	一の位の積を10で分け、書く一の位と次の位へ渡す量を区別する。	5d17da24a5535920c0786db14f1522b0be8ab65eccc7ee41128cc4c98c1559ca
 s1-count-visual	n1-count	1	33	33	0	0	action-words	implemented	一つに一度ずつ対応して数える。配置や丸の大きさで個数は変わらない。	9fcf091476162afb2cb95db2c901ef54909bdd3c48dccf9c91790c1fead0a367
-s1-group-visual	n1-group-count	1	36	36	0	0	action-words	next-g1	丸の個数と四角の個数を別々に数え、両方を合わせる。	230b668fa02d98b0026fea34f7c6f1966249fc5a4c53115444be5a92b49fcb2c
+s1-group-visual	n1-group-count	1	36	36	0	0	action-words	implemented	丸の個数と四角の個数を別々に数え、両方を合わせる。	230b668fa02d98b0026fea34f7c6f1966249fc5a4c53115444be5a92b49fcb2c
 s1-match-visual	m-correspondence	1	81	81	0	0	manual-review	implemented	多い方も少ない方も、一つに一度だけ対応させる。余った個数を確かめる。	c0e92be764faeda71b1427507c445751f403294d54d5d7ca68f91864f01a610d
 s1-compare-visual	n1-compare	1	81	81	0	0	action-words	implemented	絵の大きさや並びの長さではなく、個数を比べる。	cc6044676a3f70a05c4d927ff7892ee0b4b7b2ea6e615bdf9686fc4dea111b40
 s3-tick-visual	me3-instrument	3	750	750	0	0	manual-review	later	端の値の差を区間数で割る。▲までの区間数を掛け、左端の値に加える。	c8d329088cad544dd6cad55c43464cd44f9e8d6a953841e3978b28f1143352ae
@@ -109,8 +109,8 @@ tb-m-inverse-operation	m-inverse-operation	3	40	40	40	40	manual-review	later	足
 tb-m-corresponding-pairs	m-corresponding-pairs	4	40	40	40	40	manual-review	later	同じ行の二つの値を組として読み、単位量に直す。	ad175d599bfdf91397f051ebde0674e6d6ae40e35d58e5e9cde603fca91ede5b
 tb-m-conservation	m-conservation	1	4	4	4	4	action-words	implemented	移動だけで増減がないか、追加や取り去りがあったかを確かめる。	11f56d08d0af8be8865741ebb33860b8567effb21d36c2833904b8f4e36c6365
 tb-m-reasonableness	m-reasonableness	4	4	4	4	4	manual-review	later	概数や掛け戻しを使い、元の量に合うか確かめる。	e4a3dedd4ce09484046f367560f3ca518046b016e4f24674390980cc982e96e9
-tb-n1-two-digit	n1-two-digit	1	40	40	40	40	manual-review	next-g1	十の位は10の束、一の位はばらの個数を表す。	05b3d6e684eaa8a6b7ddcbc918dd98bb07b6294d5202e45bda2022bc1b3bd6be
-tb-n1-three-digit-simple	n1-three-digit-simple	1	10	10	10	10	action-words	next-g1	10のまとまりが10個で100。100から一つずつ数える。	cdfa282486cf03a08b5b6bd5431668f49921470064282d3c53b1ccc2a50202c4
+tb-n1-two-digit	n1-two-digit	1	40	40	40	40	manual-review	implemented	十の位は10の束、一の位はばらの個数を表す。	05b3d6e684eaa8a6b7ddcbc918dd98bb07b6294d5202e45bda2022bc1b3bd6be
+tb-n1-three-digit-simple	n1-three-digit-simple	1	10	10	10	10	action-words	implemented	10のまとまりが10個で100。100から一つずつ数える。	cdfa282486cf03a08b5b6bd5431668f49921470064282d3c53b1ccc2a50202c4
 tb-n1-equal-share	n1-equal-share	1	40	40	40	40	action-words	implemented	一つずつ順に配り、各人が同じ個数になるか確認する。	d1c4b8a2f10e1f48bbb4e6944518cbe4d9657fbc821e86bea05093a8863581db
 tb-n2-relative	n2-relative	2	9	9	9	9	action-words	next-g2	100のまとまりを一つと見て数える。	a3beb0dfc3e434b7518bba52149ed953536482aaa40c718f522d4c14687a6512
 tb-n2-unit-ten-hundred-thousand	n2-unit-ten-hundred-thousand	2	9	9	9	9	manual-review	next-g2	100を10個で1000。一つ上の位は一つ下の位の10個分。	60121b0c02e23f19049024f60558cf8bedb1949ee7144bd353317561962e1409
@@ -122,7 +122,7 @@ tb-n4-round-meaning	n4-round-meaning	4	8	8	8	8	manual-review	later	下の境界�
 tb-n4-estimate	n4-estimate	4	40	40	40	40	action-words	later	計算の目的に合わせて丸め、概数で計算する。	7fa379698d701ef542ee12e434c132721a1e96189438f71b1c64a55d9bb86c13
 tb-n2-add-estimate	n2-add-estimate	2	40	40	40	40	manual-review	next-g2	十のまとまりに近い数で全体の大きさを見当づける。	f10391bb834dee3a287e4b7e9a04d5e3701f8b56ada26e5cc264460bc5edbcf0
 tb-n4-purposeful-rounding	n4-purposeful-rounding	4	4	4	4	4	action-words	later	足りる量が必要か、超えてはいけないかで丸め方を選ぶ。	c4bc97c3d65ef3b77f15d18156a9f1fd01c644a7f9389c756d97a287d7479d83
-tb-o1-addsub-2digit-simple	o1-addsub-2digit-simple	1	40	40	40	40	manual-review	next-g1	十のまとまりどうしを合わせて、個数を10倍する。	f10391bb834dee3a287e4b7e9a04d5e3701f8b56ada26e5cc264460bc5edbcf0
+tb-o1-addsub-2digit-simple	o1-addsub-2digit-simple	1	40	40	40	40	manual-review	implemented	十のまとまりどうしを合わせて、個数を10倍する。	f10391bb834dee3a287e4b7e9a04d5e3701f8b56ada26e5cc264460bc5edbcf0
 tb-o2-addsub-3simple	o2-addsub-3simple	2	40	40	40	40	manual-review	next-g2	百を一つ分として個数を合わせる。	214d5299359f94610b96846f00568754002b60b99475f6d1c83ea1b0a816ca5e
 tb-o3-addsub-large	o3-addsub-large	3	40	40	40	40	action-words	later	千の位をそろえ、同じ単位の個数を計算する。	7fcc246fc24304797606c817875eb084e504ef87ac8b8550400f77f4fdbacdae
 tb-o2-addsub-properties	o2-addsub-properties	2	40	40	40	40	manual-review	next-g2	全体から一方の部分を引くと、もう一方になる。	4f265dca2bfbcc044eedb2a24fc41183bd3d030eb3a25f69100a15fd0870a90e
