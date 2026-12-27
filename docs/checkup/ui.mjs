@@ -1,3 +1,4 @@
+import {renderQuestionDiagram} from './diagram-svg.mjs';
 import {create,current,nextCheck,nextQuestionReason,observation,surveyProgress,transition,version,inGradeScope} from './engine.mjs';
 import {grade3BatchFiles,upperBatchFiles,withPublishedBank,resolvedPracticeStep,responseUnit,rulerFigure} from './batches.mjs';
 const main=document.querySelector('#checkup'), storageNote=document.querySelector('#storage-note');
@@ -301,7 +302,9 @@ function question(){
   body.append(el('p',title(f)+' ｜ '+progress,'note'));
   const currentProgress=inSurvey&&s.routing ? surveyProgress(bank,s) : null;
   if(reason&&reasonLabels[reason])body.append(el('p',reasonLabels[reason],'note next-question-reason'));
-  body.append(el('p',q.prompt,'prompt'));
+  const figure=renderQuestionDiagram(q);
+  body.append(el('p',figure.prompt,'prompt'));
+  if(figure.svg)body.append(figure.svg);
   const ruler=rulerFigure(q);
   if(ruler)body.append(rulerSvg(ruler));
   if(q.oracle==='clockPart')body.append(clockFace(q.args));
