@@ -188,6 +188,21 @@ function updateRecommendation(){const g=$('auto-grade').value;const t=state.next
 function renderTopics(){const old=$('topic').value,g=$('grade').value;const groups=new Map();for(const t of state.topics.filter(t=>!g||String(t.grade)===g)){const key=t.grade?'小'+t.grade+'のめやす':'考え方';if(!groups.has(key)){const group=document.createElement('optgroup');group.label=key;groups.set(key,group);}const option=element('option',label(t.id));option.value=t.id;groups.get(key).append(option);}$('topic').replaceChildren(...groups.values());if([...$('topic').options].some(o=>o.value===old))$('topic').value=old;}
 // Short examples use separate objects and numbers from the practice prompt.
 const firstExamples={
+ 'tb-d4-line':{cue:'二つの点を見つけ、先の値から後の値まで何目盛り上がったか数えよう。',step:'line-graph/4',frames:[["1時 13℃ → 2時 21℃","同じ折れ線の１時と２時の点を見つけます。"],["13から21へ上がる縦の幅","時刻の１時間とは別に、温度の変化を縦の目盛りで読みます。"],["21−13＝8℃ 上がった","温度の差なので答えは℃です。"]]},
+ 'tb-d4-line-create':{cue:'横の時刻を先に決め、そこから縦の温度の高さまで移動して点を置こう。',step:'line-graph/2',frames:[["1時 13℃、2時は９℃上がる","最初に温度の変化を足して、二つ目の点の高さを決めます。"],["13＋9＝22℃ ／ 横の位置は2時","2時の目盛りの真上をたどり、22℃の高さに点を置きます。"],["1時13℃の点から、2時22℃の点へ","先に二つの点を置いてから直線で結びます。"]]},
+ 'tb-d4-line-read':{cue:'横の時刻から上に進み、折れ線に当たったら左の目盛りを見るよ。',step:'line-graph/3',frames:[["1時 17℃ ／ 2時 20℃ ／ 3時 24℃","３時の数字の真上を見ます。"],["3時の真上の点 → 左の温度軸","点の高さと温度軸を同じ水平線で結びます。"],["3時は24℃","前後の点との差ではなく、選んだ点そのものの高さです。"]]},
+ 'tb-d4-multiseries':{cue:'二本を比べる場所は同じ時刻。縦に並んだ二つの点を拾おう。',step:'line-graph/9',frames:[["2時　地点A 23℃ ／ 地点B 16℃","２時の縦線で二本に当たる点を見ます。"],["上の点23℃、下の点16℃","どちらの点も同じ時刻なので、高さの差がその時刻の温度差です。"],["23−16＝7℃","違う時刻の点を組にしません。"]]},
+ 'tb-d4-two-criteria':{cue:'探す種類の行を一つ選び、必要な列の枠だけを指でたどろう。',step:'line-graph/11',frames:[["折り紙：赤は小12・大８、青は小６・大７","種類と大きさで表に分けます。"],["赤の行の小12と大８","「赤は全部」なので、小も大も同じ行から拾います。"],["12＋8＝20枚","青の行はたしません。"]]},
+ 'tb-g4-cube-cuboid':{cue:'箱の上の四辺、下の四辺、上下をつなぐ四辺を順にたどろう。',step:'solid-space/3',frames:[["一辺10cmの立方体","上の面のふちを一周して４本数えます。"],["下の面も４本、上下を結ぶ辺も４本","見えない奥の辺も、図で補って数えます。"],["10×(4＋4＋4)＝120cm","同じ長さが12本。面の広さは足しません。"]]},
+ 'tb-g4-lines-planes':{cue:'箱を見回し、同じ向きで向かい合う面と、ふちを共有する面を分けよう。',step:'solid-space/4',frames:[["箱の左面と右面","どちらも同じ向きに立っており、箱を広げても交わらないので平行です。"],["箱の前面と底面","同じ一本の辺で出会い、開きは直角です。"],["向かい合う面は平行 ／ 直角で出会う面は垂直","角に集まる線の向きと、面どうしの関係を別に見ます。"]]},
+ 'tb-g4-net-view':{cue:'真ん中の正方形を底にして、周りの面をふちから起こそう。',step:'solid-space/6',frames:[["のりしろを除いた十字の正方形","底の面を一つ決め、上下左右の面を確認します。"],["底のふちで周りの面を１枚ずつ起こす","最後に残った面が反対側のふたに届くかを見ます。"],["すき間も重なりもなければ箱になる","面の形はそのまま、ふちを軸に面の向きが変わります。"]]},
+ 'tb-g4-parallel-perp':{cue:'直角の角を二本の線に当てるか、同じ向きに伸ばして交わるかを見よう。',step:'parallel-shapes/1',frames:[["曲がり角のない２本のレール","間を一定に保って同じ向きにのばすと、出会いません。"],["鉛筆の縦線と定規の横線","三角定規の直角の角が二本に重なります。"],["レールは平行、直角に交わる線は垂直","線が描かれた紙の向きを変えても関係は同じです。"]]},
+ 'tb-g4-position-coordinate':{cue:'横だけ動くときは、縦の目盛りを変えずに同じ行を進もう。',step:'solid-space/8',frames:[["横10・縦４の点","最初に横10の列と縦４の行の交点を探します。"],["縦４の行で右へ３区間","横だけが10→11→12→13に変わります。"],["移動後は横13、縦４","横の答えを求められたら13。縦はそのままです。"]]},
+ 'tb-g4-quad-properties':{cue:'向かい合う頂点を二組結び、長さと交わる角を別々に確かめよう。',step:'parallel-shapes/8',frames:[["横長の長方形に二本の対角線","隣の頂点どうしを結ぶ線は辺です。向かいの頂点だけを結びます。"],["開きのせまい角と広い角ができる","横長にすると、長さが等しくても交わる角が直角とは限らないことが見えます。"],["長さが等しいことと、交わる角が直角であることは別","ひし形では交わる角に直角のしるしを付けて比べられます。"]]},
+ 'tb-g4-quadrilaterals':{cue:'辺の向きを見て、向かい合う辺のうち平行な組がいくつあるか数えよう。',step:'parallel-shapes/6',frames:[["上と下の辺が水平の四角形","斜めの左右の辺は向きが違う例を見ます。"],["上・下は平行。左・右はのばすと出会う","平行なのは確かに一組あります。"],["この図は台形。二組なら平行四辺形の仲間","まず図で、向かい合う辺のうち平行になる組を確かめます。"]]},
+ 'tb-x4-formula':{cue:'公式の縦・横を図の辺に対応させてから、cmの数を入れよう。',step:'area-measure/3',frames:[["縦７cm、横８cmの長方形","縦の辺の７、横の辺の８を指します。"],["面積＝縦×横 → 7×8","一列８ますが７列あることと同じです。"],["56cm²","二つともcmにそろえたので、単位はcm²です。"]]},
+ 'tb-x4-formula-generalize':{cue:'長方形を変えても同じなのは「一列分×列の数」という数え方だよ。',step:'g4-build-general-rule/1',frames:[["横11、縦４のます目","横一列に11ます、それが４列で44ます。"],["横を11のまま、縦を７に変える","一列分は変わらず、列の数が増えて77ますになります。"],["どちらも横×縦","11や４は図が変わると変わる数。公式には辺の名前を残します。"]]},
+ 'tb-x4-symbol-expression':{cue:'○と△に、それぞれ決められた数を置いて式を読もう。',step:'g4-build-general-rule/1',frames:[["○＝12、△＝６ ／ 式は○＋△","丸と三角は、それぞれ別の場所に置く数字です。"],["○の位置に12、△の位置に６を入れる","たし算の記号・順番はそのままです。"],["12＋6＝18","記号に値を入れてから計算します。"]]},
  's4-angle':{cue:'まっすぐな線の半回転を、二つの開きに分けて見よう。',step:'angle-size/4',frames:[["左 ←────────●────────→ 右","頂点を●に置き、右の線から左の線まで半回転します。"],["右から上の線まで81°、上の線から左まで□°","二つの開きを足すと半回転の180°です。"],["180−81＝99°","分度器では、最初の線に合う0°から読みます。"]]},
  's4-area':{cue:'横一列の1cm²のますを数え、同じ列が縦に何列あるか見よう。',step:'area-measure/3',frames:[["横11cm・縦7cmの紙","辺に沿って1cmずつ区切り、同じ大きさの正方形を敷きます。"],["横一列に11ます、その列が７列","横の長さと縦の長さは、ますを数える二つの向きです。"],["11×7＝77cm²","たて×横でも同じますを数えます。周りの長さとは単位が違います。"]]},
  's4-dec-div':{cue:'同じ大きさの0.1の札に分けて、一人分の札を小数に戻そう。',step:'decimal-divide/1',frames:[["8.4Lを２人で同じ量ずつ","１Lの札を0.1Lの10枚に取り替え、全部で84枚にします。"],["【42枚】【42枚】","84枚を２人に分けると、一人42枚です。"],["42×0.1＝4.2L","一人分を２倍すると元の8.4Lに戻ります。"]]},
@@ -382,6 +397,23 @@ function firstExampleScenes(topic,nums){
  const areas=nums[0]*nums[1]===77?9:7;
  const known=nums.includes(81)?42:81;
  const scenes={
+  'tb-d4-line':[null,{kind:'line',values:[13,21],step:3,phase:1}],
+  'tb-d4-line-create':[table([['時こく','温度'],['1時','13℃'],['2時','13℃ ＋ 9℃']]),null,{kind:'line',values:[13,22],step:3,phase:1}],
+  'tb-d4-line-read':[{kind:'line',values:[17,20,24],step:3},{kind:'line',values:[17,20,24],step:3,phase:1}],
+  'tb-d4-multiseries':[null,{kind:'multiline',a:15,values:[20,23,24],step:3,phase:1}],
+  'tb-d4-two-criteria':[
+   table([['色','小','大'],['赤',12,8],['青',6,7]]),
+   table([['色','小','大','合計'],['赤',12,8,'？'],['青',6,7,'—']])
+  ],
+  'tb-g4-cube-cuboid':[{kind:'solid',a:10,b:10},{kind:'solid',a:10,b:10,phase:1}],
+  'tb-g4-lines-planes':[{kind:'solid'},{kind:'solid',phase:1}],
+  'tb-g4-net-view':[{kind:'net'},{kind:'net',phase:1}],
+  'tb-g4-parallel-perp':[{kind:'lines',relation:'parallel'},{kind:'lines',relation:'perpendicular',phase:1}],
+  'tb-g4-position-coordinate':[table([['横','縦'],[10,4]]),table([['横','10','11','12','13'],['縦','4','4','4','4']])],
+  'tb-g4-quad-properties':[{kind:'rectangle',width:6,height:3,diagonals:true},{kind:'rectangle',width:6,height:3,diagonals:true},{kind:'rhombus',diagonals:true}],
+  'tb-g4-quadrilaterals':[{kind:'trapezoid'},{kind:'trapezoid'},{kind:'parallelogram'}],
+  'tb-x4-formula':[grid(8,7),grid(8,7,1),grid(8,7)],
+  'tb-x4-formula-generalize':[grid(11,4,1),grid(11,7,1)],
   's4-angle':[{kind:'straight-angle'},{kind:'straight-angle',known},{kind:'straight-angle',known,complete:true}],
   's4-area':[grid(11,areas),grid(11,areas,1),grid(11,areas)],
   's4-dec-mul':[null,{kind:'groups',a:14,b:3,phase:1,unit:'枚'}],

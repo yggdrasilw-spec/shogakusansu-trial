@@ -7,24 +7,24 @@ s4-div-column	o4-div-column	b-quotient,s3-mul-column	o3-div-basic	さんすう�
 s4-div-invariance	o4-div-invariance	b-basic	o4-div-properties	さんすうひとつずつ:division-column/11	同じ組の絵を丸ごと増やそう。全部の数と一組の数を同時に変えるよ。
 s4-order	x4-mixed-expression	s2-kuku,s2-add-column		さんすうひとつずつ:calculation-rules/2	先にまとめるかけ算に指を置き、その積を書いてから外のたし算をしよう。
 s4-round	n4-round	s2-place	n4-round-meaning	さんすうひとつずつ:rounding/1	前後の10の倍数を見つけて、真ん中のどちら側か数直線で見よう。
-tb-d4-line	d4-line			未対応	—
-tb-d4-line-create	d4-line-create		d4-line	未対応	—
-tb-d4-line-read	d4-line-read		d4-line	未対応	—
-tb-d4-multiseries	d4-multiseries		d4-line	未対応	—
-tb-d4-two-criteria	d4-two-criteria		d3-classify-table	未対応	—
+tb-d4-line	d4-line			さんすうひとつずつ:line-graph/4	二つの点を見つけ、先の値から後の値まで何目盛り上がったか数えよう。
+tb-d4-line-create	d4-line-create		d4-line	さんすうひとつずつ:line-graph/2	横の時刻を先に決め、そこから縦の温度の高さまで移動して点を置こう。
+tb-d4-line-read	d4-line-read		d4-line	さんすうひとつずつ:line-graph/3	横の時刻から上に進み、折れ線に当たったら左の目盛りを見るよ。
+tb-d4-multiseries	d4-multiseries		d4-line	さんすうひとつずつ:line-graph/9	二本を比べる場所は同じ時刻。縦に並んだ二つの点を拾おう。
+tb-d4-two-criteria	d4-two-criteria		d3-classify-table	さんすうひとつずつ:line-graph/11	探す種類の行を一つ選び、必要な列の枠だけを指でたどろう。
 tb-f4-dec-addsub	f4-dec-addsub		f4-dec-relative	さんすうひとつずつ:grade-four-decimal-add-sub/3	同じ0.01を合わせ、10枚になったところを0.1に取り替えよう。
 tb-f4-dec-relative	f4-dec-relative		f3-dec-meaning	さんすうひとつずつ:decimal-place/2	0.01のますを並べ、小数が同じます何こ分か数えよう。
 tb-f4-dec-times	f4-dec-times		f4-dec-relative	さんすうひとつずつ:decimal-place/9	同じ数字が表す量を10倍にすると、一つ左の位で読めるよ。
 tb-f4-equivalent-frac	f4-equivalent-frac		f3-frac-comparable	さんすうひとつずつ:g4-fraction-build/1	色の長さを動かさず、色あり・なし全部のマスを同じ数に切り分けよう。
 tb-f4-frac-mixed	f4-frac-mixed		f3-frac-addsub,f4-fraction-types	さんすうひとつずつ:fraction-meaning/7	まるごとの１を、残りと同じ大きさの小片に取り替えよう。
 tb-f4-fraction-types	f4-fraction-types		f3-unit-frac	さんすうひとつずつ:fraction-meaning/10	数直線の１の印まで届くか、一片ずつたどろう。
-tb-g4-cube-cuboid	g4-cube-cuboid			未対応	—
-tb-g4-lines-planes	g4-lines-planes		g4-cube-cuboid	未対応	—
-tb-g4-net-view	g4-net-view		g4-cube-cuboid	未対応	—
-tb-g4-parallel-perp	g4-parallel-perp			未対応	—
-tb-g4-position-coordinate	g4-position-coordinate			未対応	—
-tb-g4-quad-properties	g4-quad-properties		g4-quadrilaterals	未対応	—
-tb-g4-quadrilaterals	g4-quadrilaterals		g4-parallel-perp	未対応	—
+tb-g4-cube-cuboid	g4-cube-cuboid			さんすうひとつずつ:solid-space/3	箱の上の四辺、下の四辺、上下をつなぐ四辺を順にたどろう。
+tb-g4-lines-planes	g4-lines-planes		g4-cube-cuboid	さんすうひとつずつ:solid-space/4	箱を見回し、同じ向きで向かい合う面と、ふちを共有する面を分けよう。
+tb-g4-net-view	g4-net-view		g4-cube-cuboid	さんすうひとつずつ:solid-space/6	真ん中の正方形を底にして、周りの面をふちから起こそう。
+tb-g4-parallel-perp	g4-parallel-perp			さんすうひとつずつ:parallel-shapes/1	直角の角を二本の線に当てるか、同じ向きに伸ばして交わるかを見よう。
+tb-g4-position-coordinate	g4-position-coordinate			さんすうひとつずつ:solid-space/8	横だけ動くときは、縦の目盛りを変えずに同じ行を進もう。
+tb-g4-quad-properties	g4-quad-properties		g4-quadrilaterals	さんすうひとつずつ:parallel-shapes/8	向かい合う頂点を二組結び、長さと交わる角を別々に確かめよう。
+tb-g4-quadrilaterals	g4-quadrilaterals		g4-parallel-perp	さんすうひとつずつ:parallel-shapes/6	辺の向きを見て、向かい合う辺のうち平行な組がいくつあるか数えよう。
 tb-m-corresponding-pairs	m-corresponding-pairs			未対応	—
 tb-m-covariation	m-covariation			未対応	—
 tb-m-reasonableness	m-reasonableness			未対応	—
@@ -48,6 +48,6 @@ tb-r4-table-expression	r4-table-expression		r4-covary	未対応	—
 tb-x-all-communicate	x-all-communicate			未対応	—
 tb-x-all-model	x-all-model			未対応	—
 tb-x-all-reflect	x-all-reflect			未対応	—
-tb-x4-formula	x4-formula			未対応	—
-tb-x4-formula-generalize	x4-formula-generalize			未対応	—
-tb-x4-symbol-expression	x4-symbol-expression		x3-box-expression	未対応	—
+tb-x4-formula	x4-formula			さんすうひとつずつ:area-measure/3	公式の縦・横を図の辺に対応させてから、cmの数を入れよう。
+tb-x4-formula-generalize	x4-formula-generalize			さんすうひとつずつ:g4-build-general-rule/1	長方形を変えても同じなのは「一列分×列の数」という数え方だよ。
+tb-x4-symbol-expression	x4-symbol-expression		x3-box-expression	さんすうひとつずつ:g4-build-general-rule/1	○と△に、それぞれ決められた数を置いて式を読もう。
