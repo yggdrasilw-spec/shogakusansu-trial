@@ -96,7 +96,7 @@ s1-match-visual	m-correspondence	1	81	81	0	0	manual-review	implemented	多い方
 s1-compare-visual	n1-compare	1	81	81	0	0	action-words	implemented	絵の大きさや並びの長さではなく、個数を比べる。	cc6044676a3f70a05c4d927ff7892ee0b4b7b2ea6e615bdf9686fc4dea111b40
 s3-tick-visual	me3-instrument	3	750	750	0	0	manual-review	later	端の値の差を区間数で割る。▲までの区間数を掛け、左端の値に加える。	c8d329088cad544dd6cad55c43464cd44f9e8d6a953841e3978b28f1143352ae
 tb-m-unitize	m-unitize	2	40	40	40	40	manual-review	implemented	1束という新しい単位を決め、束の個数を掛ける。	5ca1cab83b9d83121b789e7fb1d0f577ce9b2319de130bab6ae2fc60177dad37
-tb-m-iteration	m-iteration	2	40	40	40	40	manual-review	next-g2	同じ一つ分を反復し、一つ分×繰り返す回数で表す。	5ca1cab83b9d83121b789e7fb1d0f577ce9b2319de130bab6ae2fc60177dad37
+tb-m-iteration	m-iteration	2	40	40	40	40	manual-review	implemented	同じ一つ分を反復し、一つ分×繰り返す回数で表す。	5ca1cab83b9d83121b789e7fb1d0f577ce9b2319de130bab6ae2fc60177dad37
 tb-m-partwhole	m-partwhole	1	40	40	40	40	manual-review	implemented	全体を二つの部分に分ける。全体−左の部分＝右の部分。	9859efe8f6b0903663de1c8e8aa53b72c935680e500322d01419d577a126a9bd
 tb-m-equalgroups	m-equalgroups	2	40	40	40	40	manual-review	implemented	袋ごとの個数が同じか確かめ、一つ分といくつ分を分ける。	5ca1cab83b9d83121b789e7fb1d0f577ce9b2319de130bab6ae2fc60177dad37
 tb-m-equivalence	m-equivalence	5	10	10	10	10	manual-review	later	各区画を2等分すると区画の個数も2倍になり、量は保存される。	b1c34065aaca3ea786b599a9f7a96b5098b62a51b7e262324702ecfe4a337b50
@@ -169,8 +169,8 @@ tb-me1-direct-compare	me1-direct-compare	1	40	40	40	40	action-words	implemented	
 tb-me1-indirect-compare	me1-indirect-compare	1	30	30	30	30	action-words	implemented	同じひもに長さを写し、端をそろえて比較する。	998b01aebcf936c4d3087aaf118f0d84dddeefb3765cb25c1f33ef07eb1e3061
 tb-me1-arbitrary-unit	me1-arbitrary-unit	1	40	40	40	40	action-words	implemented	単位の大きさをそろえ、すき間や重なりを作らず置く。	9a1d66fb9bdf3ad86c4b44178e7199c4c169991cb19e931ffc0f1be9717aaf03
 tb-me1-clock	me1-clock	1	12	12	12	12	manual-review	implemented	長針が12なら0分。短針が示す時を読む。	d3dd59b8f3394e4d93b85e9ac1d87bfab635c8eff8ff7eb99a5d4e14b532a6be
-tb-me2-length-unit	me2-length-unit	2	20	20	20	20	manual-review	next-g2	1cm＝10mm。同じ長さを単位の個数で表す。	60121b0c02e23f19049024f60558cf8bedb1949ee7144bd353317561962e1409
-tb-me2-estimate-unit	me2-estimate-unit	2	4	4	4	4	manual-review	next-g2	対象の大きさと単位の大きさを照らし合わせる。	c619963d8db395086ece7cb118e07f9caea73f0ee106e56ef8e8214fa71cf93b
+tb-me2-length-unit	me2-length-unit	2	20	20	20	20	manual-review	implemented	1cm＝10mm。同じ長さを単位の個数で表す。	60121b0c02e23f19049024f60558cf8bedb1949ee7144bd353317561962e1409
+tb-me2-estimate-unit	me2-estimate-unit	2	4	4	4	4	manual-review	implemented	対象の大きさと単位の大きさを照らし合わせる。	c619963d8db395086ece7cb118e07f9caea73f0ee106e56ef8e8214fa71cf93b
 tb-me3-metric-prefix	me3-metric-prefix	3	9	9	9	9	manual-review	later	kは1000のまとまり。1km＝1000m。	08d873bfd398d83e9526c24c18747e5c5245928573c7e2691ddd333be3922981
 tb-me3-metric-structure	me3-metric-structure	3	9	9	9	9	manual-review	later	長さのkm/mと同じく、kg/gも1000倍の単位関係。	08d873bfd398d83e9526c24c18747e5c5245928573c7e2691ddd333be3922981
 tb-me3-length-measure	me3-length-measure	3	40	40	40	40	action-words	later	右端の目盛りそのものではなく、右端−左端で長さを読む。	a315161129f872b62221f71f7fbe564f3afc9ece4e54b1297a0f6e5e3da3cc15
@@ -188,10 +188,10 @@ tb-me1-quantity-attribute	me1-quantity-attribute	1	4	4	4	4	manual-review	impleme
 tb-g1-shape-features	g1-shape-features	1	4	4	4	4	action-words	implemented	角や辺、丸い部分を観察する。	14c23c48d4382053c410f395c9d9d1bea9719e370e704e4211e17a58efa8d4fe
 tb-g1-compose-decompose	g1-compose-decompose	1	6	6	6	6	manual-review	implemented	一枚の正方形を同じ二つの三角形に分け、戻しても確かめる。	0dd5726bccb58a7c227aad3208d4f781451e2eb4720a1cecfb36da1289b4ab98
 tb-g1-position	g1-position	1	40	40	40	40	manual-review	implemented	何番目にはその点自身を含む。右の個数と合わせる。	9a1d66fb9bdf3ad86c4b44178e7199c4c169991cb19e931ffc0f1be9717aaf03
-tb-g2-tri-quad	g2-tri-quad	2	4	4	4	4	action-words	next-g2	直線で囲まれた辺の数で分類する。	788343ce5cb8fea7bd15e1a22df2e32cab8a177501cf9ae698e40b246771d363
-tb-g2-rect-square-righttri	g2-rect-square-righttri	2	4	4	4	4	manual-review	next-g2	辺の長さだけでなく直角を確かめる。	d8f10850443cb6f2d7cba2dae1d3b6cf3648b1f91fb0eb9a4de53510ac4df1f6
-tb-g2-box-shape	g2-box-shape	2	4	4	4	4	action-words	next-g2	前後・左右・上下の3組の面を数える。	5d214cecbbccdd7d69230b79e409fc0910b4a2115f6407b6dfb4f6c87f8da7f9
-tb-g2-elements	g2-elements	2	5	5	5	5	action-words	next-g2	辺は線分、頂点は辺が会う点。三角形の頂点は3個。	2baa1e41e02dc03b2d51d0f865d2fc69ac6b9ba48048ce3a8159dfd00f394117
+tb-g2-tri-quad	g2-tri-quad	2	4	4	4	4	action-words	implemented	直線で囲まれた辺の数で分類する。	788343ce5cb8fea7bd15e1a22df2e32cab8a177501cf9ae698e40b246771d363
+tb-g2-rect-square-righttri	g2-rect-square-righttri	2	4	4	4	4	manual-review	implemented	辺の長さだけでなく直角を確かめる。	d8f10850443cb6f2d7cba2dae1d3b6cf3648b1f91fb0eb9a4de53510ac4df1f6
+tb-g2-box-shape	g2-box-shape	2	4	4	4	4	action-words	implemented	前後・左右・上下の3組の面を数える。	5d214cecbbccdd7d69230b79e409fc0910b4a2115f6407b6dfb4f6c87f8da7f9
+tb-g2-elements	g2-elements	2	5	5	5	5	action-words	implemented	辺は線分、頂点は辺が会う点。三角形の頂点は3個。	2baa1e41e02dc03b2d51d0f865d2fc69ac6b9ba48048ce3a8159dfd00f394117
 tb-g3-isosceles-equilateral	g3-isosceles-equilateral	3	4	4	4	4	manual-review	later	等しい辺に印をつけて、角の性質へつなげる。	87b1c0c1a3d5c2b2b6423995fca96c29904a234c4481fc2b5bcc5a5030d59be1
 tb-g3-angle	g3-angle	3	3	3	3	3	manual-review	later	辺の長さではなく、二つの辺の開きで角を比べる。	56ea4165a7b9cf82a65a43eadc7d32d6fa977a8f5e6e3a5510e11da710e1b972
 tb-g3-circle-elements	g3-circle-elements	3	12	12	12	12	manual-review	later	中心を通る直径は半径二つ分。	0dd5726bccb58a7c227aad3208d4f781451e2eb4720a1cecfb36da1289b4ab98
@@ -235,7 +235,7 @@ tb-r5-speed-three	r5-speed-three	5	40	40	40	40	manual-review	later	1時間分の
 tb-r5-percent-expression	r5-percent-expression	5	19	19	19	19	manual-review	later	割合を100を基準とする個数へ変換する。	60121b0c02e23f19049024f60558cf8bedb1949ee7144bd353317561962e1409
 tb-r6-ratio-meaning	r6-ratio-meaning	6	40	40	40	40	manual-review	later	比は一つ分の単位が共通。青はb個分の単位。	7b57d77789bdd48ace2a90ca9053418945d0d64b2c1ecd9d394a840819e6596d
 tb-d1-picture	d1-picture	1	40	40	40	40	action-words	implemented	同じ印を一個ずつ並べると、列の長さが個数に対応する。	9a1d66fb9bdf3ad86c4b44178e7199c4c169991cb19e931ffc0f1be9717aaf03
-tb-d2-table-graph	d2-table-graph	2	40	40	40	40	manual-review	next-g2	分類名と個数を、表の行とグラフの列に対応づける。	9a1d66fb9bdf3ad86c4b44178e7199c4c169991cb19e931ffc0f1be9717aaf03
+tb-d2-table-graph	d2-table-graph	2	40	40	40	40	manual-review	implemented	分類名と個数を、表の行とグラフの列に対応づける。	9a1d66fb9bdf3ad86c4b44178e7199c4c169991cb19e931ffc0f1be9717aaf03
 tb-d3-classify-table	d3-classify-table	3	40	40	40	40	manual-review	later	一つの対象を一つの分類へ入れ、漏れと二重計上を防ぐ。	9a1d66fb9bdf3ad86c4b44178e7199c4c169991cb19e931ffc0f1be9717aaf03
 tb-d3-bar	d3-bar	3	30	30	30	30	manual-review	later	共通の軸と0を起点に、棒の高さの差を読む。	998b01aebcf936c4d3087aaf118f0d84dddeefb3765cb25c1f33ef07eb1e3061
 tb-d3-bar-scale	d3-bar-scale	3	40	40	40	40	action-words	later	線ではなく区間を数え、1区間の値を掛ける。	5ca1cab83b9d83121b789e7fb1d0f577ce9b2319de130bab6ae2fc60177dad37

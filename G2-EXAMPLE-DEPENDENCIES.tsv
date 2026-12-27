@@ -1,26 +1,26 @@
 topic_id	concept_id	trial_prerequisites	db_hard_prerequisites	practice_resource	first_hint
 s2-add-column	o2-addsub-column	as-add-transfer,s1-tens	o1-addsub-2digit-simple	さんすうひとつずつ:prep/2	同じ位を上下にそろえ、一の位から足そう。10こになったら十の位へ１束を移そう。
-s2-capacity-add	me2-capacity	s2-capacity-dl	me1-arbitrary-unit,me1-capacity-compare	未対応	—
-s2-capacity-dl	me2-capacity-units		me2-capacity	未対応	—
-s2-capacity-ml	me2-capacity-units		me2-capacity	未対応	—
-s2-capacity-sub	me2-capacity	s2-capacity-dl	me1-arbitrary-unit,me1-capacity-compare	未対応	—
+s2-capacity-add	me2-capacity	s2-capacity-dl	me1-arbitrary-unit,me1-capacity-compare	さんすうひとつずつ:water/4	水を合わせる前に、Lの分もdLに直そう。同じ単位の杯だけを足そう。
+s2-capacity-dl	me2-capacity-units		me2-capacity	さんすうひとつずつ:water/1	1Lを10dLのまとまりとして数え、残りのdLを足そう。
+s2-capacity-ml	me2-capacity-units		me2-capacity	さんすうひとつずつ:water/3	1Lの分を1000mLにして、すでにmLで書いてある分だけをそのまま足そう。
+s2-capacity-sub	me2-capacity	s2-capacity-dl	me1-arbitrary-unit,me1-capacity-compare	さんすうひとつずつ:water/5	引く方も引かれる方もdLにそろえよう。Lの数字とdLの数字を別の単位のまま引かないよ。
 s2-four-digit	n2-four-digit	s2-place	n1-three-digit-simple	さんすうひとつずつ:place4/3	千・百・十・一の欄を作り、ない位にも０を書こう。
 s2-kuku	o2-kuku		o2-mul-meaning	さんすうひとつずつ:kuku/5	何の段か見て、一つ分ずつ増やそう。前の答えに一つ分を足すと次の答えだよ。
-s2-length	me2-length-cm-mm-m	s1-tens	me2-length-unit	未対応	—
+s2-length	me2-length-cm-mm-m	s1-tens	me2-length-unit	さんすうひとつずつ:review/4	cmの区間を先に区切ろう。1cmの中の小さな10区間をmmとして数えよう。
 s2-place	n2-placevalue	s1-tens	n1-three-digit-simple	算数ステップ:個別見本	百・十・一の３つの欄に数字を置こう。百の右となりが十だよ。
 s2-sub-column	o2-addsub-column	as-sub-transfer,s1-tens	o1-addsub-2digit-simple	さんすうひとつずつ:strategy/4	一の位が足りないときは、十の束を一つほどいてから引こう。
-s2-time	me2-time-units			未対応	—
-tb-d2-table-graph	d2-table-graph			未対応	—
-tb-f2-simple-frac	f2-simple-frac		n1-equal-share	未対応	—
-tb-g2-box-shape	g2-box-shape			未対応	—
-tb-g2-elements	g2-elements		g2-tri-quad	未対応	—
-tb-g2-rect-square-righttri	g2-rect-square-righttri		g2-elements,g2-tri-quad	未対応	—
-tb-g2-tri-quad	g2-tri-quad			未対応	—
+s2-time	me2-time-units			さんすうひとつずつ:review/5	１時間ぶんは60分。時間の数だけ60分のまとまりを作り、残りの分を足そう。
+tb-d2-table-graph	d2-table-graph			算数ステップ:個別見本	表の一行の数を絵の一列に写そう。列と列の数が対応してから全部を数えよう。
+tb-f2-simple-frac	f2-simple-frac		n1-equal-share	さんすうひとつずつ:fraction/4	全体を同じ大きさのいくつに分けたか見よう。分けた数を下、一つ分なので上を１にするよ。
+tb-g2-box-shape	g2-box-shape			算数ステップ:個別見本	箱の面を上と下、前と後ろ、左と右の組にしよう。見えない面も一度ずつ数えよう。
+tb-g2-elements	g2-elements		g2-tri-quad	算数ステップ:個別見本	三角の角だけに指で印を付け、辺と混ぜないように数えよう。
+tb-g2-rect-square-righttri	g2-rect-square-righttri		g2-elements,g2-tri-quad	算数ステップ:個別見本	まず直角の数を見よう。四つとも直角なら、辺の長さが四つとも同じか調べよう。
+tb-g2-tri-quad	g2-tri-quad			算数ステップ:個別見本	向きや大きさは気にせず、ふちのまっすぐな線を一周して数えよう。
 tb-m-equalgroups	m-equalgroups			算数ステップ:個別見本	一つの袋にある数がどれも同じか見よう。同じなら一袋分を袋の数だけ足そう。
-tb-m-iteration	m-iteration			未対応	—
+tb-m-iteration	m-iteration			算数ステップ:個別見本	同じ長さのテープを、すき間を空けず端と端でつなごう。一つの長さを本数ぶん足そう。
 tb-m-unitize	m-unitize			算数ステップ:個別見本	束を一つ開いた中身と、束そのものの個数を分けて数えよう。
-tb-me2-estimate-unit	me2-estimate-unit			未対応	—
-tb-me2-length-unit	me2-length-unit		me1-arbitrary-unit	未対応	—
+tb-me2-estimate-unit	me2-estimate-unit			算数ステップ:個別見本	その物が、爪ほど・指ほど・人の高さほどのどれに近いか思い出そう。
+tb-me2-length-unit	me2-length-unit		me1-arbitrary-unit	算数ステップ:個別見本	1cmの両端を見つけよう。途中の線の本数ではなく、小さい間隔を数えよう。
 tb-n2-add-estimate	n2-add-estimate			算数ステップ:個別見本	二つの数をそれぞれ近い十に直して、その十どうしを足そう。
 tb-n2-classify-number	n2-classify-number			算数ステップ:個別見本	一の位を聞かれたら、数字カードの右はしだけに指を置こう。
 tb-n2-group-count-strategy	n2-group-count-strategy			算数ステップ:個別見本	同じ個数のかたまりに線を引こう。一つ分ずつまとめて数えよう。

@@ -59,7 +59,10 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
    const pool=require('../docs/'+pack.topics[topic].pool.url);
    const answer=pool.rows.find(row=>row.prompt===state.pending.item.prompt).answer;
    if(await page.locator('#choice-answers').isVisible())await page.locator('#choice-answers button[data-value="'+answer+'"]').click();
-   else await page.locator('#value').fill(String(answer));
+   else if(typeof answer==='object'){
+    await page.locator('#n').fill(String(answer.n));
+    await page.locator('#d').fill(String(answer.d));
+   }else await page.locator('#value').fill(String(answer));
    await page.locator('#check-answer').click();
    await page.locator('#result-screen').waitFor();
    await page.locator('#next-question').click();
