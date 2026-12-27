@@ -275,8 +275,8 @@ function summary(){
     if(o.delayedResult&&o.delayedResult!=='correct')item.append(el('p','後日の問題では自力での正答を確認できませんでした。練習を選べます。','note'));
     if(o.pendingDate) item.append(el('p','後日復習：'+new Date(o.pendingDate).toLocaleDateString('ja-JP')+' から','note'));
     const next=actionRow(button('練習を選ぶ',()=>dispatch('practice',{code:f.code}),o.disagreement>=2));
-    if(nextCheck(f,s))next.append(button('別の問題を試す',()=>dispatch('independent',{code:f.code})));
-    else if(!o.pendingDate)item.append(el('p','この試作で今出せる新問はここまでです。練習は続けられます。','note'));
+    if(nextCheck(f,s,bank))next.append(button('別の問題を試す',()=>dispatch('independent',{code:f.code})));
+    else if(!o.pendingDate)item.append(el('p','ここから出せる新問はここまでです。練習を選んで、この内容を続けられます。','note'));
     if(o.canDelay)next.append(button('後日復習を始める',()=>dispatch('delayed',{code:f.code})));
     item.append(next);
     (o.status==='unseen'&&!hasResponse(o)?unopenedRows:rows).append(item);
@@ -305,8 +305,8 @@ function practice(){
   links.forEach(a=>a.onclick=()=>{void dispatch('external');});
   body.append(el('p','別タブで練習し、終わったらこのタブに戻ってください。','note'),actionRow(...links));
   const controls=actionRow(button('確認のまとめへ戻る',()=>dispatch('summary')));
-  if(nextCheck(f,s))controls.prepend(button('元の内容を別の問題で確かめる',()=>dispatch('independent'),true));
-  else body.append(el('p','この試作で今出せる新問はここまでです。まとめから他の内容を選べます。','note'));
+  if(nextCheck(f,s,bank))controls.prepend(button('元の内容を別の問題で確かめる',()=>dispatch('independent'),true));
+  else body.append(el('p','この内容で出せる新問はここまでです。自力で確かめる問題が足りない場合は、練習を続けるか、まとめから別の内容を選べます。','note'));
   controls.append(button('休む',()=>dispatch('pause')));
   body.append(controls);frame(title(f)+'の練習',body);
 }
