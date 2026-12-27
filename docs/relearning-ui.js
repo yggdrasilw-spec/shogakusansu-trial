@@ -62,7 +62,7 @@ async function act(action,data={},after=null){
    const model=data.demo&&firstExample(result.pending);
    if(model){
     $('support-title').textContent='別の数で やってみよう';
-    $('support').hidden=true;showFirstExample(model);
+    $('support').hidden=true;showFirstExample(model,result.pending.topic);
     renderAttempt(result.pending,result.session);
    }else if(s.motion){
     $('support').hidden=true;window.meaningMotion.render(s.motion,$('textbook-lesson'));
@@ -188,6 +188,19 @@ function updateRecommendation(){const g=$('auto-grade').value;const t=state.next
 function renderTopics(){const old=$('topic').value,g=$('grade').value;const groups=new Map();for(const t of state.topics.filter(t=>!g||String(t.grade)===g)){const key=t.grade?'小'+t.grade+'のめやす':'考え方';if(!groups.has(key)){const group=document.createElement('optgroup');group.label=key;groups.set(key,group);}const option=element('option',label(t.id));option.value=t.id;groups.get(key).append(option);}$('topic').replaceChildren(...groups.values());if([...$('topic').options].some(o=>o.value===old))$('topic').value=old;}
 // Short examples use separate objects and numbers from the practice prompt.
 const firstExamples={
+ 's2-add-column':{step:'prep/2',cue:'同じ位を上下にそろえ、一の位から足そう。10こになったら十の位へ１束を移そう。',frames:[['十｜一\n 2｜8\n＋1｜5','十と一を、それぞれ同じ列にそろえます。'],['8＋5＝13\n10→十の位 ／ 3→一の位','13のうち10を一束にして十へ移します。'],['(2＋1＋1)十と3一＝43','十の列には移した１束も足します。']]},
+ 's2-sub-column':{step:'strategy/4',cue:'一の位が足りないときは、十の束を一つほどいてから引こう。',frames:[['十｜一\n 4｜2\n−1｜7','一の列の２こから７こは取れません。'],['3十｜12一','十の束一つをほどくと、一の列は12こです。'],['3−1＝2十 ／ 12−7＝5一','残った十が２束、一が５こなので25です。']]},
+ 's2-four-digit':{step:'place4/3',cue:'千・百・十・一の欄を作り、ない位にも０を書こう。',frames:[['【千】 【千】　 【百】　 ●●●','千２、百１、十の束なし、一３を並べます。'],['千｜百｜十｜一\n 2｜ 1｜ 0｜ 3','空いている十の欄に０を残します。'],['2000＋100＋3＝2103','千から一まで左から読みます。']]},
+ 's2-place':{cue:'百・十・一の３つの欄に数字を置こう。百の右となりが十だよ。',frames:[['【100】×2　【10】×4　●','百は２、十は４、一は１。'],['百｜十｜一\n 2｜ 4｜ 1','束を数える場所ごとに数字を置きます。'],['200＋40＋1＝241','百、十、一の数字を続けて読みます。']]},
+ 'tb-n2-unit-ten-hundred-thousand':{step:'place4/1',cue:'大きいまとまりを、小さいまとまりでぴったり埋めよう。何こで一つ交換できるか数えよう。',frames:[['【百】×5　【百】×5','百の板を二列に、５枚ずつ置きます。'],['【百】×10 → 【千】','10枚まとめて千のまとまり一つと交換します。'],['3000＝【百】×30','千が３つなら、百は10枚ずつ３組です。']]},
+ 'tb-n2-relative':{cue:'大きい数を百ずつ区切って、百の段を何回進むか数えよう。',frames:[['0 ─ 100 ─ 200 ─ 300 ─ 400','同じ幅の100を順に置きます。'],['①　②　③　④','0から400までに100ずつ４回進みます。'],['400＝100が４こ分','数字の見た目ではなく、まとまりの個数を答えます。']]},
+ 'tb-n2-classify-number':{cue:'一の位を聞かれたら、数字カードの右はしだけに指を置こう。',frames:[['24　50　83','同じ場所の数字だけを比べます。'],['2【4】　5【0】　8【3】','右はしを一つずつ見ます。'],['【50】','右の数字が０なのは50です。']]},
+ 'tb-n2-add-estimate':{cue:'二つの数をそれぞれ近い十に直して、その十どうしを足そう。',frames:[['32　／　51','一の位に注目します。'],['32 → 30　／　51 → 50','二つを別々に近い十へ寄せます。'],['30＋50＝80','だいたい80。元の数を正確に足した答えとは区別します。']]},
+ 'tb-n2-group-count-strategy':{cue:'同じ個数のかたまりに線を引こう。一つ分ずつまとめて数えよう。',frames:[['● ● ●　● ● ●　● ● ●','ばらばらに数える代わりに、３こずつ囲みます。'],['【●●●】【●●●】【●●●】','囲みを通るたびに、３つ分を数えます。'],['3 → 6 → 9','３こずつ３組なので全部で９こです。']]},
+ 'tb-o2-add-assoc':{step:'strategy/7',cue:'かっこの中を先に足そう。かっこの位置が動いても、三つの数は同じまま。',frames:[['(2＋3)＋7　と　2＋(3＋7)','同じ３つの数です。先にまとめる組を見ます。'],['5＋7　と　2＋10','くっつける組を変えました。'],['12　と　12','先にまとめる組を変えても、全部の数は同じです。']]},
+ 'tb-o2-add-exchange':{cue:'二つのまとまりを丸ごと入れ替えよう。中の数を増やしたり取ったりしないよ。',frames:[['●●　＋　■■■■■','２こと５こを置きます。'],['■■■■■　＋　●●','二つのかたまりをそのまま入れ替えます。'],['2＋5＝5＋2＝7','順番を変えても全部で７こです。']]},
+ 'tb-o2-addsub-3simple':{cue:'百の束が何こあるか見よう。同じ大きさの束どうしを足したり引いたりしよう。',frames:[['【百】 【百】 【百】 【百】 ＋ 【百】','400と100を、百の板に直します。'],['【百】 【百】 【百】 【百】 【百】','板を合わせて５枚です。'],['400＋100＝500','百の板５枚なので500です。']]},
+ 'tb-o2-addsub-properties':{cue:'足した数をもう一度見よう。合計から、その分だけ取りのぞこう。',frames:[['●●●　＋　■■','３こに２こを足します。'],['●●●■■　→　■■を取る','後から足した２こだけを外します。'],['5−2＝3','はじめの３こに戻ります。']]},
  'a-basic':{cue:'最初の数だけ丸を置こう。次の数だけ丸を足し、全部を数えよう。',
    frames:[['● ● ●　　○ ○','３こと、あとから入れる２こ。'],['● ● ● ○ ○','二つのまとまりを一緒にします。'],['3 ＋ 2 ＝ 5','合わせて５こです。']]},
  'as-sub-basic':{cue:'最初の数だけ置こう。右から引く数だけ取り、残った丸を数えよう。',
@@ -196,8 +209,7 @@ const firstExamples={
    frames:[['● ● ● ● ●\n● ● ● ● ●','はじめは、10のわくがいっぱいです。'],['● ● ● ● ●\n● ● × × ×','右の３こを消します。'],['10 − 3 ＝ 7','残った５こと２こで７こです。']]},
  's1-compare':{cue:'数のならびで二つの数の場所を探そう。右のほうの数が大きいよ。同じ場所なら同じ数。',
    frames:[['0 — 1 — 2 — 3 — 4 — 5','数を小さい方から並べます。'],['0 — 1 — ② — 3 — ④ — 5','２と４の場所に印をつけます。'],['2 ＜ 4','４は２より右。だから４のほうが大きいです。']]},
- 's1-group-visual':{cue:'丸だけ、四角だけで終わらず、両方を続けて数えよう。',
-   frames:[['丸：●●●●●●\n四角：■■','形がちがう、二つのまとまりです。'],['丸：1・2・3・4・5・6\n四角：7・8','丸を数えた続きから四角を数えます。'],['6 ＋ 2 ＝ 8','形はちがっても、全部で８こです。']]},
+ 's1-group-visual':{cue:"全部を聞かれたら、丸と四角のどちらも数えよう。さいごに言った数が全部の数。",frames:[["🍎 🍎 🍎","同じりんごを一つずつ数えると、３こです。"],["大🍎　小🍎　小🍎","大きさが違っても、りんごは１こずつ。やはり３こです。"],["🍎  🍌 🍐　 🍓","今度は「くだものは何こ」。りんごもバナナも仲間なので、全部で４こです。"]]},
  's1-order':{cue:'聞かれた数に指を置こう。すぐ後なら、右へちょうど一つ動こう。',
    frames:[['13 — 14 — 15 — 16','15のすぐ後をさがします。'],['14 — ⑮ → 16','15から右へ一つだけ動きます。'],['15 の すぐ後は 16','一つ右の16で止まります。']]},
  's1-three-add':{cue:'左の二つをいったん合わせよう。その数に、さいごのまとまりを足そう。',
@@ -244,8 +256,7 @@ const firstExamples={
    frames:[['● ● ● ● ●','左はしの丸から 1 と数えます。'],['① ② ③ ● ●','丸と数を一つずつ組にします。'],['① ② ③ ④ ⑤','さいごが 5。丸は 5こです。']]},
  's1-compare-visual':{cue:'上と下を左から一つずつ組にしよう。組にならない絵があるほうを見よう。',
    frames:[['● ● ● ●\n▲ ▲','上下を左でそろえます。'],['● ● ｜ ● ●\n▲ ▲ ｜','左の２組がぴったり合います。'],['● ● が のこる','上にだけ残りがあるので、上が多いです。']]},
- 's1-match-visual':{cue:'上に一つ、下に一つ、組を作ろう。組に入らないものだけを数えよう。',
-   frames:[['● ● ● ● ●\n□ □ □','丸と箱を一つずつ使います。'],['● ● ● ｜ ● ●\n□ □ □ ｜','３組ができました。右の丸には箱がありません。'],['● ●','組にならない丸は２こです。']]},
+ 's1-match-visual':{cue:"くだものを数えるときは、種類や大きさが違っても、くだもの一つにお皿一まいを組にしよう。",frames:[["🍎 🍎 🍎 🍎 🍎\n○ ○ ○ ○","同じ大きさのりんごを等間隔に並べます。りんご一つにお皿一まい。４組でき、右の１こが残ります。"],["大🍎　小🍎　大🍎　小🍎　小🍎\n ○　　 ○　　 ○　　 ○","大きいりんごも小さいりんごも一つは１こ。お皿一まいずつにすると１こ残ります。"],["🍎 🍌　 🍐 🍓　 🍊 🍇 🍑 🍉 🍒\n○ ○　 ○ ○","数えるのは「くだもの」。種類や間の広さを変えても、４組できて残りは５こです。"]]},
  's1-tens':{cue:'束には10こ入っているよ。束の数を十のくらい、ばらを一のくらいに書こう。',
    frames:[['【10】 【10】 【10】   ● ●','10の束が３つ。ばらが２こあります。'],['十のくらい：３\n一のくらい：２','束の数とばらの数を別の場所に置きます。'],['30 ＋ 2 ＝ 32','30と２を合わせて32です。']]},
  'a-complement':{cue:'ますを10こ思いうかべて、ある数を左から入れよう。あいているますだけを数えよう。',
@@ -271,6 +282,18 @@ function firstExample(p){
  const count=char=>prompt.split(char).length-1;
  const nums=[...prompt.split('\n図データ：')[0].matchAll(/\d+/g)].map(m=>+m[0]);
  const alternate={
+  's2-add-column':(prompt.includes('28＋15')||prompt.includes('15＋28'))?[
+   ['十｜一\n 3｜7\n＋2｜6','一の列から７＋６を足します。'],['13＝１十と３一','十の列に１を移し、一の列には３を残します。'],['3＋2＋1＝6十 ／ 3一','答えは63です。']]:null,
+  's2-sub-column':prompt.includes('42−17')?[
+   ['十｜一\n 5｜1\n−2｜6','一の位には１こ。６こは引けません。'],['4十｜11一','十の束を一つほどきます。'],['4−2＝2十 ／ 11−6＝5一','残りは25です。']]:null,
+  's2-place':nums[0]===2&&nums[1]===4&&nums[2]===1?[
+   ['【100】×3　【10】×2　●●','百３、十２、一２。'],['百｜十｜一\n 3｜ 2｜ 2','数字３、２、２を対応する欄に置きます。'],['300＋20＋2＝322','左から続けて読みます。']]:null,
+  'tb-n2-relative':nums[0]===400?[
+   ['0 ─ 100 ─ 200 ─ 300','0から同じ長さで区切ります。'],['①　②　③','300まで三回進みました。'],['300＝100が３こ分','区間を数えると、まとまりの数になります。']]:null,
+  'tb-n2-group-count-strategy':nums[0]===3&&nums[1]===3?[
+   ['●●●●　●●●●','４こずつ囲みます。'],['【●●●●】【●●●●】','同じ囲みが二つあります。'],['4 → 8','全部で８こです。']]:null,
+  'tb-o2-add-exchange':nums[0]===2&&nums[1]===5||nums[0]===5&&nums[1]===2?[
+   ['●●●　＋　■■■■','３こと４こです。'],['■■■■　＋　●●●','かたまりを丸ごと入れ替えます。'],['3＋4＝4＋3＝7','合わせた数は同じです。']]:null,
   'a-basic':((nums[0]===3&&nums[1]===2)||(nums[0]===2&&nums[1]===3))?[
    ['● ● ｜ ○ ○ ○ ○','２こと４こを置きます。'],['● ● ○ ○ ○ ○','あとから置いた４こを合わせます。'],['2 ＋ 4 ＝ 6','全部で６こです。']]:null,
   'as-sub-basic':nums[0]===5&&nums[1]===2?[
@@ -293,8 +316,6 @@ function firstExample(p){
    ['● ● ● ●','左から一つずつ数えます。'],['① ② ● ●','一つに一つの数を合わせます。'],['① ② ③ ④','さいごが４。４こです。']]:null,
   's1-compare-visual':count('●')===4&&count('■')===2?[
    ['● ●\n▲ ▲ ▲','左でそろえます。'],['● ● ｜\n▲ ▲ ｜ ▲','二つ組ができ、下にだけ残ります。'],['残り：▲','下の方が多いです。']]:null,
-  's1-match-visual':count('●')===5&&count('■')===3?[
-   ['● ● ● ●\n□ □ □','左でそろえます。'],['● ● ● ｜ ●\n□ □ □ ｜','三つ組にします。'],['残り：●','一つだけ組に入りません。']]:null,
   's1-tens':nums[1]===3&&nums[2]===2?[
    ['【10】 【10】  ● ● ●','束が二つと、ばらが三つ。'],['十：２ ／ 一：３','束とばらを別の位に書きます。'],['20 ＋ 3 ＝ 23','合わせて23です。']]:null,
   'a-complement':nums[0]===6?[
@@ -309,7 +330,16 @@ function firstExample(p){
  return alternate?{...model,frames:alternate}:model;
 }
 
-function showFirstExample(model) {
+function exampleResource(model,topic){
+ const registry=typeof SansuDbLinks!=='undefined'?SansuDbLinks:null;
+ if(!model.step||!registry?.steps.some(([id,,...topics])=>id===model.step&&topics.includes(topic)))return null;
+ const url=new URL(registry.appUrl(model.step,topic));
+ url.searchParams.set('via','worked-example');
+ const link=element('a','操作する教材を開く（別タブ）');
+ link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';
+ return link;
+}
+function showFirstExample(model,topic) {
  const host=$('textbook-lesson');
  stopTextbookPlayback();
  host.hidden=false;
@@ -326,6 +356,8 @@ function showFirstExample(model) {
   if(model.clock)renderVisualTask({prompt:'見本\n図データ：'+JSON.stringify({kind:'clock',hour:model.clock,minute:0})},clock,'tb-me1-clock');
   else clock.hidden=true;
   host.replaceChildren(step,clock,figure,element('p',caption),next);
+  const resource=exampleResource(model,topic);
+  if(resource)host.append(element('p',''),resource);
   if(focus)step.focus();
  }
  draw();

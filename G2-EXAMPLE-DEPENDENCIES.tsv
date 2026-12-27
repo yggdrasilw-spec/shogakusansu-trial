@@ -1,0 +1,41 @@
+topic_id	concept_id	trial_prerequisites	db_hard_prerequisites	practice_resource	first_hint
+s2-add-column	o2-addsub-column	as-add-transfer,s1-tens	o1-addsub-2digit-simple	さんすうひとつずつ:prep/2	同じ位を上下にそろえ、一の位から足そう。10こになったら十の位へ１束を移そう。
+s2-capacity-add	me2-capacity	s2-capacity-dl	me1-arbitrary-unit,me1-capacity-compare	未対応	—
+s2-capacity-dl	me2-capacity-units		me2-capacity	未対応	—
+s2-capacity-ml	me2-capacity-units		me2-capacity	未対応	—
+s2-capacity-sub	me2-capacity	s2-capacity-dl	me1-arbitrary-unit,me1-capacity-compare	未対応	—
+s2-four-digit	n2-four-digit	s2-place	n1-three-digit-simple	さんすうひとつずつ:place4/3	千・百・十・一の欄を作り、ない位にも０を書こう。
+s2-kuku	o2-kuku		o2-mul-meaning	未対応	—
+s2-length	me2-length-cm-mm-m	s1-tens	me2-length-unit	未対応	—
+s2-place	n2-placevalue	s1-tens	n1-three-digit-simple	算数ステップ:個別見本	百・十・一の３つの欄に数字を置こう。百の右となりが十だよ。
+s2-sub-column	o2-addsub-column	as-sub-transfer,s1-tens	o1-addsub-2digit-simple	さんすうひとつずつ:strategy/4	一の位が足りないときは、十の束を一つほどいてから引こう。
+s2-time	me2-time-units			未対応	—
+tb-d2-table-graph	d2-table-graph			未対応	—
+tb-f2-simple-frac	f2-simple-frac		n1-equal-share	未対応	—
+tb-g2-box-shape	g2-box-shape			未対応	—
+tb-g2-elements	g2-elements		g2-tri-quad	未対応	—
+tb-g2-rect-square-righttri	g2-rect-square-righttri		g2-elements,g2-tri-quad	未対応	—
+tb-g2-tri-quad	g2-tri-quad			未対応	—
+tb-m-equalgroups	m-equalgroups			未対応	—
+tb-m-iteration	m-iteration			未対応	—
+tb-m-unitize	m-unitize			未対応	—
+tb-me2-estimate-unit	me2-estimate-unit			未対応	—
+tb-me2-length-unit	me2-length-unit		me1-arbitrary-unit	未対応	—
+tb-n2-add-estimate	n2-add-estimate			算数ステップ:個別見本	二つの数をそれぞれ近い十に直して、その十どうしを足そう。
+tb-n2-classify-number	n2-classify-number			算数ステップ:個別見本	一の位を聞かれたら、数字カードの右はしだけに指を置こう。
+tb-n2-group-count-strategy	n2-group-count-strategy			算数ステップ:個別見本	同じ個数のかたまりに線を引こう。一つ分ずつまとめて数えよう。
+tb-n2-relative	n2-relative		n2-placevalue	算数ステップ:個別見本	大きい数を百ずつ区切って、百の段を何回進むか数えよう。
+tb-n2-unit-ten-hundred-thousand	n2-unit-ten-hundred-thousand		n2-placevalue	さんすうひとつずつ:place4/1	大きいまとまりを、小さいまとまりでぴったり埋めよう。何こで一つ交換できるか数えよう。
+tb-o2-add-assoc	o2-add-assoc			さんすうひとつずつ:strategy/7	かっこの中を先に足そう。かっこの位置が動いても、三つの数は同じまま。
+tb-o2-add-exchange	o2-add-exchange			算数ステップ:個別見本	二つのまとまりを丸ごと入れ替えよう。中の数を増やしたり取ったりしないよ。
+tb-o2-addsub-3simple	o2-addsub-3simple		o2-addsub-column	算数ステップ:個別見本	百の束が何こあるか見よう。同じ大きさの束どうしを足したり引いたりしよう。
+tb-o2-addsub-properties	o2-addsub-properties		o1-addsub-expression	算数ステップ:個別見本	足した数をもう一度見よう。合計から、その分だけ取りのぞこう。
+tb-o2-mul-exchange	o2-mul-exchange			未対応	—
+tb-o2-mul-expression	o2-mul-expression		o2-mul-meaning	未対応	—
+tb-o2-mul-meaning	o2-mul-meaning			未対応	—
+tb-o2-mul-properties	o2-mul-properties		o2-mul-expression	未対応	—
+tb-o2-tens-mul	o2-tens-mul		o2-kuku	未対応	—
+tb-r2-product-view	r2-product-view			未対応	—
+tb-x2-mul-expression-read	x2-mul-expression-read			未対応	—
+tb-x2-parens-box	x2-parens-box			未対応	—
+tb-x2-word-op-choice	x2-word-op-choice			未対応	—
