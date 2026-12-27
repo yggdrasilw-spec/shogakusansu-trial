@@ -92,6 +92,17 @@ test('Published route metadata keeps existing items and retains the canonical fa
 
 test('practice opens the measured topic and falls back rather than borrowing another topic',()=>{
   const synced={
+    EQSCENE:'equation-scene/1',
+    EQSETS:'g2-factor-pairs/1',
+    ITERATE:'g2-equal-jumps/1',
+    ADDEST:'g2-add-estimate/1',
+    RANGESEL:'g2-number-range/1',
+    GROUPSTRAT:'g2-group-count/1',
+    COUNT100:'g2-hundreds-rest/1',
+    G3B3UNDO:'grade-three-operations/1',
+    G3B3EXPR:'grade-three-operations/2',
+    G3B3METRIC:'grade-three-operations/3',
+    G3B3EST:'grade-three-operations/4',
     REPEAT:'measure-tiles/1', AREAG:'cover-colour/1', UNITPACK:'make-units/1',
     POSROW:'ordinal/1', SHAREEQ:'division/1', G3B3CHECK:'division-remainder/4', G3B3KILO:'weight/6',
     A:'area-measure/3', B:'strategy/6', R:'percentage-ratio/3',
@@ -106,7 +117,12 @@ test('practice opens the measured topic and falls back rather than borrowing ano
     assert.ok(selected.slice(2).includes(family.topic),code);
     assert.equal(resolvedPracticeStep(family,{steps:[[stage,'other skill','unrelated']]}),undefined,code);
   }
-  assert.equal(resolvedPracticeStep(release.families.find(f=>f.code==='G3B3EXPR'),registry),undefined);
+  const addedCodes=['EQSCENE','EQSETS','ITERATE','ADDEST','RANGESEL','GROUPSTRAT','COUNT100','G3B3UNDO','G3B3EXPR','G3B3METRIC','G3B3EST'];
+  for (const code of addedCodes) {
+    const family=release.families.find(f=>f.code===code);
+    const withoutStage={steps:registry.steps.filter(([id])=>id!==family.stage)};
+    assert.equal(resolvedPracticeStep(family,withoutStage),undefined,code);
+  }
 });
 
 test('adding the batches preserves a saved pre-release question and the 12-item limit',()=>{

@@ -14,6 +14,17 @@ export const upperBatchFiles=Object.freeze([
 ]);
 
 const establishedStages=new Map([
+  ['EQSCENE',{target:'x1-read-expression',topic:'tb-x1-read-expression',stage:'equation-scene/1'}],
+  ['EQSETS',{target:'m-equalgroups',topic:'tb-m-equalgroups',stage:'g2-factor-pairs/1'}],
+  ['ITERATE',{target:'m-iteration',topic:'tb-m-iteration',stage:'g2-equal-jumps/1'}],
+  ['ADDEST',{target:'n2-add-estimate',topic:'tb-n2-add-estimate',stage:'g2-add-estimate/1'}],
+  ['RANGESEL',{target:'n2-classify-number',topic:'tb-n2-classify-number',stage:'g2-number-range/1'}],
+  ['GROUPSTRAT',{target:'n2-group-count-strategy',topic:'tb-n2-group-count-strategy',stage:'g2-group-count/1'}],
+  ['COUNT100',{target:'n2-relative',topic:'tb-n2-relative',stage:'g2-hundreds-rest/1'}],
+  ['G3B3UNDO',{target:'m-inverse-operation',topic:'tb-m-inverse-operation',stage:'grade-three-operations/1'}],
+  ['G3B3EXPR',{target:'m-represent',topic:'tb-m-represent',stage:'grade-three-operations/2'}],
+  ['G3B3METRIC',{target:'me3-metric-structure',topic:'tb-me3-metric-structure',stage:'grade-three-operations/3'}],
+  ['G3B3EST',{target:'o3-estimate',topic:'tb-o3-estimate',stage:'grade-three-operations/4'}],
   ['REPEAT',{target:'me1-arbitrary-unit',topic:'tb-me1-arbitrary-unit',stage:'measure-tiles/1'}],
   ['AREAG',{target:'me1-area-compare',topic:'tb-me1-area-compare',stage:'cover-colour/1'}],
   ['UNITPACK',{target:'m-unitize',topic:'tb-m-unitize',stage:'make-units/1'}],
