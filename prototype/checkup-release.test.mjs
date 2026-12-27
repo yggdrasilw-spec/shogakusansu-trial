@@ -92,6 +92,8 @@ test('Published route metadata keeps existing items and retains the canonical fa
 
 test('practice opens the measured topic and falls back rather than borrowing another topic',()=>{
   const synced={
+    REPEAT:'measure-tiles/1', AREAG:'cover-colour/1', UNITPACK:'make-units/1',
+    POSROW:'ordinal/1', SHAREEQ:'division/1', G3B3CHECK:'division-remainder/4', G3B3KILO:'weight/6',
     A:'area-measure/3', B:'strategy/6', R:'percentage-ratio/3',
     G3FSUM:'fraction-add-sub/1', G3B2SORO:'soroban-g3/1',
     G3B2BOX:'unknown-equation/2', G3B2REM:'division-remainder/5',
