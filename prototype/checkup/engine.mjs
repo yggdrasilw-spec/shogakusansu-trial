@@ -126,6 +126,329 @@ function advanceSurvey(bank,s) {
   summary(s);
 }
 
+/* concept-map/index.json 4.4-final upstream 1fc1bddfeaf9fa9d3f4aa124936bb2b69dd7c85ac4656efce53a04a151602866; active hard edges only. */
+
+/* Curriculum hard edges select a possible prerequisite. Only reviewed item-path rows
+ * below can contribute indirect evidence. Neither map changes a direct result. */
+const hardPrerequisites = {
+  "d3-bar-create":["d3-bar"],
+  "d3-bar-read":["d3-bar"],
+  "d3-bar-scale":["d3-bar"],
+  "d4-line-create":["d4-line"],
+  "d4-line-read":["d4-line"],
+  "d4-multiseries":["d4-line"],
+  "d4-two-criteria":["d3-classify-table"],
+  "d5-pie-band-create":["d5-pie-band"],
+  "d5-pie-band-read":["d5-pie-band"],
+  "d6-cases-systematic":["d6-cases"],
+  "d6-center":["d5-average","d6-median","d6-mode"],
+  "d6-critical":["d6-stat-choice"],
+  "d6-stat-choice":["d5-stat-cycle"],
+  "f2-simple-frac":["n1-equal-share"],
+  "f3-dec-addsub":["f3-dec-meaning"],
+  "f3-dec-frac-tenth":["f3-dec-unit","f3-unit-frac"],
+  "f3-dec-meaning":["f3-dec-unit"],
+  "f3-frac-addsub":["f3-unit-frac"],
+  "f3-frac-comparable":["f3-unit-frac"],
+  "f3-frac-meaning":["n1-equal-share"],
+  "f3-unit-frac":["f3-frac-meaning"],
+  "f4-dec-addsub":["f4-dec-relative"],
+  "f4-dec-div-int":["f4-dec-relative","o3-div-meaning"],
+  "f4-dec-mul-int":["f4-dec-relative","o2-mul-meaning"],
+  "f4-dec-relative":["f3-dec-meaning"],
+  "f4-dec-times":["f4-dec-relative"],
+  "f4-equivalent-frac":["f3-frac-comparable"],
+  "f4-frac-mixed":["f3-frac-addsub","f4-fraction-types"],
+  "f4-fraction-types":["f3-unit-frac"],
+  "f5-common-denom":["f5-frac-equivalence-order"],
+  "f5-dec-div":["f5-dec-div-meaning","o4-div-column"],
+  "f5-dec-div-meaning":["f4-dec-times"],
+  "f5-dec-mul":["f5-dec-mul-meaning","o3-mul-column"],
+  "f5-dec-mul-meaning":["f4-dec-times"],
+  "f5-div-as-frac":["f3-frac-meaning","o3-div-meaning"],
+  "f5-frac-addsub-diffden":["f3-frac-addsub","f5-common-denom"],
+  "f5-frac-equivalence-order":["f4-equivalent-frac"],
+  "f5-frac-meaning-integrate":["f3-frac-meaning","f5-div-as-frac"],
+  "f5-frac-number-rel":["f3-dec-meaning","f3-frac-meaning"],
+  "f5-frac-order-diffden":["f5-frac-equivalence-order"],
+  "f5-frac-to-dec":["f5-div-as-frac"],
+  "f5-reduce":["f5-frac-equivalence-order"],
+  "f6-frac-dec-mix":["f5-frac-number-rel"],
+  "f6-frac-div":["f6-frac-div-meaning","f6-frac-mul"],
+  "f6-frac-div-int":["f3-unit-frac","o3-div-meaning"],
+  "f6-frac-div-meaning":["f5-dec-div-meaning"],
+  "f6-frac-mul":["f6-frac-mul-meaning"],
+  "f6-frac-mul-int":["f3-unit-frac","o2-mul-meaning"],
+  "f6-frac-mul-meaning":["f5-dec-mul-meaning"],
+  "g2-elements":["g2-tri-quad"],
+  "g2-rect-square-righttri":["g2-elements","g2-tri-quad"],
+  "g3-isosceles-equilateral":["g2-tri-quad"],
+  "g4-lines-planes":["g4-cube-cuboid"],
+  "g4-net-view":["g4-cube-cuboid"],
+  "g4-quad-properties":["g4-quadrilaterals"],
+  "g4-quadrilaterals":["g4-parallel-perp"],
+  "g5-angle-sum-quad":["g5-angle-sum-tri"],
+  "g5-circumference-diameter":["g5-pi"],
+  "g5-pi":["g3-circle-elements"],
+  "g5-polygons":["g2-tri-quad"],
+  "g5-regular-polygon":["g5-polygons"],
+  "g6-scale-correspondence":["g6-scale-shape"],
+  "g6-scale-survey":["g6-scale-correspondence"],
+  "g6-symmetry-properties":["g6-symmetry"],
+  "i5-gcd":["i5-divisor"],
+  "i5-lcm":["i5-multiple"],
+  "me2-capacity":["me1-arbitrary-unit","me1-capacity-compare"],
+  "me2-capacity-units":["me2-capacity"],
+  "me2-length-cm-mm-m":["me2-length-unit"],
+  "me2-length-unit":["me1-arbitrary-unit"],
+  "me3-length-km":["me2-length-cm-mm-m"],
+  "me3-length-measure":["me2-length-unit"],
+  "me3-second":["me2-time-units"],
+  "me3-timecalc":["me2-time-units"],
+  "me3-weight-gkg":["me3-weight-measure"],
+  "me4-angle-measure":["g3-angle"],
+  "me4-area-rect":["me4-area-unit"],
+  "me5-area-polygons":["me4-area-rect"],
+  "me5-volume-box":["me5-volume-unit"],
+  "me5-volume-capacity":["me5-volume-unit"],
+  "me6-area-circle":["g5-pi"],
+  "me6-volume-prism":["g5-prism-cylinder","me5-volume-box"],
+  "n1-orderline":["n1-compare"],
+  "n1-three-digit-simple":["n1-tens-unit"],
+  "n1-two-digit":["n1-tens-unit"],
+  "n2-four-digit":["n1-three-digit-simple"],
+  "n2-placevalue":["n1-three-digit-simple"],
+  "n2-relative":["n2-placevalue"],
+  "n2-unit-ten-hundred-thousand":["n2-placevalue"],
+  "n3-hundred-million":["n3-man"],
+  "n3-man":["n2-four-digit"],
+  "n3-times10":["n3-man"],
+  "n4-estimate":["n4-round"],
+  "n4-purposeful-rounding":["n4-round-meaning"],
+  "n4-round":["n4-round-meaning"],
+  "n5-scale10":["n3-times10"],
+  "o1-add-basic":["o1-compose10"],
+  "o1-add-meaning":["n1-count"],
+  "o1-addsub-2digit-simple":["o1-add-basic","o1-sub-basic"],
+  "o1-addsub-expression":["o1-add-meaning","o1-sub-meaning"],
+  "o1-compose10":["n1-tens-unit"],
+  "o1-sub-meaning":["n1-count"],
+  "o2-addsub-3simple":["o2-addsub-column"],
+  "o2-addsub-column":["o1-addsub-2digit-simple"],
+  "o2-addsub-properties":["o1-addsub-expression"],
+  "o2-kuku":["o2-mul-meaning"],
+  "o2-mul-expression":["o2-mul-meaning"],
+  "o2-mul-properties":["o2-mul-expression"],
+  "o2-tens-mul":["o2-kuku"],
+  "o3-addsub-large":["o2-addsub-3simple"],
+  "o3-distributive":["o2-mul-properties"],
+  "o3-div-basic":["o2-kuku","o3-div-meaning"],
+  "o3-div-relations":["o3-div-meaning"],
+  "o3-div-rem":["o3-div-basic"],
+  "o3-mul-column":["o2-kuku"],
+  "o4-div-column":["o3-div-basic"],
+  "o4-div-invariance":["o4-div-properties"],
+  "o4-div-properties":["o3-div-relations"],
+  "o4-soroban":["o3-soroban"],
+  "r4-change-feature":["r4-find-related-quantity"],
+  "r4-linegraph-relation":["r4-covary"],
+  "r4-simple-ratio":["r4-base-comparison"],
+  "r4-table-expression":["r4-covary"],
+  "r5-per-unit":["r5-unitize-per1"],
+  "r5-percent":["r5-ratio-meaning"],
+  "r5-percent-expression":["r5-ratio-meaning"],
+  "r5-ratio-meaning":["r4-base-comparison","r4-simple-ratio"],
+  "r5-simple-prop":["r4-table-expression"],
+  "r5-speed":["r5-per-unit"],
+  "r5-speed-three":["r5-speed"],
+  "r6-prop-apply":["r6-proportion"],
+  "r6-proportion":["r5-simple-prop"],
+  "r6-ratio":["r6-ratio-equivalent","r6-ratio-meaning"],
+  "r6-ratio-equivalent":["r6-ratio-meaning"],
+  "r6-scale":["r6-ratio"],
+  "x4-symbol-expression":["x3-box-expression"],
+  "x6-letter-expression":["x5-quantity-expression","x6-letter-meaning"],
+  "x6-letter-meaning":["x5-quantity-expression"]
+};
+const qRows = [
+  {items:['F1','F5','F6','F7'], target:'f5-frac-addsub-diffden',
+    paths:[['f4-equivalent-frac'],['f4-equivalent-frac','f5-common-denom']],
+    basis:'式と量の回答が、異なる分母でも同じ大きさを保つ扱いと整合する。通分の手順は回答から特定できない。'},
+  {items:['P1','P5','P6','P7'], target:'r6-proportion',
+    paths:[['r5-simple-prop'],['r5-simple-prop','r4-simple-ratio']],
+    basis:'対応する量を同じ倍率で変えた答え。何を一つ分にしたか、使った手順までは不明。'},
+  {items:['A1','A5','A6','A7'], target:'me4-area-rect',
+    paths:[['me4-area-unit','o2-kuku'],['me4-area-unit'],[]],
+    basis:'敷き詰め・かけ算・公式の暗記で同じ答えになり得る。面積単位やかけ算は必要に応じて別に確かめる。'},
+  {items:['G3DUNIT-1','G3DUNIT-5','G3DUNIT-6','G3DUNIT-7'], target:'f3-dec-unit',
+    paths:[['f3-dec-meaning'],['f3-dec-meaning','m-unitize']],
+    basis:'0.1の個数と量の答えが対応した。具体的にまとまりを作ったかは分からない。'},
+  {items:['G4DECUNIT-1','G4DECUNIT-5','G4DECUNIT-6','G4DECUNIT-7'], target:'f4-dec-relative',
+    paths:[['f3-dec-meaning','f3-dec-unit'],[]],
+    basis:'位の関係を使う方法と、位を機械的に動かす方法がある。土台の理解は別問で確かめる。'}
+];
+const itemEvidence=new Map(qRows.flatMap(row=>row.items.map(id=>[id,row])));
+export const evidenceForItem=id=>itemEvidence.has(id)?structuredClone(itemEvidence.get(id)):null;
+const strand=f=>f.target.match(/^[a-z]+/)?.[0]||'other';
+const domain=f=>({g:'geometry',me:'measurement',d:'data',r:'relations',x:'relations'})[strand(f)]||'number';
+const diagnosticAnswer=row=>row.phase==='diagnostic'&&['correct','wrong'].includes(row.result);
+const newRouting=(grade,revision,frontier=1)=>({grade,revision,frontier,tallies:{},seenDomains:{},detours:0,why:null,practice:null});
+
+function resumeLegacyRouting(bank,s,active) {
+  if(Object.hasOwn(s,'routing'))return;
+  const chosen=bank.families.filter(f=>s.scope.includes(f.code));
+  const grade=Math.max(0,...chosen.map(f=>f.grade||0));
+  const full=grade&&bank.families.filter(f=>inGradeScope(f,grade)).map(f=>f.code);
+  if(!full||full.length!==s.scope.length||full.some(code=>!s.scope.includes(code)))return;
+  s.routing=newRouting(grade,s.revision,active?.role==='anchor'?familyFor(bank,s.focus).grade||1:1);
+  const shown=new Set(s.seen);
+  const latest=chosen.filter(f=>shown.has(f.items[0].id)).reduce((max,f)=>Math.max(max,f.grade),1);
+  s.routing.frontier=Math.max(s.routing.frontier,latest);
+}
+function accessibleProbe(f,q,reason) {
+  const options=f.items.filter(item=>item.role==='probe');
+  const rank=item=>Number(item.load!=='reduced')+Number(reason==='input'&&Boolean(item.choices)===Boolean(q.choices));
+  return options.sort((a,b)=>rank(a)-rank(b)||(reason==='reading'?a.prompt.length-b.prompt.length:0))[0];
+}
+function showRoute(s,f,q,kind,from,heldReason) {
+  if(!show(s,q))return false;
+  const route=s.routing;
+  if(!route)return true;
+  route.why={kind,from:from?.code||null,to:f.code,item:q.id,...(heldReason?{heldReason}:{})};
+  if(q.role==='anchor'&&kind!=='prerequisite'){
+    route.frontier=Math.max(route.frontier,f.grade);
+    (route.tallies[f.grade]??={anchors:0,correct:0}).anchors++;
+    const key=domain(f);
+    route.seenDomains[key]=(route.seenDomains[key]||0)+1;
+  }
+  return true;
+}
+function adaptiveAdvance(bank,s,last,result) {
+  const route=s.routing;
+  if(!route)return advanceSurvey(bank,s);
+  const available=s.queue.map(code=>familyFor(bank,code)).filter(Boolean);
+  const pending=available.find(f=>s.followups?.[f.code]&&
+    f.items.some(q=>q.id===s.followups[f.code]&&!s.seen.includes(q.id)));
+  if(pending){
+    const q=pending.items.find(q=>q.id===s.followups[pending.code]);
+    const reason=route.deferredReason;
+    delete route.deferredReason;
+    delete s.followups[pending.code];
+    s.queue=s.queue.filter(code=>code!==pending.code);
+    s.focus=pending.code;
+    return showRoute(s,pending,q,reason?'accessible':q.role==='replicate'?'replicate':'contrast',pending,reason);
+  }
+  const possible=available.filter(f=>f.grade>=route.frontier&&!s.seen.includes(f.items[0].id));
+  if(!possible.length){
+    route.deferred=[...new Set([...(route.deferred||[]),...s.queue])].filter(code=>{
+      const f=familyFor(bank,code);
+      return f&&!s.seen.includes(f.items[0].id);
+    });
+    s.queue=[];summary(s);return;
+  }
+  const tally=route.tallies[route.frontier];
+  const advance=!route.coverage&&result==='correct'&&tally?.anchors>=2&&tally.correct>0;
+  const wanted=advance&&possible.some(f=>f.grade>route.frontier)?route.frontier+1:route.frontier;
+  const grade=Math.min(...possible.filter(f=>f.grade>=wanted).map(f=>f.grade));
+  const support=f=>result==='correct'&&last&&hardPrerequisites[f.target]?.includes(last.target)?0:1;
+  const ranked=possible.filter(f=>f.grade===grade).sort((a,b)=>
+    (route.seenDomains[domain(a)]||0)-(route.seenDomains[domain(b)]||0)||
+    support(a)-support(b)||
+    Number(last&&strand(b)===strand(last))-Number(last&&strand(a)===strand(last)));
+  const next=ranked[0];
+  s.queue=s.queue.filter(code=>code!==next.code);
+  s.focus=next.code;
+  const kind=route.coverageStart?'coverage-restart':!last?'start':grade>route.frontier?'step-up':'breadth';
+  delete route.coverageStart;
+  return showRoute(s,next,next.items[0],kind,last);
+}
+const targetErrors=(s,f)=>s.answers.filter(row=>row.code===f.code&&row.result==='wrong'&&row.phase==='diagnostic'&&
+  f.items.some(q=>q.id===row.item&&q.target===f.target));
+function considerPractice(bank,s,f) {
+  const route=s.routing;
+  const errors=targetErrors(s,f).filter(row=>row.revision>=route.revision);
+  if(new Set(errors.map(row=>row.context)).size<2)return false;
+  if(!route.practice||errors.length>=route.practice.errors)route.practice={
+    code:f.code,kind:'repeated-disagreement',errors:errors.length,contexts:new Set(errors.map(row=>row.context)).size
+  };
+  if(route.detours||s.scanCount>=11||route.why?.kind==='prerequisite')return false;
+  const allowed=hardPrerequisites[f.target]||[];
+  const candidates=bank.families.filter(p=>allowed.includes(p.target)&&s.queue.includes(p.code)&&
+    !s.seen.includes(p.items[0].id)&&p.grade<=f.grade&&p.grade>=f.grade-2);
+  const inferred=currentObservations(bank,s).indirect;
+  const corroboration=f=>new Set((inferred.get(f.target)||[]).filter(e=>e.common).map(e=>e.source+'/'+e.context)).size;
+  const prior=candidates.sort((a,b)=>Number(corroboration(a)>=2)-Number(corroboration(b)>=2)||b.grade-a.grade)[0];
+  if(!prior)return false;
+  route.detours++;
+  s.queue=s.queue.filter(code=>code!==prior.code);
+  s.focus=prior.code;
+  return showRoute(s,prior,prior.items[0],'prerequisite',f);
+}
+
+function currentObservations(bank,s) {
+  const items=new Map(bank.families.flatMap(f=>f.items.map(q=>[q.id,q])));
+  for(const q of Object.values(bank.recovery||{}))items.set(q.id,q);
+  const direct=new Map(),hints=new Map(),indirect=new Map(),sourceMiss=new Map(),presented=new Set();
+  for(const id of s.seen){const q=items.get(id);if(q)presented.add(q.target);}
+  for(const row of s.answers){
+    const q=items.get(row.item);
+    if(!q)continue;
+    if(row.result==='correct'||row.result==='wrong'){
+      const records=direct.get(q.target)||[];
+      records.push(row);direct.set(q.target,records);
+      if(row.result==='wrong')sourceMiss.set(q.target,row.revision);
+    }else{
+      const records=hints.get(q.target)||[];
+      records.push(row);hints.set(q.target,records);
+    }
+  }
+  for(const row of s.answers){
+    const q=items.get(row.item),review=itemEvidence.get(row.item);
+    if(row.result!=='correct'||!review||q?.target!==review.target||row.revision<=(sourceMiss.get(q.target)??-1))continue;
+    for(const skill of new Set(review.paths.flat())){
+      const records=indirect.get(skill)||[];
+      records.push({item:row.item,source:q.target,context:row.context,
+        common:review.paths.every(path=>path.includes(skill)),basis:review.basis,revision:row.revision});
+      indirect.set(skill,records);
+    }
+  }
+  return {direct,hints,indirect,presented};
+}
+
+export function surveyProgress(bank,s,now=Date.now()) {
+  const evidence=currentObservations(bank,s);
+  const scoped=bank.families.filter(f=>s.scope.includes(f.code));
+  const concepts=scoped.map(f=>{
+    const own=evidence.direct.get(f.target)||[],help=evidence.hints.get(f.target)||[];
+    const lastWrong=own.filter(row=>row.result==='wrong').at(-1);
+    const from=(evidence.indirect.get(f.target)||[]).filter(row=>!lastWrong||row.revision>lastWrong.revision);
+    const common=new Set(from.filter(row=>row.common).map(row=>row.source+'/'+row.context));
+    const correct=own.filter(row=>row.result==='correct').length, wrong=own.length-correct;
+    const established=observation(bank,s,f.code,now);
+    const trailingWrong=own.slice(1+own.findLastIndex(row=>row.result==='correct')).filter(diagnosticAnswer);
+    const hypotheses=[...new Set(trailingWrong.flatMap(row=>row.matches||[]))].map(key=>({
+      key,contexts:new Set(trailingWrong.filter(row=>row.matches?.includes(key)).map(row=>row.context)).size
+    }));
+    const disputed=lastWrong&&own.some(row=>row.result==='correct')&&lastWrong.revision>own.filter(row=>row.result==='correct').at(-1).revision;
+    const observationState=disputed?'mixed':established.status==='delayed'?'delayed':established.status==='independent'?'independent':
+      correct&&wrong?'mixed':wrong?'check-again':correct?'direct-correct':
+      help.some(row=>row.result.startsWith('supported_'))||established.status==='supported'?'supported':
+      help.length?'held':common.size>=2?'indirect-consistent':from.length?'check-again':'unconfirmed';
+    return {code:f.code,target:f.target,grade:f.grade,domain:domain(f),state:observationState,directCorrect:correct,
+      directWrong:wrong,presented:evidence.presented.has(f.target),held:help.filter(row=>row.result==='held').length,
+      supported:help.filter(row=>row.result.startsWith('supported_')).length,
+      evidence:from,hypotheses,canDelay:established.canDelay,pendingDate:established.pendingDate};
+  });
+  return {scopeCount:concepts.length,reviewedItems:[...itemEvidence.keys()].filter(id=>bank.families.some(f=>f.items.some(q=>q.id===id))).length,
+    presented:concepts.filter(c=>c.presented).length,direct:concepts.filter(c=>c.directCorrect||c.directWrong).length,
+    withoutDirect:concepts.filter(c=>!c.directCorrect&&!c.directWrong).length,remaining:s.queue.length,
+    deferred:s.routing?.deferred?.length??0,
+    answeredThisRound:s.scanCount,limit:12,frontierGrade:s.routing?.frontier??null,
+    nextReason:s.step==='question'&&s.active===s.routing?.why?.item?s.routing.why:null,
+    suggestedPractice:s.routing?.practice??null,concepts};
+}
+
+
 export function nextCheck(family,s,bank) {
   const standard=family.items.find(q=>['independent','transfer'].includes(q.role)&&!s.seen.includes(q.id));
   if(standard) return standard;
@@ -181,20 +504,32 @@ export function transition(bank,input,action,args={},now=Date.now()) {
       if (input.step!=='paused') throw Error('wrong_screen');
       s.step=s.resumeStep;delete s.resumeStep;return s;
     case 'scope': s.step='scope';s.active=null;return s;
+    case 'finish':
+      if(!['question','summary'].includes(input.step)) throw Error('wrong_screen');
+      summary(s);return s;
     case 'start': {
       if(input.step!=='scope') throw Error('wrong_screen');
       const choice=bank.families.filter(f=>args.code ? f.code===args.code
         : args.crossGrade ? f.grade===null : inGradeScope(f,args.grade));
       if(!choice.length) throw Error('empty_scope');
       s.scope=choice.map(f=>f.code);s.queue=[...s.scope];s.scanCount=0;
-      advanceSurvey(bank,s);return s;
+      s.followups={};
+      s.routing=!args.code&&!args.crossGrade?newRouting(args.grade,s.revision):null;
+      adaptiveAdvance(bank,s,null,null);return s;
     }
     case 'summary':
       if(!['practice','summary'].includes(input.step)) throw Error('wrong_screen');
       summary(s);return s;
     case 'survey': {
       if(input.step!=='summary') throw Error('wrong_screen');
-      s.scanCount=0;advanceSurvey(bank,s);return s;
+      resumeLegacyRouting(bank,s,null);
+      if(args.includeLower&&s.routing?.deferred?.length){
+        s.queue=[...new Set([...s.queue,...s.routing.deferred])];
+        s.routing.frontier=Math.min(...s.queue.map(code=>familyFor(bank,code).grade));
+        s.routing.deferred=[];s.routing.coverage=true;s.routing.coverageStart=true;
+      }
+      s.scanCount=0;if(s.routing)s.routing.detours=0;
+      adaptiveAdvance(bank,s,family,null);return s;
     }
     case 'practice':
       if(input.step!=='summary') throw Error('wrong_screen');
@@ -227,20 +562,36 @@ export function transition(bank,input,action,args={},now=Date.now()) {
       const correct=equal(value,oracle(old));
       const result=scored ? (reason==='support'?'supported_':'')+(correct?'correct':'wrong') : 'held';
       const phase=phaseFor(old);
-      s.answers.push({code:s.focus,item:old.id,context:old.context,phase,result,reason,revision:s.revision,at:now});
+      const matches=result==='wrong'?Object.keys(old.predictions||{}).filter(key=>equalValue(old.predictions[key],args.value)):[];
+      s.answers.push({code:s.focus,item:old.id,context:old.context,phase,result,reason,revision:s.revision,at:now,
+        ...(matches.length?{matches}:{})});
       if(phase==='diagnostic') {
-        const followup=old.role==='anchor'&&result==='wrong' ? chooseProbe(family,args.value)
-          : old.role==='probe'&&['correct','wrong'].includes(result) ? family.items.find(q=>q.role==='replicate') : null;
+        resumeLegacyRouting(bank,s,old);
+        const route=s.routing, wasDetour=route?.why?.kind==='prerequisite', wasAccessible=route?.why?.kind==='accessible';
+        if(route&&old.role==='anchor'&&result==='correct'&&!wasDetour){
+          (route.tallies[family.grade]??={anchors:1,correct:0}).correct++;
+        }
+        const adapted=route&&!wasDetour&&old.role==='anchor'&&['reading','input'].includes(reason);
+        const followup=adapted?accessibleProbe(family,old,reason):!wasDetour&&old.role==='anchor'&&result==='wrong'?chooseProbe(family,args.value)
+          : !wasAccessible&&old.role==='probe'&&['correct','wrong'].includes(result)?family.items.find(q=>q.role==='replicate'):null;
         if(++s.scanCount>=12) {
           if(followup) {
             (s.followups??={})[s.focus]=followup.id;
+            if(route&&adapted)route.deferredReason=reason;
             s.queue.unshift(s.focus);
           }
+          if(route&&old.role==='replicate'&&result==='wrong')considerPractice(bank,s,family);
           summary(s);
-        } else if(followup) show(s,followup);
-        else advanceSurvey(bank,s);
-      } else if(old.id===family.items[4].id&&result==='correct') show(s,nextCheck(family,s));
-      else summary(s);
+        } else if(followup) showRoute(s,family,followup,adapted?'accessible':followup.role==='replicate'?'replicate':'contrast',family,adapted?reason:null);
+        else if(!(route&&old.role==='replicate'&&result==='wrong'&&considerPractice(bank,s,family))){
+          adaptiveAdvance(bank,s,family,wasDetour?null:result);
+        }
+      } else if(old.id===family.items[4].id&&result==='correct') show(s,nextCheck(family,s,bank));
+      else {
+        if(result==='correct'&&s.routing?.practice?.code===s.focus&&
+          ['independent','delayed'].includes(observation(bank,s,s.focus,now).status))s.routing.practice=null;
+        summary(s);
+      }
       return s;
     }
     default: throw Error('unknown_action');

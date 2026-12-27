@@ -151,7 +151,9 @@ test('expanded grade coverage still pauses after twelve answers without inferrin
     while(r.item)r.act('answer',{value:r.item.answer},now+counts.length*DAY);
     counts.push(r.state.answers.length-before);
     if(r.state.queue.length)r.act('survey');
+    else if(r.state.routing?.deferred?.length)r.act('survey',{includeLower:true});
   }while(r.item);
-  assert.deepEqual(counts,[12,12,12,8]);
+  assert.equal(counts.reduce((sum,n)=>sum+n,0),44);
+  assert.ok(counts.every(n=>n>0&&n<=12));
   assert.ok(bank.families.every(f=>observation(bank,r.state,f.code,now+9*DAY).status!=='independent'));
 });

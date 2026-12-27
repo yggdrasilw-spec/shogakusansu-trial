@@ -152,10 +152,10 @@ export function verifyGrade3Batch(number,expected,answerFromPrompt){
       while(r.question)r.act('answer',{value:r.question.answer});
       runs.push(r.state.answers.length-before);
       if(r.state.queue.length)r.act('survey');
+    else if(r.state.routing?.deferred?.length)r.act('survey',{includeLower:true});
     }while(r.question);
     assert.equal(runs.reduce((a,b)=>a+b),expected.families);
-    assert.ok(runs.slice(0,-1).every(n=>n===12));
-    assert.ok(runs.at(-1)<=12);
+    assert.ok(runs.every(n=>n>0&&n<=12));
     assert.ok(bank.families.every(f=>engine.observation(bank,r.state,f.code,now).status!=='independent'));
   });
 }

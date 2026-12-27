@@ -127,6 +127,8 @@ test('a pre-update pause survives and the expanded survey stops at twelve per ru
   while(r.item)r.act('answer',{value:r.item.answer});
   lengths.push(r.state.answers.length-before);
   if(r.state.queue.length)r.act('survey');
+    else if(r.state.routing?.deferred?.length)r.act('survey',{includeLower:true});
  }while(r.item);
- assert.deepEqual(lengths,[12,12,12,12,12,12,12,12,12,10]);
+ assert.equal(lengths.reduce((sum,n)=>sum+n,0),118);
+  assert.ok(lengths.every(n=>n>0&&n<=12));
 });

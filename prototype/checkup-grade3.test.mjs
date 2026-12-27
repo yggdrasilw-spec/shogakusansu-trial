@@ -244,13 +244,10 @@ test('all 12 families keep supported work, two different new contexts and later 
 test('the 12-item cap and held answers still work with all 56 families',()=>{
   const r=replay();
   r.act('start',{grade:6});
-  for(let i=0;i<12;i++){
-    assert.ok(r.question);
-    r.act('answer',{value:r.question.answer});
-  }
-  assert.equal(r.question,null);
-  assert.equal(r.state.queue.length,44);
-  r.act('survey');
+  while(r.question)r.act('answer',{value:r.question.answer});
+  assert.ok(r.state.answers.length>0&&r.state.answers.length<=12);
+  assert.equal(r.state.answers.length+r.state.queue.length+(r.state.routing.deferred?.length||0),56);
+  r.act('survey',{includeLower:true});
   assert.ok(r.question);
   r.act('answer',{reason:'skip'});
   assert.equal(r.state.answers.at(-1).result,'held');

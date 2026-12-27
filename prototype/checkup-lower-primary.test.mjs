@@ -125,12 +125,14 @@ test('every new family separates supported, two fresh checks and delayed review'
 test('the expanded sweep respects the same twelve-question cap across all 32 families',()=>{
   const r=run();r.act('start',{grade:6});
   const counts=[];
-  for(let i=0;i<3;i++){
+  for(let i=0;r.item;i++){
     const before=r.state.answers.length;
     while(r.item)r.act('answer',{value:r.item.answer},startAt+i*DAY);
     counts.push(r.state.answers.length-before);
     if(r.state.queue.length)r.act('survey');
+    else if(r.state.routing?.deferred?.length)r.act('survey',{includeLower:true});
   }
-  assert.deepEqual(counts,[12,12,8]);
+  assert.equal(counts.reduce((sum,n)=>sum+n,0),32);
+  assert.ok(counts.every(n=>n>0&&n<=12));
   assert.ok(bank.families.every(f=>observation(bank,r.state,f.code,startAt+9*DAY).status!=='independent'));
 });
