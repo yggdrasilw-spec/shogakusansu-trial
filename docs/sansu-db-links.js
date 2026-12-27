@@ -951,7 +951,44 @@ const SansuDbLinks = (() => {
     ["record-context/3","別の 記録から 自分で 根拠を たしかめる","tb-d3-classify-table","tb-d3-bar-read"],
   ];
 
-  const catalog = [...steps, reviewEntry];
+  const reviewSixEntry = ["review-six/1", "6年生の まとめ",
+    "tb-f6-frac-mul-meaning",
+    "tb-f6-frac-mul-int",
+    "s6-frac-mul",
+    "tb-f6-frac-dec-mix",
+    "tb-f6-frac-div-meaning",
+    "tb-f6-frac-div-int",
+    "s6-frac-div",
+    "s6-circle",
+    "tb-g6-symmetry",
+    "tb-g6-symmetry-properties",
+    "s6-prism",
+    "tb-r6-ratio-meaning",
+    "s6-ratio",
+    "tb-r6-ratio",
+    "tb-g6-scale-correspondence",
+    "tb-g6-scale-shape",
+    "s6-scale",
+    "tb-r6-scale",
+    "tb-d6-cases",
+    "tb-d6-cases-systematic",
+    "s6-proportion",
+    "tb-r6-prop-apply",
+    "s6-inverse",
+    "tb-d6-histogram",
+    "tb-d6-dotplot",
+    "tb-d6-distribution",
+    "tb-d6-center",
+    "tb-d6-median",
+    "tb-d6-mode",
+    "tb-d6-stat-choice",
+    "tb-d6-critical",
+    "tb-me6-approx-area",
+    "tb-x6-letter-meaning",
+    "s6-letter",
+    "tb-o6-frac-properties",
+  ];
+  const catalog = [...steps, reviewEntry, reviewSixEntry];
 
   function appUrl(route, topic) {
     const url = new URL(appBase);
