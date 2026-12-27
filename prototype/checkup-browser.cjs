@@ -37,9 +37,10 @@ async function exercise(browser,base,width,touch) {
       await click("回答を記録");
     };
     await p.goto(base);
+    await p.locator("#recommended-label").filter({hasText:/まずは|おさらい/}).waitFor();
     await p.locator("#trial-search").fill("s1-tens");
     await activate(p.locator('[data-trial-topic="s1-tens"]'));
-    await show("#question");
+    try{await show("#question");}catch(e){throw new Error(JSON.stringify({errors,error:await p.locator("#error").textContent(),feedback:await p.locator("#feedback").textContent(),message:e.message}));}
     await activate(p.locator("#skip"));
     await show("#result-title");
     await activate(p.locator("#finish-result"));

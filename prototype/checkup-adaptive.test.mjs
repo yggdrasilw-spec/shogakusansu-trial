@@ -3,7 +3,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {grade3BatchFiles,upperBatchFiles,withPublishedBank} from './checkup/batches.mjs';
-import * as old from '../docs/checkup/engine.mjs';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+const previousEngine=execFileSync('git',['show','bdba3cf:docs/checkup/engine.mjs'],{cwd:fileURLToPath(new URL('../',import.meta.url))});
+const old=await import('data:text/javascript;base64,'+previousEngine.toString('base64'));
 import * as next from './checkup/engine.mjs';
 
 const load=file=>JSON.parse(fs.readFileSync(new URL('./checkup/'+file,import.meta.url)));

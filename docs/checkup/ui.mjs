@@ -1,4 +1,4 @@
-import {create,current,nextCheck,observation,transition,version,inGradeScope} from './engine.mjs';
+import {create,current,nextCheck,observation,surveyProgress,transition,version,inGradeScope} from './engine.mjs';
 import {grade3BatchFiles,upperBatchFiles,withPublishedBank,resolvedPracticeStep,responseUnit,rulerFigure} from './batches.mjs';
 const main=document.querySelector('#checkup'), storageNote=document.querySelector('#storage-note');
 const key='sansu-step:checkup:1', draftKey=key+':draft';
@@ -247,6 +247,42 @@ function rulerSvg({min,max,start,end,object,labelEvery}){
   svg.append(make('text',{x:273,y:98,'text-anchor':'end',class:'ruler-unit'},'cm'));
   return svg;
 }
+const reasonLabels={
+  start:'今えらんだ範囲から、最初の問題です。',
+  'step-up':'次の学習内容も確かめます。',
+  breadth:'別の分野も確かめます。',
+  contrast:'同じ内容を、ちがう問題で確かめます。',
+  replicate:'同じ内容を、別の場面で確かめます。',
+  accessible:'同じ内容を、表し方のちがう問題で確かめます。',
+  prerequisite:'今の内容につながる土台を、1問だけ確かめます。',
+  'coverage-restart':'まだ出ていない、手前の内容を確かめます。',
+};
+const evidenceLabels={
+  'direct-correct':'直接確認：自力で正答',
+  independent:'自力確認',
+  delayed:'後日の問題でも正答',
+  'indirect-consistent':'関連する問題から推定',
+  'check-again':'追加確認の候補',
+  mixed:'追加確認の候補',
+  held:'保留',
+  supported:'支援の記録あり',
+  unconfirmed:'未確認',
+};
+function evidenceDetails(parent,concept,progress){
+  const details=el('details',undefined,'evidence-details');
+  details.append(el('summary','観察の根拠を見る'));
+  if(concept.evidence.length){
+    const list=el('ul');
+    for(const row of concept.evidence){
+      list.append(el('li','関連問題 '+row.item+'（'+row.context+'） '+(row.common?'確認した解き方に共通':'解き方によって異なる')));
+    }
+    details.append(list);
+    for(const basis of new Set(concept.evidence.map(row=>row.basis)))details.append(el('p',basis,'note'));
+  }
+  for(const h of concept.hypotheses)details.append(el('p','誤答の見方 '+h.key+'：別場面 '+h.contexts+'件。','note'));
+  details.append(el('p','解き方を確認した問題は全バンクで '+progress.reviewedItems+'問です。その他の問題は、その問題の主な内容だけを観察します。','note'));
+  parent.append(details);
+}
 function question(){
   const q=current(bank,s);
   if(!q){summary();return;}
@@ -257,7 +293,11 @@ function question(){
   const heading=label+gradeLabel(f);
   const inSurvey=['anchor','probe','replicate'].includes(q.role);
   const progress=inSurvey ? 'この回の '+(s.scanCount+1)+' 問目・最大12問' : q.role==='delayed' ? 'あとで試す新しい問題' : q.role==='transfer' ? '別の場面の問題' : '練習と別の問題';
-  body.append(el('p',title(f)+' ｜ '+progress,'note'),el('p',q.prompt,'prompt'));
+  body.append(el('p',title(f)+' ｜ '+progress,'note'));
+  const currentProgress=inSurvey&&s.routing ? surveyProgress(bank,s) : null;
+  const reason=currentProgress?.nextReason?.kind;
+  if(reason&&reasonLabels[reason])body.append(el('p',reasonLabels[reason],'note next-question-reason'));
+  body.append(el('p',q.prompt,'prompt'));
   const ruler=rulerFigure(q);
   if(ruler)body.append(rulerSvg(ruler));
   if(q.oracle==='clockPart')body.append(clockFace(q.args));
@@ -285,6 +325,13 @@ function question(){
   const help=el('details');help.append(el('summary','読み方や入力が気になる'));
   help.append(actionRow(button('文の読み方を確認したい',()=>dispatch('answer',{reason:'reading'})),button('入力を確認したい',()=>dispatch('answer',{reason:'input'}))));
   body.append(help);
+  if(currentProgress){
+    const details=el('details',undefined,'survey-progress');
+    details.append(el('summary','ここまでの進み方'),
+      el('p','この回：'+currentProgress.answeredThisRound+'問を記録。範囲内で直接確かめた内容 '+currentProgress.direct+'件、直接の確認がまだ '+currentProgress.withoutDirect+'件。','note'),
+      button('ここまでの結果を見る',()=>dispatch('finish')));
+    body.append(details);
+  }
   frame(heading,body);
 }
 const statusLabels={independent:'自力確認',supported:'支援の記録あり',unseen:'未確認',more:'追加確認',delayed:'後日の問題でも正答'};
@@ -292,40 +339,55 @@ const heldLabels={guess:'見当で答えた',reading:'読み方の確認',input:
 function summary(){
   const body=el('div'), rows=el('div',undefined,'observations');
   const table=bank.families.map(f=>({f,o:observation(bank,s,f.code,Date.now())})).filter(x=>s.scope.includes(x.f.code)||x.f.items.some(q=>s.seen.includes(q.id)));
+  const progress=s.routing ? surveyProgress(bank,s) : null;
+  const concepts=new Map(progress?.concepts.map(c=>[c.code,c]));
   const hasResponse=o=>o.attempts||o.supportAttempts||o.held.length;
+  const unconfirmed=({f,o})=>!hasResponse(o)&&(concepts.has(f.code)?concepts.get(f.code).state==='unconfirmed':o.status==='unseen');
   const ranked=table.sort((a,b)=>b.o.disagreement-a.o.disagreement||Number(a.o.status==='independent')-Number(b.o.status==='independent'));
   const recordScope=saved ? 'このブラウザーに保存した前の回答も含みます。' :
     '一時利用中の回答です。再読込するとこの回を終了します。';
   body.append(el('p',recordScope+' 別の練習アプリは別の保存です。','note'));
   body.append(el('p','正答や答えの違いだけでは、理解の範囲や理由までは分かりません。'));
   const covered=ranked.filter(({o})=>hasResponse(o)).length;
-  const untouched=ranked.filter(({o})=>o.status==='unseen'&&!hasResponse(o)).length;
+  const untouched=ranked.filter(unconfirmed).length;
+  if(progress)body.append(el('p','選んだ範囲 '+progress.scopeCount+'件。直接確かめた内容 '+progress.direct+'件。直接の確認がまだ '+progress.withoutDirect+'件。','note survey-overview'));
   if(ranked.length)body.append(el('p','表示対象 '+ranked.length+'項目・回答や保留あり '+covered+'項目','note'));
+  const suggestion=progress?.suggestedPractice;
   const navigation=actionRow();
-  if(s.queue.length)navigation.append(button('残りの総チェックを続ける',()=>dispatch('survey'),true));
+  if(s.queue.length)navigation.append(button('残りの総チェックを続ける',()=>dispatch('survey'),!suggestion));
+  if(progress?.deferred)navigation.append(button('手前の未出題も確かめる',()=>dispatch('survey',{includeLower:true})));
   navigation.append(button('範囲・内容を選び直す',()=>dispatch('scope')));
   body.append(navigation);
+  if(suggestion&&family(suggestion.code)){
+    body.append(el('p','ちがう場面でも確かめたい内容：'+title(family(suggestion.code))),
+      button('この内容を練習する',()=>dispatch('practice',{code:suggestion.code}),true));
+  }
   const unopened=el('details',undefined,'unstarted');
   const unopenedRows=el('div',undefined,'observations');
   if(untouched)unopened.append(el('summary','未確認の項目（'+untouched+'件）'),unopenedRows);
   if(!ranked.length)body.append(el('p','まだ回答がありません。'));
   for(const {f,o} of ranked){
     const item=el('article',undefined,'observation');item.dataset.family=f.code;
-    item.append(el('h2',title(f)),el('p',statusLabels[o.status],'tag '+o.status));
+    const concept=concepts.get(f.code);
+    const status=concept?.state;
+    item.append(el('h2',title(f)),el('p',evidenceLabels[status]||statusLabels[o.status],'tag '+(status||o.status)));
+    if(status==='indirect-consistent')item.append(el('p','関連する複数の問題に手がかりがあります。この内容は直接確かめていません。','note'));
+    if(status==='check-again'||status==='mixed')item.append(el('p','別の問題で、もう一度確かめられます。','note'));
+    if(concept&&(concept.evidence.length||concept.hypotheses.length))evidenceDetails(item,concept,progress);
     if(o.attempts)item.append(el('p','自力：'+o.attempts+'問中 '+o.correct+'問正答','note'));
     if(o.relatedItems)item.append(el('p','この記録には、関連する内容の対照問 '+o.relatedItems+'問を含みます。','note'));
     if(o.supportAttempts)item.append(el('p','支援あり：'+o.supportAttempts+'問中 '+o.supportCorrect+'問正答','note'));
     if(o.status==='supported'&&!o.supportAttempts)item.append(el('p','練習・手がかりを開いた記録があります。','note'));
     if(o.held.length)item.append(el('p','保留 '+o.held.length+'問（'+[...new Set(o.held.map(e=>heldLabels[e.reason]).filter(Boolean))].join('・')+'）','note'));
-    if(['independent','delayed'].includes(o.status))item.append(el('p','新しい2つの場面で自分で正答しました。','note'));
+    if(['independent','delayed'].includes(status||o.status))item.append(el('p','新しい2つの場面で自分で正答しました。','note'));
     if(o.delayedResult&&o.delayedResult!=='correct')item.append(el('p','後日の問題では自力での正答を確認できませんでした。練習を選べます。','note'));
     if(o.pendingDate) item.append(el('p','後日復習：'+new Date(o.pendingDate).toLocaleDateString('ja-JP')+' から','note'));
-    const next=actionRow(button('練習を選ぶ',()=>dispatch('practice',{code:f.code}),o.disagreement>=2));
+    const next=actionRow(button('練習を選ぶ',()=>dispatch('practice',{code:f.code}),!progress&&o.disagreement>=2));
     if(nextCheck(f,s,bank))next.append(button('別の問題を試す',()=>dispatch('independent',{code:f.code})));
     else if(!o.pendingDate)item.append(el('p','ここから出せる新問はここまでです。練習を選んで、この内容を続けられます。','note'));
     if(o.canDelay)next.append(button('後日復習を始める',()=>dispatch('delayed',{code:f.code})));
     item.append(next);
-    (o.status==='unseen'&&!hasResponse(o)?unopenedRows:rows).append(item);
+    (unconfirmed({f,o})?unopenedRows:rows).append(item);
   }
   body.append(rows);
   if(untouched)body.append(unopened);
