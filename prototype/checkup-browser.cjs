@@ -328,7 +328,8 @@ async function exercise(browser,base,width,touch) {
       const f=batch.find(row=>row.code===(touch?touchCode:keyCode));
       assert.ok(f);
       const anchor=f.items[0];
-      const waitQuestion=q=>waitText(".prompt",q.prompt);
+      const {diagramFor}=await import("./checkup/diagram-data.mjs");
+      const waitQuestion=q=>waitText(".prompt",diagramFor(q)?.prompt??q.prompt);
       const choose=q=>p.getByRole("radio",{name:q.answer,exact:true});
       const submit=async q=>{
         if(!q.choices){await send(q.answer);return;}

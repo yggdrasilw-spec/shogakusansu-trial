@@ -1,16 +1,19 @@
 "use strict";
 const assert=require("node:assert/strict");
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||"playwright");
-const read=file=>require("./checkup/"+file);
+const path=require("node:path");
+const {pathToFileURL}=require("node:url");
+const artifact=process.env.CHECKUP_PUBLICATION_ROOT;
+const source=artifact?path.join(artifact,"checkup"):path.join(__dirname,"checkup");
+const read=file=>require(path.join(source,file));
 
 (async()=>{
   const {previewServer}=await import("./serve-checkup.mjs");
-  const batches=await import("./checkup/batches.mjs");
-  const engine=await import("./checkup/engine.mjs");
+  const batches=await import(pathToFileURL(path.join(source,"batches.mjs")));
   const bank=batches.withPublishedBank(read("bank.json"),batches.grade3BatchFiles.map(read),batches.upperBatchFiles.map(read));
-  const server=previewServer();
+  const server=previewServer(artifact,artifact);
   await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
-  const url="http://127.0.0.1:"+server.address().port+"/checkup/";
+  const url="http://127.0.0.1:"+server.address().port+(artifact?"/trial-preview/checkup/":"/checkup/");
   let browser;
   try{
     browser=await chromium.launch({channel:"chrome"});

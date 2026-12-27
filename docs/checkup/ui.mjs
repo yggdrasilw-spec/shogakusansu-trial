@@ -61,7 +61,7 @@ async function dispatch(action,args={},after) {
       const previous=action==='answer'?current(bank,s):null;
       const next=showingFeedback?{...s,revision:s.revision+1}:transition(bank,s,action,{...args,revision:s.revision});
       delete next.feedbackRevision;
-      if(previous&&['anchor','probe','replicate'].includes(previous.role))next.feedbackRevision=next.revision;
+      if(previous)next.feedbackRevision=next.revision;
       if(saved){
         try{localStorage.setItem(key,JSON.stringify(next));}
         catch{saved=false;storageNote.textContent='保存できません。この回は画面内だけに記録します。';}

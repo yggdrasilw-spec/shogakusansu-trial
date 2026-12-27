@@ -14,11 +14,12 @@ async function exercise(browser,base,record,width,touch){
     await p.reload();
     const activate=async locator=>touch ? locator.tap() : locator.press("Enter");
     p.setDefaultTimeout(8000);
-    const click=async name=>{
+    const clickRaw=async name=>{
       const oldScreen=await p.locator("#screen-title").elementHandle();
       await activate(p.getByRole("button",{name,exact:true}));
       await oldScreen.waitForElementState("hidden");
     };
+    const click=name=>require("./checkup-browser-feedback.cjs")(p,clickRaw,name);
     const persist=p.getByRole("checkbox",{name:"このブラウザーに続きと結果を保存する"});
     const change=async()=>touch ? persist.tap() : persist.press("Space");
     const summary=()=>p.getByRole("heading",{name:"ここまでの確認と次の練習",exact:true});

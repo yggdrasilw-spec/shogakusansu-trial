@@ -9,7 +9,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||"playwright");
   const read=file=>require("./checkup/"+file);
   const bank=withPublishedBank(read("bank.json"),grade3BatchFiles.map(read),upperBatchFiles.map(read));
   const figures=bank.families.flatMap(f=>f.items).filter(diagramFor);
-  const docs=path.resolve(__dirname,"../docs"),server=previewServer(docs,docs);
+  const docs=path.resolve(process.env.CHECKUP_PUBLICATION_ROOT||path.join(__dirname,"../docs")),server=previewServer(docs,docs);
   await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
   let browser;
   try{
@@ -37,6 +37,8 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||"playwright");
           const problems=[];
           for(const q of items){
             const {svg}=renderQuestionDiagram(q);
+            const alternate=renderQuestionDiagram({...q,answer:"00000000",choices:q.choices?.slice().reverse()}).svg;
+            if(svg.outerHTML!==alternate.outerHTML)problems.push(q.id);
             temp.replaceChildren(svg);
             const box=svg.getBoundingClientRect();
             const labels=[...svg.querySelectorAll("text")].map(e=>e.getBBox());
@@ -48,9 +50,33 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||"playwright");
         assert.deepEqual(failures,[]);
         await p.locator("#value").fill("2");
         await act(p.getByRole("button",{name:"回答を記録",exact:true}));
+        await p.locator("#screen-title").filter({hasText:"○ 正解です"}).waitFor();
+        assert.equal(await p.locator(".prompt").count(),0);
+        assert.equal(await graphic.count(),0);
+        await p.locator(".survey-evidence").filter({hasText:"直接確認 1件"}).waitFor();
+        await act(p.getByRole("button",{name:"結果を見る",exact:true}));
         await p.locator('[data-family="G4B2TWO"]').getByText(/1問中 1問正答/).waitFor();
+        await act(p.getByRole("button",{name:"範囲・内容を選び直す",exact:true}));
+        await act(p.locator(".scope-foundations summary"));
+        await p.locator("#foundation-topic").selectOption("CHARTCOPY");
+        await act(p.getByRole("button",{name:"この内容を始める",exact:true}));
+        await p.getByRole("img",{name:/棒/}).waitFor();
+        const options=p.getByRole("radio");
+        assert.equal(await options.count(),3);
+        assert.equal(await p.locator('input[type=radio]:checked').count(),0);
+        const [first]=bank.families.find(f=>f.code==="CHARTCOPY").items;
+        const incorrect=first.choices.find(choice=>choice!==first.answer);
+        await p.locator('input[type=radio][value="'+incorrect+'"]').check();
+        await act(p.getByRole("button",{name:"回答を記録",exact:true}));
+        await p.locator("#screen-title").filter({hasText:"正答とちがいました"}).waitFor();
+        assert.equal(await p.locator(".prompt").count(),0);
+        await p.reload();
+        await p.locator("#screen-title").filter({hasText:"正答とちがいました"}).waitFor();
+        await act(p.getByRole("button",{name:"つぎへ",exact:true}));
+        await p.locator(".prompt").waitFor();
+        await p.locator(".latest-observation").filter({hasText:"正答とちがいました"}).waitFor();
         assert.deepEqual(errors,[]);
-        console.log(width+"px: 140 graphics fit, real checkup entry, two-series plot, unchanged scoring");
+        console.log(width+"px: 140 graphics, numeric scoring, choice feedback, saved feedback and next question");
       }finally{await context.close();}
     }
   }finally{await browser?.close();server.close();}
