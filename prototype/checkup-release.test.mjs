@@ -69,14 +69,25 @@ test('Published route metadata keeps existing items and retains the canonical fa
     assert.equal(f.stagePolicy,'verified');
     assert.equal(registeredGrade3Step(f,{steps:[[f.stage,'Same stage, different topic','other']]}),undefined);
   }
-  for(const code of ['G4B2TREND','G4B2REASON','G4B4EXPLAIN','G4B4MODEL','G4B4REFLECT','G4B4FORM','G4B4GENERAL','G4B4SYM']){
-    const pending=release.families.find(f=>f.code===code);
-    assert.ok(pack.topics[pending.topic],code);
-    assert.equal(registeredGrade3Step(pending,registry),undefined,code);
+  const directStages = {
+    G4B2TREND:'change-patterns/2', G4B2REASON:'concept-bridges/3', G4B4GRAPH:'line-graph/13',
+    G4B4EXPLAIN:'concept-bridges/1', G4B4MODEL:'calculation-rules/6', G4B4REFLECT:'concept-bridges/3',
+    G4B4FORM:'area-measure/3', G4B4GENERAL:'concept-bridges/1', G4B4SYM:'concept-bridges/2',
+    G5B2EXPR:'simple-proportion/8', G5B2MEASURE:'unit-speed/10',
+    G5B3FRACORDER:'fraction-add-subtract/8', G5B4EXPRREAD:'simple-proportion/9',
+    G6FRULE:'fraction-distributive/1',
+  };
+  for (const [code,stage] of Object.entries(directStages)) {
+    const family=release.families.find(f=>f.code===code);
+    const original=upper.flat().find(f=>f.code===code);
+    assert.deepEqual(family.items,original.items,code);
+    assert.equal(family.topic,original.topic,code);
+    assert.ok(pack.topics[family.topic],code);
+    assert.equal(family.stagePolicy,'verified',code);
+    assert.equal(registeredGrade3Step(family,registry)?.[0],stage,code);
+    const withoutBinding={steps:registry.steps.filter(([id])=>id!==stage)};
+    assert.equal(registeredGrade3Step(family,withoutBinding),undefined,code);
   }
-  const fraction=release.families.find(f=>f.code==='G6FRULE');
-  assert.ok(pack.topics[fraction.topic]);
-  assert.equal(registeredGrade3Step(fraction,registry),undefined);
 });
 
 test('adding the batches preserves a saved pre-release question and the 12-item limit',()=>{
