@@ -61,15 +61,15 @@ s5-triangle	me5-area-polygons	5	400	400	0	0	manual-review	implemented	同じ三�
 s5-volume	me5-volume-box	5	729	729	0	0	manual-review	implemented	1cm³の立方体が1段に縦×横個あり、それが高さの段数だけある。	074b899e56d972cb86712392bb63ea18b67fff1d693d36d87dfc7f249ba00866
 s5-tri-angle	g5-angle-sum-tri	5	3721	3721	0	0	manual-review	implemented	三角形の内角の和は180°。既知の二つの角を合わせてから引く。	d03670c95b4ed0687de86c0507a50be72bae72e8cb1ce1846ee58d58ea14dd8a
 s5-average	d5-average	5	2197	2197	0	0	manual-review	implemented	合計を記録の個数3で割る。0の記録も1回として含める。	6e8625f705f62e15a5710116a2861af2a4374624523d794552a8dc9708b823e4
-s6-frac-mul	f6-frac-mul	6	5184	5184	0	0	manual-review	later	分子どうし、分母どうしを掛ける。先に共通因数で約分してもよい。	28b2281a994f5a56dd4558ae3619bead68ca44eba8b4f8c70fc2f67a00166b7b
-s6-frac-div	f6-frac-div	6	5184	5184	0	0	manual-review	later	割る数の逆数を掛ける。求めた商に割る数を掛けて元の数に戻るか確認する。	6967f87f6280fab0a315898557b2a8f1bdd9c4b7779d6992205a7d200274ad35
-s6-ratio	r6-ratio-equivalent	6	648	648	0	0	manual-review	later	比の両方の数を同じ数倍すると比は等しい。	7b7a30be023983ac756cbc19b2ae23e7741cfcf05d2bd993bac90b4781f234f0
-s6-proportion	r6-proportion	6	240	240	0	0	manual-review	later	比例ではy÷xが一定。y＝決まった数×x。	548e29e3dea33e1f63e18eb99a068b374758c1827658f9fc7c1136b20dc38043
-s6-inverse	r6-inverse-prop	6	968	968	0	0	manual-review	later	反比例ではx×yが一定。y＝決まった数÷x。	c1754034e2791e6cf52e44432cfd62e50e926466083fd04f21f69cd1b94fa12a
+s6-frac-mul	f6-frac-mul	6	5184	5184	0	0	manual-review	implemented	分子どうし、分母どうしを掛ける。先に共通因数で約分してもよい。	28b2281a994f5a56dd4558ae3619bead68ca44eba8b4f8c70fc2f67a00166b7b
+s6-frac-div	f6-frac-div	6	5184	5184	0	0	manual-review	implemented	割る数の逆数を掛ける。求めた商に割る数を掛けて元の数に戻るか確認する。	6967f87f6280fab0a315898557b2a8f1bdd9c4b7779d6992205a7d200274ad35
+s6-ratio	r6-ratio-equivalent	6	648	648	0	0	manual-review	implemented	比の両方の数を同じ数倍すると比は等しい。	7b7a30be023983ac756cbc19b2ae23e7741cfcf05d2bd993bac90b4781f234f0
+s6-proportion	r6-proportion	6	240	240	0	0	manual-review	implemented	比例ではy÷xが一定。y＝決まった数×x。	548e29e3dea33e1f63e18eb99a068b374758c1827658f9fc7c1136b20dc38043
+s6-inverse	r6-inverse-prop	6	968	968	0	0	manual-review	implemented	反比例ではx×yが一定。y＝決まった数÷x。	c1754034e2791e6cf52e44432cfd62e50e926466083fd04f21f69cd1b94fa12a
 s6-circle	me6-area-circle	6	20	20	0	0	manual-review	later	面積＝半径×半径×円周率。直径と半径を区別する。	bb871e456cabfe0a6e279abeee04a08640a6444b4322128eab1badc91b688637
 s6-prism	me6-volume-prism	6	800	800	0	0	manual-review	later	体積＝底面積×高さ。底面の形が変わっても同じ式になる。	1b64510df0e5ed36df8954d4356c5b8e32d410b986f93f3bff7a161aaca08a9f
-s6-scale	g6-scale-survey	6	180	180	0	0	manual-review	later	地図上のcmに縮尺の分母を掛けて実際のcmを求め、100で割ってmに直す。	44d662d96e02d8b365571445129e2ce64b748d6a28df72b55b975de3118e34e2
-s6-letter	x6-letter-expression	6	5670	5670	0	0	action-words	later	文字に指定された値を入れ、掛け算を先に計算する。	96c52a0599713de3627dd41b5553675bd9cc21909050f8de8748232f8816e126
+s6-scale	g6-scale-survey	6	180	180	0	0	manual-review	implemented	地図上のcmに縮尺の分母を掛けて実際のcmを求め、100で割ってmに直す。	44d662d96e02d8b365571445129e2ce64b748d6a28df72b55b975de3118e34e2
+s6-letter	x6-letter-expression	6	5670	5670	0	0	action-words	implemented	文字に指定された値を入れ、掛け算を先に計算する。	96c52a0599713de3627dd41b5553675bd9cc21909050f8de8748232f8816e126
 s1-compare	n1-compare	1	441	441	0	0	manual-review	implemented	桁数を比べ、同じなら大きい位から順に比べる。等しい場合も確認する。	17a1af1e62a1da1a9c9a0feb2270c2044b97e87fa5c5acb479c62816dcf9d28f
 s2-four-digit	n2-four-digit	2	90	90	0	0	action-words	next-g2	千・百・十・一の量を合わせる。空の位にも0を書く。	c96934fb832d375c36001833f9953664e19219cb5e7630987657b82f9f991b7b
 s3-times10	n3-times10	3	99	99	0	0	manual-review	implemented	数字の表す量が10倍になり、それぞれ一つ上の位になる。	60121b0c02e23f19049024f60558cf8bedb1949ee7144bd353317561962e1409
@@ -139,7 +139,7 @@ tb-o3-check-strategy	o3-check-strategy	3	40	40	40	40	manual-review	implemented	�
 tb-o4-div-properties	o4-div-properties	4	40	40	40	40	manual-review	implemented	割られる数と割る数を同じ倍率にすると、いくつ分は保存される。	3e26254a8be48b61ec2787e8f419a32b680ee5e02020e9c6b5cf45324b9b02a6
 tb-o4-four-properties	o4-four-properties	4	200	200	200	200	manual-review	implemented	共通する一つ分をくくり、いくつ分を合わせる。	8ef20d9158dad1130eab133b7d1e89ca36ef0cbc2bee354b1441d35d867bf71c
 tb-o5-dec-properties	o5-dec-properties	5	475	475	475	475	manual-review	implemented	一つ分が小数でも、いくつ分を分けて積を合わせられる。	dd046027f553825bd10634466f05789bd57bfde0253528d2522bdc2a9a060354
-tb-o6-frac-properties	o6-frac-properties	6	40	40	40	40	manual-review	later	分数を一つ分として、2個分と3個分を合わせる。	bf3d3b12c869fa28a5a5717916c412d8e1bc32cbeeed24a93d31bde4373474d7
+tb-o6-frac-properties	o6-frac-properties	6	40	40	40	40	manual-review	implemented	分数を一つ分として、2個分と3個分を合わせる。	bf3d3b12c869fa28a5a5717916c412d8e1bc32cbeeed24a93d31bde4373474d7
 tb-o3-soroban	o3-soroban	3	5	5	5	5	manual-review	implemented	梁に付いた珠だけを読む。上の珠は5、下の珠は1ずつ。	77cebc7701456bb757eb4a5e00ca8f93ce910f98f982e8525d326895496d217b
 tb-o4-soroban	o4-soroban	4	5	5	5	5	manual-review	implemented	定位点の右隣は十分の一の位。各珠の値も0.1単位で読む。	8293d0a59bf8299333bea44e247191396a64ac0cdd1f8e9015ddcb5468ff7fb0
 tb-f2-simple-frac	f2-simple-frac	2	5	5	5	5	manual-review	next-g2	等分していることと、元の全体を確かめる。	4c8a62c87f11c706903637c592e1109ed6c5fc95118a38eb94be86244d346581
@@ -153,16 +153,16 @@ tb-f4-frac-mixed	f4-frac-mixed	4	40	40	40	40	manual-review	implemented	1の中�
 tb-f5-dec-mul-meaning	f5-dec-mul-meaning	5	40	40	40	40	manual-review	implemented	長さ1mの重さを基準にし、0.1mを単位に部分の量を考える。	1280548c7b4f68b470186aa54fe5420ab844761ac2c3b5dc6ee1acaa01fbfa5b
 tb-f5-dec-div-meaning	f5-dec-div-meaning	5	40	40	40	40	action-words	implemented	全体の中に一つ分がいくつ入るかを求める。単位をそろえる。	d16a15090b3a4d05c3855e10d92534695e3612ec8dbf858ad19ccb3500f7c31e
 tb-f5-frac-number-rel	f5-frac-number-rel	5	40	40	40	40	manual-review	implemented	整数1には1/bがb個。整数aにはa×b個。	5ca1cab83b9d83121b789e7fb1d0f577ce9b2319de130bab6ae2fc60177dad37
-tb-f6-frac-mul-meaning	f6-frac-mul-meaning	6	40	40	40	40	manual-review	later	1mの量をb等分して1/b倍の量を作る。	26540a8feb434868409b6031cc6811e2844283d020230759d4664a60c3cb63e3
-tb-f6-frac-div-meaning	f6-frac-div-meaning	6	40	40	40	40	manual-review	later	1Lに1/b Lがb杯入り、a Lならa×b杯分。	5ca1cab83b9d83121b789e7fb1d0f577ce9b2319de130bab6ae2fc60177dad37
-tb-f6-frac-dec-mix	f6-frac-dec-mix	6	40	40	40	40	manual-review	later	0.5を1/2に直し、共通単位で足す。	e35ba11aa3600f83e9b17d0c7855d01b25c8e54476d911f1a3ade85111b70c45
+tb-f6-frac-mul-meaning	f6-frac-mul-meaning	6	40	40	40	40	manual-review	implemented	1mの量をb等分して1/b倍の量を作る。	26540a8feb434868409b6031cc6811e2844283d020230759d4664a60c3cb63e3
+tb-f6-frac-div-meaning	f6-frac-div-meaning	6	40	40	40	40	manual-review	implemented	1Lに1/b Lがb杯入り、a Lならa×b杯分。	5ca1cab83b9d83121b789e7fb1d0f577ce9b2319de130bab6ae2fc60177dad37
+tb-f6-frac-dec-mix	f6-frac-dec-mix	6	40	40	40	40	manual-review	implemented	0.5を1/2に直し、共通単位で足す。	e35ba11aa3600f83e9b17d0c7855d01b25c8e54476d911f1a3ade85111b70c45
 tb-f3-frac-comparable	f3-frac-comparable	3	10	10	10	10	manual-review	implemented	同じ全体と分母を確認し、単位分数が一つ多い方が大きい。	f326c408b81b82aa3e2c7c3ac49c1b6d62b8cdfa017f8764075f35ff7e62489f
 tb-f4-fraction-types	f4-fraction-types	4	4	4	4	4	manual-review	implemented	分子と分母を比べ、1未満か1以上かを見る。	baf31388ae1254673b8462daf14e2519b98c0b19f4eeac4316611e5bb6e51de1
 tb-f5-div-as-frac	f5-div-as-frac	5	40	40	40	40	manual-review	implemented	aをb等分した一つ分はa/b。整数で割り切れなくても表せる。	26540a8feb434868409b6031cc6811e2844283d020230759d4664a60c3cb63e3
 tb-f5-frac-to-dec	f5-frac-to-dec	5	9	9	9	9	manual-review	implemented	分子÷分母で小数に直す。1/5＝0.2を単位にしてもよい。	d8a99f017d62c8dd8f2e9fd2fa774fdce7dd7a8f6fa486332c1676baf98c7c56
 tb-f5-frac-order-diffden	f5-frac-order-diffden	5	40	40	40	40	action-words	implemented	同じ全体で分母をそろえる。a/b＝2a/(2b)。	62ddabb6343ff1d297a52a68110d964d33498fae015437447537956019344b34
-tb-f6-frac-mul-int	f6-frac-mul-int	6	40	40	40	40	manual-review	later	単位分数の個数を増やす。分母は単位の大きさなので変えない。	26540a8feb434868409b6031cc6811e2844283d020230759d4664a60c3cb63e3
-tb-f6-frac-div-int	f6-frac-div-int	6	40	40	40	40	manual-review	later	単位分数をさらに等分すると分母が掛け算になる。	bb4a3a96a30b64797981b8edcbf89d8773a60fa91b188d250987450435995369
+tb-f6-frac-mul-int	f6-frac-mul-int	6	40	40	40	40	manual-review	implemented	単位分数の個数を増やす。分母は単位の大きさなので変えない。	26540a8feb434868409b6031cc6811e2844283d020230759d4664a60c3cb63e3
+tb-f6-frac-div-int	f6-frac-div-int	6	40	40	40	40	manual-review	implemented	単位分数をさらに等分すると分母が掛け算になる。	bb4a3a96a30b64797981b8edcbf89d8773a60fa91b188d250987450435995369
 tb-f3-dec-frac-tenth	f3-dec-frac-tenth	3	19	19	19	19	manual-review	implemented	1/10と0.1は同じ大きさ。単位の個数を読む。	47a9dc14f1f39984c594ffe40f52887aa3451b132318581cb4e24557f3f4c4ff
 tb-f5-frac-meaning-integrate	f5-frac-meaning-integrate	5	40	40	40	40	manual-review	implemented	等分の商をa/bで表す。全体量a Lと基準1Lを区別する。	26540a8feb434868409b6031cc6811e2844283d020230759d4664a60c3cb63e3
 tb-me1-direct-compare	me1-direct-compare	1	40	40	40	40	action-words	implemented	棒の端を同じ位置に置き、反対の端を比べる。	14ae250ed718efcbcedcda567cdf54d98d6ddc1381fda5e5fcdc383c93b27889
@@ -222,9 +222,9 @@ tb-r4-table-expression	r4-table-expression	4	40	40	40	40	manual-review	implement
 tb-r4-linegraph-relation	r4-linegraph-relation	4	40	40	40	40	manual-review	implemented	一定時間あたりの増加をグラフの上がり方と対応させる。	5ca1cab83b9d83121b789e7fb1d0f577ce9b2319de130bab6ae2fc60177dad37
 tb-r4-simple-ratio	r4-simple-ratio	4	40	40	40	40	manual-review	implemented	全体をいくつの同じ組に分けたかを基準にする。	7390dbd3f93b0b6b949a45a969217c80b1968a5db55ef6887ab9c88f78bc3962
 tb-r5-simple-prop	r5-simple-prop	5	40	40	40	40	action-words	implemented	比例という条件のもとで、長さの倍率と重さの倍率をそろえる。	5ca1cab83b9d83121b789e7fb1d0f577ce9b2319de130bab6ae2fc60177dad37
-tb-r6-prop-apply	r6-prop-apply	6	40	40	40	40	manual-review	later	紙が同じで重量が枚数に比例するとき、倍率を利用できる。	25bda7e8f4dc803ee9f09ca19985b47eaf3a4d7e6c79a7f1c2ca368e09a9bc33
-tb-r6-ratio	r6-ratio	6	40	40	40	40	manual-review	later	比の合計を全体の単位として、赤の分を分数で表す。	cf27ca9b0692c734644cd1e9192c65a15db80dd362103161fec0746eb06c584a
-tb-r6-scale	r6-scale	6	40	40	40	40	manual-review	later	図の長さ÷実際の長さを同じ単位で求める。	9fa31a3a887b5cab98b0ebf4f02a5c983ed0eaa4fb9ff0382f67b955afcecc11
+tb-r6-prop-apply	r6-prop-apply	6	40	40	40	40	manual-review	implemented	紙が同じで重量が枚数に比例するとき、倍率を利用できる。	25bda7e8f4dc803ee9f09ca19985b47eaf3a4d7e6c79a7f1c2ca368e09a9bc33
+tb-r6-ratio	r6-ratio	6	40	40	40	40	manual-review	implemented	比の合計を全体の単位として、赤の分を分数で表す。	cf27ca9b0692c734644cd1e9192c65a15db80dd362103161fec0746eb06c584a
+tb-r6-scale	r6-scale	6	40	40	40	40	manual-review	implemented	図の長さ÷実際の長さを同じ単位で求める。	9fa31a3a887b5cab98b0ebf4f02a5c983ed0eaa4fb9ff0382f67b955afcecc11
 tb-r4-find-related-quantity	r4-find-related-quantity	4	40	40	40	40	manual-review	implemented	何を求めるかを決め、それを変える関連量を探す。	5ca1cab83b9d83121b789e7fb1d0f577ce9b2319de130bab6ae2fc60177dad37
 tb-r4-change-feature	r4-change-feature	4	40	40	40	40	manual-review	implemented	隣り合う値の差を二組以上で確かめる。	688bf5dceef4df87a5817faed5452901adc3a746b9f4c6800403a202ea2abc88
 tb-r4-difference-or-ratio	r4-difference-or-ratio	4	4	4	4	4	manual-review	implemented	何だけ多いかは差、何倍かは基準量で割った割合。	4e096a4563955d37ce592a55d9b5287cd5cc93103d303417bc49951f36484978
@@ -233,7 +233,7 @@ tb-r5-proportional-assumption	r5-proportional-assumption	5	4	4	4	4	manual-review
 tb-r5-unitize-per1	r5-unitize-per1	5	40	40	40	40	action-words	implemented	そろえる単位を1mと決め、重さ÷長さで求める。	031765073b1b4d8d0fc64d1777d12427cedce5b257ef841eaf16b555617dc81b
 tb-r5-speed-three	r5-speed-three	5	40	40	40	40	manual-review	implemented	1時間分の道のりを時間分集める。道のり＝速さ×時間。	5ca1cab83b9d83121b789e7fb1d0f577ce9b2319de130bab6ae2fc60177dad37
 tb-r5-percent-expression	r5-percent-expression	5	19	19	19	19	manual-review	implemented	割合を100を基準とする個数へ変換する。	60121b0c02e23f19049024f60558cf8bedb1949ee7144bd353317561962e1409
-tb-r6-ratio-meaning	r6-ratio-meaning	6	40	40	40	40	manual-review	later	比は一つ分の単位が共通。青はb個分の単位。	7b57d77789bdd48ace2a90ca9053418945d0d64b2c1ecd9d394a840819e6596d
+tb-r6-ratio-meaning	r6-ratio-meaning	6	40	40	40	40	manual-review	implemented	比は一つ分の単位が共通。青はb個分の単位。	7b57d77789bdd48ace2a90ca9053418945d0d64b2c1ecd9d394a840819e6596d
 tb-d1-picture	d1-picture	1	40	40	40	40	action-words	implemented	同じ印を一個ずつ並べると、列の長さが個数に対応する。	9a1d66fb9bdf3ad86c4b44178e7199c4c169991cb19e931ffc0f1be9717aaf03
 tb-d2-table-graph	d2-table-graph	2	40	40	40	40	manual-review	implemented	分類名と個数を、表の行とグラフの列に対応づける。	9a1d66fb9bdf3ad86c4b44178e7199c4c169991cb19e931ffc0f1be9717aaf03
 tb-d3-classify-table	d3-classify-table	3	40	40	40	40	manual-review	implemented	一つの対象を一つの分類へ入れ、漏れと二重計上を防ぐ。	9a1d66fb9bdf3ad86c4b44178e7199c4c169991cb19e931ffc0f1be9717aaf03
@@ -276,7 +276,7 @@ tb-x2-mul-expression-read	x2-mul-expression-read	2	40	40	40	40	manual-review	imp
 tb-x3-diagram-expression	x3-diagram-expression	3	40	40	40	40	manual-review	implemented	全体と部分の関係を図から式へ表す。	d6c48bb019794cbe0f060a075aef2b15e8aff4062ed4fec255c5e0179e470c31
 tb-x4-formula-generalize	x4-formula-generalize	4	40	40	40	40	action-words	implemented	一列のます×列数という構造を一般の長方形にも使う。	5ca1cab83b9d83121b789e7fb1d0f577ce9b2319de130bab6ae2fc60177dad37
 tb-x5-expression-read-general	x5-expression-read-general	5	40	40	40	40	manual-review	implemented	式の数値ではなく、それぞれの量の役割を読む。	5ca1cab83b9d83121b789e7fb1d0f577ce9b2319de130bab6ae2fc60177dad37
-tb-x6-letter-meaning	x6-letter-meaning	6	40	40	40	40	manual-review	later	xは個数という変わる量。値を決めると代金が決まる。	5ca1cab83b9d83121b789e7fb1d0f577ce9b2319de130bab6ae2fc60177dad37
+tb-x6-letter-meaning	x6-letter-meaning	6	40	40	40	40	manual-review	implemented	xは個数という変わる量。値を決めると代金が決まる。	5ca1cab83b9d83121b789e7fb1d0f577ce9b2319de130bab6ae2fc60177dad37
 tb-x-all-model	x-all-model	4	4	4	4	4	manual-review	implemented	式を使う前に、表した量と条件が場面に合うかを確かめる。	e9e9b457c4ea961d7b1dedae6d2e28af4d8131fffe7b364e5eec700066c7d93f
 tb-x-all-reflect	x-all-reflect	4	4	4	4	4	manual-review	implemented	別の表現や逆算を使い、結果と方法を見直す。	e22301d57f07d7aeaece0aa33a4650be553fdd91143a6309d8b849e5c3bf1e78
 tb-x-all-communicate	x-all-communicate	4	4	4	4	4	manual-review	implemented	式、図、量の対応をつなげて、なぜその計算か伝える。	18bc0a67e4e0e5af737e9474ead454212e72fd6c6bd4c6c91445adff6627bb2b

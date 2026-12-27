@@ -188,6 +188,24 @@ function updateRecommendation(){const g=$('auto-grade').value;const t=state.next
 function renderTopics(){const old=$('topic').value,g=$('grade').value;const groups=new Map();for(const t of state.topics.filter(t=>!g||String(t.grade)===g)){const key=t.grade?'小'+t.grade+'のめやす':'考え方';if(!groups.has(key)){const group=document.createElement('optgroup');group.label=key;groups.set(key,group);}const option=element('option',label(t.id));option.value=t.id;groups.get(key).append(option);}$('topic').replaceChildren(...groups.values());if([...$('topic').options].some(o=>o.value===old))$('topic').value=old;}
 // Short examples use separate objects and numbers from the practice prompt.
 const firstExamples={
+ 's6-frac-div':{cue:'わる数を１にする倍率を見つけ、わられる数にも同じ倍率をかけよう。',step:'fraction-divide/4',frames:[["7/13÷3/4","わる数3/4が、１の何分かを見ます。"],["両方を4/3倍 → わる数は１","わられる数も同じ4/3倍にしたので商は変わりません。"],["7/13×4/3＝28/39","28/39に元の3/4をかけると7/13に戻ります。"]]},
+ 's6-frac-mul':{cue:'同じ面を二つの方向に等分し、色が重なる部分を数えよう。',step:'fraction-multiply/4',frames:[["7/13×3/4","横方向を13等分して７列に印をつけます。"],["縦方向を４等分して３行を選ぶ","面は全部で52ます。両方の印があるのは７×３ますです。"],["7×3 / (13×4)＝21/52","全体は52等分、重なったのは21ますです。"]]},
+ 's6-inverse':{cue:'表で対応する２つの数をかけ、同じ合計が保たれるか確かめよう。',step:'proportional-change/5',frames:[["216枚を同じ枚数ずつ袋に入れる","袋が３つなら、１袋は72枚です。"],["袋の数を４つにする","袋の数×一袋の枚数は216のままです。"],["216÷4＝54枚","袋が増えると一袋は減ります。０袋では分けられません。"]]},
+ 's6-letter':{cue:'式の文字の場所に札を置き、かけ算から順に計算しよう。',step:'letter-expressions/2',frames:[["16×x＋４、x＝20","変わる文字xの場所だけを探します。"],["16×【20】＋４","元からある16と４はそのまま。先に16×20を計算します。"],["320＋4＝324","xに別の値を入れれば、同じ式で別の答えが出ます。"]]},
+ 's6-proportion':{cue:'道のりを時間で割り、１時間あたりの道のりを先に出そう。',step:'proportional-change/3',frames:[["同じ速さで２時間に90km進む","時間と道のりを同じ列に置きます。"],["90÷2＝45 ／ 道のり＝45×時間","時間が３倍なら、道のりも３倍です。"],["６時間では45×6＝270km","最初の２時間から増えた時間も含め、全部の道のりを求めました。"]]},
+ 's6-ratio':{cue:'二つの項に同じ倍率の矢印を書くと、等しい比を作れるよ。',step:'ratio/4',frames:[["水：原液＝3：11。水を24にする","前項の３が24になる倍率を探します。"],["３は８倍して24。後項の11も８倍","水だけを増やすと同じ比にはなりません。"],["3：11＝24：88","前項も後項もそれぞれ８倍です。"]]},
+ 's6-scale':{cue:'図と実際の単位をそろえ、縮尺の後ろの数だけ図の長さを伸ばそう。',step:'scale-drawings/7',frames:[["縮尺1：25000の地図で線が８cm","地図の１cmは、実際の25000cmです。"],["８×25000＝200000cm","掛け算が終わってから、実際の長さをmにします。"],["200000cm＝2000m","100cmが１mなので100で割りました。"]]},
+ 'tb-f6-frac-dec-mix':{cue:'小数を分数に直してから、同じ大きさの小片にそろえよう。',step:'fraction-multiply/6',frames:[["15/13＋0.25","0.25は百分の25、約分すると1/4です。"],["15/13＝60/52 ／ 1/4＝13/52","どちらも1/52の小片で数えられます。"],["60/52＋13/52＝73/52","分数と小数を同じ表し方にしたから足せました。"]]},
+ 'tb-f6-frac-div-int':{cue:'色の付いた区画だけでなく、全体のすべての区画を同じ数に切り分けよう。',step:'fraction-divide/2',frames:[["1/11をさらに４人で同じ量ずつ分ける","１を11等分した一片を、さらに４等分します。"],["全体から見ると11×４の44片。受け取るのは一片","色の付いていない元の区画も同じ幅にそろえます。"],["1/11÷4＝1/44","１全体の44等分のうち一つが、一人分です。"]]},
+ 'tb-f6-frac-div-meaning':{cue:'何人で分けるかではなく、同じ一杯分が全体に何回入るかを数えよう。',step:'fraction-divide/1',frames:[["14Lを１杯1/4Lの容器へ入れる","１Lを四つに切ると、一杯分が四つできます。"],["１Lにつき４杯。その１Lが14個","一杯が小さいので、Lの数字より杯の数が大きくなります。"],["14÷1/4＝56杯","56杯に1/4Lをかけると14Lに戻ります。"]]},
+ 'tb-f6-frac-mul-int':{cue:'同じ大きさの一片が何個分かを各組で数え、組の数をかけよう。',step:'fraction-multiply/3',frames:[["2/13を５組集める","各組には1/13の小片が２つ入っています。"],["２片が５組で10片","集めても一片1/13の大きさは変わりません。"],["2/13×5＝10/13","分子の２に組の数５をかけ、分母の13はそのままです。"]]},
+ 'tb-f6-frac-mul-meaning':{cue:'基準の１mを分母と同じ数に分け、分子の数だけ区間を取ろう。',step:'fraction-multiples/2',frames:[["同じ太さのひも１mが27g。2/9mの区間を取る","１mを９等分し、一つ分の重さを出します。"],["一片1/9mは３g。二片を選ぶ","９分の２という長さが、３gの区間二つに対応します。"],["27×2/9＝6g","１mより短い区間だけの重さです。"]]},
+ 'tb-o6-frac-properties':{cue:'同じ高さの二つの長方形をつなぎ、横の長さだけを合わせよう。',step:'fraction-distributive/1',frames:[["高さ3/13mの帯。横が４mと６mの二枚","二枚とも高さは同じです。"],["3/13×4＋3/13×6＝3/13×(4＋6)","横を続けて並べると幅10mの長方形になります。"],["3/13×10＝30/13m²","二枚を別に計算し足しても同じ面積です。"]]},
+ 'tb-r6-prop-apply':{cue:'枚数を何倍にしたかを出して、同じ種類の紙の重さにも同じ倍率を使おう。',step:'proportional-change/3',frames:[["同じ紙12枚で36g。40枚の重さを知りたい","まず１枚分にそろえます。"],["36÷12＝３g。１枚分を40個集める","一枚の厚さと材質が同じという条件で考えます。"],["３×40＝120g","別の紙が混ざると一枚分は一定とは限りません。"]]},
+ 'tb-r6-ratio':{cue:'合わせた割合を求めるときは、比の両方を足した区画数を全体にしよう。',step:'ratio/7',frames:[["赤：青＝５：13","同じ大きさの区画を、赤５つ・青13つ並べます。"],["全体は５＋13＝18区画","青だけを分母にすると「赤は青の何倍か」になります。"],["赤は全体の5/18","分母は全部の18、分子は赤の５です。"]]},
+ 'tb-r6-ratio-meaning':{cue:'比の数字は一つ分がいくつあるか。実際の個数は一つ分をかけよう。',step:'ratio/1',frames:[["赤：青＝３：７で、一区画が４こ","赤を３区画、青を７区画描きます。"],["青には同じ４この区画が７つ","７は青の実際の個数ではなく、区画の数です。"],["７×４＝28こ","赤は３×４＝12こ。同じ４こを一つ分にしました。"]]},
+ 'tb-r6-scale':{cue:'図を１にするには何で割るかを決め、実際の長さも同じ数で割ろう。',step:'scale-drawings/7',frames:[["模型で５cm、実物で40cm","同じ場所の長さを同じ単位cmで並べます。"],["図の５cmを５で割って１にする","実物の40cmも同じ５で割ると８cmです。"],["縮尺は１：８","図：実物の順です。拡大率を聞かれた場合は向きを確かめます。"]]},
+ 'tb-x6-letter-meaning':{cue:'何が変わるかを決めて文字を付け、１つ分と最初からある量を式で分けよう。',step:'letter-expressions/3',frames:[["封筒に最初５枚の札。12枚ずつの束をx個入れる","束の数だけが変わるので、そこをxにします。"],["札の枚数＝12×x＋５","12×xは束から増えた分、５は最初の分です。"],["x＝６なら12×６＋５＝77枚","数字を入れるのは束の数xの場所です。"]]},
  's5-divisor':{cue:'同じ個数ずつの組を作り、最後に余りが出るかを見よう。',step:'number-groups/3',frames:[["46枚のカードを６枚ずつにする","まず同じ６枚の組を並べます。"],["【６】が７組で42枚、残り４枚","もう一組に必要な６枚は残っていません。"],["46÷6＝7あまり4。６は46の約数ではない","余りが０になる数が約数です。"]]},
  's5-gcd':{cue:'二つの数をどちらも余りなく分けて、一組が一番多くなる数を探そう。',step:'number-groups/6',frames:[["84枚と126枚を、どちらも同じ枚数の組にする","いきなり足さず、それぞれの枚数を別に見ます。"],["84は42の２組。126は42の３組","両方を42枚ずつにできます。126−84＝42なので、両方を割り切る数はこの差も割り切ります。"],["最大公約数は42","42より大きい枚数では、差の42を余りなく分けられません。"]]},
  's5-lcm':{cue:'二つの間隔で印を打ち、最初の日を除いて初めてそろう日を探そう。',step:'number-groups/7',frames:[["16日ごとと17日ごとに同じ場所を点検","同じ日に出発します。"],["16日ごとの日を17で割った余りを見る","16、32、48…は17の倍数から１、２、３…ずつ手前。17回目で初めて17の倍数に重なります。"],["16×17＝272日後","出発の日を０日として、最初の正の共通の倍数です。"]]},
@@ -476,6 +494,22 @@ function firstExampleScenes(topic,nums){
  const areas=nums[0]*nums[1]===77?9:7;
  const known=(nums.includes(81)||nums.includes(99))?42:81;
  const scenes={
+  's6-frac-div':[fraction(7,13),table([['','わられる数','わる数'],['もとの式','7/13','3/4'],['×4/3','28/39','1']])],
+  's6-frac-mul':[{kind:'fraction-grid',phase:0},{kind:'fraction-grid',phase:1},{kind:'fraction-grid',phase:2}],
+  's6-inverse':[table([['袋の数',3,4],['一袋の枚数',72,'？']]),table([['袋の数',3,4],['一袋の枚数',72,54],['積',216,216]])],
+  's6-letter':[table([['元の式','16 × x ＋ 4'],['値','x ＝ 20']]),table([['x に 20 を入れる','16 × 20 ＋ 4']])],
+  's6-proportion':[table([['時間（時）',2,6],['道のり（km）',90,'？']]),table([['時間（時）',1,2,6],['道のり（km）',45,90,270]])],
+  's6-ratio':[table([['','水','原液'],['もと',3,11],['８倍',24,'？']]),table([['','水','原液'],['もと',3,11],['８倍',24,88]])],
+  's6-scale':[table([['','図の長さ','実際'],['対応する長さ','1cm','25000cm']]),table([['','図の長さ','実際'],['８倍','8cm','200000cm']])],
+  'tb-f6-frac-dec-mix':[null,table([['もとの数','15/13','0.25'],['そろえた分数','60/52','13/52']])],
+  'tb-f6-frac-div-int':[fraction(1,11),fraction(1,44),fraction(1,44)],
+  'tb-f6-frac-div-meaning':[fraction(1,4),table([['量','1L','14L'],['杯の数',4,56]])],
+  'tb-f6-frac-mul-int':[fraction(2,13),fraction(10,13),fraction(10,13)],
+  'tb-f6-frac-mul-meaning':[fraction(2,9),table([['長さ','1m','1/9m','2/9m'],['重さ','27g','3g','6g']])],
+  'tb-r6-prop-apply':[null,table([['枚数',1,12,40],['重さ（g）',3,36,120]])],
+  'tb-r6-ratio':[{kind:'ratio',a:5,b:13},fraction(5,18)],
+  'tb-r6-ratio-meaning':[null,{kind:'groups',a:4,b:7,phase:1,unit:'こ'}],
+  'tb-r6-scale':[null,table([['','図','実物'],['もと','5cm','40cm'],['÷5','1cm','8cm']])],
   's5-tri-angle':[{kind:'tri-angle-demo',frame:0},{kind:'tri-angle-demo',frame:1},{kind:'tri-angle-demo',frame:2}],
   's5-triangle':[{kind:'triangle-area-demo'},{kind:'triangle-area-demo',pair:true},{kind:'triangle-area-demo',pair:true}],
   's5-volume':[table([['一列','横11こ'],['一段','奥へ９列'],['全部','高さ８段']]),table([['一段','11×9＝99こ'],['段の数',8],['全部','99×8こ']])],
@@ -833,6 +867,30 @@ function showGroupingPractice(host,topic,grouping){
  toggle.focus();
 }
 
+function drawFractionGrid(scene,host){
+ const ns='http://www.w3.org/2000/svg';
+ const svg=document.createElementNS(ns,'svg');
+ svg.setAttribute('viewBox','0 0 390 150');
+ svg.setAttribute('role','img');
+ svg.setAttribute('aria-label',scene.phase?'横13列、縦４行。左７列と上３行の重なりは21ます。':'横を13列に分け、そのうち左７列を選んだ帯。');
+ const slots=scene.phase?4:1;
+ for(let col=0;col<13;col++){
+  for(let row=0;row<slots;row++){
+   const cell=document.createElementNS(ns,'rect');
+   cell.setAttribute('x',String(13+28*col));
+   cell.setAttribute('y',String(16+28*row));
+   cell.setAttribute('width','28');
+   cell.setAttribute('height',String(slots===1?112:28));
+   const fill=col<7?(scene.phase&&row<3?'#176659':'#c7e5ca'):(scene.phase&&row<3?'#f3dfad':'white');
+   cell.setAttribute('fill',fill);
+   cell.setAttribute('stroke','#183334');
+   if(scene.phase&&row<3&&col<7)cell.setAttribute('stroke-width','1.6');
+   svg.append(cell);
+  }
+ }
+ host.append(svg);
+}
+
 function drawGeometryExample(scene,host){
  const ns='http://www.w3.org/2000/svg';
  const node=(tag,attrs,label)=>{
@@ -942,6 +1000,7 @@ function showFirstExample(model,topic) {
   if(scene){
    clock.className='visual-board';
    if(scene.kind==='straight-angle')drawStraightAngle(scene,clock);
+   else if(scene.kind==='fraction-grid')drawFractionGrid(scene,clock);
    else if(scene.kind==='average-boxes')drawAverageBoxes(scene,clock);
    else if(['triangle-area-demo','congruent-demo','tri-angle-demo','quad-angle-demo'].includes(scene.kind))drawGeometryExample(scene,clock);
    else drawTextbookScene(scene,clock,topic);

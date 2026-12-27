@@ -1,0 +1,36 @@
+topic_id	concept_id	trial_prerequisites	db_hard_prerequisites	practice_resource	first_hint
+s6-circle	me6-area-circle	s5-dec-mul	g5-pi	未対応	—
+s6-frac-div	f6-frac-div	s6-frac-mul	f6-frac-div-meaning,f6-frac-mul	さんすうひとつずつ:fraction-divide/4	わる数を１にする倍率を見つけ、わられる数にも同じ倍率をかけよう。
+s6-frac-mul	f6-frac-mul	c-reduce,s2-kuku	f6-frac-mul-meaning	さんすうひとつずつ:fraction-multiply/4	同じ面を二つの方向に等分し、色が重なる部分を数えよう。
+s6-inverse	r6-inverse-prop	s5-dec-div		さんすうひとつずつ:proportional-change/5	表で対応する２つの数をかけ、同じ合計が保たれるか確かめよう。
+s6-letter	x6-letter-expression	s4-order	x5-quantity-expression,x6-letter-meaning	さんすうひとつずつ:letter-expressions/2	式の文字の場所に札を置き、かけ算から順に計算しよう。
+s6-prism	me6-volume-prism	s5-volume	g5-prism-cylinder,me5-volume-box	未対応	—
+s6-proportion	r6-proportion	s2-kuku	r5-simple-prop	さんすうひとつずつ:proportional-change/3	道のりを時間で割り、１時間あたりの道のりを先に出そう。
+s6-ratio	r6-ratio-equivalent	s2-kuku	r6-ratio-meaning	さんすうひとつずつ:ratio/4	二つの項に同じ倍率の矢印を書くと、等しい比を作れるよ。
+s6-scale	g6-scale-survey	s2-length	g6-scale-correspondence	さんすうひとつずつ:scale-drawings/7	図と実際の単位をそろえ、縮尺の後ろの数だけ図の長さを伸ばそう。
+tb-d6-cases	d6-cases			未対応	—
+tb-d6-cases-systematic	d6-cases-systematic		d6-cases	未対応	—
+tb-d6-center	d6-center		d5-average,d6-median,d6-mode	未対応	—
+tb-d6-critical	d6-critical		d6-stat-choice	未対応	—
+tb-d6-distribution	d6-distribution			未対応	—
+tb-d6-dotplot	d6-dotplot			未対応	—
+tb-d6-histogram	d6-histogram			未対応	—
+tb-d6-median	d6-median			未対応	—
+tb-d6-mode	d6-mode			未対応	—
+tb-d6-stat-choice	d6-stat-choice		d5-stat-cycle	未対応	—
+tb-f6-frac-dec-mix	f6-frac-dec-mix		f5-frac-number-rel	さんすうひとつずつ:fraction-multiply/6	小数を分数に直してから、同じ大きさの小片にそろえよう。
+tb-f6-frac-div-int	f6-frac-div-int		f3-unit-frac,o3-div-meaning	さんすうひとつずつ:fraction-divide/2	色の付いた区画だけでなく、全体のすべての区画を同じ数に切り分けよう。
+tb-f6-frac-div-meaning	f6-frac-div-meaning		f5-dec-div-meaning	さんすうひとつずつ:fraction-divide/1	何人で分けるかではなく、同じ一杯分が全体に何回入るかを数えよう。
+tb-f6-frac-mul-int	f6-frac-mul-int		f3-unit-frac,o2-mul-meaning	さんすうひとつずつ:fraction-multiply/3	同じ大きさの一片が何個分かを各組で数え、組の数をかけよう。
+tb-f6-frac-mul-meaning	f6-frac-mul-meaning		f5-dec-mul-meaning	さんすうひとつずつ:fraction-multiples/2	基準の１mを分母と同じ数に分け、分子の数だけ区間を取ろう。
+tb-g6-scale-correspondence	g6-scale-correspondence		g6-scale-shape	未対応	—
+tb-g6-scale-shape	g6-scale-shape			未対応	—
+tb-g6-symmetry	g6-symmetry			未対応	—
+tb-g6-symmetry-properties	g6-symmetry-properties		g6-symmetry	未対応	—
+tb-me6-approx-area	me6-approx-area			未対応	—
+tb-o6-frac-properties	o6-frac-properties			さんすうひとつずつ:fraction-distributive/1	同じ高さの二つの長方形をつなぎ、横の長さだけを合わせよう。
+tb-r6-prop-apply	r6-prop-apply		r6-proportion	さんすうひとつずつ:proportional-change/3	枚数を何倍にしたかを出して、同じ種類の紙の重さにも同じ倍率を使おう。
+tb-r6-ratio	r6-ratio		r6-ratio-equivalent,r6-ratio-meaning	さんすうひとつずつ:ratio/7	合わせた割合を求めるときは、比の両方を足した区画数を全体にしよう。
+tb-r6-ratio-meaning	r6-ratio-meaning			さんすうひとつずつ:ratio/1	比の数字は一つ分がいくつあるか。実際の個数は一つ分をかけよう。
+tb-r6-scale	r6-scale		r6-ratio	さんすうひとつずつ:scale-drawings/7	図を１にするには何で割るかを決め、実際の長さも同じ数で割ろう。
+tb-x6-letter-meaning	x6-letter-meaning		x5-quantity-expression	さんすうひとつずつ:letter-expressions/3	何が変わるかを決めて文字を付け、１つ分と最初からある量を式で分けよう。

@@ -6,7 +6,7 @@ const db=JSON.parse(fs.readFileSync(process.argv[2]));
 const active=new Set(db.nodes.filter(node=>node.active&&node.kind==='concept').map(node=>node.id));
 const ui=fs.readFileSync(new URL('../docs/relearning-ui.js',import.meta.url),'utf8');
 const examples=new Set([...ui.matchAll(/^ '([a-z0-9-]+)':\{cue:/gm)].map(m=>m[1]));
-const grade=process.argv.includes('--g2')?2:process.argv.includes('--g3')?3:process.argv.includes('--g4')?4:process.argv.includes('--g5')?5:null;
+const grade=process.argv.includes('--g2')?2:process.argv.includes('--g3')?3:process.argv.includes('--g4')?4:process.argv.includes('--g5')?5:process.argv.includes('--g6')?6:null;
 if(grade){
  console.log('topic_id\tconcept_id\ttrial_prerequisites\tdb_hard_prerequisites\tpractice_resource\tfirst_hint');
  for(const t of Object.values(pack.topics).filter(topic=>topic.grade===grade)){
