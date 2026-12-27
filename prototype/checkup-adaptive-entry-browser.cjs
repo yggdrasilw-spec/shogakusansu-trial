@@ -25,6 +25,14 @@ async function fixture(context,candidate,baseline='bdba3cf'){
     return route.fulfill({status:200,body,contentType:type+'; charset=utf-8'});
   });
 }
+async function continueFeedback(page,touch,heading){
+  const next=page.locator('.feedback-next');
+  if(heading)await page.locator('#screen-title').filter({hasText:heading}).waitFor();
+  await next.waitFor();
+  assert.equal(await page.locator('.prompt').count(),0);
+  if(touch)await next.tap();else await next.press('Enter');
+  await next.waitFor({state:'hidden'});
+}
 async function submit(page,q,button=page.getByRole('button',{name:'回答を記録'}),touch=false){
   if(q.choices)await page.locator('input[type=radio]').filter({visible:true}).all().then(async radios=>{
     for(const radio of radios)if(await radio.getAttribute('value')===q.answer){await radio.check();return;}
@@ -38,6 +46,11 @@ async function submit(page,q,button=page.getByRole('button',{name:'回答を記�
   }else await page.locator('#value').fill(q.answer);
   if(touch)await button.tap();else await button.press('Enter');
   await page.waitForFunction(id=>JSON.parse(localStorage.getItem('sansu-step:checkup:1')).active!==id,q.id);
+  if(await page.locator('.feedback-next').isVisible()){
+    const result=(await active(page)).answers.at(-1).result;
+    const headings={correct:'○ 正解です',wrong:'正答とちがいました'};
+    await continueFeedback(page,touch,headings[result]);
+  }
 }
 async function run(browser,bank,candidate){
   const context=await browser.newContext({viewport:{width:candidate?320:1024,height:850},hasTouch:candidate,isMobile:candidate});
@@ -64,6 +77,9 @@ async function run(browser,bank,candidate){
       }
       if(candidate){
         assert.ok(await page.locator('.next-question-reason').textContent());
+        assert(await page.locator('.survey-evidence').isVisible());
+        if(i)await page.locator('.latest-observation').filter({hasText:'自分で正答'}).waitFor();
+        assert(await page.locator('.prompt').evaluate(node=>node.getBoundingClientRect().top<innerHeight/2));
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),320);
       }
       if(candidate||i<8)await submit(page,q,undefined,candidate);
@@ -85,10 +101,10 @@ async function run(browser,bank,candidate){
     return trace.map(q=>q.id+'(G'+q.grade+')').join(' → ');
   }finally{await context.close();}
 }
-async function branch(browser,bank,held){
+async function branch(browser,bank,held,candidate=true){
   const context=await browser.newContext({viewport:{width:1024,height:850}});
   try{
-    await fixture(context,true);
+    await fixture(context,candidate,'b69cc818');
     const page=await context.newPage();
     await page.goto(entrance);
     await page.getByRole('link',{name:'総チェックを はじめる'}).press('Enter');
@@ -101,10 +117,19 @@ async function branch(browser,bank,held){
     if(held){
       await page.getByText('読み方や入力が気になる',{exact:true}).press('Enter');
       await button('文の読み方を確認したい').press('Enter');
+      await continueFeedback(page,false,'保留にしました');
     }else{
       const wrong=original.choices?.find(value=>value!==original.answer)||Object.values(original.predictions||{})[0]||'0';
       await submit(page,{...original,answer:wrong});
     }
+    if(!candidate){
+      await page.locator('.prompt').waitFor();
+      assert.equal(await page.locator('.feedback-next').count(),0);
+      assert.equal(await page.locator('.survey-evidence').isVisible(),false);
+      console.log('b69cc818: the next item obscures confirmation status in a closed disclosure');
+      return;
+    }
+    await page.locator('.latest-observation').filter({hasText:held?'誤答には数えません':'正答とちがいました'}).waitFor();
     const reason=held?'前の問題は保留にしました。次は別の内容':'ちがう問題';
     await page.locator('.next-question-reason').filter({hasText:reason}).waitFor();
     const next=await active(page);
@@ -114,7 +139,7 @@ async function branch(browser,bank,held){
     assert.equal(next.answers[0].result,held?'held':'wrong');
     await page.getByText('ここまでの進み方',{exact:true}).press('Enter');
     await page.getByText(/この回：1問を記録。/).waitFor();
-    await page.locator('.survey-evidence').filter({hasText:'追加確認の候補 '+(held?0:1)+'件'}).waitFor();
+    await page.locator('.survey-evidence').filter({hasText:'要確認 '+(held?0:1)+'件'}).waitFor();
     await page.locator('.survey-evidence').filter({hasText:/未確認 [1-9]/}).waitFor();
     await button('ここまでの結果を見る').press('Enter');
     const row=page.locator('[data-family="'+first.focus+'"]');
@@ -156,7 +181,7 @@ async function inference(browser,bank){
     await related.getByText(/確認した問題は全バンクで 34問/).waitFor();
     await button('残りの総チェックを続ける').press('Enter');
     await page.getByText('ここまでの進み方',{exact:true}).press('Enter');
-    await page.locator('.survey-evidence').filter({hasText:/関連する問題から推定 [1-9]/}).waitFor();
+    await page.locator('.survey-evidence').filter({hasText:/関連から推定 [1-9]/}).waitFor();
     console.log('1024px keyboard: two independent contexts, tentative related inference, progress, and explanation');
   }finally{await context.close();}
 }
@@ -182,6 +207,11 @@ async function accessHold(browser,bank,engine,anchor,fallback,reason,candidate,e
     await page.getByText('読み方や入力が気になる',{exact:true}).tap();
     const hold=reason==='reading'?'文の読み方を確認したい':'入力を確認したい';
     await page.getByRole('button',{name:hold,exact:true}).tap();
+    if(candidate){
+      await page.locator('.feedback-next').waitFor();
+      await page.reload();
+      await continueFeedback(page,true,'保留にしました');
+    }
     const message=!candidate?'表し方のちがう問題':anchor==='G4B2READ'?'同じ内容を、読むところが少ない別の問題':'前の問題は保留にしました。次は別の内容';
     await page.locator('.next-question-reason').filter({hasText:message}).waitFor();
     const saved=await active(page);
@@ -209,6 +239,7 @@ async function accessHold(browser,bank,engine,anchor,fallback,reason,candidate,e
   try{
     console.log('Published assets, public entry: '+await run(browser,bank,false));
     console.log('candidate, same entry (320px): '+await run(browser,bank,true));
+    await branch(browser,bank,false,false);
     await branch(browser,bank,false);
     await branch(browser,bank,true);
     await inference(browser,bank);

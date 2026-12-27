@@ -24,7 +24,8 @@ async function exercise(browser,base,width,touch) {
     p.on("pageerror",e=>errors.push(e.message));
     const activate=locator=>touch?locator.tap():locator.press("Enter");
     const button=name=>p.getByRole("button",{name,exact:true});
-    const click=name=>activate(button(name));
+    const clickRaw=name=>activate(button(name));
+    const click=name=>require("./checkup-browser-feedback.cjs")(p,clickRaw,name);
     const show=selector=>p.locator(selector).waitFor({state:"visible"});
     const waitText=(selector,text)=>p.locator(selector).filter({hasText:text}).waitFor({state:"visible"});
     const title=()=>p.locator("#screen-title").textContent();

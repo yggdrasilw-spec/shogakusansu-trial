@@ -56,7 +56,12 @@ async function dispatch(action,args={},after) {
         const latest=read();
         if(saved&&latest.revision!==s.revision){s=latest;render();report('別の画面で続きが変わりました。いまの問題を確認してください。');return;}
       }
-      const next=transition(bank,s,action,{...args,revision:s.revision});
+      const showingFeedback=Number.isInteger(s.feedbackRevision)&&s.feedbackRevision===s.revision;
+      if(showingFeedback!==(action==='continue-feedback'))return;
+      const previous=action==='answer'?current(bank,s):null;
+      const next=showingFeedback?{...s,revision:s.revision+1}:transition(bank,s,action,{...args,revision:s.revision});
+      delete next.feedbackRevision;
+      if(previous&&['anchor','probe','replicate'].includes(previous.role))next.feedbackRevision=next.revision;
       if(saved){
         try{localStorage.setItem(key,JSON.stringify(next));}
         catch{saved=false;storageNote.textContent='保存できません。この回は画面内だけに記録します。';}
@@ -261,6 +266,13 @@ const reasonLabels={
   prerequisite:'今の内容につながる土台を、1問だけ確かめます。',
   'coverage-restart':'まだ出ていない、手前の内容を確かめます。',
 };
+function nextReasonText(route,q){
+  if(!route)return '次の問題で、続けて確かめます。';
+  if(route.kind==='contrast'&&family(route.from)?.target!==q?.target)
+    return '今の内容につながる問題を確かめます。';
+  const kind=route.kind==='accessible'?'access-'+route.heldReason:route.kind;
+  return reasonLabels[kind];
+}
 const evidenceLabels={
   'direct-correct':'直接確認：自力で正答',
   independent:'自力確認',
@@ -287,21 +299,65 @@ function evidenceDetails(parent,concept,progress){
   details.append(el('p','解き方を確認した問題は全バンクで '+progress.reviewedItems+'問です。その他の問題は、その問題の主な内容だけを観察します。','note'));
   parent.append(details);
 }
+const progressGroups={
+  direct:{label:'直接確認',states:['direct-correct','independent','delayed']},
+  related:{label:'関連から推定',states:['indirect-consistent']},
+  review:{label:'要確認',states:['check-again','mixed']},
+  unconfirmed:{label:'未確認',states:['unconfirmed']},
+  held:{label:'保留',states:['held']},
+  supported:{label:'支援あり',states:['supported']},
+};
+const latestLabels={
+  correct:'自分で正答したことを記録しました。',
+  wrong:'今回は正答とちがいました。別の問題でも確かめられます。',
+  held:'保留にしました。誤答には数えません。',
+  supported_correct:'手がかりを使った正答を記録しました。',
+  supported_wrong:'手がかりを使った回答を記録しました。',
+};
+
+function liveProgress(progress,activeTarget,nextReason,feedback=false){
+  const panel=el('section',undefined,'live-progress');
+  panel.setAttribute('aria-label','ここまでの確認状況');
+  const buckets=Object.values(progressGroups).map(group=>({
+    ...group,concepts:progress.concepts.filter(concept=>group.states.includes(concept.state)),
+  }));
+  const latest=s.scanCount?s.answers.findLast(row=>row.phase==='diagnostic'):null;
+  const status=el('p',latest?'前の問題：'+latestLabels[latest.result]:'回答すると、ここに確認状況が出ます。','note latest-observation');
+  if(s.feedbackRevision!==s.revision)panel.append(status);
+  panel.append(el('p',buckets.filter((group,index)=>index<4||group.concepts.length)
+    .map(group=>group.label+' '+group.concepts.length+'件').join(' ｜ '),'note survey-evidence'));
+  if(nextReason)panel.append(el('p',nextReason,'note next-question-reason'));
+  if(!activeTarget&&!feedback)return panel;
+  const details=el('details',undefined,'survey-progress');
+  details.append(el('summary','ここまでの進み方'));
+  details.append(el('p','この回：'+progress.answeredThisRound+'問を記録。選んだ範囲の内容ごとに数えます。「直接確認」は自力での正答の記録です。','note'));
+  for(const group of buckets){
+    if(!group.concepts.length)continue;
+    const visible=group.concepts.filter(c=>c.target!==activeTarget);
+    const mayName=group.label!=='未確認';
+    const labels=mayName?visible.slice(0,3).map(c=>title(family(c.code))):[];
+    const rest=group.concepts.length-labels.length;
+    details.append(el('p',group.label+'：'+(labels.length?labels.join('、')+(rest?'、ほか'+rest+'件':''):rest+'件'),'note'));
+  }
+  if(s.routing&&!feedback)details.append(button('ここまでの結果を見る',()=>dispatch('finish')));
+  panel.append(details);
+  return panel;
+}
+
 function question(){
   const q=current(bank,s);
   if(!q){summary();return;}
   prepareDraft(q);
   const body=el('div'),form=el('form'),next=el('button','回答を記録','primary');
-  const routeReason=nextQuestionReason(bank,s);
-  const reason=routeReason?.kind==='accessible'?'access-'+routeReason.heldReason:routeReason?.kind;
+  const reason=nextReasonText(nextQuestionReason(bank,s),q);
   const label=q.role==='anchor'?'まずは1問':q.role==='probe'||q.role==='replicate'?'別の数でもう1問':q.role==='delayed'?'日をあけて確認':'別の問題で確認';
   const f=family(s.focus);
   const heading=label+gradeLabel(f);
   const inSurvey=['anchor','probe','replicate'].includes(q.role);
   const progress=inSurvey ? 'この回の '+(s.scanCount+1)+' 問目・最大12問' : q.role==='delayed' ? 'あとで試す新しい問題' : q.role==='transfer' ? '別の場面の問題' : '練習と別の問題';
   body.append(el('p',title(f)+' ｜ '+progress,'note'));
-  const currentProgress=inSurvey&&s.routing ? surveyProgress(bank,s) : null;
-  if(reason&&reasonLabels[reason])body.append(el('p',reasonLabels[reason],'note next-question-reason'));
+  const live=inSurvey?liveProgress(surveyProgress(bank,s),q.target,reason):null;
+  if(live)body.append(live);
   const figure=renderQuestionDiagram(q);
   body.append(el('p',figure.prompt,'prompt'));
   if(figure.svg)body.append(figure.svg);
@@ -332,18 +388,8 @@ function question(){
   const help=el('details');help.append(el('summary','読み方や入力が気になる'));
   help.append(actionRow(button('文の読み方を確認したい',()=>dispatch('answer',{reason:'reading'})),button('入力を確認したい',()=>dispatch('answer',{reason:'input'}))));
   body.append(help);
-  if(currentProgress){
-    const details=el('details',undefined,'survey-progress');
-    const states=currentProgress.concepts.map(concept=>concept.state);
-    const indirect=states.filter(state=>state==='indirect-consistent').length;
-    const forReview=states.filter(state=>state==='check-again'||state==='mixed').length;
-    const unconfirmed=states.filter(state=>state==='unconfirmed').length;
-    details.append(el('summary','ここまでの進み方'),
-      el('p','この回：'+currentProgress.answeredThisRound+'問を記録。範囲内で直接確かめた内容 '+currentProgress.direct+'件、直接の確認がまだ '+currentProgress.withoutDirect+'件。','note'),
-      el('p','関連する問題から推定 '+indirect+'件、追加確認の候補 '+forReview+'件、未確認 '+unconfirmed+'件。','note survey-evidence'),
-      button('ここまでの結果を見る',()=>dispatch('finish')));
-    body.append(details);
-  }
+  const details=live?.querySelector(".survey-progress");
+  if(details)body.append(details);
   frame(heading,body);
 }
 const statusLabels={independent:'自力確認',supported:'支援の記録あり',unseen:'未確認',more:'追加確認',delayed:'後日の問題でも正答'};
@@ -362,6 +408,7 @@ function summary(){
   body.append(el('p','正答や答えの違いだけでは、理解の範囲や理由までは分かりません。'));
   const covered=ranked.filter(({o})=>hasResponse(o)).length;
   const untouched=ranked.filter(unconfirmed).length;
+  if(s.scope.length&&s.scanCount)body.append(liveProgress(progress??surveyProgress(bank,s)));
   if(progress)body.append(el('p','選んだ範囲 '+progress.scopeCount+'件。直接確かめた内容 '+progress.direct+'件。直接の確認がまだ '+progress.withoutDirect+'件。','note survey-overview'));
   if(ranked.length)body.append(el('p','表示対象 '+ranked.length+'項目・回答や保留あり '+covered+'項目','note'));
   const suggestion=progress?.suggestedPractice;
@@ -431,8 +478,26 @@ function practice(){
   controls.append(button('休む',()=>dispatch('pause')));
   body.append(controls);frame(title(f)+'の練習',body);
 }
+function answerFeedback(){
+  const row=s.answers.at(-1);
+  const headings={correct:'○ 正解です',wrong:'今回は 正答とちがいました',held:'保留にしました',
+    supported_correct:'○ 手がかりを使って 正解です',supported_wrong:'手がかりを使った答えを記録しました'};
+  const body=el('div');
+  const answered=family(row.code)?.items.find(q=>q.id===row.item);
+  const target=bank.families.find(f=>f.target===answered?.target);
+  if(target)body.append(el('p','今の問題：'+title(target),'note'));
+  if(row.result!=='wrong')body.append(el('p',latestLabels[row.result],'note'));
+  const progress=surveyProgress(bank,s);
+  const next=s.step==='summary'?'ここまでの確認を見られます。':nextReasonText(progress.nextReason,current(bank,s));
+  body.append(liveProgress(progress,current(bank,s)?.target,next,true));
+  const nextButton=button(s.step==='summary'?'結果を見る':'つぎへ',()=>dispatch('continue-feedback'),true);
+  nextButton.classList.add('feedback-next');
+  body.append(actionRow(nextButton));
+  frame(headings[row.result],body);
+}
 function render(){
-  if(s.step==='question')question();
+  if(Number.isInteger(s.feedbackRevision)&&s.feedbackRevision===s.revision&&s.answers.length)answerFeedback();
+  else if(s.step==='question')question();
   else if(s.step==='summary')summary();
   else if(s.step==='practice')practice();
   else if(s.step==='paused')frame('途中から続ける',actionRow(
