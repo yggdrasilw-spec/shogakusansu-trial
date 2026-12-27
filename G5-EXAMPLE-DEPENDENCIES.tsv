@@ -1,16 +1,16 @@
 topic_id	concept_id	trial_prerequisites	db_hard_prerequisites	practice_resource	first_hint
-c-add	f5-frac-addsub-diffden	c-same,c-common	f3-frac-addsub,f5-common-denom	未対応	—
-c-common	f5-common-denom	c-equivalent	f5-frac-equivalence-order	未対応	—
-c-equivalent	f5-frac-equivalence-order	c-unit,b-inverse	f4-equivalent-frac	未対応	—
-c-mixed-add	f5-frac-addsub-diffden	c-add	f3-frac-addsub,f5-common-denom	未対応	—
-c-mixed-sub	f5-frac-addsub-diffden	c-sub	f3-frac-addsub,f5-common-denom	未対応	—
-c-order	f5-frac-equivalence-order	c-unit,c-common	f4-equivalent-frac	未対応	—
-c-reduce	f5-reduce	c-equivalent,b-basic	f5-frac-equivalence-order	未対応	—
-c-sub	f5-frac-addsub-diffden	c-common,as-sub-basic	f3-frac-addsub,f5-common-denom	未対応	—
+c-add	f5-frac-addsub-diffden	c-same,c-common	f3-frac-addsub,f5-common-denom	さんすうひとつずつ:fraction-add-subtract/4	一つ分の大きさをそろえ、同じ小片どうしを集めよう。
+c-common	f5-common-denom	c-equivalent	f5-frac-equivalence-order	さんすうひとつずつ:fraction-add-subtract/3	二つの分母で区切れる共通の分け方を探そう。
+c-equivalent	f5-frac-equivalence-order	c-unit,b-inverse	f4-equivalent-frac	さんすうひとつずつ:fraction-add-subtract/1	帯の色を動かさず、区切りだけを同じ数ずつ増やそう。
+c-mixed-add	f5-frac-addsub-diffden	c-add	f3-frac-addsub,f5-common-denom	さんすうひとつずつ:fraction-add-subtract/6	整数の帯と端数を分け、端数が１本分になったら整数に移そう。
+c-mixed-sub	f5-frac-addsub-diffden	c-sub	f3-frac-addsub,f5-common-denom	さんすうひとつずつ:fraction-add-subtract/6	端数だけでは足りないときは、まるごとの帯を一本はずして小片にしよう。
+c-order	f5-frac-equivalence-order	c-unit,c-common	f4-equivalent-frac	さんすうひとつずつ:g5-compare-converted/1	同じ大きさの帯をそろえ、分け方を合わせてから色の先を比べよう。
+c-reduce	f5-reduce	c-equivalent,b-basic	f5-frac-equivalence-order	さんすうひとつずつ:fraction-add-subtract/2	全体の小片を同じ個数ずつまとめ、色が付いた組を数え直そう。
+c-sub	f5-frac-addsub-diffden	c-common,as-sub-basic	f3-frac-addsub,f5-common-denom	さんすうひとつずつ:fraction-add-subtract/5	同じ大きさの小片にそろえて、取る分だけを色の帯から外そう。
 s5-average	d5-average	b-basic		さんすうひとつずつ:average/1	一番多いところから少ないところへ動かし、全部を同じ個数にしよう。
 s5-base	r5-ratio-meaning	s5-part,s5-dec-div	r4-base-comparison,r4-simple-ratio	さんすうひとつずつ:percentage-ratio/6	比べる量が帯のどこに来るか置いてから、帯全体を求めよう。
-s5-dec-div	f5-dec-div	s4-dec-div	f5-dec-div-meaning,o4-div-column	未対応	—
-s5-dec-mul	f5-dec-mul	s4-dec-mul	f5-dec-mul-meaning,o3-mul-column	未対応	—
+s5-dec-div	f5-dec-div	s4-dec-div	f5-dec-div-meaning,o4-div-column	さんすうひとつずつ:decimal-division/1	わる数が整数になるまで、わられる数も同じ倍率に動かそう。
+s5-dec-mul	f5-dec-mul	s4-dec-mul	f5-dec-mul-meaning,o3-mul-column	さんすうひとつずつ:decimal-multiplication/1	二つの小数を何倍して整数にしたかを書き、積をその分だけ戻そう。
 s5-divisor	i5-divisor	b-remainder		未対応	—
 s5-gcd	i5-gcd	b-basic	i5-divisor	未対応	—
 s5-lcm	i5-lcm	s2-kuku	i5-multiple	未対応	—
@@ -18,7 +18,7 @@ s5-multiple	i5-multiple	s2-kuku		未対応	—
 s5-parity	i5-even-odd			未対応	—
 s5-part	r5-ratio-meaning	s5-percent,s4-dec-mul	r4-base-comparison,r4-simple-ratio	さんすうひとつずつ:percentage-ratio/5	もとの量を帯全体に置き、求める割合までの部分を取り出そう。
 s5-percent	r5-percent		r5-ratio-meaning	さんすうひとつずつ:percentage-ratio/4	％の数字を、全体を100としたときの個数として分数に置こう。
-s5-scale-tenth	n5-scale10	s3-dec-unit	n3-times10	未対応	—
+s5-scale-tenth	n5-scale10	s3-dec-unit	n3-times10	さんすうひとつずつ:decimal-structure/4	数字を位取り表の右どなりへ一つずつ移し、空いた位に０を置こう。
 s5-speed	r5-speed	s5-unit	r5-per-unit	さんすうひとつずつ:unit-speed/6	道のりと時間を横に並べ、時間を１にしたときの道のりを読もう。
 s5-tri-angle	g5-angle-sum-tri	s4-angle		未対応	—
 s5-triangle	me5-area-polygons	s4-area	me4-area-rect	未対応	—
@@ -32,13 +32,13 @@ tb-d5-stat-conclude	d5-stat-conclude			算数ステップ:個別見本	「調べ
 tb-d5-stat-cycle	d5-stat-cycle			算数ステップ:個別見本	何を知りたいかを決め、調べ方・記録・見せ方・答えの順にたどろう。
 tb-d5-stat-plan	d5-stat-plan			未対応	—
 tb-d5-stat-problem	d5-stat-problem			未対応	—
-tb-f5-dec-div-meaning	f5-dec-div-meaning		f4-dec-times	未対応	—
-tb-f5-dec-mul-meaning	f5-dec-mul-meaning		f4-dec-times	未対応	—
-tb-f5-div-as-frac	f5-div-as-frac		f3-frac-meaning,o3-div-meaning	未対応	—
-tb-f5-frac-meaning-integrate	f5-frac-meaning-integrate		f3-frac-meaning,f5-div-as-frac	未対応	—
-tb-f5-frac-number-rel	f5-frac-number-rel		f3-dec-meaning,f3-frac-meaning	未対応	—
-tb-f5-frac-order-diffden	f5-frac-order-diffden		f5-frac-equivalence-order	未対応	—
-tb-f5-frac-to-dec	f5-frac-to-dec		f5-div-as-frac	未対応	—
+tb-f5-dec-div-meaning	f5-dec-div-meaning		f4-dec-times	さんすうひとつずつ:decimal-division/6	一つ分の長さを短い目印にして、全体に何個入るかを見よう。
+tb-f5-dec-mul-meaning	f5-dec-mul-meaning		f4-dec-times	さんすうひとつずつ:decimal-times/3	まず１m分を基準の帯に置き、何m分の重さがほしいかその割合をぬろう。
+tb-f5-div-as-frac	f5-div-as-frac		f3-frac-meaning,o3-div-meaning	さんすうひとつずつ:number-representations/2	全部を先に分子へ、分ける人数を分母へ置こう。
+tb-f5-frac-meaning-integrate	f5-frac-meaning-integrate		f3-frac-meaning,f5-div-as-frac	さんすうひとつずつ:number-representations/8	１本分の単位と、誰にいくつ分配ったかを別に読もう。
+tb-f5-frac-number-rel	f5-frac-number-rel		f3-dec-meaning,f3-frac-meaning	さんすうひとつずつ:number-representations/3	まるごとの一つを、指定された分母と同じ枚数に取り替えよう。
+tb-f5-frac-order-diffden	f5-frac-order-diffden		f5-frac-equivalence-order	さんすうひとつずつ:fraction-add-subtract/8	二つの帯を同じ分母にして、どちらが何片長いかを確かめよう。
+tb-f5-frac-to-dec	f5-frac-to-dec		f5-div-as-frac	さんすうひとつずつ:number-representations/4	分数の「上÷下」を書き、10や100のまとまりに直せるか見よう。
 tb-g5-angle-sum-quad	g5-angle-sum-quad		g5-angle-sum-tri	未対応	—
 tb-g5-circumference-diameter	g5-circumference-diameter		g5-pi	未対応	—
 tb-g5-congruence	g5-congruence			未対応	—
@@ -47,12 +47,12 @@ tb-g5-polygons	g5-polygons		g2-tri-quad	未対応	—
 tb-g5-prism-cylinder	g5-prism-cylinder			未対応	—
 tb-g5-prism-net	g5-prism-net			未対応	—
 tb-g5-regular-polygon	g5-regular-polygon		g5-polygons	未対応	—
-tb-m-equivalence	m-equivalence			未対応	—
+tb-m-equivalence	m-equivalence			算数ステップ:個別見本	一つ分の単位を変える前後で、色が付いた長さが同じか見よう。
 tb-m-reference-unit	m-reference-unit			さんすうひとつずつ:decimal-times/1	基準に決めた帯を「１」と書き、その長さが比べる帯にいくつ入るか見よう。
 tb-me5-volume-capacity	me5-volume-capacity		me5-volume-unit	未対応	—
 tb-me5-volume-prop	me5-volume-prop			未対応	—
 tb-me5-volume-unit	me5-volume-unit			未対応	—
-tb-o5-dec-properties	o5-dec-properties			未対応	—
+tb-o5-dec-properties	o5-dec-properties			さんすうひとつずつ:decimal-multiplication/8	同じ幅の帯を横に分け、各部分に同じ一つ分の量をかけよう。
 tb-r5-percent-expression	r5-percent-expression		r5-ratio-meaning	さんすうひとつずつ:g5-wari/2	基準１を100%と書き、もとの小数にも同じ換算をしよう。
 tb-r5-proportional-assumption	r5-proportional-assumption			さんすうひとつずつ:simple-proportion/6	表で二倍のときにもう一方も二倍か、０のとき０かを確かめよう。
 tb-r5-simple-prop	r5-simple-prop		r4-table-expression	さんすうひとつずつ:simple-proportion/3	対応する２つの量を縦にそろえ、一方を何倍したかをもう一方にも使おう。

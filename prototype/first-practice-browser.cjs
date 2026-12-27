@@ -59,11 +59,13 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
    const pool=require('../docs/'+pack.topics[topic].pool.url);
    const firstId=state.pending.item_id;
    async function submit(item){
-    const answer=pool.rows.find(row=>row.prompt===item.prompt).answer;
-   if(await page.locator('#choice-answers').isVisible())await page.locator('#choice-answers button[data-value="'+answer+'"]').click();
+    const row=pool.rows.find(row=>row.prompt===item.prompt);
+    const answer=row.answer;
+    if(await page.locator('#choice-answers').isVisible())await page.locator('#choice-answers button[data-value="'+answer+'"]').click();
    else if(typeof answer==='object'){
-    await page.locator('#n').fill(String(answer.n));
-    await page.locator('#d').fill(String(answer.d));
+    const denominator=row.required_denominator||answer.d;
+    await page.locator('#n').fill(String(answer.n*denominator/answer.d));
+    await page.locator('#d').fill(String(denominator));
    }else await page.locator('#value').fill(String(answer));
    await page.locator('#check-answer').click();
    await page.locator('#result-screen').waitFor();

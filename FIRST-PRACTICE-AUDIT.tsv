@@ -15,15 +15,15 @@ b-ceiling	o3-div-rem	3	324	324	0	0	manual-review	implemented	余りの人にも�
 b-one	o3-div-basic	3	81	81	0	0	manual-review	implemented	1個ずつのまとまりは全体の個数と同じ数できる。	6179c1a88623759f469bccb1176808840f0064c559842c673a43bc59f5ef9dc2
 b-zero	o3-div-basic	3	9	9	0	0	action-words	implemented	配る物がないので各人は0個。0で割る問題とは区別する。	f4f754071258ab519e3d9124c9ca035c668c801fb2520a73368d6961f5db09c9
 c-unit	f3-unit-frac	3	66	66	0	0	manual-review	implemented	全体を固定し、等しい一つ分を分母、その個数を分子で表す。	98ec3096caa6df760574ed93186a6965cd2a052fd8dc114ea86006cd899c03b9
-c-equivalent	f5-frac-equivalence-order	5	198	198	0	0	manual-review	later	一つ分を細かくした倍率と同じ倍率で個数も増やす。	c1361071dfef31eddc06229eb3a5964e2b94ab2bd8f53a2d894501479d09bf19
-c-common	f5-common-denom	5	198	198	0	0	manual-review	later	共通分母は最小でなくてもよい。単位が小さくなる倍率だけ個数を増やす。	c1361071dfef31eddc06229eb3a5964e2b94ab2bd8f53a2d894501479d09bf19
-c-order	f5-frac-equivalence-order	5	2700	2700	0	0	action-words	later	全体を固定し共通単位にそろえた個数で比べる。	34f8fe1e88855329000523ea05b23664bc6686c3f4e108f3fabec7ac1361730d
+c-equivalent	f5-frac-equivalence-order	5	198	198	0	0	manual-review	implemented	一つ分を細かくした倍率と同じ倍率で個数も増やす。	c1361071dfef31eddc06229eb3a5964e2b94ab2bd8f53a2d894501479d09bf19
+c-common	f5-common-denom	5	198	198	0	0	manual-review	implemented	共通分母は最小でなくてもよい。単位が小さくなる倍率だけ個数を増やす。	c1361071dfef31eddc06229eb3a5964e2b94ab2bd8f53a2d894501479d09bf19
+c-order	f5-frac-equivalence-order	5	2700	2700	0	0	action-words	implemented	全体を固定し共通単位にそろえた個数で比べる。	34f8fe1e88855329000523ea05b23664bc6686c3f4e108f3fabec7ac1361730d
 c-same	f3-frac-addsub	3	205	205	0	0	action-words	implemented	同じ一つ分を何個集めたかを数える。分母は一つ分の大きさなので変わらない。	c877d2c4d7b9e0df5e3b350507e65c14c9f9e888ff5d31555a9878460a6fd682
-c-add	f5-frac-addsub-diffden	5	2338	2338	0	0	action-words	later	共通単位にそろえて個数を加える。答えが1を超えることもある。	b822276bcf37fc87d0dea67b99136a4c6dd28193c8c34db81ac27f5d7880bdcd
-c-sub	f5-frac-addsub-diffden	5	1208	1208	0	0	action-words	later	共通単位にそろえて個数を引く。元の量より大きくならないか確認する。	cb7a697a91a4d15bb5d71ef5252217fa58a251db8d641c19deb9553b3ca0de81
-c-reduce	f5-reduce	5	198	198	0	0	manual-review	later	分子分母を同じ共通因数で割る。段階的に約分してもよい。	41879dc2f3911ab3514a5fdef02168d2942615186087ade5b92020863f62f2f1
-c-mixed-add	f5-frac-addsub-diffden	5	510	510	0	0	manual-review	later	整数部分も同じ全体の量として保存し、仮分数または整数部分と分数部分で計算する。	780e69ba1c094751eb5d020e8e645a75487ef5b2960c83726973c23ed9cde0f5
-c-mixed-sub	f5-frac-addsub-diffden	5	240	240	0	0	manual-review	later	整数の1を共通分母の分数として分け、分数部分から引く。答えを元の量と比べる。	64f7b7ffa7c7efa1819fe1ac10f29300f8388f19a3b789fd3780d5ebd575d800
+c-add	f5-frac-addsub-diffden	5	2338	2338	0	0	action-words	implemented	共通単位にそろえて個数を加える。答えが1を超えることもある。	b822276bcf37fc87d0dea67b99136a4c6dd28193c8c34db81ac27f5d7880bdcd
+c-sub	f5-frac-addsub-diffden	5	1208	1208	0	0	action-words	implemented	共通単位にそろえて個数を引く。元の量より大きくならないか確認する。	cb7a697a91a4d15bb5d71ef5252217fa58a251db8d641c19deb9553b3ca0de81
+c-reduce	f5-reduce	5	198	198	0	0	manual-review	implemented	分子分母を同じ共通因数で割る。段階的に約分してもよい。	41879dc2f3911ab3514a5fdef02168d2942615186087ade5b92020863f62f2f1
+c-mixed-add	f5-frac-addsub-diffden	5	510	510	0	0	manual-review	implemented	整数部分も同じ全体の量として保存し、仮分数または整数部分と分数部分で計算する。	780e69ba1c094751eb5d020e8e645a75487ef5b2960c83726973c23ed9cde0f5
+c-mixed-sub	f5-frac-addsub-diffden	5	240	240	0	0	manual-review	implemented	整数の1を共通分母の分数として分け、分数部分から引く。答えを元の量と比べる。	64f7b7ffa7c7efa1819fe1ac10f29300f8388f19a3b789fd3780d5ebd575d800
 s1-tens	n1-tens-unit	1	90	90	0	0	manual-review	implemented	10のまとまりの個数を10倍し、ばらの個数と合わせる。	9722b71cc05f45c38b90679ea0f39cc209c5a548226bda8303208b83ad282bbd
 s1-order	n1-orderline	1	98	98	0	0	action-words	implemented	数直線で1だけ大きい数を確かめる。	2ad568df80ef29626c38e73edf0349c0f5fa5d7fe2560d9e4db36c4947397dd0
 s1-three-add	o1-three-num	1	343	343	0	0	manual-review	implemented	二つを合わせ、その結果に残りの数を足す。	d28cf5a2046c70faf0d598fc28a6a15a9683e4fb666c2020ff5dbf7893ef5c67
@@ -48,8 +48,8 @@ s4-area	me4-area-rect	4	400	400	0	0	manual-review	implemented	1cm²の正方形�
 s4-angle	me4-angle-measure	4	161	161	0	0	action-words	implemented	直線の角は180°。全体から分かっている角を引く。	5e4df9c29b0f5409bee2e2a4c0d5e0e410c0dc5a600a0ee4b70b9c0ae33c000f
 s4-dec-mul	f4-dec-mul-int	4	472	472	0	0	manual-review	implemented	0.1の個数を整数倍し、最後に元の単位へ戻す。	f14ec04bc28ef25c67b60ea5a82466766237a564bd1bfcf6cfebf97fff0a950c
 s4-dec-div	f4-dec-div-int	4	472	472	0	0	manual-review	implemented	0.1の個数を割り、元の単位へ戻す。割り切れないときは分数で正確に表せる。	52045bb0ef4b406270015feae916697b6e6ef6a0a1f763efb39905e01b482a03
-s5-dec-mul	f5-dec-mul	5	1911	1911	0	0	manual-review	later	両方を10倍して整数の積を求めたら、積は100倍になっているので100で割る。	d42ab38e39e4bcc45a652656a4dd19c8aedddb544852fdfb1d375dadcdbe3a82
-s5-dec-div	f5-dec-div	5	1421	1421	0	0	manual-review	later	割られる数と割る数を同じ10倍にしても商は変わらない。	f7cfe28dc668059db8b35aa89d5a8f60d1ddb2931800f6fcc0d071d2940b550a
+s5-dec-mul	f5-dec-mul	5	1911	1911	0	0	manual-review	implemented	両方を10倍して整数の積を求めたら、積は100倍になっているので100で割る。	d42ab38e39e4bcc45a652656a4dd19c8aedddb544852fdfb1d375dadcdbe3a82
+s5-dec-div	f5-dec-div	5	1421	1421	0	0	manual-review	implemented	割られる数と割る数を同じ10倍にしても商は変わらない。	f7cfe28dc668059db8b35aa89d5a8f60d1ddb2931800f6fcc0d071d2940b550a
 s5-gcd	i5-gcd	5	1521	1521	0	0	manual-review	later	両方を割り切る正の整数を調べ、その中で最も大きいものを選ぶ。	245529abdd14021c3939aa5472ec5b8e8313701939efd2acac12f0948d04aa1b
 s5-lcm	i5-lcm	5	225	225	0	0	action-words	later	それぞれの正の倍数を並べ、最初に共通する数を選ぶ。	f061e68a6738507878c507071e31e8a33cceb54df2fff734b22bcc1f10304ce5
 s5-percent	r5-percent	5	99	99	0	0	manual-review	implemented	百分率は100を基準にした割合。%の前の数を100で割る。	055cec2690cb47620442fa8f24967ac862c9a0065c1f2f3c8ba3bbcd2183e198
@@ -73,7 +73,7 @@ s6-letter	x6-letter-expression	6	5670	5670	0	0	action-words	later	文字に指�
 s1-compare	n1-compare	1	441	441	0	0	manual-review	implemented	桁数を比べ、同じなら大きい位から順に比べる。等しい場合も確認する。	17a1af1e62a1da1a9c9a0feb2270c2044b97e87fa5c5acb479c62816dcf9d28f
 s2-four-digit	n2-four-digit	2	90	90	0	0	action-words	next-g2	千・百・十・一の量を合わせる。空の位にも0を書く。	c96934fb832d375c36001833f9953664e19219cb5e7630987657b82f9f991b7b
 s3-times10	n3-times10	3	99	99	0	0	manual-review	implemented	数字の表す量が10倍になり、それぞれ一つ上の位になる。	60121b0c02e23f19049024f60558cf8bedb1949ee7144bd353317561962e1409
-s5-scale-tenth	n5-scale10	5	99	99	0	0	manual-review	later	各数字が表す量が10分の1になり、一つ下の位になる。	055cec2690cb47620442fa8f24967ac862c9a0065c1f2f3c8ba3bbcd2183e198
+s5-scale-tenth	n5-scale10	5	99	99	0	0	manual-review	implemented	各数字が表す量が10分の1になり、一つ下の位になる。	055cec2690cb47620442fa8f24967ac862c9a0065c1f2f3c8ba3bbcd2183e198
 s2-capacity-dl	me2-capacity-units	2	100	100	100	0	manual-review	next-g2	1L＝10dL。LをdLへ換算して残りのdLを合わせる。	c6d36cd745541cef0bab49db28d32e74e6cf9f98b479674378c98bb6b994a554
 s2-capacity-ml	me2-capacity-units	2	100	100	100	0	manual-review	next-g2	1L＝1000mL、1dL＝100mL。問われた単位を確かめる。	79a307a497ccc59dd181adaa3901a34719596e6e1f6033801d4caa036b27dd1b
 s2-capacity-add	me2-capacity	2	1600	1600	1600	0	action-words	next-g2	dLへそろえて計算する。10dLと1Lの交換で全体の量は変わらない。	c74dd2ee3f1172855a6199c6fde2476333d728c8ad1a7e8f8827791f8dad6592
@@ -99,7 +99,7 @@ tb-m-unitize	m-unitize	2	40	40	40	40	manual-review	implemented	1束という新�
 tb-m-iteration	m-iteration	2	40	40	40	40	manual-review	implemented	同じ一つ分を反復し、一つ分×繰り返す回数で表す。	5ca1cab83b9d83121b789e7fb1d0f577ce9b2319de130bab6ae2fc60177dad37
 tb-m-partwhole	m-partwhole	1	40	40	40	40	manual-review	implemented	全体を二つの部分に分ける。全体−左の部分＝右の部分。	9859efe8f6b0903663de1c8e8aa53b72c935680e500322d01419d577a126a9bd
 tb-m-equalgroups	m-equalgroups	2	40	40	40	40	manual-review	implemented	袋ごとの個数が同じか確かめ、一つ分といくつ分を分ける。	5ca1cab83b9d83121b789e7fb1d0f577ce9b2319de130bab6ae2fc60177dad37
-tb-m-equivalence	m-equivalence	5	10	10	10	10	manual-review	later	各区画を2等分すると区画の個数も2倍になり、量は保存される。	b1c34065aaca3ea786b599a9f7a96b5098b62a51b7e262324702ecfe4a337b50
+tb-m-equivalence	m-equivalence	5	10	10	10	10	manual-review	implemented	各区画を2等分すると区画の個数も2倍になり、量は保存される。	b1c34065aaca3ea786b599a9f7a96b5098b62a51b7e262324702ecfe4a337b50
 tb-m-relative	m-relative	3	40	40	40	40	manual-review	implemented	どの量を1としたかを固定し、比べる量を基準量で割る。	3d2cec656557ce220fe2413f46fbea01f405776c333bf235140720ec0c642f1b
 tb-m-covariation	m-covariation	4	40	40	40	40	manual-review	implemented	対応する二つの量を表にし、1本増えるときの代金の増え方を調べる。	5ca1cab83b9d83121b789e7fb1d0f577ce9b2319de130bab6ae2fc60177dad37
 tb-m-represent	m-represent	3	40	40	40	40	action-words	implemented	一つ分を囲み、同じまとまりの数を式と対応させる。	5ca1cab83b9d83121b789e7fb1d0f577ce9b2319de130bab6ae2fc60177dad37
@@ -138,7 +138,7 @@ tb-o3-estimate	o3-estimate	3	40	40	40	40	manual-review	implemented	概数の積�
 tb-o3-check-strategy	o3-check-strategy	3	40	40	40	40	manual-review	implemented	商×割る数で割られる数へ戻るかを見る。	5ca1cab83b9d83121b789e7fb1d0f577ce9b2319de130bab6ae2fc60177dad37
 tb-o4-div-properties	o4-div-properties	4	40	40	40	40	manual-review	implemented	割られる数と割る数を同じ倍率にすると、いくつ分は保存される。	3e26254a8be48b61ec2787e8f419a32b680ee5e02020e9c6b5cf45324b9b02a6
 tb-o4-four-properties	o4-four-properties	4	200	200	200	200	manual-review	implemented	共通する一つ分をくくり、いくつ分を合わせる。	8ef20d9158dad1130eab133b7d1e89ca36ef0cbc2bee354b1441d35d867bf71c
-tb-o5-dec-properties	o5-dec-properties	5	475	475	475	475	manual-review	later	一つ分が小数でも、いくつ分を分けて積を合わせられる。	dd046027f553825bd10634466f05789bd57bfde0253528d2522bdc2a9a060354
+tb-o5-dec-properties	o5-dec-properties	5	475	475	475	475	manual-review	implemented	一つ分が小数でも、いくつ分を分けて積を合わせられる。	dd046027f553825bd10634466f05789bd57bfde0253528d2522bdc2a9a060354
 tb-o6-frac-properties	o6-frac-properties	6	40	40	40	40	manual-review	later	分数を一つ分として、2個分と3個分を合わせる。	bf3d3b12c869fa28a5a5717916c412d8e1bc32cbeeed24a93d31bde4373474d7
 tb-o3-soroban	o3-soroban	3	5	5	5	5	manual-review	implemented	梁に付いた珠だけを読む。上の珠は5、下の珠は1ずつ。	77cebc7701456bb757eb4a5e00ca8f93ce910f98f982e8525d326895496d217b
 tb-o4-soroban	o4-soroban	4	5	5	5	5	manual-review	implemented	定位点の右隣は十分の一の位。各珠の値も0.1単位で読む。	8293d0a59bf8299333bea44e247191396a64ac0cdd1f8e9015ddcb5468ff7fb0
@@ -150,21 +150,21 @@ tb-f4-dec-times	f4-dec-times	4	29	29	29	29	manual-review	implemented	各位の�
 tb-f4-dec-addsub	f4-dec-addsub	4	40	40	40	40	action-words	implemented	0.01の個数を合わせる。小数点と位をそろえる。	554af70a1e8794019827567dbd4263488c1bf8004a4e3fcd7b04971f5c6dc3e3
 tb-f4-equivalent-frac	f4-equivalent-frac	4	10	10	10	10	manual-review	implemented	分母と分子を同じ数倍する。量を増やす操作とは違う。	b1c34065aaca3ea786b599a9f7a96b5098b62a51b7e262324702ecfe4a337b50
 tb-f4-frac-mixed	f4-frac-mixed	4	40	40	40	40	manual-review	implemented	1の中に1/bがb個あるので、整数部分をb倍して端数を足す。	f58096bbb7bd56fc7de6794acbb7074408bc6a330dcbba14be0feb1ae69ac0b7
-tb-f5-dec-mul-meaning	f5-dec-mul-meaning	5	40	40	40	40	manual-review	later	長さ1mの重さを基準にし、0.1mを単位に部分の量を考える。	1280548c7b4f68b470186aa54fe5420ab844761ac2c3b5dc6ee1acaa01fbfa5b
-tb-f5-dec-div-meaning	f5-dec-div-meaning	5	40	40	40	40	action-words	later	全体の中に一つ分がいくつ入るかを求める。単位をそろえる。	d16a15090b3a4d05c3855e10d92534695e3612ec8dbf858ad19ccb3500f7c31e
-tb-f5-frac-number-rel	f5-frac-number-rel	5	40	40	40	40	manual-review	later	整数1には1/bがb個。整数aにはa×b個。	5ca1cab83b9d83121b789e7fb1d0f577ce9b2319de130bab6ae2fc60177dad37
+tb-f5-dec-mul-meaning	f5-dec-mul-meaning	5	40	40	40	40	manual-review	implemented	長さ1mの重さを基準にし、0.1mを単位に部分の量を考える。	1280548c7b4f68b470186aa54fe5420ab844761ac2c3b5dc6ee1acaa01fbfa5b
+tb-f5-dec-div-meaning	f5-dec-div-meaning	5	40	40	40	40	action-words	implemented	全体の中に一つ分がいくつ入るかを求める。単位をそろえる。	d16a15090b3a4d05c3855e10d92534695e3612ec8dbf858ad19ccb3500f7c31e
+tb-f5-frac-number-rel	f5-frac-number-rel	5	40	40	40	40	manual-review	implemented	整数1には1/bがb個。整数aにはa×b個。	5ca1cab83b9d83121b789e7fb1d0f577ce9b2319de130bab6ae2fc60177dad37
 tb-f6-frac-mul-meaning	f6-frac-mul-meaning	6	40	40	40	40	manual-review	later	1mの量をb等分して1/b倍の量を作る。	26540a8feb434868409b6031cc6811e2844283d020230759d4664a60c3cb63e3
 tb-f6-frac-div-meaning	f6-frac-div-meaning	6	40	40	40	40	manual-review	later	1Lに1/b Lがb杯入り、a Lならa×b杯分。	5ca1cab83b9d83121b789e7fb1d0f577ce9b2319de130bab6ae2fc60177dad37
 tb-f6-frac-dec-mix	f6-frac-dec-mix	6	40	40	40	40	manual-review	later	0.5を1/2に直し、共通単位で足す。	e35ba11aa3600f83e9b17d0c7855d01b25c8e54476d911f1a3ade85111b70c45
 tb-f3-frac-comparable	f3-frac-comparable	3	10	10	10	10	manual-review	implemented	同じ全体と分母を確認し、単位分数が一つ多い方が大きい。	f326c408b81b82aa3e2c7c3ac49c1b6d62b8cdfa017f8764075f35ff7e62489f
 tb-f4-fraction-types	f4-fraction-types	4	4	4	4	4	manual-review	implemented	分子と分母を比べ、1未満か1以上かを見る。	baf31388ae1254673b8462daf14e2519b98c0b19f4eeac4316611e5bb6e51de1
-tb-f5-div-as-frac	f5-div-as-frac	5	40	40	40	40	manual-review	later	aをb等分した一つ分はa/b。整数で割り切れなくても表せる。	26540a8feb434868409b6031cc6811e2844283d020230759d4664a60c3cb63e3
-tb-f5-frac-to-dec	f5-frac-to-dec	5	9	9	9	9	manual-review	later	分子÷分母で小数に直す。1/5＝0.2を単位にしてもよい。	d8a99f017d62c8dd8f2e9fd2fa774fdce7dd7a8f6fa486332c1676baf98c7c56
-tb-f5-frac-order-diffden	f5-frac-order-diffden	5	40	40	40	40	action-words	later	同じ全体で分母をそろえる。a/b＝2a/(2b)。	62ddabb6343ff1d297a52a68110d964d33498fae015437447537956019344b34
+tb-f5-div-as-frac	f5-div-as-frac	5	40	40	40	40	manual-review	implemented	aをb等分した一つ分はa/b。整数で割り切れなくても表せる。	26540a8feb434868409b6031cc6811e2844283d020230759d4664a60c3cb63e3
+tb-f5-frac-to-dec	f5-frac-to-dec	5	9	9	9	9	manual-review	implemented	分子÷分母で小数に直す。1/5＝0.2を単位にしてもよい。	d8a99f017d62c8dd8f2e9fd2fa774fdce7dd7a8f6fa486332c1676baf98c7c56
+tb-f5-frac-order-diffden	f5-frac-order-diffden	5	40	40	40	40	action-words	implemented	同じ全体で分母をそろえる。a/b＝2a/(2b)。	62ddabb6343ff1d297a52a68110d964d33498fae015437447537956019344b34
 tb-f6-frac-mul-int	f6-frac-mul-int	6	40	40	40	40	manual-review	later	単位分数の個数を増やす。分母は単位の大きさなので変えない。	26540a8feb434868409b6031cc6811e2844283d020230759d4664a60c3cb63e3
 tb-f6-frac-div-int	f6-frac-div-int	6	40	40	40	40	manual-review	later	単位分数をさらに等分すると分母が掛け算になる。	bb4a3a96a30b64797981b8edcbf89d8773a60fa91b188d250987450435995369
 tb-f3-dec-frac-tenth	f3-dec-frac-tenth	3	19	19	19	19	manual-review	implemented	1/10と0.1は同じ大きさ。単位の個数を読む。	47a9dc14f1f39984c594ffe40f52887aa3451b132318581cb4e24557f3f4c4ff
-tb-f5-frac-meaning-integrate	f5-frac-meaning-integrate	5	40	40	40	40	manual-review	later	等分の商をa/bで表す。全体量a Lと基準1Lを区別する。	26540a8feb434868409b6031cc6811e2844283d020230759d4664a60c3cb63e3
+tb-f5-frac-meaning-integrate	f5-frac-meaning-integrate	5	40	40	40	40	manual-review	implemented	等分の商をa/bで表す。全体量a Lと基準1Lを区別する。	26540a8feb434868409b6031cc6811e2844283d020230759d4664a60c3cb63e3
 tb-me1-direct-compare	me1-direct-compare	1	40	40	40	40	action-words	implemented	棒の端を同じ位置に置き、反対の端を比べる。	14ae250ed718efcbcedcda567cdf54d98d6ddc1381fda5e5fcdc383c93b27889
 tb-me1-indirect-compare	me1-indirect-compare	1	30	30	30	30	action-words	implemented	同じひもに長さを写し、端をそろえて比較する。	998b01aebcf936c4d3087aaf118f0d84dddeefb3765cb25c1f33ef07eb1e3061
 tb-me1-arbitrary-unit	me1-arbitrary-unit	1	40	40	40	40	action-words	implemented	単位の大きさをそろえ、すき間や重なりを作らず置く。	9a1d66fb9bdf3ad86c4b44178e7199c4c169991cb19e931ffc0f1be9717aaf03
