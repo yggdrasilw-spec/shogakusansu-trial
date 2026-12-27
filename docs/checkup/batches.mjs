@@ -14,6 +14,13 @@ export const upperBatchFiles=Object.freeze([
 ]);
 
 const establishedStages=new Map([
+  ['REPEAT',{target:'me1-arbitrary-unit',topic:'tb-me1-arbitrary-unit',stage:'measure-tiles/1'}],
+  ['AREAG',{target:'me1-area-compare',topic:'tb-me1-area-compare',stage:'cover-colour/1'}],
+  ['UNITPACK',{target:'m-unitize',topic:'tb-m-unitize',stage:'make-units/1'}],
+  ['POSROW',{target:'g1-position',topic:'tb-g1-position',stage:'ordinal/1'}],
+  ['SHAREEQ',{target:'n1-equal-share',topic:'tb-n1-equal-share',stage:'division/1'}],
+  ['G3B3KILO',{target:'me3-metric-prefix',topic:'tb-me3-metric-prefix',stage:'weight/6'}],
+  ['G3B3CHECK',{target:'o3-check-strategy',topic:'tb-o3-check-strategy',stage:'division-remainder/4'}],
   ['A',{target:'me4-area-rect',topic:'s4-area',stage:'area-measure/3'}],
   ['B',{target:'o2-addsub-column',topic:'s2-sub-column',stage:'strategy/6'}],
   ['R',{target:'r5-percent',topic:'s5-percent',stage:'percentage-ratio/3'}],
