@@ -1,5 +1,5 @@
 import {create,current,nextCheck,observation,transition,version,inGradeScope} from './engine.mjs';
-import {grade3BatchFiles,upperBatchFiles,withPublishedBank,registeredGrade3Step} from './batches.mjs';
+import {grade3BatchFiles,upperBatchFiles,withPublishedBank,resolvedPracticeStep} from './batches.mjs';
 const main=document.querySelector('#checkup'), storageNote=document.querySelector('#storage-note');
 const key='sansu-step:checkup:1', draftKey=key+':draft';
 let bank, pack, saved=true, busy=false, showGrade=false, s, draft={item:null,format:null,values:{},guess:false};
@@ -135,7 +135,7 @@ function scope(){
   });
   menu.append(...[...groups].sort(([a],[b])=>a-b).map(([,group])=>group));
   foundation.append(menuLabel,actionRow(menu,button('この内容を始める',()=>dispatch('start',{code:menu.value}))));
-  const help=el('details');help.append(el('summary','使い方と記録について'),el('p','答えを入力して記録します。迷った問題は保留にでき、人や道具の助けを借りた答えも分けて記録できます。休むと続きから再開できます。'),el('p','結果には今回の回答だけを表示します。練習の後、別の問題で確かめられます。'));
+  const help=el('details');help.append(el('summary','使い方と記録について'),el('p','答えを入力して記録します。迷った問題は保留にでき、人や道具の助けを借りた答えも分けて記録できます。休むと続きから再開できます。'),el('p','確認のまとめでは、その内容についてこのブラウザーに残っている回答も見られます。練習の後、別の問題で確かめられます。'));
   const across=el('details',undefined,'scope-across');
   const acrossFamilies=bank.families.filter(f=>f.grade===null);
   across.append(el('summary','学年を選ばず、数と式を確かめる'),
@@ -242,11 +242,19 @@ const heldLabels={guess:'見当で答えた',reading:'読み方の確認',input:
 function summary(){
   const body=el('div'), rows=el('div',undefined,'observations');
   const table=bank.families.map(f=>({f,o:observation(bank,s,f.code,Date.now())})).filter(x=>s.scope.includes(x.f.code)||x.f.items.some(q=>s.seen.includes(q.id)));
+  const hasResponse=o=>o.attempts||o.supportAttempts||o.held.length;
   const ranked=table.sort((a,b)=>b.o.disagreement-a.o.disagreement||Number(a.o.status==='independent')-Number(b.o.status==='independent'));
   body.append(el('p','この試作の回答を表示します。正答や答えの違いだけでは、理解の範囲や理由までは分かりません。'));
-  const covered=ranked.filter(({o})=>o.attempts||o.supportAttempts||o.held.length).length;
-  if(ranked.length)body.append(el('p',ranked.length+'項目中、記録あり '+covered+'項目','note'));
-  if(s.queue.length)body.append(button('残りの総チェックを続ける',()=>dispatch('survey'),true));
+  const covered=ranked.filter(({o})=>hasResponse(o)).length;
+  const untouched=ranked.filter(({o})=>o.status==='unseen'&&!hasResponse(o)).length;
+  if(ranked.length)body.append(el('p','表示対象 '+ranked.length+'項目・回答や保留あり '+covered+'項目','note'));
+  const navigation=actionRow();
+  if(s.queue.length)navigation.append(button('残りの総チェックを続ける',()=>dispatch('survey'),true));
+  navigation.append(button('範囲・内容を選び直す',()=>dispatch('scope')));
+  body.append(navigation);
+  const unopened=el('details',undefined,'unstarted');
+  const unopenedRows=el('div',undefined,'observations');
+  if(untouched)unopened.append(el('summary','未確認の項目（'+untouched+'件）'),unopenedRows);
   if(!ranked.length)body.append(el('p','まだ回答がありません。'));
   for(const {f,o} of ranked){
     const item=el('article',undefined,'observation');item.dataset.family=f.code;
@@ -263,28 +271,27 @@ function summary(){
     if(nextCheck(f,s))next.append(button('別の問題を試す',()=>dispatch('independent',{code:f.code})));
     else if(!o.pendingDate)item.append(el('p','この試作で今出せる新問はここまでです。練習は続けられます。','note'));
     if(o.canDelay)next.append(button('後日復習を始める',()=>dispatch('delayed',{code:f.code})));
-    item.append(next);rows.append(item);
+    item.append(next);
+    (o.status==='unseen'&&!hasResponse(o)?unopenedRows:rows).append(item);
   }
-  body.append(rows,actionRow(button('範囲・内容を選び直す',()=>dispatch('scope'))));
+  body.append(rows);
+  if(untouched)body.append(unopened);
   frame('ここまでの確認と次の練習',body);
 }
-const preferred={T:'early-tens/1',B:'borrow/1',L:'measure-length/7',A:'area/1',F:'frac-addsub/1'};
 function practice(){
   const f=family(s.focus),body=el('div');
   if(!f){summary();return;}
   body.append(el('p',f.practice,'prompt'));
   const registry=typeof SansuDbLinks!=='undefined' ? SansuDbLinks : null;
   const related=Object.values(pack.topics).find(t=>t.owner===f.related)?.id;
-  const candidates=registry?.steps.filter(([, ,...topics])=>topics.includes(f.topic)||!f.models&&topics.includes(related))||[];
-  const step=f.code.startsWith('G3')||f.stagePolicy==='verified' ? registeredGrade3Step(f,registry)
-    : candidates.find(([id])=>id===(f.stage||preferred[f.code]))||candidates[0];
+  const step=resolvedPracticeStep(f,registry);
   const local=topic=>'../?topic='+encodeURIComponent(topic);
-  const href=step ? registry.appUrl(step[0],f.models?f.topic:step[2]) : local(f.topic);
+  const href=step ? registry.appUrl(step[0],f.topic) : local(f.topic);
   const out=link(f.grade===null
     ? '関連する練習：'+pack.topics[f.topic].label+'（別タブ）'
     : step?'さんすうひとつずつで練習（別タブ）':'算数ステップで練習（別タブ）',href);
   const links=[out];
-  if(f.models&&related&&related!==f.topic){
+  if(related&&related!==f.topic){
     links.push(link('関連する練習：'+pack.topics[related].label+'（別タブ）',local(related)));
   }
   // Open in the click gesture. Logging never copies the other app's results.

@@ -2,7 +2,7 @@
   "status": "pass",
   "topics": 281,
   "rows": 82154,
-  "artifact_sha256": "f1846c3f6410ab7eb064a0ebcc434e189491de7a941dff1c91de1b7bb3eab309",
+  "artifact_sha256": "9699befb16f5ec07b58432184ceb3a1bc3c2b60d1b26891f43158b8e0020d38f",
   "method": "standalone integer/Fraction oracle; full set comparison; file hashes; authored explanations present",
   "teacher_review": "not_performed",
   "numeric_topics": {

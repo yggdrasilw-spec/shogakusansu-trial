@@ -656,6 +656,8 @@ const SansuDbLinks = (() => {
     ["multiples/7","差が 同じでも 倍が ちがう ことを くらべる","tb-r4-difference-or-ratio","tb-r4-base-comparison"],
     ["multiples/8","二つの 倍の 関係を つないで 考える","tb-r4-simple-ratio","tb-r4-find-related-quantity"],
     ["multiples/9","別の 場面で 倍の 関係を 自分で しらべる","tb-r4-base-comparison","tb-r4-simple-ratio","tb-r4-find-related-quantity"],
+    ["multiples/10","帯を 10こに 分けて 小数の 倍を 表す","tb-r4-base-comparison","tb-r4-simple-ratio"],
+    ["multiples/11","別の 長さを くらべて 小数の 倍を 求める","tb-r4-base-comparison","tb-r4-simple-ratio"],
     ["calculation-rules/1","かっこの 中を 先に 計算する","s4-order"],
     ["calculation-rules/2","たし算・ひき算より かけ算・わり算を 先に","s4-order"],
     ["calculation-rules/3","たす・ひくが ならぶ 式を 左から 進める","s4-order"],
