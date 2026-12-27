@@ -56,7 +56,11 @@ export function diagramFor(q){
       rows.push(['',[b]]);
       lines.forEach((line,i)=>{if(/^0\s*→/.test(line))take(line,i);});
     }
-    data={type,rows};
+    if(family==='G3B3BARREAD'){
+      const index=lines.findIndex(line=>line.includes('■一つが'));
+      if(index>=0)lines[index]=lines[index].replace('■一つが','1目盛りが');
+      data={type,rows,unitPerTick:a};
+    }else data={type,rows};
   }else if(type==='scale'||type==='ruler'){
     const i=lines.findIndex(line=>/^[│▲AB](?:\s+[│▲AB])+$/.test(line.trim()));
     if(i<0)return null;

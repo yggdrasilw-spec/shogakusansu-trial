@@ -40,6 +40,17 @@ function lineGraph(d){
   return svg;
 }
 function bars(d){
+  if(d.unitPerTick){
+    const value=d.rows[0][1][0], marks=Math.max(8,value+1);
+    const {svg,line,rect,text}=canvas(86,'棒グラフ。1目盛りは '+d.unitPerTick+'こ。棒は0から、'+value+'つ目の目盛りまで。');
+    const x=i=>30+240*i/marks;
+    rect(x(0),12,x(value)-x(0),24,accent);
+    line(x(0),43,x(marks),43);
+    for(let i=0;i<=marks;i++)line(x(i),39,x(i),50);
+    text(x(0),67,'0');
+    text(78,70,'1目盛り '+d.unitPerTick+'こ','start');
+    return svg;
+  }
   const max=Math.max(1,...d.rows.flatMap(([,values])=>values));
   const desc=d.rows.map(([n,values])=>(n?'選択肢'+n+'、':'')+values.map((v,i)=>(values.length===1?'棒':['A','B'][i])+'、'+(v?Array(v).fill('区画').join('、'):'棒なし')).join('、')).join('。');
   const {svg,line,rect,text}=canvas(22+d.rows.length*77,'棒グラフ。'+desc);
@@ -120,6 +131,7 @@ function composition(d){
     d.parts.forEach((p,i)=>{
       const y=24+i*54;
       text(18,y-4,p.label+(d.parts.length>1?'（全体 '+p.total+'人）':''),'start');
+      if(d.parts.length>1)text(x(1),y-4,'100%','end');
       rect(x(0),y,264,22);rect(x(0),y,264*p.ratio,22,accent);
     });
     if(d.parts.length>1){rect(72,108,15,12,accent);text(93,120,'徒歩','start');rect(153,108,15,12,pale);text(174,120,'その他','start');}

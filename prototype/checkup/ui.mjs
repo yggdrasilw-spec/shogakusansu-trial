@@ -299,13 +299,15 @@ function evidenceDetails(parent,concept,progress){
   details.append(el('p','解き方を確認した問題は全バンクで '+progress.reviewedItems+'問です。その他の問題は、その問題の主な内容だけを観察します。','note'));
   parent.append(details);
 }
+const directEvidenceStates=['direct-correct','independent','delayed'];
 const progressGroups={
-  direct:{label:'直接確認',states:['direct-correct','independent','delayed']},
+  direct:{label:'直接確認',states:directEvidenceStates},
   related:{label:'関連から推定',states:['indirect-consistent']},
   review:{label:'要確認',states:['check-again','mixed']},
   unconfirmed:{label:'未確認',states:['unconfirmed']},
   held:{label:'保留',states:['held']},
   supported:{label:'支援あり',states:['supported']},
+  partial:{label:'目盛りの計算のみ確認',states:['partial-scale']},
 };
 const latestLabels={
   correct:'自分で正答したことを記録しました。',
@@ -319,7 +321,8 @@ function liveProgress(progress,activeTarget,nextReason,feedback=false){
   const panel=el('section',undefined,'live-progress');
   panel.setAttribute('aria-label','ここまでの確認状況');
   const buckets=Object.values(progressGroups).map(group=>({
-    ...group,concepts:progress.concepts.filter(concept=>group.states.includes(concept.state)),
+    ...group,concepts:progress.concepts.filter(concept=>group.states.includes(
+      concept.code==='G3B3BARMAKE'&&directEvidenceStates.includes(concept.state)?'partial-scale':concept.state)),
   }));
   const latest=s.scanCount?s.answers.findLast(row=>row.phase==='diagnostic'):null;
   const status=el('p',latest?'前の問題：'+latestLabels[latest.result]:'回答すると、ここに確認状況が出ます。','note latest-observation');
@@ -409,7 +412,11 @@ function summary(){
   const covered=ranked.filter(({o})=>hasResponse(o)).length;
   const untouched=ranked.filter(unconfirmed).length;
   if(s.scope.length&&s.scanCount)body.append(liveProgress(progress??surveyProgress(bank,s)));
-  if(progress)body.append(el('p','選んだ範囲 '+progress.scopeCount+'件。直接確かめた内容 '+progress.direct+'件。直接の確認がまだ '+progress.withoutDirect+'件。','note survey-overview'));
+  if(progress){
+    const scale=concepts.get('G3B3BARMAKE');
+    const partial=Number(Boolean(scale&&(scale.directCorrect||scale.directWrong)));
+    body.append(el('p','選んだ範囲 '+progress.scopeCount+'件。直接確かめた内容 '+(progress.direct-partial)+'件。直接の確認がまだ '+(progress.withoutDirect+partial)+'件。','note survey-overview'));
+  }
   if(ranked.length)body.append(el('p','表示対象 '+ranked.length+'項目・回答や保留あり '+covered+'項目','note'));
   const suggestion=progress?.suggestedPractice;
   const navigation=actionRow();
@@ -429,7 +436,10 @@ function summary(){
     const item=el('article',undefined,'observation');item.dataset.family=f.code;
     const concept=concepts.get(f.code);
     const status=concept?.state;
-    item.append(el('h2',title(f)),el('p',evidenceLabels[status]||statusLabels[o.status],'tag '+(status||o.status)));
+    const partial=f.code==='G3B3BARMAKE'&&(directEvidenceStates.includes(status)||(!status&&o.correct>0));
+    item.append(el('h2',title(f)),el('p',partial?'目盛りの計算のみ確認':evidenceLabels[status]||statusLabels[o.status],
+      'tag '+(partial?'partial-scale':status||o.status)));
+    if(f.code==='G3B3BARMAKE'&&hasResponse(o))item.append(el('p','この問題は、棒の高さに必要な目盛りを数で答えます。棒をかく操作は練習で確かめられます。','note'));
     if(status==='indirect-consistent')item.append(el('p','関連する複数の問題に手がかりがあります。この内容は直接確かめていません。','note'));
     if(status==='check-again'||status==='mixed')item.append(el('p','別の問題で、もう一度確かめられます。','note'));
     if(concept&&(concept.evidence.length||concept.hypotheses.length))evidenceDetails(item,concept,progress);
@@ -486,6 +496,7 @@ function answerFeedback(){
   const answered=family(row.code)?.items.find(q=>q.id===row.item);
   const target=bank.families.find(f=>f.target===answered?.target);
   if(target)body.append(el('p','今の問題：'+title(target),'note'));
+  if(row.code==='G3B3BARMAKE')body.append(el('p','確かめたのは、棒の高さに必要な目盛りの計算です。','note'));
   if(row.result!=='wrong')body.append(el('p',latestLabels[row.result],'note'));
   const progress=surveyProgress(bank,s);
   const next=s.step==='summary'?'ここまでの確認を見られます。':nextReasonText(progress.nextReason,current(bank,s));

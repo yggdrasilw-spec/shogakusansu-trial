@@ -75,8 +75,53 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||"playwright");
         await act(p.getByRole("button",{name:"つぎへ",exact:true}));
         await p.locator(".prompt").waitFor();
         await p.locator(".latest-observation").filter({hasText:"正答とちがいました"}).waitFor();
+        const startTopic=async code=>{
+          await p.evaluate(()=>localStorage.clear());
+          await p.goto("http://127.0.0.1:"+server.address().port+"/trial-preview/checkup/");
+          await act(p.locator(".scope-foundations summary"));
+          await p.locator("#foundation-topic").selectOption(code);
+          await act(p.getByRole("button",{name:"この内容を始める",exact:true}));
+        };
+        const answer=()=>act(p.getByRole("button",{name:"回答を記録",exact:true}));
+        const result=()=>act(p.getByRole("button",{name:"結果を見る",exact:true}));
+
+        await startTopic("G3B3BARREAD");
+        const bar=p.getByRole("img",{name:/棒グラフ.*1目盛りは 2こ/});
+        await bar.waitFor();
+        assert.equal(await bar.locator("rect").count(),1);
+        assert.equal(await bar.locator("line").count(),10);
+        assert.match(await bar.getAttribute("aria-label"),/6つ目の目盛り/);
+        assert.doesNotMatch(await p.locator(".prompt").textContent(),/■/);
+        await p.locator("#value").fill("12");
+        await answer();
+        await p.locator("#screen-title").filter({hasText:"○ 正解です"}).waitFor();
+
+        await startTopic("G5B2GRAPHTOTAL");
+        const bands=p.getByRole("img",{name:/割合の図/});
+        await bands.waitFor();
+        await bands.getByText(/全体 20人/).waitFor();
+        await bands.getByText(/全体 40人/).waitFor();
+        assert.equal(await bands.getByText("100%",{exact:true}).count(),2);
+        const widths=await bands.locator("rect").evaluateAll(nodes=>nodes.slice(0,4).map(node=>Number(node.getAttribute("width"))));
+        assert.deepEqual(widths.map(Math.round),[264,185,264,106]);
+        assert.doesNotMatch(await bands.getAttribute("aria-label"),/14人|16人/);
+        await p.locator('input[type=radio][value="3"]').check();
+        await answer();
+        await p.locator("#screen-title").filter({hasText:"○ 正解です"}).waitFor();
+
+        await startTopic("G3B3BARMAKE");
+        assert.equal(await p.locator('svg[role="img"]').count(),0);
+        await p.locator("#value").fill("6");
+        await answer();
+        await p.locator(".survey-evidence").filter({hasText:"直接確認 0件"}).waitFor();
+        await p.locator(".survey-evidence").filter({hasText:"目盛りの計算のみ確認 1件"}).waitFor();
+        await result();
+        const partial=p.locator('[data-family="G3B3BARMAKE"]');
+        await partial.getByText("目盛りの計算のみ確認",{exact:true}).waitFor();
+        assert.equal(await partial.getByText("直接確認：自力で正答",{exact:true}).count(),0);
+        await partial.getByText(/棒をかく操作は練習で/).waitFor();
         assert.deepEqual(errors,[]);
-        console.log(width+"px: 140 graphics, numeric scoring, choice feedback, saved feedback and next question");
+        console.log(width+"px: 140 graphics, numeric scoring, choice feedback, saved feedback, scaled bar, equal percentage bands, and partial construction evidence");
       }finally{await context.close();}
     }
   }finally{await browser?.close();server.close();}
