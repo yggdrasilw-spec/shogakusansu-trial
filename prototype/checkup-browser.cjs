@@ -46,7 +46,7 @@ async function exercise(browser,base,width,touch) {
     await show("#summary");
     const trial=await p.evaluate(()=>learningTransport.state());
     assert.equal(trial.session_summary[0].attempts,1);
-    await activate(p.getByRole("link",{name:/どこまで.*確かめ/}));
+    await activate(p.getByRole("link",{name:"総チェックを はじめる",exact:true}));
     await show("#screen-title");
     assert.equal(await title(),"どこまで確かめますか");
     await fits();

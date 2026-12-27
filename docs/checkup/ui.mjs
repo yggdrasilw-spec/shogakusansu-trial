@@ -293,7 +293,8 @@ function practice(){
   const related=Object.values(pack.topics).find(t=>t.owner===f.related)?.id;
   const step=resolvedPracticeStep(f,registry);
   const local=topic=>'../?topic='+encodeURIComponent(topic);
-  const href=step ? registry.appUrl(step[0],f.topic) : local(f.topic);
+  const href=step ? new URL(registry.appUrl(step[0],f.topic)) : local(f.topic);
+  if(step)href.searchParams.set('via','checkup');
   const out=link(f.grade===null
     ? '関連する練習：'+pack.topics[f.topic].label+'（別タブ）'
     : step?'さんすうひとつずつで練習（別タブ）':'算数ステップで練習（別タブ）',href);
@@ -303,7 +304,7 @@ function practice(){
   }
   // Open in the click gesture. Logging never copies the other app's results.
   links.forEach(a=>a.onclick=()=>{void dispatch('external');});
-  body.append(el('p','別タブで練習し、終わったらこのタブに戻ってください。','note'),actionRow(...links));
+  body.append(el('p','練習を開くと別タブが出ます。練習のあと、この総チェックのタブに戻ってください。','note'),actionRow(...links));
   const controls=actionRow(button('確認のまとめへ戻る',()=>dispatch('summary')));
   if(nextCheck(f,s,bank))controls.prepend(button('元の内容を別の問題で確かめる',()=>dispatch('independent'),true));
   else body.append(el('p','この内容で出せる新問はここまでです。自力で確かめる問題が足りない場合は、練習を続けるか、まとめから別の内容を選べます。','note'));

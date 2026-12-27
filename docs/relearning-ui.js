@@ -237,7 +237,15 @@ function renderPath(){
  else host.append(element('p','全体マップから、気になる内容を選べます。'));
 }
 function highlightNode(id){const links=connections(),related=new Set([id,...links.filter(e=>e.includes(id)).flat()]);$('tree').querySelectorAll('.tree-node').forEach(b=>b.classList.toggle('related',related.has(b.dataset.id)));$('tree').querySelectorAll('path').forEach(p=>p.classList.toggle('highlight',p.dataset.from===id||p.dataset.to===id));}
-function openNode(id){selectedNode=id;highlightNode(id);const t=state.topics.find(t=>t.id===id);$('node-title').textContent=label(id);$('node-status').textContent=names[t.progress];const host=$('node-relations');host.replaceChildren();const links=connections();for(const [direction,title]of [['before','つながる土台'],['after','この先のつながり']]){const ids=[...new Set(links.filter(([a,b])=>direction==='before'?b===id:a===id).map(([a,b])=>direction==='before'?a:b))];host.append(element('h3',title,'relation-heading'));const list=element('div','','relation-list');list.append(...ids.map(q=>button(label(q),()=>openNode(q))));if(!ids.length)list.append(element('p','マップから、ほかの内容もえらべるよ。','format'));host.append(list);}openDialog('node-dialog');}
+function openNode(id){selectedNode=id;highlightNode(id);const t=state.topics.find(t=>t.id===id);$('node-title').textContent=label(id);$('node-status').textContent=names[t.progress];const registry=typeof SansuDbLinks==='undefined'?null:SansuDbLinks;
+ const step=registry?.exerciseSteps.find(([, ,...topics])=>topics.includes(id));
+ $('node-practice').hidden=!step;
+ if(step){
+  const url=new URL(registry.appUrl(step[0],id));
+  url.searchParams.set('via','map');
+  $('node-practice-link').href=url.href;
+ }
+ const host=$('node-relations');host.replaceChildren();const links=connections();for(const [direction,title]of [['before','つながる土台'],['after','この先のつながり']]){const ids=[...new Set(links.filter(([a,b])=>direction==='before'?b===id:a===id).map(([a,b])=>direction==='before'?a:b))];host.append(element('h3',title,'relation-heading'));const list=element('div','','relation-list');list.append(...ids.map(q=>button(label(q),()=>openNode(q))));if(!ids.length)list.append(element('p','マップから、ほかの内容もえらべるよ。','format'));host.append(list);}openDialog('node-dialog');}
 function renderReviews(){$('due').replaceChildren(...state.due.map(t=>{const row=element('div','','review-row');row.append(element('span',label(t)),button('やってみる',()=>start(t,'review')));return row;}));if(!state.due.length)$('due').append(element('p','今日のおさらいは、まだないよ。','empty'));$('scheduled').replaceChildren(...Object.entries(state.reviews).filter(([t])=>!state.due.includes(t)).sort((a,b)=>a[1].due_at.localeCompare(b[1].due_at)).map(([t,r])=>{const row=element('div','','scheduled-row');row.append(element('span',label(t)),element('span',new Date(r.due_at).toLocaleDateString('ja-JP',{month:'short',day:'numeric'})));return row;}));}
 function normalized(id){return $(id).value.trim().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0)).replace(/−|－/g,'-').replace(/．/g,'.');}
 function integer(id){const raw=normalized(id);if(!/^-?\d+$/.test(raw))throw Error();const n=Number(raw);if(!Number.isSafeInteger(n))throw Error();return n;}

@@ -90,3 +90,17 @@ select,input{min-height:44px}#answer-fields input:focus{border-color:var(--accen
 .detour-actions button{max-width:100%;min-height:44px;height:auto;white-space:normal;text-align:left;line-height:1.45}
 .detour-primary{background:#234f88;color:#fff}
 .detour-panel h2:focus{outline:2px solid #254d80;outline-offset:3px}
+
+/* Start with the learner's purpose; keep the practice controls below it. */
+.learning-entry{padding:clamp(16px,4vw,30px);margin-block:12px 20px;border:1px solid var(--line);border-radius:20px;background:#fff;color:var(--ink)}
+.learning-entry h1{font-size:clamp(24px,5vw,37px);margin:0 0 6px}
+.learning-entry p{margin:0 0 10px}
+.learning-entry-primary,.learning-entry-options a,.node-practice a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:12px;font-weight:700}
+.learning-entry-primary{min-height:54px;background:var(--accent);color:white;text-decoration:none;font-size:1.1rem}
+.learning-entry .learning-entry-note{margin:8px 0 14px}
+.learning-entry-options{display:flex;gap:8px;flex-wrap:wrap}
+.learning-entry-options a{color:var(--accent);border:1px solid var(--line)}
+.learning-entry-options button{min-height:44px}
+.node-practice p{margin:0 0 6px}
+#practice-topics{scroll-margin-top:75px}
+@media(max-width:420px){.learning-entry-options{display:grid}.learning-entry-options button{text-align:left}.learning-entry-primary{width:100%}}
