@@ -120,7 +120,7 @@ test('Q rows are item specific and tentative; two contexts strengthen common evi
     assert.equal(e.target,q.target,q.id);
     assert.ok(e.paths.flat().every(id=>active.has(id)),q.id);
   }
-  assert.equal(reviewed,20);
+  assert.equal(reviewed,34);
   const run=replay();run.act('start',{grade:6});run.act('finish');run.act('practice',{code:'F'});
   run.act('independent',{code:'F'});
   run.own();

@@ -122,7 +122,7 @@ async function branch(browser,bank,held){
     if(!held){
       const evidence=row.getByText('観察の根拠を見る',{exact:true});
       await evidence.press('Enter');
-      await row.getByText(/確認した問題は全バンクで 20問/).waitFor();
+      await row.getByText(/確認した問題は全バンクで 34問/).waitFor();
     }
     console.log('1024px keyboard: '+(held?'reading held':'wrong answer')+', next reason, progress and summary');
   }finally{await context.close();}
@@ -152,7 +152,7 @@ async function inference(browser,bank){
     await related.getByText(/この内容は直接確かめていません/).waitFor();
     await status('f5-common-denom').getByText('追加確認の候補',{exact:true}).waitFor();
     await related.getByText('観察の根拠を見る',{exact:true}).press('Enter');
-    await related.getByText(/確認した問題は全バンクで 20問/).waitFor();
+    await related.getByText(/確認した問題は全バンクで 34問/).waitFor();
     await button('残りの総チェックを続ける').press('Enter');
     await page.getByText('ここまでの進み方',{exact:true}).press('Enter');
     await page.locator('.survey-evidence').filter({hasText:/関連する問題から推定 [1-9]/}).waitFor();
