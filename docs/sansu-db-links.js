@@ -5,9 +5,13 @@ const SansuDbLinks = (() => {
   const appBase = "https://yggdrasilw-spec.github.io/sansu-hitotsuzutsu/";
   const dbBase = "https://yggdrasilw-spec.github.io/shogakusansu-trial/";
   const units = {
+    "share-equally": "おなじ かずずつ わける",
+    "relative-place": "まえ・うしろと ひだり・みぎ、うえ・した",
     "equation-scene": "しきに あう おはなし",
     "measure-tiles": "こまを ならべて ながさを はかる",
     "cover-colour": "いろの ついた ところの ひろさ",
+    "g2-sort-groups": "形で 分けて、くみで 数える",
+    "g2-inverse-parts": "図を うごかして たし算と ひき算",
     "g2-number-range": "二つの 条件で 数を 分ける",
     "g2-group-count": "くみの 大きさを 変えて 数える",
     "g2-hundreds-rest": "百の まとまりと ばらを 合わせる",
@@ -42,6 +46,7 @@ const SansuDbLinks = (() => {
     "day-span": "1日と 24時間",
     "case-repair": "場合の数の 記録を 直す",
     "g5-wari": "割合を 割・分・厘で表す",
+    "g4-tile": "四角形で すき間なく しきつめる",
     "g5-tile": "合同な図形で 敷き詰める",
     "comma-place": "大きな数を 3けたごとに 区切る",
     "data-investigation": "データの調べ方",
@@ -145,9 +150,13 @@ const SansuDbLinks = (() => {
   const reviewEntry = ["review-one/1", "1年生の まとめ",
     "s1-count-visual", "tb-me1-clock", "tb-g1-shape-features", "as-sub-transfer"];
   const steps = [
+    ["share-equally/1","おなじ かずずつ わける","tb-n1-equal-share","s1-group-visual"],
+    ["relative-place/1","まえ・うしろと ひだり・みぎ、うえ・した","tb-g1-position"],
     ["equation-scene/1","しきに あう おはなし","tb-x1-read-expression"],
     ["measure-tiles/1","こまを ならべて ながさを はかる","tb-me1-arbitrary-unit"],
     ["cover-colour/1","いろの ついた ところの ひろさ","tb-me1-area-compare"],
+    ["g2-sort-groups/1","形で 分けて、くみで 数える","tb-n2-group-count-strategy","tb-n2-classify-number"],
+    ["g2-inverse-parts/1","図を うごかして たし算と ひき算","tb-o2-addsub-properties","tb-o2-add-exchange"],
     ["g2-number-range/1","二つの 条件で 数を 分ける","tb-n2-classify-number"],
     ["g2-group-count/1","くみの 大きさを 変えて 数える","tb-n2-group-count-strategy"],
     ["g2-hundreds-rest/1","百の まとまりと ばらを 合わせる","tb-n2-relative"],
@@ -360,6 +369,8 @@ const SansuDbLinks = (() => {
     ["box/4","むかいの 面を さがす","tb-g2-box-shape"],
     ["box/5","くみ立てた はこを そうぞうする","tb-g2-box-shape"],
     ["box/6","じぶんで たしかめよう","tb-g2-box-shape"],
+    ["box/7","板を あわせて はこを 作り、面を はずす","tb-g2-box-shape"],
+    ["box/8","別の はこを 自分で くみ立てて ひらく","tb-g2-box-shape"],
     ["water/1","1dLずつ はかる","s2-capacity-dl"],
     ["water/2","ぴったりの たんいを えらぶ","s2-capacity-dl","s2-capacity-ml"],
     ["water/3","たんいを かえて 同じ かさに","s2-capacity-dl","s2-capacity-ml"],
@@ -894,6 +905,8 @@ const SansuDbLinks = (() => {
     ["comma-place/3","別の数を 区切って読む","tb-n4-oku-cho"],
     ["g5-wari/1","1割・1分・1厘を 組み合わせる","tb-r5-percent-expression"],
     ["g5-wari/2","別の割合を 割・分・厘と％で表す","tb-r5-percent-expression"],
+    ["g4-tile/1","台形・平行四辺形・ひし形を ならべる","tb-g4-quadrilaterals"],
+    ["g4-tile/2","別の 台形・平行四辺形・ひし形を 自分で しきつめる","tb-g4-quadrilaterals"],
     ["g5-tile/1","回して となりへ つなげる","tb-g5-congruence"],
     ["g5-tile/2","別の図形で すき間をうめる","tb-g5-congruence"],
     ["day-span/1","朝と夜を つないで 1日を作る","s2-time"],
