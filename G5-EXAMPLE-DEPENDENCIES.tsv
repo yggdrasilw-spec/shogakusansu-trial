@@ -11,27 +11,27 @@ s5-average	d5-average	b-basic		さんすうひとつずつ:average/1	一番多�
 s5-base	r5-ratio-meaning	s5-part,s5-dec-div	r4-base-comparison,r4-simple-ratio	さんすうひとつずつ:percentage-ratio/6	比べる量が帯のどこに来るか置いてから、帯全体を求めよう。
 s5-dec-div	f5-dec-div	s4-dec-div	f5-dec-div-meaning,o4-div-column	さんすうひとつずつ:decimal-division/1	わる数が整数になるまで、わられる数も同じ倍率に動かそう。
 s5-dec-mul	f5-dec-mul	s4-dec-mul	f5-dec-mul-meaning,o3-mul-column	さんすうひとつずつ:decimal-multiplication/1	二つの小数を何倍して整数にしたかを書き、積をその分だけ戻そう。
-s5-divisor	i5-divisor	b-remainder		未対応	—
-s5-gcd	i5-gcd	b-basic	i5-divisor	未対応	—
-s5-lcm	i5-lcm	s2-kuku	i5-multiple	未対応	—
-s5-multiple	i5-multiple	s2-kuku		未対応	—
-s5-parity	i5-even-odd			未対応	—
+s5-divisor	i5-divisor	b-remainder		さんすうひとつずつ:number-groups/3	同じ個数ずつの組を作り、最後に余りが出るかを見よう。
+s5-gcd	i5-gcd	b-basic	i5-divisor	さんすうひとつずつ:number-groups/6	二つの数をどちらも余りなく分けて、一組が一番多くなる数を探そう。
+s5-lcm	i5-lcm	s2-kuku	i5-multiple	さんすうひとつずつ:number-groups/7	二つの間隔で印を打ち、最初の日を除いて初めてそろう日を探そう。
+s5-multiple	i5-multiple	s2-kuku		さんすうひとつずつ:number-groups/2	０を入れず、一つ分を一組ずつ足して、指定された順番の札を置こう。
+s5-parity	i5-even-odd			さんすうひとつずつ:number-groups/1	２こずつ組にして、どの組にも入らない１こがあるかを見よう。
 s5-part	r5-ratio-meaning	s5-percent,s4-dec-mul	r4-base-comparison,r4-simple-ratio	さんすうひとつずつ:percentage-ratio/5	もとの量を帯全体に置き、求める割合までの部分を取り出そう。
 s5-percent	r5-percent		r5-ratio-meaning	さんすうひとつずつ:percentage-ratio/4	％の数字を、全体を100としたときの個数として分数に置こう。
 s5-scale-tenth	n5-scale10	s3-dec-unit	n3-times10	さんすうひとつずつ:decimal-structure/4	数字を位取り表の右どなりへ一つずつ移し、空いた位に０を置こう。
 s5-speed	r5-speed	s5-unit	r5-per-unit	さんすうひとつずつ:unit-speed/6	道のりと時間を横に並べ、時間を１にしたときの道のりを読もう。
-s5-tri-angle	g5-angle-sum-tri	s4-angle		未対応	—
-s5-triangle	me5-area-polygons	s4-area	me4-area-rect	未対応	—
+s5-tri-angle	g5-angle-sum-tri	s4-angle		さんすうひとつずつ:shape-angles/1	三つの頂点の角を一か所に集めると、一直線の180°になるよ。
+s5-triangle	me5-area-polygons	s4-area	me4-area-rect	さんすうひとつずつ:polygon-area/5	底辺に垂直な高さを見つけ、同じ三角形を二枚合わせよう。
 s5-unit	r5-per-unit	b-basic	r5-unitize-per1	さんすうひとつずつ:unit-speed/2	全体の人数と面積を並べ、面積が１になる倍率で人数も変えよう。
-s5-volume	me5-volume-box	s4-area	me5-volume-unit	未対応	—
+s5-volume	me5-volume-box	s4-area	me5-volume-unit	さんすうひとつずつ:box-volume/4	まず底面を1cm³の立方体で一段うめ、同じ段を高さ分重ねよう。
 tb-d5-pie-band	d5-pie-band			さんすうひとつずつ:part-graphs/1	帯全部が何人かを見つけ、色の部分を全体の何倍として取り出そう。
 tb-d5-pie-band-create	d5-pie-band-create		d5-pie-band	さんすうひとつずつ:part-graphs/2	人数を「全体で割った割合」にして、帯のどこで色を切り替えるか決めよう。
 tb-d5-pie-band-read	d5-pie-band-read		d5-pie-band	さんすうひとつずつ:part-graphs/3	色が切り替わる場所を見つけ、真下の目盛りまで線をたどろう。
 tb-d5-stat-analyze	d5-stat-analyze			算数ステップ:個別見本	知りたいのが時間の変化、全体での割合、量の大小のどれかを先に言葉にしよう。
 tb-d5-stat-conclude	d5-stat-conclude			算数ステップ:個別見本	「調べた範囲」と「言える結論」を同じ文に入れよう。
 tb-d5-stat-cycle	d5-stat-cycle			算数ステップ:個別見本	何を知りたいかを決め、調べ方・記録・見せ方・答えの順にたどろう。
-tb-d5-stat-plan	d5-stat-plan			未対応	—
-tb-d5-stat-problem	d5-stat-problem			未対応	—
+tb-d5-stat-plan	d5-stat-plan			算数ステップ:個別見本	比べたいもの以外の条件も、同じようにそろえられるかを見よう。
+tb-d5-stat-problem	d5-stat-problem			算数ステップ:個別見本	何を、どこで、いつ、どう数えるかが書ける問いに言い換えよう。
 tb-f5-dec-div-meaning	f5-dec-div-meaning		f4-dec-times	さんすうひとつずつ:decimal-division/6	一つ分の長さを短い目印にして、全体に何個入るかを見よう。
 tb-f5-dec-mul-meaning	f5-dec-mul-meaning		f4-dec-times	さんすうひとつずつ:decimal-times/3	まず１m分を基準の帯に置き、何m分の重さがほしいかその割合をぬろう。
 tb-f5-div-as-frac	f5-div-as-frac		f3-frac-meaning,o3-div-meaning	さんすうひとつずつ:number-representations/2	全部を先に分子へ、分ける人数を分母へ置こう。
@@ -39,19 +39,19 @@ tb-f5-frac-meaning-integrate	f5-frac-meaning-integrate		f3-frac-meaning,f5-div-a
 tb-f5-frac-number-rel	f5-frac-number-rel		f3-dec-meaning,f3-frac-meaning	さんすうひとつずつ:number-representations/3	まるごとの一つを、指定された分母と同じ枚数に取り替えよう。
 tb-f5-frac-order-diffden	f5-frac-order-diffden		f5-frac-equivalence-order	さんすうひとつずつ:fraction-add-subtract/8	二つの帯を同じ分母にして、どちらが何片長いかを確かめよう。
 tb-f5-frac-to-dec	f5-frac-to-dec		f5-div-as-frac	さんすうひとつずつ:number-representations/4	分数の「上÷下」を書き、10や100のまとまりに直せるか見よう。
-tb-g5-angle-sum-quad	g5-angle-sum-quad		g5-angle-sum-tri	未対応	—
-tb-g5-circumference-diameter	g5-circumference-diameter		g5-pi	未対応	—
-tb-g5-congruence	g5-congruence			未対応	—
-tb-g5-pi	g5-pi		g3-circle-elements	未対応	—
-tb-g5-polygons	g5-polygons		g2-tri-quad	未対応	—
-tb-g5-prism-cylinder	g5-prism-cylinder			未対応	—
-tb-g5-prism-net	g5-prism-net			未対応	—
-tb-g5-regular-polygon	g5-regular-polygon		g5-polygons	未対応	—
+tb-g5-angle-sum-quad	g5-angle-sum-quad		g5-angle-sum-tri	さんすうひとつずつ:shape-angles/4	向かいの頂点を結び、できた三角形二枚分から角の和を考えよう。
+tb-g5-circumference-diameter	g5-circumference-diameter		g5-pi	さんすうひとつずつ:circle-perimeter/3	円周は直径の約3.14倍。円周の長さから直径一本分へ戻そう。
+tb-g5-congruence	g5-congruence			さんすうひとつずつ:congruence/4	頂点を重ねる順に並べ、辺の両はしが対応する組を見つけよう。
+tb-g5-pi	g5-pi		g3-circle-elements	さんすうひとつずつ:circle-perimeter/4	円を１周した線をほどき、中心を通る直径何本分かを見よう。
+tb-g5-polygons	g5-polygons		g2-tri-quad	さんすうひとつずつ:circle-perimeter/1	出発点に印を付け、一周する間に角と辺を一つずつ数えよう。
+tb-g5-prism-cylinder	g5-prism-cylinder			さんすうひとつずつ:prisms-cylinders/1	箱を回すつもりで見て、両はしに同じ形の平らな面があるか探そう。
+tb-g5-prism-net	g5-prism-net			さんすうひとつずつ:prisms-cylinders/4	底面の一辺ずつに、周りをおおう側面を一枚ずつ対応させよう。
+tb-g5-regular-polygon	g5-regular-polygon		g5-polygons	さんすうひとつずつ:circle-perimeter/2	円の中心に角を集めて、１回転を頂点の数で等しく分けよう。
 tb-m-equivalence	m-equivalence			算数ステップ:個別見本	一つ分の単位を変える前後で、色が付いた長さが同じか見よう。
 tb-m-reference-unit	m-reference-unit			さんすうひとつずつ:decimal-times/1	基準に決めた帯を「１」と書き、その長さが比べる帯にいくつ入るか見よう。
-tb-me5-volume-capacity	me5-volume-capacity		me5-volume-unit	未対応	—
-tb-me5-volume-prop	me5-volume-prop			未対応	—
-tb-me5-volume-unit	me5-volume-unit			未対応	—
+tb-me5-volume-capacity	me5-volume-capacity		me5-volume-unit	さんすうひとつずつ:box-volume/7	容器の内側だけを見て、入る立方体の数と水の量をつなごう。
+tb-me5-volume-prop	me5-volume-prop			さんすうひとつずつ:box-volume/5	底面はそのままにして、増えた高さだけで新しい段を数えよう。
+tb-me5-volume-unit	me5-volume-unit			さんすうひとつずつ:box-volume/6	三つの辺を同じ単位に直し、縦・横・高さの回数を全部かけよう。
 tb-o5-dec-properties	o5-dec-properties			さんすうひとつずつ:decimal-multiplication/8	同じ幅の帯を横に分け、各部分に同じ一つ分の量をかけよう。
 tb-r5-percent-expression	r5-percent-expression		r5-ratio-meaning	さんすうひとつずつ:g5-wari/2	基準１を100%と書き、もとの小数にも同じ換算をしよう。
 tb-r5-proportional-assumption	r5-proportional-assumption			さんすうひとつずつ:simple-proportion/6	表で二倍のときにもう一方も二倍か、０のとき０かを確かめよう。

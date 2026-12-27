@@ -77,3 +77,80 @@ test('grade four numeric worked results differ from the assigned answers', () =>
   }
  }
 });
+
+test('all 61 grade five topics have their own three-step worked example', () => {
+ const topics=Object.values(pack.topics).filter(topic=>topic.grade===5);
+ assert.equal(topics.length,61);
+ for(const {id,pool} of topics){
+  context.assignment={topic:id,item:JSON.parse(read(pool.url)).rows[0]};
+  const model=vm.runInContext('firstExample(assignment)',context);
+  assert.equal(model.frames.length,3,id);
+  assert.equal(new Set(model.frames.map(([diagram])=>diagram)).size,3,id);
+ }
+});
+
+test('grade five numeric examples have different answers from the complete question pools', () => {
+ const outcomes = {
+  "c-add": 0.4230769230769231,
+  "c-common": 0.3076923076923077,
+  "c-equivalent": 0.38461538461538464,
+  "c-mixed-add": 3.1153846153846154,
+  "c-mixed-sub": 1.8076923076923077,
+  "c-reduce": 0.23076923076923078,
+  "c-sub": 0.6538461538461539,
+  "s5-average": 15,
+  "s5-base": 500,
+  "s5-dec-div": 63,
+  "s5-dec-mul": 0.094,
+  "s5-gcd": 42,
+  "s5-lcm": 272,
+  "s5-multiple": 115,
+  "s5-part": 72,
+  "s5-percent": 0.125,
+  "s5-scale-tenth": 0.247,
+  "s5-speed": 67.5,
+  "s5-tri-angle": 150,
+  "s5-triangle": 210,
+  "s5-unit": 78,
+  "s5-volume": 792,
+  "tb-d5-pie-band": 100,
+  "tb-d5-pie-band-create": 0.35,
+  "tb-d5-pie-band-read": 65,
+  "tb-f5-dec-div-meaning": 60,
+  "tb-f5-dec-mul-meaning": 7.2,
+  "tb-f5-div-as-frac": 0.7692307692307693,
+  "tb-f5-frac-meaning-integrate": 0.5384615384615384,
+  "tb-f5-frac-number-rel": 78,
+  "tb-f5-frac-order-diffden": 0.19230769230769232,
+  "tb-f5-frac-to-dec": 0.875,
+  "tb-g5-angle-sum-quad": 160,
+  "tb-g5-circumference-diameter": 14,
+  "tb-g5-congruence": 13,
+  "tb-g5-pi": 50.24,
+  "tb-g5-polygons": 9,
+  "tb-g5-prism-net": 7,
+  "tb-g5-regular-polygon": 36,
+  "tb-m-equivalence": 12,
+  "tb-m-reference-unit": 7,
+  "tb-me5-volume-capacity": 750,
+  "tb-me5-volume-prop": 72,
+  "tb-me5-volume-unit": 500000,
+  "tb-o5-dec-properties": 62.5,
+  "tb-r5-percent-expression": 127.5,
+  "tb-r5-simple-prop": 264,
+  "tb-r5-speed-three": 72,
+  "tb-r5-unitize-per1": 13,
+  "tb-x5-expression-read-general": 77,
+  "tb-x5-quantity-expression": 7
+};
+ for(const [topic,value] of Object.entries(outcomes)){
+  for(const {answer} of JSON.parse(read(pack.topics[topic].pool.url)).rows){
+   const numeric=typeof answer==='object'?answer.n/answer.d:answer;
+   assert.ok(Math.abs(value-numeric)>1e-10,topic+' example coincides with '+numeric);
+  }
+ }
+ const parity=JSON.parse(read(pack.topics['s5-parity'].pool.url)).rows;
+ assert.ok(parity.every(({prompt})=>!/^(102|103)は/.test(prompt)));
+ const divisor=JSON.parse(read(pack.topics['s5-divisor'].pool.url)).rows;
+ assert.ok(divisor.every(({prompt})=>!prompt.startsWith('6は46の')));
+});

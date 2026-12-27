@@ -188,6 +188,27 @@ function updateRecommendation(){const g=$('auto-grade').value;const t=state.next
 function renderTopics(){const old=$('topic').value,g=$('grade').value;const groups=new Map();for(const t of state.topics.filter(t=>!g||String(t.grade)===g)){const key=t.grade?'小'+t.grade+'のめやす':'考え方';if(!groups.has(key)){const group=document.createElement('optgroup');group.label=key;groups.set(key,group);}const option=element('option',label(t.id));option.value=t.id;groups.get(key).append(option);}$('topic').replaceChildren(...groups.values());if([...$('topic').options].some(o=>o.value===old))$('topic').value=old;}
 // Short examples use separate objects and numbers from the practice prompt.
 const firstExamples={
+ 's5-divisor':{cue:'同じ個数ずつの組を作り、最後に余りが出るかを見よう。',step:'number-groups/3',frames:[["46枚のカードを６枚ずつにする","まず同じ６枚の組を並べます。"],["【６】が７組で42枚、残り４枚","もう一組に必要な６枚は残っていません。"],["46÷6＝7あまり4。６は46の約数ではない","余りが０になる数が約数です。"]]},
+ 's5-gcd':{cue:'二つの数をどちらも余りなく分けて、一組が一番多くなる数を探そう。',step:'number-groups/6',frames:[["84枚と126枚を、どちらも同じ枚数の組にする","いきなり足さず、それぞれの枚数を別に見ます。"],["84は42の２組。126は42の３組","両方を42枚ずつにできます。126−84＝42なので、両方を割り切る数はこの差も割り切ります。"],["最大公約数は42","42より大きい枚数では、差の42を余りなく分けられません。"]]},
+ 's5-lcm':{cue:'二つの間隔で印を打ち、最初の日を除いて初めてそろう日を探そう。',step:'number-groups/7',frames:[["16日ごとと17日ごとに同じ場所を点検","同じ日に出発します。"],["16日ごとの日を17で割った余りを見る","16、32、48…は17の倍数から１、２、３…ずつ手前。17回目で初めて17の倍数に重なります。"],["16×17＝272日後","出発の日を０日として、最初の正の共通の倍数です。"]]},
+ 's5-multiple':{cue:'０を入れず、一つ分を一組ずつ足して、指定された順番の札を置こう。',step:'number-groups/2',frames:[["23の正の倍数を小さい順に並べる","１番目は23。正の倍数では０から数え始めません。"],["23 → 46 → 69 → 92 → 115","一つ進むごとに23が一組増えます。"],["５番目は23×5＝115","一つ分23が五つあります。"]]},
+ 's5-parity':{cue:'２こずつ組にして、どの組にも入らない１こがあるかを見よう。',step:'number-groups/1',frames:[["赤い札102枚、青い札103枚","それぞれ別々に、２枚ずつ同じ組を作ります。"],["赤は51組。青は51組と残り１枚","同じ２枚の組だけで全部を分け切れるかを見ます。"],["102は偶数、103は奇数","２で割った余りが０なら偶数、１なら奇数です。"]]},
+ 's5-tri-angle':{cue:'三つの頂点の角を一か所に集めると、一直線の180°になるよ。',step:'shape-angles/1',frames:[["角が12°と18°の細い三角形","分かっている二つと、まだ分からない一つを指します。"],["12°と18°を合わせると30°","一直線の180°から、この開きだけを取りのぞきます。"],["180−30＝150°","辺の長さをたすのではなく、角の開きをたします。"]]},
+ 's5-triangle':{cue:'底辺に垂直な高さを見つけ、同じ三角形を二枚合わせよう。',step:'polygon-area/5',frames:[["底辺30cm、垂直な高さ14cmの三角形","斜めの辺ではなく、底辺に直角の高さを使います。"],["同じ三角形を逆向きにして合わせる","底辺30cm、高さ14cmの平行四辺形ができます。"],["30×14÷2＝210cm²","求める三角形は、合わせた図形の半分です。"]]},
+ 's5-volume':{cue:'まず底面を1cm³の立方体で一段うめ、同じ段を高さ分重ねよう。',step:'box-volume/4',frames:[["横11cm、奥行き９cm、高さ８cmの箱","1cmの同じ立方体を、横一列に11こ並べます。"],["一列11こが９列 → 一段99こ","この段を上に８段重ねます。"],["11×9×8＝792cm³","1cm³の立方体が全部で792こです。"]]},
+ 'tb-d5-stat-plan':{cue:'比べたいもの以外の条件も、同じようにそろえられるかを見よう。',frames:[["二つの花だんで虫の数をくらべたい","調べる場所を二つ決めます。"],["それぞれ同じ広さを、同じ時刻に10分間見る","片方だけ長く見ると、よく見つかる条件が違ってしまいます。"],["日時・広さ・時間・数え方を同じにして記録","同じ条件で集めた数を比べます。"]]},
+ 'tb-d5-stat-problem':{cue:'何を、どこで、いつ、どう数えるかが書ける問いに言い換えよう。',frames:[["「学校の木は元気かな？」","このままでは何を記録するか決まりません。"],["「校庭の木で、６月に新しい葉が見えた木は何本？」","場所、時期、何を１本と数えるかを決めました。"],["木ごとに新しい葉の有無を記録できる","その記録から本数を答えられます。"]]},
+ 'tb-g5-angle-sum-quad':{cue:'向かいの頂点を結び、できた三角形二枚分から角の和を考えよう。',step:'shape-angles/4',frames:[["角が40°、60°、100°の四角形","まだ分からない角を一つ残します。"],["対角線１本で三角形が二つ","三角形一つの角の和180°が二つ分。分かった角の和は200°です。"],["360−200＝160°","二つの三角形に分けたことで、四角形全体の角の和が使えます。"]]},
+ 'tb-g5-circumference-diameter':{cue:'円周は直径の約3.14倍。円周の長さから直径一本分へ戻そう。',step:'circle-perimeter/3',frames:[["円周43.96cmの円","円周を伸ばした帯を、直径の長さと比べます。"],["直径の約３本分と、0.14本分が円周","直径が何cmかを□にすると、□×3.14＝43.96です。"],["43.96÷3.14＝14cm","中心を通って円の両端を結ぶ長さが14cmです。"]]},
+ 'tb-g5-congruence':{cue:'頂点を重ねる順に並べ、辺の両はしが対応する組を見つけよう。',step:'congruence/4',frames:[["三角形PQRとXYZ。P↔Y、Q↔Z、R↔X","PからRに向かう辺に印を付けます。"],["Pの相手はY、Rの相手はX","三角形を回して重ねると、PRとYXが同じ線に重なります。"],["PRが13cmならYXも13cm","頂点の文字の順でなく、重なった両はしを確かめます。"]]},
+ 'tb-g5-pi':{cue:'円を１周した線をほどき、中心を通る直径何本分かを見よう。',step:'circle-perimeter/4',frames:[["直径16cmの円","中心を通るはしからはしまでの長さが16cmです。"],["ほどいた円周は、直径の約3.14本分","16cmの帯が３本と、さらに0.14本分あります。"],["16×3.14＝50.24cm","ここでは円周率を3.14として計算しています。"]]},
+ 'tb-g5-polygons':{cue:'出発点に印を付け、一周する間に角と辺を一つずつ数えよう。',step:'circle-perimeter/1',frames:[["九角形の一つの頂点に印をつける","辺は頂点から次の頂点への直線です。"],["１本進むごとに、次の頂点を一つ通る","出発点に戻ったときは、出発点をもう一つとして数えません。"],["辺９本、頂点９こ","多角形では、囲む辺と頂点の数が同じです。"]]},
+ 'tb-g5-prism-cylinder':{cue:'箱を回すつもりで見て、両はしに同じ形の平らな面があるか探そう。',step:'prisms-cylinders/1',frames:[["両はしが同じ五角形の柱体","二つの五角形が平行に向かい合い、間を平らな面がつなぎます。"],["両はしが円の柱体も並べてみる","周りをつなぐところが曲がった面になります。"],["五角形の底面なら五角柱、円なら円柱","立体をねかせても、両はしの形で決まる名前は同じです。"]]},
+ 'tb-g5-prism-net':{cue:'底面の一辺ずつに、周りをおおう側面を一枚ずつ対応させよう。',step:'prisms-cylinders/4',frames:[["底面が七角形の角柱","底面のふちを、一辺ずつ一周します。"],["側面を開くと、一辺に一面ずつつながる","底面の七辺に対応して、側面は七つ並びます。"],["側面７枚、底面２枚","側面だけを聞かれたら、底面２枚は足しません。"]]},
+ 'tb-g5-regular-polygon':{cue:'円の中心に角を集めて、１回転を頂点の数で等しく分けよう。',step:'circle-perimeter/2',frames:[["円周に10こ、同じ間隔で点を置く","となり合う点を順につなぐと、正十角形ができます。"],["中心と10こすべての頂点を結ぶ","中心の周りの360°が10こに分かれます。"],["360÷10＝36°","これは中心の角。正十角形の頂点の角とは違います。"]]},
+ 'tb-me5-volume-capacity':{cue:'容器の内側だけを見て、入る立方体の数と水の量をつなごう。',step:'box-volume/7',frames:[["内側15cm×10cm×５cmの容器","底面は150cm²。内側の深さは５cmです。"],["15×10×5＝750cm³","1cm³の小さな容器に入る水は1mL。750こ分は750mLです。"],["750cm³＝750mL＝0.75L","1Lは1000mLなので、750mLは0.75Lになります。"]]},
+ 'tb-me5-volume-prop':{cue:'底面はそのままにして、増えた高さだけで新しい段を数えよう。',step:'box-volume/5',frames:[["底面積18cm²。水面が４cm上がる","高さ１cmの一段には1cm³の立方体18こ分が入ります。"],["増えた高さに同じ段が４つ","元から入っていた体積は含めず、増えた段だけを数えます。"],["18×4＝72cm³ 増える","底面積と増えた高さをかけました。"]]},
+ 'tb-me5-volume-unit':{cue:'三つの辺を同じ単位に直し、縦・横・高さの回数を全部かけよう。',step:'box-volume/6',frames:[["横0.5m、奥行き１m、高さ１mの直方体","横50cm、奥行き100cm、高さ100cmです。"],["横50こ、奥へ100列、高さ100段","1cm³の立方体で見積もると、３方向を数えます。"],["50×100×100＝500000cm³","１m四方の立方体の半分の体積です。"]]},
  'c-add':{cue:'一つ分の大きさをそろえ、同じ小片どうしを集めよう。',step:'fraction-add-subtract/4',frames:[["3/13＋5/26","同じ長さの帯を使い、13等分の一片をさらに二つに切ります。"],["3/13＝6/26。６片に５片を合わせる","どちらも一片は同じ1/26です。"],["6/26＋5/26＝11/26","小片の数をたします。小片一つの大きさは変わりません。"]]},
  'c-common':{cue:'二つの分母で区切れる共通の分け方を探そう。',step:'fraction-add-subtract/3',frames:[["4/13と9/26を同じ大きさの小片で見たい","13等分の区画を二つに切ると26等分になります。"],["全体の13区画→26区画、色の４区画→８区画","色が付いていない所も同じ分け方にします。"],["4/13＝8/26 ／ 9/26はそのまま","二つの帯を同じ1/26の小片で表せました。"]]},
  'c-equivalent':{cue:'帯の色を動かさず、区切りだけを同じ数ずつ増やそう。',step:'fraction-add-subtract/1',frames:[["13等分した帯のうち色が５つ","色の長さを先に見ます。"],["一つの区画を二つに分け直す","区画ぜんぶで26こ、色つきが10こ。帯の長さも色の境目もそのままです。"],["5/13＝10/26","分子と分母を同じ数倍にすると、同じ大きさの分数になります。"]]},
@@ -225,7 +246,7 @@ const firstExamples={
  'tb-r5-unitize-per1':{cue:'比較したい物差しを一つ選び、同じ１あたりにそろえよう。',step:'g5-choose-unit/1',frames:[["長さ４mで52gのひも。１m分を知りたい","長さ４mを同じ１mの四区間に切り分けます。"],["52gを四つに等しく分ける","各区間の重さは同じです。"],["52÷4＝13g/m","重さを１gにそろえると別の量になるので、今回は長さを１にします。"]]},
  'tb-x5-expression-read-general':{cue:'式の「１mの重さ」と「長さ」の場所に、それぞれの数の札を置こう。',step:'simple-proportion/9',frames:[["重さ＝１mの重さ×長さ ／ １m分は11g、長さ７m","11は重さの札、７は長さの札です。"],["重さ＝【11g/m】×【7m】","何個分なのかを見る場所は右の７です。"],["11×7＝77g","求めた量は重さなのでgで答えます。"]]},
  'tb-x5-quantity-expression':{cue:'求める「１m分」が何組分の中に入っているかを見て、式を組み立てよう。',step:'simple-proportion/8',frames:[["８mのテープが56g","１m区間が八つ。各区間の重さを□gと置きます。"],["□×8＝56","１m分を八つ合わせると56gになる図です。"],["□＝56÷8＝7g","何が分からないかで、かけ算の式をわり算に戻します。"]]},
- 'tb-d5-stat-analyze':{cue:'知りたいのが時間の変化、全体での割合、量の大小のどれかを先に言葉にしよう。',frames:[["3店舗の売れた冊数：21冊、14冊、32冊","同じ日の店舗どうしで冊数の大小を比べたい場面です。"],["店の名前を下に置き、上に冊数の棒を立てる","同じ高さの目盛りを使えば、店どうしを比べられます。"],["この問いには棒グラフが合う","気温のように時刻を順に追うなら折れ線が合うことがあります。"]]},
+ 'tb-d5-stat-analyze':{cue:'知りたいのが時間の変化、全体での割合、量の大小のどれかを先に言葉にしよう。',frames:[["3店舗の売れた冊数：21冊、14冊、32冊","同じ日の店舗どうしで冊数の大小を比べたい場面です。"],["店A・店B・店Cの順に、冊数の棒を立てる","同じ高さの目盛りを使えば、店どうしを比べられます。"],["この問いには棒グラフが合う","気温のように時刻を順に追うなら折れ線が合うことがあります。"]]},
  'tb-d5-stat-conclude':{cue:'「調べた範囲」と「言える結論」を同じ文に入れよう。',frames:[["水曜に公園の入口で、自転車と徒歩を数えた","水曜の16〜17時、その入口だけを調べたと記録します。"],["自転車９人、徒歩14人","この１時間に、この入口で観察した人数の比較です。"],["その時間と場所では徒歩が多かった","曜日や場所を変えた場合には、別の記録が必要です。"]]},
  'tb-d5-stat-cycle':{cue:'何を知りたいかを決め、調べ方・記録・見せ方・答えの順にたどろう。',frames:[["校庭の水たまりは何時ごろ小さくなる？","先に知りたいことを決めます。"],["同じ水たまりを１時間ごとに測ると計画し、記録する","場所と測り方をそろえてからデータを集めます。"],["時刻順に並べ、どこで小さくなったか説明する","結論まで、計画と実際の記録をつなぎます。"]]},
  'tb-m-corresponding-pairs':{cue:'表の同じ列にそろった本数と代金を組にし、一本の列を作ろう。',step:'change-patterns/1',frames:[["３本　→　36円","本数３本と代金36円は、同じ買い物の組です。"],["36円を３本分に等しく分ける","代金の段だけを３で割るのと同時に、本数も３から１に変えます。"],["１本　→　12円","対応する二つの値は同じ列に書きます。"]]},
@@ -455,6 +476,21 @@ function firstExampleScenes(topic,nums){
  const areas=nums[0]*nums[1]===77?9:7;
  const known=(nums.includes(81)||nums.includes(99))?42:81;
  const scenes={
+  's5-tri-angle':[{kind:'tri-angle-demo',frame:0},{kind:'tri-angle-demo',frame:1},{kind:'tri-angle-demo',frame:2}],
+  's5-triangle':[{kind:'triangle-area-demo'},{kind:'triangle-area-demo',pair:true},{kind:'triangle-area-demo',pair:true}],
+  's5-volume':[table([['一列','横11こ'],['一段','奥へ９列'],['全部','高さ８段']]),table([['一段','11×9＝99こ'],['段の数',8],['全部','99×8こ']])],
+  's5-parity':[table([['色','赤','青'],['札',102,103]]),table([['色','赤','青'],['２枚組',51,51],['余り',0,1]])],
+  'tb-d5-stat-plan':[null,table([['条件','花だんA','花だんB'],['時刻','同じ','同じ'],['時間','10分','10分'],['広さ','同じ','同じ']])],
+  'tb-g5-angle-sum-quad':[{kind:'quad-angle-demo',frame:0},{kind:'quad-angle-demo',frame:1},{kind:'quad-angle-demo',frame:2}],
+  'tb-g5-circumference-diameter':[null,{kind:'circle',a:14,measure:'diameter',circumference:43.96}],
+  'tb-g5-congruence':[{kind:'congruent-demo',frame:0},{kind:'congruent-demo',frame:1},{kind:'congruent-demo',frame:2}],
+  'tb-g5-pi':[{kind:'circle',a:16,measure:'diameter'},{kind:'circle',a:16,measure:'diameter'}],
+  'tb-g5-polygons':[{kind:'polygon',sides:9}],
+  'tb-g5-prism-cylinder':[{kind:'prism',sides:5},{kind:'cylinder'}],
+  'tb-g5-prism-net':[null,table([['底面の辺','1','2','3','4','5','6','7'],['つながる側面','1','2','3','4','5','6','7']])],
+  'tb-g5-regular-polygon':[{kind:'polygon',sides:10,equal:10}],
+  'tb-me5-volume-prop':[table([['底面積','18cm²'],['高さ1cm分','18cm³']]),table([['高さ','1cm','4cm'],['増えた体積','18cm³','72cm³']])],
+  'tb-me5-volume-unit':[null,table([['向き','横','奥行き','高さ'],['長さ','50cm','100cm','100cm'],['1cm立方体の数',50,100,100]])],
   'c-add':[fraction(3,13),fraction(6,26),fraction(11,26)],
   'c-common':[fraction(4,13),fraction(8,26),table([['帯','A','B'],['26等分の小片',8,9]])],
   'c-equivalent':[fraction(5,13),fraction(10,26),fraction(10,26)],
@@ -488,7 +524,7 @@ function firstExampleScenes(topic,nums){
   'tb-r5-simple-prop':[table([['長さ','3m','12m'],['重さ','66g','？']]),table([['長さ','3m','12m'],['重さ','66g','264g']])],
   'tb-r5-unitize-per1':[null,table([['長さ','4m','1m'],['重さ','52g','13g']])],
   'tb-x5-quantity-expression':[null,table([['長さ','1m','8m'],['重さ','□g','56g']])],
-  'tb-d5-stat-analyze':[null,{kind:'bar',values:[21,14,32],step:5}],
+  'tb-d5-stat-analyze':[table([['店','店A','店B','店C'],['冊数',21,14,32]]),{kind:'bar',values:[21,14,32],step:5}],
   'tb-n4-round-meaning':[null,{kind:'numberline',start:120,end:140,target:130,phase:1}],
   'tb-m-corresponding-pairs':[table([['本数','３本'],['代金','36円']]),table([['本数','３本','１本'],['代金','36円','？']])],
   'tb-m-covariation':[table([['本数','２本','５本'],['代金','26円','65円']]),{kind:'groups',a:13,b:3,unit:'円',phase:1}],
@@ -797,6 +833,53 @@ function showGroupingPractice(host,topic,grouping){
  toggle.focus();
 }
 
+function drawGeometryExample(scene,host){
+ const ns='http://www.w3.org/2000/svg';
+ const node=(tag,attrs,label)=>{
+  const item=document.createElementNS(ns,tag);
+  for(const [key,value] of Object.entries(attrs))item.setAttribute(key,value);
+  if(label)item.textContent=label;
+  return item;
+ };
+ const triangle=scene.kind==='triangle-area-demo';
+ const angle=scene.kind==='tri-angle-demo'||scene.kind==='quad-angle-demo';
+ const description=angle?'角の大きさと、残りの角を示した図。':triangle
+  ?'底辺30cm、高さ14cmの三角形。'+(scene.pair?'同じ三角形を逆向きに合わせた平行四辺形。':'高さの足に直角の印。')
+  :scene.frame===2?'点PとY、点QとZ、点RとXを重ねた三角形。':'同じ形で向きの違う合同な二つの三角形。';
+ const svg=node('svg',{viewBox:'0 0 440 196',role:'img','aria-label':description});
+ const line=(x1,y1,x2,y2,stroke='#153a31')=>node('line',{x1,y1,x2,y2,stroke,'stroke-width':3});
+ const text=(x,y,label)=>node('text',{x,y,fill:'#183334','font-size':19},label);
+ const polygon=(points,fill)=>node('polygon',{points:points.map(p=>p.join(',')).join(' '),fill,stroke:'#183334','stroke-width':2});
+ if(angle){
+  if(scene.kind==='tri-angle-demo'){
+   svg.append(polygon([[51,130],[388,130],[253,87]],'#d2eadf'),text(59,159,'12°'),text(350,159,'18°'),text(218,71,scene.frame===2?'150°':'□°'));
+  }else{
+   svg.append(polygon([[55,158],[325,158],[245,19],[201,35]],'#d2eadf'),text(47,151,'40°'),text(315,150,'60°'),text(251,28,'100°'),text(145,33,scene.frame===2?'160°':'□°'));
+   if(scene.frame)svg.append(line(55,158,245,19,'#924602'));
+  }
+ }else if(triangle){
+  if(scene.pair)svg.append(polygon([[90,148],[55,38],[285,38]],'#f7e6ca'));
+  svg.append(polygon([[90,148],[320,148],[285,38]],'#d2eadf'));
+  const height=line(285,38,285,148);
+  height.setAttribute('stroke-dasharray','5 4');
+  svg.append(height,node('path',{d:'M 270 148 V 133 H 285',stroke:'#183334',fill:'none','stroke-width':2}),text(294,98,'14cm'),text(182,177,'30cm'));
+ }else{
+  const original=[[43,138],[173,138],[95,48]];
+  const rotated=[[361,56],[231,56],[309,146]];
+  svg.append(polygon(original,'#d2eadf'));
+  if(scene.frame===2){
+   svg.append(line(...original[0],...original[2],'#924602'));
+   [['P・Y',28,163],['Q・Z',148,163],['R・X',77,36]].forEach(([label,x,y])=>svg.append(text(x,y,label)));
+   svg.append(text(231,105,'対応する辺が重なる'));
+  }else{
+   svg.append(polygon(rotated,'#f7e6ca'));
+   if(scene.frame===1)svg.append(line(...original[0],...original[2],'#924602'),line(...rotated[0],...rotated[2],'#924602'));
+   [['P',36,160],['Q',169,160],['R',89,37],['Y',361,47],['Z',220,47],['X',303,169]].forEach(([label,x,y])=>svg.append(text(x,y,label)));
+  }
+ }
+ host.append(svg);
+}
+
 function drawAverageBoxes(scene,host){
  const ns='http://www.w3.org/2000/svg';
  function node(tag,attrs,content){
@@ -860,6 +943,7 @@ function showFirstExample(model,topic) {
    clock.className='visual-board';
    if(scene.kind==='straight-angle')drawStraightAngle(scene,clock);
    else if(scene.kind==='average-boxes')drawAverageBoxes(scene,clock);
+   else if(['triangle-area-demo','congruent-demo','tri-angle-demo','quad-angle-demo'].includes(scene.kind))drawGeometryExample(scene,clock);
    else drawTextbookScene(scene,clock,topic);
   }
   else if(model.clock)renderVisualTask({prompt:'見本\n図データ：'+JSON.stringify({kind:'clock',hour:model.clock,minute:0})},clock,'tb-me1-clock');
