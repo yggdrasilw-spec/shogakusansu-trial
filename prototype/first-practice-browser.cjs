@@ -1,0 +1,72 @@
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const {execFileSync}=require('node:child_process');
+const pack=require('../docs/browser-pack.json');
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+(async()=>{
+ const {previewServer}=await import('../prototype/serve-checkup.mjs');
+ const server=previewServer(undefined,path.resolve(__dirname,'../docs'));
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const url='http://127.0.0.1:'+server.address().port+'/trial-preview/';
+ const browser=await chromium.launch({channel:'chrome'});
+ try{
+  const before=await browser.newPage({viewport:{width:320,height:850}});
+  await before.route(/\/(index\.html|relearning-ui\.js|relearning\.css)(\?|$)|\/trial-preview\//,async route=>{
+   const relative=new URL(route.request().url()).pathname.replace('/trial-preview/','')||'index.html';
+   if(!['index.html','relearning-ui.js','relearning.css'].includes(relative))return route.continue();
+   const body=execFileSync('git',['show','51a41c6:docs/'+relative],{cwd:path.join(__dirname,'..')});
+   return route.fulfill({body,contentType:relative.endsWith('.html')?'text/html; charset=utf-8':relative.endsWith('.css')?'text/css; charset=utf-8':'text/javascript; charset=utf-8'});
+  });
+  await before.goto(url+'?topic=as-add-transfer');
+  await before.waitForFunction(()=>document.querySelector('#topic')?.value==='as-add-transfer');
+  await before.locator('#start-selected').click();
+  await before.locator('#question').filter({hasText:/\S/}).waitFor();
+  assert.equal(await before.locator('#practice-first-example').count(),0);
+  assert(await before.locator('#hint').isVisible());
+  console.log('51a41c6: problem and hint only, no separate example on entry');
+  await before.close();
+  for(const [topic,width] of [['as-add-transfer',320],['s1-tens',1024],['s1-count-visual',390],['tb-n1-equal-share',390],['a-complement',320],['as-sub-transfer',390],['s1-match-visual',390],['s1-compare-visual',1024]]){
+   const page=await browser.newPage({viewport:{width,height:850},hasTouch:width<400});
+   const issues=[];page.on('pageerror',error=>issues.push(error.message));
+   await page.goto(url+'?topic='+topic);
+   await page.locator('#topic').waitFor();
+   await page.waitForFunction(id=>document.querySelector('#topic')?.value===id,topic);
+   await page.locator('#start-selected').click();
+   await page.locator('#question').filter({hasText:/\S/}).waitFor();
+   const problem=await page.locator('#question').textContent();
+   const demo=page.getByRole('button',{name:'別の数で やり方を見る'});
+   await demo.click();
+   const dialog=page.getByRole('dialog',{name:'別の数で やってみよう'});
+   await dialog.waitFor();
+   await dialog.getByText('見本 1（全3手）',{exact:true}).waitFor();
+   const first=await dialog.locator('.practice-model-figure').textContent();
+   const next=dialog.getByRole('button',{name:'つぎの動き'});
+   await next.press('Enter');
+   await dialog.getByText('見本 2（全3手）',{exact:true}).waitFor();
+   await next.click();
+   await dialog.getByText('見本 3（全3手）',{exact:true}).waitFor();
+   assert.notEqual(await dialog.locator('.practice-model-figure').textContent(),first);
+   await page.locator('#back-question').click();
+   assert.equal((await page.locator('#question').textContent()),problem);
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+   let state=await page.evaluate(()=>learningTransport.state());
+   assert.equal(state.pending.hint_used,true);
+   assert.equal(state.pending.answer_exposed,false);
+   await page.reload();
+   await page.locator('#practice-first-example p').waitFor();
+   const pool=require('../docs/'+pack.topics[topic].pool.url);
+   const answer=pool.rows.find(row=>row.prompt===state.pending.item.prompt).answer;
+   await page.locator('#value').fill(String(answer));
+   await page.locator('#check-answer').click();
+   await page.locator('#result-screen').waitFor();
+   await page.locator('#next-question').click();
+   await page.waitForFunction(()=>!document.querySelector('#attempt').hidden);
+   state=await page.evaluate(()=>learningTransport.state());
+   assert.equal(state.pending.hint_used,false);
+   assert.equal(await page.locator('#practice-first-example').isVisible(),false);
+   assert.deepEqual(issues,[]);
+   console.log(topic,width,'model → supported → fresh item');
+   await page.close();
+  }
+ }finally{await browser.close();server.close();}
+})().catch(error=>{console.error(error);process.exitCode=1;});

@@ -59,7 +59,12 @@ async function act(action,data={},after=null){
   if(action==='support'){
    const s=result.support, item=data.completed?result.feedback.item:result.pending.item;
    $('support-title').textContent=data.completed?'前の問題の答えと考え方':s.answer===null?'ヒント':'答えと考え方';
-   if(s.motion){
+   const model=data.demo&&firstExample(result.pending);
+   if(model){
+    $('support-title').textContent='別の数で やってみよう';
+    $('support').hidden=true;showFirstExample(model);
+    renderAttempt(result.pending,result.session);
+   }else if(s.motion){
     $('support').hidden=true;window.meaningMotion.render(s.motion,$('textbook-lesson'));
    }else{
     renderMathText($('support'),friendly(visualObjectText(s.guidance,data.completed?result.feedback.topic:result.pending.topic))+(s.answer!==null?'\n答え：'+answerLabel(s.answer,item):'')+(!s.storyboard&&s.worked_steps?.length?'\n\n'+s.worked_steps.map(friendly).join('\n'):''));
@@ -181,6 +186,73 @@ function renderSummary(){
 }
 function updateRecommendation(){const g=$('auto-grade').value;const t=state.next_topics.find(id=>!g||String(state.topics.find(t=>t.id===id).grade)===g);renderMathText($('recommended-label'),t?'まずは「'+label(t)+'」': '今はおさらい待ち。マップからもえらべるよ。');$('start-recommended').disabled=!t;}
 function renderTopics(){const old=$('topic').value,g=$('grade').value;const groups=new Map();for(const t of state.topics.filter(t=>!g||String(t.grade)===g)){const key=t.grade?'小'+t.grade+'のめやす':'考え方';if(!groups.has(key)){const group=document.createElement('optgroup');group.label=key;groups.set(key,group);}const option=element('option',label(t.id));option.value=t.id;groups.get(key).append(option);}$('topic').replaceChildren(...groups.values());if([...$('topic').options].some(o=>o.value===old))$('topic').value=old;}
+// Short examples use separate objects and numbers from the practice prompt.
+const firstExamples={
+ 's1-count-visual':{cue:'左はしの丸から、一つずつ指でおさえよう。数えた丸はとばして、さいごに言った数を書こう。',
+   frames:[['● ● ● ● ●','左はしの丸から 1 と数えます。'],['① ② ③ ● ●','丸と数を一つずつ組にします。'],['① ② ③ ④ ⑤','さいごが 5。丸は 5こです。']]},
+ 's1-compare-visual':{cue:'上と下を左から一つずつ組にしよう。組にならない絵があるほうを見よう。',
+   frames:[['● ● ● ●\n▲ ▲','上下を左でそろえます。'],['● ● ｜ ● ●\n▲ ▲ ｜','左の２組がぴったり合います。'],['● ● が のこる','上にだけ残りがあるので、上が多いです。']]},
+ 's1-match-visual':{cue:'上に一つ、下に一つ、組を作ろう。組に入らないものだけを数えよう。',
+   frames:[['● ● ● ● ●\n□ □ □','丸と箱を一つずつ使います。'],['● ● ● ｜ ● ●\n□ □ □ ｜','３組ができました。右の丸には箱がありません。'],['● ●','組にならない丸は２こです。']]},
+ 's1-tens':{cue:'束には10こ入っているよ。束の数を十のくらい、ばらを一のくらいに書こう。',
+   frames:[['【10】 【10】 【10】   ● ●','10の束が３つ。ばらが２こあります。'],['十のくらい：３\n一のくらい：２','束の数とばらの数を別の場所に置きます。'],['30 ＋ 2 ＝ 32','30と２を合わせて32です。']]},
+ 'a-complement':{cue:'ますを10こ思いうかべて、ある数を左から入れよう。あいているますだけを数えよう。',
+   frames:[['● ● ● ● ●\n● ◻ ◻ ◻ ◻','10このますに６こ置きます。'],['● ● ● ● ●\n● ＋ ＋ ＋ ＋','あいている４ますに１こずつ入れます。'],['6 ＋ 4 ＝ 10','６に４を合わせると10です。']]},
+ 'as-add-transfer':{cue:'はじめの数を10にするには、あと何こ？ あとの数から、その分だけ動かすつもりで考えよう。',
+   frames:[['● ● ● ● ●\n● ● ● □ □    ＋ ▲ ▲ ▲ ▲ ▲','８このわくに２つ空きがあります。'],['● ● ● ● ●\n● ● ● ▲ ▲     ▲ ▲ ▲','５この方から２こを空きへ動かします。'],['8 ＋ 5 ＝ 10 ＋ 3 ＝ 13','わくに10こ、外に３こ。合わせて13です。']]},
+ 'as-sub-transfer':{cue:'10とばらに分けよう。10から引いたあと、よけておいたばらを足そう。',
+   frames:[['【10】 ● ● ●','13を、10と３に分けます。７こ取ります。'],['【● ● ●】   ● ● ●','10から７こ取ると３こ。右の３こはそのままです。'],['13 − 7 ＝ 3 ＋ 3 ＝ 6','残った二つの分を合わせて６です。']]},
+ 'tb-n1-equal-share':{cue:'一人に１こずつ配って、ぐるっと一周しよう。余りがなくなったら、一人の分を数えよう。',
+   frames:[['● ● ● ● ● ●   →   □ □ □','６こを３人で分けます。箱が一人ずつの場所です。'],['【●】 【●】 【●】   まだ ● ● ●','順に１こずつ配りました。同じようにもう一周します。'],['【●●】 【●●】 【●●】','どの箱も２こ。全員が同じ数になりました。']]},
+};
+
+// If the pending item has the same quantities, use a second, distinct example.
+function firstExample(p){
+ const model=firstExamples[p?.topic];
+ if(!model)return null;
+ const prompt=p.item.prompt;
+ const count=char=>prompt.split(char).length-1;
+ const nums=[...prompt.split('\n図データ：')[0].matchAll(/\d+/g)].map(m=>+m[0]);
+ const alternate={
+  's1-count-visual':count('●')===5?[
+   ['● ● ● ●','左から一つずつ数えます。'],['① ② ● ●','一つに一つの数を合わせます。'],['① ② ③ ④','さいごが４。４こです。']]:null,
+  's1-compare-visual':count('●')===4&&count('■')===2?[
+   ['● ●\n▲ ▲ ▲','左でそろえます。'],['● ● ｜\n▲ ▲ ｜ ▲','二つ組ができ、下にだけ残ります。'],['残り：▲','下の方が多いです。']]:null,
+  's1-match-visual':count('●')===5&&count('■')===3?[
+   ['● ● ● ●\n□ □ □','左でそろえます。'],['● ● ● ｜ ●\n□ □ □ ｜','三つ組にします。'],['残り：●','一つだけ組に入りません。']]:null,
+  's1-tens':nums[1]===3&&nums[2]===2?[
+   ['【10】 【10】  ● ● ●','束が二つと、ばらが三つ。'],['十：２ ／ 一：３','束とばらを別の位に書きます。'],['20 ＋ 3 ＝ 23','合わせて23です。']]:null,
+  'a-complement':nums[0]===6?[
+   ['● ● ● ● ●\n● ● □ □ □','10ますに７こ入れます。'],['● ● ● ● ●\n● ● ＋ ＋ ＋','空きは３つ。'],['7 ＋ 3 ＝ 10','７に３を足すと10です。']]:null,
+  'as-add-transfer':((nums[0]===8&&nums[1]===5)||(nums[0]===5&&nums[1]===8))?[
+   ['● ● ● ● ●\n● ● ● ● □  ＋ ▲ ▲ ▲ ▲ ▲','９のわくの空きは１つ。'],['● ● ● ● ●\n● ● ● ● ▲    ▲ ▲ ▲ ▲','５から１こをわくへ動かします。'],['9 ＋ 5 ＝ 10 ＋ 4 ＝ 14','わくの10と、外の４で14です。']]:null,
+  'as-sub-transfer':nums[0]===13&&nums[1]===7?[
+   ['【10】 ● ●','12を10と２に分け、８こを取ります。'],['【● ●】  ● ●','10から８こ取ると２こ。外にも２こ。'],['12 − 8 ＝ 2 ＋ 2 ＝ 4','残りは４こです。']]:null,
+  'tb-n1-equal-share':nums[0]===6&&nums[1]===3?[
+   ['● ● ● ●   →   □ □','４こを二人に分けます。'],['【●】 【●】   まだ ● ●','二人に１こずつ配ります。'],['【●●】 【●●】','もう一周で、一人２こです。']]:null,
+ }[p.topic];
+ return alternate?{...model,frames:alternate}:model;
+}
+
+function showFirstExample(model) {
+ const host=$('textbook-lesson');
+ stopTextbookPlayback();
+ host.hidden=false;
+ let index=0;
+ function draw(focus=false){
+  const [diagram,caption]=model.frames[index];
+  const step=element('p','見本 '+(index+1)+'（全'+model.frames.length+'手）','format');
+  if(focus)step.tabIndex=-1;
+  const figure=element('p',diagram,'practice-model-figure');
+  const next=button(index<model.frames.length-1?'つぎの動き':'見本をはじめから',()=>{
+   index=(index+1)%model.frames.length;draw(true);
+  });
+  host.replaceChildren(step,figure,element('p',caption),next);
+  if(focus)step.focus();
+ }
+ draw();
+}
+
 function renderAttempt(p,s){
  $('mode').textContent=s.automatic?'おまかせコース':p.mode==='recall'?'おさらい':'やってみよう';renderMathText($('topic-title'),label(p.topic));$('counter').textContent=`${s.count+1}問目 / ${s.automatic?6:state.max_questions}問まで`;$('bar').style.width=(s.count/(s.automatic?6:state.max_questions)*100)+'%';
  if(draftItem!==p.item_id){draftItem=p.item_id;drafts={};choice=null;rationalMode='fraction';loadDraft(p.item_id);}const raw=p.item.prompt.split('\n図データ：')[0];const listed=[...raw.matchAll(/\n(\d+)[：:]\s*([^\n]+)/g)].map(m=>({value:Number(m[1]),text:m[2]}));const options=listed.length>=2?listed:[];
@@ -188,6 +260,14 @@ function renderAttempt(p,s){
  document.querySelector('.problem-scroll').classList.toggle('equation',!options.length&&$('visual-task').hidden&&!question.includes('\n')&&/^[\d\s＋+−×÷=＝\/?.-]+$/.test(question));
  $('choice-answers').hidden=!options.length;$('choice-answers').replaceChildren(...options.map(o=>{const b=button(friendly(o.text),()=>{choice=o.value;keepDraft();$('choice-answers').querySelectorAll('button').forEach(x=>{const selected=x===b;x.classList.toggle('selected',selected);x.setAttribute('aria-pressed',String(selected));});$('format').textContent='選んだら「答えを確かめる」';});b.dataset.value=o.value;b.classList.toggle('selected',choice===o.value);b.setAttribute('aria-pressed',String(choice===o.value));return b;}));
  $('answer-fields').hidden=!!options.length;if(options.length){$('answer-fields').replaceChildren();$('format').textContent='答えを選んでください。';}else renderInputs(p.item.response_type==='rational');
+ const model=firstExample(p);
+ const host=$('practice-first-example');
+ const offer=model&&!detour()&&p.mode!=='recall'&&(!state.session_summary?.some(row=>row.topic===p.topic)||p.hint_used);
+ host.hidden=!offer;host.replaceChildren();
+ if(offer){
+  if(p.hint_used)host.append(element('p',model.cue,'format'));
+  host.append(button(p.hint_used?'見本をもう一度見る':'別の数で やり方を見る',()=>act('support',{kind:'hint',demo:true})));
+ }
  $('reveal').textContent=p.topic.startsWith('tb-')?'答えと図解を見る':'答えと考え方を見る';
  $('steps').replaceChildren(...Array.from({length:s.automatic?6:state.max_questions},(_,i)=>element('span',i<s.count?'✓':String(i+1),i<s.count?'done':i===s.count?'current':'')));
  const f=family(state.topics.find(t=>t.id===p.topic));$('topic-title').style.setProperty('--topic-color',domainColors[f]);$('mode').textContent=domainIcons[f]+' '+$('mode').textContent;
