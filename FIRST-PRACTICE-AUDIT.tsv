@@ -165,10 +165,10 @@ tb-f6-frac-mul-int	f6-frac-mul-int	6	40	40	40	40	manual-review	later	単位分�
 tb-f6-frac-div-int	f6-frac-div-int	6	40	40	40	40	manual-review	later	単位分数をさらに等分すると分母が掛け算になる。	bb4a3a96a30b64797981b8edcbf89d8773a60fa91b188d250987450435995369
 tb-f3-dec-frac-tenth	f3-dec-frac-tenth	3	19	19	19	19	manual-review	later	1/10と0.1は同じ大きさ。単位の個数を読む。	47a9dc14f1f39984c594ffe40f52887aa3451b132318581cb4e24557f3f4c4ff
 tb-f5-frac-meaning-integrate	f5-frac-meaning-integrate	5	40	40	40	40	manual-review	later	等分の商をa/bで表す。全体量a Lと基準1Lを区別する。	26540a8feb434868409b6031cc6811e2844283d020230759d4664a60c3cb63e3
-tb-me1-direct-compare	me1-direct-compare	1	40	40	40	40	action-words	next-g1	棒の端を同じ位置に置き、反対の端を比べる。	14ae250ed718efcbcedcda567cdf54d98d6ddc1381fda5e5fcdc383c93b27889
-tb-me1-indirect-compare	me1-indirect-compare	1	30	30	30	30	action-words	next-g1	同じひもに長さを写し、端をそろえて比較する。	998b01aebcf936c4d3087aaf118f0d84dddeefb3765cb25c1f33ef07eb1e3061
-tb-me1-arbitrary-unit	me1-arbitrary-unit	1	40	40	40	40	action-words	next-g1	単位の大きさをそろえ、すき間や重なりを作らず置く。	9a1d66fb9bdf3ad86c4b44178e7199c4c169991cb19e931ffc0f1be9717aaf03
-tb-me1-clock	me1-clock	1	12	12	12	12	manual-review	next-g1	長針が12なら0分。短針が示す時を読む。	d3dd59b8f3394e4d93b85e9ac1d87bfab635c8eff8ff7eb99a5d4e14b532a6be
+tb-me1-direct-compare	me1-direct-compare	1	40	40	40	40	action-words	implemented	棒の端を同じ位置に置き、反対の端を比べる。	14ae250ed718efcbcedcda567cdf54d98d6ddc1381fda5e5fcdc383c93b27889
+tb-me1-indirect-compare	me1-indirect-compare	1	30	30	30	30	action-words	implemented	同じひもに長さを写し、端をそろえて比較する。	998b01aebcf936c4d3087aaf118f0d84dddeefb3765cb25c1f33ef07eb1e3061
+tb-me1-arbitrary-unit	me1-arbitrary-unit	1	40	40	40	40	action-words	implemented	単位の大きさをそろえ、すき間や重なりを作らず置く。	9a1d66fb9bdf3ad86c4b44178e7199c4c169991cb19e931ffc0f1be9717aaf03
+tb-me1-clock	me1-clock	1	12	12	12	12	manual-review	implemented	長針が12なら0分。短針が示す時を読む。	d3dd59b8f3394e4d93b85e9ac1d87bfab635c8eff8ff7eb99a5d4e14b532a6be
 tb-me2-length-unit	me2-length-unit	2	20	20	20	20	manual-review	next-g2	1cm＝10mm。同じ長さを単位の個数で表す。	60121b0c02e23f19049024f60558cf8bedb1949ee7144bd353317561962e1409
 tb-me2-estimate-unit	me2-estimate-unit	2	4	4	4	4	manual-review	next-g2	対象の大きさと単位の大きさを照らし合わせる。	c619963d8db395086ece7cb118e07f9caea73f0ee106e56ef8e8214fa71cf93b
 tb-me3-metric-prefix	me3-metric-prefix	3	9	9	9	9	manual-review	later	kは1000のまとまり。1km＝1000m。	08d873bfd398d83e9526c24c18747e5c5245928573c7e2691ddd333be3922981
@@ -181,13 +181,13 @@ tb-me5-volume-unit	me5-volume-unit	5	9	9	9	9	manual-review	later	各辺100倍な
 tb-me5-volume-capacity	me5-volume-capacity	5	9	9	9	9	manual-review	later	1L＝1000cm³。辺10cmの立方体の内側の量に対応する。	08d873bfd398d83e9526c24c18747e5c5245928573c7e2691ddd333be3922981
 tb-me5-volume-prop	me5-volume-prop	5	40	40	40	40	manual-review	later	同じ底面の層が高さ分増える。体積の増加＝底面積×高さの増加。	5ca1cab83b9d83121b789e7fb1d0f577ce9b2319de130bab6ae2fc60177dad37
 tb-me6-approx-area	me6-approx-area	6	40	40	40	40	action-words	later	内側のますを数え、境界のますを約半分として加える。実際の面積とは区別する。	9a1d66fb9bdf3ad86c4b44178e7199c4c169991cb19e931ffc0f1be9717aaf03
-tb-me1-length-compare	me1-length-compare	1	30	30	30	30	manual-review	next-g1	共通の端から、余った部分を比べる。	998b01aebcf936c4d3087aaf118f0d84dddeefb3765cb25c1f33ef07eb1e3061
-tb-me1-area-compare	me1-area-compare	1	30	30	30	30	manual-review	next-g1	同じ大きさの面を使い、すき間なく覆った個数を比較する。	998b01aebcf936c4d3087aaf118f0d84dddeefb3765cb25c1f33ef07eb1e3061
-tb-me1-capacity-compare	me1-capacity-compare	1	30	30	30	30	manual-review	next-g1	容器の形や水面の高さだけでなく、共通の容器へ移して比較する。	998b01aebcf936c4d3087aaf118f0d84dddeefb3765cb25c1f33ef07eb1e3061
-tb-me1-quantity-attribute	me1-quantity-attribute	1	4	4	4	4	manual-review	next-g1	長さ・広さ・かさは違う量。同じ属性どうしで比較する。	e222ef849af3817202713ce96c6f7d1cb3eb26a93c4e4f70c84adafb5d470bb8
-tb-g1-shape-features	g1-shape-features	1	4	4	4	4	action-words	next-g1	角や辺、丸い部分を観察する。	14c23c48d4382053c410f395c9d9d1bea9719e370e704e4211e17a58efa8d4fe
-tb-g1-compose-decompose	g1-compose-decompose	1	6	6	6	6	manual-review	next-g1	一枚の正方形を同じ二つの三角形に分け、戻しても確かめる。	0dd5726bccb58a7c227aad3208d4f781451e2eb4720a1cecfb36da1289b4ab98
-tb-g1-position	g1-position	1	40	40	40	40	manual-review	next-g1	何番目にはその点自身を含む。右の個数と合わせる。	9a1d66fb9bdf3ad86c4b44178e7199c4c169991cb19e931ffc0f1be9717aaf03
+tb-me1-length-compare	me1-length-compare	1	30	30	30	30	manual-review	implemented	共通の端から、余った部分を比べる。	998b01aebcf936c4d3087aaf118f0d84dddeefb3765cb25c1f33ef07eb1e3061
+tb-me1-area-compare	me1-area-compare	1	30	30	30	30	manual-review	implemented	同じ大きさの面を使い、すき間なく覆った個数を比較する。	998b01aebcf936c4d3087aaf118f0d84dddeefb3765cb25c1f33ef07eb1e3061
+tb-me1-capacity-compare	me1-capacity-compare	1	30	30	30	30	manual-review	implemented	容器の形や水面の高さだけでなく、共通の容器へ移して比較する。	998b01aebcf936c4d3087aaf118f0d84dddeefb3765cb25c1f33ef07eb1e3061
+tb-me1-quantity-attribute	me1-quantity-attribute	1	4	4	4	4	manual-review	implemented	長さ・広さ・かさは違う量。同じ属性どうしで比較する。	e222ef849af3817202713ce96c6f7d1cb3eb26a93c4e4f70c84adafb5d470bb8
+tb-g1-shape-features	g1-shape-features	1	4	4	4	4	action-words	implemented	角や辺、丸い部分を観察する。	14c23c48d4382053c410f395c9d9d1bea9719e370e704e4211e17a58efa8d4fe
+tb-g1-compose-decompose	g1-compose-decompose	1	6	6	6	6	manual-review	implemented	一枚の正方形を同じ二つの三角形に分け、戻しても確かめる。	0dd5726bccb58a7c227aad3208d4f781451e2eb4720a1cecfb36da1289b4ab98
+tb-g1-position	g1-position	1	40	40	40	40	manual-review	implemented	何番目にはその点自身を含む。右の個数と合わせる。	9a1d66fb9bdf3ad86c4b44178e7199c4c169991cb19e931ffc0f1be9717aaf03
 tb-g2-tri-quad	g2-tri-quad	2	4	4	4	4	action-words	next-g2	直線で囲まれた辺の数で分類する。	788343ce5cb8fea7bd15e1a22df2e32cab8a177501cf9ae698e40b246771d363
 tb-g2-rect-square-righttri	g2-rect-square-righttri	2	4	4	4	4	manual-review	next-g2	辺の長さだけでなく直角を確かめる。	d8f10850443cb6f2d7cba2dae1d3b6cf3648b1f91fb0eb9a4de53510ac4df1f6
 tb-g2-box-shape	g2-box-shape	2	4	4	4	4	action-words	next-g2	前後・左右・上下の3組の面を数える。	5d214cecbbccdd7d69230b79e409fc0910b4a2115f6407b6dfb4f6c87f8da7f9

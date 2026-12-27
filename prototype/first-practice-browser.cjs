@@ -25,7 +25,8 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
   assert(await before.locator('#hint').isVisible());
   console.log('51a41c6: problem and hint only, no separate example on entry');
   await before.close();
-  for(const [topic,width] of [['as-add-transfer',320],['s1-tens',1024],['s1-count-visual',390],['tb-n1-equal-share',390],['a-complement',320],['as-sub-transfer',390],['s1-match-visual',390],['s1-compare-visual',1024]]){
+  const selected=process.env.FIRST_PRACTICE_TOPICS?.split(',').map((id,i)=>[id,[320,390,1024][i%3]]);
+  for(const [topic,width] of selected||[['as-add-transfer',320],['s1-tens',1024],['s1-count-visual',390],['tb-n1-equal-share',390],['a-complement',320],['as-sub-transfer',390],['s1-match-visual',390],['s1-compare-visual',1024]]){
    const page=await browser.newPage({viewport:{width,height:850},hasTouch:width<400});
    const issues=[];page.on('pageerror',error=>issues.push(error.message));
    await page.goto(url+'?topic='+topic);
@@ -39,6 +40,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
    const dialog=page.getByRole('dialog',{name:'別の数で やってみよう'});
    await dialog.waitFor();
    await dialog.getByText('見本 1（全3手）',{exact:true}).waitFor();
+   if(topic==='tb-me1-clock')assert(await dialog.locator('svg').count()>0);
    const first=await dialog.locator('.practice-model-figure').textContent();
    const next=dialog.getByRole('button',{name:'つぎの動き'});
    await next.press('Enter');
@@ -56,7 +58,8 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
    await page.locator('#practice-first-example p').waitFor();
    const pool=require('../docs/'+pack.topics[topic].pool.url);
    const answer=pool.rows.find(row=>row.prompt===state.pending.item.prompt).answer;
-   await page.locator('#value').fill(String(answer));
+   if(await page.locator('#choice-answers').isVisible())await page.locator('#choice-answers button[data-value="'+answer+'"]').click();
+   else await page.locator('#value').fill(String(answer));
    await page.locator('#check-answer').click();
    await page.locator('#result-screen').waitFor();
    await page.locator('#next-question').click();

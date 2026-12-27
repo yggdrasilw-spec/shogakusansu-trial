@@ -188,6 +188,28 @@ function updateRecommendation(){const g=$('auto-grade').value;const t=state.next
 function renderTopics(){const old=$('topic').value,g=$('grade').value;const groups=new Map();for(const t of state.topics.filter(t=>!g||String(t.grade)===g)){const key=t.grade?'小'+t.grade+'のめやす':'考え方';if(!groups.has(key)){const group=document.createElement('optgroup');group.label=key;groups.set(key,group);}const option=element('option',label(t.id));option.value=t.id;groups.get(key).append(option);}$('topic').replaceChildren(...groups.values());if([...$('topic').options].some(o=>o.value===old))$('topic').value=old;}
 // Short examples use separate objects and numbers from the practice prompt.
 const firstExamples={
+ 'tb-g1-compose-decompose':{cue:'一まいごとに、向かい合う角を線で結ぼう。線の両側にできる三角を数えよう。',
+   frames:[['□','四角い紙の、左上と右下の角を見ます。'],['◣◥','二つの角を結ぶ線で切ると、一まいから三角が２まい。'],['◣◥ ｜ ◣◥','別の紙でも同じ。２まい切ると三角が４まいです。']]},
+ 'tb-g1-position':{cue:'左はしを１ばん目にしよう。指す点も数えてから、その点より右の点を足そう。',
+   frames:[['● ● ◎ ● ● ● ●','左から３ばん目を二重丸にします。'],['① ② ③ ｜ ● ● ● ●','二重丸も、左から数えた３この中に入れます。'],['3 ＋ 4 ＝ 7','３こと、二重丸より右の４こで、全部７こです。']]},
+ 'tb-g1-shape-features':{cue:'ふちを指でたどろう。まっすぐなところで辺、曲がり角でとまって見よう。',
+   frames:[['⬡','六角形のふちを、角からたどります。'],['⬡　→　1・2・3・4・5・6','角から次の角まで、まっすぐな辺を一つずつ数えます。'],['⬡　には まっすぐな辺が６本','曲がった線を一周する形には、このような直線の辺はありません。']]},
+ 'tb-me1-arbitrary-unit':{cue:'ブロック一つの長さをそろえよう。つなぎ目を重ねず、空けず、左から一つずつ数えよう。',
+   frames:[['■ ｜ ■ ■ ■','同じブロックで、１こ分と３こ分を作ります。'],['■ ■ ■ ■','端と端を重ねずにつなぎます。'],['① ② ③ ④','左から数えて、４こ分です。']]},
+ 'tb-me1-area-compare':{cue:'同じ大きさのますをすきまなく置こう。上下で組を作り、あまったますだけを数えよう。',
+   frames:[['上：■■■■\n下：■','同じ正方形で、二つの広さをおおいます。'],['上：■｜■■■\n下：■｜','一まいずつ組にすると、上に３まい残ります。'],['上は ３まい分 広い','組ができた一まいは差に入れません。']]},
+ 'tb-me1-capacity-compare':{cue:'同じ小さな入れものですりきり一杯ずつ数えよう。二つの杯数を一つずつ対応させよう。',
+   frames:[['上：🥛 🥛 🥛 🥛 🥛\n下：🥛','同じ小さなコップ何杯かに直します。'],['上：🥛 ｜ 🥛 🥛 🥛 🥛\n下：🥛 ｜','一杯ずつ組にして、そろった杯を外します。'],['差は ４杯分','上に残った４杯が、二つのかさの差です。']]},
+ 'tb-me1-clock':{cue:'長いはりの先が12か見よう。ちょうどの時は、短いはりの先の数字を読もう。',
+   frames:[['長いはりを探す','ながいはりはどれか、はりの長さを見ます。'],['長いはり：12','長いはりが12なので、ちょうどの時です。'],['短いはりの数字を読む','短いはりが指している数字が、何時かを表します。']]},
+ 'tb-me1-direct-compare':{cue:'二本の左はしを同じ線に置こう。右はしが先まで届くほうを選び、その長さを数えよう。',
+   frames:[['上：　■■■\n下：■■■■■','端がずれたままだと比べにくいね。'],['上：│■■■\n下：│■■■■■','左はしを同じ線にそろえます。'],['長い方：■■■■■','下のほうが右へ長く伸びています。下の長さは５こ分です。']]},
+ 'tb-me1-indirect-compare':{cue:'動かせないときは、ひもに左と右の端のしるしを書こう。ひものしるしをそろえて比べよう。',
+   frames:[['棚 A：│──│\n棚 B：│──────│','離れた二つの棚は、並べられません。'],['ひも A：●──●\nひも B：●──────●','それぞれの端を、別々のひもに写します。'],['しるしの間：２ と ６\n6 − 2 ＝ 4','写した二本の左のしるしをそろえると、差は４こ分です。']]},
+ 'tb-me1-length-compare':{cue:'左はしをそろえ、短い棒の右はしに指を置こう。そこから長い棒の右はしまでを数えよう。',
+   frames:[['上：│■■■■■■■\n下：│■','二本の左はしはそろっています。'],['上：│■｜■■■■■■\n下：│■｜','短い棒の右はしに線を入れると、はみ出した部分が見えます。'],['差：６こ分','長い棒ぜんぶではなく、はみ出した６こ分を数えます。']]},
+ 'tb-me1-quantity-attribute':{cue:'「端から端」「どれだけ入る」「すきまなくおおう」のどれを聞いているか探そう。',
+   frames:[['📦','はこの大きさには、たしかめ方がいくつもあります。'],['ふちに沿う ↔ ／ 中へ入れる ↓ ／ 上をおおう ▦','同じ箱でも、見る場所と動きがちがいます。'],['↔ 端から端 ／ ↓ 入る量 ／ ▦ おおう面','いまの問題がたずねている動きを、自分で選びます。']]},
  's1-count-visual':{cue:'左はしの丸から、一つずつ指でおさえよう。数えた丸はとばして、さいごに言った数を書こう。',
    frames:[['● ● ● ● ●','左はしの丸から 1 と数えます。'],['① ② ③ ● ●','丸と数を一つずつ組にします。'],['① ② ③ ④ ⑤','さいごが 5。丸は 5こです。']]},
  's1-compare-visual':{cue:'上と下を左から一つずつ組にしよう。組にならない絵があるほうを見よう。',
@@ -211,9 +233,20 @@ function firstExample(p){
  const model=firstExamples[p?.topic];
  if(!model)return null;
  const prompt=p.item.prompt;
+ if(p.topic==='tb-me1-clock'){
+  const hour=/"hour":(\d+)/.exec(prompt)?.[1]==='4'?7:4;
+  return {...model,clock:hour,frames:model.frames.map(([diagram,caption],i)=>
+   i===2?['短いはり：'+hour,hour+'時ちょうどです。']: [diagram,caption])};
+ }
  const count=char=>prompt.split(char).length-1;
  const nums=[...prompt.split('\n図データ：')[0].matchAll(/\d+/g)].map(m=>+m[0]);
  const alternate={
+  'tb-g1-compose-decompose':nums[0]===2?[
+   ['□','左上と右下の角を結びます。'],['◣◥','紙を線のところで切ると、三角が２まい。'],['◣◥ ｜ ◣◥ ｜ ◣◥','３まいの紙からは、三角が６まいです。']]:null,
+  'tb-g1-position':nums[0]===3&&nums[1]===4?[
+   ['● ◎ ● ● ●','左から２ばん目を二重丸にします。'],['① ② ｜ ● ● ●','二重丸まで２こ、右に３こ。'],['2 ＋ 3 ＝ 5','全部で５こです。']]:null,
+  'tb-me1-direct-compare':nums[0]===3&&nums[1]===5?[
+   ['上：■■■■■■\n下：　■■','左の端がずれています。'],['上：│■■■■■■\n下：│■■','左をそろえて右の端を見ます。'],['上の長さは６こ分','長いほうの上の棒を端から端まで数えます。']]:null,
   's1-count-visual':count('●')===5?[
    ['● ● ● ●','左から一つずつ数えます。'],['① ② ● ●','一つに一つの数を合わせます。'],['① ② ③ ④','さいごが４。４こです。']]:null,
   's1-compare-visual':count('●')===4&&count('■')===2?[
@@ -247,7 +280,10 @@ function showFirstExample(model) {
   const next=button(index<model.frames.length-1?'つぎの動き':'見本をはじめから',()=>{
    index=(index+1)%model.frames.length;draw(true);
   });
-  host.replaceChildren(step,figure,element('p',caption),next);
+  const clock=element('div','');
+  if(model.clock)renderVisualTask({prompt:'見本\n図データ：'+JSON.stringify({kind:'clock',hour:model.clock,minute:0})},clock,'tb-me1-clock');
+  else clock.hidden=true;
+  host.replaceChildren(step,clock,figure,element('p',caption),next);
   if(focus)step.focus();
  }
  draw();

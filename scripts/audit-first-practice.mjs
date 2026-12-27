@@ -4,7 +4,8 @@ const read=name=>JSON.parse(fs.readFileSync(new URL(name,import.meta.url)));
 const pack=read('../docs/browser-pack.json');
 const db=JSON.parse(fs.readFileSync(process.argv[2]));
 const active=new Set(db.nodes.filter(node=>node.active&&node.kind==='concept').map(node=>node.id));
-const examples=new Set('s1-count-visual s1-compare-visual s1-match-visual s1-tens a-complement as-add-transfer as-sub-transfer tb-n1-equal-share'.split(' '));
+const ui=fs.readFileSync(new URL('../docs/relearning-ui.js',import.meta.url),'utf8');
+const examples=new Set([...ui.matchAll(/^ '([a-z0-9-]+)':\{cue:/gm)].map(m=>m[1]));
 const owners=new Set();
 const rows=pack.topic_order.map(id=>{
  const t=pack.topics[id];
