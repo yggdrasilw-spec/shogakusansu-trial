@@ -57,7 +57,9 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
    await page.reload();
    await page.locator('#practice-first-example p').waitFor();
    const pool=require('../docs/'+pack.topics[topic].pool.url);
-   const answer=pool.rows.find(row=>row.prompt===state.pending.item.prompt).answer;
+   const firstId=state.pending.item_id;
+   async function submit(item){
+    const answer=pool.rows.find(row=>row.prompt===item.prompt).answer;
    if(await page.locator('#choice-answers').isVisible())await page.locator('#choice-answers button[data-value="'+answer+'"]').click();
    else if(typeof answer==='object'){
     await page.locator('#n').fill(String(answer.n));
@@ -65,11 +67,21 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
    }else await page.locator('#value').fill(String(answer));
    await page.locator('#check-answer').click();
    await page.locator('#result-screen').waitFor();
+   }
+   await submit(state.pending.item);
+   let summary=(await page.evaluate(()=>learningTransport.state())).session_summary.find(row=>row.topic===topic);
+   assert.equal(summary.supported,1);
+   assert.equal(summary.independent_correct,0);
    await page.locator('#next-question').click();
    await page.waitForFunction(()=>!document.querySelector('#attempt').hidden);
    state=await page.evaluate(()=>learningTransport.state());
+   assert.notEqual(state.pending.item_id,firstId);
    assert.equal(state.pending.hint_used,false);
    assert.equal(await page.locator('#practice-first-example').isVisible(),false);
+   await submit(state.pending.item);
+   summary=(await page.evaluate(()=>learningTransport.state())).session_summary.find(row=>row.topic===topic);
+   assert.equal(summary.supported,1);
+   assert.equal(summary.independent_correct,1);
    assert.deepEqual(issues,[]);
    console.log(topic,width,'model → supported → fresh item');
    await page.close();

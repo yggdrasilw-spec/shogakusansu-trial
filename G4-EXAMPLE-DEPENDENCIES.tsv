@@ -25,29 +25,29 @@ tb-g4-parallel-perp	g4-parallel-perp			さんすうひとつずつ:parallel-shap
 tb-g4-position-coordinate	g4-position-coordinate			さんすうひとつずつ:solid-space/8	横だけ動くときは、縦の目盛りを変えずに同じ行を進もう。
 tb-g4-quad-properties	g4-quad-properties		g4-quadrilaterals	さんすうひとつずつ:parallel-shapes/8	向かい合う頂点を二組結び、長さと交わる角を別々に確かめよう。
 tb-g4-quadrilaterals	g4-quadrilaterals		g4-parallel-perp	さんすうひとつずつ:parallel-shapes/6	辺の向きを見て、向かい合う辺のうち平行な組がいくつあるか数えよう。
-tb-m-corresponding-pairs	m-corresponding-pairs			未対応	—
-tb-m-covariation	m-covariation			未対応	—
-tb-m-reasonableness	m-reasonableness			未対応	—
+tb-m-corresponding-pairs	m-corresponding-pairs			さんすうひとつずつ:change-patterns/1	表の同じ列にそろった本数と代金を組にし、一本の列を作ろう。
+tb-m-covariation	m-covariation			さんすうひとつずつ:change-patterns/2	一本の値段はそのまま。本数の「あと何本」が代金に何個分加わるか見よう。
+tb-m-reasonableness	m-reasonableness			さんすうひとつずつ:concept-bridges/3	答えと同じ桁くらいになるか、丸い数でざっと計算して確かめよう。
 tb-me4-area-a-ha	me4-area-a-ha			さんすうひとつずつ:area-measure/11	10m四方の土地を１aとして、100m四方の中に横と縦に何区画か見よう。
 tb-me4-area-unit	me4-area-unit			さんすうひとつずつ:area-measure/10	長さの単位を二つの向きで直してから、1cm²のますを数えよう。
-tb-n4-estimate	n4-estimate		n4-round	未対応	—
-tb-n4-oku-cho	n4-oku-cho			未対応	—
-tb-n4-purposeful-rounding	n4-purposeful-rounding		n4-round-meaning	未対応	—
-tb-n4-round-meaning	n4-round-meaning			未対応	—
+tb-n4-estimate	n4-estimate		n4-round	さんすうひとつずつ:rounding/11	どの数を丸い数にするかを見て、その数に取り替えてかけよう。
+tb-n4-oku-cho	n4-oku-cho			さんすうひとつずつ:large-numbers/2	数字を右から四けたずつ区切り、万・億・兆のまとまりの名前をつけよう。
+tb-n4-purposeful-rounding	n4-purposeful-rounding		n4-round-meaning	さんすうひとつずつ:rounding/3	全部入れる必要があるか、決まった長さの分だけ取るかを先に確かめよう。
+tb-n4-round-meaning	n4-round-meaning			さんすうひとつずつ:rounding/7	きりのよい数の前後の真ん中を見つけ、どこまでがその数に丸まるか確かめよう。
 tb-o4-div-properties	o4-div-properties		o3-div-relations	さんすうひとつずつ:division-column/11	どちらも同じ倍率にできるか、わられる数とわる数に同じ印をつけよう。
 tb-o4-four-properties	o4-four-properties			さんすうひとつずつ:calculation-rules/13	一つ分の数が同じ二つの積は、組の数を合わせて書き直そう。
 tb-o4-soroban	o4-soroban		o3-soroban	さんすうひとつずつ:soroban-g4/3	定位点のある軸を一の位とし、右の二本を0.1、0.01として読もう。
-tb-r4-base-comparison	r4-base-comparison			未対応	—
-tb-r4-change-feature	r4-change-feature		r4-find-related-quantity	未対応	—
-tb-r4-covary	r4-covary			未対応	—
-tb-r4-difference-or-ratio	r4-difference-or-ratio			未対応	—
-tb-r4-find-related-quantity	r4-find-related-quantity			未対応	—
-tb-r4-linegraph-relation	r4-linegraph-relation		r4-covary	未対応	—
-tb-r4-simple-ratio	r4-simple-ratio		r4-base-comparison	未対応	—
-tb-r4-table-expression	r4-table-expression		r4-covary	未対応	—
-tb-x-all-communicate	x-all-communicate			未対応	—
-tb-x-all-model	x-all-model			未対応	—
-tb-x-all-reflect	x-all-reflect			未対応	—
+tb-r4-base-comparison	r4-base-comparison			さんすうひとつずつ:multiples/6	どちらを１本分に決めたかを先に指で示そう。基準を取り替えると、使う区切りも変わるよ。
+tb-r4-change-feature	r4-change-feature		r4-find-related-quantity	さんすうひとつずつ:change-patterns/5	となり合う数を矢印でつなぎ、各矢印でいくつ増えたかを書こう。
+tb-r4-covary	r4-covary			さんすうひとつずつ:change-patterns/2	表で枚数が何枚動いたかを見て、代金の段にも同じ向きの矢印を書こう。
+tb-r4-difference-or-ratio	r4-difference-or-ratio			さんすうひとつずつ:multiples/5	「何cm長い」では余った部分、「何倍」では短い物差しが何本入るかを見よう。
+tb-r4-find-related-quantity	r4-find-related-quantity			さんすうひとつずつ:multiples/3	代金を知りたいとき、値段の札と買う数だけをまず見つけよう。
+tb-r4-linegraph-relation	r4-linegraph-relation		r4-covary	さんすうひとつずつ:line-graph/13	横へ１時間進んだときの縦の増え方を見て、同じ歩幅を繰り返そう。
+tb-r4-simple-ratio	r4-simple-ratio		r4-base-comparison	さんすうひとつずつ:multiples/2	一組分を長さの目印にして、全体に同じ組が何回入るか数えよう。
+tb-r4-table-expression	r4-table-expression		r4-covary	さんすうひとつずつ:change-patterns/6	表を一列ずつたどり、上の個数から下の代金へ何倍しているか見よう。
+tb-x-all-communicate	x-all-communicate			さんすうひとつずつ:concept-bridges/1	式の数字が図のどこを表すか、指させる言葉で順番に伝えよう。
+tb-x-all-model	x-all-model			さんすうひとつずつ:calculation-rules/6	毎回同じ数がかかる部分と、買う数に合わせて変わる部分を分けよう。
+tb-x-all-reflect	x-all-reflect			さんすうひとつずつ:concept-bridges/3	元の量に戻る逆の操作をして、忘れた数量がないか見るよ。
 tb-x4-formula	x4-formula			さんすうひとつずつ:area-measure/3	公式の縦・横を図の辺に対応させてから、cmの数を入れよう。
 tb-x4-formula-generalize	x4-formula-generalize			さんすうひとつずつ:g4-build-general-rule/1	長方形を変えても同じなのは「一列分×列の数」という数え方だよ。
 tb-x4-symbol-expression	x4-symbol-expression		x3-box-expression	さんすうひとつずつ:g4-build-general-rule/1	○と△に、それぞれ決められた数を置いて式を読もう。
