@@ -1,5 +1,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import vm from 'node:vm';
 const read=name=>JSON.parse(fs.readFileSync(new URL(name,import.meta.url)));
 const pack=read('../docs/browser-pack.json');
 const db=JSON.parse(fs.readFileSync(process.argv[2]));
@@ -7,6 +9,37 @@ const active=new Set(db.nodes.filter(node=>node.active&&node.kind==='concept').m
 const ui=fs.readFileSync(new URL('../docs/relearning-ui.js',import.meta.url),'utf8');
 const examples=new Set([...ui.matchAll(/^ '([a-z0-9-]+)':\{cue:/gm)].map(m=>m[1]));
 const grade=process.argv.includes('--g2')?2:process.argv.includes('--g3')?3:process.argv.includes('--g4')?4:process.argv.includes('--g5')?5:process.argv.includes('--g6')?6:null;
+if(process.argv.includes('--assets')){
+ const require=createRequire(import.meta.url);
+ const registry=require('../docs/sansu-db-links.js');
+ const links=new Map(registry.steps.map(([stage,label,...topics])=>[stage,{label,topics}]));
+ const context=vm.createContext({});
+ vm.runInContext(ui.slice(ui.indexOf('const firstExamples={'),ui.indexOf('function exampleResource(')),context);
+ console.log('grade\ttopic_id\tconcept_id\tlabel\tfirst_hint\tpractice_stage\tstage_label\tpractice_url\tvisual_assets\trepresentative_start\trepresentative_result');
+ for(const t of Object.values(pack.topics).sort((a,b)=>a.grade-b.grade||a.id.localeCompare(b.id))){
+  const item=read('../docs/'+t.pool.url).rows[0];
+  context.assigned={topic:t.id,item};
+  const model=vm.runInContext('firstExample(assigned)',context);
+  assert.ok(model&&model.frames.length===3,t.id);
+  assert.ok(active.has(t.owner),t.owner);
+  const target=links.get(model.step);
+  if(model.step)assert.ok(target?.topics.includes(t.id),t.id+' '+model.step);
+  const extra={
+   'tb-me3-length-measure':'ruler','tb-me3-weight-measure':'ruler',
+   'tb-d3-bar':'bar','tb-d3-classify-table':'table'
+  }[t.id];
+  const visuals=[...new Set([
+   ...(model.scenes||[]).filter(Boolean).map(scene=>scene.kind),
+   model.clock?'clock':null,model.grouping?'freehand grouping':null,extra
+  ].filter(Boolean))];
+  const stageUrl=model.step?new URL(registry.appUrl(model.step,t.id)):'';
+  if(stageUrl)stageUrl.searchParams.set('via','worked-example');
+  console.log([t.grade,t.id,t.owner,t.label,model.cue,model.step||'—',target?.label||'—',
+   stageUrl||'—',visuals.join(',')||'worked figures in text',model.frames[0][0],model.frames[2][0]]
+   .map(value=>String(value).replace(/\s+/g,' ').trim()).join('\t'));
+ }
+ process.exit(0);
+}
 if(grade){
  console.log('topic_id\tconcept_id\ttrial_prerequisites\tdb_hard_prerequisites\tpractice_resource\tfirst_hint');
  for(const t of Object.values(pack.topics).filter(topic=>topic.grade===grade)){

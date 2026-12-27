@@ -1,3 +1,4 @@
+import {createRequire} from 'node:module';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
@@ -153,4 +154,65 @@ test('grade five numeric examples have different answers from the complete quest
  assert.ok(parity.every(({prompt})=>!/^(102|103)は/.test(prompt)));
  const divisor=JSON.parse(read(pack.topics['s5-divisor'].pool.url)).rows;
  assert.ok(divisor.every(({prompt})=>!prompt.startsWith('6は46の')));
+});
+
+test('all 281 contents have a distinct three-step example and any linked stage owns that topic', () => {
+ const require=createRequire(import.meta.url);
+ const registry=require('../docs/sansu-db-links.js');
+ const stages=new Map(registry.steps.map(([stage,,...topics])=>[stage,topics]));
+ const topics=Object.values(pack.topics);
+ assert.equal(topics.length,281);
+ for(const {id,pool} of topics){
+  const item=JSON.parse(read(pool.url)).rows[0];
+  context.assignment={topic:id,item};
+  const model=vm.runInContext('firstExample(assignment)',context);
+  assert.ok(model,id);
+  assert.equal(model.frames.length,3,id);
+  assert.equal(new Set(model.frames.map(([diagram,caption])=>diagram+'\n'+caption)).size,3,id);
+  assert.ok(model.frames.every(([diagram])=>diagram.trim()!==item.prompt.split('\n図データ：')[0].trim()),id);
+  if(model.step)assert.ok(stages.get(model.step)?.includes(id),id+' '+model.step);
+ }
+});
+test('grade six numerical worked results stay outside the complete assigned pools', () => {
+ const outcomes={
+  "s6-frac-div": 0.717948717948718,
+  "s6-frac-mul": 0.40384615384615385,
+  "s6-inverse": 54,
+  "s6-letter": 324,
+  "s6-proportion": 270,
+  "s6-ratio": 88,
+  "s6-scale": 2000,
+  "tb-f6-frac-dec-mix": 1.4038461538461537,
+  "tb-f6-frac-div-int": 0.022727272727272728,
+  "tb-f6-frac-div-meaning": 56,
+  "tb-f6-frac-mul-int": 0.7692307692307693,
+  "tb-f6-frac-mul-meaning": 6,
+  "tb-o6-frac-properties": 2.3076923076923075,
+  "tb-r6-prop-apply": 120,
+  "tb-r6-ratio": 0.2777777777777778,
+  "tb-r6-ratio-meaning": 28,
+  "tb-r6-scale": 8,
+  "tb-x6-letter-meaning": 77,
+  "s6-circle": 1384.74,
+  "s6-prism": 900,
+  "tb-d6-cases": 56,
+  "tb-d6-cases-systematic": 56,
+  "tb-d6-center": 20,
+  "tb-d6-distribution": 11,
+  "tb-d6-dotplot": 8,
+  "tb-d6-histogram": 3,
+  "tb-d6-median": 21,
+  "tb-d6-mode": 14,
+  "tb-g6-scale-correspondence": 1.5,
+  "tb-g6-scale-shape": 60,
+  "tb-g6-symmetry-properties": 14,
+  "tb-me6-approx-area": 16
+};
+ for(const [topic,value] of Object.entries(outcomes)){
+  const rows=JSON.parse(read(pack.topics[topic].pool.url)).rows;
+  for(const {answer} of rows){
+   const numeric=typeof answer==='object'?answer.n/answer.d:answer;
+   assert.ok(Math.abs(value-numeric)>1e-10,topic+' repeats '+numeric);
+  }
+ }
 });

@@ -188,6 +188,23 @@ function updateRecommendation(){const g=$('auto-grade').value;const t=state.next
 function renderTopics(){const old=$('topic').value,g=$('grade').value;const groups=new Map();for(const t of state.topics.filter(t=>!g||String(t.grade)===g)){const key=t.grade?'小'+t.grade+'のめやす':'考え方';if(!groups.has(key)){const group=document.createElement('optgroup');group.label=key;groups.set(key,group);}const option=element('option',label(t.id));option.value=t.id;groups.get(key).append(option);}$('topic').replaceChildren(...groups.values());if([...$('topic').options].some(o=>o.value===old))$('topic').value=old;}
 // Short examples use separate objects and numbers from the practice prompt.
 const firstExamples={
+ 's6-circle':{cue:'円を等しい扇形に分けて交互に並べ、横と縦が円のどの長さか見よう。',step:'circle-area/2',frames:[["半径21cmの円を、ピザのように等分する","中心からふちまでの長さが、どの扇形も21cmです。"],["扇形を上・下交互に並べる","細かく分けるほど長方形に近づきます。縦は半径、横は円周の半分に近づきます。"],["21×21×3.14＝1384.74cm²","円周の半分は半径×円周率。これに高さの半径をかけます。"]]},
+ 's6-prism':{cue:'同じ底面がいくつ重なるかを、底面どうしの間の高さで考えよう。',step:'prism-volume/1',frames:[["底面積45cm²、高さ20cmの柱体","底から高さ１cm分を、同じ厚さの一層として見ます。"],["厚さ１cm分は45cm³。それが20層","底面の形が三角形でも円でも、同じ底面が続く柱体では層の形は変わりません。"],["45×20＝900cm³","底面積×底面に垂直な高さで求めました。"]]},
+ 'tb-d6-cases':{cue:'一つ目を固定し、二つ目の候補をすべて並べてから次の一つ目に移ろう。',step:'counting-cases/3',frames:[["表紙が７色、留め具が８色。それぞれ１色選ぶ","先に表紙の１色を選び、留め具８色を横一列に並べます。"],["８通りの列を表紙７色分つくる","一列の中に同じ組がなく、列が変わると表紙が変わります。"],["７×８＝56通り","どの表紙にもどの留め具でも付けられる条件です。"]]},
+ 'tb-d6-cases-systematic':{cue:'先頭で場合分けし、同じ物を二回使わない条件を枝ごとに確かめよう。',step:'counting-cases/2',frames:[["８枚の番号札から２枚。置く順も区別する","最初を１に固定すると、次の札は２〜８の７枚です。"],["先頭の札を一つずつ取り替える","どの先頭でも、その札を除いた７枚が次の候補です。"],["８×７＝56通り","「１→２」と「２→１」はこの問いでは別の並びです。"]]},
+ 'tb-d6-center':{cue:'足してならした値が何を代表するか考え、一つだけ大きな値がある場合を比べよう。',step:'data-investigation/4',frames:[["配送にかかった時間が12分、12分、36分","三つの合計は60分です。"],["合計60分を同じ大きさの三つに配る","ならした値は20分。実際の三回に20分の記録はありません。"],["平均20分 ／ いつもの短い２回は12分","平均は全部の値を使うので、大きな値があるとそちらに引かれます。"]]},
+ 'tb-d6-critical':{cue:'「誰を、いつ、どの条件で調べたか」を結論にも付けよう。',step:'data-investigation/7',frames:[["朝７時に駅前で自転車と徒歩の人数を数えた","場所は駅前、時刻は朝７時からの30分間です。"],["その場では自転車36人、徒歩18人","前に通った人、別の道の人の数は集めていません。"],["言えるのは「その30分の駅前では自転車が多かった」","町全体や他の時刻に広げるには、その範囲の記録が要ります。"]]},
+ 'tb-d6-distribution':{cue:'一番左と一番右の点を見つけ、個数と広がりを区別しよう。',step:'data-investigation/3',frames:[["記録の値：４、７、７、15","４と15が両端です。７は二回出ています。"],["数直線の４から15までを一本の線で結ぶ","途中に記録がない場所もあるので、点の数とは別に距離を見ます。"],["範囲は15−4＝11","「記録が４個」と「値の差が11」は、別の見方です。"]]},
+ 'tb-d6-dotplot':{cue:'指定された値の真上だけを見て、積んである点を一つずつ数えよう。',step:'data-investigation/3',frames:[["値３に点２個、値７に点８個、値８に点１個","値が同じ記録は、同じ目盛りの真上に重ねます。"],["７の真上の点だけを下から数える","３と８の列は、同じ図にあっても今は数えません。"],["値７の度数は８","点一つが一回の記録です。"]]},
+ 'tb-d6-histogram':{cue:'階級の左の端は入れ、右の端は次の階級へ送ろう。',step:'data-investigation/1',frames:[["30以上40未満に入る値を探す：29、30、34、39、40","30は「以上」なので入ります。"],["30、34、39を同じ箱に入れる","29は左、40は「未満」に含まれず右の箱です。"],["この階級の度数は３","境目の一つの値を、二つの階級で数えないようにします。"]]},
+ 'tb-d6-median':{cue:'小さい順に並べ、両端から同じ個数ずつ外して中央を見つけよう。',step:'data-investigation/5',frames:[["記録：20、14、28、22","小さい順に並べ直します。"],["14 ｜ 20 ｜ 22 ｜ 28","両端の14と28を外すと、中央に20と22が二つ残ります。"],["中央値は(20＋22)÷２＝21","個数が偶数のときは中央二つの平均です。"]]},
+ 'tb-d6-mode':{cue:'同じ値を同じ場所に積み、一番高くなった列の値を読もう。',step:'data-investigation/6',frames:[["記録：14、13、11、14、13、14","値ごとに一つずつ印を付けます。"],["11：● ／ 13：●● ／ 14：●●●","一番多く積んだ列に注目します。"],["最頻値は14","答えは点の数３ではなく、一番多く出た値です。"]]},
+ 'tb-d6-stat-choice':{cue:'知りたいのが「ならした量」「真ん中」「一番多く出た値」のどれかを先に言葉にしよう。',step:'data-investigation/6',frames:[["来館までの時間：12分、14分、15分、18分、70分","半数ぐらいの人が何分以内で来たかを知りたい場面です。"],["順に並べて真ん中は15分","大きい70分が一つあっても、中央の位置は変わりません。"],["この問いには中央値が合う","一人あたりの時間をならしたいなら平均、同じ値で一番多いものなら最頻値です。"]]},
+ 'tb-g6-scale-correspondence':{cue:'同じ二つの頂点を結ぶ辺を探し、拡大後の長さをもとの長さで割ろう。',step:'scale-drawings/3',frames:[["元の図の辺PQが12cm、拡大した図の辺P′Q′が18cm","PとP′、QとQ′が対応する頂点です。"],["18÷12","別の辺と混ぜず、同じ辺の拡大後と拡大前を一組として使います。"],["拡大率は1.5倍","他の対応辺も同じ倍率になり、角の開きは変わりません。"]]},
+ 'tb-g6-scale-shape':{cue:'もとの図と拡大図で同じ位置にある辺を見つけ、その長さに倍率をかけよう。',step:'scale-drawings/5',frames:[["元の図：たて20cm、横12cm。３倍に拡大","まず、たての辺を両方の図で指します。"],["たて20×３、横12×３","角の開きではなく、対応する辺の長さを３倍にします。"],["対応する辺はたて60cm・横36cm","面積はたて・横の両方が変わるので、長さの３倍とは分けて考えます。"]]},
+ 'tb-g6-symmetry':{cue:'折り返して重なるかと、中心で半回転して重なるかを別々に試そう。',step:'shape-symmetry/7',frames:[["横長の、斜めに傾いた平行四辺形","二本の対角線の交点を中心にします。"],["半回転すると向かいの頂点が重なる","斜めで縦横の長さも違うこの図形は、折り返して重なる線がないことも試せます。"],["この図は点対称。線対称は折り返しで確かめる","図形によって両方に当てはまる場合もあります。"]]},
+ 'tb-g6-symmetry-properties':{cue:'軸へまっすぐ下ろした線を反対側へ延ばし、同じ距離の点を取ろう。',step:'shape-symmetry/3',frames:[["対称軸から点Pまでの垂直な距離が14cm","先に軸と直角になる補助線を引きます。"],["補助線上で、軸から反対側へ14cmを取る","軸は二つの対応点のちょうど中間を通ります。"],["点P′の距離も14cm","斜めに測った長さではなく、軸に垂直な距離です。"]]},
+ 'tb-me6-approx-area':{cue:'全部入るますと、境界をまたぐますを分けて数え、境界は二つで１ますと見積もろう。',step:'approximate-measures/7',frames:[["1cm²のます目。形の中に完全に入るのが14ます、境界は４ます","完全なますと、線が横切るますを別のしるしにします。"],["境界４ますを半ますずつとして、２ます分","境界に入る面積は、本当はますごとに違います。"],["14＋4÷2＝約16cm²","ますの半分という見方を決めて出した、おおよその面積です。"]]},
  's6-frac-div':{cue:'わる数を１にする倍率を見つけ、わられる数にも同じ倍率をかけよう。',step:'fraction-divide/4',frames:[["7/13÷3/4","わる数3/4が、１の何分かを見ます。"],["両方を4/3倍 → わる数は１","わられる数も同じ4/3倍にしたので商は変わりません。"],["7/13×4/3＝28/39","28/39に元の3/4をかけると7/13に戻ります。"]]},
  's6-frac-mul':{cue:'同じ面を二つの方向に等分し、色が重なる部分を数えよう。',step:'fraction-multiply/4',frames:[["7/13×3/4","横方向を13等分して７列に印をつけます。"],["縦方向を４等分して３行を選ぶ","面は全部で52ます。両方の印があるのは７×３ますです。"],["7×3 / (13×4)＝21/52","全体は52等分、重なったのは21ますです。"]]},
  's6-inverse':{cue:'表で対応する２つの数をかけ、同じ合計が保たれるか確かめよう。',step:'proportional-change/5',frames:[["216枚を同じ枚数ずつ袋に入れる","袋が３つなら、１袋は72枚です。"],["袋の数を４つにする","袋の数×一袋の枚数は216のままです。"],["216÷4＝54枚","袋が増えると一袋は減ります。０袋では分けられません。"]]},
@@ -494,6 +511,21 @@ function firstExampleScenes(topic,nums){
  const areas=nums[0]*nums[1]===77?9:7;
  const known=(nums.includes(81)||nums.includes(99))?42:81;
  const scenes={
+  's6-circle':[{kind:'circle-sectors',phase:0},{kind:'circle-sectors',phase:1},{kind:'circle-sectors',phase:2}],
+  's6-prism':[{kind:'prism',sides:3},{kind:'prism',sides:3,phase:1}],
+  'tb-d6-cases':[table([['表紙','色１','色２','…','色７'],['留め具の候補',8,8,'…',8]])],
+  'tb-d6-cases-systematic':[table([['最初の札','1','2','…','8'],['次の札の候補','2〜8','1、3〜8','…','1〜7']])],
+  'tb-d6-center':[table([['回','１回目','２回目','３回目'],['時間（分）',12,12,36]]),table([['回','１回目','２回目','３回目'],['ならした時間（分）',20,20,20]])],
+  'tb-d6-distribution':[{kind:'practice-dots',values:[4,7,7,15],target:[4,15]},{kind:'practice-dots',values:[4,7,7,15],target:[4,15]}],
+  'tb-d6-dotplot':[{kind:'practice-dots',values:[3,3,7,7,7,7,7,7,7,7,8],target:[]},{kind:'practice-dots',values:[3,3,7,7,7,7,7,7,7,7,8],target:[7]}],
+  'tb-d6-histogram':[null,table([['30より小さい','30以上40未満','40以上'],['29','30・34・39','40']])],
+  'tb-d6-mode':[{kind:'practice-dots',values:[14,13,11,14,13,14],target:[]},{kind:'practice-dots',values:[14,13,11,14,13,14],target:[14]}],
+  'tb-d6-median':[null,table([['小さい順','１番目','２番目','３番目','４番目'],['記録',14,20,22,28]])],
+  'tb-g6-scale-correspondence':[table([['対応辺','PQ','P′Q′'],['長さ','12cm','18cm']])],
+  'tb-g6-scale-shape':[table([['辺','たて','横'],['もとの長さ','20cm','12cm']]),table([['辺','たて','横'],['もとの長さ','20cm','12cm'],['３倍の長さ','60cm','36cm']])],
+  'tb-g6-symmetry':[{kind:'parallelogram',diagonals:true}],
+  'tb-g6-symmetry-properties':[{kind:'symmetry',a:14},{kind:'symmetry',a:14,phase:1}],
+  'tb-me6-approx-area':[{kind:'approx-grid',phase:0},{kind:'approx-grid',phase:1}],
   's6-frac-div':[fraction(7,13),table([['','わられる数','わる数'],['もとの式','7/13','3/4'],['×4/3','28/39','1']])],
   's6-frac-mul':[{kind:'fraction-grid',phase:0},{kind:'fraction-grid',phase:1},{kind:'fraction-grid',phase:2}],
   's6-inverse':[table([['袋の数',3,4],['一袋の枚数',72,'？']]),table([['袋の数',3,4],['一袋の枚数',72,54],['積',216,216]])],
@@ -867,6 +899,60 @@ function showGroupingPractice(host,topic,grouping){
  toggle.focus();
 }
 
+function makeModelFigure(clock,viewBox,description){
+ const ns='http://www.w3.org/2000/svg';
+ function node(tag,attrs,content){
+  const item=document.createElementNS(ns,tag);
+  for(const [k,v] of Object.entries(attrs))item.setAttribute(k,v);
+  if(content)item.textContent=content;
+  return item;
+ }
+ const svg=node('svg',{viewBox,role:'img','aria-label':description});
+ clock.append(svg);
+ return {svg,node};
+}
+function drawCircleSectors(scene,host){
+ const assembled=scene.phase>0;
+ const description=assembled?'同じ８個の扇形を上下交互に並べた図。縦は半径。横は円周の半分に近づく。':'半径21cmの円を中心から８等分した図。';
+ const {svg,node}=makeModelFigure(host,'0 0 420 184',description);
+ const r=72, half=r*Math.sin(Math.PI/8), height=r*Math.cos(Math.PI/8);
+ const wedge='M 0 0 L '+(-half)+' '+(-height)+' A 72 72 0 0 1 '+half+' '+(-height)+' Z';
+ for(let i=0;i<8;i++){
+  const transform=assembled
+   ?'translate('+(86+i*half)+' '+(i%2===0?126:(126-height))+') rotate('+(i%2?180:0)+')'
+   :'translate(210 90) rotate('+(i*45)+')';
+  svg.append(node('path',{d:wedge,transform,fill:i%2?'#f1ddad':'#badfca',stroke:'#183334','stroke-width':1.5}));
+ }
+ if(assembled){
+  svg.append(node('text',{x:105,y:155,'font-size':17,fill:'#183334'},'横 ≈ 円周の半分'));
+  svg.append(node('text',{x:338,y:100,'font-size':17,fill:'#183334'},'半径'));
+ }else svg.append(node('text',{x:292,y:95,'font-size':15,fill:'#183334'},'半径21cm'));
+}
+function drawPracticeDots(scene,host){
+ const counts=new Map();
+ for(const v of scene.values)counts.set(v,(counts.get(v)||0)+1);
+ const min=Math.min(...counts.keys()),max=Math.max(...counts.keys());
+ const {svg,node}=makeModelFigure(host,'0 0 420 190',[...counts].sort(([a],[b])=>a-b).map(([v,n])=>'値'+v+'に'+n+'個').join('、'));
+ const x=v=>45+330*(v-min)/Math.max(max-min,1);
+ svg.append(node('line',{x1:29,y1:151,x2:391,y2:151,stroke:'#183334','stroke-width':2}));
+ for(let v=min;v<=max;v++){
+  svg.append(node('line',{x1:x(v),y1:151,x2:x(v),y2:160,stroke:'#183334'}));
+  svg.append(node('text',{x:x(v),y:179,'text-anchor':'middle','font-size':16,fill:'#183334'},String(v)));
+  for(let i=0;i<(counts.get(v)||0);i++){
+   const marked=scene.target.includes(v);
+   svg.append(node('circle',{cx:x(v),cy:139-17*i,r:6,fill:marked?'#9a4e0a':'#176659',stroke:'#183334','stroke-width':marked?2:1}));
+  }
+ }
+}
+function drawApproxGrid(scene,host){
+ const {svg,node}=makeModelFigure(host,'0 0 350 166','６列３行のます目。形に完全に含まれる14ますと、外周が横切る四隅の４ます。');
+ svg.append(node('polygon',{points:'55,18 282,18 306,35 306,122 274,144 57,144 42,118 42,42',fill:'#d2eadf',stroke:'#176659','stroke-width':3}));
+ const cell=44,row=42;
+ for(let i=0;i<=6;i++)svg.append(node('line',{x1:42+i*cell,y1:18,x2:42+i*cell,y2:144,stroke:'#46605c'}));
+ for(let i=0;i<=3;i++)svg.append(node('line',{x1:42,y1:18+i*row,x2:306,y2:18+i*row,stroke:'#46605c'}));
+ if(scene.phase)for(const [x,y] of [[64,45],[284,45],[64,128],[284,128]])svg.append(node('text',{x,y,'text-anchor':'middle','font-size':16,fill:'#69370a'},'約½'));
+}
+
 function drawFractionGrid(scene,host){
  const ns='http://www.w3.org/2000/svg';
  const svg=document.createElementNS(ns,'svg');
@@ -1000,6 +1086,9 @@ function showFirstExample(model,topic) {
   if(scene){
    clock.className='visual-board';
    if(scene.kind==='straight-angle')drawStraightAngle(scene,clock);
+   else if(scene.kind==='circle-sectors')drawCircleSectors(scene,clock);
+   else if(scene.kind==='practice-dots')drawPracticeDots(scene,clock);
+   else if(scene.kind==='approx-grid')drawApproxGrid(scene,clock);
    else if(scene.kind==='fraction-grid')drawFractionGrid(scene,clock);
    else if(scene.kind==='average-boxes')drawAverageBoxes(scene,clock);
    else if(['triangle-area-demo','congruent-demo','tri-angle-demo','quad-angle-demo'].includes(scene.kind))drawGeometryExample(scene,clock);

@@ -1,7 +1,9 @@
 const assert=require('node:assert/strict');
 const path=require('node:path');
+const {mkdirSync}=require('node:fs');
 const {execFileSync}=require('node:child_process');
 const pack=require('../docs/browser-pack.json');
+const registry=require('../docs/sansu-db-links.js');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 (async()=>{
  const {previewServer}=await import('../prototype/serve-checkup.mjs');
@@ -25,7 +27,10 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
   assert(await before.locator('#hint').isVisible());
   console.log('51a41c6: problem and hint only, no separate example on entry');
   await before.close();
-  const selected=process.env.FIRST_PRACTICE_TOPICS?.split(',').map((id,i)=>[id,[320,390,1024][i%3]]);
+  const screenshotDir=process.env.FIRST_PRACTICE_SCREENSHOTS;
+ if(screenshotDir)mkdirSync(screenshotDir,{recursive:true});
+ const screenshotTopics=new Set(('s1-count-visual,tb-o2-mul-exchange,b-group,s4-angle,s5-average,s6-frac-mul,s6-circle,tb-d6-dotplot').split(','));
+ const selected=process.env.FIRST_PRACTICE_TOPICS?.split(',').map((id,i)=>[id,[320,390,1024][i%3]]);
   for(const [topic,width] of selected||[['as-add-transfer',320],['s1-tens',1024],['s1-count-visual',390],['tb-n1-equal-share',390],['a-complement',320],['as-sub-transfer',390],['s1-match-visual',390],['s1-compare-visual',1024]]){
    const page=await browser.newPage({viewport:{width,height:850},hasTouch:width<400});
    const issues=[];page.on('pageerror',error=>issues.push(error.message));
@@ -42,9 +47,19 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
    await dialog.getByText('見本 1（全3手）',{exact:true}).waitFor();
    if(topic==='tb-me1-clock')assert(await dialog.locator('svg').count()>0);
    const first=await dialog.locator('.practice-model-figure').textContent();
+   assert.notEqual(first.trim(),problem.trim(),topic+' repeats the practice prompt');
+   const link=dialog.getByRole('link',{name:'操作する教材を開く（別タブ）'});
+   if(await link.count()){
+    const url=new URL(await link.getAttribute('href'));
+    const stage=url.hash.slice(1);
+    assert.ok(registry.steps.some(([id,,...topics])=>id===stage&&topics.includes(topic)),topic+' links to '+stage);
+    assert.equal(url.searchParams.get('topic'),topic);
+    assert.equal(url.searchParams.get('via'),'worked-example');
+   }
    const next=dialog.getByRole('button',{name:'つぎの動き'});
    await next.press('Enter');
    await dialog.getByText('見本 2（全3手）',{exact:true}).waitFor();
+   if(screenshotDir&&screenshotTopics.has(topic))await dialog.screenshot({path:path.join(screenshotDir,topic+'.png')});
    await next.click();
    await dialog.getByText('見本 3（全3手）',{exact:true}).waitFor();
    assert.notEqual(await dialog.locator('.practice-model-figure').textContent(),first);
