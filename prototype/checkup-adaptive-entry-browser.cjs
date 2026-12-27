@@ -10,7 +10,7 @@ const entrance='https://yggdrasilw-spec.github.io/shogakusansu-trial/';
 const prefix=new URL(entrance).pathname;
 const mime={'.html':'text/html','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.svg':'image/svg+xml'};
 const active=page=>page.evaluate(()=>JSON.parse(localStorage.getItem('sansu-step:checkup:1')));
-async function fixture(context,candidate){
+async function fixture(context,candidate,baseline='bdba3cf'){
   await context.route('**/*',async route=>{
     const url=new URL(route.request().url());
     if(url.origin!==new URL(entrance).origin||!url.pathname.startsWith(prefix))return route.abort();
@@ -20,7 +20,7 @@ async function fixture(context,candidate){
     if(!fs.existsSync(file)||!fs.statSync(file).isFile())return route.fulfill({status:404});
     const type=mime[path.extname(file)]||'application/octet-stream';
     const body=!candidate&&['checkup/engine.mjs','checkup/ui.mjs'].includes(relative)
-      ? execFileSync('git',['show','bdba3cf:docs/'+relative],{cwd:path.resolve(__dirname,'..')})
+      ? execFileSync('git',['show',baseline+':docs/'+relative],{cwd:path.resolve(__dirname,'..')})
       : fs.readFileSync(file);
     return route.fulfill({status:200,body,contentType:type+'; charset=utf-8'});
   });
@@ -105,10 +105,11 @@ async function branch(browser,bank,held){
       const wrong=original.choices?.find(value=>value!==original.answer)||Object.values(original.predictions||{})[0]||'0';
       await submit(page,{...original,answer:wrong});
     }
-    const reason=held?'表し方のちがう問題':'ちがう問題';
+    const reason=held?'前の問題は保留にしました。次は別の内容':'ちがう問題';
     await page.locator('.next-question-reason').filter({hasText:reason}).waitFor();
     const next=await active(page);
-    assert.equal(next.focus,first.focus);
+    if(held)assert.notEqual(next.focus,first.focus);
+    else assert.equal(next.focus,first.focus);
     assert.notEqual(next.active,first.active);
     assert.equal(next.answers[0].result,held?'held':'wrong');
     await page.getByText('ここまでの進み方',{exact:true}).press('Enter');
@@ -159,6 +160,47 @@ async function inference(browser,bank){
     console.log('1024px keyboard: two independent contexts, tentative related inference, progress, and explanation');
   }finally{await context.close();}
 }
+async function accessHold(browser,bank,engine,anchor,fallback,reason,candidate,expected){
+  const context=await browser.newContext({viewport:{width:390,height:850},hasTouch:true,isMobile:true});
+  try{
+    const original=bank.families.find(f=>f.code===anchor);
+    const other=bank.families.find(f=>f.code===fallback);
+    const starting=engine.transition({...bank,families:[original,other]},engine.create(),'start',
+      {grade:original.grade,revision:0});
+    await context.addInitScript(saved=>{
+      const key='sansu-step:checkup:1';
+      if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(saved));
+    },starting);
+    await fixture(context,candidate,'fa378ee');
+    const page=await context.newPage();
+    await page.goto(entrance);
+    await page.getByRole('link',{name:'総チェックを はじめる'}).tap();
+    await page.locator('.prompt').waitFor();
+    assert.equal((await active(page)).active,original.items[0].id);
+    if(anchor==='F')assert(await page.locator('#denominator').isVisible());
+    if(anchor==='A')assert(await page.getByText('cm²',{exact:true}).isVisible());
+    await page.getByText('読み方や入力が気になる',{exact:true}).tap();
+    const hold=reason==='reading'?'文の読み方を確認したい':'入力を確認したい';
+    await page.getByRole('button',{name:hold,exact:true}).tap();
+    const message=!candidate?'表し方のちがう問題':anchor==='G4B2READ'?'同じ内容を、読むところが少ない別の問題':'前の問題は保留にしました。次は別の内容';
+    await page.locator('.next-question-reason').filter({hasText:message}).waitFor();
+    const saved=await active(page);
+    assert.equal(saved.active,expected);
+    assert.equal(saved.answers.at(-1).result,'held');
+    assert.equal(saved.answers.at(-1).reason,reason);
+    if(candidate){
+      await page.getByRole('button',{name:'休む',exact:true}).tap();
+      await page.getByRole('button',{name:'つづきから'}).waitFor();
+      await page.reload();
+      await page.getByRole('button',{name:'つづきから'}).tap();
+      await page.locator('.next-question-reason').filter({hasText:message}).waitFor();
+      assert.equal((await active(page)).active,expected);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390);
+    }
+    console.log((candidate?'candidate':'fa378ee')+' '+original.items[0].id+' ['+reason+'] → '+expected);
+  }finally{await context.close();}
+}
+
 (async()=>{
   const {withPublishedBank,grade3BatchFiles,upperBatchFiles}=await import(pathToFileURL(path.join(root,'checkup/batches.mjs')).href);
   const read=file=>JSON.parse(fs.readFileSync(path.join(root,'checkup',file),'utf8'));
@@ -170,5 +212,15 @@ async function inference(browser,bank){
     await branch(browser,bank,false);
     await branch(browser,bank,true);
     await inference(browser,bank);
+    const engine=await import(pathToFileURL(path.join(root,'checkup/engine.mjs')).href);
+    for(const [code,other,reason,oldId,newId] of [
+      ['A','G4DECUNIT','reading','A2','G4DECUNIT-1'],
+      ['F','R','input','F2','R1'],
+      ['P','D','reading','P2','D1'],
+    ]){
+      await accessHold(browser,bank,engine,code,other,reason,false,oldId);
+      await accessHold(browser,bank,engine,code,other,reason,true,newId);
+    }
+    await accessHold(browser,bank,engine,'G4B2READ','G4LINE','reading',true,'G4B2READ-3');
   }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

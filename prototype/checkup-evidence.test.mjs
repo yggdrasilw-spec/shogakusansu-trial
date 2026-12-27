@@ -159,14 +159,14 @@ function trace(implementation,grade,mode){
     ids.push(item.id);
     if(ids.length>12)assert.fail('round exceeded budget');
     const wrongValue=item.choices?.find(choice=>!implementation.equalValue(choice,item.answer))??(item.answer==='0'?'99':'0');
-    const reaction=mode==='mixed'&&ids.length%4===2?{reason:'reading'}:
+    const reaction=mode==='mixed'&&ids.length%4===2?{reason:'skip'}:
       mode==='mixed'&&ids.length%4===3?{value:wrongValue}:{value:item.answer};
     advance('answer',reaction);
   }
   return {ids,state:s};
 }
 
-test('all-correct and mixed-response routes preserve item order and stored state',()=>{
+test('all-correct and mixed routes with ordinary skips preserve item order and stored state',()=>{
   for(let grade=1;grade<=6;grade++){
     for(const mode of ['correct','mixed']){
       assert.deepEqual(trace(engine,grade,mode),trace(baseline,grade,mode),grade+' '+mode);

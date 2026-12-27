@@ -80,7 +80,7 @@ test('right, ordinary error, reading, input and guess choose different routes wi
   assert.equal(runs.get('wrong').progress().suggestedPractice,null);
   for(const kind of ['reading','input']){
     const run=runs.get(kind);
-    assert.equal(run.progress().nextReason.kind,'accessible');
+    assert.equal(run.progress().nextReason.kind,'access-deferred');
     assert.equal(run.progress().nextReason.heldReason,kind);
     assert.equal(run.progress().direct,0);
     run.own();
@@ -224,11 +224,117 @@ test('reading or input holds after a harder question do not force an unrelated e
     const harder=run.state.focus;
     const grade=family(harder).grade;
     run.act('answer',{reason});
-    assert.equal(run.state.focus,harder);
-    assert.equal(run.progress().nextReason.kind,'accessible');
+    assert.notEqual(run.state.focus,harder);
+    assert.equal(run.progress().nextReason.kind,'access-deferred');
     assert.equal(run.state.answers.at(-1).result,'held');
     assert.equal(datum(run,family(harder).target).directWrong,0);
     run.own();
     assert.ok(family(run.state.focus).grade>=grade);
+  }
+});
+
+test('published access holds used unrelated probes for A, F and P; candidate marks those anchors held',()=>{
+  const source=execFileSync('git',['show','fa378ee:docs/checkup/engine.mjs'],{cwd:fileURLToPath(new URL('../',import.meta.url))});
+  return import('data:text/javascript;base64,'+source.toString('base64')).then(published=>{
+    for(const [code,fallback,previousId] of [['A','G4DECUNIT','A2'],['F','R','F2'],['P','D','P2']]){
+      const first=family(code),other=family(fallback);
+      const data={...bank,families:[first,other]};
+      for(const reason of ['reading','input']){
+        const prior=replay(published,data);prior.act('start',{grade:first.grade});prior.act('answer',{reason});
+        assert.equal(prior.q.id,previousId,code+' '+reason);
+        assert.equal(prior.progress().nextReason.kind,'accessible');
+        const run=replay(next,data);run.act('start',{grade:first.grade});
+        assert.equal(run.q.id,first.items[0].id);
+        run.act('answer',{reason,value:first.items[0].answer});
+        assert.equal(run.q.id,other.items[0].id);
+        assert.equal(run.progress().nextReason.kind,'access-deferred');
+        assert.equal(run.progress().nextReason.heldReason,reason);
+        assert.equal(datum(run,first.target).state,'held');
+        assert.equal(run.state.answers.at(-1).reason,reason);
+        assert.equal(run.progress().direct,0);
+        assert.equal(run.progress().suggestedPractice,null);
+      }
+      const wrongRun=replay(next,data);wrongRun.act('start',{grade:first.grade});
+      const input=wrong(wrongRun.q);
+      wrongRun.act('answer',{value:input});
+      assert.equal(wrongRun.q.id,next.chooseProbe(first,input).id);
+      assert.equal(wrongRun.progress().nextReason.kind,'contrast');
+    }
+  });
+});
+
+test('only reviewed same-concept reading alternatives replace the held question',()=>{
+  for(const code of ['G4B2READ','G4B2TWO']){
+    const first=family(code),other=family('G4LINE');
+    const data={...bank,families:[first,other]};
+    const run=replay(next,data);run.act('start',{grade:4});
+    run.act('answer',{reason:'reading'});
+    assert.equal(run.q.id,code+'-3');
+    assert.equal(run.q.target,first.target);
+    const chartRows=q=>q.prompt.split('\n').filter(line=>/^\d+｜/.test(line)).length;
+    assert.ok(chartRows(run.q)<chartRows(first.items[0]));
+    assert.equal(run.progress().nextReason.kind,'accessible');
+    run.act('pause');
+    const restored=replay(next,data,JSON.parse(JSON.stringify(run.state)));
+    restored.act('resume');
+    assert.equal(restored.q.id,code+'-3');
+    assert.equal(restored.progress().nextReason.kind,'accessible');
+    restored.own();
+    assert.equal(datum(restored,first.target).directCorrect,1);
+    assert.equal(restored.q.id,other.items[0].id);
+    const input=replay(next,data);input.act('start',{grade:4});input.act('answer',{reason:'input'});
+    assert.equal(input.q.id,other.items[0].id);
+    assert.equal(input.progress().nextReason.kind,'access-deferred');
+  }
+  const t=replay(next,{...bank,families:[family('T'),family('NCOUNT')]});
+  t.act('start',{grade:1});t.act('answer',{reason:'reading'});
+  assert.equal(t.q.id,'NCOUNT1'); // T2 changes the numbers, leaving the wording burden.
+  assert.equal(t.progress().nextReason.kind,'access-deferred');
+});
+
+test('a constructed response can lead to an existing same-target selection on an input hold',()=>{
+  const t=family('T');
+  const [a,p,...rest]=t.items;
+  const choices=[p.answer,String(Number(p.answer)+1)];
+  const topic={...t,items:[a,{...p,choices},...rest]};
+  const data={...bank,families:[topic,family('NCOUNT')]};
+  const run=replay(next,data);run.act('start',{code:'T'});run.act('answer',{reason:'input'});
+  assert.equal(run.q.id,p.id);
+  assert.equal(run.progress().nextReason.kind,'accessible');
+  assert.throws(()=>run.act('answer',{value:'not a choice'}),/invalid_input/);
+  run.own();
+  assert.equal(run.state.step,'summary');
+  assert.equal(datum(run,t.target).directCorrect,1);
+  const noChoice=replay(next,{...bank,families:[t]});
+  noChoice.act('start',{code:'T'});noChoice.act('answer',{reason:'input'});
+  assert.equal(noChoice.state.step,'summary');
+  assert.equal(datum(noChoice,t.target).state,'held');
+});
+
+test('round-boundary and legacy saves never schedule an invalid access probe',()=>{
+  for(const [code,expected] of [['G4B2READ','G4B2READ-3'],['A','G4LINE-1']]){
+    const data={...bank,families:[family(code),family('G4LINE')]};
+    const starter=replay(next,data);starter.act('start',{grade:4});
+    const run=replay(next,data,{...starter.state,scanCount:11});
+    run.act('answer',{reason:'reading'});
+    assert.equal(run.state.step,'summary');
+    assert.equal(run.state.scanCount,12);
+    const restored=replay(next,data,JSON.parse(JSON.stringify(run.state)));
+    restored.act('survey');
+    assert.equal(restored.q.id,expected);
+    assert.equal(restored.progress().nextReason.kind,code==='A'?'access-deferred':'accessible');
+    if(code!=='A')continue;
+
+    const legacy={...run.state,queue:['A','G4LINE'],followups:{A:'A2'},
+      routing:{...run.state.routing,deferredReason:'reading'}};
+    const pending=replay(next,data,legacy);pending.act('survey');
+    assert.equal(pending.q.id,'G4LINE-1');
+    assert.equal(pending.progress().nextReason.kind,'access-deferred');
+    const active=replay(next,data,{...legacy,step:'paused',resumeStep:'question',active:'A2',seen:['A1','A2'],
+      routing:{...legacy.routing,why:{kind:'accessible',from:'A',to:'A',item:'A2',heldReason:'reading'}}});
+    active.act('resume');
+    assert.equal(active.q.id,'A2'); // An already-displayed question and its draft remain resumable.
+    assert.equal(active.progress().nextReason.kind,'access-deferred');
+    assert.equal(datum(active,family('A').target).state,'held');
   }
 });

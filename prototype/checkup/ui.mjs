@@ -1,4 +1,4 @@
-import {create,current,nextCheck,observation,surveyProgress,transition,version,inGradeScope} from './engine.mjs';
+import {create,current,nextCheck,nextQuestionReason,observation,surveyProgress,transition,version,inGradeScope} from './engine.mjs';
 import {grade3BatchFiles,upperBatchFiles,withPublishedBank,resolvedPracticeStep,responseUnit,rulerFigure} from './batches.mjs';
 const main=document.querySelector('#checkup'), storageNote=document.querySelector('#storage-note');
 const key='sansu-step:checkup:1', draftKey=key+':draft';
@@ -253,7 +253,10 @@ const reasonLabels={
   breadth:'別の分野も確かめます。',
   contrast:'同じ内容を、ちがう問題で確かめます。',
   replicate:'同じ内容を、別の場面で確かめます。',
-  accessible:'同じ内容を、表し方のちがう問題で確かめます。',
+  'access-reading':'同じ内容を、読むところが少ない別の問題で確かめます。',
+  'access-input':'同じ内容を、答えを選ぶ問題で確かめます。',
+  'access-deferred':'前の問題は保留にしました。次は別の内容を確かめます。',
+  'access-held':'前の問題は保留にしました。今の問題から続けられます。',
   prerequisite:'今の内容につながる土台を、1問だけ確かめます。',
   'coverage-restart':'まだ出ていない、手前の内容を確かめます。',
 };
@@ -288,6 +291,8 @@ function question(){
   if(!q){summary();return;}
   prepareDraft(q);
   const body=el('div'),form=el('form'),next=el('button','回答を記録','primary');
+  const routeReason=nextQuestionReason(bank,s);
+  const reason=routeReason?.kind==='accessible'?'access-'+routeReason.heldReason:routeReason?.kind;
   const label=q.role==='anchor'?'まずは1問':q.role==='probe'||q.role==='replicate'?'別の数でもう1問':q.role==='delayed'?'日をあけて確認':'別の問題で確認';
   const f=family(s.focus);
   const heading=label+gradeLabel(f);
@@ -295,7 +300,6 @@ function question(){
   const progress=inSurvey ? 'この回の '+(s.scanCount+1)+' 問目・最大12問' : q.role==='delayed' ? 'あとで試す新しい問題' : q.role==='transfer' ? '別の場面の問題' : '練習と別の問題';
   body.append(el('p',title(f)+' ｜ '+progress,'note'));
   const currentProgress=inSurvey&&s.routing ? surveyProgress(bank,s) : null;
-  const reason=currentProgress?.nextReason?.kind;
   if(reason&&reasonLabels[reason])body.append(el('p',reasonLabels[reason],'note next-question-reason'));
   body.append(el('p',q.prompt,'prompt'));
   const ruler=rulerFigure(q);

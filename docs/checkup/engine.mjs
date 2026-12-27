@@ -110,18 +110,23 @@ export const current = (bank,s) => {
   return familyFor(bank,s.focus)?.items.find(q=>q.id===s.active) ||
     (reserve && reserve.id===s.active ? reserve : null);
 };
-function summary(s) { s.active=null; s.step='summary'; }
+function summary(s) { s.active=null; s.step='summary'; delete s.questionReason; }
 function show(s,q) {
   if (!q || s.seen.includes(q.id)) {summary(s);return false;}
+  delete s.questionReason;
   s.active=q.id;s.step='question';s.seen.push(q.id);return true;
 }
-function advanceSurvey(bank,s) {
+function advanceSurvey(bank,s,last,heldReason) {
   while(s.queue.length) {
     s.focus=s.queue.shift();
     const f=familyFor(bank,s.focus);
-    const q=f.items.find(item=>item.id===s.followups?.[s.focus])||f.items[0];
+    const pending=pendingFollowup(s,f);
     if(s.followups) delete s.followups[s.focus];
-    if(!s.seen.includes(q.id)) return show(s,q);
+    if(pending) return showFollowup(s,f,pending.question,pending.reason);
+    const q=f.items[0];
+    if(!s.seen.includes(q.id)){
+      return heldReason?showRoute(s,f,q,'access-deferred',last,heldReason):show(s,q);
+    }
   }
   summary(s);
 }
@@ -326,16 +331,58 @@ function resumeLegacyRouting(bank,s,active) {
   const latest=chosen.filter(f=>shown.has(f.items[0].id)).reduce((max,f)=>Math.max(max,f.grade),1);
   s.routing.frontier=Math.max(s.routing.frontier,latest);
 }
-function accessibleProbe(f,q,reason) {
-  const options=f.items.filter(item=>item.role==='probe');
-  const rank=item=>Number(item.load!=='reduced')+Number(reason==='input'&&Boolean(item.choices)===Boolean(q.choices));
-  return options.sort((a,b)=>rank(a)-rank(b)||(reason==='reading'?a.prompt.length-b.prompt.length:0))[0];
+const accessHold=reason=>reason==='reading'||reason==='input';
+
+// Reviewed pairs with fewer graph rows and the same reading task.
+// A shorter prompt or reduced maths load alone does not qualify.
+const readingAlternatives={
+  'G4B2READ-1':'G4B2READ-3',
+  'G4B2TWO-1':'G4B2TWO-3',
+};
+function isAccessAlternative(original,item,reason) {
+  return original&&item?.role==='probe'&&item.target===original.target&&
+    (reason==='reading'?item.id===readingAlternatives[original.id]:!original.choices?.length&&Boolean(item.choices?.length));
+}
+function accessibleProbe(f,q,reason,seen) {
+  return f.items.find(item=>!seen.includes(item.id)&&isAccessAlternative(q,item,reason));
+}
+function pendingFollowup(s,f) {
+  const id=s.followups?.[f.code];
+  if(!id)return null;
+  const question=f.items.find(item=>item.id===id&&!s.seen.includes(id));
+  if(!question)return null;
+  const last=s.answers.findLast(row=>row.code===f.code&&row.phase==='diagnostic');
+  if(last?.result!=='held'||!accessHold(last.reason))return {question};
+  const source=f.items.find(item=>item.id===last.item);
+  return isAccessAlternative(source,question,last.reason)?{question,reason:last.reason}:null;
+}
+function showFollowup(s,f,q,reason) {
+  return showRoute(s,f,q,reason?'accessible':q.role==='replicate'?'replicate':'contrast',f,reason);
+}
+
+export function nextQuestionReason(bank,s) {
+  const info=s.routing?.why??s.questionReason;
+  if(s.step!=='question'||s.active!==info?.item)return null;
+  if(info.kind!=='accessible')return info;
+
+  // Preserve a displayed question and its draft when opening a pre-fix save.
+  // Explain what that question actually checks, even if its old label was wrong.
+  const family=familyFor(bank,info.from);
+  const held=s.answers.findLast(row=>row.code===info.from&&row.result==='held'&&accessHold(row.reason));
+  const source=family?.items.find(item=>item.id===held?.item);
+  const active=current(bank,s);
+  if(held&&isAccessAlternative(source,active,held.reason))return info;
+  return {...info,kind:active?.target===source?.target?'access-held':'access-deferred'};
 }
 function showRoute(s,f,q,kind,from,heldReason) {
   if(!show(s,q))return false;
   const route=s.routing;
-  if(!route)return true;
-  route.why={kind,from:from?.code||null,to:f.code,item:q.id,...(heldReason?{heldReason}:{})};
+  const why={kind,from:from?.code||null,to:f.code,item:q.id,...(heldReason?{heldReason}:{})};
+  if(!route){
+    if(heldReason)s.questionReason=why;
+    return true;
+  }
+  route.why=why;
   if(q.role==='anchor'&&kind!=='prerequisite'){
     route.frontier=Math.max(route.frontier,f.grade);
     (route.tallies[f.grade]??={anchors:0,correct:0}).anchors++;
@@ -344,20 +391,18 @@ function showRoute(s,f,q,kind,from,heldReason) {
   }
   return true;
 }
-function adaptiveAdvance(bank,s,last,result) {
+function adaptiveAdvance(bank,s,last,result,heldReason) {
   const route=s.routing;
-  if(!route)return advanceSurvey(bank,s);
+  if(!route)return advanceSurvey(bank,s,last,heldReason);
   const available=s.queue.map(code=>familyFor(bank,code)).filter(Boolean);
-  const pending=available.find(f=>s.followups?.[f.code]&&
-    f.items.some(q=>q.id===s.followups[f.code]&&!s.seen.includes(q.id)));
-  if(pending){
-    const q=pending.items.find(q=>q.id===s.followups[pending.code]);
-    const reason=route.deferredReason;
-    delete route.deferredReason;
-    delete s.followups[pending.code];
-    s.queue=s.queue.filter(code=>code!==pending.code);
-    s.focus=pending.code;
-    return showRoute(s,pending,q,reason?'accessible':q.role==='replicate'?'replicate':'contrast',pending,reason);
+  for(const f of available){
+    if(!s.followups?.[f.code])continue;
+    const pending=pendingFollowup(s,f);
+    delete s.followups[f.code];
+    if(!pending)continue;
+    s.queue=s.queue.filter(code=>code!==f.code);
+    s.focus=f.code;
+    return showFollowup(s,f,pending.question,pending.reason);
   }
   const possible=available.filter(f=>f.grade>=route.frontier&&!s.seen.includes(f.items[0].id));
   if(!possible.length){
@@ -379,9 +424,9 @@ function adaptiveAdvance(bank,s,last,result) {
   const next=ranked[0];
   s.queue=s.queue.filter(code=>code!==next.code);
   s.focus=next.code;
-  const kind=route.coverageStart?'coverage-restart':!last?'start':grade>route.frontier?'step-up':'breadth';
+  const kind=heldReason?'access-deferred':route.coverageStart?'coverage-restart':!last?'start':grade>route.frontier?'step-up':'breadth';
   delete route.coverageStart;
-  return showRoute(s,next,next.items[0],kind,last);
+  return showRoute(s,next,next.items[0],kind,last,heldReason);
 }
 const targetErrors=(s,f)=>s.answers.filter(row=>row.code===f.code&&row.result==='wrong'&&row.phase==='diagnostic'&&
   f.items.some(q=>q.id===row.item&&q.target===f.target));
@@ -465,7 +510,7 @@ export function surveyProgress(bank,s,now=Date.now()) {
     withoutDirect:concepts.filter(c=>!c.directCorrect&&!c.directWrong).length,remaining:s.queue.length,
     deferred:s.routing?.deferred?.length??0,
     answeredThisRound:s.scanCount,limit:12,frontierGrade:s.routing?.frontier??null,
-    nextReason:s.step==='question'&&s.active===s.routing?.why?.item?s.routing.why:null,
+    nextReason:nextQuestionReason(bank,s),
     suggestedPractice:s.routing?.practice??null,concepts};
 }
 
@@ -550,7 +595,9 @@ export function transition(bank,input,action,args={},now=Date.now()) {
         s.routing.deferred=[];s.routing.coverage=true;s.routing.coverageStart=true;
       }
       s.scanCount=0;if(s.routing)s.routing.detours=0;
-      adaptiveAdvance(bank,s,family,null);return s;
+      const last=s.answers.at(-1);
+      const held=last?.phase==='diagnostic'&&last.result==='held'&&accessHold(last.reason)&&s.seen.at(-1)===last.item?last:null;
+      adaptiveAdvance(bank,s,held?familyFor(bank,held.code):family,null,held?.reason);return s;
     }
     case 'practice':
       if(input.step!=='summary') throw Error('wrong_screen');
@@ -588,24 +635,25 @@ export function transition(bank,input,action,args={},now=Date.now()) {
         ...(matches.length?{matches}:{})});
       if(phase==='diagnostic') {
         resumeLegacyRouting(bank,s,old);
-        const route=s.routing, wasDetour=route?.why?.kind==='prerequisite', wasAccessible=route?.why?.kind==='accessible';
+        const route=s.routing, wasDetour=route?.why?.kind==='prerequisite';
+        const wasAccessible=(route?.why??s.questionReason)?.kind==='accessible';
         if(route&&old.role==='anchor'&&result==='correct'&&!wasDetour){
           (route.tallies[family.grade]??={anchors:1,correct:0}).correct++;
         }
-        const adapted=route&&!wasDetour&&old.role==='anchor'&&['reading','input'].includes(reason);
-        const followup=adapted?accessibleProbe(family,old,reason):!wasDetour&&old.role==='anchor'&&result==='wrong'?chooseProbe(family,args.value)
+        const heldReason=accessHold(reason)?reason:null;
+        const adapted=!wasDetour&&old.role==='anchor'&&heldReason;
+        const followup=adapted?accessibleProbe(family,old,reason,s.seen):!wasDetour&&old.role==='anchor'&&result==='wrong'?chooseProbe(family,args.value)
           : !wasAccessible&&old.role==='probe'&&['correct','wrong'].includes(result)?family.items.find(q=>q.role==='replicate'):null;
         if(++s.scanCount>=12) {
           if(followup) {
             (s.followups??={})[s.focus]=followup.id;
-            if(route&&adapted)route.deferredReason=reason;
             s.queue.unshift(s.focus);
           }
           if(route&&old.role==='replicate'&&result==='wrong')considerPractice(bank,s,family);
           summary(s);
-        } else if(followup) showRoute(s,family,followup,adapted?'accessible':followup.role==='replicate'?'replicate':'contrast',family,adapted?reason:null);
+        } else if(followup) showFollowup(s,family,followup,adapted?reason:null);
         else if(!(route&&old.role==='replicate'&&result==='wrong'&&considerPractice(bank,s,family))){
-          adaptiveAdvance(bank,s,family,wasDetour?null:result);
+          adaptiveAdvance(bank,s,family,wasDetour?null:result,heldReason);
         }
       } else if(old.id===family.items[4].id&&result==='correct') show(s,nextCheck(family,s,bank));
       else {
