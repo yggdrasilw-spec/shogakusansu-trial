@@ -14,6 +14,20 @@ export const upperBatchFiles=Object.freeze([
 ]);
 
 const establishedStages=new Map([
+  ['G4B2TREND',{target:'m-covariation',topic:'tb-m-covariation',stage:'change-patterns/2'}],
+  ['G4B2REASON',{target:'m-reasonableness',topic:'tb-m-reasonableness',stage:'concept-bridges/3'}],
+  ['G4B4GRAPH',{target:'r4-linegraph-relation',topic:'tb-r4-linegraph-relation',stage:'line-graph/13'}],
+  ['G4B4EXPLAIN',{target:'x-all-communicate',topic:'tb-x-all-communicate',stage:'concept-bridges/1'}],
+  ['G4B4MODEL',{target:'x-all-model',topic:'tb-x-all-model',stage:'calculation-rules/6'}],
+  ['G4B4REFLECT',{target:'x-all-reflect',topic:'tb-x-all-reflect',stage:'concept-bridges/3'}],
+  ['G4B4FORM',{target:'x4-formula',topic:'tb-x4-formula',stage:'area-measure/3'}],
+  ['G4B4GENERAL',{target:'x4-formula-generalize',topic:'tb-x4-formula-generalize',stage:'concept-bridges/1'}],
+  ['G4B4SYM',{target:'x4-symbol-expression',topic:'tb-x4-symbol-expression',stage:'concept-bridges/2'}],
+  ['G5B2EXPR',{target:'x5-quantity-expression',topic:'tb-x5-quantity-expression',stage:'simple-proportion/8'}],
+  ['G5B2MEASURE',{target:'m-equivalence',topic:'tb-m-equivalence',stage:'unit-speed/10'}],
+  ['G5B3FRACORDER',{target:'f5-frac-order-diffden',topic:'tb-f5-frac-order-diffden',stage:'fraction-add-subtract/8'}],
+  ['G5B4EXPRREAD',{target:'x5-expression-read-general',topic:'tb-x5-expression-read-general',stage:'simple-proportion/9'}],
+  ['G6FRULE',{target:'o6-frac-properties',topic:'tb-o6-frac-properties',stage:'fraction-distributive/1'}],
   ['P',{target:'r6-proportion',topic:'s6-proportion',stage:'proportional-change/2'}],
   ['D',{target:'d6-median',topic:'tb-d6-median',stage:'data-investigation/5'}],
   ['G4EQUIV',{target:'f4-equivalent-frac',topic:'tb-f4-equivalent-frac',stage:'fraction-meaning/9'}],
