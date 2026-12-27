@@ -5,6 +5,8 @@ const SansuDbLinks = (() => {
   const appBase = "https://yggdrasilw-spec.github.io/sansu-hitotsuzutsu/";
   const dbBase = "https://yggdrasilw-spec.github.io/shogakusansu-trial/";
   const units = {
+    "fraction-meaning": "分数とは",
+    "fraction-add-sub": "分数のたし算・ひき算（帯分数など）",
     "record-context": "記録を 分けて、表と 棒で くらべる",
     "cross-classification": "二つの 観点で 表を 作る",
     "graph-perspective": "分け方を えらんで 表と 図にする",
@@ -949,6 +951,25 @@ const SansuDbLinks = (() => {
     ["record-context/1","記録を 一つずつ 分けて 表にする","tb-d3-classify-table"],
     ["record-context/2","調べたいことに 合う 表と 棒グラフを 使う","tb-d3-classify-table","tb-d3-bar-read"],
     ["record-context/3","別の 記録から 自分で 根拠を たしかめる","tb-d3-classify-table","tb-d3-bar-read"],
+    ["fraction-meaning/1","同じ 大きさに 等分する","c-unit","tb-f4-fraction-types"],
+    ["fraction-meaning/2","単位分数を いくつか 集める","c-unit","tb-f4-fraction-types"],
+    ["fraction-meaning/3","分ける 前の 全体の 大きさを 見る","c-unit"],
+    ["fraction-meaning/4","数直線で 1より 小さい 分数を 動かす","tb-f4-fraction-types"],
+    ["fraction-meaning/5","数直線で 1を こえるところまで 進む","tb-f4-frac-mixed"],
+    ["fraction-meaning/6","仮分数を 1の まとまりと 残りに 分ける","tb-f4-frac-mixed"],
+    ["fraction-meaning/7","帯分数を 同じ 小片に かえる","tb-f4-frac-mixed"],
+    ["fraction-meaning/8","同じ 分母の 分数の 大きさを くらべる","c-unit","tb-f4-fraction-types"],
+    ["fraction-meaning/9","同じ 1を 分け方を かえて 比べる","tb-f4-equivalent-frac"],
+    ["fraction-meaning/10","真分数・仮分数・帯分数を 見分ける","tb-f4-fraction-types","tb-f4-frac-mixed"],
+    ["fraction-add-sub/1","同じ 大きさの 小片だけを たす","c-same","c-unit"],
+    ["fraction-add-sub/2","同じ 大きさの 小片だけを ひく","c-unit"],
+    ["fraction-add-sub/3","帯分数の 整数と 小片を 分けて たす","tb-f4-frac-mixed","c-same"],
+    ["fraction-add-sub/4","小片を 1に まとめて たす","tb-f4-frac-mixed","c-same"],
+    ["fraction-add-sub/5","残りの 小片が 0になる たし算","tb-f4-frac-mixed","c-same"],
+    ["fraction-add-sub/6","帯分数の 整数と 小片を 分けて ひく","tb-f4-frac-mixed","c-unit"],
+    ["fraction-add-sub/7","1を 小片に くずして ひく","tb-f4-frac-mixed","c-unit"],
+    ["fraction-add-sub/8","整数を 小片に くずして 分数を ひく","tb-f4-frac-mixed","c-unit"],
+    ["fraction-add-sub/9","テープの 場面で、式と 答えを 自分で 決める","tb-f4-frac-mixed"],
   ];
 
   const reviewSixEntry = ["review-six/1", "6年生の まとめ",
