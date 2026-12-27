@@ -28,33 +28,33 @@ s3-tick-value	me3-instrument	s3-tick-step		算数ステップ:個別見本	左�
 s3-tick-visual	me3-instrument	s3-tick-step		さんすうひとつずつ:large-number/5	両端の差を間の数で分け、それから左から印までをたどろう。
 s3-times10	n3-times10	s2-place	n3-man	算数ステップ:個別見本	数字を構成する量を10倍すると、それぞれ左の位にうつるよ。
 s3-weight	me3-weight-gkg		me3-weight-measure	さんすうひとつずつ:weight/6	kgを1000gずつに替えてから、元のgと合わせよう。
-tb-d3-bar	d3-bar			未対応	—
-tb-d3-bar-create	d3-bar-create		d3-bar	未対応	—
-tb-d3-bar-read	d3-bar-read		d3-bar	未対応	—
-tb-d3-bar-scale	d3-bar-scale		d3-bar	未対応	—
-tb-d3-classify-table	d3-classify-table			未対応	—
+tb-d3-bar	d3-bar			さんすうひとつずつ:bar-table/5	二本のぼうの先を同じ目盛りにそろえて、長い方の先から短い方までを見よう。
+tb-d3-bar-create	d3-bar-create		d3-bar	さんすうひとつずつ:bar-table/4	１区間の数を先に見て、表の数まで四角を積み上げよう。
+tb-d3-bar-read	d3-bar-read		d3-bar	さんすうひとつずつ:bar-table/3	先に下の名前をさがそう。その棒の先から左の目盛りへ目を動かそう。
+tb-d3-bar-scale	d3-bar-scale		d3-bar	さんすうひとつずつ:bar-table/3	値が書かれた２本の線を見つけ、その間を何区間で分けたか数えよう。
+tb-d3-classify-table	d3-classify-table			算数ステップ:個別見本	一つ読んだら種類の行へ印を一つ。元の項目にも印をつけよう。
 tb-f3-dec-frac-tenth	f3-dec-frac-tenth		f3-dec-unit,f3-unit-frac	算数ステップ:個別見本	十分の一の小片を、分数と小数の二つの呼び方で読もう。
 tb-f3-dec-meaning	f3-dec-meaning		f3-dec-unit	算数ステップ:個別見本	1Lの線を十に分けた、一つ分が0.1L。水面までの区間を数えよう。
 tb-f3-frac-comparable	f3-frac-comparable		f3-unit-frac	さんすうひとつずつ:fraction-three/6	二本の帯を同じ長さ・同じ分け方にそろえ、色がはみ出す区間の数を数えよう。
 tb-f3-frac-meaning	f3-frac-meaning		n1-equal-share	さんすうひとつずつ:fraction-three/2	１mを同じ長さに何等分したか見て、そのうち取った小片を数えよう。
-tb-g3-angle	g3-angle			未対応	—
-tb-g3-circle-elements	g3-circle-elements			未対応	—
-tb-g3-isosceles-equilateral	g3-isosceles-equilateral		g2-tri-quad	未対応	—
-tb-g3-sphere	g3-sphere			未対応	—
-tb-m-inverse-operation	m-inverse-operation			未対応	—
-tb-m-model	m-model			未対応	—
-tb-m-relative	m-relative			未対応	—
-tb-m-represent	m-represent			未対応	—
+tb-g3-angle	g3-angle			さんすうひとつずつ:triangle/3	頂点を合わせ、片方の辺を重ねて、もう片方がどこまで開くか見よう。
+tb-g3-circle-elements	g3-circle-elements			算数ステップ:個別見本	円の中心を通るまっすぐな線なら、円のはしまでの半径が両側に一つずつあるよ。
+tb-g3-isosceles-equilateral	g3-isosceles-equilateral		g2-tri-quad	さんすうひとつずつ:triangle/1	辺の長さを見て、同じ長さの辺に同じ印を付けよう。
+tb-g3-sphere	g3-sphere			算数ステップ:個別見本	玉の中心を通るところを、まっすぐ切ってできる面を想像しよう。
+tb-m-inverse-operation	m-inverse-operation			算数ステップ:個別見本	増やした分をそのまま取り除いて、増える前に戻そう。
+tb-m-model	m-model			算数ステップ:個別見本	一つ分がどこに書いてあり、同じ一つ分がいくつあるかを分けて読もう。
+tb-m-relative	m-relative			算数ステップ:個別見本	基準の長さをそのまま写し、くらべる方にすき間なく何本入るかを見よう。
+tb-m-represent	m-represent			算数ステップ:個別見本	図の一つの枠を何にするか決め、同じ中身と同じ枠の数を式に移そう。
 tb-me3-length-measure	me3-length-measure		me2-length-unit	算数ステップ:個別見本	棒が０から始まっていないときは、右の目盛りから左の目盛りをひこう。
 tb-me3-metric-prefix	me3-metric-prefix			さんすうひとつずつ:g3-metric-compare/1	キロは1000まとまり。mが1000集まると1kmだよ。
 tb-me3-metric-structure	me3-metric-structure			さんすうひとつずつ:g3-metric-compare/1	何を測る量か先に見よう。重さなら同じ「g」どうしで考えよう。
 tb-me3-weight-measure	me3-weight-measure			さんすうひとつずつ:weight/8	左の値から出発し、一目盛りの重さを、印までの区間数だけ足そう。
 tb-n3-hundred-million	n3-hundred-million		n3-man	さんすうひとつずつ:large-number/3	「万」の単位を保ったまま、1000万を何こ足すか見よう。
 tb-o3-addsub-large	o3-addsub-large		o2-addsub-3simple	さんすうひとつずつ:written/3	同じ位どうしを縦にそろえよう。10まいになった位を一つ左へ交換しよう。
-tb-o3-check-strategy	o3-check-strategy			未対応	—
+tb-o3-check-strategy	o3-check-strategy			算数ステップ:個別見本	答えの商と、一組の数をかけ、あまりを戻して元の数になるか見よう。
 tb-o3-distributive	o3-distributive		o2-mul-properties	さんすうひとつずつ:multiply/6	かっこの中の二つに同じ数をかけて、できた二つの積を足そう。
 tb-o3-estimate	o3-estimate			算数ステップ:個別見本	計算前に、近い十のまとまりへ直した数を確認しよう。
 tb-o3-soroban	o3-soroban			さんすうひとつずつ:soroban-g3/1	梁に付いた玉だけ読もう。上の玉は５、下の玉は一つで１。
-tb-r3-relative-number	r3-relative-number			未対応	—
-tb-x3-box-expression	x3-box-expression			未対応	—
-tb-x3-diagram-expression	x3-diagram-expression			未対応	—
+tb-r3-relative-number	r3-relative-number			算数ステップ:個別見本	基準の１区間を見つけ、くらべる長さの端まで何区間かたどろう。
+tb-x3-box-expression	x3-box-expression			算数ステップ:個別見本	□は同じ一組分がいくつあるか。全部の数を一組の数で分けてみよう。
+tb-x3-diagram-expression	x3-diagram-expression			算数ステップ:個別見本	全体のテープのうち、わかっている側に印を付け、残った側を求めよう。
