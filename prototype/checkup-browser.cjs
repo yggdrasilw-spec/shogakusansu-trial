@@ -396,9 +396,12 @@ async function exercise(browser,base,width,touch) {
     await waitText("#screen-title","途中から続ける");
     await p.reload();await click("つづきから");
     await click("元の内容を別の問題で確かめる");
-    for(const answer of touch?["2","3"]:["1","2"]){
+    const crossChecks=touch ? [["赤い皿","2"],["すずめ","3"]] : [["9−□＝6","1"],["9こ入り","2"]];
+    for(const [prompt,answer] of crossChecks){
+      await waitText(".prompt",prompt);
       const choice=p.getByRole("radio",{name:answer,exact:true});
       if(touch)await choice.tap();else await choice.press("Space");
+      assert.ok(await choice.isChecked(),prompt);
       await click("回答を記録");
     }
     await waitText('[data-family="'+cross+'"]',"自力確認");
