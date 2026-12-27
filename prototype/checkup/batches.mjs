@@ -74,7 +74,25 @@ export function withReleaseBank(original,grade3,upper){
 }
 
 export function withPublishedBank(original,grade3,upper){
-  return appendUniqueFamilies(withReleaseBank(original,grade3,upper),crossGrade);
+  const bank=appendUniqueFamilies(withReleaseBank(original,grade3,upper),crossGrade);
+  const supplements={
+    ADDEST:{
+      prompt:'二つの組は 27点と 46点です。それぞれ いちばん近い10のまとまりにして たすと、見当は何点？',
+      oracle:'estimateAdd',args:[27,46],answer:'80',
+    },
+    G3B3CHECK:{
+      prompt:'色えんぴつを 6本ずつ 分けたら、4組できて、3本 あまりました。かけ算と あまりで かくにんします。はじめは 何本 ありましたか。',
+      oracle:'units',args:[6,4,3],answer:'27',
+    },
+    G5B3FRACORDER:{
+      prompt:'3/8 と 5/14 を比べると？\n1：等しい\n2：右の分数が大きい\n3：左の分数が大きい',
+      oracle:'fractionOrder',args:[3,8,5,14],answer:'3',choices:['1','2','3'],
+    },
+  };
+  const recovery=Object.fromEntries(bank.families.filter(f=>Object.hasOwn(supplements,f.code)).map(f=>[
+    f.code,{...f.items[4],...supplements[f.code],id:f.code+'-reserve-first-1'},
+  ]));
+  return {...bank,recovery};
 }
 
 export function withCheckupBatches(original,[first,...later]){

@@ -73,6 +73,7 @@ export function oracle({oracle:op,args}) {
     case 'sub': return [a-b,1n];
     case 'gap': return [b-a,1n];
     case 'area': case 'mul': case 'tile': case 'array': return [a*b,1n];
+    case 'fractionOrder': return [a*d===c*b?1n:a*d<c*b?2n:3n,1n];
     case 'frac': return [a*d+c*b,b*d];
     case 'pct': case 'conv': return [100n*a,b];
     case 'ratio': case 'div': return [a,b];
@@ -103,7 +104,12 @@ export const create = () => ({
 const phaseFor = q => ['anchor','probe','replicate'].includes(q.role) ? 'diagnostic' : q.role==='delayed' ? 'delayed' : 'independent';
 export const inGradeScope=(family,grade)=>Number.isInteger(family.grade)&&family.grade<=grade;
 const familyFor = (bank,code) => bank.families.find(f=>f.code===code);
-export const current = (bank,s) => familyFor(bank,s.focus)?.items.find(q=>q.id===s.active) || null;
+const reserveFor = (bank,code) => bank?.recovery?.[code];
+export const current = (bank,s) => {
+  const reserve=reserveFor(bank,s.focus);
+  return familyFor(bank,s.focus)?.items.find(q=>q.id===s.active) ||
+    (reserve && reserve.id===s.active ? reserve : null);
+};
 function summary(s) { s.active=null; s.step='summary'; }
 function show(s,q) {
   if (!q || s.seen.includes(q.id)) {summary(s);return false;}
@@ -120,8 +126,14 @@ function advanceSurvey(bank,s) {
   summary(s);
 }
 
-export function nextCheck(family,s) {
-  return family.items.find(q=>['independent','transfer'].includes(q.role)&&!s.seen.includes(q.id));
+export function nextCheck(family,s,bank) {
+  const standard=family.items.find(q=>['independent','transfer'].includes(q.role)&&!s.seen.includes(q.id));
+  if(standard) return standard;
+  const reserve=reserveFor(bank,family.code);
+  if(!reserve||s.step!=='practice'||s.seen.includes(reserve.id)) return undefined;
+  const missed=s.answers.find(e=>e.item===family.items[4].id&&['held','wrong'].includes(e.result));
+  if(missed&&s.practice.some(e=>e.code===family.code&&e.kind!=='link_opened'&&e.revision>missed.revision)) return reserve;
+  return undefined;
 }
 
 export function observation(bank,s,code,now) {
@@ -130,10 +142,14 @@ export function observation(bank,s,code,now) {
   const practice=s.practice.filter(e=>e.code===code);
   const first=rows.find(e=>e.item===f.items[4].id&&e.result==='correct');
   const transfer=rows.find(e=>e.item===f.items[5].id&&e.result==='correct');
-  const pair=first && transfer && first.revision<transfer.revision && first.context!==transfer.context;
-  const delayed=pair && rows.find(e=>e.phase==='delayed'&&e.result==='correct'&&e.at>=transfer.at+2*DAY);
+  const reserve=rows.find(e=>e.item===reserveFor(bank,code)?.id&&e.result==='correct');
+  // A replacement can follow the transfer item. Both roles still require uncued correct answers.
+  const firstContext=first&&transfer&&first.revision<transfer.revision ? first : reserve;
+  const pair=firstContext&&transfer&&firstContext.context!==transfer.context;
+  const due=pair ? Math.max(firstContext.at,transfer.at)+2*DAY : null;
+  const delayed=pair && rows.find(e=>e.phase==='delayed'&&e.result==='correct'&&e.at>=due);
   const delayedAttempt=rows.find(e=>e.phase==='delayed');
-  const pendingDate=pair && !s.seen.includes(f.items[6].id) ? transfer.at+2*DAY : null;
+  const pendingDate=pair && !s.seen.includes(f.items[6].id) ? due : null;
   const observed=rows.filter(e=>e.result==='correct'||e.result==='wrong');
   const disagreement=rows.filter(e=>e.result==='wrong').length;
   const relatedItems=rows.filter(e=>f.items.some(q=>q.id===e.item&&q.target!==f.target)).length;
@@ -198,7 +214,7 @@ export function transition(bank,input,action,args={},now=Date.now()) {
       if(!f||!['practice','summary'].includes(input.step)) throw Error('wrong_screen');
       if(action==='delayed'&&!observation(bank,input,f.code,now).canDelay) throw Error('not_due');
       s.focus=f.code;
-      const q=action==='independent'?nextCheck(f,s):f.items.find(item=>item.role==='delayed');
+      const q=action==='independent'?nextCheck(f,s,bank):f.items.find(item=>item.role==='delayed');
       if(!show(s,q)) throw Error('exhausted');
       return s;
     }
@@ -223,7 +239,7 @@ export function transition(bank,input,action,args={},now=Date.now()) {
           summary(s);
         } else if(followup) show(s,followup);
         else advanceSurvey(bank,s);
-      } else if(old.role==='independent'&&result==='correct') show(s,nextCheck(family,s));
+      } else if(old.id===family.items[4].id&&result==='correct') show(s,nextCheck(family,s));
       else summary(s);
       return s;
     }
