@@ -49,6 +49,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||"playwright");
         assert.equal(await numerator.evaluate(e=>e===document.activeElement),true);
         assert.equal(await denominator.inputValue(),"12");
         await click("休む");
+        await p.getByRole("button",{name:"つづきから",exact:true}).waitFor();
         await p.reload();await click("つづきから");
         assert.equal(await numerator.inputValue(),"10");
         assert.equal(await denominator.inputValue(),"12");
