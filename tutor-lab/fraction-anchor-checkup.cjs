@@ -23,6 +23,10 @@ const server=require('./preview.cjs')()
   if(await advance.isVisible())await advance.tap()
   const story=p.locator('a[href$="#watch/'+id+'"]')
   await story.waitFor()
+  if(code==='G5B3FRACDEC'){
+   const links=await p.locator('.actions a[href*="#watch/"]').evaluateAll(els=>els.map(a=>a.hash))
+   assert.deepEqual(links,['#watch/quotient','#watch/decimalmark'])
+  }
   const before=await state()
   assert.equal(before.answers.at(-1).reason,'hint')
   assert.equal(before.answers.at(-1).result,'held')

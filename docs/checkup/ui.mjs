@@ -757,7 +757,10 @@ function practice(){
     ['f5-frac-to-dec',['decimalmark','分数を小数で読む']],
     ['f5-frac-meaning-integrate',['threeways','長さ・商・割合を見比べる']]
   ]).get(f.target);
-  if(story&&!lesson)links.push(link(story[1]+'説明を見る（別タブ）','../tutor-lab/#watch/'+story[0]));
+  // Keep the targeted prerequisite first. The conversion story uses other examples.
+  if(story&&(!lesson||(f.code==='G5B3FRACDEC'&&lesson[0]!==story[0]))){
+    links.push(link((lesson?'別の見方　':'')+story[1]+'説明を見る（別タブ）','../tutor-lab/#watch/'+story[0]));
+  }
   if(f.code==='F')links.push(link('分数のたし算の動く説明を見る（別タブ）','../tutor-lab/#watch/fraction'));
   if(!reviewed&&related&&related!==f.topic){
     links.push(link('関連する練習：'+pack.topics[related].label+'（別タブ）',local(related)));
