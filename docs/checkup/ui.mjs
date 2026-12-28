@@ -746,6 +746,18 @@ function practice(){
     const [id,name]=lesson;
     links.push(link(name+'（別タブ）','../tutor-lab/#watch/'+id));
   }
+  // Only inside practice, after the item is closed. Never pass learner state.
+  const story=new Map([
+    ["f6-frac-mul-int",["repeatfrac","分数に整数をかける"]],
+    ["f6-frac-div-int",["sharefrac","分数を整数でわる"]],
+    ["f6-frac-dec-mix",["blendfrac","小数と分数のかけ算"]],
+    ["o6-frac-properties",["splitprod","分けても同じ積"]],
+    ['f2-simple-frac',['faircut','同じ大きさに分ける']],
+    ['f5-frac-equivalence-order',['halfmark','半分を目じるしに比べる']],
+    ['f5-frac-to-dec',['decimalmark','分数を小数で読む']],
+    ['f5-frac-meaning-integrate',['threeways','長さ・商・割合を見比べる']]
+  ]).get(f.target);
+  if(story&&!lesson)links.push(link(story[1]+'説明を見る（別タブ）','../tutor-lab/#watch/'+story[0]));
   if(f.code==='F')links.push(link('分数のたし算の動く説明を見る（別タブ）','../tutor-lab/#watch/fraction'));
   if(!reviewed&&related&&related!==f.topic){
     links.push(link('関連する練習：'+pack.topics[related].label+'（別タブ）',local(related)));

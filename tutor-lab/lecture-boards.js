@@ -211,6 +211,14 @@ const variants={
  ofset:{"name":"数直線で みる","heading":"数直線","base":"parts","reason":"分子と分母の逆転→1倍の組数と取り出す組数を別々に動かす"},
  crossgrid:{"name":"帯で みる","heading":"帯","base":"ofset","reason":"分母を残す→細かくなった1ますと全体の数を見比べる"},
  howmany:{"name":"数直線で みる","heading":"数直線","base":"division","reason":"端を元の1mで読む→一組の幅に対してどれだけ残ったかを見る"},
+ repeatfrac:{"name":"数直線で みる","heading":"数直線","base":"parts","reason":"分母まで倍にする→同じ幅のひと切れが何個になったかを見る"},
+ sharefrac:{"name":"ひと切れずつ わける","heading":"ひと切れずつ","base":"faircut","reason":"1全体を人数で割る→色がついた長さの端を先に示す"},
+ blendfrac:{"name":"方眼で みる","heading":"方眼","base":"decimalmark","reason":"小数点を消すだけ→0.1が何個かを10分のいくつと結ぶ"},
+ splitprod:{"name":"コップを まとめる","heading":"コップ","base":"repeatfrac","reason":"片方だけにかける→切っても両方の高さが同じことを示す"},
+ faircut:{"name":"チョコで みる","heading":"チョコ","base":"match","reason":"切れの数だけで判断→端を合わせるか一対一に配る"},
+ halfmark:{"name":"数直線で みる","heading":"数直線","base":"redivide","reason":"分子だけで判断→1/2と一致する目盛りを探す"},
+ decimalmark:{"name":"分けて みる","heading":"わり算","base":"quotient","reason":"分母を先にわる→分子の本数を分母の人数に配る"},
+ threeways:{"name":"水で みる","heading":"水","base":"quotient","reason":"割合に長さの単位をつける→もとにする量と一人分を区別"},
  flipunit:{"name":"帯を のばす・縮める","heading":"帯","base":"howmany","reason":"両方を逆数にする→わる数を1にする倍率がわられる数にかかることを見る"},
 
  hundredths:{"name":"目もりで みる","heading":"目もり","base":"tenths","reason":"0.1を1と取り違える→0から0.1までの間だけを分け直す"},
@@ -293,6 +301,14 @@ function sequence(show,index,alt){
   case 'ofset':return ofsetStory(value,alt)
   case 'crossgrid':return crossgridStory(value,alt)
   case 'howmany':return howmanyStory(value,alt)
+  case 'repeatfrac':return repeatfracStory(value,alt)
+  case 'sharefrac':return sharefracStory(value,alt)
+  case 'blendfrac':return blendfracStory(value,alt)
+  case 'splitprod':return splitprodStory(value,alt)
+  case 'faircut':return faircutStory(value,alt)
+  case 'halfmark':return halfmarkStory(value,alt)
+  case 'decimalmark':return decimalmarkStory(value,alt)
+  case 'threeways':return threewaysStory(value,alt)
   case 'flipunit':return flipunitStory(value,alt)
   case 'growten':case 'splitten':return shiftDecimalStory(value,alt,show.id==='splitten')
   case 'chainadd':return exchangeStory(value,alt,false)
