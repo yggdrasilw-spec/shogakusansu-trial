@@ -337,7 +337,47 @@ function triangleDiagram({b,h,run,side,mirror,half},join){
   return svg;
 }
 
+function elapsedLine({start,end},practice){
+  const label=t=>Math.floor(t/60)+'時'+(t%60?t%60+'分':'');
+  const left=practice?start:start-start%60,right=practice?end:left+60;
+  const x=t=>38+224*(t-left)/(right-left);
+  const middle=left-left%60+60;
+  const desc=practice?label(start)+'から'+label(middle)+'までと、そこから'+label(end)+'まで。線の長さは時間を表します。':
+    label(left)+'から'+label(right)+'までを5分ずつ区切った線。太い線は'+label(start)+'から'+label(end)+'まで。';
+  const long=practice&&end-start>60;
+  const {svg,line,text,dot}=canvas(long?150:123,desc+(long?'下の線は始まりから1時間後の'+label(start+60)+'までです。':''));
+  if(!practice){
+    line(38,59,262,59,ink,{'stroke-width':2});
+    for(let t=left;t<=right;t+=5){
+      const tick=(t-left)%15===0?10:6;
+      line(x(t),59-tick,x(t),59+tick,ink,{'stroke-width':1.6});
+    }
+    text(38,89,label(left));if(end!==right)text(262,89,label(right));
+    text(150,115,'1 目もりは 5 分');
+  }
+  const marks=practice?[start,middle,end]:[start,end];
+  for(let i=1;i<marks.length;i++){
+    const a=x(marks[i-1]),b=x(marks[i]);
+    line(a,59,b,59,i===1?accent:'#b05225',{'stroke-width':6});
+    if(practice&&!long)text((a+b)/2,93,'？ 分');
+  }
+  if(long){
+    const hour=x(start+60);
+    for(const pos of [38,hour])line(pos,62,pos,109,ink,{'stroke-dasharray':'3 3'});
+    line(38,109,hour,109,ink,{'stroke-width':3});
+    text((38+hour)/2,100,'1 時間');
+    text(hour,134,label(start+60));
+  }
+  for(const t of marks){
+    const pos=x(t);
+    dot(pos,59,4,ink);line(pos,35,pos,52,ink);
+    text(pos,26,label(t));
+  }
+  return svg;
+}
+
 export function renderQuestionDiagram(q){
+  if(q.elapsed)return {prompt:q.display,svg:q.component||q.reviewLine?elapsedLine(q.elapsed,q.reviewLine):null};
   if(q.triangle)return {prompt:q.display,svg:triangleDiagram(q.triangle,q.joinCopy)};
   if(q.ratioFigure)return {prompt:q.display,svg:ratioDiagram(q.ratioFigure)};
   if(q.band)return {prompt:q.display,svg:factorBands(q.band)};

@@ -457,6 +457,8 @@ function considerPractice(bank,s,f) {
     code:f.code,kind:'repeated-disagreement',errors:errors.length,contexts:new Set(errors.map(row=>row.context)).size
   };
   if(route.detours||s.scanCount>=11||route.why?.kind==='prerequisite')return false;
+  // Copying the end minute does not by itself suggest a problem converting hours.
+  if(f.items[0].elapsed&&contrastTip(f,s)!==f.hypotheses[0])return false;
   // A height-selection pattern does not justify a detour to rectangle multiplication.
   if(f.quantityReview?.skipRectangleForHeight&&contrastTip(f,s)===f.hypotheses[1])return false;
   const allowed=hardPrerequisites[f.target]||[];
@@ -710,6 +712,7 @@ export function transition(bank,input,action,args={},now=Date.now()) {
       const reason=['reading','input','skip','guess','unsure','support'].includes(args.reason)?args.reason:null;
       const value=rational(args.value);
       const scored=!reason||reason==='support';
+      if(old.elapsed&&(scored||reason==='guess')&&value&&value[0]%value[1]!==0n)throw Error('invalid_input');
       if((scored||reason==='guess')&&(!value||old.choices&&!old.choices.some(choice=>equalValue(choice,args.value)))) throw Error('invalid_input');
       const correct=equal(value,oracle(old));
       const result=scored ? (reason==='support'?'supported_':'')+(correct?'correct':'wrong') : 'held';

@@ -41,7 +41,7 @@ function keepDraft() {
 }
 function prepareDraft(q) {
   if(draft.item===q.id)return;
-  draft={item:q.id,edition:q.edition,format:q.quantity?'decimal':q.format,values:{},guess:false};
+  draft={item:q.id,edition:q.edition,format:q.quantity&&!q.elapsed?'decimal':q.format,values:{},guess:false};
   if(!saved)return;
   try {
     const d=JSON.parse(sessionStorage.getItem(draftKey));
@@ -81,7 +81,8 @@ async function dispatch(action,args={},after) {
       const fraction=draft.format==='fraction';
       const id=fraction?(/^\d{1,12}$/.test((draft.values.numerator||'').normalize('NFKC').trim())?'denominator':'numerator'):'value';
       const field=document.getElementById(id);
-      const msg=fraction?(id==='numerator'?'上の欄に分子を整数で入れてください。':'下の欄に分母を 1 以上の整数で入れてください。'):
+      const msg=current(bank,s).elapsed?'何分かを、整数で入れてください。「分」や「:」は入れません。':
+        fraction?(id==='numerator'?'上の欄に分子を整数で入れてください。':'下の欄に分母を 1 以上の整数で入れてください。'):
         '単位は欄の右にあります。整数か小数を、数だけ入れてください。';
       report(msg+' まだ採点していません。');
       field?.setAttribute('aria-invalid','true');field?.focus();
@@ -535,6 +536,7 @@ function summary(){
       const again=nextCheck(f,s,bank)===f.retryPair[0];
       item.append(el('p',again?'前の記録は残ります。練習で見直してから、新しい 2 問で自分で確かめられます。':
         f.items[0].triangle?'「練習を選ぶ」で図を見直せます。「別の問題を試す」では、新しい三角形を 2 問出します。':
+        f.items[0].elapsed?'「練習を選ぶ」で時間の線を見られます。「別の問題を試す」では、線のない 2 問で確かめます。':
         '帯の図で見直すには「練習を選ぶ」へ。自分で確かめるときは、図のない新しい問題を使います。','note'));
     }else if(f.quantityReview&&hasResponse(o)&&nextCheck(f,s,bank)){
       const why=o.focusWrong||o.held.length||o.supportAttempts?
@@ -561,11 +563,15 @@ function practice(){
   if(!f){summary();return;}
   const focus=f.code==='R'?percentPractice(s):null;
   const registry=typeof SansuDbLinks!=='undefined' ? SansuDbLinks : null;
-  const last=(f.items[0].ratioTask||f.items[0].triangle)&&s.answers.findLast(r=>r.code===f.code);
+  const last=(f.items[0].ratioTask||f.items[0].triangle||f.items[0].elapsed)&&s.answers.findLast(r=>r.code===f.code);
   const partial=last&&last.result!=='correct'&&[...f.items,...f.retryPair].find(q=>
-    q.id===last.item&&q.edition===last.edition&&(q.practiceFigure?.partial||q.triangle?.run<0));
+    q.id===last.item&&q.edition===last.edition&&(q.practiceFigure?.partial||q.triangle?.run<0||q.elapsed&&q.role==='transfer'));
   const tip=contrastTip(f,s);
   const reviewed=(f.review||f.quantityReview)&&reviewLink(f,tip,registry,partial);
+  if(f.items[0].elapsed){
+    const task=partial||f.items[0];
+    body.append(el('p',task.context+'（午前）','note'),renderQuestionDiagram({...task,reviewLine:true}).svg);
+  }
   if(f.items[0].triangle){
     const task=partial||f.items[0];
     body.append(el('p',partial?'外にある高さを見直しましょう。':'最初の三角形を見直しましょう。','note'),
@@ -603,8 +609,9 @@ function practice(){
     ? '関連する練習：'+pack.topics[f.topic].label+'（別タブ）'
     : step?'さんすうひとつずつで練習（別タブ）':'算数ステップで練習（別タブ）',href);
   const links=[out];
-  if(f.review?.lesson){
-    const [id,name]=f.review.lesson;
+  const lesson=f.review?.lesson||(tip===f.hypotheses?.[0]&&f.quantityReview?.unitLesson)||f.quantityReview?.lesson;
+  if(lesson){
+    const [id,name]=lesson;
     links.push(link(name+'（別タブ）','../tutor-lab/#watch/'+id));
   }
   if(f.code==='F')links.push(link('分数のたし算の動く説明を見る（別タブ）','../tutor-lab/#watch/fraction'));

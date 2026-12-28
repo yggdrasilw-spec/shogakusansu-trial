@@ -6,7 +6,7 @@ import * as M from '../docs/checkup/batches.mjs';
 import {reviewLink} from '../docs/checkup/refutation-items.mjs';
 const read=f=>JSON.parse(fs.readFileSync(new URL('../docs/checkup/'+f,import.meta.url)));
 const bank=M.withPublishedBank(read('bank.json'),M.grade3BatchFiles.map(read),M.upperBatchFiles.map(read));
-const families=bank.families.filter(f=>f.quantityReview&&!f.items[0].ratioTask&&!f.items[0].triangle);
+const families=bank.families.filter(f=>f.quantityReview&&!f.items[0].ratioTask&&!f.items[0].triangle&&!f.items[0].elapsed);
 const ratios=bank.families.filter(f=>f.items[0].ratioTask);
 const expected={
   G6CIRCLE:['50.24','28.26','153.86','113.04','254.34','78.5','379.94'],
@@ -93,7 +93,7 @@ test('invalid entries do not advance the diagnosis and a single correct quantity
   }
 });
 test('pre-update drafts keep the old arithmetic and cannot generate new tips or spurious choice warnings',()=>{
-  for(const f of [...families,...ratios,triangle])for(const key of ['H1','H2']){
+  for(const f of [...families,...ratios,triangle,elapsed])for(const key of ['H1','H2']){
     const r=run(f);r.answer(r.q.predictions[key]);
     delete r.s.activeEdition;
     const old=r.q;assert.equal(old,f.items.find(q=>q.id===old.id).legacy);
@@ -156,6 +156,64 @@ test('ratio checks keep partial, supported and later unaided observations distin
     assert.equal(E.current(bank,later),f.items[6]);
     const end=E.transition(bank,later,'answer',{revision:later.revision,value:f.items[6].answer},r.o.pendingDate);
     assert.equal(E.observation(bank,end,code,r.o.pendingDate).status,'delayed');
+  }
+});
+const elapsed=bank.families.find(f=>f.code==='G3B2ELAP');
+test('elapsed times agree with counting by minutes, all marks and both roles of the time unit',()=>{
+  const tasks=[...elapsed.items,...elapsed.retryPair];
+  assert.equal(new Set(tasks.map(q=>q.id)).size,9);
+  for(const [i,q] of tasks.entries()){
+    const [h,m,k,n=0]=q.prompt.match(/\d+/g).map(Number);
+    assert.ok(h>=7&&h<=k&&k<12&&m<60&&n<60);
+    let hours=h,mins=m,count=0;
+    while(hours<k||mins<n){if(++mins===60){hours++;mins=0;}count++;}
+    assert.equal(count,[25,30,20,29,44,78,32,31,71][i]);
+    assert.deepEqual(E.oracle(q),[BigInt(count),1n]);
+    assert.equal(q.elapsed.start,h*60+m);assert.equal(q.elapsed.end,k*60+n);
+    assert.equal(M.responseUnit(q),'分');
+    assert.equal(count>60,q.role==='transfer');
+    if(q.component){assert.equal(m%5+n%5,0);assert.ok(k===h||!n);}
+    for(const v of Object.values(q.predictions))assert.ok(!E.equalValue(q.answer,v));
+  }
+});
+test('elapsed routes distinguish 100-minute borrowing from copying the endpoint, and suppress unsupported inferences',()=>{
+  for(const [a,probe,b,c,key] of [['65',2,'60','69',0],['13',1,'45','21',1]]){
+    for(const mode of ['consistent','counter','other','reading','input','unsure','skip','guess','support']){
+      const r=run(elapsed);r.answer(a);assert.equal(r.tip,null);assert.equal(r.q,elapsed.items[probe]);
+      r.answer(mode==='counter'?r.q.answer:mode==='other'?'55':b,['consistent','counter','other'].includes(mode)?null:mode);
+      assert.equal(r.o.focusCorrect,0);assert.equal(r.o.focusAttempts,1);
+      if(r.q){assert.equal(r.q,elapsed.items[3]);r.answer(c);}
+      assert.equal(r.tip,mode==='consistent'?elapsed.hypotheses[key]:null);
+      assert.equal(r.s.step,'summary');assert.equal(r.o.pendingDate,null);
+    }
+    const r=run(elapsed),survey=E.transition(bank,E.create(),'start',{grade:3,revision:0},t);
+    Object.assign(r.s,{scope:survey.scope,queue:['TIMEU'],routing:{...survey.routing,frontier:3,
+      why:{kind:'breadth',to:elapsed.code,item:r.q.id},tallies:{3:{anchors:1,correct:0}}}});
+    for(const n of [a,b,c])r.answer(n);
+    assert.equal(r.s.routing.practice.code,elapsed.code);
+    assert.equal(r.s.routing.detours,key===0?1:0);
+    if(!key)assert.equal(r.q.target,'me2-time-units');
+  }
+});
+test('ambiguous time formats are not scored and practice cannot supply either independent response',()=>{
+  const code=elapsed.code;
+  for(const second of [false,true])for(const reason of ['wrong','support','hint','guess','input','reading','unsure']){
+    const r=run(elapsed);
+    for(const value of ['','9:13','0.25','25分','1/2'])assert.throws(()=>r.answer(value),/invalid_input/);
+    assert.equal(r.s.answers.length,0);
+    r.answer('２５');assert.equal(r.o.status,'more');
+    r.act('independent',{code});if(second)r.answer('44');
+    if(reason==='hint')r.act('hint');else if(reason==='wrong')r.answer('0');else r.answer(r.q.answer,reason);
+    if(r.s.step==='summary')r.act('practice',{code});
+    r.act('external');r.act('independent',{code});
+    for(const q of elapsed.retryPair){assert.equal(r.q,q);assert.equal(r.o.pendingDate,null);r.answer(q.answer);}
+    const due=t+2*E.DAY;
+    assert.equal(r.o.status,'independent');assert.equal(r.o.pendingDate,due);
+    const later=at=>E.transition(bank,r.s,'delayed',{revision:r.s.revision,code},at);
+    assert.throws(()=>later(due-1),/not_due/);
+    const d=later(due);assert.equal(E.current(bank,d),elapsed.items[6]);
+    const done=E.transition(bank,d,'answer',{revision:d.revision,value:'32',reason:second?'support':null},due);
+    assert.equal(E.observation(bank,done,code,due).status,second?'independent':'delayed');
   }
 });
 const triangle=bank.families.find(f=>f.code==='G5B4AREA');

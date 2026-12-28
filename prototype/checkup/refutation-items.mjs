@@ -146,7 +146,7 @@ export function withRefutations(f){
 export function reviewLink(f,tip,registry,task){
   const r=f.review||f.quantityReview;
   const index=f.hypotheses.indexOf(tip);
-  const part=task?.practiceFigure?.partial||task?.triangle?.run<0?r.transfer:null;
+  const part=task?.practiceFigure?.partial||task?.triangle?.run<0||task?.elapsed&&task.role==='transfer'?r.transfer:null;
   const topic=part?.topic||r.topics?.[index]||r.topic||f.topic,stage=part?.stage||r.stages?.[index]||r.stage||f.stage;
   const step=r.local?null:registry?.steps.find(([id,,...topics])=>id===stage&&topics.includes(topic));
   return {topic,step,guide:part?.guide||r.guides[index]||f.practice};
@@ -427,7 +427,45 @@ function withTriangleArea(f){
       skipRectangleForHeight:true}};
 }
 
+// Elapsed minutes are measured between instants. A point on the line is not a duration.
+function withElapsed(f){
+  const rows=[
+    ['工作',8,48,9,13], ['読書',9,15,9,45], ['見学',10,40,11,0],
+    ['そうじ',9,52,10,21], ['さんぽ',7,42,8,26], ['発表会',9,14,10,32],
+    ['図書室の当番',8,36,9,8], ['花だんの手入れ',9,47,10,18], ['遠足のバス',8,24,9,35],
+  ];
+  const tasks=rows.map(([event,h,m,k,n],i)=>{
+    const retry=i>=7,base=f.items[retry?i-3:i],component=i===1||i===2;
+    const start=60*h+m,end=60*k+n;
+    const from=h+'時'+m+'分',to=k+'時'+(n?n+'分':'ちょうど');
+    const prompt=event+'（午前）\n'+(base.role==='transfer'?
+      (retry?'出発　':'始まり　')+from+'\n'+(retry?'到着　':'終わり　')+to:
+      from+' から\n'+to+' まで。')+'\n全部で 何分ですか。';
+    const predictions=component?(i===1?{H2:String(n)}:{H1:String(100-m)}):
+      i<4?{H1:String(100-m+n),H2:String(n)}:{};
+    const q={...base,edition:8,quantity:true,elapsed:{start,end},context:event,prompt,display:prompt,
+      args:[start,end],answer:String(end-start),predictions,
+      ...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    if(i===0)q.contrast={[predictions.H1]:3,[predictions.H2]:2};
+    if(component)Object.assign(q,{component:true,context:i===1?'同じ時の中の時間':'次の時までの時間',
+      purpose:i===1?'同じ時の中で、始まりから終わりまでを見ます。':'次の時ちょうどまでを見ます。'});
+    if(i===3)q.purpose='次は、別の時こくで何分たったかを確かめます。';
+    return q;
+  });
+  return {...f,title:'何分たったかな',items:tasks.slice(0,7),retryPair:tasks.slice(7),
+    hypotheses:['1 時間を 100 分として計算した場合','終わりの時こくの「分」をそのまま答えた場合'],
+    observedScope:'数字で書かれた時こくから、何分たったかを求めます。時計の針を読む力は別に確かめます。',
+    practice:'9時のところで分けます。9時までの時間と、そのあとの時間を合わせましょう。',
+    quantityReview:{stage:'time-calc/3',stages:['time-calc/7','time-calc/1'],
+      guides:['1 時間は 60 分です。\n8時48分から 9時まで、あと何分でしょう。そこに 13 分をたしましょう。',
+        '9時13分は終わりの時こくです。13 分は図の右側だけです。始まりから9時までの時間もあります。'],
+      lesson:['elapsed','動く説明「何分たったかな」'],
+      unitLesson:['hours','動く説明「時間と分」'],
+      transfer:{topic:f.topic,stage:'time-calc/3',guide:'下の線は 1 時間分です。上の線は、それより何分長いでしょう。60 分と合わせてみましょう。'}}};
+}
+
 export function withQuantities(f){
+  if(f.code==='G3B2ELAP')return withElapsed(f);
   if(f.code==='G5B4AREA')return withTriangleArea(f);
   if(ratioPlans[f.code])return withRatioTasks(f,ratioPlans[f.code]);
   if(factors[f.code])return withFactors(f,factors[f.code]);
