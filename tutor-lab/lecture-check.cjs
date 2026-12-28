@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto')
 process.chdir(__dirname)
-const scripts=['components','lesson','lecture-data','teaching-parts','collections','measure-parts','measures','unit-scenes','fraction-scenes','whole-scenes','group-scenes','clock-scenes','length-scenes','area-scenes','scale-scenes','place-scenes','integer-scenes','lecture-boards'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')
+const scripts=['components','lesson','lecture-data','teaching-parts','collections','measure-parts','measures','unit-scenes','fraction-scenes','whole-scenes','group-scenes','clock-scenes','length-scenes','area-scenes','scale-scenes','place-scenes','integer-scenes','fact-scenes','lecture-boards'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')
 const {sequence,shows,variants,mlDigits}=vm.runInNewContext(scripts+';({sequence,shows,variants,mlDigits})',{structuredClone})
 const examples=id=>shows.find(s=>s.id===id).examples
 const amounts=examples('together').map(([a,b,swap])=>swap?[b,a]:[a,b])
@@ -21,6 +21,52 @@ for(const g of shows)for(const alt of variants[g.id]?[false,true]:[false])g.exam
  }
  const end=stages.at(-1)
  const pieces=(f,id)=>f.art.split('data-piece="'+id).length-1
+ if(g.id==='twos'){
+  const n=[3,5,6][i]
+  assert.equal(value,n)
+  for(const f of stages){
+   const k=pieces(f,'coach')
+   assert.equal(alt?f.art.split('width="58" height="42"').length-1:pieces(f,'rider'),alt?k:2*k)
+  }
+  assert.equal(pieces(stages.at(-3),'coach'),n-1)
+  assert.equal(pieces(stages.at(-2),'coach'),n)
+  assert(stages.at(-2).art.includes('>'+2*(n-1)+' ＋ 2<'))
+  assert(end.art.includes('>2 × '+n+' ＝ '+2*n+'<'))
+ }
+ if(g.id==='gridstep'){
+  const [r,k]=[[2,4],[3,4],[3,5]][i]
+  assert(end.art.includes('>'+r*(k-1)+' ＋ '+r+' ＝ '+r*k+'<'))
+  if(alt)assert.deepEqual(Array.from(stages,f=>pieces(f,'gem')),[r,(k-1)*r,k*r,k*r])
+  else for(const [idx,col] of [[1,k-1],[2,k]]){
+   const f=stages[idx]
+   assert(f.art.includes('data-piece="tableSlot" transform="translate('+(34+61*col)+' '+(31+51*(r-1))+')"'))
+   for(let row=2;row<=3;row++)for(let j=1;j<=5;j++){
+    const cell=f.art.split('x="'+(34+61*j)+'" y="'+(40+51*(row-1))+'"')[1]
+    assert(cell&&cell.split('</text>')[0].endsWith('>'+row*j))
+   }
+  }
+ }
+ if(g.id==='inverse'){
+  const [s,k]=[[3,4],[4,3],[3,2]][i],n=s*k
+  if(!alt)for(const f of stages)assert.equal(pieces(f,'counter'),n)
+  for(let j=1;j<=k;j++){
+   assert(stages[j].art.includes('>'+s+' × '+j+' ＝ '+s*j+'<'))
+   if(alt)assert.equal(stages[j].art.split('data-trace=').length-1,j)
+  }
+  assert(end.art.includes('>'+n+' ÷ '+s+' ＝ '+k+'<'))
+  assert(end.art.includes('>'+s+' × '+k+' ＝ '+n+'<'))
+ }
+ if(g.id==='meeting'){
+  const b=[2,4,6][i],m=[6,12,6][i]
+  assert.equal(value,b)
+  assert(end.art.includes('>最小公倍数 は '+m+'<'))
+  for(let d=0;d<=12;d++){
+   if(!alt)for(const [y,step] of [[79,3],[134,b]])assert.equal(end.art.includes('data-piece="mark'+y+'-'+d+'"'),d%step===0)
+   if(d>0&&d<m)assert(d%3||d%b)
+  }
+  if(alt)for(const size of [3,b])assert.equal(end.art.split('width="'+(27*size-4)+'" height="34"').length-1,12/size)
+  assert.deepEqual(Array.from(stages.slice(3,-1),f=>Number(f.art.split('data-piece="scan" transform="translate(')[1].split(' ')[0])),(i===1?[3,6,9,12]:[3,6]).map(d=>53+27*d))
+ }
  if(g.id==='parity'){
   const n=[6,7,0][i]
   assert.equal(value,n)

@@ -34,6 +34,10 @@ const lecture=(()=>{
    pace:box(10,11,96,18,lengthGreen,ink,1)+many(3,i=>box(10+i*32,35,32,24,lengthPaper,ink,1)),
    patch:many(5,i=>box(18+(i%3)*25,10+25*Math.floor(i/3),25,25,lengthGreen,ink,0)),
    squareunit:box(37,5,40,40,lengthGreen,ink,0)+word(57,69,'1cm²',22),
+   twos:many(2,j=>box(4+j*58,15,52,42,'#e5f4fb',ink,7)+many(2,i=>at('c'+j+i,20+j*58+i*20,36,ball(8)))+many(2,i=>at('w'+j+i,16+j*58+i*26,62,ball(5)))),
+   gridstep:many(4,i=>box(24+i%2*36,6+Math.floor(i/2)*32,36,32,i===3?lengthPaper:'white',ink,0)+word(42+i%2*36,29+Math.floor(i/2)*32,[6,8,9,12][i],21)),
+   inverse:word(60,31,'12 ÷ 3',25)+word(60,62,'3 × 4',25,sea),
+   meeting:many(2,j=>many(12/(j+2),i=>box(6+i*9*(j+2),14+j*26,9*(j+2)-2,23,'#def6ed',ink,2)))+line(59,9,59,69,callout,4),
    parity:many(2,j=>box(4+j*44,15,40,51,'#def6ed',sea)+many(2,i=>at('p'+j+i,15+j*44+i*18,40,ball(8))))+at('last',105,40,ball(9,sun)),
    multiple:many(3,j=>box(6+j*37,6,31,63,'#def6ed',sea)+many(3,i=>at('dot'+j+i,21+j*37,19+i*18,ball(7)))),
    divisor:many(3,j=>box(5+j*36,25,36,32,'#def6ed',sea,0)+many(3,i=>line(14+i*9+j*36,25,14+i*9+j*36,57,ink,1))),
@@ -91,7 +95,8 @@ const lecture=(()=>{
     <h2>こまと ますで はかる</h2><div class="showgrid">${shows.slice(37,41).map(card).join('')}</div>
     <h2>目盛りと 重さ</h2><div class="showgrid">${shows.slice(41,45).map(card).join('')}</div>
     <h2>百と 千の くらい</h2><div class="showgrid">${shows.slice(45,49).map(card).join('')}</div>
-    <h2>整数の 性質</h2><div class="showgrid">${shows.slice(49).map(card).join('')}</div>
+    <h2>整数の 性質</h2><div class="showgrid">${shows.slice(49,53).map(card).join('')}</div>
+    <h2>九九から 公倍数へ</h2><div class="showgrid">${shows.slice(53).map(card).join('')}</div>
     <details class="former"><summary>手を うごかす 練習から はじめる</summary>${legacy}</details>
     <a href="../">算数ステップに もどる</a></section>`
  }
@@ -272,7 +277,7 @@ const lecture=(()=>{
    <button type="button" id="filmPlay" data-movie="play" class="primary"></button>
    <button type="button" id="filmNext" data-movie="next">つぎへ</button></div>
    <div class="secondary">${data('again','ここを もう一度')}${data('voice','声')}</div>
-   <small id="voiceStatus" role="status"></small><div id="filmMore">${data('change','べつの れい')}${variant?data('variant',other?({parity:'玉で みる',multiple:'組で みる',divisor:'玉で みる',greatest:'ますで みる',hundred:'ぼうで みる',emptyplace:'数える',hundredrest:'箱で みる',thousand:'百の カード',interval:'間を みる',offset:'たどる',needle:'はかりで',kilo:'おもりで',pace:'ならべて みる',patch:'くみに する',squareunit:'しきつめる',rectangle:'横に みる',align:'ひだりを そろえる',copy:'かみで みる',centimetre:'ものさしで みる',millimetre:'ものさしで みる',hands:'いっしょに',hours:'時計で みる',seconds:'秒針で みる',elapsed:'時計で みる',integers:'板で みる',reduce:'帯で みる',common:'帯で みる',order:'帯で みる',ribbon:'リボンで みる',boundary:'板で みる',unbundle:'板で みる',quotient:'板で みる',farther:'帯で みる',join:'帯で みる',redivide:'帯で みる',milli:'ますで みる',tenths:'水で みる',parts:'長い 紙で みる',point:'数直線で みる',pour:'うつして みる',litre:'ますで みる',mean:'ならして みる',together:'ぜんぶ みる',packs:'ボタンで みる',times:'おさらで みる',compare:'くだもので みる',carry:'たまで みる',fraction:'帯で みる'})[show.id]:variant.name):''}</div>
+   <small id="voiceStatus" role="status"></small><div id="filmMore">${data('change','べつの れい')}${variant?data('variant',other?({twos:'電車で みる',gridstep:'表で みる',inverse:'玉で みる',meeting:'ベルで みる',parity:'玉で みる',multiple:'組で みる',divisor:'玉で みる',greatest:'ますで みる',hundred:'ぼうで みる',emptyplace:'数える',hundredrest:'箱で みる',thousand:'百の カード',interval:'間を みる',offset:'たどる',needle:'はかりで',kilo:'おもりで',pace:'ならべて みる',patch:'くみに する',squareunit:'しきつめる',rectangle:'横に みる',align:'ひだりを そろえる',copy:'かみで みる',centimetre:'ものさしで みる',millimetre:'ものさしで みる',hands:'いっしょに',hours:'時計で みる',seconds:'秒針で みる',elapsed:'時計で みる',integers:'板で みる',reduce:'帯で みる',common:'帯で みる',order:'帯で みる',ribbon:'リボンで みる',boundary:'板で みる',unbundle:'板で みる',quotient:'板で みる',farther:'帯で みる',join:'帯で みる',redivide:'帯で みる',milli:'ますで みる',tenths:'水で みる',parts:'長い 紙で みる',point:'数直線で みる',pour:'うつして みる',litre:'ますで みる',mean:'ならして みる',together:'ぜんぶ みる',packs:'ボタンで みる',times:'おさらで みる',compare:'くだもので みる',carry:'たまで みる',fraction:'帯で みる'})[show.id]:variant.name):''}</div>
    ${bridge}
    <div id="follow" hidden><div class="guide">ここまで。つぎは えらべるよ。</div>
    ${practice}<a href="../?topic=${show.topic}">じぶんで たしかめる</a>

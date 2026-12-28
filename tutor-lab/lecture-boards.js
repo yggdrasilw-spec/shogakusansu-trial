@@ -208,6 +208,10 @@ function fractions(row,grid){
 }
 
 const variants={
+ twos:{name:'ますで みる',heading:'ます',base:'times',reason:'人数と車両を取り違えるときは2マスを1つのまとまりにする'},
+ gridstep:{name:'玉で みる',heading:'玉',base:'twos',reason:'右に1進むと答えも1増えると思ったら縦一列の玉を見せる'},
+ inverse:{name:'線で みる',heading:'数直線',base:'division',reason:'組数と全部を取り違えたら回数と到達点を区別する'},
+ meeting:{name:'タイルで みる',heading:'タイル',base:'multiple',reason:'0を選んだらそろえた左端の次に同じ位置で切れる所を示す'},
  parity:{name:'線で みる',heading:'数直線',base:'packs',reason:'0のときは2ずつ進む線の出発点と2×0で見る'},
  multiple:{name:'とんで みる',heading:'ジャンプ',base:'times',reason:'何番目か迷うときはジャンプの回数と着地点を対応させる'},
  divisor:{name:'帯で みる',heading:'帯',base:'packs',reason:'組の数と1組分が混ざるときは12ますを同じ幅で区切る'},
@@ -260,6 +264,10 @@ const variants={
 function sequence(show,index,alt){
  const value=show.examples[index]
  switch(show.id){
+  case 'twos':return twoTimes(value,alt)
+  case 'gridstep':return tableStep(value,alt)
+  case 'inverse':return checkProduct(value,alt)
+  case 'meeting':return nextMeeting(value,alt)
   case 'parity':return evenPairs(value,alt)
   case 'multiple':return growMultiples(value,alt)
   case 'divisor':return testDivisor(value,alt)

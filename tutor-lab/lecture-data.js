@@ -53,6 +53,10 @@ const shows=[
  ['parity','i5-even-odd','偶数と 奇数','2こずつ ペアに','s5-parity','number-groups/1',[6,7,0],'玉を2個ずつ組にする。余りの有無を見て0も分類する。','app-58 renderGrouping / initEvenOddLineMode'],
  ['multiple','i5-multiple','倍数','同じ数ずつ ふえる','s5-multiple','number-groups/2',[[3,3],[3,4],[4,3]],'同じ数の玉を一組ずつ置く。正の倍数の順と着地点を比べる。','app-58 nextHop / GradeFiveNumberGroup.groups'],
  ['divisor','i5-divisor','約数','余らず 分ける','s5-divisor','number-groups/3',[3,5,4],'12個のうち何個ずつなら余らないか、枠の外に残る玉を追う。','app-58 tryD / GradeFiveNumberGroup.share'],
- ['greatest','i5-gcd','最大公約数','両方を 分け切る','s5-gcd','number-groups/5',[12,10,9],'8と別の数を同じ幅に区切る。8の約数を大きい順に試し両方の余りを見る。','app-58 tryS / app-63 divisors / GradeFiveNumberGroup.common']
+ ['greatest','i5-gcd','最大公約数','両方を 分け切る','s5-gcd','number-groups/5',[12,10,9],'8と別の数を同じ幅に区切る。8の約数を大きい順に試し両方の余りを見る。','app-58 tryS / app-63 divisors / GradeFiveNumberGroup.common'],
+ ['twos','o2-kuku','九九の 2の段','1両 ふえると','s2-kuku','kuku/3',[3,5,6],'2人乗りの車両が一つ増すと、人数は2人増す。10人を超える変化も見せる。','app-61 renderTrainLearning / KukuData'],
+ ['gridstep','r2-product-view','九九の 表','右に ひとます','tb-r2-product-view','kuku/11',[[2,4],[3,4],[3,5]],'表を右に一マス進む増分を、縦に並べた玉の一組と対応させる。','app-38 changeBase / KukuData.table'],
+ ['inverse','o3-div-relations','わり算を たしかめる','かけて もどす','b-inverse','division/6',[[3,4],[4,3],[3,2]],'何組できたかを数え、1組分に組数を掛けて元の総数との一致を見る。','app-11 m2TypeBtnB / DivisionData.inverse'],
+ ['meeting','i5-lcm','最小公倍数','次に そろう 日','s5-lcm','number-groups/7',[2,4,6],'3日ごとのベルと別の周期のベルを上下に置く。今日より後に初めて同じ日になる列を探す。','app-58 initStage4 / app-63 timelineLab']
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows

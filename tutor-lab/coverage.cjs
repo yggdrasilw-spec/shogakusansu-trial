@@ -11,12 +11,13 @@ const read=n=>table(path.join(source,fs.readdirSync(source).find(f=>f.startsWith
 const original=read('01'),units=read('02'),cards=read('03')
 const shows=require('./lecture-data.js')
 const graph=require(path.resolve(db||resolve('../../sansu-title-sync-db'),'concept-map/index.json'))
-const {exerciseSteps}=require(path.resolve(practice||resolve('../../sansu-lecture-thirteen-return'),'db-links.js'))
+const {exerciseSteps}=require(path.resolve(practice||resolve('../../sansu-lecture-fourteen-return'),'db-links.js'))
 const worked=table(resolve('../WORKED-EXAMPLE-ASSETS.tsv'))
 const ids=graph.nodes.filter(n=>n.active&&n.kind==='concept').map(n=>n.id)
 assert.deepEqual(ids.sort(),original.map(r=>r.概念ID).sort())
 assert.deepEqual([ids.length,exerciseSteps.length,worked.length,cards.length,units.length],[260,921,281,114,112])
 const plans={
+ twos:'車両数と人数の混同→2ますを一緒に置く',gridstep:'右で常に1増加→同じ一列の個数を見る',inverse:'商と全部の混同→進んだ回数と到達点を分ける',meeting:'今日を数える→左端の次の境界へ',
  parity:'0を除外→2×0と余り0',multiple:'0も数える→最初の着地が正の1番目',divisor:'商を約数と呼ぶ→試した幅と余りを分離',greatest:'一方だけ割れる→上下をそろえて比較',
  hundred:'9本でも交換する時は空き枠を見る。12本すべてが消える時は10のカードを2枚残す',
  emptyplace:'0を詰める時は表。5と50を混同したら数字を右端でそろえて重ねる',
@@ -69,6 +70,10 @@ const plans={
  fraction:'分母も足す→帯。通分に直接正答あり→同じ大きさの紙をますに分けて面積を保つ'
 }
 const variations={
+ twos:['3両、5両、6両','1両に2人','1両増すたび人数は2人増える'],
+ gridstep:['2と3の段、3列目と4列目から','右へ一マス','段の数だけ増える'],
+ inverse:['12を3個ずつ、4個ずつ、6を3個ずつ','1組分×組数で元に戻す','全体と一組分のどちらが変わっても元の数で確かめる'],
+ meeting:['下は2日、4日、6日ごと','上は3日ごと。今日から同時に始める','初めに重なる正の数は6、12、6。積とは限らない'],
  parity:['6個、7個、0個','2個ずつの組','余りがなければ0も偶数'],
  multiple:['3個を3組→4組、4個を3組','1組分ずつ増やす','同じ12でも正の倍数としての順番が変わる'],
  divisor:['3個、5個、4個ずつ','全体は12個','5個ずつのときだけ2個余る'],

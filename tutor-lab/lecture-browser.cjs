@@ -61,7 +61,7 @@ const shows=require('./lecture-data.js'),out=path.resolve(__dirname,'../../sansu
   await go(g.id)
   if(await p.locator('[data-movie=voice]').getAttribute('aria-pressed')==='true')await click('voice')
   assert.equal(await p.locator('#movie input').count(),0)
-  if(['together','packs','times','pour','litre','mean','milli','tenths','parts','point','farther','join','redivide','ribbon','boundary','unbundle','quotient','integers','reduce','common','order','hands','hours','seconds','elapsed','align','copy','centimetre','millimetre','pace','patch','squareunit','rectangle','interval','offset','needle','kilo','hundred','emptyplace','hundredrest','thousand','parity','multiple','divisor','greatest'].includes(g.id)){
+  if(['together','packs','times','pour','litre','mean','milli','tenths','parts','point','farther','join','redivide','ribbon','boundary','unbundle','quotient','integers','reduce','common','order','hands','hours','seconds','elapsed','align','copy','centimetre','millimetre','pace','patch','squareunit','rectangle','interval','offset','needle','kilo','hundred','emptyplace','hundredrest','thousand','parity','multiple','divisor','greatest','twos','gridstep','inverse','meeting'].includes(g.id)){
    await p.setViewportSize({width:320,height:720})
    await click('change')
    await click('variant')
@@ -177,6 +177,32 @@ const shows=require('./lecture-data.js'),out=path.resolve(__dirname,'../../sansu
     }
     await shot('marked-'+g.id)
     if(['parity','multiple'].includes(g.id))await p.locator('#g5-'+key.replace('add','back')).press('Enter')
+   }
+   if(g.id==='twos'||g.id==='gridstep'){
+    if(await p.locator('#kuku-preview').isVisible()){
+     await p.locator('#kuku-preview').tap()
+     await p.locator('#kuku-begin').press('Enter')
+    }
+    const key=g.id==='twos'?'#kuku-move':'#kuku-cell-8'
+    await p.locator(key).tap()
+    await p.locator(key+'[aria-pressed="true"]').waitFor()
+    await shot('marked-'+g.id)
+    if(g.id==='twos')await p.locator(key).press('Enter')
+   }
+   if(g.id==='inverse'||g.id==='meeting'){
+    const key=g.id==='inverse'?'#dv-hint':'#g5-hint'
+    await p.locator(key).tap()
+    if(g.id==='meeting'){
+     await p.locator('#g5-more-hint').press('Enter')
+     assert.equal(await p.locator('.g5-ng-tiles').count(),2)
+    }else{
+     await p.locator('#dv-help').waitFor()
+     await p.locator('#dv-value').fill('6')
+     await p.locator('#dv-check').press('Enter')
+     if(await p.locator('#dv-next').isVisible())await p.locator('#dv-next').tap()
+     await p.waitForFunction(()=>/4\s*×\s*6\s*＝\s*□/.test(document.querySelector('#app').innerText))
+    }
+    await shot('marked-'+g.id)
    }
    if(g.id==='hundredrest'){
     const intro=p.locator('[data-action="intro"]')
