@@ -29,10 +29,10 @@ for (const key of ['tutor-lab/index.html','checkup/ui.mjs','index.html',...clips
   if(key.startsWith('tutor-lab/'))delete reportFiles[key];
 }
 // Verify current checkup observations separately from the older report layers.
-const checkup=spawnSync(process.execPath,['--test','prototype/checkup-quality.test.mjs','prototype/checkup-contrast.test.mjs'],{cwd:root,encoding:'utf8'});
+const checkup=spawnSync(process.execPath,['--test','prototype/checkup-quality.test.mjs','prototype/checkup-contrast.test.mjs','prototype/checkup-refutation.test.mjs'],{cwd:root,encoding:'utf8'});
 assert.equal(checkup.status,0,checkup.stdout+checkup.stderr);
 console.log(checkup.stdout.trim().split('\n').slice(-8).join('\n'));
-for (const file of ['engine.mjs','batches.mjs','ui.mjs','style.css','reviewed-choices.mjs','contrast-items.mjs','diagram-svg.mjs']){
+for (const file of ['engine.mjs','batches.mjs','ui.mjs','style.css','reviewed-choices.mjs','contrast-items.mjs','refutation-items.mjs','diagram-svg.mjs']){
   const name='checkup/'+file;
   const bytes=fs.readFileSync(path.join(root,'docs',name));
   assert.deepEqual(manifest.files[name],{bytes:bytes.length,sha256:digest(bytes)});
@@ -40,6 +40,7 @@ for (const file of ['engine.mjs','batches.mjs','ui.mjs','style.css','reviewed-ch
 }
 delete reportFiles['checkup/reviewed-choices.mjs'];
 delete reportFiles['checkup/contrast-items.mjs'];
+delete reportFiles['checkup/refutation-items.mjs'];
 // Freeze the pre-beta entry and checkup files at 78bb327 before checking older report layers.
 bindReportBase({artifact_sha256:'a237a82aa51705c8b17a01d91efa6f5237e1dba28fc1a31cf54016e697ac0693',files:{
   'checkup/engine.mjs':{bytes:34980,sha256:'c0bb6030cf0c6ca849ba7adf47b59e87990eb91b0e103c6daf6198363ed6613e'},

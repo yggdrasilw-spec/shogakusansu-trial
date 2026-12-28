@@ -1,3 +1,4 @@
+import {withRefutations} from './refutation-items.mjs';
 // Publish explicit revised editions without changing the meaning of an open legacy draft.
 // Numbered choices are storage keys only. Labels and illustrations carry the task.
 function item(q,context,prompt,labels,key,extra={}){
@@ -193,9 +194,9 @@ export function withContrasts(f){
   }
   const pair=pairs[f.code];
   if(!pair)return f;
-  return {...f,observedScope:scopes[f.code],items:f.items.map((q,i)=>{
+  return withRefutations({...f,observedScope:scopes[f.code],items:f.items.map((q,i)=>{
     const revised=pair[i-4]?item(q,...pair[i-4]):labelled(f,q,i);
     if(f.code==='G4B3DIAG')revised.diagonals=true;
     return revised;
-  })};
+  })});
 }

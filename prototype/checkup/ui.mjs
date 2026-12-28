@@ -1,3 +1,4 @@
+import {reviewLink} from './refutation-items.mjs';
 import {renderQuestionDiagram} from './diagram-svg.mjs';
 import {create,current,nextCheck,nextQuestionReason,observation,surveyProgress,transition,version,inGradeScope,percentPractice,contrastTip} from './engine.mjs';
 import {grade3BatchFiles,upperBatchFiles,withPublishedBank,resolvedPracticeStep,responseUnit,rulerFigure} from './batches.mjs';
@@ -281,6 +282,7 @@ const reasonLabels={
   'coverage-restart':'まだ出ていない、手前の内容を確かめます。',
 };
 function nextReasonText(route,q){
+  if(q?.purpose&&route?.kind!=='accessible')return q.purpose;
   if(!route)return '次の問題で、続けて確かめます。';
   if(route.kind==='contrast'&&family(route.from)?.target!==q?.target)
     return '今の内容につながる問題を確かめます。';
@@ -373,7 +375,7 @@ function question(){
   if(!q){summary();return;}
   prepareDraft(q);
   const body=el('div'),form=el('form'),next=el('button','回答を記録','primary');
-  const reason=q.role==='probe'&&q.legend?'どこまで分かるか、条件を変えて確かめます。':nextReasonText(nextQuestionReason(bank,s),q);
+  const reason=q.role==='probe'&&q.legend&&!q.purpose?'どこまで分かるか、条件を変えて確かめます。':nextReasonText(nextQuestionReason(bank,s),q);
   const label=q.role==='anchor'?'まずは1問':q.role==='probe'||q.role==='replicate'?(q.labels?'もう1問':'別の数でもう1問'):q.role==='delayed'?'日をあけて確認':'別の問題で確認';
   const f=family(s.focus);
   const heading=label+gradeLabel(f);
@@ -485,6 +487,7 @@ function summary(){
     if(status==='check-again'||status==='mixed')item.append(el('p','別の問題で、もう一度確かめられます。','note'));
     if(concept&&(concept.evidence.length||concept.hypotheses.length))evidenceDetails(item,concept,progress);
     if(o.focusAttempts)item.append(el('p','自力：'+o.focusAttempts+'問中 '+o.focusCorrect+'問正答','note'));
+    if(o.component)item.append(el('p','一部分だけの確認「'+o.component.context+'」は別に記録しました。'+latestLabels[o.component.result],'note'));
     if(o.relatedItems)item.append(el('p','関連する内容の問題 '+o.relatedItems+'問は、この項目の正答数に含めていません。','note'));
     if(o.legacyChoices)item.append(el('p','以前の選択式の記録を含みます。答えの番号が続く問題があったため、考え方は別に確かめてください。','note'));
     if(f.observedScope&&hasResponse(o))item.append(el('p',f.observedScope,'note'));
@@ -515,7 +518,9 @@ function practice(){
   const f=family(s.focus),body=el('div');
   if(!f){summary();return;}
   const focus=f.code==='R'?percentPractice(s):null;
-  if(f.items[0].net||f.items[0].point){
+  const registry=typeof SansuDbLinks!=='undefined' ? SansuDbLinks : null;
+  const reviewed=f.review&&reviewLink(f,contrastTip(f,s),registry);
+  if(f.items[0].net||f.items[0].point||f.items[0].box||f.items[0].diagonals||f.items[0].solids){
     body.append(el('p','最初の図で見てみましょう。','note'),renderQuestionDiagram(f.items[0]).svg);
   }
   if(f.items[0].table){
@@ -525,19 +530,24 @@ function practice(){
     focus?.probe==='R3'?'もとにする量を1と見ます。くらべる量は、もとにする量の何倍ですか。':
     f.code==='R'?'全部で10枚のうち、青は1枚です。10枚が100％なら、1枚は何％でしょう。':
     f.code==='F'?'テープの半分に色をぬりました。テープ全体を4等分すると、色をぬった部分は何こ分でしょう。':f.practice;
-  body.append(el('p',guidance,'prompt'));
-  const registry=typeof SansuDbLinks!=='undefined' ? SansuDbLinks : null;
+  body.append(el('p',reviewed?.guide||guidance,'prompt'));
+  if(f.review?.bridge)body.append(el('p',f.review.bridge,'note'));
   const related=Object.values(pack.topics).find(t=>t.owner===f.related)?.id;
-  const step=resolvedPracticeStep(focus?{...f,stage:focus.stage}:f,registry)??resolvedPracticeStep(f,registry);
+  const step=reviewed?reviewed.step:resolvedPracticeStep(focus?{...f,stage:focus.stage}:f,registry)??resolvedPracticeStep(f,registry);
+  const topic=reviewed?.topic||f.topic;
   const local=topic=>'../?topic='+encodeURIComponent(topic);
-  const href=step ? new URL(registry.appUrl(step[0],f.topic)) : local(f.topic);
+  const href=step ? new URL(registry.appUrl(step[0],topic)) : local(topic);
   if(step)href.searchParams.set('via','checkup');
-  const out=link(f.grade===null
+  const out=link(reviewed?(step?'ひとつずつで「'+step[1]+'」':'算数ステップで「'+pack.topics[topic].label+'」')+'（別タブ）':f.grade===null
     ? '関連する練習：'+pack.topics[f.topic].label+'（別タブ）'
     : step?'さんすうひとつずつで練習（別タブ）':'算数ステップで練習（別タブ）',href);
   const links=[out];
+  if(f.review?.lesson){
+    const [id,name]=f.review.lesson;
+    links.push(link(name+'（別タブ）','../tutor-lab/#watch/'+id));
+  }
   if(f.code==='F')links.push(link('分数のたし算の動く説明を見る（別タブ）','../tutor-lab/#watch/fraction'));
-  if(related&&related!==f.topic){
+  if(!reviewed&&related&&related!==f.topic){
     links.push(link('関連する練習：'+pack.topics[related].label+'（別タブ）',local(related)));
   }
   // Open in the click gesture. Logging never copies the other app's results.
@@ -557,6 +567,7 @@ function answerFeedback(){
   const answered=family(row.code)?.items.find(q=>q.id===row.item);
   const target=bank.families.find(f=>f.target===answered?.target);
   if(target)body.append(el('p','今の問題：'+title(target),'note'));
+  if(row.component)body.append(el('p','今は一部分だけの確認です。元の問題の正答数とは分けます。','note'));
   if(row.item==='R3')body.append(el('p','ここでは何倍かを確かめました。百分率の問題とは分けて記録します。','note'));
   if(row.item==='R2')body.append(el('p','ここでは小数を％で表すところを確かめました。','note'));
   if(row.code==='G3B3BARMAKE')body.append(el('p','確かめたのは、棒の高さに必要な目盛りの計算です。','note'));

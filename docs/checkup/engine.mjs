@@ -122,6 +122,7 @@ export const current = (bank,s) => {
   const q=familyFor(bank,s.focus)?.items.find(q=>q.id===s.active) ||
     (reserve && reserve.id===s.active ? reserve : null);
   // Never change the question or the meaning of a radio button mid-draft.
+  if(q?.previous&&s.activeEdition===q.previous.edition)return q.previous;
   return q?.legacy&&!s.activeEdition?q.legacy:q;
 };
 function summary(s) { s.active=null; s.step='summary'; delete s.questionReason; }
@@ -444,9 +445,10 @@ function adaptiveAdvance(bank,s,last,result,heldReason) {
   delete route.coverageStart;
   return showRoute(s,next,next.items[0],kind,last,heldReason);
 }
-const targetErrors=(s,f)=>s.answers.filter(row=>row.code===f.code&&row.result==='wrong'&&row.phase==='diagnostic'&&
+const targetErrors=(s,f)=>s.answers.filter(row=>!row.component&&row.code===f.code&&row.result==='wrong'&&row.phase==='diagnostic'&&
   f.items.some(q=>q.id===row.item&&q.target===f.target&&q.edition===row.edition));
 function considerPractice(bank,s,f) {
+  if(f.review&&!contrastTip(f,s))return false;
   const route=s.routing;
   const errors=targetErrors(s,f).filter(row=>row.revision>=route.revision);
   if(new Set(errors.map(row=>row.context)).size<2)return false;
@@ -474,7 +476,7 @@ function currentObservations(bank,s) {
   for(const id of s.seen){const q=items.get(id);if(q)presented.add(q.target);}
   for(const row of s.answers){
     const q=items.get(row.item);
-    if(!q)continue;
+    if(!q||row.component)continue;
     if(row.result==='correct'||row.result==='wrong'){
       const records=direct.get(q.target)||[];
       records.push(row);direct.set(q.target,records);
@@ -486,7 +488,7 @@ function currentObservations(bank,s) {
   }
   for(const row of s.answers){
     const q=items.get(row.item),review=itemEvidence.get(row.item);
-    if(row.result!=='correct'||!review||q?.target!==review.target||row.revision<=(sourceMiss.get(q.target)??-1))continue;
+    if(row.component||row.result!=='correct'||!review||q?.target!==review.target||row.revision<=(sourceMiss.get(q.target)??-1))continue;
     for(const skill of new Set(review.paths.flat())){
       const records=indirect.get(skill)||[];
       records.push({item:row.item,source:q.target,context:row.context,
@@ -511,7 +513,7 @@ export function surveyProgress(bank,s,now=Date.now()) {
     // H1/H2 are local to a family. A component can contribute a direct
     // response for another target, never that other family's hypothesis.
     const localErrors=trailingWrong.filter(row=>row.code===f.code&&row.edition===f.items.find(q=>q.id===row.item)?.edition);
-    const hypotheses=[...new Set(localErrors.flatMap(row=>row.matches||[]))].map(key=>({
+    const hypotheses=f.review&&!contrastTip(f,s)?[]:[...new Set(localErrors.flatMap(row=>row.matches||[]))].map(key=>({
       key,contexts:new Set(localErrors.filter(row=>row.matches?.includes(key)).map(row=>row.context)).size
     }));
     const disputed=lastWrong&&own.some(row=>row.result==='correct')&&lastWrong.revision>own.filter(row=>row.result==='correct').at(-1).revision;
@@ -567,6 +569,8 @@ export function contrastTip(f,s){
   if(rows.length!==3||rows.some(r=>r.phase!=='diagnostic'||!['correct','wrong'].includes(r.result)))return null;
   const qs=rows.map(r=>f.items.find(q=>q.id===r.item&&q.edition===r.edition));
   if(qs.some(q=>!q)||qs.map(q=>q.role).join()!=='anchor,probe,replicate')return null;
+  if(f.review&&(rows.some(r=>r.result!=='wrong'||r.matches?.length!==1)||
+    chooseProbe(f,qs[0].predictions[rows[0].matches[0]])!==qs[1]))return null;
   const fits=['H1','H2'].filter(key=>rows.every((r,i)=>r.result==='wrong'?r.matches?.includes(key):
     equalValue(qs[i].predictions[key],qs[i].answer)));
   return fits.length===1&&new Set(rows.filter(r=>r.result==='wrong').map(r=>r.context)).size>=2?
@@ -591,7 +595,7 @@ export function observation(bank,s,code,now) {
   const delayed=pair&&delayedAttempt?.result==='correct'&&delayedAttempt.at>=due;
   const pendingDate=pair && !s.seen.includes(f.items[6].id) ? due : null;
   const observed=rows.filter(e=>e.result==='correct'||e.result==='wrong');
-  const isFocus=e=>!f.items.some(q=>q.id===e.item&&q.target!==f.target);
+  const isFocus=e=>!e.component&&!f.items.some(q=>q.id===e.item&&q.target!==f.target);
   const own=observed.filter(isFocus);
   const disagreement=rows.filter(e=>e.result==='wrong').length;
   const relatedItems=rows.filter(e=>f.items.some(q=>q.id===e.item&&q.target!==f.target)).length;
@@ -602,6 +606,7 @@ export function observation(bank,s,code,now) {
   const status=delayed ? 'delayed' : pair ? 'independent' : supported.length||practice.length ? 'supported' : observed.length ? 'more' : 'unseen';
   return {status,attempts:observed.length,correct:observed.filter(e=>e.result==='correct').length,
     focusAttempts:own.length,focusCorrect:own.filter(e=>e.result==='correct').length,
+    component:rows.find(e=>e.component),
     focusWrong:own.filter(e=>e.result==='wrong').length,
     focusSupported:focusSupport.length,focusSupportedCorrect:focusSupport.filter(e=>e.result==='supported_correct').length,
     recentPractice:!!pair&&lastSupport>Math.max(firstContext.at,transfer.at),
@@ -669,6 +674,7 @@ export function transition(bank,input,action,args={},now=Date.now()) {
       if(input.step!=='question'||!old) throw Error('wrong_screen');
       s.answers.push({code:s.focus,item:old.id,context:old.context,phase:phaseFor(old),result:'held',reason:'hint',revision:s.revision,at:now});
       if(old.edition)s.answers.at(-1).edition=old.edition;
+      if(old.component)s.answers.at(-1).component=true;
       if(phaseFor(old)==='diagnostic') s.scanCount++;
       goPractice(s.focus,'hint');return s;
     case 'independent':
@@ -693,6 +699,7 @@ export function transition(bank,input,action,args={},now=Date.now()) {
       const matches=result==='wrong'?Object.keys(old.predictions||{}).filter(key=>equalValue(old.predictions[key],args.value)):[];
       s.answers.push({code:s.focus,item:old.id,context:old.context,phase,result,reason,revision:s.revision,at:now,
         ...(old.edition?{edition:old.edition}:{}),
+        ...(old.component?{component:true}:{}),
         ...(matches.length?{matches}:{})});
       if(phase==='diagnostic') {
         resumeLegacyRouting(bank,s,old);

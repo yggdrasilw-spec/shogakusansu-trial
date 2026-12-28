@@ -209,7 +209,29 @@ function diagonals(){
   dot(x,y,3);text(x,y-7,'O');text(150,143,'位置の例です。長さは図とちがいます。');
   return svg;
 }
+function solidOptions(q){
+  const names={cone:'下は円、反対のはしはとがっている',box:'六つの面が長方形',cylinder:'同じ大きさの円が向かい合い、周りは曲がっている'};
+  const labels='アイウ';
+  const {svg,text}=canvas(124,q.solids.map((s,i)=>labels[i]+'、'+
+    (q.sideways?names[s].replace('下は','左は'):names[s])).join('。'));
+  q.solids.forEach((s,i)=>{
+    const x=300*(i+.5)/q.solids.length;
+    const g=svgNode('g',{transform:'translate('+x+' 50) rotate('+(q.sideways?90:0)+')',stroke:ink,'stroke-width':2,fill:pale});
+    const path=(d,attrs={})=>g.append(svgNode('path',{d,...attrs}));
+    if(s==='box'){
+      path('M-30 -25 L-12 -38 H30 V25 L12 38 H-30 Z');
+      path('M-30 -25 H12 V38 M12 -25 L30 -38',{fill:'none'});
+    }else{
+      path((s==='cone'?'M0 -38 L-29 28':'M-29 -28 V28')+' A29 10 0 0 0 29 28 '+(s==='cone'?'Z':'V-28 Z'));
+      path('M-29 28 A29 10 0 0 1 29 28',{fill:'none','stroke-dasharray':'4 4'});
+      if(s==='cylinder')g.append(svgNode('ellipse',{cx:0,cy:-28,rx:29,ry:10,fill:'white'}));
+    }
+    svg.append(g);text(x,114,labels[i]);
+  });
+  return svg;
+}
 export function renderQuestionDiagram(q){
+  if(q.solids)return {prompt:q.prompt,svg:solidOptions(q)};
   if(q.net)return {prompt:q.prompt,svg:netDrawing(q.net)};
   if(q.point)return {prompt:q.prompt,svg:locationDrawing(q.point)};
   if(q.box)return {prompt:q.prompt,svg:boxDrawing()};
