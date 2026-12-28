@@ -18,6 +18,9 @@ const lecture=(()=>{
    compare:pieces(4,20,22,sea)+pieces(3,20,55,sun),
    bundle:many(10,i=>box(6+i*6,10,5,54,'#6fc9b4',sea,2))+box(4,30,64,12,navy,navy,3)+box(84,10,8,54,sun,ink,2),
    ten:many(10,i=>box(4+i%5*22,16+24*Math.floor(i/5),19,20,i<7?sea:'white',sea,4)),
+   together:at('a',21,37,fruit(0,'apple',.92))+at('b',59,37,fruit(1,'apple',.92))+at('c',97,37,fruit(2,'pear',.92)),
+   packs:many(3,i=>box(5+i*38,7,31,62,'#eff8f7',sea,13)+at('c',20+38*i,24,ball(10))+at('d',20+38*i,52,ball(10))),
+   times:many(3,i=>box(2+i*39,14,35,48,'#fff5df',ink,10)+at('a',19+39*i,28,fruit(i,'apple',.44))+at('b',19+39*i,48,fruit(i,'apple',.44))),
    carry:word(59,51,'8＋4',36),
    division:box(2,13,48,50,'#edf8f5',sea)+box(66,13,48,50,'#edf8f5',sea)+pieces(2,13,37,sea)+pieces(2,77,37,sea),
    fraction:many(3,i=>box(5+i*36,11,36,23,i?'white':'#68c9b4',ink,0))+many(6,i=>box(5+i*18,43,18,23,i?'white':sun,ink,0))
@@ -35,7 +38,8 @@ const lecture=(()=>{
     ${partial?`<div class="actions"><a href="#watch/${last.id}" class="primary">つづき　${last.title}</a></div>`:''}
     ${resume}
     <h2>かずの はじめ</h2><div class="showgrid">${shows.slice(0,5).map(card).join('')}</div>
-    <h2>けいさんの しくみ</h2><div class="showgrid">${shows.slice(5).map(card).join('')}</div>
+    <h2>まとめて かぞえる</h2><div class="showgrid">${shows.slice(5,8).map(card).join('')}</div>
+    <h2>けいさんの しくみ</h2><div class="showgrid">${shows.slice(8).map(card).join('')}</div>
     <details class="former"><summary>手を うごかす 練習から はじめる</summary>${legacy}</details>
     <a href="../">算数ステップに もどる</a></section>`
  }
@@ -169,7 +173,7 @@ const lecture=(()=>{
    <button type="button" id="filmPlay" data-movie="play" class="primary"></button>
    <button type="button" id="filmNext" data-movie="next">つぎへ</button></div>
    <div class="secondary">${data('again','ここを もう一度')}${data('voice','声')}</div>
-   <small id="voiceStatus" role="status"></small><div id="filmMore">${data('change','べつの れい')}${variant?data('variant',other?({compare:'くだもので みる',carry:'たまで みる',fraction:'帯で みる'})[show.id]:variant.name):''}</div>
+   <small id="voiceStatus" role="status"></small><div id="filmMore">${data('change','べつの れい')}${variant?data('variant',other?({together:'ぜんぶ みる',packs:'ボタンで みる',times:'おさらで みる',compare:'くだもので みる',carry:'たまで みる',fraction:'帯で みる'})[show.id]:variant.name):''}</div>
    ${bridge}
    <div id="follow" hidden><div class="guide">ここまで。つぎは えらべるよ。</div>
    ${practice}<a href="../?topic=${show.topic}">じぶんで たしかめる</a>
