@@ -17,7 +17,15 @@ function jobFor(id){
  }catch{}
 }
 function finishedJob(job){
- return job.at===job.routes.length&&job.routes.every(route=>job.rounds.some(r=>r.route===route&&r.ready&&r.rows.length>=3&&r.rows.filter(x=>x.clean).length>=2))
+ return job.at===job.routes.length&&job.routes.every(route=>job.rounds.some(r=>{
+  if(r.route!==route||!r.ready)return false
+  if(!r.progress)return r.rows.length>=3&&r.rows.filter(x=>x.clean).length>=2
+  // Practice can span sets. Rehearsals can unblock practice, never certify a new answer.
+  if(!['strip/align','strip/collect','strip/pair','carry/1','carry/2'].includes(route)||
+    !Array.isArray(r.progress)||!r.progress.every(x=>x&&typeof x.item==='string'&&typeof x.firstClean==='boolean'))return false
+  if(new Set(r.progress.map(x=>x.item)).size<2)return false
+  return route==='strip/align'?[2,3].every(n=>r.progress.some(x=>x.op===n)):r.progress.every(x=>x.op===route)
+ }))
 }
 function launchPath(restart=false){
  const id=s.id,existing=jobFor(id)
@@ -61,7 +69,7 @@ function acceptPath(){
   store.passedPaths[id]=job.ticket
   for(const r of job.rounds){
    const clean=r.rows.filter(x=>x.clean).length
-   const mode=r.repeated?'再練習':'練習'
+   const mode=r.repeated?'再練習':r.extra!=null?'類題':'練習'
    const scene=r.route==='make-ten/1'?'a-complement':r.route==='division/5'?'b-share / b-group':['division/2','division/4'].includes(r.route)?'b-group':goal().topic
    record(mode,r.route+'　手助けなし '+clean+' / '+r.rows.length)
    Object.assign(store.events.at(-1),{scene,practice:r})

@@ -51,7 +51,7 @@ const only=process.argv[2]
   const job=await p.evaluate(id=>JSON.parse(localStorage.getItem('sansu.step.practice.v2:'+id)),id)
   assert.equal(job.status,'returned');assert.equal(job.at,n)
   assert(job.routes.every(route=>job.rounds.some(x=>x.route===route&&x.ready)))
-  if(id==='carry'&&!live){
+  if(id==='carry'&&!live&&!repair){
    assert.equal(job.rounds.length,5)
    assert.equal(job.rounds[0].ready,false)
    assert.equal(job.rounds[1].set,1)
@@ -88,7 +88,7 @@ const only=process.argv[2]
   if(await visible('#carry-try'))await click('#carry-try')
   if(await visible('#carry-begin'))await click('#carry-begin')
   for(const [a,b] of rows){
-   if(hints){await click('#carry-hint');await click('#carry-hint')}
+   if(hints||(repair&&k===2&&a===4)){await click('#carry-hint');await click('#carry-hint')}
    if(k===1){await click('#carry-choice-'+(10-a));await click('#carry-check')}
    if(k!==3){
     for(let i=0;i<10-a;i++)await click('#carry-piece-'+i)
@@ -111,10 +111,18 @@ const only=process.argv[2]
    await p.reload()
    await p.waitForSelector('#lesson-other')
    assert.equal((await state()).rounds.length,1)
-   await click('#lesson-other')
-   assert.equal((await state()).set,1)
+   if(repair){
+    for(const item of [[9,7],[6,7]]){
+     await click('#lesson-extra')
+     await carryStage(1,[item])
+    }
+   }else{
+    await click('#lesson-other')
+    assert.equal((await state()).set,1)
+   }
   }
-  await carryStage(1,live?rows:[[8,5],[9,3],[6,6]]);await advance('carry/1')
+  if(live||!repair)await carryStage(1,live?rows:[[8,5],[9,3],[6,6]])
+  await advance('carry/1')
   await click('#carry-piece-0')
   if(!live){
    await click('#lesson-gap')
@@ -135,7 +143,17 @@ const only=process.argv[2]
   await p.waitForSelector('#carry-check')
   assert.deepEqual((await state()).work.selected,[0])
   await click('#carry-undo')
-  await carryStage(2,[[6,9],[4,8],[8,8]]);await advance('carry/2')
+  await carryStage(2,[[6,9],[4,8],[8,8]]);
+  if(repair){
+   await click('#lesson-extra')
+   assert.equal((await state()).extra,0)
+   assert(!await visible('#carry-try'))
+   await carryStage(2,[[8,9]])
+   const last=(await state()).rounds.at(-1)
+   assert(last.ready&&last.rows[0].firstClean)
+   console.log('PASS carry recovery with no automatic example')
+  }
+  await advance('carry/2')
   await carryStage(3,[[7,9],[5,8],[9,2]]);await advance('carry/3')
   await finish('carry',3,17)
  }
@@ -166,6 +184,7 @@ const only=process.argv[2]
   }
   await finish('division',5,5)
  }
+ const repair=process.argv.includes('--repair')
  async function fraction(){
   await begin('fraction',1366)
   for(const n of [3,2,3,2]){
@@ -179,11 +198,58 @@ const only=process.argv[2]
   })){
    await p.setViewportSize({width:320,height:680});await shot(kind)
    const strip=a=>p.locator('[data-strip="'+a+'"]').press('Enter')
-   for(const [cuts,moves,sum] of steps){
+   if(repair&&kind==='align')steps.push([[3],1,4],[[2],2,4],[[3],3,6])
+   for(const [i,[cuts,moves,sum]] of steps.entries()){
+    if(i===3)await click('#lesson-other')
+    if(repair&&kind==='collect'&&i===1)await strip('hint')
+    if(repair&&kind==='pair'&&i===2)await strip('cut-2')
+    if(repair&&kind==='align'&&[1,5].includes(i))await strip('cut-2')
     for(const c of cuts)await strip('cut-'+c)
     for(let r=0;r<moves;r++)await strip('move')
     await strip('count-'+sum)
     await strip('next')
+   }
+   if(repair&&kind==='align'){
+    assert(!await visible('#lesson-on'))
+    const last=(await state()).rounds.slice(-2)
+    assert.deepEqual(last.map(r=>r.rows.filter(x=>x.clean).length),[1,1])
+    assert(last.every(r=>!r.ready&&r.rows[0].example&&!r.rows[0].firstClean))
+    assert.deepEqual(last[1].progress.map(x=>x.op),[2,2])
+    await p.reload()
+    await p.waitForSelector('#lesson-extra')
+    assert.equal((await state()).rounds.filter(r=>r.route==='strip/align').length,2)
+   }
+   if(repair){
+    await shot('need-'+kind)
+    await p.locator('#lesson-extra').tap()
+    await shot('extra-'+kind)
+    assert.equal((await state()).extra,0)
+    const [cuts,moves,sum]={align:[[3],4,7],collect:[[],3,4],pair:[[4,3],3,11]}[kind]
+    for(const c of cuts)await strip('cut-'+c)
+    await p.locator('[data-strip=move]').tap()
+    if(kind==='align'){
+     await click('#lesson-pause')
+     await tap('practice')
+     await p.waitForSelector('#strip-task')
+     await p.reload()
+     await p.waitForSelector('#strip-task')
+     assert.equal((await state()).work.moved,1)
+    }
+    if(kind==='collect')await strip('hint')
+    for(let r=1;r<moves;r++)await strip('move')
+    await strip('count-'+sum)
+    await strip('next')
+    if(kind==='collect'){
+     // The first added task was supported. Its replacement must use different numbers.
+     assert(!await visible('#lesson-on'))
+     await click('#lesson-extra')
+     assert.equal((await state()).extra,1)
+     await strip('move');await strip('count-3');await strip('next')
+    }
+    const result=(await state()).rounds.at(-1)
+    assert(result.ready&&result.rows[0].firstClean)
+    assert.equal(result.progress.length,kind==='align'?3:2)
+    console.log('PASS single fresh example',kind)
    }
    await advance('strip/'+kind)
   }
