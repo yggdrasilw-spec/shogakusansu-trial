@@ -32,6 +32,17 @@ export function oracle({oracle:op,args}) {
     case 'estimateAdd': return [((a+5n)/10n+(b+5n)/10n)*10n,1n];
     // The reading times are nonnegative. -1 omits one side of a probe.
     case 'classFrequency': return [BigInt(values.slice(2).filter(v=>(a<0n||a<=v)&&(b<0n||v<b)).length),1n];
+    case 'bandWidth': case 'bandCount': {
+      if(a<0n||b>100n||b<=a)throw Error('invalid_band');
+      if(op==='bandWidth')return [b-a,1n];
+      if(c<=0n||a*c%100n||b*c%100n)throw Error('fractional_headcount');
+      return [(b-a)*c/100n,1n];
+    }
+    case 'evenMedian': {
+      if(!values.length||values.length%2)throw Error('expected_even_count');
+      const sorted=values.slice().sort((a,b)=>a<b?-1:a>b?1:0),j=values.length/2;
+      return [sorted[j-1]+sorted[j],2n];
+    }
     case 'singleMode': {
       const counts=[...new Set(values)].map(n=>[n,values.filter(v=>v===n).length]).sort((a,b)=>b[1]-a[1]);
       if(!counts.length||counts[0][1]===counts[1]?.[1])throw Error('ambiguous_mode');
@@ -591,8 +602,7 @@ function currentObservations(bank,s) {
 }
 
 export function surveyProgress(bank,s,now=Date.now()) {
-  // Graph reading is selected on its own. Do not merge its direct answers
-  // with P, even though both belong to the same curriculum concept.
+  // Optional tasks share a concept with a grade item, not its direct evidence.
   const focused=bank.focusChecks?.find(f=>s.scope.length===1&&s.scope[0]===f.code);
   if(focused)bank={...bank,families:[focused]};
   const evidence=currentObservations(bank,s);
@@ -804,12 +814,12 @@ export function transition(bank,input,action,args={},now=Date.now()) {
     case 'answer': {
       if(input.step!=='question'||!old) throw Error('wrong_screen');
       const reason=['reading','input','skip','guess','unsure','support'].includes(args.reason)?args.reason:null;
-      const wholeNumber=!!old.modeTask||!!old.frequency||!!old.plotTask||!!old.equalRatio||!!old.inverseTask||!!old.netTask||!!old.prismTask||!!old.cubicUnits||!!old.volumeBox||!!old.splitAngle||old.oracle==='equalNumerator'||old.oracle==='leastGrid'||old.reduction?.phase==='groups'||!!old.mixedNumber||old.columnProduct||old.exchange||(old.decimalProduct&&old.component)||old.decimalQuotient?.phase==='pieces'||old.fractionProduct?.phase==='bottom';
+      const wholeNumber=!!old.bandTask||!!old.modeTask||!!old.frequency||!!old.plotTask||!!old.equalRatio||!!old.inverseTask||!!old.netTask||!!old.prismTask||!!old.cubicUnits||!!old.volumeBox||!!old.splitAngle||old.oracle==='equalNumerator'||old.oracle==='leastGrid'||old.reduction?.phase==='groups'||!!old.mixedNumber||old.columnProduct||old.exchange||(old.decimalProduct&&old.component)||old.decimalQuotient?.phase==='pieces'||old.fractionProduct?.phase==='bottom';
       if(wholeNumber&&typeof args.value==='string'){
         const digits=args.value.normalize('NFKC').trim();
         if(/^\d{1,3}(,\d{3})+$/.test(digits))args={...args,value:digits.replaceAll(',','')};
       }
-      if((old.decimalProduct||old.decimalQuotient||old.fractionDecimal)&&!wholeNumber&&typeof args.value==='string'){
+      if((old.pairTask||old.decimalProduct||old.decimalQuotient||old.fractionDecimal)&&!wholeNumber&&typeof args.value==='string'){
         const digits=args.value.normalize('NFKC').trim();
         if(/^\.\d+$/.test(digits))args={...args,value:'0'+digits};
         if(digits.includes('/'))throw Error('invalid_input');
@@ -833,7 +843,9 @@ export function transition(bank,input,action,args={},now=Date.now()) {
       const grid=scored&&!correct?gridEvidence(old,value,expected):null;
       const result=scored ? (reason==='support'?'supported_':'')+(correct?'correct':'wrong') : 'held';
       const phase=phaseFor(old);
-      const matches=result==='wrong'?Object.keys(old.predictions||{}).filter(key=>matchesForm(old,old.predictions[key],args.value)):[];
+      const matches=result==='wrong'?Object.keys(old.predictions||{}).filter(key=>
+        matchesForm(old,old.predictions[key],args.value)||
+        (key==='H1'&&old.pairTask?.otherMiddle&&equalValue(old.pairTask.otherMiddle,args.value))):[];
       s.answers.push({code:s.focus,item:old.id,context:old.context,phase,result,reason,revision:s.revision,at:now,
         ...(old.edition?{edition:old.edition}:{}),
         ...(scored&&simplify&&same&&!correct?{sameValue:true}:{}),

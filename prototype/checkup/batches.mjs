@@ -1,6 +1,6 @@
 import {appendUniqueFamilies} from './grade3.mjs';
 import {reviewedChoices} from './reviewed-choices.mjs';
-import {proportionalGraph} from './refutation-items.mjs';
+import {bandCount,medianPair,proportionalGraph} from './refutation-items.mjs';
 import {withContrasts} from './contrast-items.mjs';
 import {withPrimaryGaps} from './primary-gaps.mjs';
 import {lowerPriority} from './lower-priority.mjs';
@@ -96,7 +96,7 @@ export function withPublishedBank(original,grade3,upper){
   const recovery=Object.fromEntries(bank.families.filter(f=>Object.hasOwn(supplements,f.code)).map(f=>[
     f.code,{...f.items[4],...supplements[f.code],id:f.code+'-reserve-first-1'},
   ]));
-  return {...bank,families:bank.families.map(withContrasts),focusChecks:[proportionalGraph()],recovery};
+  return {...bank,families:bank.families.map(withContrasts),focusChecks:[proportionalGraph(),medianPair(),bandCount()],recovery};
 }
 
 export function withCheckupBatches(original,[first,...later]){
@@ -137,6 +137,8 @@ const unitRequest=/(?:(秒速|分速|時速)\s*)?(?:何|なん)\s*(平方ミリ�
 
 export function responseUnit(q){
   if(q.choices||!['integer','decimal'].includes(q.format))return null;
+  if(q.bandTask)return q.bandTask.total===null?'％':'人';
+  if(q.pairTask)return '分';
   if(q.modeTask)return '冊';
   if(q.frequency)return '人';
   if(q.plotTask)return q.plotTask.view==='time'?'分':'L';

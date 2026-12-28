@@ -1,3 +1,29 @@
+import {bandDescription} from './refutation-items.mjs';
+function bandDiagram(task){
+  const {total,cuts,colors,chosen,example}=task;
+  const marks=[0,...cuts,100],index=colors.indexOf(chosen);
+  const {svg,line,rect,text}=canvas(example?177:127,bandDescription(task));
+  const fill={赤:'#ffcfc8',青:'#bddfff',黄:'#ffedaa',緑:'#bceacf'};
+  svg.style.fontSize='18px';
+  const x=m=>25+2.5*m;
+  text(150,23,total===null?'全体で 100％':'全体で '+total+' 人（100％）');
+  [...colors].forEach((name,i)=>{
+    const a=x(marks[i]),b=x(marks[i+1]);
+    rect(a,38,b-a,42,fill[name]);
+    text((a+b)/2,65,name);
+  });
+  for(const m of marks){
+    line(x(m),80,x(m),90);
+    text(x(m),111,m+'%');
+  }
+  if(example){
+    const left=x(marks[index]),right=x(marks[index+1]);
+    line(left,121,left,130);line(left,130,right,130);line(right,121,right,130);
+    text((left+right)/2,155,chosen+'の幅 '+(marks[index+1]-marks[index])+'％');
+  }
+  return svg;
+}
+
 import {diagramFor} from './diagram-data.mjs';
 
 const ns='http://www.w3.org/2000/svg';
@@ -703,6 +729,42 @@ function fractionDivisorDiagram({a,b,c,d,phase}){
   }else if(phase==='inverse'){
     mark(222,36,'＝');frac(270,36,1,2);
     frac(42,120,1,2);mark(104,120,'×');frac(166,120,c,d);mark(222,120,'＝');frac(270,120,a,b);
+  }
+  return svg;
+}
+
+function medianDiagram({view,values}){
+  const dots=view==='dots'||view==='dotExample',example=view==='example'||view==='dotExample';
+  const sorted=values.slice().sort((a,b)=>a-b);
+  const desc='読書時間（分）。'+(dots?'点 1 つ':'札 1 枚')+'が 1 人分。'+values.join('、')+'。'+
+    (example?'小さい順では '+sorted.join('、')+'。中央の 2 枚は '+sorted.slice(2,4).join(' と ')+'。':'');
+  const {svg,line,rect,text,dot}=canvas((dots?143:91)+(example?128:0),desc);
+  svg.style.fontSize='19px';
+  const cards=(nums,y,mark=false)=>{
+    const step=nums.length===4?60:49;
+    nums.forEach((n,i)=>{
+      const x=150+(i-(nums.length-1)/2)*step;
+      rect(x-21,y,42,40,mark&&(i===2||i===3)?'#ffe2a1':'#f6fbfc');
+      text(x,y+27,n);
+    });
+  };
+  text(150,23,'読書時間（分）');
+  if(dots){
+    const low=sorted[0],span=sorted.at(-1)-low,step=246/span;
+    line(16,101,284,101);
+    for(let i=0;i<=span;i++){
+      const x=27+i*step;
+      line(x,96,x,106);text(x,128,low+i);
+      values.filter(v=>v===low+i).forEach((_,k)=>dot(x,82-25*k,10));
+    }
+  }else cards(values,38);
+  if(example){
+    const y=dots?176:126;
+    text(150,y-13,'小さい順');
+    cards(sorted,y,true);
+    line(125.5,y+44,125.5,y+54);line(174.5,y+44,174.5,y+54);
+    line(125.5,y+54,174.5,y+54);
+    text(150,y+76,'中央の 2 枚');
   }
   return svg;
 }
@@ -1493,6 +1555,8 @@ function mixedNumberDiagram({w,r,d,phase}){
 }
 
 export function renderQuestionDiagram(q){
+  if(q.bandTask)return {prompt:q.display,svg:bandDiagram(q.bandTask)};
+  if(q.pairTask)return {prompt:q.display,svg:medianDiagram(q.pairTask)};
   if(q.modeTask)return {prompt:q.display,svg:modeDiagram(q.modeTask)};
   if(q.frequency)return {prompt:q.display,svg:frequencyDiagram(q.frequency)};
   if(q.plotTask)return {prompt:q.display,svg:plotDiagram(q.plotTask)};

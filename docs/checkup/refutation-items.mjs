@@ -146,7 +146,7 @@ export function withRefutations(f){
 export function reviewLink(f,tip,registry,task){
   const r=f.review||f.quantityReview;
   const index=f.hypotheses.indexOf(tip);
-  const part=task?.oracle==='onCommonGrid'||task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor||task?.fractionProduct||task?.mixedNumber||task?.fractionDecimal||task?.benchmark||task?.modeTask||task?.frequency||task?.plotTask||task?.equalRatio||task?.inverseTask||task?.percentBase||task?.densityTask||task?.tripTask||task?.speedTask||task?.netTask||task?.prismTask||task?.diameterTask||task?.cubicUnits||task?.volumeBox||task?.splitAngle)&&task.role==='transfer'?r.transfer:null;
+  const part=task?.oracle==='onCommonGrid'||task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor||task?.fractionProduct||task?.mixedNumber||task?.fractionDecimal||task?.benchmark||task?.bandTask||task?.pairTask||task?.modeTask||task?.frequency||task?.plotTask||task?.equalRatio||task?.inverseTask||task?.percentBase||task?.densityTask||task?.tripTask||task?.speedTask||task?.netTask||task?.prismTask||task?.diameterTask||task?.cubicUnits||task?.volumeBox||task?.splitAngle)&&task.role==='transfer'?r.transfer:null;
   const topic=part?.topic||r.topics?.[index]||r.topic||f.topic,stage=part?.stage||r.stages?.[index]||r.stage||f.stage;
   const step=r.local?null:registry?.steps.find(([id,,...topics])=>id===stage&&topics.includes(topic));
   return {topic,step,guide:part?.guide||r.guides[index]||f.practice};
@@ -1664,6 +1664,56 @@ function withFrequency(f){
       transfer:{stage:'data-investigation/2',guide:'点 1 つが 1 人です。8 分以上 12 分未満なら、8 分の 2 つの点と、9 分の点を数えます。12 分の点は次の階級です。'}}};
 }
 
+// Optional evidence for an even number of observations. Keep D and its
+// existing grade survey/records independent of this extra item family.
+export function medianPair(){
+  const code='G6EVENMED',target='d6-median',topic='tb-d6-median',stage='data-investigation/5';
+  const rows=[
+    ['cards',[8,6,22,4,2,12],'6人の読書時間'],
+    ['sorted',[3,9,13,31],'小さい順の4人の記録'],
+    ['cards',[10,2,6,26],'4人の記録'],
+    ['cards',[11,6,18,21,14,8],'別の組の6人の記録'],
+    ['cards',[16,7,23,5,10,3],'別のカードで確かめる'],
+    ['dots',[4,5,5,6,8,9],'点の図を読む'],
+    ['cards',[9,28,4,15,19,3],'日をあけて確かめる'],
+    ['cards',[8,30,5,15,3,11],'別のカードでやり直す'],
+    ['dots',[10,11,14,15,15,16],'別の点の図を読む'],
+  ];
+  const roles=['anchor','probe','probe','replicate','independent','transfer','delayed','independent','transfer'];
+  const tasks=rows.map(([view,values,context],i)=>{
+    const sorted=values.slice().sort((a,b)=>a-b),j=values.length/2;
+    const a=sorted[j-1],b=sorted[j],answer=(a+b)/2;
+    const raw=(values[j-1]+values[j])/2;
+    const mean=values.reduce((sum,n)=>sum+n,0)/values.length;
+    if(!Number.isInteger(j)||new Set([a,b,answer,mean,...(view==='cards'?[raw]:[])]).size!==(view==='cards'?5:4))throw Error('ambiguous_median');
+    const cue=view==='dots'?'点1つが1人分です。':view==='sorted'?'小さい順に並べました。':'カード1枚が1人分です。';
+    const display=values.length+'人の読書時間です。\n'+cue+'\n中央値は何分ですか。';
+    const predictions=i===0||i===3?{H1:String(a),H2:String(raw)}:i===1?{H1:String(a)}:i===2?{H2:String(raw)}:{};
+    const component=i===1||i===2;
+    const q={id:code+(i>=7?'-retry-'+(i-6):'-'+(i+1)),target,role:roles[i],context,
+      scope:'focus',load:component?'reduced':'core',edition:38,quantity:true,
+      display,prompt:display+' 記録（分）'+values.join('、'),pairTask:{view,values},
+      format:'decimal',oracle:'evenMedian',args:values,answer:String(answer),predictions};
+    // H1 includes either middle value. Exactly one is not enough.
+    if(predictions.H1)q.pairTask.otherMiddle=String(b);
+    if(!i)q.contrast={[a]:2,[b]:2,[raw]:3};
+    if(component)Object.assign(q,{component:true,purpose:i===1?'順に並んだ札で確かめます。':'今度は 4 人の記録です。'});
+    if(i===3)q.purpose='別の組の記録で確かめます。';
+    return q;
+  });
+  const title='偶数個の記録の中央値';
+  const hypotheses=['小さい順の中央の 2 枚から片方だけを選んだ場合','並べ替える前の中央の 2 枚を平均した場合'];
+  const practice='小さい順にすると、中央は 5 分と 8 分です。この 2 つの平均は（5 ＋ 8）÷ 2 で 6.5 分です。';
+  return {code,target,grade:6,topic,stage,stagePolicy:'verified',title,claim:title,practice,hypotheses,models:hypotheses.join('／'),
+    process:'どの順に並べ、どの 2 人の時間を使ったか聞く。全員の平均と、中央の 2 人の平均を区別する。',
+    items:tasks.slice(0,7),retryPair:tasks.slice(7),
+    observedScope:'記録が偶数個で、中央の 2 つが異なる場合を確かめます。奇数個の中央値や代表値の選び方は別に確かめます。',
+    quantityReview:{stage,guides:[
+      '中央には 5 分と 8 分が残ります。2 つのちょうど真ん中は（5 ＋ 8）÷ 2 で 6.5 分です。',
+      '上の札のままでは、中央は 12 分と 4 分です。小さい順に並べ直すと 5 分と 8 分です。この 2 つを平均します。'],
+      transfer:{stage,guide:'同じ時間の点も 1 人ずつ数えます。左から 3 番目と 4 番目は 5 分と 8 分。その平均が中央値です。'}}};
+}
+
 function withMode(f){
   const rows=[
     ['cards',[6,10,6,8,9,6,8],'読んだ冊数の最頻値'],
@@ -1757,4 +1807,58 @@ export function withQuantities(f){
   });
   return {...f,items,title:plan.title,practice:plan.practice,hypotheses:plan.cues,
     quantityReview:plan.review,observedScope:plan.scope};
+}
+
+export function bandDescription({total,cuts,colors}){
+  const marks=[0,...cuts,100];
+  return '帯グラフ。'+(total===null?'全体で100％。':'全体で'+total+'人。')+
+    [...colors].map((c,i)=>c+'は'+marks[i]+'%から'+marks[i+1]+'%まで').join('、')+'。';
+}
+
+// Read an interior interval, then convert its share to a headcount.
+// Keep the separate grade item G5CHART and its observations unchanged.
+export function bandCount(){
+  const code='G5BANDCOUNT',target='d5-pie-band-read',topic='tb-d5-pie-band-read',stage='part-graphs/3';
+  const rows=[
+    [60,[20,55],'赤青黄','青','帯の途中の人数'],
+    [null,[25,65],'青赤黄','赤','帯の幅だけを読む'],
+    [50,[40],'青黄','青','割合から人数へ'],
+    [80,[30,75],'黄赤青','赤','別の調査の人数'],
+    [40,[20,45],'青黄赤','黄','3 色から選ぶ'],
+    [60,[20,40,65],'黄赤緑青','緑','4 色から選ぶ'],
+    [90,[50,80],'赤黄青','黄','日をあけて確かめる'],
+    [120,[40,75],'黄青赤','青','別の 3 色の帯'],
+    [40,[20,55,75],'緑赤青黄','赤','別の 4 色の帯'],
+  ];
+  const roles=['anchor','probe','probe','replicate','independent','transfer','delayed','independent','transfer'];
+  const tasks=rows.map(([total,cuts,colors,chosen,context],i)=>{
+    const marks=[0,...cuts,100],j=colors.indexOf(chosen),lo=marks[j],hi=marks[j+1],width=hi-lo;
+    const answer=total===null?width:total*width/100;
+    const end=total===null?hi:total*hi/100;
+    if(marks.length!==colors.length+1||j<0||marks.some((m,k)=>k&&(m<=marks[k-1]||(total!==null&&total*m%100))))throw Error('invalid_band');
+    const predictions=i===0||i===3?{H1:String(end),H2:String(width)}:i===1?{H1:String(end)}:i===2?{H2:String(width)}:{};
+    if(Object.values(predictions).includes(String(answer)))throw Error('ambiguous_band');
+    const bandTask={total,cuts,colors,chosen};
+    const display='1人1色ずつ選びました。\n'+chosen+(total===null?'の割合は何％ですか。':'を選んだ人は何人ですか。');
+    const component=i===1||i===2;
+    const q={id:code+(i>=7?'-retry-'+(i-6):'-'+(i+1)),target,role:roles[i],context,
+      scope:'focus',load:component?'reduced':'core',edition:39,quantity:true,display,bandTask,
+      prompt:display+' '+bandDescription(bandTask),format:'integer',oracle:total===null?'bandWidth':'bandCount',
+      args:total===null?[lo,hi]:[lo,hi,total],answer:String(answer),predictions};
+    if(!i)q.contrast={[end]:2,[width]:3};
+    if(component)Object.assign(q,{component:true,purpose:total===null?'今度は割合だけを読みます。':'今度は左はしから始まる部分です。'});
+    if(i===3)q.purpose='別の帯で人数を確かめます。';
+    return q;
+  });
+  const title='帯グラフから人数を求める';
+  const hypotheses=['右はしの目盛りをその部分の割合にした場合','割合の数字をそのまま人数にした場合'];
+  const practice='青は 25％ から 55％ まで。幅は 30％ です。全体の 80 人に 0.3 をかけると、青は 24 人です。';
+  return {code,target,grade:5,topic,stage,stagePolicy:'verified',title,claim:title,practice,hypotheses,models:hypotheses.join('／'),
+    process:'どこからどこまでがその色か、100％ は何人か、順に聞く。目盛りの読み違いや計算ミスも考える。',
+    items:tasks.slice(0,7),retryPair:tasks.slice(7),
+    observedScope:'帯の途中の幅と全体の人数を使う問題です。円グラフや、2 組を比べる問題は別に確かめます。',
+    quantityReview:{stage,stages:[stage,'percentage-ratio/5'],topics:[topic,'s5-part'],
+      guides:['55％ には左の赤も入っています。青だけなら 55 − 25 で 30％。80 人の 30％ は 80 × 0.3 で 24 人です。',
+        '青の 30％ は、全体の 80 人の 0.3 倍ということです。80 × 0.3 で 24 人です。次の練習では長さで同じ考え方を使います。'],
+      transfer:{stage,topic,guide:'緑の両はしは 40％ と 70％。緑の幅は 30％ です。この帯の全体は 40 人なので、40 × 0.3 で 12 人です。'}}};
 }
