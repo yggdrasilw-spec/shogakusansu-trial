@@ -1,0 +1,250 @@
+[
+  {
+    "id": "lesson.as-add-transfer.guide",
+    "source": {
+      "entry": "tutor-lab/figures.js",
+      "revision": "scene-v1",
+      "locator": "carryView"
+    },
+    "target": {
+      "concept": "o1-add-basic",
+      "topic": "as-add-transfer",
+      "facet": "10の空きと残りを区別する"
+    },
+    "intent": {
+      "role": "operation",
+      "responsePatterns": [
+        "onesOnly",
+        "tenOnly"
+      ],
+      "focus": "10の空きと残りを区別する"
+    },
+    "when": {
+      "conditions": [
+        "別例を見た後または前提から復帰"
+      ],
+      "optionalPrerequisites": [
+        "o1-compose10"
+      ],
+      "returnTopic": "as-add-transfer"
+    },
+    "binding": {
+      "kind": "verified-local-function",
+      "allowedActions": [
+        "pick",
+        "fill",
+        "undo"
+      ],
+      "observationEvents": [
+        "選択中",
+        "10をつくった"
+      ],
+      "parameterSchema": "{\"start\":[7,6],\"step\":0,\"chosen\":[],\"end\":\"7＋6の下の6個から3個を移す。10と残りを合わせて確認\",\"to\":\"solo\"}"
+    },
+    "access": {
+      "speech": "manual-local",
+      "motion": "manual-step",
+      "input": "Tab + Enter / touch / mouse"
+    },
+    "evidence": {
+      "level": "simulated-execution",
+      "cannotProve": [
+        "自由な方略説明",
+        "保持",
+        "学習到達"
+      ],
+      "freshness": "never-credit"
+    },
+    "rights": {
+      "status": "first-party-local-reference",
+      "thirdParty": [
+        "外部素材・音声ファイル・手書きモデルなし"
+      ]
+    }
+  },
+  {
+    "id": "lesson.b-share.guide",
+    "source": {
+      "entry": "tutor-lab/figures.js",
+      "revision": "scene-v1",
+      "locator": "divisionView"
+    },
+    "target": {
+      "concept": "o3-div-meaning",
+      "topic": "b-share",
+      "facet": "決まった人数へ同じ数ずつ配る"
+    },
+    "intent": {
+      "role": "operation",
+      "responsePatterns": [
+        "roleSwap",
+        "divisorAsAnswer"
+      ],
+      "focus": "決まった人数へ同じ数ずつ配る"
+    },
+    "when": {
+      "conditions": [
+        "別例を見た後または前提から復帰"
+      ],
+      "optionalPrerequisites": [
+        "m-equalgroups"
+      ],
+      "returnTopic": "b-share"
+    },
+    "binding": {
+      "kind": "verified-local-function",
+      "allowedActions": [
+        "plate",
+        "undo"
+      ],
+      "observationEvents": [
+        "1こ配る"
+      ],
+      "parameterSchema": "{\"start\":[2,3],\"step\":0,\"chosen\":[],\"end\":\"6個を2人に3巡。1人分に注目\",\"to\":\"b-group\"}"
+    },
+    "access": {
+      "speech": "manual-local",
+      "motion": "manual-step",
+      "input": "Tab + Enter / touch / mouse"
+    },
+    "evidence": {
+      "level": "simulated-execution",
+      "cannotProve": [
+        "現物の配り方",
+        "わり算全般の理解"
+      ],
+      "freshness": "never-credit"
+    },
+    "rights": {
+      "status": "first-party-local-reference",
+      "thirdParty": [
+        "外部素材・音声ファイル・手書きモデルなし"
+      ]
+    }
+  },
+  {
+    "id": "lesson.b-group.guide",
+    "source": {
+      "entry": "tutor-lab/figures.js",
+      "revision": "scene-v1",
+      "locator": "divisionView"
+    },
+    "target": {
+      "concept": "o3-div-meaning",
+      "topic": "b-group",
+      "facet": "一組分を固定し組数を数える"
+    },
+    "intent": {
+      "role": "operation",
+      "responsePatterns": [
+        "roleSwap",
+        "divisorAsAnswer"
+      ],
+      "focus": "一組分を固定し組数を数える"
+    },
+    "when": {
+      "conditions": [
+        "等分の図を確認後に同じ式へ"
+      ],
+      "optionalPrerequisites": [
+        "m-equalgroups"
+      ],
+      "returnTopic": "b-group"
+    },
+    "binding": {
+      "kind": "verified-local-function",
+      "allowedActions": [
+        "pick",
+        "pack",
+        "undo"
+      ],
+      "observationEvents": [
+        "選択中",
+        "組をつくった"
+      ],
+      "parameterSchema": "{\"start\":[2,3],\"step\":4,\"chosen\":[],\"end\":\"6個を2個ずつ3組。全ての組に注目\",\"to\":\"solo\"}"
+    },
+    "access": {
+      "speech": "manual-local",
+      "motion": "manual-step",
+      "input": "Tab + Enter / touch / mouse"
+    },
+    "evidence": {
+      "level": "simulated-execution",
+      "cannotProve": [
+        "現物の配り方",
+        "わり算全般の理解"
+      ],
+      "freshness": "never-credit"
+    },
+    "rights": {
+      "status": "first-party-local-reference",
+      "thirdParty": [
+        "外部素材・音声ファイル・手書きモデルなし"
+      ]
+    }
+  },
+  {
+    "id": "lesson.c-add.guide",
+    "source": {
+      "entry": "tutor-lab/figures.js",
+      "revision": "scene-v1",
+      "locator": "fractionView"
+    },
+    "target": {
+      "concept": "f5-frac-addsub-diffden",
+      "topic": "c-add",
+      "facet": "幅を固定して同じ大きさの小片で足す"
+    },
+    "intent": {
+      "role": "operation",
+      "responsePatterns": [
+        "addAcross",
+        "denominatorOnly"
+      ],
+      "focus": "幅を固定して同じ大きさの小片で足す"
+    },
+    "when": {
+      "conditions": [
+        "別例を見た後または前提から復帰"
+      ],
+      "optionalPrerequisites": [
+        "f5-common-denom"
+      ],
+      "returnTopic": "c-add"
+    },
+    "binding": {
+      "kind": "verified-local-function",
+      "allowedActions": [
+        "split",
+        "join",
+        "undo"
+      ],
+      "observationEvents": [
+        "操作できた",
+        "一緒に確認"
+      ],
+      "parameterSchema": "{\"start\":[1,3,1,6],\"step\":0,\"chosen\":[],\"end\":\"1/3の各区切りを2等分し1/6と合わせる\",\"to\":\"solo\"}"
+    },
+    "access": {
+      "speech": "manual-local",
+      "motion": "manual-step",
+      "input": "Tab + Enter / touch / mouse"
+    },
+    "evidence": {
+      "level": "simulated-execution",
+      "cannotProve": [
+        "異分母の引き算",
+        "別場面への一般化",
+        "自由な説明"
+      ],
+      "freshness": "never-credit"
+    },
+    "rights": {
+      "status": "first-party-local-reference",
+      "thirdParty": [
+        "外部素材・音声ファイル・手書きモデルなし"
+      ]
+    }
+  }
+]
