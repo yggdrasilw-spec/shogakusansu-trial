@@ -546,8 +546,42 @@ function withMean(f,plan){
         '4 つのカップの中身を全部合わせます。4 等分すると、1 つ分はいくつでしょう。小数でも答えられます。'}}};
 }
 
+// A single length conversion does not yet count the rows in a square.
+// Keep the same pair of units in the two contrasts and reverse it in transfer.
+function withSquareUnits(f){
+  const rows=[
+    ['マット',3],['正方形の面積',1],['小さな正方形の数',1],['花だん',7],
+    ['かべ',12],['シート',6],['畑',8],['ゆか',5],['じゅうたん',9],
+  ];
+  const tasks=rows.map(([context,n],i)=>{
+    const retry=i>=7,base=f.items[retry?i-3:i],probe=i===1||i===2;
+    const reverse=base.role==='transfer',cm2=n*10000;
+    const prompt=i===1?'1 辺が 100 cm の正方形です。\n面積は何 cm² ですか。':
+      i===2?'正方形の紙（1 m²）を、\n1 cm² の正方形に切ります。\n全部で何枚できますか。':
+      context+'の面積は '+(reverse?cm2+' cm² です。\n何 m² ですか。':n+' m² です。\n何 cm² ですか。');
+    const predictions=i===1?{H1:'100'}:i===2?{H2:'1'}:i<4?{H1:String(100*n),H2:String(n)}:{};
+    const q={...base,edition:10,quantity:true,squareUnits:{edge:i===1?'100 cm':i===2?'1 m':null,reverse},
+      context,prompt,display:prompt.replace(/(何|\d) (cm²?|m²?)/gu,'$1\u00a0$2'),
+      oracle:reverse?'div':'mul',args:reverse?[cm2,10000]:probe?[100,100]:[n,10000],
+      answer:String(reverse?n:cm2),predictions,...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    if(i===0)q.contrast={[predictions.H1]:2,[predictions.H2]:3};
+    if(probe)Object.assign(q,{component:true,purpose:i===1?'たてと横の長さから、広さを確かめます。':'小さな正方形がいくつ分かを考えます。'});
+    if(i===3)q.purpose='別の面積で、単位の直し方を確かめます。';
+    return q;
+  });
+  return {...f,title:'面積の単位',items:tasks.slice(0,7),retryPair:tasks.slice(7),
+    hypotheses:['1 m² を 100 cm² と見た場合','小さな正方形で数え直しても同じ数にした場合'],
+    observedScope:'m² と cm² の間で、面積を表し直す問題です。ほかの単位は別に確かめます。',
+    practice:'横に 100 こ、たてに 100 だん。100 × 100 ＝ 10000 です。10000 cm² をひとまとまりにすると 1 m² です。',
+    quantityReview:{stage:'area-measure/10',stages:['area-measure/3','area-measure/1'],topics:['s4-area',f.topic],
+      guides:['横の 100 こは、いちばん上の 1 だん分です。たてにも 100 だんあります。1 m² には全部で何こ入りますか。',
+        '紙の広さは同じです。小さい正方形で数え直すと、1 だんだけでも 100 こ入ります。全部で何こでしょう。'],
+      lesson:['squareunit','動く説明「1 cm² の広さ」'],unitLesson:['rectangle','動く説明「長方形の面積」']}};
+}
+
 export function withQuantities(f){
   if(meanPlans[f.code])return withMean(f,meanPlans[f.code]);
+  if(f.code==='G4B2AREA')return withSquareUnits(f);
   if(f.code==='G3B2ELAP')return withElapsed(f);
   if(f.code==='G5B4AREA')return withTriangleArea(f);
   if(ratioPlans[f.code])return withRatioTasks(f,ratioPlans[f.code]);

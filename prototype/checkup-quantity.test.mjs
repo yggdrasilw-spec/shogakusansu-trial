@@ -6,7 +6,7 @@ import * as M from '../docs/checkup/batches.mjs';
 import {reviewLink} from '../docs/checkup/refutation-items.mjs';
 const read=f=>JSON.parse(fs.readFileSync(new URL('../docs/checkup/'+f,import.meta.url)));
 const bank=M.withPublishedBank(read('bank.json'),M.grade3BatchFiles.map(read),M.upperBatchFiles.map(read));
-const families=bank.families.filter(f=>f.quantityReview&&!f.items[0].ratioTask&&!f.items[0].triangle&&!f.items[0].elapsed&&!f.items[0].mean);
+const families=bank.families.filter(f=>f.quantityReview&&[4,5].includes(f.items[0].edition));
 const means=bank.families.filter(f=>f.items[0].mean);
 const ratios=bank.families.filter(f=>f.items[0].ratioTask);
 const expected={
@@ -94,7 +94,7 @@ test('invalid entries do not advance the diagnosis and a single correct quantity
   }
 });
 test('pre-update drafts keep the old arithmetic and cannot generate new tips or spurious choice warnings',()=>{
-  for(const f of [...families,...ratios,triangle,elapsed,...means])for(const key of ['H1','H2']){
+  for(const f of [...families,...ratios,triangle,elapsed,...means,squares])for(const key of ['H1','H2']){
     const r=run(f);r.answer(r.q.predictions[key]);
     delete r.s.activeEdition;
     const old=r.q;assert.equal(old,f.items.find(q=>q.id===old.id).legacy);
@@ -285,6 +285,66 @@ test('ambiguous time formats are not scored and practice cannot supply either in
     assert.throws(()=>later(due-1),/not_due/);
     const d=later(due);assert.equal(E.current(bank,d),elapsed.items[6]);
     const done=E.transition(bank,d,'answer',{revision:d.revision,value:'32',reason:second?'support':null},due);
+    assert.equal(E.observation(bank,done,code,due).status,second?'independent':'delayed');
+  }
+});
+const squares=bank.families.find(f=>f.code==='G4B2AREA');
+test('a square metre contains a hundred rows, with both directions tested on unseen areas',()=>{
+  const tasks=[...squares.items,...squares.retryPair];
+  assert.equal(new Set(tasks.map(q=>q.id)).size,9);
+  assert.equal(new Set(tasks.map(q=>q.prompt)).size,9);
+  const answers=[30000,10000,10000,70000,120000,6,80000,50000,9];
+  for(const [i,q] of tasks.entries()){
+    const [n,d]=E.oracle(q);
+    assert.equal(q.edition,10);assert.equal(q.format,'integer');assert.equal(BigInt(answers[i])*d,n);
+    assert.equal(q.answer,String(answers[i]));assert.equal(q.squareUnits.reverse,q.role==='transfer');
+    assert.equal(M.responseUnit(q),i===2?'枚':q.squareUnits.reverse?'m²':'cm²');
+    if(q.component){
+      assert.equal(q.squareUnits.edge,i===1?'100 cm':'1 m');
+      assert.equal(q.answer,String(100*100));
+    }else{
+      assert.equal(q.squareUnits.edge,null);
+      const value=Number(q.display.match(/\d+/u)[0]);
+      assert.equal(q.squareUnits.reverse?answers[i]*100*100:value*100*100,q.squareUnits.reverse?value:answers[i]);
+    }
+    for(const v of Object.values(q.predictions))assert.ok(!E.equalValue(q.answer,v));
+  }
+});
+test('units, side lengths and tile counts only suggest a guide after three consistent observations',()=>{
+  for(const [i,a,b,c] of [[1,'300','100','700'],[2,'3','1','7']]){
+    for(const mode of ['match','counter','other','reading','input','unsure','guess','support','skip','correct-final']){
+      const r=run(squares);r.answer(a);assert.equal(r.tip,null);assert.equal(r.q,squares.items[i]);
+      r.answer(mode==='counter'?'10000':mode==='other'?'50':b,['match','counter','other','correct-final'].includes(mode)?null:mode);
+      assert.equal(r.o.focusAttempts,1);assert.equal(r.tip,null);
+      if(r.q){assert.equal(r.q,squares.items[3]);r.answer(mode==='correct-final'?'70000':c);}
+      assert.equal(r.s.step,'summary');assert.equal(r.o.pendingDate,null);
+      assert.equal(r.tip,mode==='match'?squares.hypotheses[i-1]:null);
+      const links={steps:[['area-measure/1','','tb-me4-area-unit'],['area-measure/3','','s4-area'],['area-measure/10','','tb-me4-area-unit']]};
+      const link=reviewLink(squares,r.tip,links);
+      assert.equal(link.step[0],'area-measure/'+(mode==='match'?(i===1?3:1):10));
+    }
+  }
+  const r=run(squares);r.answer('200');assert.equal(r.q,squares.items[1]);
+  r.answer('100');assert.equal(r.q,squares.items[3]);r.answer('700');assert.equal(r.tip,null);
+});
+test('square-area holds and practice leave the retry pair and due check unused',()=>{
+  const code=squares.code;
+  for(const second of [false,true])for(const reason of ['wrong','support','hint','guess','input','reading','unsure']){
+    const r=run(squares);
+    for(const value of ['','30000cm²','1/2','3万','0.5'])assert.throws(()=>r.answer(value),/invalid_input/);
+    assert.equal(r.s.answers.length,0);r.answer('３００００');assert.equal(r.o.status,'more');
+    r.act('independent',{code});if(second)r.answer('120000');
+    if(reason==='hint')r.act('hint');else if(reason==='wrong')r.answer('0');else r.answer(r.q.answer,reason);
+    assert.equal(r.o.pendingDate,null);
+    if(r.s.step==='summary')r.act('practice',{code});
+    r.act('external');r.act('independent',{code});
+    for(const q of squares.retryPair){assert.equal(r.q,q);assert.equal(r.o.pendingDate,null);r.answer(q.answer);}
+    const due=t+2*E.DAY;
+    assert.equal(r.o.status,'independent');assert.equal(r.o.pendingDate,due);
+    const later=at=>E.transition(bank,r.s,'delayed',{revision:r.s.revision,code},at);
+    assert.throws(()=>later(due-1),/not_due/);
+    const d=later(due);assert.equal(E.current(bank,d),squares.items[6]);
+    const done=E.transition(bank,d,'answer',{revision:d.revision,value:'80000',reason:second?'support':null},due);
     assert.equal(E.observation(bank,done,code,due).status,second?'independent':'delayed');
   }
 });

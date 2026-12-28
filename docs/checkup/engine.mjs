@@ -715,7 +715,7 @@ export function transition(bank,input,action,args={},now=Date.now()) {
       const reason=['reading','input','skip','guess','unsure','support'].includes(args.reason)?args.reason:null;
       const value=rational(args.value);
       const scored=!reason||reason==='support';
-      if(old.elapsed&&(scored||reason==='guess')&&value&&value[0]%value[1]!==0n)throw Error('invalid_input');
+      if((old.elapsed||old.squareUnits)&&(scored||reason==='guess')&&value&&value[0]%value[1]!==0n)throw Error('invalid_input');
       if((scored||reason==='guess')&&(!value||old.choices&&!old.choices.some(choice=>equalValue(choice,args.value)))) throw Error('invalid_input');
       const correct=equal(value,oracle(old));
       const result=scored ? (reason==='support'?'supported_':'')+(correct?'correct':'wrong') : 'held';

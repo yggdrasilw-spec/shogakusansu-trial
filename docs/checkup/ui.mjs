@@ -41,7 +41,7 @@ function keepDraft() {
 }
 function prepareDraft(q) {
   if(draft.item===q.id)return;
-  draft={item:q.id,edition:q.edition,format:q.quantity&&!q.elapsed?'decimal':q.format,values:{},guess:false};
+  draft={item:q.id,edition:q.edition,format:q.quantity&&!q.elapsed&&!q.squareUnits?'decimal':q.format,values:{},guess:false};
   if(!saved)return;
   try {
     const d=JSON.parse(sessionStorage.getItem(draftKey));
@@ -82,6 +82,7 @@ async function dispatch(action,args={},after) {
       const id=fraction?(/^\d{1,12}$/.test((draft.values.numerator||'').normalize('NFKC').trim())?'denominator':'numerator'):'value';
       const field=document.getElementById(id);
       const msg=current(bank,s).elapsed?'何分かを、整数で入れてください。「分」や「:」は入れません。':
+        current(bank,s).squareUnits?'単位は右にあります。整数を、数字だけで入れてください。':
         fraction?(id==='numerator'?'上の欄に分子を整数で入れてください。':'下の欄に分母を 1 以上の整数で入れてください。'):
         '単位は欄の右にあります。整数か小数を、数だけ入れてください。';
       report(msg+' まだ採点していません。');
@@ -535,6 +536,7 @@ function summary(){
     if(f.retryPair&&hasResponse(o)&&nextCheck(f,s,bank)){
       const again=nextCheck(f,s,bank)===f.retryPair[0];
       item.append(el('p',again?'前の記録は残ります。練習で見直してから、新しい 2 問で自分で確かめられます。':
+        f.items[0].squareUnits?'「練習を選ぶ」で 1 m² の中を見られます。「別の問題を試す」では、単位を直す向きも変わります。':
         f.items[0].triangle?'「練習を選ぶ」で図を見直せます。「別の問題を試す」では、新しい三角形を 2 問出します。':
         f.items[0].mean?'「練習を選ぶ」で、同じ量にならす図を見られます。「別の問題を試す」では、新しい記録で 2 問確かめます。':
         f.items[0].elapsed?'「練習を選ぶ」で時間の線を見られます。「別の問題を試す」では、線のない 2 問で確かめます。':
@@ -581,6 +583,10 @@ function practice(){
     const task=partial||f.items[0];
     body.append(el('p',partial?'外にある高さを見直しましょう。':'最初の三角形を見直しましょう。','note'),
       renderQuestionDiagram({...task,joinCopy:tip===f.hypotheses[0]}).svg);
+  }
+  if(f.items[0].squareUnits){
+    body.append(el('p','1 m² の正方形を、1 cm² ずつに分けます。','note'),
+      renderQuestionDiagram({...f.items[0],reviewUnit:true}).svg);
   }
   if(f.items[0].practiceFigure){
     const task=partial||f.items[0];

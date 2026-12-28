@@ -405,9 +405,37 @@ function meanDiagram({values,unit,countRecords,changed},bars,review){
   return svg;
 }
 
+function squareUnitDiagram(edge,review){
+  const desc=review?'1 m 四方の正方形。たてと横はそれぞれ 100 cm。色のついた上の 1 だんは 1 cm² が 100 こ。これが 100 だんあります。':
+    'たて '+edge+'、横 '+edge+' の正方形。';
+  const {svg,text,rect,line}=canvas(review?312:196,desc);
+  const x=86,y=39,size=144;
+  rect(x,y,size,size,'#eef7fa');
+  text(x+size/2,23,review?'1 m ＝ 100 cm':edge);
+  text(x-11,y+size/2+5,review?'100 cm':edge,'end');
+  if(!review)return svg;
+  // The highlighted row is exactly 1/100 of the side. The inset omits the middle tiles.
+  line(x,y+size/200,x+size,y+size/200,'#b64909',{'stroke-width':size/100});
+  text(37,45,'1 だん');
+  line(64,40,x-2,40,'#b64909',{'stroke-width':1.5});
+  text(x+size/2,y+size/2+5,'1 m²');
+  line(x+size+3,y,x+size+14,y,accent);
+  line(x+size+14,y,x+size+14,y+size,accent);
+  line(x+size+3,y+size,x+size+14,y+size,accent);
+  text(271,108,'100');text(271,126,'だん');
+  text(150,214,'上の 1 だんを大きく見ると');
+  const xs=[33,65,97,203,235];
+  xs.forEach(v=>rect(v,228,32,32,'#ffe1ac'));
+  text(166,248,'・・・');
+  text(49,250,'1');text(81,250,'2');text(113,250,'3');text(219,250,'99');text(251,250,'100');
+  text(150,290,'1 cm² が 100 こ');
+  return svg;
+}
+
 export function renderQuestionDiagram(q){
   if(q.mean)return {prompt:q.display,svg:meanDiagram(q.mean,q.component||q.reviewMean,q.reviewMean)};
   if(q.elapsed)return {prompt:q.display,svg:q.component||q.reviewLine?elapsedLine(q.elapsed,q.reviewLine):null};
+  if(q.squareUnits)return {prompt:q.display,svg:q.component||q.reviewUnit?squareUnitDiagram(q.squareUnits.edge,q.reviewUnit):null};
   if(q.triangle)return {prompt:q.display,svg:triangleDiagram(q.triangle,q.joinCopy)};
   if(q.ratioFigure)return {prompt:q.display,svg:ratioDiagram(q.ratioFigure)};
   if(q.band)return {prompt:q.display,svg:factorBands(q.band)};
