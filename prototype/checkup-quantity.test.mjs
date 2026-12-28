@@ -94,7 +94,7 @@ test('invalid entries do not advance the diagnosis and a single correct quantity
   }
 });
 test('pre-update drafts keep the old arithmetic and cannot generate new tips or spurious choice warnings',()=>{
-  for(const f of [...families,...ratios,triangle,elapsed,...means,squares,division])for(const key of ['H1','H2']){
+  for(const f of [...families,...ratios,triangle,elapsed,...means,squares,division,product])for(const key of ['H1','H2']){
     const r=run(f);r.answer(r.q.predictions[key]);
     delete r.s.activeEdition;
     const old=r.q;assert.equal(old,f.items.find(q=>q.id===old.id).legacy);
@@ -285,6 +285,76 @@ test('ambiguous time formats are not scored and practice cannot supply either in
     assert.throws(()=>later(due-1),/not_due/);
     const d=later(due);assert.equal(E.current(bank,d),elapsed.items[6]);
     const done=E.transition(bank,d,'answer',{revision:d.revision,value:'32',reason:second?'support':null},due);
+    assert.equal(E.observation(bank,done,code,due).status,second?'independent':'delayed');
+  }
+});
+const product=bank.families.find(f=>f.code==='G3MCOL');
+test('column multiplication keeps all practice, component and independent examples distinct in either order',()=>{
+  const files=fs.readdirSync(new URL('../docs/topics/',import.meta.url)).filter(f=>f.startsWith('s3-mul-two.'));
+  assert.equal(files.length,1);
+  const key=({a,b})=>[Math.min(a,b),Math.max(a,b)].join('*');
+  const ordinary=new Set(read('../topics/'+files[0]).rows.map(r=>key(r.parameters)));
+  const tasks=[...product.items,...product.retryPair];
+  const pairs=[...tasks.map(q=>q.columnProduct),product.quantityReview.example];
+  assert.equal(new Set(pairs.map(key)).size,10);
+  for(const pair of pairs)assert.ok(!ordinary.has(key(pair)));
+  for(const [i,q] of tasks.entries()){
+    const {a,b}=q.columnProduct;
+    const expected=[624,1080,663,832,1664,1140,728,1403,1740][i];
+    assert.equal(expected,a*(i===1?b-b%10:b));
+    assert.equal(q.answer,String(expected));assert.equal(q.edition,12);
+    const [n,d]=E.oracle(q);assert.equal(n,BigInt(expected)*d);
+    assert.equal(!!q.component,i===1||i===2);assert.equal(M.responseUnit(q),q.role==='transfer'?'まい':null);
+    if(i<7)assert.equal(q.legacy.id,q.id);
+  }
+});
+test('reading an unshifted tens row and copying the ones row need distinct corroboration',()=>{
+  for(const [a,i,b,c] of [['156',1,'108','256'],['104',2,'153','192']]){
+    for(const mode of ['match','counter','other','support','guess','input','reading','unsure','skip','final-correct','hint']){
+      const r=run(product);r.answer(a);assert.equal(r.q,product.items[i]);assert.equal(r.tip,null);
+      for(const value of ['1,08','52×12','1140まい','0.0','1/1'])assert.throws(()=>r.answer(value),/invalid_input/);
+      assert.equal(r.s.answers.length,1);
+      if(mode==='hint')r.act('hint');
+      else r.answer(mode==='counter'?r.q.answer:mode==='other'?'5':b,['match','counter','other','final-correct'].includes(mode)?null:mode);
+      assert.equal(r.o.focusAttempts,1);assert.equal(r.tip,null);
+      if(r.q){assert.equal(r.q,product.items[3]);r.answer(mode==='final-correct'?'832':c);}
+      assert.equal(r.tip,mode==='match'?product.hypotheses[i-1]:null);assert.equal(r.o.pendingDate,null);
+      assert.equal(r.s.step,mode==='hint'?'practice':'summary');
+    }
+    const r=run(product),survey=E.transition(bank,E.create(),'start',{grade:3,revision:0},t);
+    Object.assign(r.s,{scope:survey.scope,queue:['KUKU'],routing:{...survey.routing,frontier:3,
+      why:{kind:'breadth',to:product.code,item:r.q.id},tallies:{3:{anchors:1,correct:0}}}});
+    for(const n of [a,b,c])r.answer(n);
+    assert.equal(r.s.routing.practice.code,product.code);assert.equal(r.s.routing.detours,0);
+  }
+  const r=run(product);r.answer('1');r.answer('108');r.answer('256');assert.equal(r.tip,null);
+});
+test('column product practice, external links, and hints never count as independent checks',()=>{
+  const code=product.code;
+  const exhausted=run(product);
+  exhausted.answer('624');
+  for(const pair of [product.items.slice(4,6),product.retryPair]){
+    exhausted.act('independent',{code});assert.equal(exhausted.q,pair[0]);
+    exhausted.answer(pair[0].answer);assert.equal(exhausted.q,pair[1]);exhausted.act('hint');
+  }
+  assert.equal(E.nextCheck(product,exhausted.s,bank),undefined);
+  assert.equal(exhausted.o.pendingDate,null);
+  for(const second of [false,true])for(const reason of ['wrong','support','hint','guess','input','reading','unsure']){
+    const r=run(product);
+    r.answer('６２４');assert.equal(r.o.status,'more');
+    r.act('independent',{code});if(second)r.answer('１，６６４');
+    if(reason==='hint')r.act('hint');else if(reason==='wrong')r.answer('0');else r.answer(r.q.answer,reason);
+    assert.equal(r.o.pendingDate,null);
+    if(r.s.step==='summary')r.act('practice',{code});
+    const n=r.s.answers.length;r.act('external');assert.equal(r.s.answers.length,n);
+    r.act('independent',{code});
+    for(const q of product.retryPair){assert.equal(r.q,q);assert.equal(r.o.pendingDate,null);r.answer(q.answer);}
+    const due=t+2*E.DAY;
+    assert.equal(r.o.status,'independent');assert.equal(r.o.pendingDate,due);
+    const later=at=>E.transition(bank,r.s,'delayed',{revision:r.s.revision,code},at);
+    assert.throws(()=>later(due-1),/not_due/);
+    const d=later(due);assert.equal(E.current(bank,d),product.items[6]);
+    const done=E.transition(bank,d,'answer',{revision:d.revision,value:'728',reason:second?'support':null},due);
     assert.equal(E.observation(bank,done,code,due).status,second?'independent':'delayed');
   }
 });

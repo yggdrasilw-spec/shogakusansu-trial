@@ -469,7 +469,33 @@ function divisionPrefix({a,b,phase}){
   return svg;
 }
 
+function productDiagram({a,b,phase}){
+  const sum=phase==='sum',steps=sum||phase==='shift';
+  const first=a*(b%10),tens=a*Math.floor(b/10);
+  const note=steps?'。1 だん目は '+first+'。2 だん目は '+(sum?tens*10:
+    String(tens).split('').join('、')+' と並び、右はしの数字が十の位。一の位は空欄')+'。':'。';
+  const {svg,line,rect,text}=canvas(steps?238:99,a+' かける '+b+' の筆算'+note);
+  const x=i=>steps?246-42*i:192-42*i;
+  const digit=(v,i,y)=>svg.append(svgNode('text',{x:x(i),y,'text-anchor':'middle','font-size':24,fill:ink},v));
+  const number=(v,y,offset=0)=>[...String(v)].reverse().forEach((d,i)=>digit(d,i+offset,y));
+  const rule=y=>line(x(steps?3:2)-19,y,x(0)+19,y,ink,{'stroke-width':2});
+  const y=steps?56:34;
+  if(steps){
+    rect(x(3)-20,sum?109:149,166,sum?77:37,'#ffe9b8');
+    ['一','十','百','千'].forEach((place,i)=>text(x(i),19,place));
+    for(let i=0;i<=4;i++)line(x(i)+21,27,x(i)+21,228,grid,{'stroke-dasharray':'3 3'});
+  }
+  number(a,y);number(b,y+36);digit('×',2,y+36);rule(y+46);
+  if(steps){
+    text(43,131,'1 だん目');number(first,135);
+    text(43,173,'2 だん目');number(sum?tens*10:tens,176,sum?0:1);
+    if(sum){rule(192);text(44,218,'答え');text(183,218,'？');}
+  }
+  return svg;
+}
+
 export function renderQuestionDiagram(q){
+  if(q.columnProduct)return {prompt:q.display,svg:q.columnProduct.phase==='story'?null:productDiagram(q.columnProduct)};
   if(q.divisionWork)return {prompt:q.display,svg:divisionPrefix(q.divisionWork)};
   if(q.mean)return {prompt:q.display,svg:meanDiagram(q.mean,q.component||q.reviewMean,q.reviewMean)};
   if(q.elapsed)return {prompt:q.display,svg:q.component||q.reviewLine?elapsedLine(q.elapsed,q.reviewLine):null};

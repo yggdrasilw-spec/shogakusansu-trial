@@ -614,7 +614,43 @@ function withDivisionWork(f){
       example:{a:824,b:8,phase:'tens'}}};
 }
 
+// The two probes separate reading the offset row from combining two
+// already computed amounts. Neither counts as a complete multiplication.
+function withColumnProduct(f){
+  const rows=[[52,12],[54,23],[51,13],[64,13],[32,52],[57,20],[52,14],[61,23],[29,60]];
+  const tasks=rows.map(([a,b],i)=>{
+    const retry=i>=7,base=f.items[retry?i-3:i],probe=i===1||i===2;
+    const tens=Math.floor(b/10),first=a*(b%10),second=a*tens*10;
+    const story=base.role==='transfer',phase=i===1?'shift':i===2?'sum':story?'story':'whole';
+    const context=story?(retry?'シール':'折り紙'):a+' × '+b;
+    const prompt=i===1?'54 × 23 の筆算です。\n色のついた 2 だん目は、\nいくつを表していますか。':
+      i===2?'51 × 13 の筆算です。\n2 つのだんをたすと、\n答えはいくつですか。':
+      story?context+'が 1 ふくろに\n'+a+' まいずつ入っています。\n'+b+' ふくろで何まいですか。':
+      context+' を計算しましょう。';
+    const predictions=i===1?{H1:String(second/10)}:i===2?{H2:String(first)}:i<4?
+      {H1:String(first+second/10),H2:String(first)}:{};
+    const q={...base,edition:12,quantity:true,columnProduct:{a,b,phase},context,prompt,
+      display:prompt.replace(/(\d) (まい|ふくろ)/gu,'$1\u00a0$2'),
+      oracle:i===2?'add':'mul',args:i===2?[first,second]:[a,i===1?tens*10:b],
+      answer:String(i===1?second:a*b),predictions,...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    if(i===0)q.contrast={[predictions.H1]:2,[predictions.H2]:3};
+    if(probe)Object.assign(q,{component:true,context:i===1?'2 だん目が表す数':'2 つのだんの合計',
+      purpose:i===1?'2 だん目が表す数を確かめます。':'今回は、書いてある 2 つの数を使います。'});
+    if(i===3)q.purpose='別のかけ算で、全体の答えを確かめます。';
+    return q;
+  });
+  const hypotheses=['十の位も一の位と同じところから書いた場合','1 だん目だけを答えにした場合'];
+  return {...f,title:'かけ算の筆算',items:tasks.slice(0,7),retryPair:tasks.slice(7),hypotheses,models:hypotheses.join('／'),
+    observedScope:'2 けたをかける計算です。答えだけでは、どんな手順で計算したかは分かりません。',
+    practice:'12 を一の位と十の位に分けてみましょう。2 だん目の右はしは、何の位にありますか。',
+    quantityReview:{stage:'written-multiply/7',stages:['written-multiply/7','written-multiply/8'],
+      guides:['12 の十の位の 1 は、10 を表します。2 だん目の 1 は何の位にありますか。このだん全体でいくつでしょう。',
+        '51 が 12 こあります。1 だん目は 2 こ分、2 だん目は 10 こ分です。12 こ分にするには、どの数を合わせますか。'],
+      lesson:['mulpen','くり上がりを見直す（一けたのかけ算）'],example:{a:51,b:12,phase:'shift'}}};
+}
+
 export function withQuantities(f){
+  if(f.code==='G3MCOL')return withColumnProduct(f);
   if(f.code==='G4B2DIV')return withDivisionWork(f);
   if(meanPlans[f.code])return withMean(f,meanPlans[f.code]);
   if(f.code==='G4B2AREA')return withSquareUnits(f);

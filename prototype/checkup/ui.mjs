@@ -41,7 +41,7 @@ function keepDraft() {
 }
 function prepareDraft(q) {
   if(draft.item===q.id)return;
-  draft={item:q.id,edition:q.edition,format:q.quantity&&!q.elapsed&&!q.squareUnits&&!q.divisionWork?'decimal':q.format,values:{},guess:false};
+  draft={item:q.id,edition:q.edition,format:q.quantity&&!q.elapsed&&!q.squareUnits&&!q.divisionWork&&!q.columnProduct?'decimal':q.format,values:{},guess:false};
   if(!saved)return;
   try {
     const d=JSON.parse(sessionStorage.getItem(draftKey));
@@ -83,6 +83,7 @@ async function dispatch(action,args={},after) {
       const field=document.getElementById(id);
       const msg=current(bank,s).elapsed?'何分かを、整数で入れてください。「分」や「:」は入れません。':
         current(bank,s).squareUnits?'単位は右にあります。整数を、数字だけで入れてください。':
+        current(bank,s).columnProduct?'数字だけを入れてください。式や「まい」は書きません。':
         current(bank,s).divisionWork?.phase==='tens'?'商の全部ではなく、□ の数字を 1 つだけ入れてください。':
         current(bank,s).divisionWork?.phase==='drop'?'？ に入る数だけを、1 けたか 2 けたで入れてください。':
         current(bank,s).divisionWork?'数字だけで入れてください。式や「あまり」は書きません。':
@@ -240,6 +241,8 @@ function fields(form,q) {
     bar.setAttribute('aria-hidden','true');
     out.append(bar);
     add('denominator','分母');
+  }else if(q.columnProduct&&!suffix){
+    add('value',{whole:'答え（数だけ）',shift:'2 だん目が表す数',sum:'2 つのだんの合計'}[q.columnProduct.phase]);
   }else if(q.divisionWork){
     add('value',{tens:'□ に書く数字',drop:'？ に入る数',whole:'商（答えの数）'}[q.divisionWork.phase]);
   }else add('value',suffix?'答え（数だけ）':/[％%]/.test(q.prompt)&&q.oracle!=='ratio'?'答え（％の前の数）':'答え');
@@ -542,6 +545,7 @@ function summary(){
       const again=nextCheck(f,s,bank)===f.retryPair[0];
       item.append(el('p',again?'前の記録は残ります。練習で見直してから、新しい 2 問で自分で確かめられます。':
         f.items[0].squareUnits?'「練習を選ぶ」で 1 m² の中を見られます。「別の問題を試す」では、単位を直す向きも変わります。':
+        f.items[0].columnProduct?'「練習を選ぶ」で別の筆算を見直せます。自分で確かめるときは、新しい計算と文章題を出します。':
         f.items[0].divisionWork?'「練習を選ぶ」で別の筆算を見直せます。自分で確かめるときは、新しい 2 問で商を求めます。':
         f.items[0].triangle?'「練習を選ぶ」で図を見直せます。「別の問題を試す」では、新しい三角形を 2 問出します。':
         f.items[0].mean?'「練習を選ぶ」で、同じ量にならす図を見られます。「別の問題を試す」では、新しい記録で 2 問確かめます。':
@@ -577,10 +581,16 @@ function practice(){
     q.id===last.item&&q.edition===last.edition&&(q.practiceFigure?.partial||q.triangle?.run<0||(q.elapsed||q.mean)&&q.role==='transfer'));
   const tip=contrastTip(f,s);
   // A requested hint follows that step even when there is no repeated pattern.
-  const lastDivision=f.items[0].divisionWork&&s.answers.findLast(row=>row.code===f.code);
-  const hintStep=lastDivision?.reason==='hint'&&f.items.find(q=>q.id===lastDivision.item&&q.edition===lastDivision.edition&&q.component);
-  const guideKey=hintStep?f.hypotheses[hintStep.divisionWork.phase==='drop'?1:0]:tip;
+  const lastWritten=(f.items[0].divisionWork||f.items[0].columnProduct)&&s.answers.findLast(row=>row.code===f.code);
+  const hintStep=lastWritten?.reason==='hint'&&f.items.find(q=>q.id===lastWritten.item&&q.edition===lastWritten.edition&&q.component);
+  const guideKey=hintStep?f.hypotheses[(hintStep.divisionWork?.phase==='drop'||hintStep.columnProduct?.phase==='sum')?1:0]:tip;
   const reviewed=(f.review||f.quantityReview)&&reviewLink(f,guideKey,registry,partial);
+  if(f.items[0].columnProduct){
+    const example={...f.quantityReview.example};
+    if(guideKey===f.hypotheses[1])example.phase='sum';
+    body.append(el('p','練習用の別の式　'+example.a+' × '+example.b,'note'),
+      renderQuestionDiagram({columnProduct:example}).svg);
+  }
   if(f.items[0].divisionWork){
     const example={...f.quantityReview.example};
     if(guideKey===f.hypotheses[1])example.phase='drop';
@@ -636,6 +646,7 @@ function practice(){
     ? '関連する練習：'+pack.topics[f.topic].label+'（別タブ）'
     : step?'さんすうひとつずつで練習（別タブ）':'算数ステップで練習（別タブ）',href);
   const links=[out];
+  if(f.items[0].columnProduct)links.push(link('筆算トレーニングの「自由練習」で 51 × 12 を入れる','https://yggdrasilw-spec.github.io/suji-ninshiki/kakezan.html'));
   if(f.items[0].divisionWork){
     links.push(link('わり算れんしゅうで「6-1」を選ぶ（横向きがおすすめ）','https://yggdrasilw-spec.github.io/suji-ninshiki/warizan_renshu_hint.html'));
     links.push(link('筆算ノートの「問題」で 824 ÷ 8 を試す','https://yggdrasilw-spec.github.io/sonohoka/warizan-hissan.html'));
