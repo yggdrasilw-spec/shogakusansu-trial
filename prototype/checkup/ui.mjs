@@ -534,6 +534,7 @@ function summary(){
     if(f.retryPair&&hasResponse(o)&&nextCheck(f,s,bank)){
       const again=nextCheck(f,s,bank)===f.retryPair[0];
       item.append(el('p',again?'前の記録は残ります。練習で見直してから、新しい 2 問で自分で確かめられます。':
+        f.items[0].triangle?'「練習を選ぶ」で図を見直せます。「別の問題を試す」では、新しい三角形を 2 問出します。':
         '帯の図で見直すには「練習を選ぶ」へ。自分で確かめるときは、図のない新しい問題を使います。','note'));
     }else if(f.quantityReview&&hasResponse(o)&&nextCheck(f,s,bank)){
       const why=o.focusWrong||o.held.length||o.supportAttempts?
@@ -560,10 +561,16 @@ function practice(){
   if(!f){summary();return;}
   const focus=f.code==='R'?percentPractice(s):null;
   const registry=typeof SansuDbLinks!=='undefined' ? SansuDbLinks : null;
-  const last=f.items[0].ratioTask&&s.answers.findLast(r=>r.code===f.code);
+  const last=(f.items[0].ratioTask||f.items[0].triangle)&&s.answers.findLast(r=>r.code===f.code);
   const partial=last&&last.result!=='correct'&&[...f.items,...f.retryPair].find(q=>
-    q.id===last.item&&q.edition===last.edition&&q.practiceFigure?.partial);
-  const reviewed=(f.review||f.quantityReview)&&reviewLink(f,contrastTip(f,s),registry,partial);
+    q.id===last.item&&q.edition===last.edition&&(q.practiceFigure?.partial||q.triangle?.run<0));
+  const tip=contrastTip(f,s);
+  const reviewed=(f.review||f.quantityReview)&&reviewLink(f,tip,registry,partial);
+  if(f.items[0].triangle){
+    const task=partial||f.items[0];
+    body.append(el('p',partial?'外にある高さを見直しましょう。':'最初の三角形を見直しましょう。','note'),
+      renderQuestionDiagram({...task,joinCopy:tip===f.hypotheses[0]}).svg);
+  }
   if(f.items[0].practiceFigure){
     const task=partial||f.items[0];
     body.append(el('p',task.display,'note'),renderQuestionDiagram({...task,ratioFigure:task.practiceFigure}).svg);

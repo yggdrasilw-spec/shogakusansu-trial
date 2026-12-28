@@ -293,7 +293,52 @@ function ratioDiagram(f){
   return svg;
 }
 
+function triangleDiagram({b,h,run,side,mirror,half},join){
+  const outside=run<0;
+  const desc=half?'長方形は横 '+b+' cm、縦 '+h+' cm。左上と右下を結んだ対角線の下が色のついた三角形です。':
+    '底辺は '+b+' cm。頂点から'+(outside?'底辺を'+(mirror?'右':'左')+'にのばした線':'底辺')+
+    'までの直角の印がある線は '+h+' cm。'+(mirror?'右':'左')+'の斜めの辺は '+side+' cm。'+
+    (join?'同じ三角形をもう一枚合わせた平行四辺形です。':'');
+  const left=Math.min(0,run),right=b+(join?run:0);
+  const scale=Math.min((outside?184:214)/(right-left),158/h);
+  const x=v=>150+(mirror?-1:1)*(v-(left+right)/2)*scale;
+  const top=16,base=top+h*scale,foot=x(run),dir=mirror?-1:1;
+  const {svg,line,text}=canvas(base+40,desc);
+  const point=(v,y)=>x(v)+','+y;
+  const poly=(points,fill)=>svg.append(svgNode('polygon',{points,fill,stroke:ink,'stroke-width':1.8}));
+  const label=(cx,cy,n,align='middle')=>{
+    text(cx,cy,n+' cm',align);
+    svg.lastChild.setAttribute('style','paint-order:stroke;stroke:white;stroke-width:4px;stroke-linejoin:round;font-weight:600');
+  };
+  const apex=point(run,top),end=point(b,base);
+  if(half||join)poly([apex,point(run+b,top),end].join(' '),'#fff');
+  poly([point(0,base),end,apex].join(' '),'#bfe2f1');
+  const dashed={'stroke-dasharray':'5 3','stroke-width':2};
+  if(outside)line(foot,base,x(0),base,ink,dashed);
+  if(!half)line(foot,top,foot,base,accent,dashed);
+  line(foot,base-10,foot+dir*10,base-10,ink,{'stroke-width':1.6});
+  line(foot+dir*10,base-10,foot+dir*10,base,ink,{'stroke-width':1.6});
+  line(x(0),base,x(b),base,ink,{'stroke-width':3});
+  text(x(b/2),base+25,'底辺 '+b+' cm');
+  if(half||outside)label(foot-dir*7,(top+base)/2+5,h,mirror?'start':'end');
+  else{
+    const offset=(run>b/2?-1:1)*dir;
+    label(foot+offset*7,base-h*scale*.30,h,offset>0?'start':'end');
+  }
+  if(side){
+    if(outside){
+      // Place the label parallel to the sloping side, away from the baseline extension.
+      const along=mirror ? .56 : .64;
+      const cx=x(run*(1-along))-dir*17*h/side,cy=top+along*h*scale-17*run/side;
+      label(cx,cy,side);
+      svg.lastChild.setAttribute('transform','rotate('+(dir*Math.atan2(h,-run)*180/Math.PI)+' '+cx+' '+cy+')');
+    }else label(x(run/2)-dir*9,(top+base)/2-4,side,mirror?'start':'end');
+  }
+  return svg;
+}
+
 export function renderQuestionDiagram(q){
+  if(q.triangle)return {prompt:q.display,svg:triangleDiagram(q.triangle,q.joinCopy)};
   if(q.ratioFigure)return {prompt:q.display,svg:ratioDiagram(q.ratioFigure)};
   if(q.band)return {prompt:q.display,svg:factorBands(q.band)};
   if(q.quantity)return {prompt:q.display,svg:q.circle?circleMeasure(q.circle):null};

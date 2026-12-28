@@ -146,7 +146,7 @@ export function withRefutations(f){
 export function reviewLink(f,tip,registry,task){
   const r=f.review||f.quantityReview;
   const index=f.hypotheses.indexOf(tip);
-  const part=task?.practiceFigure?.partial?r.transfer:null;
+  const part=task?.practiceFigure?.partial||task?.triangle?.run<0?r.transfer:null;
   const topic=part?.topic||r.topics?.[index]||r.topic||f.topic,stage=part?.stage||r.stages?.[index]||r.stage||f.stage;
   const step=r.local?null:registry?.steps.find(([id,,...topics])=>id===stage&&topics.includes(topic));
   return {topic,step,guide:part?.guide||r.guides[index]||f.practice};
@@ -383,7 +383,52 @@ function withRatioTasks(f,plan){
   return {...f,title,practice,hypotheses:cues,quantityReview:review,observedScope:scope,items:tasks.slice(0,7),retryPair:tasks.slice(7)};
 }
 
+// Signed run is measured from the end of the base next to the labelled side.
+// A negative run puts the foot on the extension. A reflection changes no lengths.
+function withTriangleArea(f){
+  const shapes=[
+    [12,6,8,10,false,'紙の三角形'],
+    [9,6,0,null,false,'長方形の中の三角形'],
+    [14,12,5,13,false,'高さを読み取る'],
+    [16,9,12,15,true,'向きの違う三角形'],
+    [14,8,6,10,false,'三角のカード'],
+    [8,12,-5,13,false,'高さが外にある旗'],
+    [15,12,5,13,true,'別の日の三角形'],
+    [11,6,8,10,true,'三角のシール'],
+    [13,8,-6,10,true,'高さが外にある型紙'],
+  ];
+  const tasks=shapes.map(([b,h,run,side,mirror,context],i)=>{
+    const retry=i>=7,base=f.items[retry?i-3:i];
+    const half=i===1,height=i===2;
+    const args=height?[h,1]:[b*h,2];
+    const prompt=half?'長方形を切りました。色のついた三角形の面積は何 cm² ですか。':
+      height?'下の辺を底辺にします。三角形の高さは何 cm ですか。':'三角形の面積は何 cm² ですか。';
+    const predictions=half?{H1:String(b*h)}:height?{H2:String(side)}:
+      i<4?{H1:String(b*h),H2:b*side+'/2'}:{};
+    const q={...base,context,quantity:true,edition:7,triangle:{b,h,run,side,mirror,half},
+      prompt,display:prompt.replace('。','。\n').trim().replace(' cm','\u00a0cm').replace('面積は何','面積は\n何'),predictions,args,answer:args.join('/'),
+      ...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    if(i===0)q.contrast={[predictions.H1]:2,[predictions.H2]:3};
+    if(half||height){
+      q.component=true;
+      q.purpose=half?'長方形の中の三角形で確かめます。':'面積を出す前に、高さだけ確かめます。';
+    }
+    if(i===3)q.purpose='別の三角形で面積を確かめます。';
+    return q;
+  });
+  return {...f,title:'三角形の面積',items:tasks.slice(0,7),retryPair:tasks.slice(7),
+    hypotheses:['底辺と高さをかけたままにした場合','斜めの辺を高さにして面積を求めた場合'],
+    observedScope:'底辺と直角の印がある図で確かめます。自分で高さを引く力は別に確かめます。',
+    practice:'直角の印がある線が高さです。底辺と高さをかけたあと、三角形 1 枚分にしましょう。',
+    quantityReview:{stage:'polygon-area/5',stages:['polygon-area/4','polygon-area/1'],guides:[
+      '同じ三角形を 2 枚合わせると、平行四辺形になります。色のついた 1 枚分の面積は、全体のどれだけでしょう。',
+      '底辺と直角に交わる線をたどりましょう。10 cm と 6 cm のどちらが高さですか。'],
+      transfer:{topic:f.topic,stage:'polygon-area/1',guide:'底辺を点線の先までのばします。直角の印から頂点までが高さです。のばした分は底辺の長さに足しません。'},
+      skipRectangleForHeight:true}};
+}
+
 export function withQuantities(f){
+  if(f.code==='G5B4AREA')return withTriangleArea(f);
   if(ratioPlans[f.code])return withRatioTasks(f,ratioPlans[f.code]);
   if(factors[f.code])return withFactors(f,factors[f.code]);
   const plan=quantities[f.code];

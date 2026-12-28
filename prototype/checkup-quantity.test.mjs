@@ -6,7 +6,7 @@ import * as M from '../docs/checkup/batches.mjs';
 import {reviewLink} from '../docs/checkup/refutation-items.mjs';
 const read=f=>JSON.parse(fs.readFileSync(new URL('../docs/checkup/'+f,import.meta.url)));
 const bank=M.withPublishedBank(read('bank.json'),M.grade3BatchFiles.map(read),M.upperBatchFiles.map(read));
-const families=bank.families.filter(f=>f.quantityReview&&!f.items[0].ratioTask);
+const families=bank.families.filter(f=>f.quantityReview&&!f.items[0].ratioTask&&!f.items[0].triangle);
 const ratios=bank.families.filter(f=>f.items[0].ratioTask);
 const expected={
   G6CIRCLE:['50.24','28.26','153.86','113.04','254.34','78.5','379.94'],
@@ -93,7 +93,7 @@ test('invalid entries do not advance the diagnosis and a single correct quantity
   }
 });
 test('pre-update drafts keep the old arithmetic and cannot generate new tips or spurious choice warnings',()=>{
-  for(const f of [...families,...ratios])for(const key of ['H1','H2']){
+  for(const f of [...families,...ratios,triangle])for(const key of ['H1','H2']){
     const r=run(f);r.answer(r.q.predictions[key]);
     delete r.s.activeEdition;
     const old=r.q;assert.equal(old,f.items.find(q=>q.id===old.id).legacy);
@@ -156,6 +156,72 @@ test('ratio checks keep partial, supported and later unaided observations distin
     assert.equal(E.current(bank,later),f.items[6]);
     const end=E.transition(bank,later,'answer',{revision:later.revision,value:f.items[6].answer},r.o.pendingDate);
     assert.equal(E.observation(bank,end,code,r.o.pendingDate).status,'delayed');
+  }
+});
+const triangle=bank.families.find(f=>f.code==='G5B4AREA');
+test('triangle measurements, labels and answer keys agree in both orientations and outside the base',()=>{
+  const tasks=[...triangle.items,...triangle.retryPair];
+  assert.equal(new Set(tasks.map(q=>q.id)).size,9);
+  for(const [i,q] of tasks.entries()){
+    const {b,h,side,run,half}=q.triangle;
+    if(!half)assert.equal(side**2,h**2+run**2);
+    assert.equal(run<0,q.role==='transfer');
+    assert.equal(!!q.component,q.role==='probe');
+    assert.equal(M.responseUnit(q),i===2?'cm':'cm²');
+    const [n,d]=E.oracle(q),expected=[36,27,12,72,56,48,90,33,52][i];
+    assert.equal(n,d*BigInt(expected));assert.equal(i===2?h:b*h/2,expected);
+    for(const value of Object.values(q.predictions))assert.ok(!E.equalValue(value,q.answer));
+    if(i<7)assert.equal(q.legacy.id,q.id);
+  }
+});
+test('half and height probes demand three matches, preserve counterevidence, and never count as full area tasks',()=>{
+  for(const [first,pos,probe,repeat] of [['72',1,'54','144'],['60',2,'13','120']]){
+    for(const mode of ['match','counter','other','support','input','reading','guess','unsure','skip']){
+      const r=run(triangle);r.answer(first);assert.equal(r.q,triangle.items[pos]);assert.equal(r.tip,null);
+      r.answer(mode==='counter'?r.q.answer:mode==='other'?'999':probe,['match','counter','other'].includes(mode)?null:mode);
+      assert.equal(r.o.focusAttempts,1);assert.equal(r.o.focusCorrect,0);
+      if(r.q){assert.equal(r.q,triangle.items[3]);r.answer(repeat);}
+      assert.equal(r.s.step,'summary');assert.equal(r.tip,mode==='match'?triangle.hypotheses[pos-1]:null);
+      assert.equal(r.o.pendingDate,null);
+    }
+  }
+});
+test('grade check: the rectangle prerequisite can follow repeated whole areas but not a height error',()=>{
+  for(const [a,b,c,detour,practice] of [['72','54','144',1,true],['60','13','120',0,true],['72','27','144',0,false]]){
+    const r=run(triangle),survey=E.transition(bank,E.create(),'start',{grade:5,revision:0},t);
+    Object.assign(r.s,{scope:survey.scope,queue:['A'],routing:{...survey.routing,frontier:5,
+      why:{kind:'breadth',to:triangle.code,item:r.q.id},tallies:{5:{anchors:1,correct:0}}}});
+    for(const n of [a,b,c])r.answer(n);
+    assert.equal(r.s.routing.detours,detour);
+    assert.equal(!!r.s.routing.practice,practice);
+    if(detour){
+      assert.equal(r.s.routing.why.kind,'prerequisite');assert.equal(r.q.target,'me4-area-rect');
+      r.answer(r.q.answer);assert.equal(r.s.routing.practice.code,triangle.code);
+      assert.equal(r.o.focusCorrect,0);
+    }
+  }
+});
+test('new triangle pair, support and the delayed task are separate, including after a held transfer',()=>{
+  const code=triangle.code;
+  for(const failAt of [0,1])for(const mode of ['wrong','support','reading','input','unsure','hint']){
+    const r=run(triangle);
+    for(const value of ['36cm²','3..6',''])assert.throws(()=>r.answer(value),/invalid_input/);
+    assert.equal(r.s.answers.length,0);
+    r.answer('36');assert.equal(r.o.status,'more');r.act('independent',{code});
+    if(failAt)r.answer('56');
+    if(mode==='hint')r.act('hint');else if(mode==='wrong')r.answer('0');else r.answer(r.q.answer,mode);
+    if(r.s.step==='summary')r.act('practice',{code});
+    r.act('independent',{code});
+    for(const q of triangle.retryPair){
+      assert.equal(r.q,q);assert.equal(r.o.pendingDate,null);r.answer(q.answer);
+    }
+    const due=t+2*E.DAY;
+    assert.equal(r.o.status,'independent');assert.equal(r.o.pendingDate,due);
+    const delayed=at=>E.transition(bank,r.s,'delayed',{revision:r.s.revision,code},at);
+    assert.throws(()=>delayed(due-1),/not_due/);
+    const d=delayed(due);assert.equal(E.current(bank,d),triangle.items[6]);
+    const done=E.transition(bank,d,'answer',{revision:d.revision,value:'90'},due);
+    assert.equal(E.observation(bank,done,code,due).status,'delayed');
   }
 });
 const factors=families.filter(f=>f.retryPair);
