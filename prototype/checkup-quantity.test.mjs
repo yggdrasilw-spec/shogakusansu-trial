@@ -94,7 +94,7 @@ test('invalid entries do not advance the diagnosis and a single correct quantity
   }
 });
 test('pre-update drafts keep the old arithmetic and cannot generate new tips or spurious choice warnings',()=>{
-  for(const f of [...families,...ratios,triangle,elapsed,...means,squares,division,product,exchange,decimals,quotients])for(const key of ['H1','H2']){
+  for(const f of [...families,...ratios,triangle,elapsed,...means,squares,division,product,exchange,decimals,quotients,fractionDivision])for(const key of ['H1','H2']){
     const r=run(f);r.answer(r.q.predictions[key]);
     delete r.s.activeEdition;
     const old=r.q;assert.equal(old,f.items.find(q=>q.id===old.id).legacy);
@@ -365,6 +365,91 @@ test('column exchange practice, external links, and hints never count as indepen
   }
 });
 const quotients=bank.families.find(f=>f.code==='G5DIVCALC');
+const fractionDivision=bank.families.find(f=>f.code==='G6FDIV');
+test('fraction division uses exact equalities, different operand pairs and two genuinely separate contrasts',()=>{
+  const f=fractionDivision,tasks=[...f.items,...f.retryPair];
+  const files=fs.readdirSync(new URL('../docs/topics/',import.meta.url)).filter(n=>n.startsWith('s6-frac-div.'));
+  assert.equal(files.length,1);
+  const key=({a,b,c,d})=>[a/b,c/d].join(':');
+  const ordinary=new Set(read('../topics/'+files[0]).rows.map(row=>key(row.parameters)));
+  const pairs=[...tasks.map(q=>q.fractionDivisor),...f.quantityReview.examples];
+  assert.equal(new Set(pairs.map(key)).size,12);
+  for(const p of pairs)assert.ok(!ordinary.has(key(p)));
+  const answers=['8/11','5/3','2/3','25/21','3/2','4/7','7/15','5/6','4/3'];
+  for(const [i,q] of tasks.entries()){
+    const {a,b,c,d,phase}=q.fractionDivisor;
+    const [n,m]=E.oracle(q);
+    assert.equal(q.edition,16);assert.equal(q.format,'fraction');
+    assert.ok(E.equalValue(q.answer,answers[i]));assert.ok(E.equalValue(n+'/'+m,answers[i]));
+    assert.equal(M.responseUnit({...q,format:'decimal'}),phase==='length'?'本分':null);
+    assert.equal(!!q.component,i===1||i===2);
+    if(i===1)assert.equal(n*BigInt(c),m*BigInt(d));
+    else if(i===2)assert.equal(n*BigInt(d),m*BigInt(c));
+    else assert.equal(n*BigInt(c*b),m*BigInt(a*d));
+    if(i===0||i===3){
+      const {H1,H2}=q.predictions;
+      assert.ok(E.equalValue(H1,(a*c)+'/'+(b*d)));
+      assert.ok(E.equalValue(H2,m+'/'+n));
+      assert.ok(!E.equalValue(H2,(b*d)+'/'+(a*c)));
+      assert.ok(!E.equalValue(H1,H2)&&!E.equalValue(H1,q.answer)&&!E.equalValue(H2,q.answer));
+    }
+  }
+  const [scale,inverse,strips]=f.quantityReview.examples;
+  assert.equal(scale.c*5,scale.d*2);
+  assert.equal(inverse.a*inverse.d*2,inverse.c*inverse.b);
+  assert.equal(strips.a*strips.d*3,strips.c*strips.b*2);
+});
+test('a reciprocal answer alone cannot distinguish order, swapped fields, a reversed dividend or a slip',()=>{
+  const f=fractionDivision;
+  for(const [a,b,c] of [['11/8','2/3','21/25'],['11/8','3/2','21/25'],['22/9','3/5','7/12'],
+    ['9/22','5/3','12/7'],['11/8','5/13','12/7'],['9/22','3/5','25/21']]){
+    const r=run(f);r.answer(a);r.answer(b);r.answer(c);
+    assert.equal(r.tip,null);assert.equal(r.o.focusAttempts,2);
+  }
+  for(const [a,i,b,c] of [['１８/４４',1,'6/10','12/7'],['11/8',2,'5/13','42/50']]){
+    for(const mode of ['match','other','hint','reading','input','unsure','support','guess','skip']){
+      const r=run(f);r.answer(a);assert.equal(r.q,f.items[i]);assert.equal(r.tip,null);
+      for(const value of ['3/','/5','1/0','5/3本分','1と2/3'])assert.throws(()=>r.answer(value),/invalid_input/);
+      assert.equal(r.s.answers.length,1);
+      if(mode==='hint')r.act('hint');
+      else r.answer(mode==='other'?'1/5':b,['match','other'].includes(mode)?null:mode);
+      assert.equal(r.o.focusAttempts,1);assert.equal(r.tip,null);
+      if(r.q){assert.equal(r.q,f.items[3]);r.answer(c);}
+      assert.equal(r.tip,mode==='match'?f.hypotheses[i-1]:null);
+      assert.equal(r.o.pendingDate,null);
+    }
+    const r=run(f),survey=E.transition(bank,E.create(),'start',{grade:6,revision:0},t);
+    Object.assign(r.s,{scope:survey.scope,queue:['G6DIVMEAN'],routing:{...survey.routing,frontier:6,
+      why:{kind:'breadth',to:f.code,item:r.q.id},tallies:{6:{anchors:1,correct:0}}}});
+    for(const n of [a,b,c])r.answer(n);
+    assert.equal(r.s.routing.practice.code,f.code);assert.equal(r.s.routing.detours,0);
+  }
+});
+test('two independent fraction answers are required after practice and before the later check',()=>{
+  const f=fractionDivision,code=f.code;
+  for(const second of [false,true])for(const mode of ['wrong','hint','input','reading','support','guess','unsure']){
+    const r=run(f);r.answer('８／１１');assert.equal(r.o.status,'more');
+    r.act('independent',{code});if(second)r.answer('1.50');
+    if(mode==='hint')r.act('hint');else if(mode==='wrong')r.answer('1/1');else r.answer(r.q.answer,mode);
+    assert.equal(r.o.pendingDate,null);
+    if(r.s.step==='summary')r.act('practice',{code});
+    const n=r.s.answers.length;r.act('external');assert.equal(r.s.answers.length,n);
+    r.act('independent',{code});
+    for(const q of f.retryPair){assert.equal(r.q,q);assert.equal(r.o.pendingDate,null);r.answer(q.answer);}
+    const due=t+2*E.DAY;
+    assert.equal(r.o.status,'independent');assert.equal(r.o.pendingDate,due);
+    const later=at=>E.transition(bank,r.s,'delayed',{revision:r.s.revision,code},at);
+    assert.throws(()=>later(due-1),/not_due/);
+    const d=later(due);assert.equal(E.current(bank,d),f.items[6]);
+    const done=E.transition(bank,d,'answer',{revision:d.revision,value:'7/15',reason:second?'support':null},due);
+    assert.equal(E.observation(bank,done,code,due).status,second?'independent':'delayed');
+  }
+  const r=run(f);r.answer('24/33');
+  for(const pair of [f.items.slice(4,6),f.retryPair]){
+    r.act('independent',{code});assert.equal(r.q,pair[0]);r.answer(pair[0].answer);r.act('hint');
+  }
+  assert.equal(E.nextCheck(f,r.s,bank),undefined);assert.equal(r.o.pendingDate,null);
+});
 test('decimal division uses equal scaling and exact length counts on fresh problems',()=>{
   const files=fs.readdirSync(new URL('../docs/topics/',import.meta.url)).filter(f=>f.startsWith('s5-dec-div.'));
   assert.equal(files.length,1);

@@ -600,7 +600,55 @@ function decimalQuotientDiagram({left,right,phase}){
   return svg;
 }
 
+function fractionDivisorDiagram({a,b,c,d,phase}){
+  const say=(n,m)=>m+' 分の '+n;
+  const l=say(a,b),r=say(c,d),inv=say(d,c),eq=l+' わる '+r;
+  const strips=phase==='length'||phase==='strips';
+  const alt=strips?'上のテープ '+l+' メートル、下のテープ '+r+' メートル'+(phase==='strips'?'。下を 3 等分。':''):
+    eq+({factor:' と同じ答えになる '+l+' かける 空らん',check:'。商 かける 空らん は もう一方の数',
+      scale:'。'+r+' かける '+inv+' は 1。両方に '+inv+' をかけると、'+l+' かける '+inv+' を 1 でわる式。',
+      inverse:' は 2 分の 1。2 分の 1 かける '+r+' は '+l}[phase]||'');
+  const {svg,line,rect}=canvas(phase==='whole'?74:strips?140:phase==='scale'?238:158,alt);
+  const mark=(x,y,label,size=22)=>svg.append(svgNode('text',{x,y:y+size*.34,'text-anchor':'middle','font-size':size,fill:ink},label));
+  const frac=(x,y,n,m)=>{
+    mark(x,y-16,n);line(x-19,y,x+19,y,ink,{'stroke-width':2});mark(x,y+16,m);
+  };
+  const blank=(x,y)=>{rect(x-20,y-20,40,40,'#ffe9b8');mark(x,y,'□');};
+  if(strips){
+    const scale=172/Math.max(a/b,c/d);
+    for(const [y,n,m,name] of [[36,a,b,'上'],[104,c,d,'下']]){
+      mark(13,y,name,17);rect(32,y-12,scale*n/m,24);
+      frac(242,y,n,m);mark(280,y,'m',18);
+    }
+    if(phase==='strips')for(const k of [1,2]){
+      const x=32+k*scale*c/d/3;
+      line(x,92,x,116);
+      if(k===2)line(x,48,x,92,ink,{'stroke-dasharray':'4 3'});
+    }
+    return svg;
+  }
+  const x=phase==='inverse'?42:88;
+  frac(x,36,a,b);mark(x+62,36,'÷');frac(x+124,36,c,d);
+  if(phase==='whole')return svg;
+  line(8,78,292,78,grid);
+  if(phase==='factor'){
+    frac(88,120,a,b);mark(150,120,'×');blank(212,120);
+  }else if(phase==='check'){
+    mark(28,120,'商');mark(63,120,'×');blank(106,120);mark(151,120,'＝');mark(232,120,'もう一方の数',17);
+  }else if(phase==='scale'){
+    rect(8,83,284,70,pale);
+    frac(46,118,c,d);mark(99,118,'×');frac(152,118,d,c);mark(205,118,'＝');mark(258,118,'1');
+    mark(29,198,'(');frac(61,198,a,b);mark(103,198,'×');frac(144,198,d,c);mark(175,198,')');
+    mark(212,198,'÷');mark(260,198,'1');
+  }else if(phase==='inverse'){
+    mark(222,36,'＝');frac(270,36,1,2);
+    frac(42,120,1,2);mark(104,120,'×');frac(166,120,c,d);mark(222,120,'＝');frac(270,120,a,b);
+  }
+  return svg;
+}
+
 export function renderQuestionDiagram(q){
+  if(q.fractionDivisor)return {prompt:q.display,svg:fractionDivisorDiagram(q.fractionDivisor)};
   if(q.decimalQuotient)return {prompt:q.display,svg:q.decimalQuotient.phase==='pieces'?null:decimalQuotientDiagram(q.decimalQuotient)};
   if(q.decimalProduct)return {prompt:q.display,svg:q.decimalProduct.phase==='mass'?null:decimalProductDiagram(q.decimalProduct)};
   if(q.exchange)return {prompt:q.display,svg:q.exchange.phase==='story'?null:exchangeDiagram(q.exchange)};

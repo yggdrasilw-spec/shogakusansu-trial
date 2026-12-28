@@ -146,7 +146,7 @@ export function withRefutations(f){
 export function reviewLink(f,tip,registry,task){
   const r=f.review||f.quantityReview;
   const index=f.hypotheses.indexOf(tip);
-  const part=task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient)&&task.role==='transfer'?r.transfer:null;
+  const part=task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor)&&task.role==='transfer'?r.transfer:null;
   const topic=part?.topic||r.topics?.[index]||r.topic||f.topic,stage=part?.stage||r.stages?.[index]||r.stage||f.stage;
   const step=r.local?null:registry?.steps.find(([id,,...topics])=>id===stage&&topics.includes(topic));
   return {topic,step,guide:part?.guide||r.guides[index]||f.practice};
@@ -771,7 +771,48 @@ function withDecimalQuotient(f){
       examples:[{left:'2.46',right:'0.6',phase:'guide'},{left:'3.6',right:'0.24',phase:'guide'},{left:'1.05',right:'0.35',phase:'length'}]}};
 }
 
+// A reversed quotient can also be a swapped numerator and denominator.
+// Check the order separately before suggesting a practice example.
+function withFractionDivisor(f){
+  const rows=[[6,11,3,4],[7,12,3,5],[5,13,2,3],[10,7,6,5],
+    [9,14,3,7],[5,14,5,8],[7,12,5,4],[4,9,8,15],[8,15,2,5]];
+  const tasks=rows.map(([a,b,c,d],i)=>{
+    const retry=i>=7,base=f.items[retry?i-3:i];
+    const phase=i===1?'factor':i===2?'check':base.role==='transfer'?'length':'whole';
+    const left=a+'/'+b,right=c+'/'+d,formula=left+' ÷ '+right;
+    const context=i===1?'かける分数':i===2?'商の確かめ方':phase==='length'?'テープの長さ':formula;
+    const display=i===1?'上と下の式の答えが同じになるように、□ に入る数を書きましょう。':
+      i===2?'商は、上のわり算の答えです。確かめの式の □ に入るのは、上の二つの分数のどちらですか。':
+      phase==='length'?'下のテープの長さを 1 本分とします。上のテープは何本分の長さですか。':'このわり算の答えはいくつですか。';
+    const prompt=display+'\n'+(phase==='length'?'上 '+left+' m、下 '+right+' m':formula+
+      (i===1?' ＝ '+left+' × □':i===2?'。商 × □ ＝ もう一方の数':''));
+    const args=i===1?[d,c]:i===2?[c,d]:[a*d,b*c];
+    const predictions=i===1?{H1:right}:i===2?{H2:left}:i<4?
+      {H1:(a*c)+'/'+(b*d),H2:(b*c)+'/'+(a*d)}:{};
+    const q={...base,quantity:true,edition:16,context,display,prompt,format:'fraction',
+      fractionDivisor:{a,b,c,d,phase},oracle:'ratio',args,answer:args.join('/'),predictions,
+      ...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    if(i===0)q.contrast={[predictions.H1]:2,[predictions.H2]:3};
+    if(i===1||i===2)Object.assign(q,{component:true,purpose:'今回は、'+context+'を見ます。'});
+    if(i===3)q.purpose='別のわり算で、答え全体を確かめます。';
+    return q;
+  });
+  const title='分数でわる計算';
+  const hypotheses=['二つの分数をそのままかけた場合','左右の数の役割を逆にした場合'];
+  const practice='わる数を 1 にすると、計算しやすくなります。上下の式で、左右の数にそれぞれ何をかけたか見てみましょう。';
+  return {...f,title,claim:title,practice,process:practice,items:tasks.slice(0,7),retryPair:tasks.slice(7),
+    observedScope:'分数でわる計算です。答えだけでは、計算のしかたや分子と分母の入れまちがいまでは分かりません。',
+    hypotheses,models:hypotheses.join('／'),
+    quantityReview:{stage:'fraction-divide/4',stages:['fraction-divide/4','fraction-divide/5'],
+      guides:['水色の式で、わる数を 1 にしました。商を変えないために、左の 10 分の 3 にも何をかけましたか。',
+        '商にわる数をかけると、わられる数に戻ります。上の式のどの数に戻ったか見てみましょう。'],
+      transfer:{stage:'fraction-divide/7',guide:'下のテープを 1 本分とします。下を 3 等分したうちのいくつ分が、上の長さと同じですか。'},
+      examples:[{a:3,b:10,c:2,d:5,phase:'scale'},{a:5,b:12,c:5,d:6,phase:'inverse'},
+        {a:4,b:15,c:2,d:5,phase:'strips'}]}};
+}
+
 export function withQuantities(f){
+  if(f.code==='G6FDIV')return withFractionDivisor(f);
   if(f.code==='G5DIVCALC')return withDecimalQuotient(f);
   if(f.code==='G5B2MUL')return withDecimalProduct(f);
   if(f.code==='G3B3BIGCALC')return withZeroExchange(f);

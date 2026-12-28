@@ -473,6 +473,8 @@ function considerPractice(bank,s,f) {
   if(f.items[0].columnProduct||f.items[0].exchange)return false;
   // A scale error alone does not establish a gap in integer arithmetic or division meaning.
   if(f.items[0].decimalProduct||f.items[0].decimalQuotient)return false;
+  // Reversing the quotient or using a product need not imply a multiplication gap.
+  if(f.items[0].fractionDivisor)return false;
   const allowed=hardPrerequisites[f.target]||[];
   const candidates=bank.families.filter(p=>allowed.includes(p.target)&&s.queue.includes(p.code)&&
     !s.seen.includes(p.items[0].id)&&p.grade<=f.grade&&p.grade>=f.grade-2);
