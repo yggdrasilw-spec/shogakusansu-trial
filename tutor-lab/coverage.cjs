@@ -11,12 +11,16 @@ const read=n=>table(path.join(source,fs.readdirSync(source).find(f=>f.startsWith
 const original=read('01'),units=read('02'),cards=read('03')
 const shows=require('./lecture-data.js')
 const graph=require(path.resolve(db||resolve('../../sansu-title-sync-db'),'concept-map/index.json'))
-const {exerciseSteps}=require(path.resolve(practice||resolve('../../sansu-lecture-nine-return'),'db-links.js'))
+const {exerciseSteps}=require(path.resolve(practice||resolve('../../sansu-lecture-ten-return'),'db-links.js'))
 const worked=table(resolve('../WORKED-EXAMPLE-ASSETS.tsv'))
 const ids=graph.nodes.filter(n=>n.active&&n.kind==='concept').map(n=>n.id)
 assert.deepEqual(ids.sort(),original.map(r=>r.概念ID).sort())
 assert.deepEqual([ids.length,exerciseSteps.length,worked.length,cards.length,units.length],[260,921,281,114,112])
 const plans={
+ pace:'つなぎ目が重なる時はこま1つで右端の印を残しながら測る',
+ patch:'横幅だけで決める時は1枚ずつ組にする。形が違って迷う時は1枚をずらす',
+ squareunit:'囲いの長さを数える時は中を埋める。欠けも数える時は色のますを外して並べる',
+ rectangle:'たてと横を足す時は各段を埋める。向きで変わると思う時は縦の組でも数える',
  align:'右に出た帯を長いと思う時は左をそろえる。壁に順番に当てて左端でも確認',
  copy:'紙そのものと印の間の長さを混同した時は棚と等長のひもに切り替える',
  centimetre:'線の本数を数える時は1cmのこまを隙間なく並べる',
@@ -56,6 +60,10 @@ const plans={
  fraction:'分母も足す→帯。通分に直接正答あり→同じ大きさの紙をますに分けて面積を保つ'
 }
 const variations={
+ pace:['同じこまで3個分から4個分へ。最後だけ大きいこま3個分','各例では同じ幅を隙間なく置く。後2例の帯の長さは同じ','こまの幅が変わると同じ長さでも個数が変わる'],
+ patch:['右の色を4、5、6ますと増やす','左は5ます。左右とも同じ一辺で、白は除く','1枚ずつ対応させた余りが広さの差。並べ替えでも比較できる'],
+ squareunit:['1段、2段で右上なし、2段で欠けなし','1辺が1cmの正方形。横幅3cm','面積は色のついた1cm²の個数。白い部分は含まない'],
+ rectangle:['横3×縦2、横4×縦2、横2×縦4','1ますが1cm²。後2例は辺の長さを交換','一段の個数と段数の積。縦と横のどちらでまとめても同じ面積'],
  align:['上が長い、下が長い、同じ長さ','太さと初期位置。滑らせても長さは変わらない','片端をそろえて初めて反対側の出方で比べられる'],
  copy:['上が短い、長い、同じ','棚の位置を固定。上の棚の両端の間隔を保つ','離れていても写し取った長さを比べられる'],
  centimetre:['2、3、4cm。0のずれを左右に変える','1cmの区間の幅とテープの左端','0は道具の端より内側。線の間を数える'],

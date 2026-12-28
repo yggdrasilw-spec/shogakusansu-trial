@@ -61,7 +61,7 @@ const shows=require('./lecture-data.js'),out=path.resolve(__dirname,'../../sansu
   await go(g.id)
   if(await p.locator('[data-movie=voice]').getAttribute('aria-pressed')==='true')await click('voice')
   assert.equal(await p.locator('#movie input').count(),0)
-  if(['together','packs','times','pour','litre','mean','milli','tenths','parts','point','farther','join','redivide','ribbon','boundary','unbundle','quotient','integers','reduce','common','order','hands','hours','seconds','elapsed','align','copy','centimetre','millimetre'].includes(g.id)){
+  if(['together','packs','times','pour','litre','mean','milli','tenths','parts','point','farther','join','redivide','ribbon','boundary','unbundle','quotient','integers','reduce','common','order','hands','hours','seconds','elapsed','align','copy','centimetre','millimetre','pace','patch','squareunit','rectangle'].includes(g.id)){
    await p.setViewportSize({width:320,height:720})
    await click('change')
    await click('variant')
@@ -111,6 +111,25 @@ const shows=require('./lecture-data.js'),out=path.resolve(__dirname,'../../sansu
    if(g.id==='unbundle'){
     await p.locator('#g4next-trace').tap()
     await shot('marked-'+g.id)
+   }
+   if(g.id==='pace'||g.id==='patch'){
+    const intro=p.locator('[data-action="intro"]')
+    for(let j=0;j<2&&await intro.isVisible();j++)await intro.tap()
+    const item=p.locator('[data-action="'+(g.id==='pace'?'piece-0':'tile-0-4')+'"]')
+    const initial=await item.getAttribute('aria-pressed')
+    await item.tap()
+    assert.notEqual(await item.getAttribute('aria-pressed'),initial)
+    await item.press('Enter')
+    assert.equal(await item.getAttribute('aria-pressed'),initial)
+    await p.locator('[data-action="hint"]').tap()
+    await shot('marked-'+g.id)
+   }
+   if(g.id==='squareunit'||g.id==='rectangle'){
+    await p.locator('#g4-mark').tap()
+    assert.equal(await p.locator('#g4-undo').getAttribute('aria-disabled'),'false')
+    await shot('marked-'+g.id)
+    await p.locator('#g4-undo').press('Enter')
+    assert.equal(await p.locator('#g4-undo').getAttribute('aria-disabled'),'true')
    }
    if(g.id==='align'||g.id==='copy'){
     for(let j=0;j<6&&await p.locator('#length-model').isVisible();j++)await p.locator('#length-model').tap()

@@ -37,6 +37,10 @@ const shows=[
  ['align','me1-direct-compare','はしを そろえる','ふとさと ながさ','tb-me1-direct-compare','length/1',[[5,4],[4,5],[5,5]],'ずれた2本の帯を、伸ばさずに滑らせる。そろえた側と反対の端を比べる。','LengthData.alignment'],
  ['copy','me1-indirect-compare','ながさを うつす','うごかせない たな','tb-me1-indirect-compare','length/2',[[4,5],[5,4],[4,4]],'棚を動かさず、紙に付けた2本の印の間を運ぶ。別の見方では同じ長さに切ったひもを運ぶ。','LengthData.copy'],
  ['centimetre','me2-length-unit','ものさしの 0','1cmの あいだ','tb-me2-length-unit','ruler/1',[[2,-38],[3,24],[4,-34]],'定規の端と0の違いを見せ、テープに0を合わせて1cmの区間を順に示す。','app-5 RulerData.align'],
- ['millimetre','me2-length-cm-mm-m','cmと mm','のこりを はかる','s2-length','ruler/3',[10,13,23],'10個の小区間を1cmにまとめ、最後の長い目盛りから先だけを1mmずつ進む。','app-5 app-9 RulerData.trace']
+ ['millimetre','me2-length-cm-mm-m','cmと mm','のこりを はかる','s2-length','ruler/3',[10,13,23],'10個の小区間を1cmにまとめ、最後の長い目盛りから先だけを1mmずつ進む。','app-5 app-9 RulerData.trace'],
+ ['pace','me1-arbitrary-unit','こま いくつぶん','すきまを あけずに','tb-me1-arbitrary-unit','measure-tiles/1',[[3,60],[4,60],[3,80]],'同じこまを端から置く。最後は帯を固定し、こまの幅を変えて個数を見比べる。','FoundationOperations.strip'],
+ ['patch','me1-area-compare','いろの ひろさ','しろを のこす','tb-me1-area-compare','cover-colour/1',[4,5,6],'色のますを一対一に対応させる。別の見方では角を回して形をそろえる。','FoundationOperations.area app-55'],
+ ['squareunit','me4-area-unit','1cm²の 広さ','正方形を しきつめる','tb-me4-area-unit','area-measure/1',[[3,1,0],[3,2,1],[3,2,0]],'1辺1cmの正方形を置いて白い欠けを除く。色のますを一直線に直しても個数は変わらない。','GradeFourModel.tilePositions app-55'],
+ ['rectangle','me4-area-rect','長方形の 面積','同じ 数ずつ ならぶ','s4-area','area-measure/3',[[3,2],[4,2],[2,4]],'一段の個数と段数を掛ける。縦にまとめ直しても全面を埋める枚数は変わらない。','GradeFourData.areaRectangle app-61']
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows

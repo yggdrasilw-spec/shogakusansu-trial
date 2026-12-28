@@ -208,6 +208,10 @@ function fractions(row,grid){
 }
 
 const variants={
+ pace:{name:'1こで はかる',heading:'しるし',base:'align',reason:'置き終わりを見失う時は右端を残す'},
+ patch:{name:'かたちを そろえる',heading:'かたち',base:'pace',reason:'数えるのが難しければ同じ形に寄せて見る'},
+ squareunit:{name:'1列で みる',heading:'1列',base:'patch',reason:'白い所を数える時は色のますを外して並べる'},
+ rectangle:{name:'たてに みる',heading:'たて',base:'squareunit',reason:'段数と個数の対応を縦の組でも見る'},
  align:{name:'かべで みる',heading:'かべ',base:'align',reason:'左だけが基準だと思う時は右端を合わせる'},
  copy:{name:'ひもで みる',heading:'ひも',base:'align',reason:'紙全体と印の間を混同する時は等長のひもへ'},
  centimetre:{name:'こまで みる',heading:'こま',base:'align',reason:'目盛り線を数える時は1cm幅を並べる'},
@@ -244,6 +248,10 @@ const variants={
 function sequence(show,index,alt){
  const value=show.examples[index]
  switch(show.id){
+  case 'pace':return walkUnit(value,alt)
+  case 'patch':return patchArea(value,alt)
+  case 'squareunit':return unitPatch(value,alt)
+  case 'rectangle':return tileProduct(value,alt)
   case 'align':return alignEnds(value,alt)
   case 'copy':return copySpan(value,alt)
   case 'centimetre':return measureCentimetres(value,alt)

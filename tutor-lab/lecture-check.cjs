@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto')
 process.chdir(__dirname)
-const scripts=['components','lesson','lecture-data','teaching-parts','collections','measure-parts','measures','unit-scenes','fraction-scenes','whole-scenes','group-scenes','clock-scenes','length-scenes','lecture-boards'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')
+const scripts=['components','lesson','lecture-data','teaching-parts','collections','measure-parts','measures','unit-scenes','fraction-scenes','whole-scenes','group-scenes','clock-scenes','length-scenes','area-scenes','lecture-boards'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')
 const {sequence,shows,variants,mlDigits}=vm.runInNewContext(scripts+';({sequence,shows,variants,mlDigits})',{structuredClone})
 const examples=id=>shows.find(s=>s.id===id).examples
 const amounts=examples('together').map(([a,b,swap])=>swap?[b,a]:[a,b])
@@ -21,6 +21,53 @@ for(const g of shows)for(const alt of variants[g.id]?[false,true]:[false])g.exam
  }
  const end=stages.at(-1)
  const pieces=(f,id)=>f.art.split('data-piece="'+id).length-1
+ if(['pace','patch','squareunit','rectangle'].includes(g.id)){
+  for(const f of stages)assert(!/[?？]|こたえよう/.test(f.caption)&&!/[a-z²]/i.test(f.spoken))
+  const rects=(f,key)=>Array.from(f.art.matchAll(/data-piece="([^"]+)" transform="translate\(([\d.]+) ([\d.]+)\)"><rect x="0" y="0" width="([\d.]+)" height="([\d.]+)"/g),
+   ([,id,x,y,w,h])=>({id,x:+x,y:+y,w:+w,h:+h})).filter(a=>a.id.startsWith(key))
+  if(g.id==='pace'){
+   const [n,u]=value
+   assert.equal(n*u,[180,240,240][i])
+   for(let j=1;j<=n;j++){
+    const blocks=rects(stages[j],'block')
+    assert.equal(blocks.length,alt?1:n)
+    assert(blocks.every(t=>t.w===u))
+    assert.equal(blocks[alt?0:j-1].x,68+u*(j-1))
+   }
+   assert.equal(rects(end,'block').length,alt?1:n)
+   if(!alt&&i===2)assert.equal(rects(end,'small').reduce((a,t)=>a+t.w,0),n*u)
+  }else if(g.id==='patch'){
+   for(const f of stages){
+    for(const [side,count] of [[0,5],[1,value]]){
+     const tiles=rects(f,'patch'+side+'-')
+     assert.equal(tiles.length,count)
+     assert.equal(new Set(tiles.map(t=>[t.x,t.y].join())).size,count)
+     assert(tiles.every(t=>t.w===30&&t.h===30))
+    }
+   }
+   const left=rects(end,'patch0-'),right=rects(end,'patch1-')
+   const pairs=left.filter(t=>right.some(r=>t.y===r.y&&r.x-t.x===(alt?187:64)))
+   assert.equal(pairs.length,Math.min(5,value))
+   assert.equal(end.art.split('>●<').length-1,Math.abs(5-value))
+   assert(end.caption.includes(value===5?'おなじ':value===4?'ひだり':'みぎ'))
+  }else if(g.id==='squareunit'){
+   const [w,h,missing]=value,n=w*h-missing,tiles=rects(end,'unit')
+   assert.equal(tiles.length,n)
+   assert(tiles.every(t=>t.w===45&&t.h===45))
+   if(missing)assert(!tiles.some(t=>t.id==='unit'+(w-1)))
+   if(alt)tiles.forEach((t,k)=>assert.equal(t.x,tiles[0].x+k*t.w))
+   assert(end.caption.includes(n+'cm²'))
+  }else{
+   const [w,h]=value
+   for(let k=1;k<stages.length-1;k++)assert.equal(rects(stages[k],'square').length,k*(alt?h:w))
+   const tiles=rects(end,'square')
+   assert.equal(tiles.length,w*h)
+   assert.equal(new Set(tiles.map(t=>t.x)).size,w)
+   assert.equal(new Set(tiles.map(t=>t.y)).size,h)
+   assert(tiles.every(t=>t.w===t.h&&t.w===37))
+   assert(end.art.includes((alt?h:w)+' × '+(alt?w:h)+' ＝ '+w*h+'cm²'))
+  }
+ }
  if(['align','copy','centimetre','millimetre'].includes(g.id)){
   const group=(f,id)=>f.art.split('data-piece="'+id+'"')[1].split('</g>')[0]
   const x=(f,id)=>Number(group(f,id).match(/translate\((\d+)/)[1])
