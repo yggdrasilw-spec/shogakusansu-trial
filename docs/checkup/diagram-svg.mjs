@@ -494,7 +494,36 @@ function productDiagram({a,b,phase}){
   return svg;
 }
 
+function exchangeDiagram({a,b,phase}){
+  if(phase==='whole'){
+    const {svg,line}=canvas(100,a+' ひく '+b+' の筆算');
+    const digit=(d,i,y)=>svg.append(svgNode('text',{x:238-44*i,y,'text-anchor':'middle','font-size':24,fill:ink},d));
+    for(const [n,y] of [[a,35],[b,73]])[...String(n)].reverse().forEach((d,i)=>digit(d,i,y));
+    digit('−',4,73);line(42,85,260,85,ink,{'stroke-width':2});
+    return svg;
+  }
+  const tens=phase==='tens',h=Math.floor(a/100),u=a%10;
+  const from=tens?[h-1,10,u]:[h,0,u],to=tens?[h-1,'□',10+u]:['□',10,u];
+  const places=['百','十','一'],row=values=>values.map((v,i)=>places[i]+'が'+(v==='□'?'空らん':v+'こ')).join('、');
+  const {svg,rect,text,line}=canvas(176,'くずす前。'+row(from)+'。くずした後。'+row(to)+'。');
+  const x=i=>94+i*78,col=tens?1:0;
+  text(27,55,'前');text(27,148,'後');
+  places.forEach((place,i)=>{
+    text(x(i),18,place);
+    for(const [values,y] of [[from,48],[to,141]]){
+      rect(x(i)-37,y-22,74,44,i===col?'#ffe9b8':i===col+1?pale:'#fff');
+      svg.append(svgNode('text',{x:x(i),y:y+8,'text-anchor':'middle','font-size':23,fill:ink},values[i]));
+    }
+  });
+  const left=x(col),right=x(col+1);
+  line(left,71,left,83);line(left,83,right,83);line(right,83,right,115);
+  line(right-6,108,right,115);line(right+6,108,right,115);
+  text(left-4,105,'1 こ');text(right+25,105,'10 こ');
+  return svg;
+}
+
 export function renderQuestionDiagram(q){
+  if(q.exchange)return {prompt:q.display,svg:q.exchange.phase==='story'?null:exchangeDiagram(q.exchange)};
   if(q.columnProduct)return {prompt:q.display,svg:q.columnProduct.phase==='story'?null:productDiagram(q.columnProduct)};
   if(q.divisionWork)return {prompt:q.display,svg:divisionPrefix(q.divisionWork)};
   if(q.mean)return {prompt:q.display,svg:meanDiagram(q.mean,q.component||q.reviewMean,q.reviewMean)};

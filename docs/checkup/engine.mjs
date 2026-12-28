@@ -468,8 +468,9 @@ function considerPractice(bank,s,f) {
   if(f.items[0].mean)return false;
   // Neither position nor bringing a digit down is a test of division facts.
   if(f.items[0].divisionWork)return false;
-  // The probes supply the partial products. They cannot diagnose fact recall.
-  if(f.items[0].columnProduct)return false;
+  // Supplied products do not test fact recall. Exchanging a unit across
+  // zero does not establish a gap in simpler three-digit calculations.
+  if(f.items[0].columnProduct||f.items[0].exchange)return false;
   const allowed=hardPrerequisites[f.target]||[];
   const candidates=bank.families.filter(p=>allowed.includes(p.target)&&s.queue.includes(p.code)&&
     !s.seen.includes(p.items[0].id)&&p.grade<=f.grade&&p.grade>=f.grade-2);
@@ -719,13 +720,13 @@ export function transition(bank,input,action,args={},now=Date.now()) {
     case 'answer': {
       if(input.step!=='question'||!old) throw Error('wrong_screen');
       const reason=['reading','input','skip','guess','unsure','support'].includes(args.reason)?args.reason:null;
-      if(old.columnProduct&&typeof args.value==='string'){
+      if((old.columnProduct||old.exchange)&&typeof args.value==='string'){
         const digits=args.value.normalize('NFKC').trim();
         if(/^\d{1,3}(,\d{3})+$/.test(digits))args={...args,value:digits.replaceAll(',','')};
       }
       const value=rational(args.value);
       const scored=!reason||reason==='support';
-      if(old.columnProduct&&(scored||reason==='guess')&&value&&!/^\d+$/.test(args.value.normalize('NFKC').trim()))throw Error('invalid_input');
+      if((old.columnProduct||old.exchange)&&(scored||reason==='guess')&&value&&!/^\d+$/.test(args.value.normalize('NFKC').trim()))throw Error('invalid_input');
       if((old.elapsed||old.squareUnits)&&(scored||reason==='guess')&&value&&value[0]%value[1]!==0n)throw Error('invalid_input');
       if(old.divisionWork&&(scored||reason==='guess')&&value){
         const digits=args.value.normalize('NFKC').trim();

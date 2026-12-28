@@ -133,6 +133,7 @@ const unitRequest=/(?:(秒速|分速|時速)\s*)?(?:何|なん)\s*(平方ミリ�
 
 export function responseUnit(q){
   if(q.choices||!['integer','decimal'].includes(q.format))return null;
+  if(q.exchange)return q.exchange.phase==='story'?'まい':q.component?'こ':null;
   if(q.columnProduct?.phase==='story')return 'まい';
   if(q.squareUnits&&q.prompt.includes('何枚'))return '枚';
   if(q.ratioTask&&q.prompt.endsWith('何個ですか。'))return '個';

@@ -94,7 +94,7 @@ test('invalid entries do not advance the diagnosis and a single correct quantity
   }
 });
 test('pre-update drafts keep the old arithmetic and cannot generate new tips or spurious choice warnings',()=>{
-  for(const f of [...families,...ratios,triangle,elapsed,...means,squares,division,product])for(const key of ['H1','H2']){
+  for(const f of [...families,...ratios,triangle,elapsed,...means,squares,division,product,exchange])for(const key of ['H1','H2']){
     const r=run(f);r.answer(r.q.predictions[key]);
     delete r.s.activeEdition;
     const old=r.q;assert.equal(old,f.items.find(q=>q.id===old.id).legacy);
@@ -285,6 +285,82 @@ test('ambiguous time formats are not scored and practice cannot supply either in
     assert.throws(()=>later(due-1),/not_due/);
     const d=later(due);assert.equal(E.current(bank,d),elapsed.items[6]);
     const done=E.transition(bank,d,'answer',{revision:d.revision,value:'32',reason:second?'support':null},due);
+    assert.equal(E.observation(bank,done,code,due).status,second?'independent':'delayed');
+  }
+});
+const exchange=bank.families.find(f=>f.code==='G3B3BIGCALC');
+test('each hundred becomes ten tens, each ten ten units, with a separate addition transfer',()=>{
+  const tasks=[...exchange.items,...exchange.retryPair];
+  const pairs=[...tasks.map(q=>q.exchange),exchange.quantityReview.example];
+  assert.equal(new Set(pairs.map(({a,b})=>a+'/'+b)).size,10);
+  for(const [i,q] of tasks.entries()){
+    const {a,b,phase}=q.exchange;
+    const expected=[4325,4,9,3345,6174,4224,8136,9127,6412][i];
+    assert.equal(q.answer,String(expected));assert.equal(q.edition,13);
+    const [n,d]=E.oracle(q);assert.equal(n,BigInt(expected)*d);
+    assert.equal(!!q.component,i===1||i===2);
+    assert.equal(M.responseUnit(q),q.role==='transfer'?'まい':q.component?'こ':null);
+    if(i<7)assert.equal(q.legacy.id,q.id);
+    if(phase==='hundreds')assert.equal(100*expected+100+a%10,a);
+    if(phase==='tens')assert.equal(100*(Math.floor(a/100)-1)+10*expected+10+a%10,a);
+    if(phase==='story'){assert.equal(expected,a+b);assert.ok(a%10+b%10>=10);}
+    if(phase!=='whole')continue;
+    assert.ok(a%100<10&&a%10<b%10&&Math.floor(a/100)%10>Math.floor(b/100));
+    const high=Math.floor(a/100)-1,low=10+a%10;
+    assert.equal(high*100+90+low-b,expected);
+    if(i<4){
+      assert.equal(q.predictions.H1,String((high+1)*100+90+low-b));
+      assert.equal(q.predictions.H2,String(high*100+100+low-b));
+    }
+  }
+});
+test('keeping the source hundred and keeping the source ten need distinct corroboration',()=>{
+  for(const [a,i,b,c] of [['4425',1,'5','3445'],['4335',2,'10','3355']]){
+    for(const mode of ['match','counter','other','support','guess','input','reading','unsure','skip','final-correct','hint']){
+      const r=run(exchange);r.answer(a);assert.equal(r.q,exchange.items[i]);assert.equal(r.tip,null);
+      for(const value of ['1,08','4603−278','10こ','0.0','1/1'])assert.throws(()=>r.answer(value),/invalid_input/);
+      assert.equal(r.s.answers.length,1);
+      if(mode==='hint')r.act('hint');
+      else r.answer(mode==='counter'?r.q.answer:mode==='other'?'2':b,['match','counter','other','final-correct'].includes(mode)?null:mode);
+      assert.equal(r.o.focusAttempts,1);assert.equal(r.tip,null);
+      if(r.q){assert.equal(r.q,exchange.items[3]);r.answer(mode==='final-correct'?'3345':c);}
+      assert.equal(r.tip,mode==='match'?exchange.hypotheses[i-1]:null);assert.equal(r.o.pendingDate,null);
+      assert.equal(r.s.step,mode==='hint'?'practice':'summary');
+    }
+    const r=run(exchange),survey=E.transition(bank,E.create(),'start',{grade:3,revision:0},t);
+    Object.assign(r.s,{scope:survey.scope,queue:['CAL3'],routing:{...survey.routing,frontier:3,
+      why:{kind:'breadth',to:exchange.code,item:r.q.id},tallies:{3:{anchors:1,correct:0}}}});
+    for(const n of [a,b,c])r.answer(n);
+    assert.equal(r.s.routing.practice.code,exchange.code);assert.equal(r.s.routing.detours,0);
+  }
+  const r=run(exchange);r.answer('1');r.answer('5');r.answer('3445');assert.equal(r.tip,null);
+});
+test('column exchange practice, external links, and hints never count as independent checks',()=>{
+  const code=exchange.code;
+  const exhausted=run(exchange);
+  exhausted.answer('4325');
+  for(const pair of [exchange.items.slice(4,6),exchange.retryPair]){
+    exhausted.act('independent',{code});assert.equal(exhausted.q,pair[0]);
+    exhausted.answer(pair[0].answer);assert.equal(exhausted.q,pair[1]);exhausted.act('hint');
+  }
+  assert.equal(E.nextCheck(exchange,exhausted.s,bank),undefined);
+  assert.equal(exhausted.o.pendingDate,null);
+  for(const second of [false,true])for(const reason of ['wrong','support','hint','guess','input','reading','unsure']){
+    const r=run(exchange);
+    r.answer('４３２５');assert.equal(r.o.status,'more');
+    r.act('independent',{code});if(second)r.answer('６，１７４');
+    if(reason==='hint')r.act('hint');else if(reason==='wrong')r.answer('0');else r.answer(r.q.answer,reason);
+    assert.equal(r.o.pendingDate,null);
+    if(r.s.step==='summary')r.act('practice',{code});
+    const n=r.s.answers.length;r.act('external');assert.equal(r.s.answers.length,n);
+    r.act('independent',{code});
+    for(const q of exchange.retryPair){assert.equal(r.q,q);assert.equal(r.o.pendingDate,null);r.answer(q.answer);}
+    const due=t+2*E.DAY;
+    assert.equal(r.o.status,'independent');assert.equal(r.o.pendingDate,due);
+    const later=at=>E.transition(bank,r.s,'delayed',{revision:r.s.revision,code},at);
+    assert.throws(()=>later(due-1),/not_due/);
+    const d=later(due);assert.equal(E.current(bank,d),exchange.items[6]);
+    const done=E.transition(bank,d,'answer',{revision:d.revision,value:'8136',reason:second?'support':null},due);
     assert.equal(E.observation(bank,done,code,due).status,second?'independent':'delayed');
   }
 });

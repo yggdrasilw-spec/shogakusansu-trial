@@ -146,7 +146,7 @@ export function withRefutations(f){
 export function reviewLink(f,tip,registry,task){
   const r=f.review||f.quantityReview;
   const index=f.hypotheses.indexOf(tip);
-  const part=task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean)&&task.role==='transfer'?r.transfer:null;
+  const part=task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange)&&task.role==='transfer'?r.transfer:null;
   const topic=part?.topic||r.topics?.[index]||r.topic||f.topic,stage=part?.stage||r.stages?.[index]||r.stage||f.stage;
   const step=r.local?null:registry?.steps.find(([id,,...topics])=>id===stage&&topics.includes(topic));
   return {topic,step,guide:part?.guide||r.guides[index]||f.practice};
@@ -649,7 +649,48 @@ function withColumnProduct(f){
       lesson:['mulpen','くり上がりを見直す（一けたのかけ算）'],example:{a:51,b:12,phase:'shift'}}};
 }
 
+// Isolate the two exchanges before subtraction. The story separately
+// checks whether the learner can combine two amounts with carrying.
+function withZeroExchange(f){
+  const pairs=[[4603,278],[504,0],[702,0],[3802,457],[6501,327],[2468,1756],[8704,568],[9302,175],[3567,2845]];
+  const items=pairs.map(([a,b],i)=>{
+    const retry=i>=7,base=f.items[retry?i-3:i],story=base.role==='transfer';
+    const phase=i===1?'hundreds':i===2?'tens':story?'story':'whole';
+    const probe=i===1||i===2,source=i===1?Math.floor(a/100):10;
+    const answer=probe?source-1:story?a+b:a-b;
+    const prompt=i===1?a+' の百を 1 こ、\n十にくずします。\n百は 何こ のこりますか。':
+      i===2?a+' の百を 1 こくずして、十が 10 こになりました。\nその十を 1 こ、一にくずします。\n十は 何こ のこりますか。':
+      story?(retry?'青い紙が '+a+' まい、\n赤い紙が '+b+' まいあります。':'切手を集めました。\nきのうは '+a+' まい、\n今日は '+b+' まいです。')+'\n合わせて何まいですか。':
+      a+' − '+b+' はいくつ？';
+    const predictions=i===1?{H1:String(source)}:i===2?{H2:String(source)}:i<4?
+      {H1:String(answer+100),H2:String(answer+10)}:{};
+    const context=probe?(i===1?'のこった百のまとまり':'のこった十のまとまり'):story?'合わせたまい数':a+' − '+b;
+    const q={...base,edition:13,quantity:true,exchange:{a,b,phase},context,prompt,
+      display:prompt.replace(/(\d) (まい|こ)/gu,'$1\u00a0$2'),
+      oracle:story?'add':'sub',args:probe?[source,1]:[a,b],answer:String(answer),
+      predictions,...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    if(!i)q.contrast={[predictions.H1]:2,[predictions.H2]:3};
+    if(probe)Object.assign(q,{component:true,purpose:'ひく前に、'+context+'が何こかを確かめます。'});
+    if(i===3)q.purpose='別のひき算で、全体の答えを確かめます。';
+    return q;
+  });
+  const hypotheses=['百をくずしても百の数をへらさなかった場合','十をくずしても十の数をへらさなかった場合'];
+  const title='大きい数のひき算とたし算';
+  const practice='305 から 148 をひきます。一がたりません。十が 0 のときは、どの位からくずせばよいでしょう。';
+  return {...f,title,claim:title,items:items.slice(0,7),retryPair:items.slice(7),hypotheses,models:hypotheses.join('／'),
+    observedScope:'ひき算では、十の位が 0 の数を使います。答えだけでは、筆算のしかたまでは分かりません。',
+    practice,process:practice,
+    quantityReview:{stage:'written/7',stages:['written/7','written/7'],
+      guides:['百を 1 こくずすと、十が 10 こできます。もとの百の数はどう変わりますか。',
+        '十を 1 こくずすと、一が 10 こふえます。十がいくつのこるか、確かめましょう。'],
+      lesson:['subpen','くずし方を小さな数で見る'],
+      transfer:{stage:'written/8',guide:'午前に 135 まい、午後に 87 まいの紙を集めました。合わせた数を求めるには、どんな式になりますか。',
+        lesson:['addpen','くり上がりを小さな数で見る']},
+      example:{a:305,b:148,phase:'hundreds'}}};
+}
+
 export function withQuantities(f){
+  if(f.code==='G3B3BIGCALC')return withZeroExchange(f);
   if(f.code==='G3MCOL')return withColumnProduct(f);
   if(f.code==='G4B2DIV')return withDivisionWork(f);
   if(meanPlans[f.code])return withMean(f,meanPlans[f.code]);
