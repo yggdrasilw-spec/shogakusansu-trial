@@ -707,6 +707,54 @@ function fractionDivisorDiagram({a,b,c,d,phase}){
   return svg;
 }
 
+function volumeDiagram({view,w,d,h}){
+  if(view==='stack'){
+    const {svg,rect,text}=canvas(36+h*32,'1 段に '+w*d+' こずつ、同じ段が全部で '+h+' 段。');
+    svg.style.fontSize='18px';
+    text(150,20,'1 段ずつの数');
+    for(let n=0;n<h;n++){
+      rect(69,29+32*n,162,30,n%2?pale:'#edf7f8');
+      text(150,50+32*n,w*d+' こ');
+    }
+    return svg;
+  }
+  if(view==='top'){
+    const {svg,rect,text}=canvas(65+d*27,'上から見た 1 段。手前に '+w+' こ、奥まで '+d+' 列。');
+    svg.style.fontSize='18px';
+    const x=150-w*13.5;
+    text(150,20,'上から見た 1 段');
+    for(let j=0;j<d;j++)for(let i=0;i<w;i++)rect(x+27*i,31+27*j,27,27,j%2?pale:'#edf7f8');
+    text(150,54+27*d,'手前');
+    return svg;
+  }
+  // Parallel projection. Draw only the three visible grids, sharing each boundary.
+  const k=Math.min(32,222/(w+.65*d)),dx=k*.65,dy=k*.53;
+  const x=55+(222-w*k-d*dx)/2,y=12+dy*d,bottom=y+h*k;
+  const {svg,text,line}=canvas(bottom+36,'1 cm³ の立方体を積んだ直方体。横 '+w+' cm、奥行き '+d+' cm、高さ '+h+' cm。');
+  const point=(i,j,n)=>[x+k*i+dx*j,bottom-k*n-dy*j];
+  function face(name,fill,cols,rows,at){
+    const g=svgNode('g',{'data-face':name});
+    for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){
+      const points=[at(i,j),at(i+1,j),at(i+1,j+1),at(i,j+1)].map(p=>p.join(',')).join(' ');
+      g.append(svgNode('polygon',{points,fill,stroke:ink,'stroke-width':1}));
+    }
+    svg.append(g);
+  }
+  face('front',pale,w,h,(i,n)=>point(i,0,n));
+  face('top','#effafa',w,d,(i,j)=>point(i,j,h));
+  face('right','#98cdd3',d,h,(j,n)=>point(w,j,n));
+  // Keep the depth dimension outside the solid so it cannot split a cell.
+  svg.style.fontSize='18px';
+  const a=x+w*k+12,b=a+dx*d;
+  line(a,bottom+5,b,bottom+5-d*dy,accent,{'stroke-width':1.8});
+  for(const [u,v] of [[a,bottom+5],[b,bottom+5-d*dy]])line(u-3,v-4,u+3,v+4,accent,{'stroke-width':1.8});
+  text(242,bottom+26,'奥行き '+d+' cm');
+  text(x-7,y+h*k/2-2,'高さ','end');
+  text(x-7,y+h*k/2+19,h+' cm','end');
+  text(x+w*k/2,bottom+26,'横 '+w+' cm');
+  return svg;
+}
+
 function splitAngleDiagram({total,start,parts}){
   const vertical=start===-90,right=total===90;
   const x=vertical?99:right?(start===0?84:216):150,y=vertical?137:142;
@@ -901,6 +949,7 @@ function mixedNumberDiagram({w,r,d,phase}){
 }
 
 export function renderQuestionDiagram(q){
+  if(q.volumeBox)return {prompt:q.display,svg:volumeDiagram(q.volumeBox)};
   if(q.splitAngle)return {prompt:q.display,svg:splitAngleDiagram(q.splitAngle)};
   if(q.benchmark)return {prompt:q.display,svg:benchmarkDiagram(q.benchmark)};
   if(q.fractionDecimal)return {prompt:q.display,svg:fractionDecimalDiagram(q.fractionDecimal)};

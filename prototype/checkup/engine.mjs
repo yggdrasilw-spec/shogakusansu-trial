@@ -528,6 +528,8 @@ function considerPractice(bank,s,f) {
   if(f.items[0].benchmark)return false;
   // A turn or subtraction error is not evidence about comparing ray lengths.
   if(f.items[0].splitAngle)return false;
+  // A single layer or a front slice says nothing about m³ ↔ cm³ conversion.
+  if(f.items[0].volumeBox)return false;
   // A usable nonminimal denominator does not establish a comparison gap.
   if(f.items[0].commonGrid)return false;
   const allowed=hardPrerequisites[f.target]||[];
@@ -781,7 +783,7 @@ export function transition(bank,input,action,args={},now=Date.now()) {
     case 'answer': {
       if(input.step!=='question'||!old) throw Error('wrong_screen');
       const reason=['reading','input','skip','guess','unsure','support'].includes(args.reason)?args.reason:null;
-      const wholeNumber=!!old.splitAngle||old.oracle==='equalNumerator'||old.oracle==='leastGrid'||old.reduction?.phase==='groups'||!!old.mixedNumber||old.columnProduct||old.exchange||(old.decimalProduct&&old.component)||old.decimalQuotient?.phase==='pieces'||old.fractionProduct?.phase==='bottom';
+      const wholeNumber=!!old.volumeBox||!!old.splitAngle||old.oracle==='equalNumerator'||old.oracle==='leastGrid'||old.reduction?.phase==='groups'||!!old.mixedNumber||old.columnProduct||old.exchange||(old.decimalProduct&&old.component)||old.decimalQuotient?.phase==='pieces'||old.fractionProduct?.phase==='bottom';
       if(wholeNumber&&typeof args.value==='string'){
         const digits=args.value.normalize('NFKC').trim();
         if(/^\d{1,3}(,\d{3})+$/.test(digits))args={...args,value:digits.replaceAll(',','')};

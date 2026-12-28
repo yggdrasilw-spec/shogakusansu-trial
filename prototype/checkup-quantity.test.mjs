@@ -94,7 +94,7 @@ test('invalid entries do not advance the diagnosis and a single correct quantity
   }
 });
 test('pre-update drafts keep the old arithmetic and cannot generate new tips or spurious choice warnings',()=>{
-  for(const f of [...families,...ratios,triangle,elapsed,...means,squares,division,product,exchange,decimals,quotients,fractionDivision,fractionProduct,mixedNumbers,reduction,commonGrid,fractionDecimal,angles])for(const key of ['H1','H2']){
+  for(const f of [...families,...ratios,triangle,elapsed,...means,squares,division,product,exchange,decimals,quotients,fractionDivision,fractionProduct,mixedNumbers,reduction,commonGrid,fractionDecimal,angles,volume])for(const key of ['H1','H2']){
     const r=run(f);r.answer(r.q.predictions[key]);
     delete r.s.activeEdition;
     const old=r.q;assert.equal(old,f.items.find(q=>q.id===old.id).legacy);
@@ -365,6 +365,82 @@ test('column exchange practice, external links, and hints never count as indepen
   }
 });
 const quotients=bank.families.find(f=>f.code==='G5DIVCALC');
+const volume=bank.families.find(f=>f.code==='G5BOX');
+test('each solid is full, two different partial counts stay wrong and all nine answers match a cube count',()=>{
+  const tasks=[...volume.items,...volume.retryPair];
+  const counts=[66,42,24,80,120,84,72,88,54];
+  assert.equal(new Set(tasks.map(q=>q.id)).size,9);
+  for(const [i,q] of tasks.entries()){
+    const {view,w,d,h}=q.volumeBox;
+    assert.equal(q.edition,24);
+    assert.equal(M.responseUnit(q),i===1||i===2?'こ':'cm³');
+    assert.equal(q.answer,String(counts[i]));assert.equal(w*d*h,counts[i]);
+    assert.deepEqual(E.oracle(q),[BigInt(counts[i]),1n]);
+    if(view==='solid'){
+      assert.ok(w>9&&d>1&&h>1&&d!==h);
+      assert.equal(new Set([w*d,w*h,d*h,w+d+h,w*d*h]).size,5);
+    }
+    for(const [key,v] of Object.entries(q.predictions)){
+      assert.notEqual(v,q.answer);
+      assert.equal(+v,key==='H1'?w*d:w*h);
+    }
+    for(const sample of volume.quantityReview.examples)assert.notDeepEqual(q.volumeBox,sample);
+  }
+  assert.deepEqual(tasks[1].predictions,{H1:'14'});
+  assert.deepEqual(tasks[2].predictions,{H2:'6'});
+  const registry={steps:[2,3,4].map(n=>['box-volume/'+n,'',volume.topic])};
+  for(const [i,stage] of [[0,3],[1,2]])assert.equal(reviewLink(volume,volume.hypotheses[i],registry).step[0],'box-volume/'+stage);
+  assert.equal(reviewLink(volume,null,registry).step[0],'box-volume/4');
+});
+test('a single layer differs from the front slice, contradictory or assisted replies keep both explanations open',()=>{
+  const f=volume;
+  for(const values of [['33','42','20'],['22','24','40'],['22','6','80'],['33','14','40'],['22','4','40'],['16','14','20']]){
+    const r=run(f);for(const v of values)r.answer(v);assert.equal(r.tip,null);assert.equal(r.o.focusAttempts,2);
+  }
+  for(const [a,i,b,c] of [['３３',1,'14','20'],['22',2,'６','40']]){
+    for(const mode of ['match','hint','reading','input','unsure','support','guess','skip']){
+      const r=run(f);r.answer(a);assert.equal(r.q,f.items[i]);assert.equal(r.tip,null);
+      for(const v of ['14こ','6cm³','6.0','14/1'])assert.throws(()=>r.answer(v),/invalid_input/);
+      assert.equal(r.s.answers.length,1);
+      if(mode==='hint')r.act('hint');else r.answer(b,mode==='match'?null:mode);
+      assert.equal(r.tip,null);assert.equal(r.o.focusAttempts,1);
+      if(r.q){assert.equal(r.q,f.items[3]);r.answer(c);}
+      assert.equal(r.tip,mode==='match'?f.hypotheses[i-1]:null);
+      assert.equal(r.o.pendingDate,null);
+    }
+    const r=run(f),survey=E.transition(bank,E.create(),'start',{grade:5,revision:0},t);
+    Object.assign(r.s,{scope:survey.scope,queue:['G5CUBUNIT'],routing:{...survey.routing,frontier:5,
+      why:{kind:'breadth',to:f.code,item:r.q.id},tallies:{5:{anchors:1,correct:0}}}});
+    for(const v of [a,b,c])r.answer(v);
+    assert.equal(r.s.routing.practice.code,f.code);assert.equal(r.s.routing.detours,0);
+  }
+});
+test('a new solid and a grouped layer diagram are required before the delayed check',()=>{
+  const f=volume,code=f.code;
+  for(const second of [false,true])for(const mode of ['wrong','hint','input','reading','support','guess','unsure']){
+    const r=run(f);r.answer('66');assert.equal(r.o.status,'more');
+    r.act('independent',{code});if(second)r.answer('120');
+    if(mode==='hint')r.act('hint');else if(mode==='wrong')r.answer(second?'21':'40');else r.answer(r.q.answer,mode);
+    assert.equal(r.o.pendingDate,null);
+    if(r.s.step==='summary')r.act('practice',{code});
+    const n=r.s.answers.length;r.act('external');assert.equal(r.s.answers.length,n);
+    r.act('independent',{code});
+    for(const q of f.retryPair){assert.equal(r.q,q);assert.equal(r.o.pendingDate,null);r.answer(q.answer);}
+    const due=t+2*E.DAY;
+    assert.equal(r.o.status,'independent');assert.equal(r.o.pendingDate,due);
+    const later=at=>E.transition(bank,r.s,'delayed',{revision:r.s.revision,code},at);
+    assert.throws(()=>later(due-1),/not_due/);
+    const d=later(due);assert.equal(E.current(bank,d),f.items[6]);
+    const done=E.transition(bank,d,'answer',{revision:d.revision,value:'72',reason:second?'support':null},due);
+    assert.equal(E.observation(bank,done,code,due).status,second?'independent':'delayed');
+  }
+  const r=run(f);r.answer('66');
+  for(const pair of [f.items.slice(4,6),f.retryPair]){
+    r.act('independent',{code});assert.equal(r.q,pair[0]);r.answer(pair[0].answer);r.act('hint');
+  }
+  assert.equal(E.nextCheck(f,r.s,bank),undefined);assert.equal(r.o.pendingDate,null);
+});
+
 const angles=bank.families.find(f=>f.code==='G4B3ANGLE');
 test('degree keys complete the marked whole with exactly one unknown, including the alternate pair',()=>{
   const tasks=[...angles.items,...angles.retryPair];

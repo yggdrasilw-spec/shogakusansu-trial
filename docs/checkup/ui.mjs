@@ -41,7 +41,7 @@ function keepDraft() {
 }
 function prepareDraft(q) {
   if(draft.item===q.id)return;
-  draft={item:q.id,edition:q.edition,format:q.quantity&&!q.splitAngle&&!q.benchmark&&!q.commonGrid&&!q.reduction&&!q.mixedNumber&&!q.elapsed&&!q.squareUnits&&!q.divisionWork&&!q.columnProduct&&!q.exchange&&!q.decimalProduct&&!q.decimalQuotient&&!q.fractionDivisor&&(!q.fractionProduct||q.fractionProduct.phase==='change')?'decimal':q.format,values:{},guess:false};
+  draft={item:q.id,edition:q.edition,format:q.quantity&&!q.volumeBox&&!q.splitAngle&&!q.benchmark&&!q.commonGrid&&!q.reduction&&!q.mixedNumber&&!q.elapsed&&!q.squareUnits&&!q.divisionWork&&!q.columnProduct&&!q.exchange&&!q.decimalProduct&&!q.decimalQuotient&&!q.fractionDivisor&&(!q.fractionProduct||q.fractionProduct.phase==='change')?'decimal':q.format,values:{},guess:false};
   if(!saved)return;
   try {
     const d=JSON.parse(sessionStorage.getItem(draftKey));
@@ -83,6 +83,7 @@ async function dispatch(action,args={},after) {
       const field=document.getElementById(id);
       const msg=current(bank,s).elapsed?'何分かを、整数で入れてください。「分」や「:」は入れません。':
         current(bank,s).squareUnits?'単位は右にあります。整数を、数字だけで入れてください。':
+        current(bank,s).volumeBox?'数字だけで入れてください。単位は欄の右にあります。':
         current(bank,s).splitAngle?'角度は数字だけで入れてください。° は欄の右にあります。':
         current(bank,s).benchmark?'□ に入る数を、数字だけで入れてください。分数全体は書きません。':
         current(bank,s).fractionDecimal?'小数を数字と小数点で入れてください。分数の形や単位は書きません。':
@@ -253,6 +254,8 @@ function fields(form,q) {
     bar.setAttribute('aria-hidden','true');
     out.append(bar);
     add('denominator','分母');
+  }else if(q.volumeBox){
+    add('value',q.component?'立方体の数（数字だけ）':'体積（数字だけ）');
   }else if(q.splitAngle){
     add('value','？ の角度（数字だけ）');
   }else if(q.benchmark){
@@ -586,6 +589,7 @@ function summary(){
       item.append(el('p',again?'前の記録は残ります。練習で見直してから、新しい 2 問で自分で確かめられます。':
         f.items[0].squareUnits?'「練習を選ぶ」で 1 m² の中を見られます。「別の問題を試す」では、単位を直す向きも変わります。':
         f.items[0].exchange?'「練習を選ぶ」で別の例を見られます。自分で確かめるときは、新しいひき算と文章題を出します。':
+        f.items[0].volumeBox?'「練習を選ぶ」で別の図を見られます。次は直方体の図と、段ごとの数で確かめます。':
         f.items[0].splitAngle?'「練習を選ぶ」で別の図を見られます。次は一直線の角と直角で、残りの角を確かめます。':
         f.items[0].benchmark?'「練習を選ぶ」で別の例を見られます。次は分子を書く問題と、数直線の点を分数と比べる問題です。':
         f.items[0].fractionDecimal?'「練習を選ぶ」で別の図を見られます。次は新しい分数と、数直線上の点を小数で表します。':
@@ -626,16 +630,16 @@ function practice(){
   if(!f){summary();return;}
   const focus=f.code==='R'?percentPractice(s):null;
   const registry=typeof SansuDbLinks!=='undefined' ? SansuDbLinks : null;
-  const last=(f.items[0].splitAngle||f.items[0].benchmark||f.items[0].fractionDecimal||f.items[0].commonGrid||f.items[0].ratioTask||f.items[0].triangle||f.items[0].elapsed||f.items[0].mean||f.items[0].exchange||f.items[0].decimalProduct||f.items[0].decimalQuotient||f.items[0].fractionDivisor||f.items[0].fractionProduct||f.items[0].mixedNumber)&&s.answers.findLast(r=>r.code===f.code);
+  const last=(f.items[0].volumeBox||f.items[0].splitAngle||f.items[0].benchmark||f.items[0].fractionDecimal||f.items[0].commonGrid||f.items[0].ratioTask||f.items[0].triangle||f.items[0].elapsed||f.items[0].mean||f.items[0].exchange||f.items[0].decimalProduct||f.items[0].decimalQuotient||f.items[0].fractionDivisor||f.items[0].fractionProduct||f.items[0].mixedNumber)&&s.answers.findLast(r=>r.code===f.code);
   const partial=last&&last.result!=='correct'&&[...f.items,...f.retryPair].find(q=>
-    q.id===last.item&&q.edition===last.edition&&(q.oracle==='onCommonGrid'||q.practiceFigure?.partial||q.triangle?.run<0||(q.elapsed||q.mean||q.exchange||q.decimalProduct||q.decimalQuotient||q.fractionDivisor||q.fractionProduct||q.mixedNumber||q.fractionDecimal||q.benchmark||q.splitAngle)&&q.role==='transfer'));
+    q.id===last.item&&q.edition===last.edition&&(q.oracle==='onCommonGrid'||q.practiceFigure?.partial||q.triangle?.run<0||(q.elapsed||q.mean||q.exchange||q.decimalProduct||q.decimalQuotient||q.fractionDivisor||q.fractionProduct||q.mixedNumber||q.fractionDecimal||q.benchmark||q.volumeBox||q.splitAngle)&&q.role==='transfer'));
   const tip=contrastTip(f,s);
   // A requested hint follows that step even when there is no repeated pattern.
-  const lastWritten=(f.items[0].splitAngle||f.items[0].benchmark||f.items[0].fractionDecimal||f.items[0].commonGrid||f.items[0].reduction||f.items[0].divisionWork||f.items[0].columnProduct||f.items[0].exchange||f.items[0].decimalProduct||f.items[0].decimalQuotient||f.items[0].fractionDivisor||f.items[0].fractionProduct||f.items[0].mixedNumber)&&s.answers.findLast(row=>row.code===f.code);
+  const lastWritten=(f.items[0].volumeBox||f.items[0].splitAngle||f.items[0].benchmark||f.items[0].fractionDecimal||f.items[0].commonGrid||f.items[0].reduction||f.items[0].divisionWork||f.items[0].columnProduct||f.items[0].exchange||f.items[0].decimalProduct||f.items[0].decimalQuotient||f.items[0].fractionDivisor||f.items[0].fractionProduct||f.items[0].mixedNumber)&&s.answers.findLast(row=>row.code===f.code);
   const hintStep=lastWritten?.reason==='hint'&&f.items.find(q=>q.id===lastWritten.item&&q.edition===lastWritten.edition&&q.component);
   const missing=f.items[0].benchmark&&lastWritten&&lastWritten.result!=='correct'&&
     [...f.items,...f.retryPair].some(q=>q.id===lastWritten.item&&q.edition===lastWritten.edition&&q.benchmark.phase==='missing');
-  const guideKey=missing?f.hypotheses[0]:f.items[0].reduction&&(hintStep?.reduction?.phase==='continue'||lastWritten?.sameValue)?f.hypotheses[1]:hintStep?f.hypotheses[(hintStep.divisionWork?.phase==='drop'||hintStep.columnProduct?.phase==='sum'||hintStep.exchange?.phase==='tens'||hintStep.decimalProduct?.phase==='restore'||hintStep.decimalQuotient?.phase==='dividend'||hintStep.fractionDivisor?.phase==='check'||hintStep.fractionProduct?.phase==='change'||hintStep.mixedNumber?.phase==='end'||hintStep.commonGrid?.phase==='offset'||hintStep.fractionDecimal?.phase==='grid'||hintStep.benchmark?.phase==='strips'||hintStep.splitAngle?.total===90)?1:0]:tip;
+  const guideKey=missing?f.hypotheses[0]:f.items[0].reduction&&(hintStep?.reduction?.phase==='continue'||lastWritten?.sameValue)?f.hypotheses[1]:hintStep?f.hypotheses[(hintStep.divisionWork?.phase==='drop'||hintStep.columnProduct?.phase==='sum'||hintStep.exchange?.phase==='tens'||hintStep.decimalProduct?.phase==='restore'||hintStep.decimalQuotient?.phase==='dividend'||hintStep.fractionDivisor?.phase==='check'||hintStep.fractionProduct?.phase==='change'||hintStep.mixedNumber?.phase==='end'||hintStep.commonGrid?.phase==='offset'||hintStep.fractionDecimal?.phase==='grid'||hintStep.benchmark?.phase==='strips'||hintStep.volumeBox?.view==='top'||hintStep.splitAngle?.total===90)?1:0]:tip;
   const reviewed=(f.review||f.quantityReview)&&reviewLink(f,guideKey,registry,partial);
   if(f.items[0].exchange&&!partial){
     const example={...f.quantityReview.example};
@@ -643,6 +647,10 @@ function practice(){
     body.append(el('p','練習用の別の式　305 − 148','note'),
       el('p',example.phase==='tens'?'百を 1 こくずした後で、十を 1 こくずします。':'まず、百を 1 こくずします。','note'),
       renderQuestionDiagram({exchange:example}).svg);
+  }
+  if(f.items[0].volumeBox){
+    const example=f.quantityReview.examples[partial?3:guideKey===f.hypotheses[0]?0:guideKey===f.hypotheses[1]?1:2];
+    body.append(el('p','練習用の図　別の直方体','note'),renderQuestionDiagram({volumeBox:example}).svg);
   }
   if(f.items[0].splitAngle){
     const example=f.quantityReview.examples[partial?3:guideKey===f.hypotheses[0]?0:guideKey===f.hypotheses[1]?1:2];
@@ -750,6 +758,7 @@ function practice(){
     ? '関連する練習：'+pack.topics[f.topic].label+'（別タブ）'
     : step?'さんすうひとつずつで練習（別タブ）':'算数ステップで練習（別タブ）',href);
   const links=[out];
+  if(f.items[0].volumeBox)links.push(link('直方体の体積で「次へ進む」を押して、1 段目から重ねる様子を見る（別タブ）','https://yggdrasilw-spec.github.io/sonohoka/taiseki_koushiki.html'));
   if(f.items[0].splitAngle)links.push(link('角度の学習で「③ ちょっかく・ちょくせん・1しゅう」を見る（別タブ・横向きがおすすめ）','https://yggdrasilw-spec.github.io/sonohoka/kakudo_gakushu.html'));
   if(divisionExample)links.push(link('筆算ノートの「5年生以上」で '+divisionExample.left+' ÷ '+divisionExample.right+' を入れる','https://yggdrasilw-spec.github.io/sonohoka/warizan-hissan.html'));
   if(f.items[0].decimalProduct)links.push(link('筆算トレーニングの「自由練習」で 0.24 × 0.3 を入れる','https://yggdrasilw-spec.github.io/suji-ninshiki/kakezan.html'));

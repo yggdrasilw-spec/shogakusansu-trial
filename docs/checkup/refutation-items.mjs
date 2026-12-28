@@ -146,7 +146,7 @@ export function withRefutations(f){
 export function reviewLink(f,tip,registry,task){
   const r=f.review||f.quantityReview;
   const index=f.hypotheses.indexOf(tip);
-  const part=task?.oracle==='onCommonGrid'||task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor||task?.fractionProduct||task?.mixedNumber||task?.fractionDecimal||task?.benchmark||task?.splitAngle)&&task.role==='transfer'?r.transfer:null;
+  const part=task?.oracle==='onCommonGrid'||task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor||task?.fractionProduct||task?.mixedNumber||task?.fractionDecimal||task?.benchmark||task?.volumeBox||task?.splitAngle)&&task.role==='transfer'?r.transfer:null;
   const topic=part?.topic||r.topics?.[index]||r.topic||f.topic,stage=part?.stage||r.stages?.[index]||r.stage||f.stage;
   const step=r.local?null:registry?.steps.find(([id,,...topics])=>id===stage&&topics.includes(topic));
   return {topic,step,guide:part?.guide||r.guides[index]||f.practice};
@@ -1086,7 +1086,48 @@ function withSplitAngles(f){
         {total:180,start:0,parts:[35,null,45]},{total:90,start:0,parts:[null,40]}]}};
 }
 
+function withBoxVolume(f){
+  // Front is width × height. A bottom layer is width × depth.
+  // Keep the full solids outside the ordinary 1..9 cm generator.
+  const specs=[
+    ['solid',11,3,2],['stack',7,2,3],['top',6,4,1],
+    ['solid',10,2,4],['solid',10,4,3],['stack',7,3,4],
+    ['solid',12,3,2],['solid',11,4,2],['stack',6,3,3],
+  ];
+  const tasks=specs.map(([view,w,d,h],i)=>{
+    const retry=i>=7,base=f.items[retry?i-3:i],layer=w*d,front=w*h;
+    const top=view==='top',stack=view==='stack',component=i===1||i===2;
+    const context=top?'上から見た 1 段。横に '+w+' こ、奥に '+d+' 列。':
+      stack?'1 段に '+layer+' こずつ、全部で '+h+' 段。':
+      '横 '+w+' cm、奥行き '+d+' cm、高さ '+h+' cm。';
+    const display=top?'立方体を横に '+w+' こずつ、奥に '+d+' 列ならべました。この 1 段には全部で何こありますか。':
+      stack?'1 cm³ の立方体が、1 段に '+layer+' こずつあります。'+h+' 段重ねました。'+(component?'全部で何こですか。':'できた直方体の体積は何 cm³ ですか。'):
+      '1 cm³ の立方体をすき間なく積みました。この直方体の体積は何 cm³ ですか。';
+    const predictions=top?{H2:String(w)}:component?{H1:String(layer)}:
+      i<4?{H1:String(layer),H2:String(front)}:{};
+    const q={...base,quantity:true,edition:24,context,display,prompt:display+'\n'+context,
+      volumeBox:{view,w,d,h},format:'integer',oracle:'mul',args:top?[w,d]:[layer,h],
+      answer:String(layer*h),predictions,...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    if(i===0)q.contrast={[predictions.H1]:2,[predictions.H2]:3};
+    if(component)Object.assign(q,{component:true,purpose:top?'上から見た図で、奥の列まで確かめます。':'1 段の数が分かる図で確かめます。'});
+    if(i===3)q.purpose='別の直方体で、全体の体積を確かめます。';
+    return q;
+  });
+  const title='直方体の体積と立方体の数',practice='下の 1 段に、奥の列まで何こありますか。同じ段がいくつ重なっていますか。';
+  const hypotheses=['下の 1 段だけを数えた場合','手前の 1 列分だけを各段で数えた場合'];
+  return {...f,title,claim:title,practice,process:practice,items:tasks.slice(0,7),retryPair:tasks.slice(7),
+    hypotheses,models:hypotheses.join('／'),
+    observedScope:'1 cm³ の立方体でできた直方体の体積を求めます。単位の換算や箱の内のりは別に確かめます。',
+    quantityReview:{stage:'box-volume/4',stages:['box-volume/3','box-volume/2'],
+      guides:['下の 1 段を指でたどりましょう。上に同じ段を重ねると、全部で何段になりますか。',
+        '手前の 1 列から、奥へ指を動かしましょう。1 段をうめるには何列いりますか。'],
+      transfer:{stage:'box-volume/3',guide:'横に長い四角が 1 段を表します。同じ数の立方体が何段分ありますか。'},
+      examples:[{view:'solid',w:4,d:2,h:3},{view:'top',w:5,d:3,h:1},
+        {view:'solid',w:5,d:2,h:4},{view:'stack',w:4,d:3,h:2}]}};
+}
+
 export function withQuantities(f){
+  if(f.code==='G5BOX')return withBoxVolume(f);
   if(f.code==='G4B3ANGLE')return withSplitAngles(f);
   if(f.code==='G5FEQ')return withFractionBenchmark(f);
   if(f.code==='G5B3FRACDEC')return withFractionDecimal(f);
