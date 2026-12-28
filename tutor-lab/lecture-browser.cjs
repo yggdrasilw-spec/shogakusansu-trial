@@ -61,7 +61,7 @@ const shows=require('./lecture-data.js'),out=path.resolve(__dirname,'../../sansu
   await go(g.id)
   if(await p.locator('[data-movie=voice]').getAttribute('aria-pressed')==='true')await click('voice')
   assert.equal(await p.locator('#movie input').count(),0)
-  if(['together','packs','times','pour','litre','mean','milli','tenths','parts','point','farther','join','redivide','ribbon','boundary','unbundle','quotient','integers','reduce','common','order','hands','hours','seconds','elapsed','align','copy','centimetre','millimetre','pace','patch','squareunit','rectangle'].includes(g.id)){
+  if(['together','packs','times','pour','litre','mean','milli','tenths','parts','point','farther','join','redivide','ribbon','boundary','unbundle','quotient','integers','reduce','common','order','hands','hours','seconds','elapsed','align','copy','centimetre','millimetre','pace','patch','squareunit','rectangle','interval','offset','needle','kilo'].includes(g.id)){
    await p.setViewportSize({width:320,height:720})
    await click('change')
    await click('variant')
@@ -130,6 +130,36 @@ const shows=require('./lecture-data.js'),out=path.resolve(__dirname,'../../sansu
     await shot('marked-'+g.id)
     await p.locator('#g4-undo').press('Enter')
     assert.equal(await p.locator('#g4-undo').getAttribute('aria-disabled'),'true')
+   }
+   if(g.id==='interval'){
+    await p.locator('#ns-value').fill('1000')
+    await p.locator('#ns-value').press('Enter')
+    await p.locator('#ns-mark-next').tap()
+    await p.locator('#ns-mark-0[aria-pressed="true"]').waitFor()
+    await shot('marked-'+g.id)
+    await p.locator('#ns-undo').press('Enter')
+    await p.locator('#ns-mark-0[aria-pressed="false"]').waitFor()
+   }
+   if(g.id==='offset'){
+    const cursor=p.locator('#ml-cursor')
+    const initial=Number(await cursor.inputValue())
+    await p.locator('#ml-forward').press('Enter')
+    assert.equal(Number(await cursor.inputValue()),initial+1)
+    await shot('marked-'+g.id)
+    await p.locator('#ml-back').tap()
+    assert.equal(Number(await cursor.inputValue()),initial)
+   }
+   if(g.id==='needle'||g.id==='kilo'){
+    const read=g.id==='needle'
+    const undo=p.locator(read?'#weight-clear':'#weight-undo-trade')
+    assert(await undo.isDisabled())
+    await p.locator(read?'#weight-trace':'#weight-trade').tap()
+    assert(await undo.isEnabled())
+    await shot('marked-'+g.id)
+    await undo.press('Enter')
+    assert(await undo.isDisabled())
+    await p.locator('#weight-hint').tap()
+    assert.equal(await p.locator('#weight-hint').getAttribute('aria-expanded'),'true')
    }
    if(g.id==='align'||g.id==='copy'){
     for(let j=0;j<6&&await p.locator('#length-model').isVisible();j++)await p.locator('#length-model').tap()

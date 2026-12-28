@@ -11,12 +11,16 @@ const read=n=>table(path.join(source,fs.readdirSync(source).find(f=>f.startsWith
 const original=read('01'),units=read('02'),cards=read('03')
 const shows=require('./lecture-data.js')
 const graph=require(path.resolve(db||resolve('../../sansu-title-sync-db'),'concept-map/index.json'))
-const {exerciseSteps}=require(path.resolve(practice||resolve('../../sansu-lecture-ten-return'),'db-links.js'))
+const {exerciseSteps}=require(path.resolve(practice||resolve('../../sansu-lecture-eleven-return'),'db-links.js'))
 const worked=table(resolve('../WORKED-EXAMPLE-ASSETS.tsv'))
 const ids=graph.nodes.filter(n=>n.active&&n.kind==='concept').map(n=>n.id)
 assert.deepEqual(ids.sort(),original.map(r=>r.概念ID).sort())
 assert.deepEqual([ids.length,exerciseSteps.length,worked.length,cards.length,units.length],[260,921,281,114,112])
 const plans={
+ interval:'線を数える時は隙間を塗る。出発点を含める時は差を箱に分ける',
+ offset:'右端の数字だけ読む時は0に動かす。1目盛りが1cmと思う時は各区間をたどる',
+ needle:'針が近い数字を選ぶ時は手前の大目盛りからたどる。弧が難しければ直線に広げる',
+ kilo:'桁だけで決める時は100gずつ集める。端数が消える時は線の残りを見る',
  pace:'つなぎ目が重なる時はこま1つで右端の印を残しながら測る',
  patch:'横幅だけで決める時は1枚ずつ組にする。形が違って迷う時は1枚をずらす',
  squareunit:'囲いの長さを数える時は中を埋める。欠けも数える時は色のますを外して並べる',
@@ -60,6 +64,10 @@ const plans={
  fraction:'分母も足す→帯。通分に直接正答あり→同じ大きさの紙をますに分けて面積を保つ'
 }
 const variations={
+ interval:['0→40、20→60、22000→30000','端から端まで4区間。初めの2例は差40','5本の線の間は4つ。両端の差を間の数で割る'],
+ offset:['2→5、4→7、20→50cm','最初の2例は同じ帯をずらす。各例とも3区間','右端の値から左端を除く。区間の長さも確かめる'],
+ needle:['1区間25gから50g、次に針を6番目から9番目へ','大目盛りの間に4区間。初めの2例は同じ針の位置','針の向きが同じでも目盛りの値で重さが変わる'],
+ kilo:['1000g、1300g、2300g','100gが10個で1kg。後2例は残り300g','1000gのまとまりだけをkgで読む'],
  pace:['同じこまで3個分から4個分へ。最後だけ大きいこま3個分','各例では同じ幅を隙間なく置く。後2例の帯の長さは同じ','こまの幅が変わると同じ長さでも個数が変わる'],
  patch:['右の色を4、5、6ますと増やす','左は5ます。左右とも同じ一辺で、白は除く','1枚ずつ対応させた余りが広さの差。並べ替えでも比較できる'],
  squareunit:['1段、2段で右上なし、2段で欠けなし','1辺が1cmの正方形。横幅3cm','面積は色のついた1cm²の個数。白い部分は含まない'],

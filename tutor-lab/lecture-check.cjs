@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto')
 process.chdir(__dirname)
-const scripts=['components','lesson','lecture-data','teaching-parts','collections','measure-parts','measures','unit-scenes','fraction-scenes','whole-scenes','group-scenes','clock-scenes','length-scenes','area-scenes','lecture-boards'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')
+const scripts=['components','lesson','lecture-data','teaching-parts','collections','measure-parts','measures','unit-scenes','fraction-scenes','whole-scenes','group-scenes','clock-scenes','length-scenes','area-scenes','scale-scenes','lecture-boards'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')
 const {sequence,shows,variants,mlDigits}=vm.runInNewContext(scripts+';({sequence,shows,variants,mlDigits})',{structuredClone})
 const examples=id=>shows.find(s=>s.id===id).examples
 const amounts=examples('together').map(([a,b,swap])=>swap?[b,a]:[a,b])
@@ -13,7 +13,7 @@ for(const g of shows)for(const alt of variants[g.id]?[false,true]:[false])g.exam
  const stages=sequence(g,i,alt)
  count++;frames+=stages.length
  for(const f of stages){
-  assert(f.caption&&f.spoken&&f.art&&!/undefined|NaN|Infinity/.test(f.art))
+  assert(f.caption&&f.spoken&&f.art&&!/undefined|NaN|Infinity/.test(f.art+f.spoken+f.caption))
   const pieces=[...f.art.matchAll(/data-piece="([^"]+)"/g)].map(m=>m[1])
   assert.equal(pieces.length,new Set(pieces).size)
   const id=crypto.createHash('sha256').update(f.spoken).digest('hex').slice(0,12)
@@ -21,6 +21,47 @@ for(const g of shows)for(const alt of variants[g.id]?[false,true]:[false])g.exam
  }
  const end=stages.at(-1)
  const pieces=(f,id)=>f.art.split('data-piece="'+id).length-1
+ if(g.id==='interval'){
+  const [a,b]=value
+  assert.deepEqual([a,b],[[0,40],[20,60],[22000,30000]][i])
+  assert.equal(pieces(end,'gap'),4)
+  for(let k=0;k<4;k++){
+   const segment=end.art.split('data-piece="gap'+k+'"')[1].split('</g>')[0]
+   assert(segment.includes('translate('+(62+69*k)+' 49)'))
+   assert(segment.includes('>'+(b-a)/4+'</text>'))
+  }
+  if(!alt)for(let k=1;k<=4;k++)assert.equal(stages[k].art.split('data-trace="hop').length-1,k)
+  assert(end.art.includes((b-a)+' ÷ 4 ＝ '+[10,10,2000][i]))
+ }
+ if(g.id==='offset'){
+  const [a,b,step]=value
+  assert.equal((b-a)*step,[3,3,30][i])
+  for(const [k,f] of stages.entries()){
+   const start=alt&&k>=2?0:a
+   assert(f.art.includes('data-piece="tape" transform="translate('+(40+40*start)+' 60)"><rect x="0" y="0" width="120"'))
+   for(let t=0;t<9;t++)assert(f.art.includes('x="'+40*t+'" y="54"')&&f.art.includes('>'+t*step+'</text>'))
+  }
+  assert(end.art.includes(b*step+' − '+a*step+' ＝ '+[3,3,30][i]+'cm'))
+ }
+ if(g.id==='needle'){
+  const [step,mark]=value,answer=[150,300,450][i]
+  assert.equal(step*mark,answer)
+  assert(stages[2].art.includes(4*step+' ÷ 4 ＝ '+step+'g'))
+  for(const [k,f] of stages.entries()){
+   if(!alt||!k)assert(f.art.includes('rotate('+[270,270,330][i]+')'))
+   else assert(f.art.includes('data-piece="finger" transform="translate('+[200,200,126][i]+' 85)'))
+  }
+  const arcs=stages.map(f=>f.art.split('data-trace="arc').length-1)
+  if(!alt)assert.equal(arcs.join(),mark===9?'0,4,1,1':'0,4,1,1,2')
+  assert(end.caption.endsWith(answer+'g。'))
+ }
+ if(g.id==='kilo'){
+  assert(end.art.includes(['1000g ＝ 1kg','1300g ＝ 1kg 300g','2300g ＝ 2kg 300g'][i]))
+  for(const f of stages){
+   const count=alt?f.art.split('width="14" height="38"').length-1:pieces(f,'mass')
+   assert.equal(count*100,value)
+  }
+ }
  if(['pace','patch','squareunit','rectangle'].includes(g.id)){
   for(const f of stages)assert(!/[?？]|こたえよう/.test(f.caption)&&!/[a-z²]/i.test(f.spoken))
   const rects=(f,key)=>Array.from(f.art.matchAll(/data-piece="([^"]+)" transform="translate\(([\d.]+) ([\d.]+)\)"><rect x="0" y="0" width="([\d.]+)" height="([\d.]+)"/g),

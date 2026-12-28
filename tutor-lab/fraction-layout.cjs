@@ -7,7 +7,7 @@ const b=await chromium.launch({channel:'chrome'})
 try{
  const p=await b.newPage({viewport:{width:320,height:680},reducedMotion:'reduce'})
  await p.route('https://**',r=>r.abort())
- for(const g of require('./lecture-data.js').filter(g=>['farther','join','redivide','ribbon','boundary','unbundle','quotient','integers','reduce','common','order','hands','hours','seconds','elapsed','align','copy','centimetre','millimetre','pace','patch','squareunit','rectangle'].includes(g.id))){
+ for(const g of require('./lecture-data.js').filter(g=>['farther','join','redivide','ribbon','boundary','unbundle','quotient','integers','reduce','common','order','hands','hours','seconds','elapsed','align','copy','centimetre','millimetre','pace','patch','squareunit','rectangle','interval','offset','needle','kilo'].includes(g.id))){
   await p.goto('http://127.0.0.1:'+srv.address().port+'/shogakusansu-trial/tutor-lab/#watch/'+g.id)
   await p.waitForSelector('#filmCaption')
   const count=await p.evaluate(()=>{
@@ -39,7 +39,7 @@ try{
    }
    return count
   })
-  assert.equal(count,({farther:22,join:20,redivide:24,ribbon:24,boundary:24,unbundle:26,quotient:25,integers:24,reduce:28,common:24,order:18,hands:22,hours:24,seconds:24,elapsed:24,align:24,copy:30,centimetre:33,millimetre:28,pace:32,patch:24,squareunit:32,rectangle:29})[g.id])
+  assert.equal(count,({farther:22,join:20,redivide:24,ribbon:24,boundary:24,unbundle:26,quotient:25,integers:24,reduce:28,common:24,order:18,hands:22,hours:24,seconds:24,elapsed:24,align:24,copy:30,centimetre:33,millimetre:28,pace:32,patch:24,squareunit:32,rectangle:29,interval:33,offset:27,needle:28,kilo:23})[g.id])
   console.log(g.id,count)
   await p.screenshot({path:'../../sansu-tutor-scenes-preview/ten-final-'+g.id+'.png'})
  }

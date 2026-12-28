@@ -41,6 +41,10 @@ const shows=[
  ['pace','me1-arbitrary-unit','こま いくつぶん','すきまを あけずに','tb-me1-arbitrary-unit','measure-tiles/1',[[3,60],[4,60],[3,80]],'同じこまを端から置く。最後は帯を固定し、こまの幅を変えて個数を見比べる。','FoundationOperations.strip'],
  ['patch','me1-area-compare','いろの ひろさ','しろを のこす','tb-me1-area-compare','cover-colour/1',[4,5,6],'色のますを一対一に対応させる。別の見方では角を回して形をそろえる。','FoundationOperations.area app-55'],
  ['squareunit','me4-area-unit','1cm²の 広さ','正方形を しきつめる','tb-me4-area-unit','area-measure/1',[[3,1,0],[3,2,1],[3,2,0]],'1辺1cmの正方形を置いて白い欠けを除く。色のますを一直線に直しても個数は変わらない。','GradeFourModel.tilePositions app-55'],
- ['rectangle','me4-area-rect','長方形の 面積','同じ 数ずつ ならぶ','s4-area','area-measure/3',[[3,2],[4,2],[2,4]],'一段の個数と段数を掛ける。縦にまとめ直しても全面を埋める枚数は変わらない。','GradeFourData.areaRectangle app-61']
+ ['rectangle','me4-area-rect','長方形の 面積','同じ 数ずつ ならぶ','s4-area','area-measure/3',[[3,2],[4,2],[2,4]],'一段の個数と段数を掛ける。縦にまとめ直しても全面を埋める枚数は変わらない。','GradeFourData.areaRectangle app-61'],
+ ['interval','me3-instrument','ひと目盛り','線と 線の あいだ','s3-tick-step','large-number/5',[[0,40],[20,60],[22000,30000]],'両端の差を同じ4区間に分ける。線の本数と区間数を区別。','ookii_kazu_lab.reviewNumberLineHTML NumberStructure.line'],
+ ['offset','me3-length-measure','とちゅうから はかる','右はしと 長さ','tb-me3-length-measure','measure-length/5',[[2,5,1],[4,7,1],[2,5,10]],'両端の間をたどる。同じ長さの帯を0に滑らせて読み直す。','MeasureLengthData.scale'],
+ ['needle','me3-weight-measure','はかりの 針','数字の つぎから','tb-me3-weight-measure','weight/4',[[25,6],[50,6],[50,9]],'数字の間を4つに分け、針の手前から短い弧をたどる。','omosa_lab.buildDialMarkup WeightData.dial'],
+ ['kilo','me3-weight-gkg','kgと g','1000gの まとまり','s3-weight','weight/6',[1000,1300,2300],'100gの分銅10個を1kgにまとめ、端数のgを残す。','omosa_lab.piecesMark WeightData.convert']
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows

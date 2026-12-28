@@ -211,6 +211,10 @@ const variants={
  pace:{name:'1こで はかる',heading:'しるし',base:'align',reason:'置き終わりを見失う時は右端を残す'},
  patch:{name:'かたちを そろえる',heading:'かたち',base:'pace',reason:'数えるのが難しければ同じ形に寄せて見る'},
  squareunit:{name:'1列で みる',heading:'1列',base:'patch',reason:'白い所を数える時は色のますを外して並べる'},
+ interval:{name:'同じ 数ずつ',heading:'まとまり',base:'pace',reason:'線を数えてしまう時は4つの等しい箱に対応させる'},
+ offset:{name:'0に うつす',heading:'0から',base:'centimetre',reason:'右端を長さにしてしまう時は帯を0まで動かす'},
+ needle:{name:'まっすぐに',heading:'線で',base:'interval',reason:'針に近い数字の先を直線で拡大する'},
+ kilo:{name:'線で みる',heading:'線で',base:'needle',reason:'残りもkgにしてしまう時は1000gずつの区切りを使う'},
  rectangle:{name:'たてに みる',heading:'たて',base:'squareunit',reason:'段数と個数の対応を縦の組でも見る'},
  align:{name:'かべで みる',heading:'かべ',base:'align',reason:'左だけが基準だと思う時は右端を合わせる'},
  copy:{name:'ひもで みる',heading:'ひも',base:'align',reason:'紙全体と印の間を混同する時は等長のひもへ'},
@@ -248,6 +252,10 @@ const variants={
 function sequence(show,index,alt){
  const value=show.examples[index]
  switch(show.id){
+  case 'interval':return tickGaps(value,alt)
+  case 'offset':return offsetBand(value,alt)
+  case 'needle':return readScale(value,alt)
+  case 'kilo':return kiloGroups(value,alt)
   case 'pace':return walkUnit(value,alt)
   case 'patch':return patchArea(value,alt)
   case 'squareunit':return unitPatch(value,alt)
