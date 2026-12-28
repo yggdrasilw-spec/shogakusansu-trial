@@ -108,7 +108,7 @@ a{display:inline-block}
 <body>
 <header><span class="brand"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><rect x="0" y="21" width="9" height="9" rx="2" fill="#f4a444"/><rect x="11" y="12" width="9" height="18" rx="2" fill="#149085"/><rect x="22" y="2" width="9" height="28" rx="2" fill="#105b62"/></svg>算数ステップ</span><button data-act="home" id="home">もくじ</button></header>
 <main id="root"></main>
-<footer><p id="status" role="status"></p><details id="history"><summary>取り組みの記録を見る</summary><div id="entries"></div></details><span data-edu-feedback="edu-app-72" data-edu-title="さんすうステップ trial" data-edu-version="3887663"></span></footer>
+<footer><p id="status" role="status"></p><details id="history"><summary>取り組みの記録を見る</summary><div id="entries"></div></details><span data-edu-feedback="edu-app-72" data-edu-title="さんすうステップ trial" data-edu-version="path-v2"></span></footer>
 <script>
 'use strict'
 const {build,gcd}=(()=>{
@@ -375,7 +375,7 @@ function evaluate(id,row,raw,role){
  }
  return 'other'
 }
-const phases=['demo','guide','solo','result','help','base','exhausted']
+const phases=['demo','guide','solo','result','help','base','exhausted','path']
 const fresh=(id)=>({id,phase:'demo',step:0,chosen:[],assisted:false,row:null,branch:false,contrast:false,role:'',input:['',''],note:''})
 function nextRow(id,seen,prefer,pattern=''){
  const pool=sets[id].pool
@@ -469,7 +469,7 @@ function fractionView(){
  if(!merged)return wrap(title,`${m}分の1 が、上に ${a*m/b}こ、下に ${c*m/d}こ。`,bars,next('色の部分を つなぐ','join'))
  return wrap(title,`${m}分の1 が ${answer[0]}こ。小片の 大きさは 同じままです。`,bars,finish())
 }
-function finish(){return s.phase==='demo'?next('じぶんで うごかす','guide'):next('べつの もんだいへ','solo')}
+function finish(){return s.phase==='demo'?next('じぶんで うごかす','guide'):typeof launchPath==='function'?next('くりかえし れんしゅうへ','practice'):next('べつの もんだいへ','solo')}
 for(const g of goals)register(g,({carry:carryView,division:divisionView,fraction:fractionView})[g.id])
 
 
@@ -489,6 +489,111 @@ function aid(p){
  }
  return `<aside class="aid"><strong>ヒント</strong>　${text}${figure}</aside>`
 }
+
+// A same-tab practice request. No student identifier or answer in the URL.
+const itineraries={
+ carry:['carry/1','carry/2','carry/3'],
+ division:['division/1','division/2','division/5','division/3','division/4'],
+ fraction:['fraction-add-subtract/1','strip/align','strip/collect','strip/pair']
+}
+const reasons={
+ carry:'10の あきを みつけて、ブロックで くりかえそう。',
+ division:'まずは 1人ずつ 配ろう。それから 組を つくって くらべよう。',
+ fraction:'同じ長さの まま、1切れの 幅を そろえる 練習を しよう。'
+}
+const jobKey=id=>'sansu.step.practice.v2:'+id
+function jobFor(id){
+ try{
+  const v=JSON.parse(localStorage.getItem(jobKey(id)))
+  if(v&&v.id===id&&/^[a-f0-9]{32}$/.test(v.ticket)&&JSON.stringify(v.routes)===JSON.stringify(itineraries[id])&&Array.isArray(v.rounds)&&Number.isInteger(v.at)&&v.at>=0&&v.at<=v.routes.length)return v
+ }catch{}
+}
+function finishedJob(job){
+ return job.at===job.routes.length&&job.routes.every(route=>job.rounds.some(r=>r.route===route&&r.ready&&r.rows.length>=3&&r.rows.filter(x=>x.clean).length>=2))
+}
+function launchPath(restart=false){
+ const id=s.id,existing=jobFor(id)
+ const pending=existing&&['paused','active'].includes(existing.status)
+ const job=!restart&&pending?existing:{
+  id,ticket:Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join(''),
+  routes:itineraries[id],tried:existing?.tried||[],at:0,revision:0,rounds:[],work:null
+ }
+ job.status='active'
+ job.revision++
+ if(s.phase!=='path')stage('path')
+ s.ticket=job.ticket
+ save()
+ try{
+  if(!saved)throw Error()
+  localStorage.setItem(jobKey(id),JSON.stringify(job))
+ }catch{
+  s.note='保存が できません。みほんは この画面で くりかえせます。'
+  paint();return
+ }
+ const u=new URL('/sansu-hitotsuzutsu/',location.origin)
+ u.searchParams.set('stepLesson',id)
+ u.searchParams.set('ticket',job.ticket)
+ u.hash=job.routes[job.at]
+ location.replace(u)
+}
+function acceptPath(){
+ const search=new URLSearchParams(location.search)
+ const id=search.get('lesson')
+ if(!knownId(id))return
+ const job=jobFor(id)
+ history.replaceState(null,'',location.pathname)
+ if(!job||job.ticket!==search.get('ticket'))return
+ s=fresh(id)
+ home=false
+ if(job.status==='demo'){record('見本に戻った');return}
+ stage('path')
+ s.ticket=job.ticket
+ if(job.status==='ready'&&finishedJob(job)){
+  store.passedPaths??={}
+  store.passedPaths[id]=job.ticket
+  for(const r of job.rounds){
+   const clean=r.rows.filter(x=>x.clean).length
+   const mode=r.repeated?'再練習':'練習'
+   const scene=r.route==='make-ten/1'?'a-complement':r.route==='division/5'?'b-share / b-group':['division/2','division/4'].includes(r.route)?'b-group':goal().topic
+   record(mode,r.route+'　手助けなし '+clean+' / '+r.rows.length)
+   Object.assign(store.events.at(-1),{scene,practice:r})
+  }
+  job.status='returned'
+  try{localStorage.setItem(jobKey(id),JSON.stringify(job))}catch{saved=false}
+ }
+}
+function knownId(id){return Object.hasOwn(itineraries,id)}
+function pathView(){
+ const j=jobFor(s.id)
+ if(j&&j.status==='returned'&&finishedJob(j)){
+  return wrap('れんしゅう おしまい','つぎは、図を とじて 1もん ためそう。',
+    `<p>${j.routes.length}つの れんしゅうを したよ。</p>`,
+    next('ひとりで ためす','checkpath')+button('restartpath','もういちど れんしゅう','plain'))
+ }
+ return wrap('ひとやすみ',reasons[s.id],j?`<p>${j.detour?'10を つくる おさらい':'れんしゅう　'+(j.at+1)+' / '+j.routes.length}</p>`:'',
+  next('つづきから','practice')+button('demo','みほんを みる','plain'))
+}
+function pathAction(cmd){
+ if(cmd==='practice'||cmd==='restartpath'){launchPath(cmd==='restartpath');return true}
+ if(cmd==='checkpath'){
+  const job=jobFor(s.id)
+  if(job&&job.status==='returned'&&finishedJob(job)&&store.passedPaths?.[s.id]===job.ticket)solo()
+  else stage('demo')
+  paint();return true
+ }
+ return false
+}
+function pathMenu(id){
+ const j=jobFor(id)
+ if(!j||!['paused','active'].includes(j.status))return ''
+ return button('continue-'+id,`${sets[id].title}　${j.at+1} / ${j.routes.length} から つづける`,'option')
+}
+// The worked and practice stages include some numerically identical checks.
+// Keep the original indices and evidence, exclude those from new selection.
+sets.carry.pool.push([7,7],[7,8],[4,7])
+const reserved={carry:[0,1,3,6,7],division:[1],fraction:[]}
+function availableSeen(id){return [...store.seen[id],...reserved[id]]}
+// Called after the existing record has been restored.
 
 const root=document.querySelector('#root'), statusText=document.querySelector('#status')
 const key='sansu.scenes.v1'
@@ -515,7 +620,7 @@ let s=store.current, home=true
 const goal=()=>registry.get(s.id)
 const escapeText=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const localPreview=true
-const labels={demo:'みほん',guide:'うごかす',solo:'ひとりで',base:'もとに もどる',help:'ひとやすみ',result:'たしかめ',exhausted:'ふりかえり'}
+const labels={path:'れんしゅう',demo:'みほん',guide:'うごかす',solo:'ひとりで',base:'もとに もどる',help:'ひとやすみ',result:'たしかめ',exhausted:'ふりかえり'}
 function save(){
  if(!saved)return
  try{localStorage.setItem(key,JSON.stringify({...store,current:s?{...s,input:['','']}:null}))}catch{saved=false}
@@ -537,7 +642,7 @@ function stage(phase){
  if(phase!=='solo')record(labels[phase])
 }
 function solo(delayed=false,prefer){
- const i=nextRow(s.id,store.seen[s.id],prefer,s.branch?s.outcome:'')
+ const i=nextRow(s.id,seenFor(s.id),prefer,s.branch?s.outcome:'')
  if(i===null){stage('exhausted');return}
  const contrast=s.branch
  stage('solo')
@@ -545,18 +650,20 @@ function solo(delayed=false,prefer){
  store.seen[s.id].push(i)
  record(delayed?'後日 · 出題':contrast?'対照 · 出題':'別問 · 出題')
 }
+function seenFor(id){return typeof availableSeen==='function'?availableSeen(id):store.seen[id]}
 function again(id){
+ if(typeof jobFor==='function'&&!store.passedPaths?.[id])return false
  const last=store.last[id]
  return saved&&Number.isFinite(last)&&Date.now()-last>=48*3600000&&
-  store.events.some(e=>e.id===id&&e.type==='自力で正答')&&nextRow(id,store.seen[id])!==null
+  store.events.some(e=>e.id===id&&e.type==='自力で正答')&&nextRow(id,seenFor(id))!==null
 }
 function contents(){
  const resume=s?`<section class="resume"><small>この前の つづき</small>${next(escapeText(goal().title)+' に もどる','resume')}</section>`:''
- return `<section class="intro"><small>個別レッスン β版 · 3つの学習・4場面</small><h1 tabindex="-1">いっしょに やってみよう</h1><p>みほんを みて、うごかして、ひとりで ためす。</p></section>${resume}<div class="menu">${goals.map(g=>{
+ return `<section class="intro"><small>個別レッスン β版 · 3つの学習・4場面</small><h1 tabindex="-1">いっしょに やってみよう</h1><p>みほんを みて、うごかして、${typeof launchPath==='function'?'くりかえし れんしゅう。さいごに ':''}ひとりで ためす。</p></section>${resume}<div class="menu">${goals.map(g=>{
   const art={carry:'<div class="tiny">'+range(10).map(i=>i<8?dot('a'+i):'<i></i>').join('')+'</div>',
    division:'<div class="tiny pairs">'+range(3).map(i=>'<b>'+dot(i)+dot(i+3)+'</b>').join('')+'</div>',
    fraction:band(1,2)+band(1,3,true)}[g.id]
-  return button('open-'+g.id,`<div class="icon" aria-hidden="true">${art}</div><div>${sets[g.id].title}<small>${sets[g.id].sub}</small></div><span>›</span>`,'lesson')+(again(g.id)?button('later-'+g.id,'後日の 確認　'+sets[g.id].title,'plain'):'')
+  return button('open-'+g.id,`<div class="icon" aria-hidden="true">${art}</div><div>${sets[g.id].title}<small>${sets[g.id].sub}</small></div><span>›</span>`,'lesson')+(typeof pathMenu==='function'&&!(s?.id===g.id&&s.phase==='path')?pathMenu(g.id):'')+(again(g.id)?button('later-'+g.id,'後日の 確認　'+sets[g.id].title,'plain'):'')
  }).join('')}</div>${localPreview?'<a href="../">算数ステップに もどる</a>':''}`
 }
 function input(i,label){return `<input id="num${i}" aria-label="${label}" inputmode="numeric" autocomplete="off" maxlength="6" value="${escapeText(s.input[i])}">`}
@@ -577,7 +684,7 @@ function question(){
  return wrap(title,task,`${s.assisted?aid(p):''}<form id="answer">${fields}</form>`,'<button class="primary" form="answer" type="submit">たしかめる</button>')
 }
 function follow(){
- const g=goal(), more=nextRow(s.id,store.seen[s.id])!==null
+ const g=goal(), more=nextRow(s.id,seenFor(s.id))!==null
  if(s.phase==='exhausted')return wrap('ここまで','この レッスンの あたらしい もんだいは おわりです。','',next('もくじへ','home'))
  if(s.phase==='result'&&s.outcome==='correct'){
   const text={carry:'この たしざんの こたえを だせたね。',division:'何を 数えるかと 数が あっているよ。',fraction:'この式の 和を 分数で 表せました。'}
@@ -591,18 +698,18 @@ function follow(){
 }
 function lesson(){
  const g=goal(), phase=s.phase, soloQ=phase==='solo', demo=phase==='demo', guided=phase==='guide'
- const v=soloQ?question():demo||guided||phase==='base'?g.render():follow()
- const now=demo?0:guided||phase==='base'||s.assisted?1:2
+ const v=phase==='path'&&typeof pathView==='function'?pathView():soloQ?question():demo||guided||phase==='base'?g.render():follow()
+ const now=demo?0:guided||phase==='base'||phase==='path'||s.assisted?1:2
  const speech=localVoice()
  const hints=soloQ?button('readHold','よむのが むずかしい')+button('inputHold','入力で こまった')+(s.assisted?button('demo','みほん'):button('hint','ヒント')):
   (guided||demo||phase==='base')?(s.step||s.chosen.length?button('undo','ひとつ もどす'):'')+
-  (demo?button('skip','さきに といてみる'):guided?button('demo','みほん')+button('base',g.base):s.step?'':button('return','もとに もどる')):
+  (demo?(typeof launchPath==='function'?'':button('skip','さきに といてみる')):guided?button('demo','みほん')+button('base',g.base):s.step?'':button('return','もとに もどる')):
   (phase==='result'&&s.outcome==='correct'&&localPreview?`<a href="../?topic=${s.id==='division'&&g.pool[s.row][2]==='group'?'b-group':g.topic}">つづけて 練習する</a>`:'')
  return `<div class="trail" aria-label="レッスンの流れ">${['みほん','うごかす','ひとりで'].map((l,i)=>`<span ${i===now?'aria-current="step"':''}>${i+1}　${l}</span>`).join('')}</div>
  <section class="paper"><div class="eyebrow"><span>${phase==='base'?g.base:soloQ?(s.assisted?'ヒントと いっしょに':s.delayed?'後日の たしかめ':'べつの もんだい'):g.title}</span>${speech?button('listen','きく','listen'):''}</div>
  <h1 tabindex="-1">${v.title}</h1><p id="task">${v.task}</p>
  <div class="board">${v.board}</div><p id="note" role="status">${escapeText(s.note)}</p>
- <div class="actions">${v.buttons}</div></section><div class="tools">${hints}</div>`
+ ${guided&&v.buttons.includes('data-act="practice"')?'<p>'+reasons[s.id]+'</p>':''}<div class="actions">${v.buttons}</div></section><div class="tools">${hints}</div>`
 }
 function localVoice(){
  try{return window.speechSynthesis?.getVoices().find(v=>v.localService&&/^ja\b/i.test(v.lang))}catch{return null}
@@ -667,12 +774,14 @@ function action(name){
  if(name==='home'||name==='resume'){home=name==='home';if(!home)record('再開');paint();return}
  const [cmd,arg]=name.split('-'), n=Number(arg)
  if(cmd==='later'&&again(arg)){s=fresh(arg);home=false;solo(true);paint();return}
+ if(cmd==='continue'&&typeof launchPath==='function'){s=fresh(arg);home=false;launchPath();return}
  if(cmd==='open'){
   s=fresh(arg);home=false
   record('見本を開いた')
   paint();return
  }
  if(!s||home)return
+ if(typeof pathAction==='function'&&pathAction(cmd))return
  let focus='',move=false,tokenOrder=null
  s.note=''
  if(cmd==='demo'||cmd==='guide'||cmd==='base'){
@@ -753,6 +862,7 @@ window.speechSynthesis?.addEventListener?.('voiceschanged',()=>{
  if(head&&!head.querySelector('button')&&localVoice())head.insertAdjacentHTML('beforeend',button('listen','きく','listen'))
 })
 window.addEventListener('pagehide',stop)
+if(typeof acceptPath==='function')acceptPath()
 paint()
 
 </script>

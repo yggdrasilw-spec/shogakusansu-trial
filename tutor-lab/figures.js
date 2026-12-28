@@ -77,7 +77,7 @@ function fractionView(){
  if(!merged)return wrap(title,`${m}分の1 が、上に ${a*m/b}こ、下に ${c*m/d}こ。`,bars,next('色の部分を つなぐ','join'))
  return wrap(title,`${m}分の1 が ${answer[0]}こ。小片の 大きさは 同じままです。`,bars,finish())
 }
-function finish(){return s.phase==='demo'?next('じぶんで うごかす','guide'):next('べつの もんだいへ','solo')}
+function finish(){return s.phase==='demo'?next('じぶんで うごかす','guide'):typeof launchPath==='function'?next('くりかえし れんしゅうへ','practice'):next('べつの もんだいへ','solo')}
 for(const g of goals)register(g,({carry:carryView,division:divisionView,fraction:fractionView})[g.id])
 
 

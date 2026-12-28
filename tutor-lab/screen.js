@@ -23,7 +23,7 @@ let s=store.current, home=true
 const goal=()=>registry.get(s.id)
 const escapeText=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const localPreview=['localhost','127.0.0.1'].includes(location.hostname)&&location.pathname.startsWith('/tutor-lab/')
-const labels={demo:'みほん',guide:'うごかす',solo:'ひとりで',base:'もとに もどる',help:'ひとやすみ',result:'たしかめ',exhausted:'ふりかえり'}
+const labels={path:'れんしゅう',demo:'みほん',guide:'うごかす',solo:'ひとりで',base:'もとに もどる',help:'ひとやすみ',result:'たしかめ',exhausted:'ふりかえり'}
 function save(){
  if(!saved)return
  try{localStorage.setItem(key,JSON.stringify({...store,current:s?{...s,input:['','']}:null}))}catch{saved=false}
@@ -45,7 +45,7 @@ function stage(phase){
  if(phase!=='solo')record(labels[phase])
 }
 function solo(delayed=false,prefer){
- const i=nextRow(s.id,store.seen[s.id],prefer,s.branch?s.outcome:'')
+ const i=nextRow(s.id,seenFor(s.id),prefer,s.branch?s.outcome:'')
  if(i===null){stage('exhausted');return}
  const contrast=s.branch
  stage('solo')
@@ -53,18 +53,20 @@ function solo(delayed=false,prefer){
  store.seen[s.id].push(i)
  record(delayed?'後日 · 出題':contrast?'対照 · 出題':'別問 · 出題')
 }
+function seenFor(id){return typeof availableSeen==='function'?availableSeen(id):store.seen[id]}
 function again(id){
+ if(typeof jobFor==='function'&&!store.passedPaths?.[id])return false
  const last=store.last[id]
  return saved&&Number.isFinite(last)&&Date.now()-last>=48*3600000&&
-  store.events.some(e=>e.id===id&&e.type==='自力で正答')&&nextRow(id,store.seen[id])!==null
+  store.events.some(e=>e.id===id&&e.type==='自力で正答')&&nextRow(id,seenFor(id))!==null
 }
 function contents(){
  const resume=s?`<section class="resume"><small>この前の つづき</small>${next(escapeText(goal().title)+' に もどる','resume')}</section>`:''
- return `<section class="intro"><small>個別レッスン　試作版</small><h1 tabindex="-1">いっしょに やってみよう</h1><p>みほんを みて、うごかして、ひとりで ためす。</p></section>${resume}<div class="menu">${goals.map(g=>{
+ return `<section class="intro"><small>個別レッスン　試作版</small><h1 tabindex="-1">いっしょに やってみよう</h1><p>みほんを みて、うごかして、${typeof launchPath==='function'?'くりかえし れんしゅう。さいごに ':''}ひとりで ためす。</p></section>${resume}<div class="menu">${goals.map(g=>{
   const art={carry:'<div class="tiny">'+range(10).map(i=>i<8?dot('a'+i):'<i></i>').join('')+'</div>',
    division:'<div class="tiny pairs">'+range(3).map(i=>'<b>'+dot(i)+dot(i+3)+'</b>').join('')+'</div>',
    fraction:band(1,2)+band(1,3,true)}[g.id]
-  return button('open-'+g.id,`<div class="icon" aria-hidden="true">${art}</div><div>${sets[g.id].title}<small>${sets[g.id].sub}</small></div><span>›</span>`,'lesson')+(again(g.id)?button('later-'+g.id,'後日の 確認　'+sets[g.id].title,'plain'):'')
+  return button('open-'+g.id,`<div class="icon" aria-hidden="true">${art}</div><div>${sets[g.id].title}<small>${sets[g.id].sub}</small></div><span>›</span>`,'lesson')+(typeof pathMenu==='function'&&!(s?.id===g.id&&s.phase==='path')?pathMenu(g.id):'')+(again(g.id)?button('later-'+g.id,'後日の 確認　'+sets[g.id].title,'plain'):'')
  }).join('')}</div>${localPreview?'<a href="../">算数ステップに もどる</a>':''}`
 }
 function input(i,label){return `<input id="num${i}" aria-label="${label}" inputmode="numeric" autocomplete="off" maxlength="6" value="${escapeText(s.input[i])}">`}
@@ -85,7 +87,7 @@ function question(){
  return wrap(title,task,`${s.assisted?aid(p):''}<form id="answer">${fields}</form>`,'<button class="primary" form="answer" type="submit">たしかめる</button>')
 }
 function follow(){
- const g=goal(), more=nextRow(s.id,store.seen[s.id])!==null
+ const g=goal(), more=nextRow(s.id,seenFor(s.id))!==null
  if(s.phase==='exhausted')return wrap('ここまで','この レッスンの あたらしい もんだいは おわりです。','',next('もくじへ','home'))
  if(s.phase==='result'&&s.outcome==='correct'){
   const text={carry:'この たしざんの こたえを だせたね。',division:'何を 数えるかと 数が あっているよ。',fraction:'この式の 和を 分数で 表せました。'}
@@ -99,18 +101,18 @@ function follow(){
 }
 function lesson(){
  const g=goal(), phase=s.phase, soloQ=phase==='solo', demo=phase==='demo', guided=phase==='guide'
- const v=soloQ?question():demo||guided||phase==='base'?g.render():follow()
- const now=demo?0:guided||phase==='base'||s.assisted?1:2
+ const v=phase==='path'&&typeof pathView==='function'?pathView():soloQ?question():demo||guided||phase==='base'?g.render():follow()
+ const now=demo?0:guided||phase==='base'||phase==='path'||s.assisted?1:2
  const speech=localVoice()
  const hints=soloQ?button('readHold','よむのが むずかしい')+button('inputHold','入力で こまった')+(s.assisted?button('demo','みほん'):button('hint','ヒント')):
   (guided||demo||phase==='base')?(s.step||s.chosen.length?button('undo','ひとつ もどす'):'')+
-  (demo?button('skip','さきに といてみる'):guided?button('demo','みほん')+button('base',g.base):s.step?'':button('return','もとに もどる')):
+  (demo?(typeof launchPath==='function'?'':button('skip','さきに といてみる')):guided?button('demo','みほん')+button('base',g.base):s.step?'':button('return','もとに もどる')):
   (phase==='result'&&s.outcome==='correct'&&localPreview?`<a href="../?topic=${s.id==='division'&&g.pool[s.row][2]==='group'?'b-group':g.topic}">つづけて 練習する</a>`:'')
  return `<div class="trail" aria-label="レッスンの流れ">${['みほん','うごかす','ひとりで'].map((l,i)=>`<span ${i===now?'aria-current="step"':''}>${i+1}　${l}</span>`).join('')}</div>
  <section class="paper"><div class="eyebrow"><span>${phase==='base'?g.base:soloQ?(s.assisted?'ヒントと いっしょに':s.delayed?'後日の たしかめ':'べつの もんだい'):g.title}</span>${speech?button('listen','きく','listen'):''}</div>
  <h1 tabindex="-1">${v.title}</h1><p id="task">${v.task}</p>
  <div class="board">${v.board}</div><p id="note" role="status">${escapeText(s.note)}</p>
- <div class="actions">${v.buttons}</div></section><div class="tools">${hints}</div>`
+ ${guided&&v.buttons.includes('data-act="practice"')?'<p>'+reasons[s.id]+'</p>':''}<div class="actions">${v.buttons}</div></section><div class="tools">${hints}</div>`
 }
 function localVoice(){
  try{return window.speechSynthesis?.getVoices().find(v=>v.localService&&/^ja\b/i.test(v.lang))}catch{return null}
@@ -175,12 +177,14 @@ function action(name){
  if(name==='home'||name==='resume'){home=name==='home';if(!home)record('再開');paint();return}
  const [cmd,arg]=name.split('-'), n=Number(arg)
  if(cmd==='later'&&again(arg)){s=fresh(arg);home=false;solo(true);paint();return}
+ if(cmd==='continue'&&typeof launchPath==='function'){s=fresh(arg);home=false;launchPath();return}
  if(cmd==='open'){
   s=fresh(arg);home=false
   record('見本を開いた')
   paint();return
  }
  if(!s||home)return
+ if(typeof pathAction==='function'&&pathAction(cmd))return
  let focus='',move=false,tokenOrder=null
  s.note=''
  if(cmd==='demo'||cmd==='guide'||cmd==='base'){
@@ -261,4 +265,5 @@ window.speechSynthesis?.addEventListener?.('voiceschanged',()=>{
  if(head&&!head.querySelector('button')&&localVoice())head.insertAdjacentHTML('beforeend',button('listen','きく','listen'))
 })
 window.addEventListener('pagehide',stop)
+if(typeof acceptPath==='function')acceptPath()
 paint()

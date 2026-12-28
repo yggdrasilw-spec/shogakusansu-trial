@@ -40,7 +40,7 @@ function evaluate(id,row,raw,role){
  }
  return 'other'
 }
-const phases=['demo','guide','solo','result','help','base','exhausted']
+const phases=['demo','guide','solo','result','help','base','exhausted','path']
 const fresh=(id)=>({id,phase:'demo',step:0,chosen:[],assisted:false,row:null,branch:false,contrast:false,role:'',input:['',''],note:''})
 function nextRow(id,seen,prefer,pattern=''){
  const pool=sets[id].pool

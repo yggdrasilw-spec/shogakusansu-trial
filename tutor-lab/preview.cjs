@@ -3,9 +3,11 @@ const docs=path.resolve(__dirname,'../docs')
 function server(){
  return http.createServer((req,res)=>{
   let p=new URL(req.url,'http://127.0.0.1').pathname
-  if(!/^\/[\w./-]*$/.test(p)||p.includes('..'))return res.writeHead(400).end()
+  if(!/^\/[\w./-]*$/.test(p)||p.includes('..')||p.includes('/.'))return res.writeHead(400).end()
   if(p.endsWith('/'))p+='index.html'
-  const file=path.join(docs,p)
+  const root='/sansu-hitotsuzutsu/'
+  if(p.startsWith(root)&&!/^([\w-]+\.)+(css|html|js|mjs|json|svg)$/.test(p.slice(root.length)))return res.writeHead(404).end()
+  const file=p.startsWith(root)?path.join(__dirname,'../../sansu-tutor-practice',p.slice(root.length)):path.join(docs,p.replace(/^\/shogakusansu-trial\//,'/'))
   fs.readFile(file,(err,data)=>{
    if(err)return res.writeHead(404).end()
    res.setHeader('Content-Type',({html:'text/html',js:'text/javascript',mjs:'text/javascript',json:'application/json',css:'text/css',svg:'image/svg+xml'})[p.split('.').pop()]||'application/octet-stream')
