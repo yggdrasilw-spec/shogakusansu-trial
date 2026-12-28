@@ -30,6 +30,7 @@ const only=process.argv[2]
   await p.waitForLoadState('networkidle')
   if(await visible('#pause'))await p.locator('#pause').tap()
   await p.locator('a[href="./tutor-lab/"]').tap()
+  await p.locator('details.former summary').tap()
   await tap('open-'+id)
   assert.equal(await visible('[data-act=skip]'),false)
   if(id==='carry')await tap('step','step','guide','pick-0','pick-1','pick-2','fill','step')

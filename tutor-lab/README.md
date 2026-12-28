@@ -2,6 +2,10 @@
 
 ## 公開β版
 
+[見てわかる算数の設計とレビュー](LECTURE-DESIGN.md) ・ [概念別の対応表](LECTURE-COVERAGE.tsv)
+
+公開版の入口は8つの動く説明です。練習は任意です。以下は従来の練習と単体版の記録です。
+
 [練習の進め方と検証範囲](PRACTICE-PATH.md) に、見本から「さんすうひとつずつ」の12段階を経て別問へ戻る公開版の仕様をまとめた。単体HTMLにはこの連携は含まれない。
 
 [算数ステップから開く](https://yggdrasilw-spec.github.io/shogakusansu-trial/) ・ [個別レッスンを直接開く](https://yggdrasilw-spec.github.io/shogakusansu-trial/tutor-lab/)

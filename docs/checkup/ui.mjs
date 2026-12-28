@@ -427,6 +427,22 @@ function summary(){
   if(suggestion&&family(suggestion.code)){
     body.append(el('p','ちがう場面でも確かめたい内容：'+title(family(suggestion.code))),
       button('この内容を練習する',()=>dispatch('practice',{code:suggestion.code}),true));
+    // Offer an explanation only after the existing cross-context suggestion.
+    // No individual answer, learner identifier or inference in the URL.
+    const target=family(suggestion.code).target;
+    const film=new Map([['m-correspondence','match'],['n1-count','count'],['n1-compare','compare'],
+      ['n1-tens-unit','bundle'],['o1-compose10','ten'],['o3-div-meaning','division'],['f5-frac-addsub-diffden','fraction']]).get(target);
+    if(film&&suggestion.contexts>=2){
+      const direct=id=>progress.concepts.some(c=>c.target===id&&directEvidenceStates.includes(c.state));
+      const other=film==='compare'&&direct('m-correspondence')||film==='fraction'&&direct('f5-common-denom');
+      const link=el('a','まず、動く説明を見る','button');
+      link.href='../tutor-lab/'+(saved?'?from=checkup':'')+'#watch/'+film+(other?'/other':'');
+      if(!saved){
+        link.target='_blank';link.rel='noopener';
+        link.textContent+='（別のタブ）';
+      }
+      body.append(link);
+    }
   }
   const unopened=el('details',undefined,'unstarted');
   const unopenedRows=el('div',undefined,'observations');

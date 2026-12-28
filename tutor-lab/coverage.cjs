@@ -1,0 +1,47 @@
+// Local authoring audit. Pass the inventory, DB and practice folders in that order.
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
+const resolve=p=>path.resolve(__dirname,p)
+const [inventory,db,practice]=process.argv.slice(2).concat([])
+const source=inventory||resolve('../../sansu-tutor-design')
+const table=f=>{
+ const [head,...rows]=fs.readFileSync(f,'utf8').replace(/^\ufeff/,'').trimEnd().split(/\r?\n/).map(r=>r.split('\t'))
+ return rows.map(row=>Object.fromEntries(head.map((h,i)=>[h,row[i]||''])))
+}
+const read=n=>table(path.join(source,fs.readdirSync(source).find(f=>f.startsWith(n+'-')&&f.endsWith('.tsv'))))
+const original=read('01'),units=read('02'),cards=read('03')
+const shows=require('./lecture-data.js')
+const graph=require(path.resolve(db||resolve('../../sansu-title-sync-db'),'concept-map/index.json'))
+const {exerciseSteps}=require(path.resolve(practice||resolve('../../sansu-tutor-practice'),'db-links.js'))
+const worked=table(resolve('../WORKED-EXAMPLE-ASSETS.tsv'))
+const ids=graph.nodes.filter(n=>n.active&&n.kind==='concept').map(n=>n.id)
+assert.deepEqual(ids.sort(),original.map(r=>r.概念ID).sort())
+assert.deepEqual([ids.length,exerciseSteps.length,worked.length,cards.length,units.length],[260,921,281,114,112])
+const plans={
+ match:'同じりんごの１対１から大小へ。印の重複や抜けに注目',
+ count:'数詞だけを唱えるとき。指した実を囲い最後に全体を示す',
+ compare:'列の長さで迷う→果物を結ぶ。一対一に直接正答あり→同じ大きさの積み木で高さを対比',
+ bundle:'14の1を1本と読むとき。ひもで束ねて十の位へ',
+ ten:'あといくつで迷うとき。空きに重ねる',
+ carry:'分け方で迷う→十枠。補数は分かるが出発点も数える→数直線で移動を数える（手動）',
+ division:'割る数の意味で迷うとき。配る先と１組の個数を入れ替えて対照',
+ fraction:'分母も足す→帯。通分に直接正答あり→同じ大きさの紙をますに分けて面積を保つ'
+}
+const hist={}
+const rows=original.map(r=>{
+ const id=r.概念ID,group=worked.filter(w=>w.concept_id===id),topics=group.map(w=>w.topic_id)
+ const routes=exerciseSteps.filter(([k,t,...ts])=>ts.some(t=>topics.includes(t))).map(a=>a[0])
+ const card=shows.find(s=>s.concept===id)
+ const edges=type=>graph.edges.filter(e=>e.type===type&&e.target===id).map(e=>e.source).join(' ')
+ const status=card?'講義あり':(!routes.length?'直接接続不足':'未着手')
+ hist[status]=(hist[status]||0)+1
+ if(card){
+  assert(topics.includes(card.topic),id+' '+topics)
+  if(card.id==='fraction')assert(exerciseSteps.some(([r,t,...ts])=>r===card.route&&ts.includes('c-equivalent')))
+  else assert(routes.includes(card.route),id+' '+routes)
+ }
+ const assets=(r.ポートフォリオ既存対応.match(/app-\d+/g)||[]).filter(k=>cards.some(c=>c.カードID===k))
+ return [id,group.map(w=>w.label).join(' / ')||r.診断系列,status,edges('hard'),edges('support'),topics.join(' '),routes.join(' '),r.明記された診断練習入口,assets.join(' '),card?.id,card?.source,card?.route,card?.purpose,plans[card?.id],card?'学習効果未検証':!topics.length?'固有の確認先を要照合':!routes.length?'固有の練習先を要照合':!assets.length?'専用の説明部品を要探索':'動作・誤概念との対応を要精査']
+})
+console.log(hist)
+assert.equal(hist['講義あり'],shows.length)
+fs.writeFileSync(resolve('LECTURE-COVERAGE.tsv'),[['概念ID','内容または診断系列','講義状況','hard前提','support候補','直接所有topic','対応練習候補','診断練習入口候補','既存カード候補','講義ID','参照資産','練習先頭','何をどう見せるか','つまずき仮説と説明型','次の確認'],...rows].map(row=>row.join('\t').trimEnd()).join('\n')+'\n')

@@ -1,0 +1,235 @@
+const lecture=(()=>{
+// [[BOARDS]]
+ const clips=/*VOICE_FILES*/{}
+ const audio=new Audio()
+ const byId=id=>shows.find(c=>c.id===id)
+ const film=document.getElementById('movie'),back=document.getElementById('close-film')
+ const key='sansu.lecture.v1'
+ let positions={}
+ try{
+  const p=JSON.parse(localStorage.getItem(key))
+  if(p&&typeof p==='object'&&!Array.isArray(p))positions=p
+ }catch{}
+ const icon=id=>{
+  const pieces=(n,start,y,c)=>many(n,i=>at('i'+i,start+i*25,y,ball(9,c)))
+  const icons={
+   match:many(3,i=>at('a',23+i*36,27,fruit(i,'apple',.76))+at('b',23+i*36,60,ball(7))),
+   count:many(3,i=>at('a',24+35*i,27,fruit(i,'apple',.74)))+word(60,72,'3こ',26),
+   compare:pieces(4,20,22,sea)+pieces(3,20,55,sun),
+   bundle:many(10,i=>box(6+i*6,10,5,54,'#6fc9b4',sea,2))+box(4,30,64,12,navy,navy,3)+box(84,10,8,54,sun,ink,2),
+   ten:many(10,i=>box(4+i%5*22,16+24*Math.floor(i/5),19,20,i<7?sea:'white',sea,4)),
+   carry:word(59,51,'8＋4',36),
+   division:box(2,13,48,50,'#edf8f5',sea)+box(66,13,48,50,'#edf8f5',sea)+pieces(2,13,37,sea)+pieces(2,77,37,sea),
+   fraction:many(3,i=>box(5+i*36,11,36,23,i?'white':'#68c9b4',ink,0))+many(6,i=>box(5+i*18,43,18,23,i?'white':sun,ink,0))
+  }
+  return `<svg viewBox="0 0 118 76" aria-hidden="true">${icons[id]}</svg>`
+ }
+ function catalogue(old){
+  const card=g=>`<a href="#watch/${g.id}">${icon(g.id)}<span>${g.title}<small>${g.sub}</small></span></a>`
+  const legacy=old.slice(old.indexOf('<div class="menu">'),old.lastIndexOf('<a href="../">'))
+  const resume=old.includes('<section class="resume">')?old.slice(old.indexOf('<section class="resume">'),old.indexOf('<div class="menu">')):''
+  const last=byId(positions.last)
+  const partial=last&&positions[last.id]&&!positions[last.id].done
+  return `<section class="catalogue"><small>個別レッスン β版</small><h1 tabindex="-1">うごきを 見て わかる 算数</h1>
+    <p>先生の おはなしを ひとつずつ。<br>いつでも とめて、見なおせるよ。</p>
+    ${partial?`<div class="actions"><a href="#watch/${last.id}" class="primary">つづき　${last.title}</a></div>`:''}
+    ${resume}
+    <h2>かずの はじめ</h2><div class="showgrid">${shows.slice(0,5).map(card).join('')}</div>
+    <h2>けいさんの しくみ</h2><div class="showgrid">${shows.slice(5).map(card).join('')}</div>
+    <details class="former"><summary>手を うごかす 練習から はじめる</summary>${legacy}</details>
+    <a href="../">算数ステップに もどる</a></section>`
+ }
+ let show,index=0,part=0,other=false,frames=[],timer=0,playing=false,voice=true,generation=0,saying=false
+ let animations=[],returnLesson
+ const node=id=>document.getElementById(id)
+ const data=(action,title)=>`<button type="button" data-movie="${action}">${title}</button>`
+ function halt(){
+  generation++
+  clearTimeout(timer)
+  audio.onended=audio.onerror=null
+  audio.pause()
+  if(saying)try{speechSynthesis.cancel()}catch{}
+  saying=false
+  playing=false
+  animations.forEach(a=>a.cancel());animations=[]
+ }
+ function saveFrame(){
+  positions[show.id]={index,part,other,done:part===frames.length-1}
+  positions.last=show.id
+  try{localStorage.setItem(key,JSON.stringify(positions))}catch{}
+ }
+ const last=()=>part===frames.length-1
+ function readVoice(){
+  const control=film.querySelector('[data-movie=voice]')
+  if(!control)return
+  control.textContent=voice?'声 あり':'声 なし'
+  control.setAttribute('aria-pressed',String(voice))
+ }
+ function controls(){
+  node('filmPlay').textContent=playing?'とめる':last()?'はじめから':'▶ さいせい'
+  node('filmPlay').setAttribute('aria-pressed',String(playing))
+  node('filmNext').disabled=last()
+  node('filmPrev').disabled=!part
+  node('filmProgress').textContent=(part+1)+' / '+frames.length
+  node('filmSteps').innerHTML=many(frames.length,i=>'<i class="'+(i<=part?'seen':'')+'"></i>')
+  node('follow').hidden=!last()
+  readVoice()
+ }
+ function coords(){
+  return new Map([...film.querySelectorAll('[data-piece]')].map(el=>{
+   const tr=el.transform.baseVal.getItem(0).matrix
+   return [el.dataset.piece,[tr.e,tr.f]]
+  }))
+ }
+ function draw(from){
+  const f=frames[part]
+  node('filmBoard').innerHTML=f.art
+  node('filmBoard').setAttribute('aria-label',f.caption)
+  node('filmCaption').textContent=f.caption
+  node('voiceStatus').textContent=''
+  if(from&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   const next=coords()
+   for(const g of film.querySelectorAll('[data-piece]')){
+    const start=from.get(g.dataset.piece),end=next.get(g.dataset.piece)
+    if(!start||start.every((v,i)=>v===end[i]))continue
+    const translate=([x,y])=>'translate('+x+'px,'+y+'px)'
+    animations.push(g.animate([{transform:translate(start)},{transform:translate(end)}],{duration:770,easing:'ease-in-out'}))
+   }
+  }
+  controls()
+  saveFrame()
+ }
+ function speak(auto){
+  const stamp=generation
+  const current=frames[part]
+  const dwell=Math.max(2350,current.spoken.length*170)
+  let finished=false
+  function after(delay){
+   if(finished||stamp!==generation)return
+   finished=true;clearTimeout(timer)
+   timer=setTimeout(()=>{
+    if(stamp!==generation)return
+    if(auto&&!last())jump(part+1,true)
+    else{playing=false;controls()}
+   },delay)
+  }
+  if(!voice){after(dwell);return}
+  function fallback(){
+   if(stamp!==generation||finished)return
+   audio.onended=audio.onerror=null
+   audio.pause()
+   const v=localVoice()
+   if(v){
+   try{
+    const u=new SpeechSynthesisUtterance(current.spoken)
+    u.lang='ja-JP';u.voice=v;u.rate=.88
+    u.onend=()=>{if(stamp===generation){saying=false;after(1150)}}
+    u.onerror=()=>after(dwell)
+    timer=setTimeout(()=>after(0),Math.max(11000,dwell*2))
+    saying=true;speechSynthesis.speak(u);return
+   }catch{}
+  }
+   node('voiceStatus').textContent='声を 再生できないので、文字で すすむよ。'
+   after(dwell)
+  }
+  let failed=false
+  const fail=()=>{if(!failed){failed=true;fallback()}}
+  audio.src='./voice/'+clips[current.spoken]+'.mp3'
+  audio.onended=()=>after(875)
+  audio.onerror=fail
+  timer=setTimeout(fail,16000)
+  audio.play().catch(fail)
+ }
+ function jump(n,auto,replay=false){
+  halt()
+  if(replay&&n>0)node('filmBoard').innerHTML=frames[n-1].art
+  const from=coords()
+  part=n;playing=auto
+  draw(from);speak(auto)
+ }
+ function setup(){
+  halt()
+  frames=sequence(show,index,other)
+  if(!Number.isInteger(part)||part<0||part>=frames.length)part=0
+  const variant=variants[show.id]
+  const prior=byId(variant?.base)
+  const bridge=returnLesson
+    ?`<a href="#watch/${returnLesson.id}/resume">${returnLesson.title}に もどる</a>`
+    :prior&&prior!==show?`<a href="#watch/${prior.id}/for-${show.id}">「${prior.title}」から みる</a>`:''
+  const practice=Object.hasOwn(itineraries,show.id)
+    ?data('practice','手を うごかす 練習')
+    :`<a href="/sansu-hitotsuzutsu/?lecture=${show.id}#${show.route}">手を うごかす 練習</a>`
+  const linked=new URLSearchParams(location.search).get('from')==='checkup'
+  film.innerHTML=`<div class="filmline"><small>見て わかる 算数　れい ${index+1}</small><small id="filmProgress"></small></div>
+   <h1 tabindex="-1">${show.title}${other?'　'+variant.name:''}</h1>
+   <div class="sheet"><div class="stepmarks" id="filmSteps" aria-hidden="true"></div>
+   <svg id="filmBoard" viewBox="0 0 400 228" role="img"></svg>
+   <p id="filmCaption" aria-live="polite"></p></div>
+   <div class="transport"><button type="button" id="filmPrev" data-movie="prev">もどす</button>
+   <button type="button" id="filmPlay" data-movie="play" class="primary"></button>
+   <button type="button" id="filmNext" data-movie="next">つぎへ</button></div>
+   <div class="secondary">${data('again','ここを もう一度')}${data('voice','声')}</div>
+   <small id="voiceStatus" role="status"></small><div id="filmMore">${data('change','べつの れい')}${variant?data('variant',other?({compare:'くだもので みる',carry:'たまで みる',fraction:'帯で みる'})[show.id]:variant.name):''}</div>
+   ${bridge}
+   <div id="follow" hidden><div class="guide">ここまで。つぎは えらべるよ。</div>
+   ${practice}<a href="../?topic=${show.topic}">じぶんで たしかめる</a>
+   ${data('home','ほかの おはなし')}</div>
+   ${linked?'<a href="../checkup/">総チェックの 結果に もどる</a>':''}`
+  draw()
+  film.querySelector('h1').focus({preventScroll:true})
+  scrollTo(0,0)
+ }
+ function leave(){
+  halt()
+  show=null
+  film.hidden=true;root.hidden=false;back.hidden=true
+  document.body.classList.remove('showing')
+  history.replaceState(null,'',location.pathname)
+  home=true;paint();scrollTo(0,0)
+ }
+ function enter(){
+  const [,key,mode,parent]=location.hash.match(/^#watch\/([a-z]+)(?:\/(other|resume|for-([a-z]+)))?$/)||[]
+  const lesson=byId(key)
+  if(!lesson){if(show)leave();return}
+  halt()
+  stop()
+  show=lesson
+  returnLesson=parent&&variants[parent]?.base===key&&parent!==key?byId(parent):null
+  const saved=positions[key]
+  index=Number.isInteger(saved?.index)&&show.examples[saved.index]!==undefined?saved.index:0
+  other=!!(variants[key]&&(mode==='other'||saved?.other))
+  part=returnLesson||mode==='other'||(saved?.done&&mode!=='resume'&&!location.search.includes('return=practice'))?0:saved?.part||0
+  if(mode&&!returnLesson)history.replaceState(null,'',location.pathname+location.search+'#watch/'+key)
+  document.body.classList.add('showing')
+  film.hidden=false;back.hidden=false;root.hidden=true
+  setup()
+ }
+ back.onclick=leave
+ film.onclick=e=>{
+  const cmd=e.target.closest('[data-movie]')?.dataset.movie
+  if(!cmd||!show)return
+  if(cmd==='home')return leave()
+  if(cmd==='play'){
+   if(playing){halt();controls()}
+   else jump(last()?0:part,true,!last())
+  }
+  if(cmd==='again')jump(part,false,true)
+  if(cmd==='prev'&&part)jump(part-1,false)
+  if(cmd==='next'&&!last())jump(part+1,false)
+  if(cmd==='voice'){halt();voice=!voice;controls();if(voice)speak(false)}
+  if(cmd==='change'){index=(index+1)%show.examples.length;part=0;setup()}
+  if(cmd==='variant'){other=!other;part=0;setup()}
+  if(cmd==='practice'){
+   halt()
+   s=fresh(show.id);home=false
+   launchPath()
+   if(!saved){film.hidden=true;root.hidden=false;back.hidden=true;document.body.classList.remove('showing');show=null}
+  }
+ }
+ const suspend=()=>{if(show){halt();controls()}}
+ addEventListener('pagehide',suspend)
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend()})
+ addEventListener('hashchange',enter)
+ window.speechSynthesis?.addEventListener?.('voiceschanged',readVoice)
+ return {enter,catalogue,sequence,shows}
+})()

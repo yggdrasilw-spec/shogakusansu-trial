@@ -1,0 +1,226 @@
+// Pictures carry stable identities. Playback moves the existing mathematical
+// objects between the explicit states, including when replaying a step.
+const ink='#12394b',sea='#08796b',sun='#ffb54e',navy='#205493'
+const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+const at=(k,x,y,art)=>`<g data-piece="${k}" transform="translate(${x} ${y})">${art}</g>`
+const line=(x,y,u,v,c=ink,w=3,style='')=>`<path d="M${x} ${y} L${u} ${v}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${style}/>`
+const box=(x,y,w,h,fill='none',c=ink,r=8,style='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${c}" stroke-width="2" rx="${r}" ${style}/>`
+const word=(x,y,t,size=23,c=ink)=>`<text text-anchor="middle" x="${x}" y="${y}" fill="${c}" font-size="${size}" font-weight="700">${t}</text>`
+const ball=(r=14,c=sea)=>`<circle r="${r}" stroke="${c===sea?'#054d49':'#995114'}" fill="${c}" stroke-width="2"/>`
+const point=(x,y)=>at('finger',x,y,'<path d="M-9 -13 L0 0 L9 -13 M0 -13 V-26" stroke="#aa460e" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>')
+const halo=(x,y,w,h)=>box(x,y,w,h,'#fff3cf','#bb6416',12)
+const frame=(caption,art,spoken=caption)=>({caption,art,spoken})
+function fruit(i,kind,scale=1){
+ const pear=kind==='pear'
+ return `<g transform="scale(${scale})"><path d="M-1 -11 Q-2 -21 5 -23" stroke="#664534" stroke-width="4" fill="none"/><path d="M0 -17 Q-10 -28 -17 -21 Q-10 -13 0 -17" fill="#317143"/><path d="${pear?'M0 -15 C-11 -16 -8 -7 -15 1 C-24 25 24 25 15 1 C9 -6 11 -16 0 -15':'M0 -13 C-25 -25 -25 10 -10 17 Q-5 20 0 17 Q5 20 10 17 C25 10 25 -25 0 -13'}" fill="${pear?'#f2b93e':'#de5144'}" stroke="${pear?'#a46413':'#a5342c'}" stroke-width="2"/><path d="M-10 1 Q-10 -5 -6 -6" stroke="#ffe8cb" stroke-width="4" fill="none" stroke-linecap="round"/></g>`
+}
+function firstPictures(id,n,variant){
+ const out=[],matching=id==='match'
+ const positions=getLocalDots(n,variant&&!matching?'diagonal':'horizontal',26)
+ const name=variant&&!matching?'くだもの':'りんご'
+ if(!n)return [frame('おさらに りんごが 1こ。',box(74,38,252,126,'#e7f5f1',sea,62)+at('apple',200,100,fruit(0))),
+  frame('1こを おさらから 出すよ。',box(74,38,252,126,'#e7f5f1',sea,62)+at('apple',365,187,fruit(0))),
+  frame('おさらに ひとつも ない。これを 0こ と いうよ。',box(74,38,252,126,'#e7f5f1',sea,62)+word(200,112,'0こ',40)+at('apple',365,187,fruit(0)),'おさらに ひとつも ない。これを れいこ と いうよ。')]
+ for(let step=0;step<=n+1;step++){
+  const done=step>n
+  let art=done?halo(50,42,300,128):''
+  positions.forEach(([dx,dy],i)=>{
+   const x=200+dx,y=84+(done?0:dy*.56)
+   const active=i===step-1,marked=i<step
+   if(matching){
+    art+=line(x,111,x,138,marked?sea:'#bbccca',3,'stroke-dasharray="4 5"')
+    art+=at('mark'+i,x,marked?149:201,ball(12))
+   }
+   art+=at('fruit'+i,x,y,fruit(i,!matching&&variant&&i===1?'pear':'apple',variant?[.77,1.15,.88,1.05][i]:1))
+   if(active)art+=point(x,y-29)
+   if(!matching&&marked)art+=at('num'+i,x,y+48,word(0,0,i+1,25,active?'#a54710':navy))
+  })
+  if(done)art+=word(200,211,matching?'ひとつに ひとつ':name+'　'+n+'こ',26)
+  const line1=matching?(variant?'小さくても 大きくても、しるしは ひとつずつ。':'下の まるを、りんごに ひとつずつ つけるよ。'):
+    (variant?'りんごも なしも くだもの。下の 左から かぞえるよ。':'左から ひとつずつ ゆびを さすよ。')
+  const line2=matching?(step===1?'左から。ここに ひとつ。':step===n?'さいごの りんごにも ひとつ。':'つぎにも ひとつ。'):
+   ['','いち。','に。','さん。','よん。'][step]
+  const end=matching?'どの りんごにも しるしが ひとつ。あまりも ないね。':'さいごに 言った「'+n+'」が、ぜんぶの かずだよ。'
+  out.push(frame(!step?line1:done?end:line2,art))
+ }
+ return out
+}
+function comparison([a,b],tower){
+ const {need,d}=pairCounts({a:['りんご',a],b:['なし',b]})
+ const out=[],name=d>0?'りんご':'なし'
+ for(let k=0;k<=need+2;k++){
+  const end=k===need+2,matched=Math.min(need,k-1)
+  const gap=68,x0=96
+  let art=tower?line(64,181,336,181):''
+  for(let i=0;i<matched;i++){
+   if(tower)art+=line(148,162-i*38,252,162-i*38,sea,3,'stroke-dasharray="6 6"')
+   else art+=line(x0+i*gap,84,x0+i*gap,130,sea,5)
+  }
+  ;[a,b].forEach((n,j)=>{
+   const last=end&&n>need
+   if(tower)art+=word(j?272:128,210,j?'なし':'りんご',19)
+   for(let i=0;i<n;i++){
+    const x=tower?(j?272:128):!k?200+(i-(n-1)/2)*(n===3&&(!j||a!==b)?135:64):x0+i*gap
+    const y=tower?162-38*i:j?154:62
+    if(last&&i===need)art+=tower?halo(x-23,y-21,46,42):halo(x-28,y-29,56,53)
+    art+=at('pair'+j+'-'+i,x,y,tower&&k?box(-18,-18,36,36,j?'#ffcc62':'#f4846e',ink,5):fruit(i,j?'pear':'apple',tower?.78:1))
+   }
+  })
+  if(!tower&&matched>0&&!end)art+=point(x0+(matched-1)*gap,29)
+  if(end)art+=word(200,tower?19:212,d?name+'が 1こ おおい':'おなじ かず',23)
+  const text=!k?(tower?'下を そろえて つむよ。':'ならびの ながさは、すきまで かわるよ。'):
+   k===1?(tower?'1こを 同じ 大きさの つみき 1こに かえたよ。':'左の はしと、すきまを そろえたよ。'):
+   end?(d?name+'が 1こ あまった。だから '+name+'の ほうが おおいね。':'どちらも あまらない。おなじ かずだね。'):
+   tower?matched+'だんめまで いっしょ。':matched+'くみ。ひとつずつ むすぶよ。'
+  out.push(frame(text,art))
+ }
+ return out
+}
+function bundle(n){
+ const {ones,tens}=readTens(n)
+ const out=[]
+ for(let k=0;k<=4;k++){
+  const tied=k>=2,placed=k>=3
+  let art=k===1?halo(38,48,196,117):''
+  if(placed)art+=box(22,6,356,158,'#fff',ink)+line(200,6,200,164)+word(111,32,'十の くらい',19)+word(290,32,'一の くらい',19)
+  for(let i=0;i<n;i++){
+   const loose=i>=10
+   const x=loose?(placed?221:252)+19*(i-10):tied?(placed?57:83)+12*i:51+i*19
+   art+=at('stick'+i,x,placed?95:104,box(-5,-45,10,90,loose&&k?'#ffca6e':'#66c6b5',loose&&k?'#984505':'#166354',4))
+  }
+  if(tied)art+=at('cord',placed?111:137,placed?97:107,box(-63,-9,126,18,'#2864ae',navy,4))
+  if(k===1)art+=word(142,37,'10ぽん')
+  if(k===2)art+=word(136,195,'1たば')+word(300,195,'ばら '+ones+'ほん',19)
+  if(k===3)art+=word(110,199,tens,31)+word(290,199,ones,31)
+  if(k===4)art+=word(200,202,'10 ＋ '+ones+' ＝ '+n,29)
+  out.push(frame(['ぼうを まとめて みよう。','左の 10ぽんに ちゅうもく。','10ぽんを ひもで まとめると、1たば。','十の くらいの 1 は、10ぽんの たばが ひとつ。','1たばは 10ぽん。ばらと あわせて '+n+'ほん。'][k],art))
+ }
+ return out
+}
+
+function tenPicture(a,b){
+ const carry=b!=null, gap=splitTen(a)[1], rest=carry?b-gap:0
+ const {frames}=build({topic:carry?'as-add-transfer':'a-complement',parameters:{a,b}},'lesson')
+ const out=[]
+ for(let k=0;k<5;k++){
+  let art=''
+  if(k===3)art+=halo(8,18,248,155)
+  art+=many(10,i=>box(18+46*(i%5),30+54*Math.floor(i/5),44,44,i>=a&&k===1?'#ffecbf':'#f3faf9',i>=a&&k===1?'#a84e09':'#759991',6))
+  art+=many(a,i=>at('base'+i,40+46*(i%5),52+54*Math.floor(i/5),ball(16)))
+  if(k===1)art+=many(gap,i=>word(40+46*((i+a)%5),115,i+1,21,'#964212'))
+  const arriving=frames[1].objects.filter(o=>o.id.startsWith('1-'))
+  if(carry||k>=1)art+=many(carry?b:gap,i=>{
+   const moved=k>=2&&i<gap
+   const t=moved?arriving[i]:null
+   const x=t?40+(t.x-46)*46/43:294+(i%2)*45
+   const y=t?52+(t.y-90)*54/43:37+44*Math.floor(i/2)
+   return at('gold'+i,x,y,ball(16,sun))
+  })
+  if(k>=2)art+=word(132,159,'10',23,sea)
+  if(k===3&&carry)art+=word(319,177,'のこり '+rest,18)
+  art+=word(200,210,k===4?(carry?a+' ＋ '+b+' ＝ 10 ＋ '+rest+' ＝ '+(a+b):a+' ＋ '+gap+' ＝ 10'):
+    k===3&&carry?b+' を '+gap+' と '+rest+' に わけたよ':k===2||k===3?a+' ＋ '+gap+' ＝ 10':
+    k===1?'あきは '+gap+'こ':carry?a+' ＋ '+b:'いま '+a+'こ',24)
+  out.push(frame([
+   carry?'左に '+a+'こ、右に '+b+'こ。左の わくを 見てね。':'上も 下も 5こずつ。いっぱいで 10こだよ。',
+   'あいている ところを かぞえると、あと '+gap+'こ。',
+   carry?'右から '+gap+'こだけ うつすと、左は 10こ。':'あきに 1こずつ 入れると、ぴったり 10こ。',
+   carry?'うつしたのは '+gap+'こ。右には '+rest+'こ のこったね。':'あいていた ところと、足した かずは おなじだね。',
+   carry?'うつしても ぜんぶの かずは かわらない。10と '+rest+'で '+(a+b)+'。':a+'と '+gap+'を あわせて 10だよ。'
+  ][k],art))
+ }
+ return out
+}
+function jumps([a,b]){
+ const {gap,rest,total}=parts([a,b]),x=n=>30+340*(n-a)/(b+1)
+ return Array.from({length:4},(_,k)=>{
+  let art=line(18,126,382,126)
+  for(let n=a;n<=total+1;n++)art+=line(x(n),116,x(n),136)+word(x(n),164,n,20,n===10?navy:ink)
+  const arc=(from,to,t,c)=>`<path d="M${x(from)} 103 Q${(x(from)+x(to))/2} 7 ${x(to)} 103" stroke="${c}" fill="none" stroke-width="4"/>`+word((x(from)+x(to))/2,42,'＋'+t,23,c)
+  if(k>=1)art+=arc(a,10,gap,navy)
+  if(k>=2)art+=arc(10,total,rest,'#a34b0b')
+  art+=at('jump',x(k===0?a:k===1?10:total),105,ball(10))
+  art+=word(200,208,k===3?a+' ＋ '+b+' ＝ '+total:k===0?a+' ＋ '+b:b+' ＝ '+gap+' ＋ '+rest,25)
+  return frame([a+'から '+b+'つ すすむよ。出発の しるしは かぞえないよ。',gap+'つ すすんで、ちょうど 10。','あと '+rest+'つ すすむと '+total+'。','二つの うごきを あわせると、'+b+'つ すすんだね。'][k],art)
+ })
+}
+function divide([d,q]){
+ const out=[]
+ for(const share of [true,false]){
+  const f=build({topic:share?'b-share':'b-group',parameters:{d,q}},'lesson').frames
+  const columns=share?d:q, width=372/columns
+  f.forEach((state,k)=>{
+   const end=!!state.answer
+   let art=word(200,25,share?d+'人に おなじ かずずつ':d+'こずつ ひとくみ',22)
+   state.groups.forEach((g,i)=>{
+    const left=14+i*width
+    if(end&&(!share||!i))art+=halo(left+2,87,width-4,87)
+    art+=box(left+4,91,width-8,80,'none',sea,12)+word(left+width/2,115,share?(i+1)+'人め':(i+1)+'くみ',18)
+   })
+   state.objects.forEach((o,i)=>{
+    const moved=o.group!==undefined
+    const per=share?q:d
+    const j=share?Math.floor(i/d):i%d
+    const x=moved?14+(o.group+.5)*width+(j-(per-1)/2)*24:200+(i-(d*q-1)/2)*27
+    art+=at('seed'+i,x,moved?144:54,ball(10))
+   })
+   if(end&&share)art+=point(14+width/2,83)
+   art+=word(200,211,d*q+' ÷ '+d+(end?' ＝ '+q+(share?'　1人に '+q+'こ':'　'+q+'くみ'):''),22)
+   const caption=!k?(share?d*q+'こを '+d+'人に わけるよ。人の わくを さきに おくよ。':'同じ '+d*q+'こ。今度は '+d+'こで ひとくみに するよ。'):
+    end?(share?'見るのは 1人の わくの 中。1人分は '+q+'こ。':'数えるのは わくの かず。答えの '+q+'は、くみの かずだね。'):
+    share?'みんなに 1こずつ。いま 1人に '+k+'こ。':d+'こを まとめたよ。いま '+k+'くみ。'
+   out.push(frame(caption,art))
+  })
+ }
+ return out
+}
+function fractions(row,grid){
+ const {a,b,c,d,m}=model('fraction',row),up=a*m/b,low=c*m/d
+ const out=[],piece=336/m
+ const strip=(y,den,n,fill)=>box(32,y,336,46,'white',ink,0)+box(32,y,336*n/den,46,fill,ink,0)+many(den-1,i=>line(32+336*(i+1)/den,y,32+336*(i+1)/den,y+46,ink,2))
+ for(let k=0;k<=4;k++){
+  let art=''
+  if(grid){
+   const cols=m/b,w=168/cols,h=116/b
+   for(const x of [18,214]){
+    art+=box(x,44,168,116,'#fff',ink,0)
+    if(x===18)art+=box(x,44,168,h,'#85d6c2',ink,0)
+    if(k||x===18||m===d)art+=many(b-1,i=>line(x,44+(i+1)*h,x+168,44+(i+1)*h))
+    if(k||x===214)art+=many(cols-1,i=>line(x+(i+1)*w,44,x+(i+1)*w,160))
+   }
+   for(let i=0;i<low;i++)art+=at('tile'+i,k>=3?18+i*w:214,k>=3?44+h:44+i*h,box(0,0,w,h,'#ffcb76',ink,0))
+   art+=k>=3?word(200,31,'緑 '+up+'ます ＋ オレンジ '+low+'ます',20):word(102,31,k?'緑 '+up+'ます':b+'分の1',20)+word(298,31,k?'オレンジ '+low+'ます':d+'分の1',20)
+   if(k>=2)art+=word(200,204,k===2?'1まい ＝ '+m+'ます':k===3?up+' ＋ '+low+' ＝ '+(up+low):m+'分の'+(up+low),25)
+   out.push(frame(['同じ大きさの 紙が 2まい。左は '+b+'分の1、右は '+d+'分の1。','線を 足して、同じ 大きさの ますに そろえたよ。','紙 1まいが '+m+'ます。1ますが '+m+'分の1だよ。','オレンジの '+low+'ますを、左の 空いた所へ 動かしたよ。','緑が '+up+'ます、オレンジが '+low+'ます。合わせて '+m+'分の'+(up+low)+'。'][k],art))
+  }else{
+   const den=k>=1?m:b
+   art+=word(200,25,k>=3?up+' / '+m+' ＋ '+low+' / '+m:k?a+' / '+b+' ＝ '+up+' / '+m:a+' / '+b,22)
+   art+=strip(36,den,k?up:a,'#85d6c2')
+   art+=word(200,112,k>=3?'':k>=2&&m!==d?c+' / '+d+' ＝ '+low+' / '+m:c+' / '+d,22)
+   art+=strip(121,k>=2?m:d,0,'none')
+   const pieces=k<2?1:low
+   art+=many(pieces,i=>at('piece'+i,32+(k>=3?up+i:i)*piece,k>=3?36:121,box(0,0,k<2?336/d:piece,46,'#ffcb76',ink,0)))
+   if(k>=3)art+=word(200,209,k===3?m+'分の1 が '+(up+low)+'こ':a+'/'+b+' ＋ '+c+'/'+d+' ＝ '+(up+low)+'/'+m,24)
+   out.push(frame(['帯1本が 1。上と下で ひと切れの 幅が ちがうね。','上の帯に 線を足したよ。緑の 長さは そのまま。',d===m?'下は もう同じ幅。これで いっしょに 数えられるね。':'下の帯にも 線を足すと、ひと切れの 幅が そろうよ。','同じ幅の ひと切れずつを、となりに ならべたよ。',m+'分の1が '+up+'こと '+low+'こ。合わせて '+m+'分の'+(up+low)+'。'][k],art))
+  }
+ }
+ return out
+}
+
+const variants={
+ compare:{name:'つみきで みる',reason:'一対一はできるが、列の長さと個数を取り違えるとき',base:'match'},
+ carry:{name:'かずの せんで',reason:'10の補数を知っていて出発点を数えてしまうとき',base:'ten'},
+ fraction:{name:'ますで みる',reason:'分数を1枚の全体と同じ大きさの単位に分けて見たいとき',base:'fraction'}
+}
+function sequence(show,index,alt){
+ const value=show.examples[index]
+ switch(show.id){
+  case 'match':case 'count':return firstPictures(show.id,value,index)
+  case 'compare':return comparison(value,alt)
+  case 'bundle':return bundle(value)
+  case 'ten':return tenPicture(value)
+  case 'carry':return alt?jumps(value):tenPicture(...value)
+  case 'division':return divide(value)
+  case 'fraction':return fractions(value,alt)
+ }
+}

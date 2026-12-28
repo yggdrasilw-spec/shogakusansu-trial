@@ -17,12 +17,23 @@ assert.equal(tutorCheck.status,0,tutorCheck.stderr);
 const tutorTests=spawnSync(process.execPath,['--test','tutor-lab/math.test.cjs'],{cwd:root,encoding:'utf8'});
 assert.equal(tutorTests.status,0,tutorTests.stdout+tutorTests.stderr);
 console.log(tutorCheck.stdout.trim(),tutorTests.stdout.trim().split('\n').slice(-8).join('\n'));
-delete reportFiles['tutor-lab/index.html'];
+// The narrated lessons and their result link postdate the archived reports.
+// Exercise every board, then verify each current linked file before rebinding.
+const boards=spawnSync(process.execPath,['tutor-lab/lecture-check.cjs'],{cwd:root,encoding:'utf8'});
+assert.equal(boards.status,0,boards.stdout+boards.stderr);
+console.log(boards.stdout.trim());
+const clips=Object.values(JSON.parse(fs.readFileSync(path.join(root,'tutor-lab/lecture-lines.json'))));
+for (const key of ['tutor-lab/index.html','checkup/ui.mjs','index.html',...clips.map(c=>'tutor-lab/voice/'+c+'.mp3')]) {
+  const data=fs.readFileSync(path.join(root,'docs',key));
+  assert.deepEqual(manifest.files[key],{bytes:data.length,sha256:digest(data)});
+  if(key.startsWith('tutor-lab/'))delete reportFiles[key];
+}
 // Freeze the two pre-beta entry files at 78bb327 before checking older report layers.
 bindReportBase({artifact_sha256:'a237a82aa51705c8b17a01d91efa6f5237e1dba28fc1a31cf54016e697ac0693',files:{
+  'checkup/ui.mjs':{bytes:32000,sha256:'ba94f373662e68f785c3798e010ab2750257deada63d99bdb974643e6a61d5a5'},
   'index.html':{bytes:21350,sha256:'767bda26a6be4403a41c94519f985f1b1b7a8020538189e659413b900341b64b'},
   'relearning.css':{bytes:26532,sha256:'d4f6ddf61fa9b49e2cd20e2dbbaf89314b6fa3ffc870e5f1608fe278fd8d8aad'},
-}},['index.html','relearning.css']);
+}},['index.html','relearning.css','checkup/ui.mjs']);
 // Added after the archived reports. The current manifest and the frozen source
 // revision both attest to the bytes of this separately shared asset.
 const enclosureCore = 'enclosure-input.js';

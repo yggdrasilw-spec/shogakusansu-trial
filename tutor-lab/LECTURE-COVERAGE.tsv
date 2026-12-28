@@ -1,0 +1,261 @@
+概念ID	内容または診断系列	講義状況	hard前提	support候補	直接所有topic	対応練習候補	診断練習入口候補	既存カード候補	講義ID	参照資産	練習先頭	何をどう見せるか	つまずき仮説と説明型	次の確認
+d1-picture	絵を並べて個数を見る	未着手		m-correspondence	tb-d1-picture	group/2 sort/1 sort/2 sort/3 sort/4	sort/1							専用の説明部品を要探索
+d2-table-graph	表とグラフを行き来する	未着手		d1-picture	tb-d2-table-graph	graph/1 graph/2 graph/3 graph/4 graph/5 graph/6 graph/7 graph/8 review/6 graph-perspective/1 graph-perspective/2 graph-perspective/3	graph/4							専用の説明部品を要探索
+d3-bar	棒グラフの比較	未着手		d3-classify-table	tb-d3-bar	bar-table/5 bar-table/6 review-three/4 review-three/5	bar-table/5							専用の説明部品を要探索
+d3-bar-create	棒を描く高さの確認	未着手	d3-bar		tb-d3-bar-create	bar-table/4	bar-table/4							専用の説明部品を要探索
+d3-bar-read	棒グラフの値を読む	未着手	d3-bar		tb-d3-bar-read	bar-table/3 bar-table/5 bar-table/6 review-three/4 review-three/5 record-context/2 record-context/3 paired-bars/1 paired-bars/2 paired-bars/3	bar-table/3							専用の説明部品を要探索
+d3-bar-scale	棒グラフの目盛り	未着手	d3-bar		tb-d3-bar-scale	bar-table/3 bar-table/4 bar-table/6 paired-bars/1 paired-bars/2 paired-bars/3	bar-table/3							専用の説明部品を要探索
+d3-classify-table	分類して表にまとめる	未着手		d2-table-graph	tb-d3-classify-table	bar-table/1 bar-table/2 bar-table/6 record-context/1 record-context/2 record-context/3	bar-table/1							専用の説明部品を要探索
+d4-line	折れ線の増加	未着手		d3-bar	tb-d4-line	g4-combined-chart/1 line-graph/4 line-graph/5 line-graph/8	line-graph/4							専用の説明部品を要探索
+d4-line-create	折れ線の点を置く値	未着手	d4-line		tb-d4-line-create	line-graph/1 line-graph/2	line-graph/1							専用の説明部品を要探索
+d4-line-read	折れ線の値を読む	未着手	d4-line		tb-d4-line-read	line-graph/3 line-graph/4 line-graph/6 line-graph/7 line-graph/8	line-graph/6							専用の説明部品を要探索
+d4-multiseries	二本の折れ線	未着手	d4-line		tb-d4-multiseries	g4-combined-chart/1 line-graph/9	line-graph/9							専用の説明部品を要探索
+d4-two-criteria	二つの観点の表	未着手	d3-classify-table		tb-d4-two-criteria	line-graph/10 line-graph/11 cross-classification/1 cross-classification/2 cross-classification/3	line-graph/10							専用の説明部品を要探索
+d5-average	平均	未着手			s5-average	average/1 average/2 average/3 average/4 average/5 average/6 average/7 average/8	average/4							専用の説明部品を要探索
+d5-pie-band	全体を基準にしたグラフ	未着手			tb-d5-pie-band	g5-ratio-two-bases/1 part-graphs/1 part-graphs/7	part-graphs/1							専用の説明部品を要探索
+d5-pie-band-create	帯グラフにする割合	未着手	d5-pie-band		tb-d5-pie-band-create	part-graphs/2 part-graphs/4	part-graphs/2							専用の説明部品を要探索
+d5-pie-band-read	帯グラフの割合を読む	未着手	d5-pie-band		tb-d5-pie-band-read	part-graphs/3 part-graphs/5 part-graphs/6 part-graphs/8	part-graphs/3							専用の説明部品を要探索
+d5-stat-analyze	問いに合う分析	直接接続不足			tb-d5-stat-analyze									固有の練習先を要照合
+d5-stat-conclude	根拠と結論を結ぶ	直接接続不足			tb-d5-stat-conclude									固有の練習先を要照合
+d5-stat-cycle	統計の問題解決の順	直接接続不足		d5-pie-band x-all-model	tb-d5-stat-cycle									固有の練習先を要照合
+d5-stat-plan	公平な調査計画	直接接続不足			tb-d5-stat-plan									固有の練習先を要照合
+d5-stat-problem	調べられる問い	直接接続不足		d5-stat-cycle	tb-d5-stat-problem									固有の練習先を要照合
+d6-cases	組合せの数	未着手		d3-classify-table	tb-d6-cases	counting-cases/1 counting-cases/2 counting-cases/3 counting-cases/4 counting-cases/6 counting-cases/7 counting-cases/8	counting-cases/4							専用の説明部品を要探索
+d6-cases-systematic	漏れなく順に列挙する	未着手	d6-cases		tb-d6-cases-systematic	counting-cases/1 counting-cases/2 counting-cases/3 counting-cases/4 counting-cases/5 counting-cases/6 counting-cases/8 case-repair/1 case-repair/2	counting-cases/5							専用の説明部品を要探索
+d6-center	代表値としての平均	未着手	d5-average d6-median d6-mode		tb-d6-center	data-investigation/4 data-investigation/8	data-investigation/4							専用の説明部品を要探索
+d6-critical	資料からいえる範囲	未着手	d6-stat-choice		tb-d6-critical	g6-study-conditions/1 data-investigation/7 data-investigation/8 compare-conditions/1 compare-conditions/2 compare-conditions/3	data-investigation/7							専用の説明部品を要探索
+d6-distribution	分布の散らばり	未着手		d3-classify-table d6-dotplot d6-histogram	tb-d6-distribution	data-investigation/3 data-investigation/8	data-investigation/3							専用の説明部品を要探索
+d6-dotplot	ドットプロットの度数	未着手			tb-d6-dotplot	data-investigation/3	data-investigation/3							専用の説明部品を要探索
+d6-histogram	階級の境界を読む	未着手			tb-d6-histogram	data-investigation/1 data-investigation/2 data-investigation/8	data-investigation/1							専用の説明部品を要探索
+d6-median	並べて中央の値	未着手			tb-d6-median	data-investigation/5 data-investigation/8	data-investigation/5							専用の説明部品を要探索
+d6-mode	最も多い値	未着手			tb-d6-mode	data-investigation/6 data-investigation/8	data-investigation/6							専用の説明部品を要探索
+d6-stat-choice	代表値の選択	未着手	d5-stat-cycle	d6-center d6-distribution	tb-d6-stat-choice	g6-study-conditions/1 data-investigation/6 data-investigation/8 compare-conditions/1 compare-conditions/2 compare-conditions/3	data-investigation/6							専用の説明部品を要探索
+f2-simple-frac	同じ大きさに分けた一つ分	未着手	n1-equal-share		tb-f2-simple-frac	fraction/1 fraction/2 fraction/3 fraction/4 fraction/5 fraction/6 fraction/7	fraction/3							専用の説明部品を要探索
+f3-dec-addsub	小数の足し算 / 小数の引き算	未着手	f3-dec-meaning		s3-dec-add s3-dec-sub	decimal-add-sub/1 decimal-add-sub/2 decimal-add-sub/3 decimal-add-sub/4 decimal-add-sub/5 decimal-add-sub/6	decimal-add-sub/1							専用の説明部品を要探索
+f3-dec-frac-tenth	十分の一の分数と小数	未着手	f3-dec-unit f3-unit-frac		tb-f3-dec-frac-tenth	decimal-meaning/3 decimal-meaning/6 decimal-meaning/7 decimal-meaning/8	decimal-meaning/3							専用の説明部品を要探索
+f3-dec-meaning	小数で表す端数	未着手	f3-dec-unit	n2-placevalue	tb-f3-dec-meaning	decimal-meaning/1 decimal-meaning/2 decimal-meaning/4 decimal-meaning/5 decimal-meaning/6	decimal-meaning/1							専用の説明部品を要探索
+f3-dec-unit	小数の単位	未着手			s3-dec-unit	decimal-meaning/1 decimal-meaning/2 decimal-meaning/3 decimal-meaning/4 decimal-meaning/5 decimal-meaning/6 decimal-meaning/7 decimal-meaning/8 decimal-add-sub/1 decimal-add-sub/2 decimal-add-sub/3 decimal-add-sub/4 decimal-add-sub/5 decimal-add-sub/6	decimal-meaning/2							専用の説明部品を要探索
+f3-frac-addsub	同じ分母の足し算	未着手	f3-unit-frac		c-same	fraction-three/7 fraction-three/8 fraction-add-sub/1 fraction-add-sub/3 fraction-add-sub/4 fraction-add-sub/5	fraction-add-sub/1							専用の説明部品を要探索
+f3-frac-comparable	同じ単位分数の大小	未着手	f3-unit-frac	f3-frac-meaning	tb-f3-frac-comparable	fraction-three/4 fraction-three/5 fraction-three/6	fraction-three/4							専用の説明部品を要探索
+f3-frac-meaning	分数で表す量	未着手	n1-equal-share	f2-simple-frac	tb-f3-frac-meaning	large-division/4 large-division/5 large-division/6 fraction-three/1 fraction-three/2 fraction-three/3 fraction-three/6	fraction-three/2							専用の説明部品を要探索
+f3-unit-frac	分数の単位と個数	未着手	f3-frac-meaning		c-unit	large-division/4 large-division/5 large-division/6 fraction-three/1 fraction-three/2 fraction-three/3 fraction-three/4 fraction-three/5 fraction-three/6 fraction-three/7 fraction-three/8 fraction-meaning/1 fraction-meaning/2 fraction-meaning/3 fraction-meaning/8 fraction-add-sub/1 fraction-add-sub/2 fraction-add-sub/6 fraction-add-sub/7 fraction-add-sub/8	fraction-three/2							専用の説明部品を要探索
+f4-dec-addsub	百分の一を単位に足す	未着手	f4-dec-relative		tb-f4-dec-addsub	grade-four-decimal-add-sub/1 grade-four-decimal-add-sub/2 grade-four-decimal-add-sub/3 grade-four-decimal-add-sub/4 grade-four-decimal-add-sub/5 grade-four-decimal-add-sub/6 grade-four-decimal-add-sub/7 grade-four-decimal-add-sub/8 grade-four-decimal-add-sub/9 grade-four-decimal-add-sub/10	grade-four-decimal-add-sub/1							専用の説明部品を要探索
+f4-dec-div-int	小数÷整数	未着手	f4-dec-relative o3-div-meaning	o4-div-column	s4-dec-div	decimal-divide/1 decimal-divide/2 decimal-divide/3 decimal-divide/4 decimal-divide/5 decimal-divide/6 decimal-divide/7 decimal-divide/8 decimal-divide/9 decimal-divide/10	decimal-divide/3							専用の説明部品を要探索
+f4-dec-mul-int	小数×整数	未着手	f4-dec-relative o2-mul-meaning	o3-mul-column	s4-dec-mul	decimal-multiply/1 decimal-multiply/2 decimal-multiply/3 decimal-multiply/4 decimal-multiply/5 decimal-multiply/6 decimal-multiply/7 decimal-multiply/8 decimal-multiply/9 decimal-multiply/10	decimal-multiply/2							専用の説明部品を要探索
+f4-dec-relative	小数の単位の相対関係	未着手	f3-dec-meaning	n3-times10 f3-dec-addsub	tb-f4-dec-relative	decimal-place/1 decimal-place/2 decimal-place/3 decimal-place/4 decimal-place/5 decimal-place/6 decimal-place/7 decimal-place/8 decimal-place/9 decimal-place/10 decimal-place/11	decimal-place/5							専用の説明部品を要探索
+f4-dec-times	小数の10倍	未着手	f4-dec-relative		tb-f4-dec-times	decimal-place/9	decimal-place/9							専用の説明部品を要探索
+f4-equivalent-frac	等しい分数を作る	未着手	f3-frac-comparable	f3-frac-addsub	tb-f4-equivalent-frac	g4-fraction-build/1 fraction-meaning/9	fraction-meaning/9							専用の説明部品を要探索
+f4-frac-mixed	帯分数を仮分数に直す	未着手	f4-fraction-types f3-frac-addsub	f4-equivalent-frac	tb-f4-frac-mixed	fraction-meaning/5 fraction-meaning/6 fraction-meaning/7 fraction-meaning/10 fraction-add-sub/3 fraction-add-sub/4 fraction-add-sub/5 fraction-add-sub/6 fraction-add-sub/7 fraction-add-sub/8 fraction-add-sub/9	fraction-meaning/7							専用の説明部品を要探索
+f4-fraction-types	真分数・仮分数の区別	未着手	f3-unit-frac	f4-equivalent-frac	tb-f4-fraction-types	fraction-meaning/1 fraction-meaning/2 fraction-meaning/4 fraction-meaning/8 fraction-meaning/10	fraction-meaning/10							専用の説明部品を要探索
+f5-common-denom	分母をそろえる	未着手	f5-frac-equivalence-order	f5-reduce f5-frac-number-rel	c-common	g5-compare-converted/1 fraction-add-subtract/1 fraction-add-subtract/3 fraction-add-subtract/4 fraction-add-subtract/5 fraction-add-subtract/7	fraction-add-subtract/3							専用の説明部品を要探索
+f5-dec-div	小数÷小数	未着手	f5-dec-div-meaning o4-div-column	n5-scale10	s5-dec-div	decimal-division/1 decimal-division/2 decimal-division/3 decimal-division/4 decimal-division/5 decimal-division/6 decimal-division/7 decimal-division/8	decimal-division/1							専用の説明部品を要探索
+f5-dec-div-meaning	小数で割る意味	未着手	f4-dec-times	o3-div-meaning f5-dec-mul-meaning	tb-f5-dec-div-meaning	decimal-times/5 decimal-times/6 decimal-times/7 decimal-division/6 decimal-division/8	decimal-division/6	app-10						動作・誤概念との対応を要精査
+f5-dec-mul	小数×小数	未着手	f5-dec-mul-meaning o3-mul-column	n5-scale10	s5-dec-mul	decimal-multiplication/1 decimal-multiplication/2 decimal-multiplication/3 decimal-multiplication/4 decimal-multiplication/5 decimal-multiplication/7 decimal-multiplication/8	decimal-multiplication/4							専用の説明部品を要探索
+f5-dec-mul-meaning	小数倍の意味	未着手	f4-dec-times	n5-scale10	tb-f5-dec-mul-meaning	decimal-times/2 decimal-times/3 decimal-times/4 decimal-times/7 decimal-multiplication/5	decimal-times/3							専用の説明部品を要探索
+f5-div-as-frac	割り算を分数で表す	未着手	o3-div-meaning f3-frac-meaning	f5-frac-number-rel	tb-f5-div-as-frac	number-representations/2 number-representations/7	number-representations/2							専用の説明部品を要探索
+f5-frac-addsub-diffden	異なる分母の足し算 / 帯分数の足し算 / 帯分数の引き算 / 異なる分母の引き算	講義あり	f5-common-denom f3-frac-addsub	f4-frac-mixed	c-add c-mixed-add c-mixed-sub c-sub	fraction-add-subtract/4 fraction-add-subtract/5 fraction-add-subtract/6 fraction-add-subtract/7		app-97	fraction	app-97 GradeFiveDivisionFraction	fraction-add-subtract/1	帯の長さを変えずに線を増やし、同じ幅の小片だけを移して数える。	分母も足す→帯。通分に直接正答あり→同じ大きさの紙をますに分けて面積を保つ	学習効果未検証
+f5-frac-equivalence-order	大きさの等しい分数 / 分数の大小	未着手	f4-equivalent-frac		c-equivalent c-order	g5-compare-converted/1 number-representations/6 fraction-add-subtract/1 fraction-add-subtract/2	fraction-add-subtract/1	app-99						動作・誤概念との対応を要精査
+f5-frac-meaning-integrate	分数の量・商・割合	未着手	f3-frac-meaning f5-div-as-frac	r4-base-comparison r5-ratio-meaning f5-frac-number-rel	tb-f5-frac-meaning-integrate	number-representations/1 number-representations/2 number-representations/5 number-representations/8	number-representations/5							専用の説明部品を要探索
+f5-frac-number-rel	整数を分数で表す	未着手	f3-frac-meaning f3-dec-meaning	f3-dec-frac-tenth	tb-f5-frac-number-rel	number-representations/3 number-representations/7	number-representations/3							専用の説明部品を要探索
+f5-frac-order-diffden	異分母の大小	未着手	f5-frac-equivalence-order		tb-f5-frac-order-diffden	fraction-add-subtract/8	fraction-add-subtract/8							専用の説明部品を要探索
+f5-frac-to-dec	分数を小数に直す	未着手	f5-div-as-frac		tb-f5-frac-to-dec	number-representations/4 number-representations/5 number-representations/6 number-representations/7	number-representations/4							専用の説明部品を要探索
+f5-reduce	約分	未着手	f5-frac-equivalence-order		c-reduce	fraction-add-subtract/2 fraction-add-subtract/7	fraction-add-subtract/2							専用の説明部品を要探索
+f6-frac-dec-mix	分数と小数を混ぜた計算	未着手	f5-frac-number-rel	f5-dec-div f6-frac-div f5-frac-to-dec	tb-f6-frac-dec-mix	fraction-multiply/6 fraction-multiply/8 fraction-divide/6 fraction-divide/8	fraction-multiply/6							専用の説明部品を要探索
+f6-frac-div	分数の割り算	未着手	f6-frac-div-meaning f6-frac-mul		s6-frac-div	fraction-divide/4 fraction-divide/5 fraction-divide/6 fraction-divide/7 fraction-divide/8	fraction-divide/4							専用の説明部品を要探索
+f6-frac-div-int	分数÷整数	未着手	o3-div-meaning f3-unit-frac	f4-fraction-types f5-reduce	tb-f6-frac-div-int	fraction-divide/2 fraction-divide/8	fraction-divide/2							専用の説明部品を要探索
+f6-frac-div-meaning	分数で割る量	未着手	f5-dec-div-meaning	f6-frac-div-int f5-frac-meaning-integrate	tb-f6-frac-div-meaning	fraction-divide/1 fraction-divide/3 fraction-divide/7 fraction-divide/8 fraction-multiples/5 fraction-multiples/6 fraction-multiples/7	fraction-multiples/5							専用の説明部品を要探索
+f6-frac-mul	分数の掛け算	未着手	f6-frac-mul-meaning	f6-frac-mul-int	s6-frac-mul	fraction-multiply/4 fraction-multiply/5 fraction-multiply/6 fraction-multiply/7 fraction-multiply/8	fraction-multiply/4							専用の説明部品を要探索
+f6-frac-mul-int	分数×整数	未着手	o2-mul-meaning f3-unit-frac	f4-fraction-types f5-reduce	tb-f6-frac-mul-int	fraction-multiply/3 fraction-multiply/8	fraction-multiply/3							専用の説明部品を要探索
+f6-frac-mul-meaning	分数倍の量	未着手	f5-dec-mul-meaning	f6-frac-mul-int f5-frac-meaning-integrate	tb-f6-frac-mul-meaning	fraction-multiply/1 fraction-multiply/2 fraction-multiply/7 fraction-multiply/8 fraction-multiples/1 fraction-multiples/2 fraction-multiples/3 fraction-multiples/4 fraction-multiples/6 fraction-multiples/7	fraction-multiples/2							専用の説明部品を要探索
+g1-compose-decompose	形を合わせて作る	未着手		g1-shape-features	tb-g1-compose-decompose	shape/1 shape/2 shape/3 shape/4 shape/5	shape/3	app-55 app-57						動作・誤概念との対応を要精査
+g1-position	左から何番目	未着手			tb-g1-position	relative-place/1 ordinal/1	ordinal/1	app-68						動作・誤概念との対応を要精査
+g1-shape-features	形の特徴	未着手			tb-g1-shape-features	solid/1 solid/2 solid/3 solid/4	solid/2							専用の説明部品を要探索
+g2-box-shape	箱の面を調べる	未着手		g2-rect-square-righttri	tb-g2-box-shape	box/1 box/2 box/3 box/4 box/5 box/6 box/7 box/8	box/1							専用の説明部品を要探索
+g2-elements	辺と頂点	未着手	g2-tri-quad		tb-g2-elements	review/3	review/3							専用の説明部品を要探索
+g2-rect-square-righttri	直角を持つ形	未着手	g2-tri-quad g2-elements		tb-g2-rect-square-righttri	rectangle/1 rectangle/2 rectangle/3 rectangle/4 rectangle/5 rectangle/6 g2-tiling/1 g2-tiling/2 g2-tiling/3	rectangle/3							専用の説明部品を要探索
+g2-tri-quad	三角形と四角形	未着手		g1-compose-decompose	tb-g2-tri-quad	review/3	review/3							専用の説明部品を要探索
+g3-angle	角の大きさ	未着手		g2-rect-square-righttri	tb-g3-angle	triangle/3 triangle/4 triangle/7	triangle/3	app-51						動作・誤概念との対応を要精査
+g3-circle-elements	円の中心・半径・直径	未着手			tb-g3-circle-elements	g3-motif/1 circle/1 circle/2 circle/3 circle/4 circle/5 circle/7 review-three/3 review-three/5	circle/3							専用の説明部品を要探索
+g3-isosceles-equilateral	二等辺・正三角形	未着手	g2-tri-quad		tb-g3-isosceles-equilateral	g3-motif/1 triangle/1 triangle/2 triangle/4 triangle/5 triangle/6 triangle/7	triangle/2							専用の説明部品を要探索
+g3-sphere	球の特徴	未着手		g1-shape-features	tb-g3-sphere	circle/6 circle/7	circle/7							専用の説明部品を要探索
+g4-cube-cuboid	立方体の辺	未着手		g2-box-shape	tb-g4-cube-cuboid	solid-space/1 solid-space/2 solid-space/3 solid-space/9 solid-space/10 solid-space/11	solid-space/3							専用の説明部品を要探索
+g4-lines-planes	立体の辺と面の関係	未着手	g4-cube-cuboid		tb-g4-lines-planes	solid-space/4 solid-space/5 solid-space/7	solid-space/5							専用の説明部品を要探索
+g4-net-view	展開図と見取図	未着手	g4-cube-cuboid		tb-g4-net-view	solid-space/6 solid-space/7 solid-space/9 solid-space/10 solid-space/11	solid-space/7							専用の説明部品を要探索
+g4-parallel-perp	平行と垂直	未着手		g2-rect-square-righttri	tb-g4-parallel-perp	parallel-shapes/1 parallel-shapes/2 parallel-shapes/3 parallel-shapes/4 parallel-shapes/9	parallel-shapes/9							専用の説明部品を要探索
+g4-position-coordinate	格子上の位置	未着手		g1-position	tb-g4-position-coordinate	solid-space/8 solid-space/9	solid-space/8							専用の説明部品を要探索
+g4-quad-properties	対角線の性質	未着手	g4-quadrilaterals		tb-g4-quad-properties	parallel-shapes/8	parallel-shapes/8							専用の説明部品を要探索
+g4-quadrilaterals	四角形の分類	未着手	g4-parallel-perp		tb-g4-quadrilaterals	parallel-shapes/5 parallel-shapes/6 parallel-shapes/7 parallel-shapes/9 g4-tile/1 g4-tile/2	parallel-shapes/6	app-55						動作・誤概念との対応を要精査
+g5-angle-sum-quad	四角形の角の和	未着手	g5-angle-sum-tri		tb-g5-angle-sum-quad	shape-angles/2 shape-angles/3 shape-angles/4 shape-angles/5 shape-angles/7	shape-angles/3							専用の説明部品を要探索
+g5-angle-sum-tri	三角形の内角	未着手		g3-angle	s5-tri-angle	shape-angles/1 shape-angles/2 shape-angles/7	shape-angles/1	app-33						動作・誤概念との対応を要精査
+g5-circumference-diameter	円周から直径へ	未着手	g5-pi		tb-g5-circumference-diameter	circle-perimeter/3 circle-perimeter/6 circle-perimeter/7	circle-perimeter/6							専用の説明部品を要探索
+g5-congruence	合同な図形の対応辺	未着手		g4-quadrilaterals	tb-g5-congruence	congruence/1 congruence/2 congruence/3 congruence/4 congruence/5 congruence/6 congruence/7 g5-tile/1 g5-tile/2	congruence/4	app-34						動作・誤概念との対応を要精査
+g5-pi	円周率を使う	未着手	g3-circle-elements		tb-g5-pi	circle-perimeter/4 circle-perimeter/5 circle-perimeter/6 circle-perimeter/7	circle-perimeter/6							専用の説明部品を要探索
+g5-polygons	多角形の辺と頂点	未着手	g2-tri-quad	g4-quadrilaterals	tb-g5-polygons	shape-angles/4 shape-angles/5 shape-angles/6 shape-angles/7 circle-perimeter/1	circle-perimeter/1							専用の説明部品を要探索
+g5-prism-cylinder	角柱と円柱	未着手		g4-cube-cuboid	tb-g5-prism-cylinder	prisms-cylinders/1 prisms-cylinders/2 prisms-cylinders/3 prisms-cylinders/4 prisms-cylinders/5 prisms-cylinders/6 prisms-cylinders/7	prisms-cylinders/2							専用の説明部品を要探索
+g5-prism-net	角柱の展開図	未着手		g5-prism-cylinder	tb-g5-prism-net	prisms-cylinders/4 prisms-cylinders/5 prisms-cylinders/6 prisms-cylinders/7	prisms-cylinders/6							専用の説明部品を要探索
+g5-regular-polygon	正多角形の中心角	未着手	g5-polygons		tb-g5-regular-polygon	shape-angles/6 circle-perimeter/1 circle-perimeter/2 circle-perimeter/7	circle-perimeter/2							専用の説明部品を要探索
+g6-scale-correspondence	拡大率を対応辺で求める	未着手	g6-scale-shape		tb-g6-scale-correspondence	scale-drawings/1 scale-drawings/2 scale-drawings/3 scale-drawings/5 scale-drawings/8	scale-drawings/3							専用の説明部品を要探索
+g6-scale-shape	拡大図の辺	未着手		g5-congruence	tb-g6-scale-shape	scale-drawings/2 scale-drawings/3 scale-drawings/4 scale-drawings/5 scale-drawings/6 scale-drawings/8	scale-drawings/5							専用の説明部品を要探索
+g6-scale-survey	縮尺と実際の長さ	未着手	g6-scale-correspondence		s6-scale	scale-drawings/7 scale-drawings/8	scale-drawings/7							専用の説明部品を要探索
+g6-symmetry	線対称と点対称	未着手		g5-congruence	tb-g6-symmetry	shape-symmetry/1 shape-symmetry/4 shape-symmetry/7 shape-symmetry/8	shape-symmetry/7							専用の説明部品を要探索
+g6-symmetry-properties	対称軸からの距離	未着手	g6-symmetry		tb-g6-symmetry-properties	shape-symmetry/2 shape-symmetry/3 shape-symmetry/4 shape-symmetry/5 shape-symmetry/6 shape-symmetry/8	shape-symmetry/2							専用の説明部品を要探索
+i5-divisor	約数か確かめる	未着手		o3-div-basic	s5-divisor	number-groups/3 number-groups/4 number-groups/5 number-groups/6 number-groups/8	number-groups/3	app-58 app-63						動作・誤概念との対応を要精査
+i5-even-odd	偶数と奇数	未着手		n2-classify-number	s5-parity	number-groups/1 number-groups/8	number-groups/1	app-58 app-63						動作・誤概念との対応を要精査
+i5-gcd	最大公約数	未着手	i5-divisor		s5-gcd	number-groups/5 number-groups/6 number-groups/8	number-groups/6	app-58 app-63						動作・誤概念との対応を要精査
+i5-lcm	最小公倍数	未着手	i5-multiple		s5-lcm	number-groups/5 number-groups/7 number-groups/8	number-groups/7	app-58 app-63						動作・誤概念との対応を要精査
+i5-multiple	指定された番目の正の倍数	未着手		o2-kuku	s5-multiple	number-groups/2 number-groups/4 number-groups/5 number-groups/7 number-groups/8	number-groups/2	app-58 app-63						動作・誤概念との対応を要精査
+m-conservation	並べ方を変えた個数	直接接続不足			tb-m-conservation			app-68						固有の練習先を要照合
+m-correspondence	一つずつ組にしたときの残り	講義あり			s1-match-visual	group/1 group/5 sort/2 sort/4 capacity/2	group/1	app-68	match	app-68	group/1	りんごに印を一つずつ運ぶ。大きさを変えても印の数は変えない。	同じりんごの１対１から大小へ。印の重複や抜けに注目	学習効果未検証
+m-corresponding-pairs	対応する値を組にする	未着手			tb-m-corresponding-pairs	change-patterns/1 change-patterns/3	change-patterns/1							専用の説明部品を要探索
+m-covariation	一方の変化と他方の変化	未着手			tb-m-covariation	change-patterns/2	change-patterns/2							専用の説明部品を要探索
+m-equalgroups	等しい一つ分	未着手			tb-m-equalgroups	g2-factor-pairs/1 g2-factor-pairs/2	g2-factor-pairs/1							専用の説明部品を要探索
+m-equivalence	単位を変えても等しい量	未着手			tb-m-equivalence	unit-speed/10	unit-speed/10							専用の説明部品を要探索
+m-inverse-operation	逆の計算で戻す	未着手			tb-m-inverse-operation	grade-three-operations/1	grade-three-operations/1							専用の説明部品を要探索
+m-iteration	同じ量を繰り返す	未着手			tb-m-iteration	g2-equal-jumps/1	g2-equal-jumps/1							専用の説明部品を要探索
+m-model	場面を数量モデルにする	未着手			tb-m-model	g3-group-products/1 multiply/2 multiply/3 multiply/7 multiply/10 multiply/11	multiply/2							専用の説明部品を要探索
+m-partwhole	全体と部分	直接接続不足			tb-m-partwhole									固有の練習先を要照合
+m-reasonableness	答えの見当を確かめる	未着手			tb-m-reasonableness	concept-bridges/3	concept-bridges/3							専用の説明部品を要探索
+m-reference-unit	基準の1を決める	未着手			tb-m-reference-unit	decimal-times/1 percentage-ratio/1 percentage-ratio/2	decimal-times/1							専用の説明部品を要探索
+m-relative	基準量の何倍	未着手			tb-m-relative	times-comparison/1 times-comparison/2 times-comparison/3 times-comparison/4 times-comparison/5 times-comparison/6	times-comparison/3							専用の説明部品を要探索
+m-represent	図から式へ	未着手			tb-m-represent	grade-three-operations/2 multiply/1 multiply/4	grade-three-operations/2							専用の説明部品を要探索
+m-unitize	まとまりを一つと見る	未着手			tb-m-unitize	make-units/1	make-units/1							専用の説明部品を要探索
+me1-arbitrary-unit	同じ単位を繰り返して測る	未着手			tb-me1-arbitrary-unit	measure-tiles/1	measure-tiles/1							専用の説明部品を要探索
+me1-area-compare	広さをますで比較	未着手		me1-direct-compare me1-arbitrary-unit me1-quantity-attribute	tb-me1-area-compare	cover-colour/1	cover-colour/1							専用の説明部品を要探索
+me1-capacity-compare	かさを同じ容器で比較	未着手		me1-direct-compare me1-arbitrary-unit me1-quantity-attribute	tb-me1-capacity-compare	capacity/1 capacity/2 capacity/3 capacity/4	capacity/1							専用の説明部品を要探索
+me1-clock	時計の長針と短針	未着手			tb-me1-clock	half/1 half/2 half/3 half/4 half/5 minutes/1 minutes/2 minutes/3 minutes/4 minutes/5	half/4	app-39						動作・誤概念との対応を要精査
+me1-direct-compare	端をそろえて長さを比べる	未着手		n1-compare	tb-me1-direct-compare	length/1 length/4	length/1							専用の説明部品を要探索
+me1-indirect-compare	別のものへ写して比較	未着手			tb-me1-indirect-compare	length/2 length/4	length/2							専用の説明部品を要探索
+me1-length-compare	長さの差を比較	未着手		me1-direct-compare me1-arbitrary-unit me1-quantity-attribute	tb-me1-length-compare	length/1 length/2 length/3 length/4	length/3							専用の説明部品を要探索
+me1-quantity-attribute	何を測るかを区別	直接接続不足			tb-me1-quantity-attribute									固有の練習先を要照合
+me2-capacity	容量の加法 / 容量の減法	未着手	me1-arbitrary-unit me1-capacity-compare		s2-capacity-add s2-capacity-sub	water/4 water/5 water/6	water/5	app-36 app-8						動作・誤概念との対応を要精査
+me2-capacity-units	LとdLをそろえる / LとmLをそろえる	未着手	me2-capacity		s2-capacity-dl s2-capacity-ml	water/1 water/2 water/3 water/6	water/3	app-36 app-8						動作・誤概念との対応を要精査
+me2-estimate-unit	測るものに合う単位	未着手		me2-length-unit me2-capacity	tb-me2-estimate-unit	long-length/1 long-length/6	long-length/1							専用の説明部品を要探索
+me2-length-cm-mm-m	cmとmm	未着手	me2-length-unit		s2-length	review/4 ruler/2 ruler/3 ruler/4 ruler/5 ruler/6 long-length/2 long-length/3 long-length/4 long-length/5 long-length/6	ruler/3	app-9						動作・誤概念との対応を要精査
+me2-length-unit	共通単位で長さを表す	未着手	me1-arbitrary-unit		tb-me2-length-unit	ruler/1 ruler/2 ruler/3 ruler/5 ruler/6	ruler/1							専用の説明部品を要探索
+me2-time-units	時間と分	未着手		me1-clock	s2-time	review/5 time/1 time/2 time/3 time/4 time/5 time/6 time/7 day-span/1 day-span/2 day-span/3	time/5	app-39						動作・誤概念との対応を要精査
+me3-instrument	目盛りの1区間の値 / 目盛りの位置の値 / 図の目盛りを読む	未着手		me3-length-measure me3-weight-measure	s3-tick-step s3-tick-value s3-tick-visual	large-number/5 large-number/6	large-number/5	app-25						動作・誤概念との対応を要精査
+me3-length-km	kmとmをそろえる	直接接続不足	me2-length-cm-mm-m		s3-km									固有の練習先を要照合
+me3-length-measure	ものさしの途中から測る	未着手	me2-length-unit		tb-me3-length-measure	measure-length/1 measure-length/2 measure-length/3 measure-length/4 measure-length/5 measure-length/6 measure-length/7 measure-length/8 measure-length/9 measure-length/10								専用の説明部品を要探索
+me3-metric-prefix	kの表す1000倍	未着手		me3-length-measure me3-weight-measure	tb-me3-metric-prefix	g3-metric-compare/1 weight/6	weight/6							専用の説明部品を要探索
+me3-metric-structure	長さと重さの単位構造	未着手		me3-metric-prefix	tb-me3-metric-structure	g3-metric-compare/1 grade-three-operations/3	grade-three-operations/3	app-23						動作・誤概念との対応を要精査
+me3-second	分と秒をそろえる	未着手	me2-time-units		s3-seconds	time-calc/8 time-calc/9	time-calc/8	app-39						動作・誤概念との対応を要精査
+me3-timecalc	経過時間	未着手	me2-time-units	me3-second	s3-elapsed	time-calc/1 time-calc/2 time-calc/3 time-calc/4 time-calc/5 time-calc/6 time-calc/7 time-calc/9 review-three/2 review-three/5	time-calc/3	app-39						動作・誤概念との対応を要精査
+me3-weight-gkg	kgとg	未着手	me3-weight-measure		s3-weight	weight/2 weight/6 weight/7 weight/8	weight/6							専用の説明部品を要探索
+me3-weight-measure	はかりの目盛り	未着手			tb-me3-weight-measure	weight/1 weight/3 weight/4 weight/5 weight/8 weight/9 weight/10	weight/4							専用の説明部品を要探索
+me4-angle-measure	直線と角度	未着手	g3-angle		s4-angle	angle-size/1 angle-size/2 angle-size/3 angle-size/4 angle-size/5 angle-size/6 angle-size/7 angle-size/8 angle-size/9 angle-size/10 angle-size/11 angle-size/12	angle-size/4	app-51						動作・誤概念との対応を要精査
+me4-area-a-ha	aとhaの換算	未着手		me4-area-unit	tb-me4-area-a-ha	area-measure/11 area-measure/12	area-measure/11							専用の説明部品を要探索
+me4-area-rect	長方形の面積	未着手	me4-area-unit		s4-area	area-measure/3 area-measure/4 area-measure/5 area-measure/6 area-measure/7 area-measure/8 area-measure/12	area-measure/3							専用の説明部品を要探索
+me4-area-unit	面積の平方単位	未着手			tb-me4-area-unit	area-measure/1 area-measure/2 area-measure/9 area-measure/10 area-measure/12	area-measure/10							専用の説明部品を要探索
+me5-area-polygons	三角形の面積	未着手	me4-area-rect	g4-quadrilaterals	s5-triangle	polygon-area/1 polygon-area/2 polygon-area/3 polygon-area/4 polygon-area/5 polygon-area/6 polygon-area/7 polygon-area/8 polygon-area/9	polygon-area/2							専用の説明部品を要探索
+me5-volume-box	直方体の体積	未着手	me5-volume-unit	o3-mul-column	s5-volume	box-volume/1 box-volume/2 box-volume/3 box-volume/4 box-volume/7 box-volume/8	box-volume/4	app-35						動作・誤概念との対応を要精査
+me5-volume-capacity	体積と容量を結ぶ	未着手	me5-volume-unit		tb-me5-volume-capacity	box-volume/7 box-volume/8	box-volume/7							専用の説明部品を要探索
+me5-volume-prop	底面積と体積の変化	未着手		me5-volume-box	tb-me5-volume-prop	box-volume/3 box-volume/5	box-volume/5							専用の説明部品を要探索
+me5-volume-unit	立方単位の換算	未着手		g4-cube-cuboid	tb-me5-volume-unit	box-volume/1 box-volume/6 box-volume/8	box-volume/6							専用の説明部品を要探索
+me6-approx-area	ます目で面積を概算	未着手		n4-round-meaning me5-area-polygons x-all-model	tb-me6-approx-area	approximate-measures/1 approximate-measures/2 approximate-measures/3 approximate-measures/4 approximate-measures/5 approximate-measures/6 approximate-measures/7	approximate-measures/3							専用の説明部品を要探索
+me6-area-circle	円の面積	未着手	g5-pi	me4-area-rect	s6-circle	circle-area/1 circle-area/2 circle-area/3 circle-area/4 circle-area/5 circle-area/6 circle-area/7 circle-area/8	circle-area/4							専用の説明部品を要探索
+me6-volume-prism	柱体の体積	未着手	g5-prism-cylinder me5-volume-box		s6-prism	prism-volume/1 prism-volume/2 prism-volume/3 prism-volume/4 prism-volume/5 prism-volume/6 prism-volume/7 prism-volume/8 approximate-measures/5 approximate-measures/6 approximate-measures/7	prism-volume/4							専用の説明部品を要探索
+n1-compare	整数の大小を選ぶ / 絵の個数を比べる	講義あり		m-correspondence n1-count	s1-compare s1-compare-visual	numbers/4 numbers/5 group/5 sort/4 early-tens/4	numbers/5	app-24 app-68	compare	app-68	group/5	列の長さを変えてから一対一に結び、余りで多少と同数を説明する。	列の長さで迷う→果物を結ぶ。一対一に直接正答あり→同じ大きさの積み木で高さを対比	学習効果未検証
+n1-count	丸を数える（0を含む）	講義あり		m-correspondence	s1-count-visual	group/1 group/2 group/3 ordinal/5 combine/5 sort/3	group/3	app-15 app-68	count	app-15 app-68	group/3	指す位置と数詞を合わせ、最後の数で全体を示す。空の場合も見せる。	数詞だけを唱えるとき。指した実を囲い最後に全体を示す	学習効果未検証
+n1-equal-share	同じ数ずつ分ける	未着手			tb-n1-equal-share	share-equally/1 division/1	division/1							専用の説明部品を要探索
+n1-group-count	二つの種類の全体を数える	未着手		n1-count	s1-group-visual	share-equally/1 combine/1	combine/1	app-15						動作・誤概念との対応を要精査
+n1-number-as-sumdiff	XGSUMDIFF	直接接続不足		n1-tens-unit				app-68						固有の確認先を要照合
+n1-orderline	数の前後	未着手	n1-compare		s1-order	numbers/6 numbers/7 numbers/8 group/6 ordinal/1 ordinal/2 ordinal/3 ordinal/4 ordinal/5 early-tens/3 early-tens/4 sugoroku/1	numbers/6	app-68						動作・誤概念との対応を要精査
+n1-tens-unit	10のまとまりとばら	講義あり			s1-tens	numbers/1 numbers/2 early-tens/1 early-tens/2 carry/1 carry/2 borrow/1 borrow/2		app-30	bundle	app-30	early-tens/1	10本にひもをかけ、束を動かして十の位の1とばらの本数を対応させる。	14の1を1本と読むとき。ひもで束ねて十の位へ	学習効果未検証
+n1-three-digit-simple	100とその近く	未着手	n1-tens-unit		tb-n1-three-digit-simple	numbers/9 numbers/10 numbers/11	numbers/10	app-22						動作・誤概念との対応を要精査
+n1-two-digit	二桁の数を作る	未着手	n1-tens-unit	n1-orderline	tb-n1-two-digit	numbers/3 early-tens/2	numbers/3							専用の説明部品を要探索
+n2-add-estimate	足す前に見当をつける	未着手		o2-addsub-column	tb-n2-add-estimate	g2-add-estimate/1	g2-add-estimate/1							専用の説明部品を要探索
+n2-classify-number	数を条件で分類	未着手			tb-n2-classify-number	g2-sort-groups/1 g2-number-range/1	g2-number-range/1							専用の説明部品を要探索
+n2-four-digit	千のまとまりと残り	未着手	n1-three-digit-simple		s2-four-digit	place4/1 place4/2 place4/3 place4/4 place4/5 place4/6 place4/7 place4/8 place4/9 place4/10 place4/11 place4/12 place4/13 place4/14 place4/15	place4/3							専用の説明部品を要探索
+n2-group-count-strategy	まとめて数える	未着手		n1-group-count	tb-n2-group-count-strategy	g2-sort-groups/1 g2-group-count/1	g2-group-count/1							専用の説明部品を要探索
+n2-placevalue	百・十・一の位	未着手	n1-three-digit-simple		s2-place	place/4 place/5 place/6 place/7 place/8 place/10	place/5	app-21 app-22 app-30						動作・誤概念との対応を要精査
+n2-relative	100を単位に数える	未着手	n2-placevalue		tb-n2-relative	g2-hundreds-rest/1	g2-hundreds-rest/1	app-31						動作・誤概念との対応を要精査
+n2-unit-ten-hundred-thousand	十・百・千の交換	未着手	n2-placevalue		tb-n2-unit-ten-hundred-thousand	column/1 column/6 place/1 place/2 place/3 place/9 place/10 place4/1 place4/2 place4/7 place4/8 place4/9 place4/11 prep/2 review/1	place/2	app-21 app-30						動作・誤概念との対応を要精査
+n3-hundred-million	1億へつながるまとまり	未着手	n3-man		tb-n3-hundred-million	large-number/1 large-number/2 large-number/3 large-number/4 large-number/5 large-number/6	large-number/3							専用の説明部品を要探索
+n3-man	万のまとまり	未着手	n2-four-digit	n2-relative	s3-large	large-number/1 large-number/2 large-number/3 large-number/4 large-number/6 large-number/7 large-number/8 review-three/3 review-three/5	large-number/3	app-62						動作・誤概念との対応を要精査
+n3-times10	整数を10倍する	未着手	n3-man		s3-times10	multiply/9 multiply/10 large-number/7 large-number/8	multiply/9	app-37						動作・誤概念との対応を要精査
+n4-estimate	積を見積もる	未着手	n4-round		tb-n4-estimate	rounding/11	rounding/11							専用の説明部品を要探索
+n4-oku-cho	億と兆の単位	未着手		n3-times10	tb-n4-oku-cho	large-numbers/1 large-numbers/2 large-numbers/3 large-numbers/4 large-numbers/5 large-numbers/6 large-numbers/7 large-numbers/8 large-numbers/9 large-numbers/10 large-numbers/11 large-numbers/12 large-numbers/13 large-numbers/14 comma-place/1 comma-place/2 comma-place/3	large-numbers/2	app-62						動作・誤概念との対応を要精査
+n4-purposeful-rounding	目的に合う切り上げ・切り捨て	未着手	n4-round-meaning		tb-n4-purposeful-rounding	rounding/2 rounding/3 rounding/9 rounding/14	rounding/14							専用の説明部品を要探索
+n4-round	四捨五入	未着手	n4-round-meaning		s4-round	rounding/1 rounding/4 rounding/5 rounding/6 rounding/10 rounding/12 rounding/13 rounding/14	rounding/4							専用の説明部品を要探索
+n4-round-meaning	概数の表す範囲	未着手		n4-oku-cho	tb-n4-round-meaning	rounding/7 rounding/8 rounding/14	rounding/7							専用の説明部品を要探索
+n5-scale10	小数を10で割る	未着手	n3-times10	n4-oku-cho	s5-scale-tenth	decimal-structure/1 decimal-structure/2 decimal-structure/3 decimal-structure/4 decimal-structure/5 decimal-structure/6 decimal-structure/7 decimal-structure/8	decimal-structure/1	app-37						動作・誤概念との対応を要精査
+o1-add-basic	基本の足し算 / くり上がりのある足し算	講義あり	o1-compose10		a-basic as-add-transfer	queue/1 queue/3 queue/5 combine/2 combine/3 combine/5 carry/1 carry/2 carry/3 carry/4 sugoroku/2 sugoroku/3 sugoroku/4	combine/3	app-16 app-20 app-56	carry	meaning-motion CarryData	carry/1	後の数を空きと残りに分け、動かしても合計が変わらないことを見せる。	分け方で迷う→十枠。補数は分かるが出発点も数える→数直線で移動を数える（手動）	学習効果未検証
+o1-add-meaning	XGADD	直接接続不足	n1-count											固有の確認先を要照合
+o1-addsub-2digit-simple	十のまとまりの加減	未着手	o1-add-basic o1-sub-basic		tb-o1-addsub-2digit-simple	numbers/12 numbers/13 numbers/14 numbers/15 numbers/16 numbers/17 early-tens/5 early-tens/6 early-tens/7	early-tens/7	app-31						動作・誤概念との対応を要精査
+o1-addsub-expression	XGEXPR	直接接続不足	o1-add-meaning o1-sub-meaning											固有の確認先を要照合
+o1-compose10	10になる組み合わせ / 10から引く計算	講義あり	n1-tens-unit	n1-number-as-sumdiff	a-complement as-sub-ten	group/4 make-ten/1 make-ten/2 take-ten/1 take-ten/2 borrow/1 remain/3 remain/4	make-ten/1	app-16 app-18 app-20 app-68	ten	app-68	make-ten/1	十枠の空きだけに丸を重ね、埋める前後の数を式にする。	あといくつで迷うとき。空きに重ねる	学習効果未検証
+o1-sub-basic	基本の引き算 / くり下がりのある引き算	未着手		o1-add-basic	as-sub-basic as-sub-transfer	queue/2 queue/4 queue/6 group/4 capacity/2 capacity/4 borrow/1 borrow/2 borrow/3 borrow/4 ten-bridge/1 ten-bridge/2 remain/1 remain/2 remain/3 remain/4	remain/1	app-42						動作・誤概念との対応を要精査
+o1-sub-meaning	XGSUB	直接接続不足	n1-count					app-42						固有の確認先を要照合
+o1-three-num	3つの数の足し算	未着手			s1-three-add	queue/7 three/1 three/2 three/3 three/4	three/1	app-56						動作・誤概念との対応を要精査
+o2-add-assoc	足すまとまりを変える	未着手		o2-add-exchange	tb-o2-add-assoc	strategy/1 strategy/2 strategy/3 strategy/5 strategy/7	strategy/1							専用の説明部品を要探索
+o2-add-exchange	足す順序を交換	未着手		o1-addsub-expression	tb-o2-add-exchange	g2-inverse-parts/1								専用の説明部品を要探索
+o2-addsub-3simple	三桁の簡単な計算	未着手	o2-addsub-column		tb-o2-addsub-3simple	column/9 column/10 column/15 column/16 column/17 column/18 written/2	column/15							専用の説明部品を要探索
+o2-addsub-column	2桁の足し算 / 2桁の引き算	未着手	o1-addsub-2digit-simple	o2-addsub-properties	s2-add-column s2-sub-column	column/2 column/3 column/4 column/7 column/8 column/9 column/10 column/12 column/13 column/14 prep/1 prep/2 prep/3 review/1 written-multiply/8 written/1 written/2 strategy/4 strategy/5 strategy/6 strategy/7	strategy/6	app-28 app-29						動作・誤概念との対応を要精査
+o2-addsub-properties	足し算と引き算の関係	未着手	o1-addsub-expression		tb-o2-addsub-properties	g2-inverse-parts/1 diagram/2 diagram/3 diagram/5 diagram/6 diagram/7 diagram/8	diagram/3							専用の説明部品を要探索
+o2-kuku	九九	未着手	o2-mul-meaning		s2-kuku	kuku/2 kuku/3 kuku/4 kuku/5 kuku/6 kuku/7 kuku/8 kuku/9 kuku/10 kuku/12	kuku/8	app-61						動作・誤概念との対応を要精査
+o2-mul-exchange	掛ける順序を交換	未着手		o2-mul-expression	tb-o2-mul-exchange	multiply/4 multiply/10	multiply/4							専用の説明部品を要探索
+o2-mul-expression	掛け算の式を作る	未着手	o2-mul-meaning		tb-o2-mul-expression	kuku/1 kuku/12 multiply/1 multiply/2 g2-factor-pairs/1 g2-factor-pairs/2	multiply/2							専用の説明部品を要探索
+o2-mul-meaning	一つ分といくつ分	未着手		o1-add-basic r2-product-view n1-group-count n2-group-count-strategy	tb-o2-mul-meaning	choose-operation/1 kuku/1 multiply/1 multiply/6 multiply/7	kuku/1	app-38 app-61						動作・誤概念との対応を要精査
+o2-mul-properties	一つ分増えたとき	未着手	o2-mul-expression		tb-o2-mul-properties	kuku/2 kuku/3 kuku/4 kuku/5 kuku/6 kuku/7 kuku/8 kuku/9 kuku/10 kuku/11 multiply/3 multiply/5	multiply/3							専用の説明部品を要探索
+o2-tens-mul	十のまとまりの掛け算	未着手	o2-kuku		tb-o2-tens-mul	multiply/8 multiply/10	multiply/8							専用の説明部品を要探索
+o3-addsub-large	大きな数の加減	未着手	o2-addsub-3simple		tb-o3-addsub-large	written/1 written/3 written/4 written/5 written/6 written/7 written/8 written/9 written/10	written/9	app-29						動作・誤概念との対応を要精査
+o3-check-strategy	掛け戻して検算	未着手		o3-distributive	tb-o3-check-strategy	division-remainder/4	division-remainder/4							専用の説明部品を要探索
+o3-distributive	分けて掛ける	未着手	o2-mul-properties		tb-o3-distributive	multiply/5 multiply/6 multiply/8 multiply/10	multiply/6							専用の説明部品を要探索
+o3-div-basic	わり算の基本 / 1で割る計算 / 0を割る計算	未着手	o2-kuku o3-div-meaning		b-basic b-one b-zero	division/3 division/4 division/6 division/7 division/8 division/9 large-division/1 large-division/2 large-division/3 large-division/6 split-division/1 split-division/2 review-three/1 review-three/5	division/6							専用の説明部品を要探索
+o3-div-meaning	いくつ分かを求める計算 / 等しく分ける計算	講義あり		o2-mul-meaning	b-group b-share	division/1 division/2 division/3 division/4 division/5 division/8 division/9 division/10 division/11 large-division/1 split-division/1 split-division/2	division/5	app-11	division	app-11 meaning-motion	division/1	同じ式で人数を先に決める配布と1組分を先に決める組作りを実演。数える対象を照らす。	割る数の意味で迷うとき。配る先と１組の個数を入れ替えて対照	学習効果未検証
+o3-div-relations	かけ算の空欄	未着手	o3-div-meaning		b-inverse	division/6 division/9 division/10 division/11 large-division/2 large-division/3 large-division/6 split-division/1 split-division/2 review-three/1 review-three/5	division/6	app-11						動作・誤概念との対応を要精査
+o3-div-rem	全員入るために必要な数 / あまりのあるわり算の商 / あまりを求める計算	未着手	o3-div-basic		b-ceiling b-quotient b-remainder	division-remainder/1 division-remainder/2 division-remainder/3 division-remainder/4 division-remainder/5 division-remainder/6	division-remainder/5	app-11 app-66						動作・誤概念との対応を要精査
+o3-estimate	掛け算の見当	未着手		o3-mul-column o3-addsub-large	tb-o3-estimate	grade-three-operations/4	grade-three-operations/4							専用の説明部品を要探索
+o3-mul-column	一の位から渡す繰り上がり / 2桁×1桁 / 一の位の部分積 / 繰り上がりを含む十の計算 / 2桁×2桁 / 一の位に書く数字	未着手	o2-kuku		s3-mul-carry s3-mul-column s3-mul-ones-product s3-mul-tens-value s3-mul-two s3-mul-write	written-multiply/1 written-multiply/2 written-multiply/3 written-multiply/4 written-multiply/5 written-multiply/6 written-multiply/7 written-multiply/8 written-multiply/9 written-multiply/10 multiply/7 multiply/11	written-multiply/7	app-6						動作・誤概念との対応を要精査
+o3-soroban	そろばんの珠を読む	未着手		n3-man f3-dec-meaning	tb-o3-soroban	soroban-g3/1 soroban-g3/2 soroban-g3/3 soroban-g3/4 soroban-g3/5 soroban-g3/6 soroban-g3/7	soroban-g3/1							専用の説明部品を要探索
+o4-div-column	大きな数のわり算	未着手	o3-div-basic		s4-div-column	division-column/1 division-column/2 division-column/3 division-column/4 division-column/5 division-column/6 division-column/7 division-column/8 division-column/9 division-column/10 division-column/12 division-column/13	division-column/5	app-10 app-52						動作・誤概念との対応を要精査
+o4-div-invariance	両方を同じ数倍した商	未着手	o4-div-properties		s4-div-invariance	division-column/11 division-column/13	division-column/11	app-66						動作・誤概念との対応を要精査
+o4-div-properties	同じ数で割っても商は同じ	未着手	o3-div-relations	o4-div-column	tb-o4-div-properties	division-column/11	division-column/11							専用の説明部品を要探索
+o4-four-properties	分配法則で計算	未着手		o2-mul-properties o2-addsub-properties	tb-o4-four-properties	division-column/1 calculation-rules/7 calculation-rules/8 calculation-rules/9 calculation-rules/10 calculation-rules/11 calculation-rules/12 calculation-rules/13 calculation-rules/14 calculation-rules/15	calculation-rules/11	app-56						動作・誤概念との対応を要精査
+o4-soroban	そろばんで小数を読む	未着手	o3-soroban	n4-oku-cho f4-dec-relative	tb-o4-soroban	soroban-g4/1 soroban-g4/2 soroban-g4/3 soroban-g4/4	soroban-g4/3							専用の説明部品を要探索
+o5-dec-properties	小数でも成り立つ計算法則	未着手		f5-dec-mul f5-dec-div	tb-o5-dec-properties	decimal-multiplication/6 decimal-multiplication/8 decimal-multiplication/9 decimal-multiplication/10	decimal-multiplication/6							専用の説明部品を要探索
+o6-frac-properties	分数でも成り立つ計算法則	未着手		f6-frac-mul f6-frac-div	tb-o6-frac-properties	g6-fraction-laws/1 fraction-distributive/1 fraction-distributive/2	fraction-distributive/1							専用の説明部品を要探索
+r2-product-view	積の表で変化を見る	未着手		n1-tens-unit	tb-r2-product-view	kuku/11 g2-factor-pairs/1 g2-factor-pairs/2	kuku/11	app-38						動作・誤概念との対応を要精査
+r3-relative-number	何倍で比較する	未着手			tb-r3-relative-number	times-comparison/1 times-comparison/2 times-comparison/3 times-comparison/4 times-comparison/5 times-comparison/6	times-comparison/5							専用の説明部品を要探索
+r4-base-comparison	基準を入れ替える	未着手			tb-r4-base-comparison	multiples/1 multiples/6 multiples/7 multiples/9 multiples/10 multiples/11 multiples/12 multiples/13	multiples/6	app-50						動作・誤概念との対応を要精査
+r4-change-feature	変化の決まりを言葉にする	未着手	r4-find-related-quantity	r4-table-expression	tb-r4-change-feature	change-patterns/2 change-patterns/4 change-patterns/5 change-patterns/6	change-patterns/5							専用の説明部品を要探索
+r4-covary	二つの量の増減	未着手			tb-r4-covary	change-patterns/1 change-patterns/2 change-patterns/3 change-patterns/4 change-patterns/5 change-patterns/11	change-patterns/5							専用の説明部品を要探索
+r4-difference-or-ratio	差と倍の使い分け	未着手		r4-simple-ratio	tb-r4-difference-or-ratio	multiples/5 multiples/7 multiples/12 multiples/13	multiples/5	app-50						動作・誤概念との対応を要精査
+r4-find-related-quantity	関連する量を選ぶ	未着手		r4-covary	tb-r4-find-related-quantity	multiples/1 multiples/2 multiples/3 multiples/4 multiples/8 multiples/9	multiples/1							専用の説明部品を要探索
+r4-linegraph-relation	変化のグラフ	未着手	r4-covary		tb-r4-linegraph-relation	line-graph/12 line-graph/13	line-graph/13							専用の説明部品を要探索
+r4-simple-ratio	簡単な割合	未着手	r4-base-comparison		tb-r4-simple-ratio	multiples/2 multiples/4 multiples/8 multiples/9 multiples/10 multiples/11 multiples/12 multiples/13	multiples/2							専用の説明部品を要探索
+r4-table-expression	表から式の決まりへ	未着手	r4-covary		tb-r4-table-expression	change-patterns/6 change-patterns/7 change-patterns/8 change-patterns/9 change-patterns/10 change-patterns/11	change-patterns/7							専用の説明部品を要探索
+r5-per-unit	単位量あたり	未着手	r5-unitize-per1	r5-simple-prop	s5-unit	g5-choose-unit/1 unit-speed/1 unit-speed/2 unit-speed/3 unit-speed/5 unit-speed/9	unit-speed/2							専用の説明部品を要探索
+r5-percent	百分率	未着手	r5-ratio-meaning	r5-percent-expression	s5-percent	percentage-ratio/3 percentage-ratio/4 percentage-ratio/7	percentage-ratio/3							専用の説明部品を要探索
+r5-percent-expression	小数・百分率の相互変換	未着手	r5-ratio-meaning		tb-r5-percent-expression	percentage-ratio/2 percentage-ratio/4 percentage-ratio/8 g5-wari/1 g5-wari/2	percentage-ratio/4							専用の説明部品を要探索
+r5-proportional-assumption	比例を仮定してよいか	未着手		r5-ratio-meaning	tb-r5-proportional-assumption	match-patterns/1 match-patterns/2 match-patterns/3 match-patterns/4 match-patterns/5 match-patterns/6 match-patterns/7 simple-proportion/6 simple-proportion/7	simple-proportion/6							専用の説明部品を要探索
+r5-ratio-meaning	割合からもとにする量 / 割合から比べる量	未着手	r4-simple-ratio r4-base-comparison	f4-dec-times f5-frac-number-rel	s5-base s5-part	g5-ratio-two-bases/1 decimal-times/3 decimal-times/4 decimal-times/6 decimal-times/7 percentage-ratio/3 percentage-ratio/5 percentage-ratio/6 percentage-ratio/7 percentage-ratio/8	percentage-ratio/6							専用の説明部品を要探索
+r5-simple-prop	簡単な比例	未着手	r4-table-expression		tb-r5-simple-prop	simple-proportion/1 simple-proportion/2 simple-proportion/3 simple-proportion/4 simple-proportion/5 simple-proportion/6 simple-proportion/7	simple-proportion/3							専用の説明部品を要探索
+r5-speed	速さ	未着手	r5-per-unit		s5-speed	unit-speed/4 unit-speed/5 unit-speed/6 unit-speed/9	unit-speed/5							専用の説明部品を要探索
+r5-speed-three	道のり・速さ・時間	未着手	r5-speed	r5-unitize-per1	tb-r5-speed-three	unit-speed/6 unit-speed/7 unit-speed/8 unit-speed/9	unit-speed/8							専用の説明部品を要探索
+r5-unitize-per1	1あたりを基準にする	未着手			tb-r5-unitize-per1	g5-choose-unit/1 unit-speed/1 unit-speed/2 unit-speed/3 unit-speed/4	unit-speed/2							専用の説明部品を要探索
+r6-inverse-prop	反比例	未着手			s6-inverse	proportional-change/5 proportional-change/6 proportional-change/7 proportional-change/8 proportional-change/9	proportional-change/5							専用の説明部品を要探索
+r6-prop-apply	比例を使った推測	未着手	r6-proportion	x-all-model	tb-r6-prop-apply	proportional-change/3 proportional-change/9	proportional-change/3							専用の説明部品を要探索
+r6-proportion	比例	未着手	r5-simple-prop	r5-ratio-meaning	s6-proportion	proportional-change/1 proportional-change/2 proportional-change/3 proportional-change/4 proportional-change/6 proportional-change/8 proportional-change/9	proportional-change/2							専用の説明部品を要探索
+r6-ratio	比で分ける	未着手	r6-ratio-equivalent r6-ratio-meaning	r5-ratio-meaning	tb-r6-ratio	ratio/7 ratio/8	ratio/7							専用の説明部品を要探索
+r6-ratio-equivalent	等しい比	未着手	r6-ratio-meaning		s6-ratio	ratio/4 ratio/5 ratio/6 ratio/8	ratio/4							専用の説明部品を要探索
+r6-ratio-meaning	比の単位を見る	未着手		r5-ratio-meaning	tb-r6-ratio-meaning	ratio/1 ratio/2 ratio/3 ratio/8	ratio/3							専用の説明部品を要探索
+r6-scale	比と縮尺	未着手	r6-ratio		tb-r6-scale	scale-drawings/7 scale-drawings/8	scale-drawings/7							専用の説明部品を要探索
+x-all-communicate	根拠を添えて説明	未着手			tb-x-all-communicate	concept-bridges/1	concept-bridges/1							専用の説明部品を要探索
+x-all-model	モデルの条件	未着手			tb-x-all-model	calculation-rules/6	calculation-rules/6							専用の説明部品を要探索
+x-all-reflect	計算を振り返る	未着手			tb-x-all-reflect	concept-bridges/3	concept-bridges/3							専用の説明部品を要探索
+x1-picture-to-expression	絵の二群を式にする	未着手		o1-addsub-expression	tb-x1-picture-to-expression	queue/1 queue/2 queue/3 queue/4 queue/5 queue/6 queue/7 combine/2 combine/3 combine/4 combine/5 three/1 three/2 three/3 three/4 remain/1 remain/2 remain/3 remain/4	combine/2							専用の説明部品を要探索
+x1-read-expression	式から場面へ	未着手		x1-picture-to-expression	tb-x1-read-expression	equation-scene/1	equation-scene/1							専用の説明部品を要探索
+x2-mul-expression-read	掛け算の式を読む	未着手		o2-mul-expression	tb-x2-mul-expression-read	multiply/2	multiply/2							専用の説明部品を要探索
+x2-parens-box	括弧と□	未着手		o1-addsub-expression	tb-x2-parens-box	strategy/1	strategy/1							専用の説明部品を要探索
+x2-word-op-choice	場面に合う演算	未着手		x1-picture-to-expression o2-mul-expression x-all-model	tb-x2-word-op-choice	choose-operation/1 column/5 column/11 diagram/1 diagram/2 diagram/3 diagram/4 diagram/5 diagram/6 diagram/7 diagram/8 review/2 written/8	diagram/8							専用の説明部品を要探索
+x3-box-expression	□を使って表す	未着手		x2-word-op-choice	tb-x3-box-expression	g3-substitute/1 unknown-equation/1 unknown-equation/2 unknown-equation/3 unknown-equation/4 unknown-equation/5	unknown-equation/2							専用の説明部品を要探索
+x3-diagram-expression	テープ図から未知量へ	未着手		x3-box-expression	tb-x3-diagram-expression	unknown-equation/1 unknown-equation/3 unknown-equation/4 unknown-equation/5	unknown-equation/4							専用の説明部品を要探索
+x4-formula	公式へ値を入れる	未着手		x4-symbol-expression	tb-x4-formula	area-measure/3	area-measure/3							専用の説明部品を要探索
+x4-formula-generalize	どの長方形にも使う式	未着手		x4-formula	tb-x4-formula-generalize	g4-build-general-rule/1 concept-bridges/1	concept-bridges/1							専用の説明部品を要探索
+x4-mixed-expression	計算の順序	未着手		o4-four-properties	s4-order	calculation-rules/1 calculation-rules/2 calculation-rules/3 calculation-rules/4 calculation-rules/5 calculation-rules/6 calculation-rules/15	calculation-rules/1							専用の説明部品を要探索
+x4-symbol-expression	二つの記号の関係	未着手	x3-box-expression		tb-x4-symbol-expression	g4-build-general-rule/1 concept-bridges/2 concept-bridges/4 concept-bridges/5	concept-bridges/2							専用の説明部品を要探索
+x5-expression-read-general	数量の式を読む	未着手		x5-quantity-expression	tb-x5-expression-read-general	simple-proportion/9	simple-proportion/9							専用の説明部品を要探索
+x5-quantity-expression	単位量を式にする	未着手		x4-formula	tb-x5-quantity-expression	simple-proportion/8	simple-proportion/8							専用の説明部品を要探索
+x6-letter-expression	文字式への代入	未着手	x5-quantity-expression x6-letter-meaning		s6-letter	letter-expressions/2 letter-expressions/4 letter-expressions/5 letter-expressions/6 letter-expressions/7	letter-expressions/2							専用の説明部品を要探索
+x6-letter-meaning	変わる量を文字で表す	未着手	x5-quantity-expression		tb-x6-letter-meaning	letter-expressions/1 letter-expressions/2 letter-expressions/3 letter-expressions/4 letter-expressions/5 letter-expressions/6 letter-expressions/7	letter-expressions/1							専用の説明部品を要探索

@@ -10,7 +10,7 @@ function server(){
   const file=p.startsWith(root)?path.join(__dirname,'../../sansu-tutor-practice',p.slice(root.length)):path.join(docs,p.replace(/^\/shogakusansu-trial\//,'/'))
   fs.readFile(file,(err,data)=>{
    if(err)return res.writeHead(404).end()
-   res.setHeader('Content-Type',({html:'text/html',js:'text/javascript',mjs:'text/javascript',json:'application/json',css:'text/css',svg:'image/svg+xml'})[p.split('.').pop()]||'application/octet-stream')
+   res.setHeader('Content-Type',({html:'text/html',js:'text/javascript',mjs:'text/javascript',json:'application/json',css:'text/css',svg:'image/svg+xml',mp3:'audio/mpeg'})[p.split('.').pop()]||'application/octet-stream')
    res.end(data)
   })
  })

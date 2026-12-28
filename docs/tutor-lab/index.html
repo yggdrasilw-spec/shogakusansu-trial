@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://yggdrasilw-spec.github.io/sonohoka/edu-feedback/v1/ https://www.gstatic.com/firebasejs/; connect-src https://*.googleapis.com; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://yggdrasilw-spec.github.io/sonohoka/edu-feedback/v1/ https://www.gstatic.com/firebasejs/; media-src 'self'; connect-src https://*.googleapis.com; form-action 'none'; base-uri 'none'">
 <title>算数ステップ｜個別レッスン β版</title>
 <style>*{box-sizing:border-box}
 :root{--ink:#18344a;--muted:#466476;--sea:#086960;--mist:#e0f3ed;--line:#ccdeda;--paper:#fff;--gold:#e78b27}
@@ -104,11 +104,48 @@ a{display:inline-block}
 @media(max-width:410px){
  .loose:has(.pick),.stock:has(.pick){max-width:202px;margin-inline:auto}
 }
+[hidden]{display:none!important}
+body.showing #history,body.showing #status,body.showing #home{display:none}
+.catalogue h1{margin:8px 0}
+.catalogue>p{margin:0 0 14px;color:var(--muted)}
+.catalogue>small,.filmline small{color:var(--sea);font-weight:700}
+.showgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.showgrid a{display:flex;align-items:center;gap:10px;color:var(--ink);border:1px solid #b9d6cf;min-height:89px;padding:10px;text-decoration:none;font-size:1em}
+.showgrid svg{width:68px;flex-shrink:0}
+.showgrid small{display:block;color:var(--muted);font-size:.8em;font-weight:500}
+.catalogue h2{font-size:1em;line-height:1.3;margin:16px 0 8px}
+.catalogue .former{margin:22px 0}
+.former summary{padding:12px 0}
+#movie{max-width:730px;padding-top:0;line-height:1.4}
+.filmline{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#movie h1{font-size:clamp(20px,4.5vw,27px);margin:3px 0 9px}
+#movie .sheet{border:1px solid #bed7d0;background:white;border-radius:18px;padding:12px}
+.sheet svg{display:block;max-height:clamp(202px,40vh,337px);width:100%;margin:auto}
+#filmCaption{margin:5px auto 2px;font-size:clamp(19px,3.8vw,24px);font-weight:700;min-height:3em;text-align:center;max-width:24em;text-wrap:pretty}
+#movie button,#movie a,#close-film{padding:8px 12px;min-height:46px;line-height:1.35}
+#movie a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+#movie .transport{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:7px;margin:14px 0 6px}
+#movie :disabled{opacity:.5}
+#movie .secondary,#filmMore,#follow{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#movie .secondary>*{flex:1 auto;font-size:.87em}
+#movie .stepmarks{display:flex;gap:4px;margin:5px 0}
+.stepmarks i{height:6px;flex:1;border-radius:5px;background:#dce9e6}
+.stepmarks .seen{background:#128677}
+#movie #follow{padding-top:12px;border-top:1px solid #add0c8}
+#movie #follow>*{flex:auto}
+#movie #follow .guide{width:100%;font-size:.9em;color:var(--muted)}
+#movie #filmMore{font-size:.9em}
+#movie #filmMore>*{flex:auto}
+#movie button:focus-visible,#movie a:focus-visible,.catalogue a:focus-visible{outline:3px solid #9f440e;outline-offset:2px}
+@media(max-width:650px){.showgrid{grid-template-columns:1fr;gap:7px}.showgrid a{min-height:76px;padding:6px 12px}.showgrid svg{width:64px}}
+@media(max-width:420px){#movie,.catalogue{padding-inline:8px}#movie .sheet{padding:7px}#movie button,#movie a{padding:8px 7px}#movie .transport{font-size:16px}.filmline small{font-size:14px}#filmCaption{min-height:4.2em}.catalogue h1{font-size:23px}.catalogue>p{font-size:16px}body.showing header{min-height:56px}}
+@media(max-height:500px) and (min-width:620px){#movie .sheet{display:flex;align-items:center}#movie .sheet svg{width:58%;max-height:180px}#filmCaption{max-width:40%;font-size:17px}}
+
 </style></head>
 <body>
-<header><span class="brand"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><rect x="0" y="21" width="9" height="9" rx="2" fill="#f4a444"/><rect x="11" y="12" width="9" height="18" rx="2" fill="#149085"/><rect x="22" y="2" width="9" height="28" rx="2" fill="#105b62"/></svg>算数ステップ</span><button data-act="home" id="home">もくじ</button></header>
+<header><span class="brand"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><rect x="0" y="21" width="9" height="9" rx="2" fill="#f4a444"/><rect x="11" y="12" width="9" height="18" rx="2" fill="#149085"/><rect x="22" y="2" width="9" height="28" rx="2" fill="#105b62"/></svg>算数ステップ</span><button data-act="home" id="home">もくじ</button><button type="button" id="close-film" hidden>もくじ</button></header><main id="movie" hidden></main>
 <main id="root"></main>
-<footer><p id="status" role="status"></p><details id="history"><summary>取り組みの記録を見る</summary><div id="entries"></div></details><span data-edu-feedback="edu-app-72" data-edu-title="さんすうステップ trial" data-edu-version="path-v2"></span></footer>
+<footer><p id="status" role="status"></p><details id="history"><summary>取り組みの記録を見る</summary><div id="entries"></div></details><span data-edu-feedback="edu-app-72" data-edu-title="さんすうステップ trial" data-edu-version="path-v2"></span><details><summary>おはなしの声について</summary>HTS Voice “Mei” © 2009–2013 Nagoya Institute of Technology, Department of Computer Science. <a href="https://www.mmdagent.jp/">MMDAgent Project Team</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a><p>解説用に合成し、話速・高さ・音量を調整しました。</p></details></footer>
 <script>
 'use strict'
 const {build,gcd}=(()=>{
@@ -603,6 +640,512 @@ const reserved={carry:[0,1,3,6,7],division:[1],fraction:[]}
 function availableSeen(id){return [...store.seen[id],...reserved[id]]}
 // Called after the existing record has been restored.
 
+const lecture=(()=>{
+// Concept, follow-up topic, optional concrete practice, and explanation only.
+// Numerical examples are authored separately from the independent check pools.
+const shows=[
+ ['match','m-correspondence','ひとつに ひとつ','りんごと しるし','s1-match-visual','group/1',[3,4],'りんごに印を一つずつ運ぶ。大きさを変えても印の数は変えない。','app-68'],
+ ['count','n1-count','かぞえる','さいごの かず','s1-count-visual','group/3',[4,3,0],'指す位置と数詞を合わせ、最後の数で全体を示す。空の場合も見せる。','app-15 app-68'],
+ ['compare','n1-compare','どちらが おおい？','はしを そろえる','s1-compare-visual','group/5',[[4,3],[3,4],[3,3]],'列の長さを変えてから一対一に結び、余りで多少と同数を説明する。','app-68'],
+ ['bundle','n1-tens-unit','10の まとまり','たばと ばら','s1-tens','early-tens/1',[14,17],'10本にひもをかけ、束を動かして十の位の1とばらの本数を対応させる。','app-30'],
+ ['ten','o1-compose10','10を つくる','あきの かず','a-complement','make-ten/1',[7,6],'十枠の空きだけに丸を重ね、埋める前後の数を式にする。','app-68'],
+ ['carry','o1-add-basic','くりあがり','10に うつす','as-add-transfer','carry/1',[[8,4],[6,5]],'後の数を空きと残りに分け、動かしても合計が変わらないことを見せる。','meaning-motion CarryData'],
+ ['division','o3-div-meaning','わり算の いみ','わける・まとめる','b-share','division/1',[[3,4],[2,3]],'同じ式で人数を先に決める配布と1組分を先に決める組作りを実演。数える対象を照らす。','app-11 meaning-motion'],
+ ['fraction','f5-frac-addsub-diffden','分数の たし算','ひと切れの はば','c-add','fraction-add-subtract/1',[[1,3,1,6],[1,2,1,5]],'帯の長さを変えずに線を増やし、同じ幅の小片だけを移して数える。','app-97 GradeFiveDivisionFraction']
+].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
+if(typeof module!=='undefined')module.exports=shows
+
+// sonohoka 91042e91d306707e1f5e31710f1f0a06f66cc294
+// dot-kazoe-finger.getLocalDots (single rows), 1000_dots.updatePlaceValue,
+// 1nen_first_kazu_gainen.cmp/ten. No game controls, storage, or network.
+function getLocalDots(count, pattern, r) {
+  const pts = [];
+  const step = r * 2.5; // ドット間隔
+
+  if (pattern === 'horizontal') {
+    for (let i = 0; i < count; i++)
+      pts.push([(i - (count - 1) / 2) * step, 0]);
+
+  } else if (pattern === 'vertical') {
+    for (let i = 0; i < count; i++)
+      pts.push([0, (i - (count - 1) / 2) * step]);
+
+  } else if (pattern === 'diagonal') {
+    // 右肩上がり斜め列
+    for (let i = 0; i < count; i++)
+      pts.push([(i - (count - 1) / 2) * step * 0.85, (i - (count - 1) / 2) * step * -0.85]);
+  }
+  return pts
+}
+function readTens(value){
+  const tens = Math.floor((value % 100) / 10);
+    const ones = value % 10;
+  return {tens,ones}
+}
+function pairCounts(p){const na=p.a[1],nb=p.b[1],need=Math.min(na,nb),d=na-nb; return {na,nb,need,d}}
+const splitTen=a=>[a,10-a]
+
+// Pictures carry stable identities. Playback moves the existing mathematical
+// objects between the explicit states, including when replaying a step.
+const ink='#12394b',sea='#08796b',sun='#ffb54e',navy='#205493'
+const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+const at=(k,x,y,art)=>`<g data-piece="${k}" transform="translate(${x} ${y})">${art}</g>`
+const line=(x,y,u,v,c=ink,w=3,style='')=>`<path d="M${x} ${y} L${u} ${v}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${style}/>`
+const box=(x,y,w,h,fill='none',c=ink,r=8,style='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${c}" stroke-width="2" rx="${r}" ${style}/>`
+const word=(x,y,t,size=23,c=ink)=>`<text text-anchor="middle" x="${x}" y="${y}" fill="${c}" font-size="${size}" font-weight="700">${t}</text>`
+const ball=(r=14,c=sea)=>`<circle r="${r}" stroke="${c===sea?'#054d49':'#995114'}" fill="${c}" stroke-width="2"/>`
+const point=(x,y)=>at('finger',x,y,'<path d="M-9 -13 L0 0 L9 -13 M0 -13 V-26" stroke="#aa460e" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>')
+const halo=(x,y,w,h)=>box(x,y,w,h,'#fff3cf','#bb6416',12)
+const frame=(caption,art,spoken=caption)=>({caption,art,spoken})
+function fruit(i,kind,scale=1){
+ const pear=kind==='pear'
+ return `<g transform="scale(${scale})"><path d="M-1 -11 Q-2 -21 5 -23" stroke="#664534" stroke-width="4" fill="none"/><path d="M0 -17 Q-10 -28 -17 -21 Q-10 -13 0 -17" fill="#317143"/><path d="${pear?'M0 -15 C-11 -16 -8 -7 -15 1 C-24 25 24 25 15 1 C9 -6 11 -16 0 -15':'M0 -13 C-25 -25 -25 10 -10 17 Q-5 20 0 17 Q5 20 10 17 C25 10 25 -25 0 -13'}" fill="${pear?'#f2b93e':'#de5144'}" stroke="${pear?'#a46413':'#a5342c'}" stroke-width="2"/><path d="M-10 1 Q-10 -5 -6 -6" stroke="#ffe8cb" stroke-width="4" fill="none" stroke-linecap="round"/></g>`
+}
+function firstPictures(id,n,variant){
+ const out=[],matching=id==='match'
+ const positions=getLocalDots(n,variant&&!matching?'diagonal':'horizontal',26)
+ const name=variant&&!matching?'くだもの':'りんご'
+ if(!n)return [frame('おさらに りんごが 1こ。',box(74,38,252,126,'#e7f5f1',sea,62)+at('apple',200,100,fruit(0))),
+  frame('1こを おさらから 出すよ。',box(74,38,252,126,'#e7f5f1',sea,62)+at('apple',365,187,fruit(0))),
+  frame('おさらに ひとつも ない。これを 0こ と いうよ。',box(74,38,252,126,'#e7f5f1',sea,62)+word(200,112,'0こ',40)+at('apple',365,187,fruit(0)),'おさらに ひとつも ない。これを れいこ と いうよ。')]
+ for(let step=0;step<=n+1;step++){
+  const done=step>n
+  let art=done?halo(50,42,300,128):''
+  positions.forEach(([dx,dy],i)=>{
+   const x=200+dx,y=84+(done?0:dy*.56)
+   const active=i===step-1,marked=i<step
+   if(matching){
+    art+=line(x,111,x,138,marked?sea:'#bbccca',3,'stroke-dasharray="4 5"')
+    art+=at('mark'+i,x,marked?149:201,ball(12))
+   }
+   art+=at('fruit'+i,x,y,fruit(i,!matching&&variant&&i===1?'pear':'apple',variant?[.77,1.15,.88,1.05][i]:1))
+   if(active)art+=point(x,y-29)
+   if(!matching&&marked)art+=at('num'+i,x,y+48,word(0,0,i+1,25,active?'#a54710':navy))
+  })
+  if(done)art+=word(200,211,matching?'ひとつに ひとつ':name+'　'+n+'こ',26)
+  const line1=matching?(variant?'小さくても 大きくても、しるしは ひとつずつ。':'下の まるを、りんごに ひとつずつ つけるよ。'):
+    (variant?'りんごも なしも くだもの。下の 左から かぞえるよ。':'左から ひとつずつ ゆびを さすよ。')
+  const line2=matching?(step===1?'左から。ここに ひとつ。':step===n?'さいごの りんごにも ひとつ。':'つぎにも ひとつ。'):
+   ['','いち。','に。','さん。','よん。'][step]
+  const end=matching?'どの りんごにも しるしが ひとつ。あまりも ないね。':'さいごに 言った「'+n+'」が、ぜんぶの かずだよ。'
+  out.push(frame(!step?line1:done?end:line2,art))
+ }
+ return out
+}
+function comparison([a,b],tower){
+ const {need,d}=pairCounts({a:['りんご',a],b:['なし',b]})
+ const out=[],name=d>0?'りんご':'なし'
+ for(let k=0;k<=need+2;k++){
+  const end=k===need+2,matched=Math.min(need,k-1)
+  const gap=68,x0=96
+  let art=tower?line(64,181,336,181):''
+  for(let i=0;i<matched;i++){
+   if(tower)art+=line(148,162-i*38,252,162-i*38,sea,3,'stroke-dasharray="6 6"')
+   else art+=line(x0+i*gap,84,x0+i*gap,130,sea,5)
+  }
+  ;[a,b].forEach((n,j)=>{
+   const last=end&&n>need
+   if(tower)art+=word(j?272:128,210,j?'なし':'りんご',19)
+   for(let i=0;i<n;i++){
+    const x=tower?(j?272:128):!k?200+(i-(n-1)/2)*(n===3&&(!j||a!==b)?135:64):x0+i*gap
+    const y=tower?162-38*i:j?154:62
+    if(last&&i===need)art+=tower?halo(x-23,y-21,46,42):halo(x-28,y-29,56,53)
+    art+=at('pair'+j+'-'+i,x,y,tower&&k?box(-18,-18,36,36,j?'#ffcc62':'#f4846e',ink,5):fruit(i,j?'pear':'apple',tower?.78:1))
+   }
+  })
+  if(!tower&&matched>0&&!end)art+=point(x0+(matched-1)*gap,29)
+  if(end)art+=word(200,tower?19:212,d?name+'が 1こ おおい':'おなじ かず',23)
+  const text=!k?(tower?'下を そろえて つむよ。':'ならびの ながさは、すきまで かわるよ。'):
+   k===1?(tower?'1こを 同じ 大きさの つみき 1こに かえたよ。':'左の はしと、すきまを そろえたよ。'):
+   end?(d?name+'が 1こ あまった。だから '+name+'の ほうが おおいね。':'どちらも あまらない。おなじ かずだね。'):
+   tower?matched+'だんめまで いっしょ。':matched+'くみ。ひとつずつ むすぶよ。'
+  out.push(frame(text,art))
+ }
+ return out
+}
+function bundle(n){
+ const {ones,tens}=readTens(n)
+ const out=[]
+ for(let k=0;k<=4;k++){
+  const tied=k>=2,placed=k>=3
+  let art=k===1?halo(38,48,196,117):''
+  if(placed)art+=box(22,6,356,158,'#fff',ink)+line(200,6,200,164)+word(111,32,'十の くらい',19)+word(290,32,'一の くらい',19)
+  for(let i=0;i<n;i++){
+   const loose=i>=10
+   const x=loose?(placed?221:252)+19*(i-10):tied?(placed?57:83)+12*i:51+i*19
+   art+=at('stick'+i,x,placed?95:104,box(-5,-45,10,90,loose&&k?'#ffca6e':'#66c6b5',loose&&k?'#984505':'#166354',4))
+  }
+  if(tied)art+=at('cord',placed?111:137,placed?97:107,box(-63,-9,126,18,'#2864ae',navy,4))
+  if(k===1)art+=word(142,37,'10ぽん')
+  if(k===2)art+=word(136,195,'1たば')+word(300,195,'ばら '+ones+'ほん',19)
+  if(k===3)art+=word(110,199,tens,31)+word(290,199,ones,31)
+  if(k===4)art+=word(200,202,'10 ＋ '+ones+' ＝ '+n,29)
+  out.push(frame(['ぼうを まとめて みよう。','左の 10ぽんに ちゅうもく。','10ぽんを ひもで まとめると、1たば。','十の くらいの 1 は、10ぽんの たばが ひとつ。','1たばは 10ぽん。ばらと あわせて '+n+'ほん。'][k],art))
+ }
+ return out
+}
+
+function tenPicture(a,b){
+ const carry=b!=null, gap=splitTen(a)[1], rest=carry?b-gap:0
+ const {frames}=build({topic:carry?'as-add-transfer':'a-complement',parameters:{a,b}},'lesson')
+ const out=[]
+ for(let k=0;k<5;k++){
+  let art=''
+  if(k===3)art+=halo(8,18,248,155)
+  art+=many(10,i=>box(18+46*(i%5),30+54*Math.floor(i/5),44,44,i>=a&&k===1?'#ffecbf':'#f3faf9',i>=a&&k===1?'#a84e09':'#759991',6))
+  art+=many(a,i=>at('base'+i,40+46*(i%5),52+54*Math.floor(i/5),ball(16)))
+  if(k===1)art+=many(gap,i=>word(40+46*((i+a)%5),115,i+1,21,'#964212'))
+  const arriving=frames[1].objects.filter(o=>o.id.startsWith('1-'))
+  if(carry||k>=1)art+=many(carry?b:gap,i=>{
+   const moved=k>=2&&i<gap
+   const t=moved?arriving[i]:null
+   const x=t?40+(t.x-46)*46/43:294+(i%2)*45
+   const y=t?52+(t.y-90)*54/43:37+44*Math.floor(i/2)
+   return at('gold'+i,x,y,ball(16,sun))
+  })
+  if(k>=2)art+=word(132,159,'10',23,sea)
+  if(k===3&&carry)art+=word(319,177,'のこり '+rest,18)
+  art+=word(200,210,k===4?(carry?a+' ＋ '+b+' ＝ 10 ＋ '+rest+' ＝ '+(a+b):a+' ＋ '+gap+' ＝ 10'):
+    k===3&&carry?b+' を '+gap+' と '+rest+' に わけたよ':k===2||k===3?a+' ＋ '+gap+' ＝ 10':
+    k===1?'あきは '+gap+'こ':carry?a+' ＋ '+b:'いま '+a+'こ',24)
+  out.push(frame([
+   carry?'左に '+a+'こ、右に '+b+'こ。左の わくを 見てね。':'上も 下も 5こずつ。いっぱいで 10こだよ。',
+   'あいている ところを かぞえると、あと '+gap+'こ。',
+   carry?'右から '+gap+'こだけ うつすと、左は 10こ。':'あきに 1こずつ 入れると、ぴったり 10こ。',
+   carry?'うつしたのは '+gap+'こ。右には '+rest+'こ のこったね。':'あいていた ところと、足した かずは おなじだね。',
+   carry?'うつしても ぜんぶの かずは かわらない。10と '+rest+'で '+(a+b)+'。':a+'と '+gap+'を あわせて 10だよ。'
+  ][k],art))
+ }
+ return out
+}
+function jumps([a,b]){
+ const {gap,rest,total}=parts([a,b]),x=n=>30+340*(n-a)/(b+1)
+ return Array.from({length:4},(_,k)=>{
+  let art=line(18,126,382,126)
+  for(let n=a;n<=total+1;n++)art+=line(x(n),116,x(n),136)+word(x(n),164,n,20,n===10?navy:ink)
+  const arc=(from,to,t,c)=>`<path d="M${x(from)} 103 Q${(x(from)+x(to))/2} 7 ${x(to)} 103" stroke="${c}" fill="none" stroke-width="4"/>`+word((x(from)+x(to))/2,42,'＋'+t,23,c)
+  if(k>=1)art+=arc(a,10,gap,navy)
+  if(k>=2)art+=arc(10,total,rest,'#a34b0b')
+  art+=at('jump',x(k===0?a:k===1?10:total),105,ball(10))
+  art+=word(200,208,k===3?a+' ＋ '+b+' ＝ '+total:k===0?a+' ＋ '+b:b+' ＝ '+gap+' ＋ '+rest,25)
+  return frame([a+'から '+b+'つ すすむよ。出発の しるしは かぞえないよ。',gap+'つ すすんで、ちょうど 10。','あと '+rest+'つ すすむと '+total+'。','二つの うごきを あわせると、'+b+'つ すすんだね。'][k],art)
+ })
+}
+function divide([d,q]){
+ const out=[]
+ for(const share of [true,false]){
+  const f=build({topic:share?'b-share':'b-group',parameters:{d,q}},'lesson').frames
+  const columns=share?d:q, width=372/columns
+  f.forEach((state,k)=>{
+   const end=!!state.answer
+   let art=word(200,25,share?d+'人に おなじ かずずつ':d+'こずつ ひとくみ',22)
+   state.groups.forEach((g,i)=>{
+    const left=14+i*width
+    if(end&&(!share||!i))art+=halo(left+2,87,width-4,87)
+    art+=box(left+4,91,width-8,80,'none',sea,12)+word(left+width/2,115,share?(i+1)+'人め':(i+1)+'くみ',18)
+   })
+   state.objects.forEach((o,i)=>{
+    const moved=o.group!==undefined
+    const per=share?q:d
+    const j=share?Math.floor(i/d):i%d
+    const x=moved?14+(o.group+.5)*width+(j-(per-1)/2)*24:200+(i-(d*q-1)/2)*27
+    art+=at('seed'+i,x,moved?144:54,ball(10))
+   })
+   if(end&&share)art+=point(14+width/2,83)
+   art+=word(200,211,d*q+' ÷ '+d+(end?' ＝ '+q+(share?'　1人に '+q+'こ':'　'+q+'くみ'):''),22)
+   const caption=!k?(share?d*q+'こを '+d+'人に わけるよ。人の わくを さきに おくよ。':'同じ '+d*q+'こ。今度は '+d+'こで ひとくみに するよ。'):
+    end?(share?'見るのは 1人の わくの 中。1人分は '+q+'こ。':'数えるのは わくの かず。答えの '+q+'は、くみの かずだね。'):
+    share?'みんなに 1こずつ。いま 1人に '+k+'こ。':d+'こを まとめたよ。いま '+k+'くみ。'
+   out.push(frame(caption,art))
+  })
+ }
+ return out
+}
+function fractions(row,grid){
+ const {a,b,c,d,m}=model('fraction',row),up=a*m/b,low=c*m/d
+ const out=[],piece=336/m
+ const strip=(y,den,n,fill)=>box(32,y,336,46,'white',ink,0)+box(32,y,336*n/den,46,fill,ink,0)+many(den-1,i=>line(32+336*(i+1)/den,y,32+336*(i+1)/den,y+46,ink,2))
+ for(let k=0;k<=4;k++){
+  let art=''
+  if(grid){
+   const cols=m/b,w=168/cols,h=116/b
+   for(const x of [18,214]){
+    art+=box(x,44,168,116,'#fff',ink,0)
+    if(x===18)art+=box(x,44,168,h,'#85d6c2',ink,0)
+    if(k||x===18||m===d)art+=many(b-1,i=>line(x,44+(i+1)*h,x+168,44+(i+1)*h))
+    if(k||x===214)art+=many(cols-1,i=>line(x+(i+1)*w,44,x+(i+1)*w,160))
+   }
+   for(let i=0;i<low;i++)art+=at('tile'+i,k>=3?18+i*w:214,k>=3?44+h:44+i*h,box(0,0,w,h,'#ffcb76',ink,0))
+   art+=k>=3?word(200,31,'緑 '+up+'ます ＋ オレンジ '+low+'ます',20):word(102,31,k?'緑 '+up+'ます':b+'分の1',20)+word(298,31,k?'オレンジ '+low+'ます':d+'分の1',20)
+   if(k>=2)art+=word(200,204,k===2?'1まい ＝ '+m+'ます':k===3?up+' ＋ '+low+' ＝ '+(up+low):m+'分の'+(up+low),25)
+   out.push(frame(['同じ大きさの 紙が 2まい。左は '+b+'分の1、右は '+d+'分の1。','線を 足して、同じ 大きさの ますに そろえたよ。','紙 1まいが '+m+'ます。1ますが '+m+'分の1だよ。','オレンジの '+low+'ますを、左の 空いた所へ 動かしたよ。','緑が '+up+'ます、オレンジが '+low+'ます。合わせて '+m+'分の'+(up+low)+'。'][k],art))
+  }else{
+   const den=k>=1?m:b
+   art+=word(200,25,k>=3?up+' / '+m+' ＋ '+low+' / '+m:k?a+' / '+b+' ＝ '+up+' / '+m:a+' / '+b,22)
+   art+=strip(36,den,k?up:a,'#85d6c2')
+   art+=word(200,112,k>=3?'':k>=2&&m!==d?c+' / '+d+' ＝ '+low+' / '+m:c+' / '+d,22)
+   art+=strip(121,k>=2?m:d,0,'none')
+   const pieces=k<2?1:low
+   art+=many(pieces,i=>at('piece'+i,32+(k>=3?up+i:i)*piece,k>=3?36:121,box(0,0,k<2?336/d:piece,46,'#ffcb76',ink,0)))
+   if(k>=3)art+=word(200,209,k===3?m+'分の1 が '+(up+low)+'こ':a+'/'+b+' ＋ '+c+'/'+d+' ＝ '+(up+low)+'/'+m,24)
+   out.push(frame(['帯1本が 1。上と下で ひと切れの 幅が ちがうね。','上の帯に 線を足したよ。緑の 長さは そのまま。',d===m?'下は もう同じ幅。これで いっしょに 数えられるね。':'下の帯にも 線を足すと、ひと切れの 幅が そろうよ。','同じ幅の ひと切れずつを、となりに ならべたよ。',m+'分の1が '+up+'こと '+low+'こ。合わせて '+m+'分の'+(up+low)+'。'][k],art))
+  }
+ }
+ return out
+}
+
+const variants={
+ compare:{name:'つみきで みる',reason:'一対一はできるが、列の長さと個数を取り違えるとき',base:'match'},
+ carry:{name:'かずの せんで',reason:'10の補数を知っていて出発点を数えてしまうとき',base:'ten'},
+ fraction:{name:'ますで みる',reason:'分数を1枚の全体と同じ大きさの単位に分けて見たいとき',base:'fraction'}
+}
+function sequence(show,index,alt){
+ const value=show.examples[index]
+ switch(show.id){
+  case 'match':case 'count':return firstPictures(show.id,value,index)
+  case 'compare':return comparison(value,alt)
+  case 'bundle':return bundle(value)
+  case 'ten':return tenPicture(value)
+  case 'carry':return alt?jumps(value):tenPicture(...value)
+  case 'division':return divide(value)
+  case 'fraction':return fractions(value,alt)
+ }
+}
+
+ const clips={"下の まるを、りんごに ひとつずつ つけるよ。":"1f1869b415ae","左から。ここに ひとつ。":"910e85a9f9ef","つぎにも ひとつ。":"3f520d21f756","さいごの りんごにも ひとつ。":"648589baf11f","どの りんごにも しるしが ひとつ。あまりも ないね。":"087d53dcde90","小さくても 大きくても、しるしは ひとつずつ。":"70d6c1a0b0f9","左から ひとつずつ ゆびを さすよ。":"335e5d63828c","いち。":"5144808eedd5","に。":"3834e63f2e78","さん。":"d24a8e73e9b2","よん。":"8cc0cb736223","さいごに 言った「4」が、ぜんぶの かずだよ。":"0f1c78da63ef","りんごも なしも くだもの。下の 左から かぞえるよ。":"8cc15c39cde1","さいごに 言った「3」が、ぜんぶの かずだよ。":"84f77bde60ec","おさらに りんごが 1こ。":"a7c126875903","1こを おさらから 出すよ。":"396943e1ee63","おさらに ひとつも ない。これを れいこ と いうよ。":"d366e149f84a","ならびの ながさは、すきまで かわるよ。":"d6cc2c8ece1a","左の はしと、すきまを そろえたよ。":"7839874f2877","1くみ。ひとつずつ むすぶよ。":"536ceef78f99","2くみ。ひとつずつ むすぶよ。":"e1488bee71ea","3くみ。ひとつずつ むすぶよ。":"4ca2cff1b509","りんごが 1こ あまった。だから りんごの ほうが おおいね。":"16e9ef2151aa","なしが 1こ あまった。だから なしの ほうが おおいね。":"9ac31f8c6497","どちらも あまらない。おなじ かずだね。":"d370ab69bb4b","下を そろえて つむよ。":"9a8217125bf9","1こを 同じ 大きさの つみき 1こに かえたよ。":"3ac6f4d1f877","1だんめまで いっしょ。":"0b28c4e78035","2だんめまで いっしょ。":"3a4e0f52711c","3だんめまで いっしょ。":"ba7f870dd331","ぼうを まとめて みよう。":"8c7e7d130e47","左の 10ぽんに ちゅうもく。":"028fe1f99ae5","10ぽんを ひもで まとめると、1たば。":"182fb3d5bdff","十の くらいの 1 は、10ぽんの たばが ひとつ。":"27a069b09abb","1たばは 10ぽん。ばらと あわせて 14ほん。":"b65149281263","1たばは 10ぽん。ばらと あわせて 17ほん。":"cb993d6d48f0","上も 下も 5こずつ。いっぱいで 10こだよ。":"487c88f8db8a","あいている ところを かぞえると、あと 3こ。":"90d641525b1c","あきに 1こずつ 入れると、ぴったり 10こ。":"561a7d2cfd59","あいていた ところと、足した かずは おなじだね。":"cb9607f7bf49","7と 3を あわせて 10だよ。":"3287c9d9151c","あいている ところを かぞえると、あと 4こ。":"4b864ca05209","6と 4を あわせて 10だよ。":"f7e33e9f968d","左に 8こ、右に 4こ。左の わくを 見てね。":"6f04ed4ffe3b","あいている ところを かぞえると、あと 2こ。":"0d3e0a71ad35","右から 2こだけ うつすと、左は 10こ。":"3b10c1b998a1","うつしたのは 2こ。右には 2こ のこったね。":"c29e183ffaf3","うつしても ぜんぶの かずは かわらない。10と 2で 12。":"01d0685932ec","左に 6こ、右に 5こ。左の わくを 見てね。":"473a5975b9d6","右から 4こだけ うつすと、左は 10こ。":"d5a0c8fe421b","うつしたのは 4こ。右には 1こ のこったね。":"84f3b41a0a9a","うつしても ぜんぶの かずは かわらない。10と 1で 11。":"c263342cd8ee","8から 4つ すすむよ。出発の しるしは かぞえないよ。":"2c84a0a3024d","2つ すすんで、ちょうど 10。":"c7af9130d7b4","あと 2つ すすむと 12。":"381a7d603b78","二つの うごきを あわせると、4つ すすんだね。":"7a660c06a327","6から 5つ すすむよ。出発の しるしは かぞえないよ。":"36676f99b6bb","4つ すすんで、ちょうど 10。":"95811a731c4b","あと 1つ すすむと 11。":"3a9631df7f1a","二つの うごきを あわせると、5つ すすんだね。":"de32ac41bb7f","12こを 3人に わけるよ。人の わくを さきに おくよ。":"81589484fcb2","みんなに 1こずつ。いま 1人に 1こ。":"41f6b235da6b","みんなに 1こずつ。いま 1人に 2こ。":"d388c441fd7d","みんなに 1こずつ。いま 1人に 3こ。":"d185e54bc5d9","みんなに 1こずつ。いま 1人に 4こ。":"a00439dd4baa","見るのは 1人の わくの 中。1人分は 4こ。":"da35db3ee516","同じ 12こ。今度は 3こで ひとくみに するよ。":"6f1613b00935","3こを まとめたよ。いま 1くみ。":"a6afbd73706f","3こを まとめたよ。いま 2くみ。":"83617a73fcb8","3こを まとめたよ。いま 3くみ。":"03f22344f940","3こを まとめたよ。いま 4くみ。":"48bbbd04916e","数えるのは わくの かず。答えの 4は、くみの かずだね。":"316fd8ff87bb","6こを 2人に わけるよ。人の わくを さきに おくよ。":"f7d120c58245","見るのは 1人の わくの 中。1人分は 3こ。":"7e4874efa68c","同じ 6こ。今度は 2こで ひとくみに するよ。":"772e7b6a84ca","2こを まとめたよ。いま 1くみ。":"30dbf641d43b","2こを まとめたよ。いま 2くみ。":"4665dbcddd6b","2こを まとめたよ。いま 3くみ。":"5f0ed3b9c7eb","数えるのは わくの かず。答えの 3は、くみの かずだね。":"823e88d31c7f","帯1本が 1。上と下で ひと切れの 幅が ちがうね。":"9027a04dd339","上の帯に 線を足したよ。緑の 長さは そのまま。":"7dee9086d036","下は もう同じ幅。これで いっしょに 数えられるね。":"a5892769d973","同じ幅の ひと切れずつを、となりに ならべたよ。":"714722e9501c","6分の1が 2こと 1こ。合わせて 6分の3。":"df390f3396c2","下の帯にも 線を足すと、ひと切れの 幅が そろうよ。":"144a2409a18e","10分の1が 5こと 2こ。合わせて 10分の7。":"4a794398bb2a","同じ大きさの 紙が 2まい。左は 3分の1、右は 6分の1。":"1885ebf954cc","線を 足して、同じ 大きさの ますに そろえたよ。":"743c39dd5f96","紙 1まいが 6ます。1ますが 6分の1だよ。":"9919db28cc68","オレンジの 1ますを、左の 空いた所へ 動かしたよ。":"5ce2e03f014a","緑が 2ます、オレンジが 1ます。合わせて 6分の3。":"3b55f2dbb387","同じ大きさの 紙が 2まい。左は 2分の1、右は 5分の1。":"805e3b19c592","紙 1まいが 10ます。1ますが 10分の1だよ。":"ce55290c4cf8","オレンジの 2ますを、左の 空いた所へ 動かしたよ。":"58ff85d0be49","緑が 5ます、オレンジが 2ます。合わせて 10分の7。":"cb0e7ab978fa"}
+ const audio=new Audio()
+ const byId=id=>shows.find(c=>c.id===id)
+ const film=document.getElementById('movie'),back=document.getElementById('close-film')
+ const key='sansu.lecture.v1'
+ let positions={}
+ try{
+  const p=JSON.parse(localStorage.getItem(key))
+  if(p&&typeof p==='object'&&!Array.isArray(p))positions=p
+ }catch{}
+ const icon=id=>{
+  const pieces=(n,start,y,c)=>many(n,i=>at('i'+i,start+i*25,y,ball(9,c)))
+  const icons={
+   match:many(3,i=>at('a',23+i*36,27,fruit(i,'apple',.76))+at('b',23+i*36,60,ball(7))),
+   count:many(3,i=>at('a',24+35*i,27,fruit(i,'apple',.74)))+word(60,72,'3こ',26),
+   compare:pieces(4,20,22,sea)+pieces(3,20,55,sun),
+   bundle:many(10,i=>box(6+i*6,10,5,54,'#6fc9b4',sea,2))+box(4,30,64,12,navy,navy,3)+box(84,10,8,54,sun,ink,2),
+   ten:many(10,i=>box(4+i%5*22,16+24*Math.floor(i/5),19,20,i<7?sea:'white',sea,4)),
+   carry:word(59,51,'8＋4',36),
+   division:box(2,13,48,50,'#edf8f5',sea)+box(66,13,48,50,'#edf8f5',sea)+pieces(2,13,37,sea)+pieces(2,77,37,sea),
+   fraction:many(3,i=>box(5+i*36,11,36,23,i?'white':'#68c9b4',ink,0))+many(6,i=>box(5+i*18,43,18,23,i?'white':sun,ink,0))
+  }
+  return `<svg viewBox="0 0 118 76" aria-hidden="true">${icons[id]}</svg>`
+ }
+ function catalogue(old){
+  const card=g=>`<a href="#watch/${g.id}">${icon(g.id)}<span>${g.title}<small>${g.sub}</small></span></a>`
+  const legacy=old.slice(old.indexOf('<div class="menu">'),old.lastIndexOf('<a href="../">'))
+  const resume=old.includes('<section class="resume">')?old.slice(old.indexOf('<section class="resume">'),old.indexOf('<div class="menu">')):''
+  const last=byId(positions.last)
+  const partial=last&&positions[last.id]&&!positions[last.id].done
+  return `<section class="catalogue"><small>個別レッスン β版</small><h1 tabindex="-1">うごきを 見て わかる 算数</h1>
+    <p>先生の おはなしを ひとつずつ。<br>いつでも とめて、見なおせるよ。</p>
+    ${partial?`<div class="actions"><a href="#watch/${last.id}" class="primary">つづき　${last.title}</a></div>`:''}
+    ${resume}
+    <h2>かずの はじめ</h2><div class="showgrid">${shows.slice(0,5).map(card).join('')}</div>
+    <h2>けいさんの しくみ</h2><div class="showgrid">${shows.slice(5).map(card).join('')}</div>
+    <details class="former"><summary>手を うごかす 練習から はじめる</summary>${legacy}</details>
+    <a href="../">算数ステップに もどる</a></section>`
+ }
+ let show,index=0,part=0,other=false,frames=[],timer=0,playing=false,voice=true,generation=0,saying=false
+ let animations=[],returnLesson
+ const node=id=>document.getElementById(id)
+ const data=(action,title)=>`<button type="button" data-movie="${action}">${title}</button>`
+ function halt(){
+  generation++
+  clearTimeout(timer)
+  audio.onended=audio.onerror=null
+  audio.pause()
+  if(saying)try{speechSynthesis.cancel()}catch{}
+  saying=false
+  playing=false
+  animations.forEach(a=>a.cancel());animations=[]
+ }
+ function saveFrame(){
+  positions[show.id]={index,part,other,done:part===frames.length-1}
+  positions.last=show.id
+  try{localStorage.setItem(key,JSON.stringify(positions))}catch{}
+ }
+ const last=()=>part===frames.length-1
+ function readVoice(){
+  const control=film.querySelector('[data-movie=voice]')
+  if(!control)return
+  control.textContent=voice?'声 あり':'声 なし'
+  control.setAttribute('aria-pressed',String(voice))
+ }
+ function controls(){
+  node('filmPlay').textContent=playing?'とめる':last()?'はじめから':'▶ さいせい'
+  node('filmPlay').setAttribute('aria-pressed',String(playing))
+  node('filmNext').disabled=last()
+  node('filmPrev').disabled=!part
+  node('filmProgress').textContent=(part+1)+' / '+frames.length
+  node('filmSteps').innerHTML=many(frames.length,i=>'<i class="'+(i<=part?'seen':'')+'"></i>')
+  node('follow').hidden=!last()
+  readVoice()
+ }
+ function coords(){
+  return new Map([...film.querySelectorAll('[data-piece]')].map(el=>{
+   const tr=el.transform.baseVal.getItem(0).matrix
+   return [el.dataset.piece,[tr.e,tr.f]]
+  }))
+ }
+ function draw(from){
+  const f=frames[part]
+  node('filmBoard').innerHTML=f.art
+  node('filmBoard').setAttribute('aria-label',f.caption)
+  node('filmCaption').textContent=f.caption
+  node('voiceStatus').textContent=''
+  if(from&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   const next=coords()
+   for(const g of film.querySelectorAll('[data-piece]')){
+    const start=from.get(g.dataset.piece),end=next.get(g.dataset.piece)
+    if(!start||start.every((v,i)=>v===end[i]))continue
+    const translate=([x,y])=>'translate('+x+'px,'+y+'px)'
+    animations.push(g.animate([{transform:translate(start)},{transform:translate(end)}],{duration:770,easing:'ease-in-out'}))
+   }
+  }
+  controls()
+  saveFrame()
+ }
+ function speak(auto){
+  const stamp=generation
+  const current=frames[part]
+  const dwell=Math.max(2350,current.spoken.length*170)
+  let finished=false
+  function after(delay){
+   if(finished||stamp!==generation)return
+   finished=true;clearTimeout(timer)
+   timer=setTimeout(()=>{
+    if(stamp!==generation)return
+    if(auto&&!last())jump(part+1,true)
+    else{playing=false;controls()}
+   },delay)
+  }
+  if(!voice){after(dwell);return}
+  function fallback(){
+   if(stamp!==generation||finished)return
+   audio.onended=audio.onerror=null
+   audio.pause()
+   const v=localVoice()
+   if(v){
+   try{
+    const u=new SpeechSynthesisUtterance(current.spoken)
+    u.lang='ja-JP';u.voice=v;u.rate=.88
+    u.onend=()=>{if(stamp===generation){saying=false;after(1150)}}
+    u.onerror=()=>after(dwell)
+    timer=setTimeout(()=>after(0),Math.max(11000,dwell*2))
+    saying=true;speechSynthesis.speak(u);return
+   }catch{}
+  }
+   node('voiceStatus').textContent='声を 再生できないので、文字で すすむよ。'
+   after(dwell)
+  }
+  let failed=false
+  const fail=()=>{if(!failed){failed=true;fallback()}}
+  audio.src='./voice/'+clips[current.spoken]+'.mp3'
+  audio.onended=()=>after(875)
+  audio.onerror=fail
+  timer=setTimeout(fail,16000)
+  audio.play().catch(fail)
+ }
+ function jump(n,auto,replay=false){
+  halt()
+  if(replay&&n>0)node('filmBoard').innerHTML=frames[n-1].art
+  const from=coords()
+  part=n;playing=auto
+  draw(from);speak(auto)
+ }
+ function setup(){
+  halt()
+  frames=sequence(show,index,other)
+  if(!Number.isInteger(part)||part<0||part>=frames.length)part=0
+  const variant=variants[show.id]
+  const prior=byId(variant?.base)
+  const bridge=returnLesson
+    ?`<a href="#watch/${returnLesson.id}/resume">${returnLesson.title}に もどる</a>`
+    :prior&&prior!==show?`<a href="#watch/${prior.id}/for-${show.id}">「${prior.title}」から みる</a>`:''
+  const practice=Object.hasOwn(itineraries,show.id)
+    ?data('practice','手を うごかす 練習')
+    :`<a href="/sansu-hitotsuzutsu/?lecture=${show.id}#${show.route}">手を うごかす 練習</a>`
+  const linked=new URLSearchParams(location.search).get('from')==='checkup'
+  film.innerHTML=`<div class="filmline"><small>見て わかる 算数　れい ${index+1}</small><small id="filmProgress"></small></div>
+   <h1 tabindex="-1">${show.title}${other?'　'+variant.name:''}</h1>
+   <div class="sheet"><div class="stepmarks" id="filmSteps" aria-hidden="true"></div>
+   <svg id="filmBoard" viewBox="0 0 400 228" role="img"></svg>
+   <p id="filmCaption" aria-live="polite"></p></div>
+   <div class="transport"><button type="button" id="filmPrev" data-movie="prev">もどす</button>
+   <button type="button" id="filmPlay" data-movie="play" class="primary"></button>
+   <button type="button" id="filmNext" data-movie="next">つぎへ</button></div>
+   <div class="secondary">${data('again','ここを もう一度')}${data('voice','声')}</div>
+   <small id="voiceStatus" role="status"></small><div id="filmMore">${data('change','べつの れい')}${variant?data('variant',other?({compare:'くだもので みる',carry:'たまで みる',fraction:'帯で みる'})[show.id]:variant.name):''}</div>
+   ${bridge}
+   <div id="follow" hidden><div class="guide">ここまで。つぎは えらべるよ。</div>
+   ${practice}<a href="../?topic=${show.topic}">じぶんで たしかめる</a>
+   ${data('home','ほかの おはなし')}</div>
+   ${linked?'<a href="../checkup/">総チェックの 結果に もどる</a>':''}`
+  draw()
+  film.querySelector('h1').focus({preventScroll:true})
+  scrollTo(0,0)
+ }
+ function leave(){
+  halt()
+  show=null
+  film.hidden=true;root.hidden=false;back.hidden=true
+  document.body.classList.remove('showing')
+  history.replaceState(null,'',location.pathname)
+  home=true;paint();scrollTo(0,0)
+ }
+ function enter(){
+  const [,key,mode,parent]=location.hash.match(/^#watch\/([a-z]+)(?:\/(other|resume|for-([a-z]+)))?$/)||[]
+  const lesson=byId(key)
+  if(!lesson){if(show)leave();return}
+  halt()
+  stop()
+  show=lesson
+  returnLesson=parent&&variants[parent]?.base===key&&parent!==key?byId(parent):null
+  const saved=positions[key]
+  index=Number.isInteger(saved?.index)&&show.examples[saved.index]!==undefined?saved.index:0
+  other=!!(variants[key]&&(mode==='other'||saved?.other))
+  part=returnLesson||mode==='other'||(saved?.done&&mode!=='resume'&&!location.search.includes('return=practice'))?0:saved?.part||0
+  if(mode&&!returnLesson)history.replaceState(null,'',location.pathname+location.search+'#watch/'+key)
+  document.body.classList.add('showing')
+  film.hidden=false;back.hidden=false;root.hidden=true
+  setup()
+ }
+ back.onclick=leave
+ film.onclick=e=>{
+  const cmd=e.target.closest('[data-movie]')?.dataset.movie
+  if(!cmd||!show)return
+  if(cmd==='home')return leave()
+  if(cmd==='play'){
+   if(playing){halt();controls()}
+   else jump(last()?0:part,true,!last())
+  }
+  if(cmd==='again')jump(part,false,true)
+  if(cmd==='prev'&&part)jump(part-1,false)
+  if(cmd==='next'&&!last())jump(part+1,false)
+  if(cmd==='voice'){halt();voice=!voice;controls();if(voice)speak(false)}
+  if(cmd==='change'){index=(index+1)%show.examples.length;part=0;setup()}
+  if(cmd==='variant'){other=!other;part=0;setup()}
+  if(cmd==='practice'){
+   halt()
+   s=fresh(show.id);home=false
+   launchPath()
+   if(!saved){film.hidden=true;root.hidden=false;back.hidden=true;document.body.classList.remove('showing');show=null}
+  }
+ }
+ const suspend=()=>{if(show){halt();controls()}}
+ addEventListener('pagehide',suspend)
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend()})
+ addEventListener('hashchange',enter)
+ window.speechSynthesis?.addEventListener?.('voiceschanged',readVoice)
+ return {enter,catalogue,sequence,shows}
+})()
+
 const root=document.querySelector('#root'), statusText=document.querySelector('#status')
 const key='sansu.scenes.v1'
 let saved=true, store={seen:{carry:[],division:[],fraction:[]},events:[],current:null,last:{}}
@@ -667,7 +1210,7 @@ function again(id){
 }
 function contents(){
  const resume=s?`<section class="resume"><small>この前の つづき</small>${next(escapeText(goal().title)+' に もどる','resume')}</section>`:''
- return `<section class="intro"><small>個別レッスン β版 · 3つの学習・4場面</small><h1 tabindex="-1">いっしょに やってみよう</h1><p>みほんを みて、うごかして、${typeof launchPath==='function'?'くりかえし れんしゅう。さいごに ':''}ひとりで ためす。</p></section>${resume}<div class="menu">${goals.map(g=>{
+ return `<section class="intro"><small>手を うごかす 練習</small><h1 tabindex="-1">いっしょに やってみよう</h1><p>みほんを みて、うごかして、${typeof launchPath==='function'?'くりかえし れんしゅう。さいごに ':''}ひとりで ためす。</p></section>${resume}<div class="menu">${goals.map(g=>{
   const art={carry:'<div class="tiny">'+range(10).map(i=>i<8?dot('a'+i):'<i></i>').join('')+'</div>',
    division:'<div class="tiny pairs">'+range(3).map(i=>'<b>'+dot(i)+dot(i+3)+'</b>').join('')+'</div>',
    fraction:band(1,2)+band(1,3,true)}[g.id]
@@ -744,7 +1287,7 @@ function paint(focus='',motion=false,order=null){
  save()
  document.querySelector('#home').hidden=home
  document.querySelector('#history').open=false
- root.innerHTML=home?contents():lesson()
+ root.innerHTML=home?lecture.catalogue(contents()):lesson()
  statusText.textContent=saved?'このブラウザーに きろくします。通常練習や 総チェックとは 別のきろくです。':'きろくは この画面だけです。新しい問題かは 確認できません。'
  document.querySelector('#entries').innerHTML='<p>この試作だけの直近の記録です。習得や原因を判定しません。入力した数字は保存しません。</p>'+
  store.events.slice(-30).reverse().map(e=>`<p>${escapeText(e.scene||e.id)}　${escapeText(labels[e.phase])} ${e.row!=null?'#'+escapeText(e.row+1):''}　${escapeText(e.type)} ${escapeText(e.info)}</p>`).join('')
@@ -873,6 +1416,7 @@ window.addEventListener('pagehide',stop)
 if(typeof acceptPath==='function')acceptPath()
 paint()
 
+lecture.enter()
 </script>
 <script type="module" data-edu-feedback-loader src="https://yggdrasilw-spec.github.io/sonohoka/edu-feedback/v1/feedback.mjs"></script>
 </body></html>
