@@ -758,6 +758,52 @@ function missingStart({n,end,view}){
   return svg;
 }
 
+function trioCards({start,first,last,view,gains}){
+  const example=view==='example',counts=[start,first,last],colors=['#afe2ef','#ffd684','#bce9d1'];
+  const desc='はじめ '+start+'まい。'+first+'まい もらう。また '+last+'まい もらう。';
+  const {svg,text,rect,line}=canvas(example?189:105,desc+(example?(gains?'もらったのは 5まい':'とちゅう 4まい')+'、ぜんぶで 7まい。':''));
+  svg.style.fontSize='18px';
+  counts.forEach((n,i)=>{
+    const x=50+i*100;
+    text(x,20,['はじめ','もらう','また もらう'][i]);
+    rect(x-45,30,90,68,'#fbfdff');
+    for(let j=0;j<n;j++)rect(x-10*n+20*j+2,38,16,26,colors[i]);
+    text(x,88,n+'まい');
+  });
+  if(example){
+    const brace=(left,right,y,label)=>{
+      line(left,y,left,y+7);line(left,y+7,right,y+7);line(right,y+7,right,y);
+      text((right+left)/2,y+30,label);
+    };
+    if(gains)brace(105,295,104,'もらった 5まい');
+    else brace(5,195,104,'とちゅう 4まい');
+    brace(5,295,148,'ぜんぶで 7まい');
+  }
+  return svg;
+}
+
+function swapGroups({a,b,view,left}){
+  const example=view==='example';
+  const label='上の しきは '+a+' たす '+b+'。二つの まとまりを 入れかえます。下の しきは '+
+    (example?b+' たす '+a+'。ぜんぶで '+(a+b):left?'しかく たす '+a:b+' たす しかく')+'。';
+  const {svg,text,rect,dot,line}=canvas(example?226:179,label);
+  svg.style.fontSize='21px';
+  const group=(x,y,n,striped,hidden)=>{
+    rect(x-60,y,120,72,'#f8fbff');
+    if(striped)line(x-55,y+5,x+55,y+5,ink,{'stroke-width':3});
+    if(!hidden)for(let j=0;j<n;j++)dot(x+(j-(n-1)/2)*18,y+24,8,striped?'#afe2ef':'#ffd684');
+    text(x,y+(hidden?46:61),hidden?'□':String(n));
+  };
+  group(69,4,a,true,false);group(231,4,b,false,false);
+  group(69,102,b,false,!example&&left);group(231,102,a,true,!example&&!left);
+  text(150,49,'＋');text(150,147,'＋');
+  if(example){
+    line(9,182,9,190);line(9,190,291,190);line(291,182,291,190);
+    text(150,215,'ぜんぶで '+(a+b)+'こ');
+  }
+  return svg;
+}
+
 function undoStory({now,added,view}){
   const known=view==='undo',example=view==='example';
   const before=known?now-added:'□';
@@ -1776,6 +1822,8 @@ function mixedNumberDiagram({w,r,d,phase}){
 
 export function renderQuestionDiagram(q){
   if(q.boxTask)return {prompt:q.display,svg:['map','example'].includes(q.boxTask.view)?missingStart(q.boxTask):null};
+  if(q.trioTask)return {prompt:q.display,svg:['cards','example'].includes(q.trioTask.view)?trioCards(q.trioTask):null};
+  if(q.swapTask)return {prompt:q.display,svg:['picture','example'].includes(q.swapTask.view)?swapGroups(q.swapTask):null};
   if(q.undoTask)return {prompt:q.display,svg:['flow','undo','example'].includes(q.undoTask.view)?undoStory(q.undoTask):null};
   if(q.pollTask)return {prompt:q.display,svg:pollDiagram(q.pollTask)};
   if(q.barTask)return {prompt:q.display,svg:compareBars(q.barTask)};

@@ -140,6 +140,8 @@ export function responseUnit(q){
   if(q.bandTask)return q.bandTask.total===null?'％':'人';
   if(q.pairTask)return '分';
   if(q.boxTask)return 'まい';
+  if(q.trioTask)return q.trioTask.view==='sum'?'':'まい';
+  if(q.swapTask)return null;
   if(q.undoTask)return 'こ';
   if(q.barTask)return '人';
   if(q.lineRead)return 'cm';

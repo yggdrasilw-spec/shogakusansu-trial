@@ -429,6 +429,8 @@ const accessHold=reason=>reason==='reading'||reason==='input';
 // The short picture for ADDUNDO stays component evidence, even on access holds.
 const readingAlternatives={
   'G3B2BOX-1':'G3B2BOX-2',
+  ADDTRIO1:'ADDTRIO2',
+  ADDSWAP1:'ADDSWAP2',
   ADDUNDO1:'ADDUNDO2',
   'G5B3CONCLUDE-1':'G5B3CONCLUDE-2',
   'G3BAR-1':'G3BAR-2',
@@ -663,7 +665,7 @@ export function surveyProgress(bank,s,now=Date.now()) {
 function checkPair(f,s){
   const standard=f.items.slice(4,6);
   // Never combine one old response with one item of a redesigned pair.
-  if((standard[0].boxTask||standard[0].undoTask||standard[0].pollTask||standard[0].barTask||standard[0].lineRead||standard[0].spreadTask||standard[0].modeTask||standard[0].frequency)&&s.answers.some(r=>r.item===standard[0].id&&!r.edition)&&
+  if((standard[0].boxTask||standard[0].trioTask||standard[0].undoTask||standard[0].swapTask||standard[0].pollTask||standard[0].barTask||standard[0].lineRead||standard[0].spreadTask||standard[0].modeTask||standard[0].frequency)&&s.answers.some(r=>r.item===standard[0].id&&!r.edition)&&
     !s.answers.some(r=>r.item===standard[1].id))return f.retryPair;
   if(f.retryPair&&s.answers.some(r=>r.code===f.code&&r.result!=='correct'&&standard.some(q=>q.id===r.item)))return f.retryPair;
   return standard;
@@ -751,7 +753,7 @@ export function observation(bank,s,code,now) {
     focusWrong:own.filter(e=>e.result==='wrong').length,
     focusSupported:focusSupport.length,focusSupportedCorrect:focusSupport.filter(e=>e.result==='supported_correct').length,
     recentPractice:!!pair&&lastSupport>Math.max(firstContext.at,transfer.at),
-    legacyChoices:rows.some(e=>!e.edition&&f.items.some(q=>q.id===e.item&&q.edition&&((q.boxTask||q.densityTask||q.tripTask||q.netTask||q.benchmark)?q.legacy?.choices:q.choices))),
+    legacyChoices:rows.some(e=>!e.edition&&f.items.some(q=>q.id===e.item&&q.edition&&((q.swapTask||q.boxTask||q.densityTask||q.tripTask||q.netTask||q.benchmark)?q.legacy?.choices:q.choices))),
     disagreement,held,relatedItems,supportCorrect,supportAttempts:supported.length,delayedResult:delayedAttempt?.result,
     pendingDate,canDelay:pendingDate!==null&&now>=pendingDate};
 }
@@ -831,7 +833,7 @@ export function transition(bank,input,action,args={},now=Date.now()) {
     case 'answer': {
       if(input.step!=='question'||!old) throw Error('wrong_screen');
       const reason=['reading','input','skip','guess','unsure','support'].includes(args.reason)?args.reason:null;
-      const wholeNumber=!!old.boxTask||!!old.undoTask||!!old.bandTask||!!old.barTask||!!old.lineRead||!!old.spreadTask||!!old.modeTask||!!old.frequency||!!old.plotTask||!!old.equalRatio||!!old.inverseTask||!!old.netTask||!!old.prismTask||!!old.cubicUnits||!!old.volumeBox||!!old.splitAngle||old.oracle==='equalNumerator'||old.oracle==='leastGrid'||old.reduction?.phase==='groups'||!!old.mixedNumber||old.columnProduct||old.exchange||(old.decimalProduct&&old.component)||old.decimalQuotient?.phase==='pieces'||old.fractionProduct?.phase==='bottom';
+      const wholeNumber=!!old.boxTask||!!old.trioTask||!!old.undoTask||old.swapTask||!!old.bandTask||!!old.barTask||!!old.lineRead||!!old.spreadTask||!!old.modeTask||!!old.frequency||!!old.plotTask||!!old.equalRatio||!!old.inverseTask||!!old.netTask||!!old.prismTask||!!old.cubicUnits||!!old.volumeBox||!!old.splitAngle||old.oracle==='equalNumerator'||old.oracle==='leastGrid'||old.reduction?.phase==='groups'||!!old.mixedNumber||old.columnProduct||old.exchange||(old.decimalProduct&&old.component)||old.decimalQuotient?.phase==='pieces'||old.fractionProduct?.phase==='bottom';
       if(wholeNumber&&typeof args.value==='string'){
         const digits=args.value.normalize('NFKC').trim();
         if(/^\d{1,3}(,\d{3})+$/.test(digits))args={...args,value:digits.replaceAll(',','')};

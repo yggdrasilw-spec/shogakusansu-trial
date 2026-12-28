@@ -2097,7 +2097,115 @@ function withBoxStory(f){
       '＝ の右の 8 は、のこりの数です。□ は わたす前の数。12 を入れると、12 − 4 ＝ 8 になります。']}};
 }
 
+function withTrio(f){
+  // Each arrival is nonzero. Dropping either end must change the total.
+  const rows=[
+    [4,2,3,'cards','カードが 4まい あります。\n2まい もらって、\nまた 3まい もらいました。\nいま なんまい？'],
+    [2,1,4,'cards','ぜんぶで なんまい？'],
+    [1,3,6,'pick','シールが 1まい。\n3まい もらって、\nまた 6まい もらいました。\nいま なんまい？'],
+    [5,2,1,'sum','5 ＋ 2 ＋ 1 は いくつ？'],
+    [2,3,1,'next','カードが 2まい。\n3まい もらって 5まい。\nまた 1まい もらいます。\nさいごの かずを だす しきは？'],
+    [5,1,1,'story','おりがみが 5まい あります。\n1まい もらって、\nまた 1まい もらいました。\nいま なんまい？'],
+    [1,3,4,'story','はこに カードが 1まい。\n3まい いれて、\nまた 4まい いれました。\nはこの なかは なんまい？'],
+    [4,2,2,'next','カードが 4まい。\n2まい もらって 6まい。\nまた 2まい もらいます。\nさいごの かずを だす しきは？'],
+    [2,5,3,'story','シールが 2まい あります。\n5まい もらって、\nまた 3まい もらいました。\nいま なんまい？']
+  ];
+  const tasks=rows.map(([start,first,last,view,display],i)=>{
+    const retry=i>=7,base=f.items[retry?i-3:i],mid=start+first,gain=first+last,total=mid+last;
+    if(Math.min(start,first,last)<1||mid===gain||total>10)throw Error('ambiguous_trio');
+    const context=['カードを2回もらう','絵の3組','シールの枚数を選ぶ','三つの数の式','途中の5枚から1枚','おりがみ','箱に2回入れる','途中の6枚から2枚','シールをもらう'][i];
+    const q={...base,edition:47,context,trioTask:{start,first,last,view},display,prompt:display,
+      format:'integer',oracle:'sumThree',args:[start,first,last],answer:String(total),predictions:{},
+      ...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    if(view==='next'||view==='pick'){
+      const pick=view==='pick';
+      q.labels=pick?[gain,total,mid].map(n=>n+'まい'):
+        [start+' ＋ '+first,first+' ＋ '+last,mid+' ＋ '+last];
+      if(retry)q.labels=[mid+' ＋ '+last,first+' ＋ '+last,mid+' ＋ '+start];
+      q.legend=pick?'かずを えらぼう':'しきを ひとつ えらぼう';
+      q.choices=['1','2','3'];
+      q.prompt+='\n'+q.labels.map((v,k)=>(k+1)+'：'+v).join('\n');
+      q.oracle='stated';q.answer=pick?'2':retry?'1':'3';q.args=[Number(q.answer)];
+    }else{
+      delete q.choices;
+      q.quantity=view!=='sum';
+      if(i===1)q.prompt+='\nはじめ 2まい、1まい もらう、4まい もらう。';
+    }
+    if(i===0||i===3)q.predictions={H1:String(mid),H2:String(gain)};
+    if(!i)q.contrast={[mid]:2,[gain]:3};
+    if(i===1||i===2)Object.assign(q,{component:true,
+      predictions:i===1?{H1:String(mid)}:{H2:'1'},
+      purpose:i===1?'えで たしかめます。':'こんどは かずを えらびます。'});
+    if(i===3)q.purpose='しきで たしかめます。';
+    return q;
+  });
+  const title='3つの かずを たす';
+  const hypotheses=['1回目のあとで数えるのを止めた場合','もらった分だけを数えた場合'];
+  const practice='2 ＋ 2 ＝ 4\nつぎは 4まいから。\n4 ＋ 3 ＝ 7\nぜんぶで 7まいです。';
+  return {...f,title,claim:title,practice,hypotheses,models:hypotheses.join('／'),
+    observedScope:'3つの数のたし算です。途中に続く式を選ぶことと、最後の数を求めることを分けて確かめます。',
+    process:'はじめの分と、2回もらった分を指してもらう。どこまで数えたか、式、計算、読みと入力を別々に確かめる。',
+    items:tasks.slice(0,7),retryPair:tasks.slice(7),quantityReview:{stage:f.stage,guides:[
+      '4まいは とちゅうの かず。\nもう 3まい もらいます。\n4 ＋ 3 ＝ 7\nさいごは 7まいです。',
+      'もらった 2まいと 3まいで\n5まい。はじめの 2まいも\nいっしょに かぞえます。\n2 ＋ 5 ＝ 7\nぜんぶで 7まいです。']}};
+}
+
+function withSwap(f){
+  // When the first slot is blank it receives the old right group, and vice versa.
+  const rows=[
+    [3,6,'picture',false,'玉の まとまりを 入れかえます。\n下の しきの □ は いくつ？'],
+    [3,5,'picture',true,'下の □ は いくつ？'],
+    [6,2,'pick',false,'6 ＋ 2 の 数を 入れかえます。\n2 ＋ □\n□ に 入る 数は？'],
+    [7,4,'equal',true,'7 ＋ 4 ＝ □ ＋ 7\n□ は いくつ？'],
+    [4,9,'choose',false,'4 ＋ 9 の 二つの 数を\nそのまま 入れかえた しきは？'],
+    [8,3,'story',false,'赤 8こ、白 3こを 合わせます。\n白から 先に たすと、\n3 ＋ □\n□ は いくつ？'],
+    [6,7,'equal',true,'6 ＋ 7 ＝ □ ＋ 6\n□ は いくつ？'],
+    [3,7,'choose',false,'3 ＋ 7 の 二つの 数を\nそのまま 入れかえた しきは？'],
+    [5,4,'story',true,'まる 5こ、しかく 4こを 合わせます。\nしかくから 先に たすと、\n□ ＋ 5\n□ は いくつ？']
+  ];
+  const tasks=rows.map(([a,b,view,left,display],i)=>{
+    const retry=i>=7,base=f.items[retry?i-3:i],missing=left?b:a,shown=left?a:b;
+    if(a<=0||b<=0||a===b)throw Error('ambiguous_swap');
+    const context=['玉のまとまり','先に入る数の図','あとの数を選ぶ','等しい式の左の数','同じ合計と同じ組','白から先にたす','後日の等式','同じ組で式を選ぶ','しかくを先にたす'][i];
+    const q={...base,edition:48,context,swapTask:{a,b,view,left},display,prompt:display,format:'integer',
+      oracle:'stated',args:[missing],answer:String(missing),predictions:{},
+      ...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    delete q.choices;delete q.labels;delete q.legend;
+    if(view==='choose'||view==='pick'){
+      const pick=view==='pick';
+      q.labels=pick?[String(shown),String(missing),String(a+b)]:
+        [b+' − '+a,(b+1)+' ＋ '+(a-1),b+' ＋ '+a];
+      if(retry)q.labels.reverse();
+      q.legend=pick?'数を えらぼう':'しきを ひとつ えらぼう';
+      q.choices=['1','2','3'];
+      q.prompt+='\n'+q.labels.map((v,k)=>(k+1)+'：'+v).join('\n');
+      q.answer=pick?'2':retry?'1':'3';q.args=[Number(q.answer)];
+    }else if(view==='picture'){
+      q.prompt+='\n'+a+' ＋ '+b+' を 入れかえると '+(left?'□ ＋ '+a:b+' ＋ □')+'。';
+    }
+    if(!q.choices)q.quantity=true;
+    if(i===0||i===3)q.predictions={H1:String(a+b),H2:String(shown)};
+    if(!i)q.contrast={[a+b]:2,[shown]:3};
+    if(i===1||i===2)Object.assign(q,{component:true,
+      predictions:i===1?{H1:String(a+b)}:{H2:'1'},
+      purpose:i===1?'□ の 場所を かえて たしかめます。':'こんどは 数を えらびます。'});
+    if(i===3)q.purpose='＝ の 左と 右を くらべます。';
+    return q;
+  });
+  const title='たす 順番を 入れかえる',stage='g2-inverse-parts/1';
+  const hypotheses=['たす数の場所に合計を入れた場合','すでにある数をもう一度入れた場合'];
+  const practice='4こ と 2こを 入れかえると、\n2こ と 4こです。\n4 ＋ 2 ＝ 2 ＋ 4\nどちらも ぜんぶで 6こです。';
+  return {...f,title,claim:title,practice,hypotheses,models:hypotheses.join('／'),
+    observedScope:'同じ二つの数を入れかえる問題です。式を選ぶことと、入れかえた数を自分で書くことを分けて確かめます。',
+    process:'左右を入れかえた各まとまりと合計を指してもらう。□や等号の読み、数字の写し違い、計算も別に確かめる。',
+    items:tasks.slice(0,7),retryPair:tasks.slice(7),quantityReview:{stage,guides:[
+      '6こは ぜんぶの 数です。\n2 ＋ □ の □ は、\nうごかした 4この ほうです。\n2 ＋ 4 ＝ 6',
+      '2こは もう 左に あります。\n右に うつるのは 4こです。\n4 ＋ 2 ＝ 2 ＋ 4']}};
+}
+
 export function withQuantities(f){
+  if(f.code==='ADDTRIO')return withTrio(f);
+  if(f.code==='ADDSWAP')return withSwap(f);
   if(f.code==='G3B2BOX')return withBoxStory(f);
   if(f.code==='ADDUNDO')return withUndoStory(f);
   if(f.code==='G5B3CONCLUDE')return withPollComparison(f);
