@@ -402,7 +402,8 @@ function question(){
   const f=family(s.focus);
   const heading=label+gradeLabel(f);
   const inSurvey=['anchor','probe','replicate'].includes(q.role);
-  const progress=inSurvey ? 'この回の '+(s.scanCount+1)+' 問目・最大'+(s.scope.length===1?3:12)+'問' : q.role==='delayed' ? 'あとで試す新しい問題' : q.role==='transfer' ? '別の場面の問題' : '練習と別の問題';
+  const progress=inSurvey ? 'この回の '+(s.scanCount+1)+' 問目・最大'+(s.scope.length===1?3:12)+'問' : q.role==='delayed' ? 'あとで試す新しい問題' :
+    f.retryPair?'自分で確かめる　'+(q.role==='transfer'?'2':'1')+' 問目 / 2 問':q.role==='transfer' ? '別の場面の問題' : '練習と別の問題';
   const taskFirst=q.labels||q.quantity;
   body.append(el('p',(taskFirst?'':q.id==='R3'?'何倍かを確かめる ｜ ':title(f)+' ｜ ')+progress,'note'));
   const live=inSurvey?liveProgress(surveyProgress(bank,s),q.target,s.routing||s.scanCount?reason:null):null;
@@ -530,7 +531,11 @@ function summary(){
     if(o.status==='supported'&&!o.supportAttempts)item.append(el('p','練習・手がかりを開いた記録があります。','note'));
     if(o.held.length)item.append(el('p','保留 '+o.held.length+'問（'+[...new Set(o.held.map(e=>f.quantityReview&&e.reason==='unsure'?'難しくて答えられない':heldLabels[e.reason]).filter(Boolean))].join('・')+'）','note'));
     if(o.held.at(-1)?.reason==='unsure'&&!o.focusAttempts)item.append(el('p',(f.quantityReview?'答えられなかった':'選べなかった')+'問題は誤答に含めません。練習から始めても、ここで休んでも大丈夫です。','note'));
-    if(f.quantityReview&&hasResponse(o)&&nextCheck(f,s,bank)){
+    if(f.retryPair&&hasResponse(o)&&nextCheck(f,s,bank)){
+      const again=nextCheck(f,s,bank)===f.retryPair[0];
+      item.append(el('p',again?'前の記録は残ります。練習で見直してから、新しい 2 問で自分で確かめられます。':
+        '帯の図で見直すには「練習を選ぶ」へ。自分で確かめるときは、図のない新しい問題を使います。','note'));
+    }else if(f.quantityReview&&hasResponse(o)&&nextCheck(f,s,bank)){
       const why=o.focusWrong||o.held.length||o.supportAttempts?
         '「練習を選ぶ」で考え方を見直せます。練習のあとは別の数で自分で試せます。':
         'この正答だけでは、ほかの場面でもできるかは分かりません。「別の問題を試す」で自分で確かめられます。';
@@ -556,6 +561,11 @@ function practice(){
   const focus=f.code==='R'?percentPractice(s):null;
   const registry=typeof SansuDbLinks!=='undefined' ? SansuDbLinks : null;
   const reviewed=(f.review||f.quantityReview)&&reviewLink(f,contrastTip(f,s),registry);
+  if(f.items[0].practiceBand){
+    const anchor=f.items[0];
+    body.append(el('p',anchor.display,'note'),renderQuestionDiagram({...anchor,band:anchor.practiceBand}).svg);
+    if(nextCheck(f,s,bank)===f.retryPair[0])body.append(el('p','次は前とちがう 2 問で確かめます。支援を使った答えは、自力の正答に含めません。','note'));
+  }
   if(f.items[0].net||f.items[0].point||f.items[0].box||f.items[0].diagonals||f.items[0].solids||f.items[0].circle){
     body.append(el('p','最初の図で見てみましょう。','note'),renderQuestionDiagram(f.items[0]).svg);
   }
@@ -600,7 +610,7 @@ function answerFeedback(){
   const headings={correct:'○ 正解です',wrong:'今回は 正答とちがいました',held:'保留にしました',
     supported_correct:'○ 手がかりを使って 正解です',supported_wrong:'手がかりを使った答えは正答とちがいました'};
   const body=el('div');
-  const answered=family(row.code)?.items.find(q=>q.id===row.item);
+  const answered=family(row.code)?.items.find(q=>q.id===row.item)||family(row.code)?.retryPair?.find(q=>q.id===row.item);
   const target=bank.families.find(f=>f.target===answered?.target);
   if(target)body.append(el('p','今の問題：'+title(target),'note'));
   if(row.component)body.append(el('p',answered?.quantity?'途中の確認「'+row.context+'」です。見るところを絞ったので、元の問題の正答数とは分けます。':'今は一部分だけの確認です。元の問題の正答数とは分けます。','note'));
@@ -609,7 +619,8 @@ function answerFeedback(){
   if(row.code==='G3B3BARMAKE')body.append(el('p','確かめたのは、棒の高さに必要な目盛りの計算です。','note'));
   if(row.result!=='wrong')body.append(el('p',latestLabels[row.result],'note'));
   const progress=surveyProgress(bank,s);
-  const next=s.step==='summary'?'ここまでの確認を見られます。':nextReasonText(progress.nextReason,current(bank,s));
+  const next=s.step==='summary'?'ここまでの確認を見られます。':
+    family(row.code)?.retryPair&&current(bank,s)?.role==='transfer'?'次は別の場面で、もう 1 問確かめます。':nextReasonText(progress.nextReason,current(bank,s));
   body.append(liveProgress(progress,current(bank,s)?.target,next,true));
   const nextButton=button(s.step==='summary'?'結果を見る':'つぎへ',()=>dispatch('continue-feedback'),true);
   nextButton.classList.add('feedback-next');

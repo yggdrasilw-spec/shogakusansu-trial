@@ -231,7 +231,74 @@ const quantities={
  },
 };
 
+// Each task gives exactly one measurement. Put the two bars only on the
+// targeted probes and in practice. The independent tasks have no diagram.
+const factors={
+ G6FMULMEAN:{
+  inverse:false,title:'分数倍したあとの量を求める',
+  cues:['もとの量を分数で割った場合','分子だけをかけた場合'],
+  practice:'上の帯は 45 cm です。5 等分した一つ分の長さを求めてから、下の帯が何個分か見ましょう。',
+  review:{stages:['fraction-multiples/1','fraction-multiples/2'],guides:[
+   '45 cm を 1 倍としたとき、3/5 倍はそれより短くなります。上の帯のどこまでが 1 倍か、指で追いましょう。',
+   '45 cm の帯を 5 等分すると、一つ分は 9 cm です。下の帯には、その一つ分が何個ありますか。']},
+  scope:'分数倍したあとの量を求める問題です。もとの量に戻せるかは別に確かめます。',
+  rows:[
+   ['リボン',45,3,5,'cm','赤いリボンは 45 cm。青いリボンは赤の 3/5 倍の長さです。青は何 cm ですか。'],
+   ['ひも',24,2,3,'cm','上のひもは 24 cm です。下のひもは上の 2/3 倍です。下は何 cm ですか。'],
+   ['テープ',20,5,4,'cm','上のテープは 20 cm です。下のテープは上の 5/4 倍です。下は何 cm ですか。'],
+   ['水',44,5,4,'mL','小さいカップに水が 44 mL 入っています。大きいカップの水はその 5/4 倍です。大きいカップの水は何 mL ですか。'],
+   ['道のり',81,2,9,'m','家から駅まで 81 m です。家から公園までの道のりはその 2/9 倍です。家から公園までは何 m ですか。'],
+   ['高さ',48,7,6,'cm','高さ 48 cm の台を、高さがもとの 7/6 倍になるように直しました。今の高さは何 cm ですか。'],
+   ['板',63,8,7,'cm','板の長さは 63 cm です。この板の 8/7 倍の長さの板がほしいとき、何 cm 必要ですか。'],
+   ['布',36,5,6,'cm','白い布は 36 cm。緑の布の長さは白の 5/6 倍です。緑の布は何 cm ですか。'],
+   ['重さ',28,9,7,'g','箱の重さは 28 g です。中身を入れると重さは空のときの 9/7 倍です。中身を入れた箱は何 g ですか。']],
+ },
+ G6DIVMEAN:{
+  inverse:true,title:'分数倍する前の量を求める',
+  cues:['分数倍したあとの量にもう一度同じ分数をかけた場合','分子で割って一つ分だけを答えた場合'],
+  practice:'下の帯の 3 個分が 21 cm です。一つ分の長さを求めてから、上の帯で何個分が必要か見ましょう。',
+  review:{stages:['fraction-multiples/6','fraction-multiples/5'],guides:[
+   '下の帯が 3/4 倍で、上の帯が 1 倍です。求めたいのはどちらの長さですか。21 cm より長くなるか、確かめましょう。',
+   '下の帯の 3 個分が 21 cm なら、一つ分は 7 cm です。上の帯は、その一つ分が何個並んでいますか。']},
+  scope:'分数倍したあとの量から、もとの量を求める問題です。何倍かを求める力は別に確かめます。',
+  rows:[
+   ['リボン',21,3,4,'cm','青いリボンは赤の 3/4 倍の長さで、21 cm です。赤いリボンは何 cm ですか。'],
+   ['ひも',12,2,3,'cm','下のひもは上の 2/3 倍の長さで、12 cm です。上のひもは何 cm ですか。'],
+   ['テープ',45,5,3,'cm','下のテープは上の 5/3 倍の長さで、45 cm です。上のテープは何 cm ですか。'],
+   ['水',42,7,5,'mL','水を足すと、量はもとの 7/5 倍になりました。今は 42 mL です。足す前は何 mL ですか。'],
+   ['棒',24,4,7,'cm','棒を切ると、長さはもとの 4/7 倍になりました。今は 24 cm です。切る前は何 cm ですか。'],
+   ['道のり',45,9,5,'m','遠回りした道のりは 45 m です。これは近道の 9/5 倍です。近道は何 m ですか。'],
+   ['ひも',63,7,9,'cm','ひもを使った残りは 63 cm で、もとの長さの 7/9 倍です。使う前は何 cm ですか。'],
+   ['布',20,4,5,'cm','黄色い布は白い布の 4/5 倍の長さで、20 cm です。白い布は何 cm ですか。'],
+   ['重さ',54,9,4,'g','中身を入れた箱は 54 g で、空の箱の 9/4 倍の重さです。空の箱は何 g ですか。']],
+ },
+};
+
+function withFactors(f,plan){
+  const {inverse,rows,title,practice,cues,review,scope}=plan;
+  const tasks=rows.map(([context,known,n,d,unit,prompt],i)=>{
+    const retry=i>=7,probe=i===1||i===2;
+    const base=f.items[retry?i-3:i];
+    const args=inverse?[known*d,n]:[known*n,d];
+    const predictions=i<4?{H1:inverse?known*n+'/'+d:known*d+'/'+n,H2:inverse?known+'/'+n:String(known*n)}:{};
+    const band={known,n,d,unit,inverse};
+    const question={...base,edition:5,quantity:true,context,prompt,display:prompt,answer:args.join('/'),args,predictions,
+      ...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base}),
+      ...(probe?{component:true,band,context:i===1?'図で 1 倍より小さい倍を読む':'図で 1 倍より大きい倍を読む',
+        purpose:inverse?'図で、もとの長さがどちらか確かめます。':'図で、分数倍した長さを確かめます。'}:{}),
+      ...(i===3?{purpose:'次は図を使わず、水の量で確かめます。'}:{})};
+    if(i===0){
+      question.contrast={[predictions.H1]:2,[predictions.H2]:3};
+      question.practiceBand={...band,ribbons:true};
+    }
+    return question;
+  });
+  return {...f,title,practice,hypotheses:cues,quantityReview:review,observedScope:scope,
+    items:tasks.slice(0,7),retryPair:tasks.slice(7)};
+}
+
 export function withQuantities(f){
+  if(factors[f.code])return withFactors(f,factors[f.code]);
   const plan=quantities[f.code];
   if(!plan)return f;
   const [a,b]=plan.order;

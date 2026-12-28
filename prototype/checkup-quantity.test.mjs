@@ -12,6 +12,8 @@ const expected={
   G6PROP:['63','36','12','99','169','238','120'],
   G6SURVEY:['20','240','27','35','54','875','44'],
   G6RSCALE:['8','6','6','12','16','17','15'],
+  G6FMULMEAN:['27','16','25','55','18','56','72'],
+  G6DIVMEAN:['28','18','27','30','42','25','81'],
 };
 const units={G6CIRCLE:'cm²',G6PROP:'m',G6SURVEY:'m',G6RSCALE:'cm'};
 const t=Date.UTC(2026,11,28);
@@ -22,18 +24,25 @@ function run(f){
   return {act,get s(){return s;},get q(){return E.current(bank,s);},get tip(){return E.contrastTip(f,s);},
     get o(){return E.observation(bank,s,f.code,t);},answer(value,reason){act('answer',{value,reason});}};
 }
-test('28 rendered quantities agree with the exact keys, diagram labels, table ratios and requested units',()=>{
+test('42 rendered quantities agree with the exact keys, diagram labels, table ratios and requested units',()=>{
   assert.deepEqual(families.map(f=>f.code).sort(),Object.keys(expected).sort());
   for(const f of families)for(const [i,q] of f.items.entries()){
-    assert.equal(q.edition,4);assert.equal(q.legacy.id,q.id);assert.equal(q.format,'fraction');
+    assert.equal(q.edition,f.retryPair?5:4);assert.equal(q.legacy.id,q.id);assert.equal(q.format,'fraction');
     const [n,d]=E.oracle(q);
     assert.equal(n*100n%d,0n);
     assert.ok(E.equalValue(q.answer,expected[f.code][i]),q.id);
     assert.ok(E.equalValue(n+'/'+d,q.answer));
-    const suffix=f.code==='G6SURVEY'&&[1,5].includes(i)?'cm':units[f.code];
+    const suffix=f.retryPair?(i===3?'mL':i===(f.code==='G6DIVMEAN'?5:4)?'m':'cm'):
+      f.code==='G6SURVEY'&&[1,5].includes(i)?'cm':units[f.code];
     assert.equal(M.responseUnit({...q,format:'decimal'}),suffix);
     assert.ok(q.display.includes('何 '+suffix+' '));
-    if(q.circle){
+    if(f.retryPair){
+      assert.equal(!!q.band,q.role==='probe');
+      if(q.band){
+        const {n:a,d:b,known,inverse}=q.band;
+        assert.equal(n*BigInt(inverse?a:b),d*BigInt(known*(inverse?b:a)));
+      }
+    }else if(q.circle){
       const r=Number(q.circle.n)/(q.circle.kind==='直径'?2:1);
       assert.equal(n*100n,BigInt(r*r*314)*d);
       if(q.role==='probe')assert.notEqual(r,2);
@@ -91,5 +100,51 @@ test('pre-update drafts keep the old arithmetic and cannot generate new tips or 
     r.answer(r.q.predictions[key]);assert.equal(r.tip,null);assert.equal(r.o.legacyChoices,false);
     const fromOld=run(f);delete fromOld.s.activeEdition;
     fromOld.answer('0');assert.equal(fromOld.q,f.items[3]);
+  }
+});
+const factors=families.filter(f=>f.retryPair);
+test('fraction factors require a fresh complete pair after a miss, support or a hold in either position',()=>{
+  assert.equal(factors.length,2);
+  for(const f of factors)for(const second of [false,true])for(const mode of ['wrong','support','guess','unsure','reading','input','hint','skip']){
+    const r=run(f),code=f.code;
+    r.answer(r.q.answer);r.act('independent',{code});
+    if(second)r.answer(r.q.answer);
+    if(mode==='hint')r.act('hint');
+    else if(mode==='wrong')r.answer('0');
+    else r.answer(r.q.answer,mode);
+    assert.equal(r.o.pendingDate,null);
+    assert.equal(r.tip,null);
+    if(r.s.step==='summary')r.act('practice',{code});
+    r.act('independent',{code});
+    for(const [i,want] of (code==='G6FMULMEAN'?['30','36']:['25','24']).entries()){
+      assert.equal(r.q,f.retryPair[i]);assert.ok(!r.q.band&&!r.q.practiceBand);
+      assert.ok(!f.items.some(q=>q.id===r.q.id));
+      assert.ok(E.equalValue(r.q.answer,want));
+      assert.equal(M.responseUnit({...r.q,format:'decimal'}),i?'g':'cm');
+      assert.equal(r.o.pendingDate,null);
+      r.answer(want);
+    }
+    const due=t+2*E.DAY;
+    assert.equal(r.o.status,'independent');assert.equal(r.o.pendingDate,due);
+    const later=now=>E.transition(bank,r.s,'delayed',{code,revision:r.s.revision},now);
+    assert.throws(()=>later(due-1),/not_due/);
+    const d=later(due);
+    assert.equal(E.current(bank,d),f.items[6]);
+    const done=E.transition(bank,d,'answer',{revision:d.revision,value:f.items[6].answer},due);
+    assert.equal(E.observation(bank,done,code,due).status,'delayed');
+  }
+});
+test('two first-position successes cannot replace an unsupported transfer, even when the reserve runs out',()=>{
+  for(const f of factors){
+    const r=run(f),code=f.code;
+    r.answer(r.q.answer);
+    for(let i=0;i<2;i++){
+      r.act('independent',{code});r.answer(r.q.answer);
+      r.answer(r.q.answer,'support');
+      assert.equal(r.o.status,'supported');assert.equal(r.o.pendingDate,null);
+    }
+    assert.equal(r.o.supportCorrect,2);
+    assert.throws(()=>r.act('independent',{code}),/exhausted/);
+    assert.throws(()=>r.act('delayed',{code}),/not_due/);
   }
 });

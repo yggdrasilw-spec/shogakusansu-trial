@@ -119,7 +119,8 @@ const familyFor = (bank,code) => bank.families.find(f=>f.code===code);
 const reserveFor = (bank,code) => bank?.recovery?.[code];
 export const current = (bank,s) => {
   const reserve=reserveFor(bank,s.focus);
-  const q=familyFor(bank,s.focus)?.items.find(q=>q.id===s.active) ||
+  const f=familyFor(bank,s.focus);
+  const q=f?.items.find(q=>q.id===s.active)||f?.retryPair?.find(q=>q.id===s.active)||
     (reserve && reserve.id===s.active ? reserve : null);
   // Never change the question or the meaning of a radio button mid-draft.
   if(q?.previous&&s.activeEdition===q.previous.edition)return q.previous;
@@ -471,6 +472,7 @@ function considerPractice(bank,s,f) {
 
 function currentObservations(bank,s) {
   const items=new Map(bank.families.flatMap(f=>f.items.map(q=>[q.id,q])));
+  for(const f of bank.families)for(const q of f.retryPair||[])items.set(q.id,q);
   for(const q of Object.values(bank.recovery||{}))items.set(q.id,q);
   const direct=new Map(),hints=new Map(),indirect=new Map(),sourceMiss=new Map(),presented=new Set();
   for(const id of s.seen){const q=items.get(id);if(q)presented.add(q.target);}
@@ -536,7 +538,20 @@ export function surveyProgress(bank,s,now=Date.now()) {
 }
 
 
+// A supported, held or missed attempt cannot complete a two-item check.
+// Start the replacement pair together and never join answers across pairs.
+function checkPair(f,s){
+  const standard=f.items.slice(4,6);
+  if(f.retryPair&&s.answers.some(r=>r.code===f.code&&r.result!=='correct'&&standard.some(q=>q.id===r.item)))return f.retryPair;
+  return standard;
+}
 export function nextCheck(family,s,bank) {
+  if(family.retryPair){
+    const [first,transfer]=checkPair(family,s);
+    if(!s.seen.includes(first.id))return first;
+    if(!s.seen.includes(transfer.id)&&s.answers.some(r=>r.item===first.id&&r.result==='correct'))return transfer;
+    return undefined;
+  }
   const standard=family.items.find(q=>['independent','transfer'].includes(q.role)&&!s.seen.includes(q.id));
   if(standard) return standard;
   const reserve=reserveFor(bank,family.code);
@@ -580,8 +595,9 @@ export function observation(bank,s,code,now) {
   const f=familyFor(bank,code);
   const rows=s.answers.filter(e=>e.code===code);
   const practice=s.practice.filter(e=>e.code===code);
-  const first=rows.find(e=>e.item===f.items[4].id&&e.result==='correct');
-  const transfer=rows.find(e=>e.item===f.items[5].id&&e.result==='correct');
+  const [firstTask,transferTask]=checkPair(f,s);
+  const first=rows.find(e=>e.item===firstTask.id&&e.result==='correct');
+  const transfer=rows.find(e=>e.item===transferTask.id&&e.result==='correct');
   const reserve=rows.find(e=>e.item===reserveFor(bank,code)?.id&&e.result==='correct');
   // A replacement can follow the transfer item. Both roles still require uncued correct answers.
   const firstContext=first&&transfer&&first.revision<transfer.revision ? first : reserve;
@@ -724,7 +740,7 @@ export function transition(bank,input,action,args={},now=Date.now()) {
         else if(!(route&&old.role==='replicate'&&result==='wrong'&&considerPractice(bank,s,family))){
           adaptiveAdvance(bank,s,family,wasDetour?null:result,heldReason);
         }
-      } else if(old.id===family.items[4].id&&result==='correct') show(s,nextCheck(family,s,bank));
+      } else if((old.id===family.items[4].id||old.id===family.retryPair?.[0].id)&&result==='correct') show(s,nextCheck(family,s,bank));
       else {
         if(result==='correct'&&s.routing?.practice?.code===s.focus&&
           ['independent','delayed'].includes(observation(bank,s,s.focus,now).status))s.routing.practice=null;

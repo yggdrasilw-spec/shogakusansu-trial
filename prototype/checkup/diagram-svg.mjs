@@ -239,7 +239,24 @@ function circleMeasure({kind,n}){
   text(236,76,kind);
   return svg;
 }
+function factorBands({known,n,d,unit,inverse,ribbons}){
+  const labels=ribbons?['赤','青']:['上','下'];
+  const values=inverse?['？',known]:[known,'？'];
+  const factors=['1',n+'/'+d];
+  const description=labels.map((label,i)=>label+'の帯は '+factors[i]+' 倍、'+values[i]+' '+unit).join('。');
+  const {svg,rect,text}=canvas(144,description+'。上下の一区切りは同じ長さです。');
+  const width=220/Math.max(n,d);
+  [d,n].forEach((count,i)=>{
+    const y=33+i*71;
+    text(22,y+20,labels[i]);
+    text(42,y-9,factors[i]+' 倍','start');
+    text(264,y-9,values[i]+' '+unit,'end');
+    for(let k=0;k<count;k++)rect(42+k*width,y,width,29,i===0?'#f9dfd5':'#d3eaf7');
+  });
+  return svg;
+}
 export function renderQuestionDiagram(q){
+  if(q.band)return {prompt:q.display,svg:factorBands(q.band)};
   if(q.quantity)return {prompt:q.display,svg:q.circle?circleMeasure(q.circle):null};
   if(q.solids)return {prompt:q.prompt,svg:solidOptions(q)};
   if(q.net)return {prompt:q.prompt,svg:netDrawing(q.net)};
