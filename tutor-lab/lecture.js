@@ -187,8 +187,11 @@ const lecture=(()=>{
      [{strokeDasharray:'1 1',strokeDashoffset:1},{strokeDasharray:'1 1',strokeDashoffset:0}],{duration:660}))
    }
    if(forward&&f.clock)animateClock(film,animations)
+   const rollUp=forward&&show.id==='growten'&&part===3&&from.has('yenRow0_9')
+   if(rollUp)convergeYen(node('filmBoard'),from,animations)
    const next=coords()
    for(const g of film.querySelectorAll('[data-piece]')){
+    if(rollUp)continue
     const end=next.get(g.dataset.piece)
     let start=from.get(g.dataset.piece)
     if(forward&&!start&&show.id==='rectangle'&&g.dataset.piece.startsWith('square')){
@@ -196,6 +199,7 @@ const lecture=(()=>{
      start=other?[end[0]+44,end[1]]:[end[0],end[1]+40]
     }
     if(forward&&!start&&show.id==='growten'&&part===1&&g.dataset.piece.startsWith('cut'))start=[end[0],44]
+    if(forward&&!start&&part===1&&g.dataset.piece.startsWith('yenRow'))start=from.get(g.dataset.piece.split('_')[0]+'_0')
     if(!start||start.every((v,i)=>v===end[i]))continue
     const translate=([x,y])=>'translate('+x+'px,'+y+'px)'
     const path=[start,end]
@@ -228,6 +232,7 @@ const lecture=(()=>{
      const y=Math.min(start[1],end[1])-21
      path.splice(1,0,[start[0]+57,y],[end[0]-57,y])
     }
+    if(forward&&['growten','splitten'].includes(show.id)&&g.dataset.piece==='slide1')path.unshift(start)
     animations.push(g.animate(path.map(p=>({transform:translate(p)})),{duration:770,easing:'ease-in-out'}))
    }
   }
@@ -288,6 +293,7 @@ const lecture=(()=>{
   frames=sequence(show,index,other)
   if(!Number.isInteger(part)||part<0||part>=frames.length)part=0
   const variant=variants[show.id]
+  const tenfold=['growten','splitten'].includes(show.id)
   const prior=byId(variant?.base)
   const bridge=returnLesson
     ?`<a href="#watch/${returnLesson.id}/resume">${returnLesson.title}に もどる</a>`
@@ -305,7 +311,7 @@ const lecture=(()=>{
    <button type="button" id="filmPlay" data-movie="play" class="primary"></button>
    <button type="button" id="filmNext" data-movie="next">つぎへ</button></div>
    <div class="secondary">${data('again','ここを もう一度')}${data('voice','声')}</div>
-   <small id="voiceStatus" role="status"></small><div id="filmMore">${data('change','べつの れい')}${variant?data('variant',other?({hundredths:'ますで みる',pointsum:'筆算で みる',growten:'数字を 動かす',splitten:'数字を 動かす',chainadd:'たばで みる',pastzero:'たばで みる',tensrow:'たばで みる',addrows:'ますで みる',midzero:'分けて みる',trydigit:'テープで みる',putback:'ふくろで みる',restunit:'束で みる',addpen:'束で みる',subpen:'束で みる',mulpen:'束で みる',divpen:'束で みる',twos:'電車で みる',gridstep:'表で みる',inverse:'玉で みる',meeting:'ベルで みる',parity:'玉で みる',multiple:'組で みる',divisor:'玉で みる',greatest:'ますで みる',hundred:'ぼうで みる',emptyplace:'数える',hundredrest:'箱で みる',thousand:'百の カード',interval:'間を みる',offset:'たどる',needle:'はかりで',kilo:'おもりで',pace:'ならべて みる',patch:'くみに する',squareunit:'しきつめる',rectangle:'横に みる',align:'ひだりを そろえる',copy:'かみで みる',centimetre:'ものさしで みる',millimetre:'ものさしで みる',hands:'いっしょに',hours:'時計で みる',seconds:'秒針で みる',elapsed:'時計で みる',integers:'板で みる',reduce:'帯で みる',common:'帯で みる',order:'帯で みる',ribbon:'リボンで みる',boundary:'板で みる',unbundle:'板で みる',quotient:'板で みる',farther:'帯で みる',join:'帯で みる',redivide:'帯で みる',milli:'ますで みる',tenths:'水で みる',parts:'長い 紙で みる',point:'数直線で みる',pour:'うつして みる',litre:'ますで みる',mean:'ならして みる',together:'ぜんぶ みる',packs:'ボタンで みる',times:'おさらで みる',compare:'くだもので みる',carry:'たまで みる',fraction:'帯で みる'})[show.id]:variant.name):''}</div>
+   <small id="voiceStatus" role="status"></small><div id="filmMore">${data('change',tenfold&&index===2?'お金の れい':tenfold&&index===3?'リボンの れい':'べつの れい')}${tenfold&&index<2?data('coins','お金で みる'):''}${variant?data('variant',other?({hundredths:'ますで みる',pointsum:'筆算で みる',growten:'数字を 動かす',splitten:'数字を 動かす',chainadd:'たばで みる',pastzero:'たばで みる',tensrow:'たばで みる',addrows:'ますで みる',midzero:'分けて みる',trydigit:'テープで みる',putback:'ふくろで みる',restunit:'束で みる',addpen:'束で みる',subpen:'束で みる',mulpen:'束で みる',divpen:'束で みる',twos:'電車で みる',gridstep:'表で みる',inverse:'玉で みる',meeting:'ベルで みる',parity:'玉で みる',multiple:'組で みる',divisor:'玉で みる',greatest:'ますで みる',hundred:'ぼうで みる',emptyplace:'数える',hundredrest:'箱で みる',thousand:'百の カード',interval:'間を みる',offset:'たどる',needle:'はかりで',kilo:'おもりで',pace:'ならべて みる',patch:'くみに する',squareunit:'しきつめる',rectangle:'横に みる',align:'ひだりを そろえる',copy:'かみで みる',centimetre:'ものさしで みる',millimetre:'ものさしで みる',hands:'いっしょに',hours:'時計で みる',seconds:'秒針で みる',elapsed:'時計で みる',integers:'板で みる',reduce:'帯で みる',common:'帯で みる',order:'帯で みる',ribbon:'リボンで みる',boundary:'板で みる',unbundle:'板で みる',quotient:'板で みる',farther:'帯で みる',join:'帯で みる',redivide:'帯で みる',milli:'ますで みる',tenths:'水で みる',parts:'長い 紙で みる',point:'数直線で みる',pour:'うつして みる',litre:'ますで みる',mean:'ならして みる',together:'ぜんぶ みる',packs:'ボタンで みる',times:'おさらで みる',compare:'くだもので みる',carry:'たまで みる',fraction:'帯で みる'})[show.id]:variant.name):''}</div>
    ${bridge}
    <div id="follow" hidden><div class="guide">ここまで。つぎは えらべるよ。</div>
    ${practice}<a href="../?topic=${show.topic}">じぶんで たしかめる</a>
@@ -353,8 +359,14 @@ const lecture=(()=>{
   if(cmd==='prev'&&part)jump(part-1,false)
   if(cmd==='next'&&!last())jump(part+1,false)
   if(cmd==='voice'){halt();voice=!voice;controls();if(voice)speak(false)}
+  if(cmd==='coins'&&['growten','splitten'].includes(show.id)){index=3;part=0;setup()}
   if(cmd==='change'){index=(index+1)%show.examples.length;part=0;setup()}
-  if(cmd==='variant'){other=!other;part=0;setup()}
+  if(cmd==='variant'){
+   // Replay the same change from the other frame of reference.
+   const compare=['growten','splitten'].includes(show.id)&&part>=4
+   other=!other;part=compare?5:0;setup()
+   if(compare)jump(5,false,true)
+  }
   if(cmd==='practice'){
    halt()
    s=fresh(show.id);home=false

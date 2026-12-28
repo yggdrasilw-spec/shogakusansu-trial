@@ -22,8 +22,9 @@ for(const g of shows)for(const alt of variants[g.id]?[false,true]:[false])g.exam
  const end=stages.at(-1)
  const pieces=(f,id)=>f.art.split('data-piece="'+id).length-1
  if(['hundredths','pointsum','growten','splitten'].includes(g.id)){
-  assert.equal(g.examples.length,3)
-  assert.equal(new Set(g.examples).size,3)
+  const total=['growten','splitten'].includes(g.id)?4:3
+  assert.equal(g.examples.length,total)
+  assert.equal(new Set(g.examples).size,total)
   assert(variants[g.id])
   const altStages=sequence(g,i,!alt)
   assert(stages.some((s,k)=>s.art!==altStages[k]?.art))
@@ -40,6 +41,16 @@ for(const g of shows)for(const alt of variants[g.id]?[false,true]:[false])g.exam
     assert.equal(pieces(end,'dot'),3)
     assert(stages[2].art.includes('0.2 ＝ 0.20'))
    }
+  }else if(i===3){
+   const up=g.id==='growten'
+   assert.equal(value,up?'12':'120')
+   assert(end.art.includes(up?'12 × 10 ＝ 120':'120 ÷ 10 ＝ 12'))
+   for(const k of [0,1,2,3,7]){
+    const coins=Array.from(stages[k].art.matchAll(/<use href="#coinYen([0-9]+)"/g),m=>Number(m[1]))
+    assert.equal(coins.length,k===1||k===2?30:3)
+    assert.equal(coins.reduce((a,b)=>a+b),k===0&&up||k>=3&&!up?12:120)
+   }
+   assert.equal(pieces(stages[5],alt?'redPoint':'slide'),alt?1:2)
   }else{
    const up=g.id==='growten',size=[24,34,4][i]
    const part='0.'+String(size).padStart(2,'0'),whole=Math.floor(size/10)+'.'+size%10

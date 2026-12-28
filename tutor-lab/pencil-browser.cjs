@@ -115,22 +115,23 @@ function expected(id,value){
       if(!alt&&k===total-1)check([...board().querySelectorAll('[data-piece^="dot"]')].every(el=>el.transform.baseVal[0].matrix.e===264),'align')
      }else{
       const distance=id==='growten'?1:-1
-      if(k===1||k===total-1)check(board().querySelectorAll('[data-piece^="cut"]').length===10,'ten ribbons')
+      if(j===3&&k<4)check(board().querySelectorAll('[data-piece] use').length===(k===1||k===2?30:3),'coin count')
+      if(j!==3&&(k===1||k===total-1))check(board().querySelectorAll('[data-piece^="cut"]').length===10,'ten ribbons')
       if(k===5&&dir===1)check(motion.length>0,'motion')
       if(k===6){
        const pos=q=>q.transform.baseVal[0].matrix.e
        if(alt){
         const mark=pos(board().querySelector('[data-piece="redPoint"]'))
-        check(mark===200+distance*39.5,'point marker')
+        check(mark===200+(j===3?39.5:0)+distance*39.5,'point marker')
        }else{
-        const bottom=[...board().querySelectorAll('text')].filter(x=>x.getAttribute('y')==='167'||x.parentNode.dataset.piece?.startsWith('slide'))
+        const bottom=[...board().querySelectorAll('text')].filter(x=>x.getAttribute('y')==='147'||x.parentNode.dataset.piece?.startsWith('slide'))
         const columns=['','','']
         for(const e of bottom){
-         const i=[83,196,284].indexOf(e.hasAttribute('x')&&Number(e.getAttribute('x'))||pos(e.parentNode))
+         const i=(j===3?[117,207,297]:[117,231,321]).indexOf(e.hasAttribute('x')&&Number(e.getAttribute('x'))||pos(e.parentNode))
          check(i>=0&&columns[i]==='','place collision')
          columns[i]=e.textContent
         }
-        check(columns[0]+'.'+columns.slice(1).join('')===m.answer,label+' value')
+        check((j===3?columns.join(''):columns[0]+'.'+columns.slice(1).join(''))===m.answer,label+' value')
        }
       }
      }
@@ -208,7 +209,7 @@ function expected(id,value){
     }
    }
    for(const alt of [false,true]){
-    for(let j=0;j<3;j++){
+    for(let j=0;j<show.examples.length;j++){
      const seq=lecture.sequence(show,j,alt)
      test(seq[0],j,alt,0,seq.length,0)
      for(let k=1;k<seq.length;k++){hit('next');test(seq[k],j,alt,k,seq.length,1)}

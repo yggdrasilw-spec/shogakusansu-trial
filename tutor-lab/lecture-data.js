@@ -72,7 +72,7 @@ const shows=[
  ["addrows","o3-mul-column","2だんを 足すわけ","2つで ぜんぶ","s3-mul-two","written-multiply/8",[[23,12],[23,13],[23,14]],"23個ずつを十組と残りに分ける。どちらも全部に含めて同じ位で足す。","app-6 kakezan advanceStep / WrittenMultiplyData.phases"],
  ["hundredths","f4-dec-relative","0.01の 大きさ","0.1を 10等分","tb-f4-dec-relative","decimal-place/2",[2,5,9],"0.1の1列を10等分し、同じ長さを数直線の目盛りに写す。","GradeFourDecimals.partition / strip"],
  ["pointsum","f4-dec-addsub","点を そろえて たす","0.2と 0.20","tb-f4-dec-addsub","grade-four-decimal-add-sub/1",[30,230,320],"0.2は同じ広さのまま0.20と書ける。小数点をそろえた各列の単位を確かめる。","GradeFourDecimals.ledger / addpen"],
- ["growten","f4-dec-times","小数を 10倍","同じ 長さを 10本","tb-f4-dec-times","decimal-place/9",["0.24","0.34","0.04"],"同じ長さのリボン10本を並べる。位の変化を数字と小数点の両方から見る。","10bai.html decimalShift / movableDigitsForDecimal"],
- ["splitten","n5-scale10","小数を 10で わる","10等分した 1本分","s5-scale-tenth","decimal-structure/1",["2.4","3.4","0.4"],"リボンの10等分を元に戻す。0.4から0.04になるときの0に注目する。","10bai.html displayMapForDecimal / decimalShift"],
+ ["growten","f4-dec-times","小数を 10倍","同じ 長さを 10本","tb-f4-dec-times","decimal-place/9",["0.24","0.34","0.04","12"],"リボン10本・12円10組で、同じ単位が10こ集まると１つ上の位になる。位の変化を数字と小数点の両方から見る。","10bai.html buildStepsMultiply / cardCenterX / movableDigitsForDecimal / img"],
+ ["splitten","n5-scale10","小数を 10で わる","10等分した 1本分","s5-scale-tenth","decimal-structure/1",["2.4","3.4","0.4","120"],"リボンや120円を等しく10組に分け、1組を取り出す。0.4から0.04になるときの0に注目する。","10bai.html buildStepsDivide / cardCenterX / decimalShift / img"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows

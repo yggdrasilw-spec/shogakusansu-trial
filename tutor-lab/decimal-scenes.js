@@ -94,6 +94,52 @@ function alignDecimalStory(b,byUnit){
  }
  return out
 }
+
+// 10bai.html: one blue column is a set. One gold row is an exchange.
+// Each row has its own 10-to-1 correspondence, including both 1-yen rows.
+function tenYenScene(divide,k){
+ const rolled=k===0?divide:k>=3?!divide:false
+ const spread=k===1||k===2
+ const selected=divide&&k===2
+ const rows=rolled?[100,10,10]:[10,1,1]
+ const groups=spread?10:1
+ const x=j=>spread?80+32*j:101
+ const y=i=>61+45*i
+ const title=(divide?['120円','横に 10まいずつ','たてに 1組','1組は 12円']:['1組は 12円','たてに 1組ずつ','横に 10まいずつ','合わせて 120円'])[k]
+ let s=word(200,26,title,23)
+ s+='<defs>'+[...new Set(rows)].map(v=>'<image id="coinYen'+v+'" height="36" width="36" x="-18" y="-18" href="data:image/png;base64,'+filmDecimal.coins[v]+'"/>').join('')+'</defs>'
+ if(spread&&k===(divide?1:2))s+=many(3,i=>box(63,y(i)-20,322,40,'#fff5cb','#a9690d',9))
+ else s+=many(groups,j=>box(x(j)-15,38,30,136,selected&&!j?'#fff2c1':'#eef7fc',selected?(j?'#bbc8ce':callout):navy,9))
+ rows.forEach((v,i)=>{
+  s+=many(groups,j=>at('yenRow'+i+'_'+j,x(j),y(i),'<use href="#coinYen'+v+'" opacity="'+(selected&&j?0.3:1)+'"/>'))
+  s+=word(spread?33:217,y(i)+(spread?7:9),v+'円',spread?20:27,i?sea:navy)
+ })
+ return s
+}
+// Collapse the three rows separately. Only the old coins are visible
+// until they meet. The final frame also works with reduced motion.
+function convergeYen(board,from,animations){
+ const layer=document.createElementNS(board.namespaceURI,'g')
+ const result=document.createElementNS(board.namespaceURI,'g')
+ result.append(...board.childNodes)
+ board.append(result)
+ const source=document.createElementNS(board.namespaceURI,'g')
+ source.innerHTML=tenYenScene(false,2)
+ // Carry only the old 1-yen definition. 10-yen is shared with the result.
+ const defs=source.querySelector('defs')
+ defs.querySelector('#coinYen10').remove()
+ layer.append(defs)
+ board.append(layer)
+ for(const coin of source.querySelectorAll('[data-piece]')){
+  const [x,y]=from.get(coin.dataset.piece)
+  coin.removeAttribute("data-piece")
+  layer.append(coin)
+  animations.push(coin.animate([{transform:'translate('+x+'px,'+y+'px)'},{transform:'translate(101px,'+y+'px)'}],{duration:660,easing:'ease-in-out',fill:'forwards'}))
+ }
+ layer.setAttribute('opacity','0')
+ animations.push(layer.animate([{opacity:1},{opacity:1,offset:.8},{opacity:0}],{duration:800}))
+ animations.push(result.animate([{opacity:0},{opacity:0,offset:.8},{opacity:1}],{duration:800}))
+}
 // Pair inverse problems using the same ribbon. Never infer the place of
 // the point by comparing string lengths (0.04 and 0.4 both start with 0).
 function shiftDecimalStory(source,pointView,divide){
@@ -101,6 +147,7 @@ function shiftDecimalStory(source,pointView,divide){
  const target=decimalShift(source,delta),part=divide?target:source,whole=divide?source:target
  const eq=source+(divide?' ÷ ':' × ')+'10',out=[]
  const push=(text,s,detail)=>out.push(decimalStep(text,s+word(200,213,detail,26)))
+ const money=part==='12'
  const n=Number(part.replace('.',''))
  const ribbon=stage=>{
   const w=10*n,x=(400-w)/2
@@ -112,6 +159,20 @@ function shiftDecimalStory(source,pointView,divide){
   if(stage&&!divide)s+=word(200,181,'10本分',21)
   return s
  }
+ if(money){
+  const lines=divide?[
+   ['100円が 1まい。10円が 2まい。','ひゃくえんが いちまい。じゅうえんが にまい。'],
+   ['100円は 10円 10まいに。10円は 1円 10まいに。','ひゃくえんわ じゅうえん じゅうまいに。じゅうえんわ いちえん じゅうまいに。'],
+   ['たてに 見ると、同じ 金がくが 10組。','たてに みると、おなじ きんがくが じゅっくみ。'],
+   ['1組は 10円と 1円と 1円。','ひとくみわ、じゅうえんと いちえんと いちえん。']
+  ]:[
+   ['10円と 1円と 1円。これで 1組。','じゅうえんと いちえんと いちえん。これで ひとくみ。'],
+   ['同じ 12円を 10組 並べるよ。','おなじ じゅうにえんを じゅっくみ ならべるよ。'],
+   ['横に 見ると、同じ お金が 10まいずつ。','よこに みると、おなじ おかねが じゅうまいずつ。'],
+   ['10円は 10まいで 100円。1円は 10まいで 10円。','じゅうえんわ じゅうまいで ひゃくえん。いちえんわ じゅうまいで じゅうえん。']
+  ]
+  lines.forEach(([t,v],i)=>out.push(frame(t,tenYenScene(divide,i)+word(200,213,i===0?source+' 円':i===3?eq+' ＝ '+target:eq,25),v)))
+ }else{
  push(divide?'リボンは 合わせて '+whole+'m。':part+'mの リボンが 1本。',ribbon(0),source+' m')
  push(divide?'同じ 長さが 10本。上の 1本を 見てね。':'同じ 長さを 10本 並べるよ。',ribbon(1),eq)
  // Each cell along a ribbon is 0.01 m. A vertical column gathers the
@@ -125,41 +186,58 @@ function shiftDecimalStory(source,pointView,divide){
  }
  push(divide?'たてに 10ます。長さを 合わせると 0.1m。':'1本に 0.01mが '+n+'こ。',array(!divide),source+' ＝ '+(divide?'0.1':'0.01')+' × '+n)
  push(divide?'上の 1本には 0.01mが '+n+'こ。':'たてに 10ます分で 0.1m。それが '+n+'こ。',array(divide),(divide?'0.01':'0.1')+' が '+n+'こ')
+ }
  const to=divide?'0.01':'0.1'
  const cards=movableDigitsForDecimal(source)
+ const digitsWay='点を とめると 数字は '+(divide?'右へ':'左へ')
+ const pointWay='数字を とめると 点は '+(divide?'左へ':'右へ')
  const table=k=>{
-  const x=e=>e===0?83:108-88*e
-  let s=word(200,26,'小数点は そのまま',22)
-  for(const e of [0,-1,-2]){
-   s+=box(x(e)-41,38,82,139,paperTint[2+e],ink,5)+word(x(e),63,['1','0.1','0.01'][-e],23)
+  const top=money?2:0,x=e=>filmDecimal.cardCenterX(e,top)
+  let s=word(200,25,k===2?digitsWay:money?'位を そろえる':'小数点は そのまま',22)
+  for(const e of [top,top-1,top-2]){
+   const {bg,stroke}=filmDecimal.cardPlaceColor(e)
+   s+=box(x(e)-43,32,86,124,bg,stroke,5)+word(x(e),55,String(10**e),21)
   }
-  const dot=(y)=>at('pin'+y,140,y,ball(5,callout))
-  s+=dot(104)+(k?dot(161):'')
-  for(const [exp,d] of displayMapForDecimal(source))if(k||d==='0')s+=word(x(exp),109,d,35,ink)
+  const dot=y=>money?'':at('pin'+y,filmDecimal.cardDecimalX(top),y,ball(5,callout))
+  s+=word(36,90,'もと',20)+dot(88)
+  if(k)s+=word(36,142,divide?'÷10':'×10',21)+dot(141)
+  for(const [exp,d] of displayMapForDecimal(source))if(k||d==='0')s+=word(x(exp),93,d,32,'#486273')
   cards.forEach(({exp,digit},i)=>{
    const color=i?sea:navy,goal=exp+delta
-   if(k)s+=line(x(exp),114,x(goal),129,color,3)
-   s+=at('slide'+i,x(k?goal:exp),k?167:109,word(0,0,digit,35,color))
+   if(k){
+    const end=x(goal)+delta*16
+    s+=line(x(exp)-delta*12,96,end,116,color,3)+line(end,116,end+delta*12,106,color,3)+line(end,116,end+delta*14,118,color,3)
+   }
+   s+=at('slide'+i,x(k?goal:exp),k?147:93,word(0,0,digit,32,color))
   })
   if(k>0)for(const [exp,d] of displayMapForDecimal(target)){
-   if(!cards.some(c=>c.exp+delta===exp))s+=k===2?word(x(exp),167,d,35,callout):pencilHalo(x(exp)-18,136,36,35)
+   if(!cards.some(c=>c.exp+delta===exp))s+=k===2?word(x(exp),147,d,32,callout):pencilHalo(x(exp)-18,119,36,34)
   }
-  return s
+  return s+(k===2?word(200,181,pointWay,20,callout):'')
  }
  const tape=k=>{
-  const tape=part.replace('.',''),x=i=>200+(i-(tape.length-1)/2)*79
-  const index=(divide?2:1)+(k?delta:0)
-  let s=word(200,28,'数字は そのまま',23)
+  const tape=money?'1200':part.replace('.',''),x=i=>200+(i-(tape.length-1)/2)*79
+  const index=(money?2:1)+(divide?1:0)+(k?delta:0)
+  let s=word(200,28,k===2?pointWay:'数字は そのまま',22)
   for(let i=0;i<tape.length;i++){
-   const spare=i===0&&(k?!divide:divide)
+   const spare=!money&&i===0&&(k?!divide:divide)
    s+=at('tile'+i,x(i),100,box(-30,-37,60,74,spare?'#f2f4f5':mint18,spare?'#cad4d8':ink,6)+(spare?'':word(0,15,tape[i],41,ink)))
   }
   s+=at('redPoint',x(index)-39.5,126,ball(7,callout))
-  return s+word(200,180,k?(divide?'点が 左へ 1つ':'点が 右へ 1つ'):'点の 場所に 注目',22,callout)
+  const where=k?(divide?'点が 左へ 1つ':'点が 右へ 1つ'):'点の 場所に 注目'
+  return s+word(200,180,k===2?digitsWay:money?tape.slice(0,index)+'.'+tape.slice(index)+' ＝ '+(k?target:source):where,21,callout)
  }
  const model=pointView?tape:table
- push(pointView?'数字を とめて、点を 見るよ。':'点を とめて、数字を 見るよ。',model(0),eq)
+ push(money&&!pointView?'お金を 位に 分けて 見るよ。':pointView?'数字を とめて、点を 見るよ。':'点を とめて、数字を 見るよ。',model(0),eq)
  push(pointView?(divide?'点を 左へ 1つ。':'点を 右へ 1つ。'):(divide?'数字は 右へ 1つ。小さい 位へ。':'数字は 左へ 1つ。大きい 位へ。'),model(1),eq)
+ if(money){
+  const result=eq+' ＝ '+target
+  const detail=pointView?(divide?['12.00の さいごの 0は 2つとも はぶけるよ。','じゅうにてん ぜろ ぜろの さいごの ぜろわ ふたつとも はぶけるよ。']:['一の 位の 0は のこすよ。','いちの くらいの ぜろわ のこすよ。']):
+    divide?['百の 1が 十の 1に。十の 2が 一の 2に。','ひゃくの いちが じゅうの いちに。じゅうの にが いちの にに。']:['一の 位は 空いたから、0を 書くよ。','いちの くらいわ あいたから、ぜろを かくよ。']
+  out.push(frame(detail[0],model(2)+word(200,213,result,26),detail[1]))
+  out.push(frame(divide?'1組分は 12円。':'10組分は 120円。',tenYenScene(divide,3)+word(200,213,result,26),divide?'ひとくみぶんわ じゅうにえん。':'じゅっくみぶんわ ひゃくにじゅうえん。'))
+  return out
+ }
  const zero=target.startsWith('0.')&&!pointView
  push(zero?'空いた 左の 位に 0を 入れるよ。':to+'が '+n+'こで '+target+'。',model(2),eq+' ＝ '+target)
  push(divide?'1本分は '+target+'m。':'合わせて '+target+'m。',ribbon(1),eq+' ＝ '+target)
