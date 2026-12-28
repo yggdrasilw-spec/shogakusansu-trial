@@ -146,7 +146,7 @@ export function withRefutations(f){
 export function reviewLink(f,tip,registry,task){
   const r=f.review||f.quantityReview;
   const index=f.hypotheses.indexOf(tip);
-  const part=task?.oracle==='onCommonGrid'||task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor||task?.fractionProduct||task?.mixedNumber||task?.fractionDecimal||task?.benchmark||task?.diameterTask||task?.cubicUnits||task?.volumeBox||task?.splitAngle)&&task.role==='transfer'?r.transfer:null;
+  const part=task?.oracle==='onCommonGrid'||task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor||task?.fractionProduct||task?.mixedNumber||task?.fractionDecimal||task?.benchmark||task?.prismTask||task?.diameterTask||task?.cubicUnits||task?.volumeBox||task?.splitAngle)&&task.role==='transfer'?r.transfer:null;
   const topic=part?.topic||r.topics?.[index]||r.topic||f.topic,stage=part?.stage||r.stages?.[index]||r.stage||f.stage;
   const step=r.local?null:registry?.steps.find(([id,,...topics])=>id===stage&&topics.includes(topic));
   return {topic,step,guide:part?.guide||r.guides[index]||f.practice};
@@ -1162,6 +1162,46 @@ function withCubicUnits(f){
       transfer:{stage:'box-volume/6',guide:'1 m³ に 1 cm³ が何こ入るか考えましょう。その数で何組できるかを調べると、m³ に戻せます。'}}};
 }
 
+function withPrismVolume(f){
+  // Two perpendicular legs of the triangular base and the distance between bases.
+  // Only one of the legs is labelled. The other is used to project a possible solid.
+  const specs=[
+    ['side',8,12,6],['layers',8,4,3],['height',6,8,9],['upright',9,10,10],
+    ['upright',7,12,8],['side',11,10,9],['side',8,11,7],
+    ['upright',10,10,12],['side',9,12,6],
+  ];
+  const tasks=specs.map(([view,edge,depth,h],i)=>{
+    const retry=i>=7,base=f.items[retry?i-3:i],area=edge*depth/2;
+    const height=view==='height',layers=view==='layers',component=height||layers;
+    const context=height?'横にした三角柱の高さ':layers?'同じ形の板を重ねた体積':
+      (view==='side'?'横にした':'立てた')+'三角柱（底面積 '+area+' cm²）';
+    const display=height?'横にした三角柱です。三角柱の高さは何 cm ですか。':
+      layers?'1 枚の体積が '+area+' cm³ の板を '+h+' 枚、すき間なく重ねます。全部で何 cm³ ですか。':
+      '底面積が '+area+' cm² の三角柱です。体積は何 cm³ ですか。';
+    const predictions=height?{H2:String(edge)}:layers?{H1:String(area+h)}:
+      i<4?{H1:String(area+h),H2:String(area*edge)}:{};
+    const q={...base,quantity:true,edition:27,context,display,prompt:display,
+      prismTask:{view,edge,depth,h,area},format:'integer',oracle:'mul',args:[height?1:area,h],
+      answer:String(height?h:area*h),predictions,...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    if(!i)q.contrast={[predictions.H1]:2,[predictions.H2]:3};
+    if(component)Object.assign(q,{component:true,purpose:height?'図から長さを選ぶところを確かめます。':'同じものを重ねたときの体積を確かめます。'});
+    if(i===3)q.purpose='立てた三角柱でも確かめます。';
+    return q;
+  });
+  const title='底面積から三角柱の体積を求める';
+  const hypotheses=['1 つ分の数と重ねる数を足した場合','底面の辺を三角柱の高さに使った場合'];
+  const practice='三角形の面から、向かいの三角形の面まで、同じ形を重ねます。どちらの長さが重ねる向きにありますか。';
+  const stages=['prism-volume/1','prism-volume/7'];
+  return {...f,title,claim:title,practice,process:practice,hypotheses,models:hypotheses.join('／'),
+    items:tasks.slice(0,7),retryPair:tasks.slice(7),
+    observedScope:'底面積が分かっている三角柱で確かめます。三角形の面積の計算や、円柱の体積は別に確かめます。',
+    quantityReview:{stage:stages[1],stages,guides:[
+      '厚さ 1 cm の板を重ねます。1 枚増やすたびに、体積はどれだけ増えますか。',
+      '底面は向かい合う二つの三角形です。底面の辺と、底面からもう一つの底面にまっすぐ届く辺を見比べましょう。'],
+      unitLesson:['morelayers','箱を重ねて体積の変わり方を見る'],
+      transfer:{stage:stages[1],guide:practice}}};
+}
+
 function withDiameter(f){
   // All circumferences are hundredths of a cm, so the scoring oracle never rounds.
   const specs=[
@@ -1201,6 +1241,7 @@ function withDiameter(f){
 }
 
 export function withQuantities(f){
+  if(f.code==='G6PRISM')return withPrismVolume(f);
   if(f.code==='G5B3DIAM')return withDiameter(f);
   if(f.code==='G5CUBUNIT')return withCubicUnits(f);
   if(f.code==='G5BOX')return withBoxVolume(f);

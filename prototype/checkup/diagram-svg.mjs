@@ -707,6 +707,55 @@ function fractionDivisorDiagram({a,b,c,d,phase}){
   return svg;
 }
 
+function prismDiagram({view,edge,depth,h,area}){
+  const layers=view==='layers'||view==='stackGuide',guide=view==='stackGuide'||view==='axisGuide';
+  const upright=layers||view==='upright';
+  const desc=layers?'三角形の板を '+h+' 枚重ねた図。1 枚の体積は '+area+' cm³。':
+    (upright?'上と下':'左と右')+'が三角形の面。'+(upright?'横':'たて')+'の辺が '+edge+' cm、'+
+    (upright?'たて':'横')+'の辺が '+h+' cm。点線はかくれた辺。';
+  const {svg,line,text}=canvas(225,desc);
+  svg.style.fontSize='18px';
+  // Oblique projection. Rotate the axis and the dimension marks together.
+  const dx=depth*.40,dy=depth*.28;
+  const k=Math.min(200/(upright?edge:h+dx),147/(upright?h+dx:edge));
+  const x=54+(235-k*(upright?edge:h+dx))/2,y=44+(152-k*(upright?h+dx:edge))/2;
+  const point=(a,b)=>[x+k*(upright?b:a),y+k*(upright?a:b)];
+  const face=t=>[point(t,0),point(t,edge),point(t+dx,dy)];
+  const [a,b,c]=face(0),[d,e,f]=face(h);
+  function polygon(points,fill){
+    svg.append(svgNode('polygon',{points:points.map(p=>p.join(',')).join(' '),fill,stroke:ink,'stroke-width':1.8}));
+  }
+  polygon([a,d,f,c],'#f2f7fa');polygon([b,e,f,c],'#e5edf4');
+  if(layers){
+    for(let i=1;i<h;i++){
+      const [p,q,r]=face(i);
+      for(const end of [p,q])line(...r,...end,accent,{'stroke-width':2});
+    }
+  }else line(...d,...e,ink,{'stroke-dasharray':'5 4'});
+  polygon([a,b,c],'#aadfdc');
+  if(guide&&!layers)line(...c,...f,accent,{'stroke-width':4});
+  const across=(start,end,value)=>{
+    const y0=start[1]-13;
+    line(start[0],y0,end[0],y0);
+    for(const p of [start,end])line(p[0],y0-5,p[0],y0+5);
+    text((start[0]+end[0])/2,y0-7,value);
+  };
+  const down=(start,end,value)=>{
+    const x0=start[0]-11;
+    line(x0,start[1],x0,end[1]);
+    for(const p of [start,end])line(x0-5,p[1],x0+5,p[1]);
+    text(x0-7,(start[1]+end[1])/2+6,value,'end');
+  };
+  if(layers){
+    down(a,d,h+' 枚');text(150,24,'1 枚の体積　'+area+' cm³');
+  }else{
+    across(a,upright?b:d,(upright?edge:h)+' cm');
+    down(a,upright?d:b,(upright?h:edge)+' cm');
+    text(150,216,guide?'太い線の向きに重ねる':view==='height'?'三角形の面が底面':'底面積　'+area+' cm²');
+  }
+  return svg;
+}
+
 function diameterDiagram({view,length}){
   const round=(x,y,r,attrs={})=>svgNode('circle',{cx:x,cy:y,r,fill:'none',stroke:ink,'stroke-width':2,...attrs});
   if(view==='tapes'){
@@ -1031,6 +1080,7 @@ function mixedNumberDiagram({w,r,d,phase}){
 }
 
 export function renderQuestionDiagram(q){
+  if(q.prismTask)return {prompt:q.display,svg:prismDiagram(q.prismTask)};
   if(q.diameterTask)return {prompt:q.display,svg:diameterDiagram(q.diameterTask)};
   if(q.cubicUnits)return {prompt:q.display,svg:cubicUnitsDiagram(q.cubicUnits)};
   if(q.volumeBox)return {prompt:q.display,svg:volumeDiagram(q.volumeBox)};

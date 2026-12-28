@@ -532,6 +532,8 @@ function considerPractice(bank,s,f) {
   if(f.items[0].volumeBox)return false;
   // Neither a half-length nor multiplying to recover one share proves a forward pi gap.
   if(f.items[0].diameterTask)return false;
+  // The orientation of a prism and equal layers do not test solid classification.
+  if(f.items[0].prismTask)return false;
   // A usable nonminimal denominator does not establish a comparison gap.
   if(f.items[0].commonGrid)return false;
   const allowed=hardPrerequisites[f.target]||[];
@@ -785,7 +787,7 @@ export function transition(bank,input,action,args={},now=Date.now()) {
     case 'answer': {
       if(input.step!=='question'||!old) throw Error('wrong_screen');
       const reason=['reading','input','skip','guess','unsure','support'].includes(args.reason)?args.reason:null;
-      const wholeNumber=!!old.cubicUnits||!!old.volumeBox||!!old.splitAngle||old.oracle==='equalNumerator'||old.oracle==='leastGrid'||old.reduction?.phase==='groups'||!!old.mixedNumber||old.columnProduct||old.exchange||(old.decimalProduct&&old.component)||old.decimalQuotient?.phase==='pieces'||old.fractionProduct?.phase==='bottom';
+      const wholeNumber=!!old.prismTask||!!old.cubicUnits||!!old.volumeBox||!!old.splitAngle||old.oracle==='equalNumerator'||old.oracle==='leastGrid'||old.reduction?.phase==='groups'||!!old.mixedNumber||old.columnProduct||old.exchange||(old.decimalProduct&&old.component)||old.decimalQuotient?.phase==='pieces'||old.fractionProduct?.phase==='bottom';
       if(wholeNumber&&typeof args.value==='string'){
         const digits=args.value.normalize('NFKC').trim();
         if(/^\d{1,3}(,\d{3})+$/.test(digits))args={...args,value:digits.replaceAll(',','')};

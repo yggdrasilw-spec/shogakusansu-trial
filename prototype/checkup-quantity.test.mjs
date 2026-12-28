@@ -94,7 +94,7 @@ test('invalid entries do not advance the diagnosis and a single correct quantity
   }
 });
 test('pre-update drafts keep the old arithmetic and cannot generate new tips or spurious choice warnings',()=>{
-  for(const f of [...families,...ratios,triangle,elapsed,...means,squares,division,product,exchange,decimals,quotients,fractionDivision,fractionProduct,mixedNumbers,reduction,commonGrid,fractionDecimal,angles,volume,cubic,diameter])for(const key of ['H1','H2']){
+  for(const f of [...families,...ratios,triangle,elapsed,...means,squares,division,product,exchange,decimals,quotients,fractionDivision,fractionProduct,mixedNumbers,reduction,commonGrid,fractionDecimal,angles,volume,cubic,diameter,prism])for(const key of ['H1','H2']){
     const r=run(f);r.answer(r.q.predictions[key]);
     delete r.s.activeEdition;
     const old=r.q;assert.equal(old,f.items.find(q=>q.id===old.id).legacy);
@@ -365,6 +365,77 @@ test('column exchange practice, external links, and hints never count as indepen
   }
 });
 const quotients=bank.families.find(f=>f.code==='G5DIVCALC');
+const prism=bank.families.find(f=>f.code==='G6PRISM');
+test('triangular prisms have consistent dimensions, distinct distractors and units for each request',()=>{
+  const f=prism,qs=[...f.items,...f.retryPair],keys=[288,48,9,450,336,495,308,600,324];
+  assert.equal(qs.length,9);assert.equal(new Set(qs.map(q=>q.id)).size,9);
+  for(const [i,q] of qs.entries()){
+    const {view,edge,depth,h,area}=q.prismTask;
+    assert.equal(q.edition,27);assert.equal(q.answer,String(keys[i]));
+    assert.equal(edge*depth,area*2);assert.notEqual(edge,h);
+    const [a,b]=E.oracle(q);assert.equal(a,BigInt(keys[i])*b);
+    assert.equal(M.responseUnit(q),view==='height'?'cm':'cm³');
+    assert.equal(!!q.component,i===1||i===2);
+    assert.equal(keys[i],view==='height'?h:area*h);
+    if(!q.component)assert.ok(area>40);
+    const values=[q.answer,...Object.values(q.predictions)];
+    assert.equal(new Set(values).size,values.length);
+    if(q.predictions.H1)assert.equal(Number(q.predictions.H1),area+h);
+    if(q.predictions.H2)assert.equal(Number(q.predictions.H2),view==='height'?edge:area*edge);
+  }
+  // Neither a fixed screen direction nor always choosing the shorter length passes either pair.
+  for(const [i,j] of [[0,3],[4,5],[7,8]]){
+    const a=qs[i].prismTask,b=qs[j].prismTask;
+    assert.notEqual(a.view,b.view);assert.notEqual(a.h<a.edge,b.h<b.edge);
+  }
+  const registry={steps:[['prism-volume/1','',f.topic],['prism-volume/7','',f.topic]]};
+  for(const [i,stage] of [[0,1],[1,7]])assert.equal(reviewLink(f,f.hypotheses[i],registry).step[0],'prism-volume/'+stage);
+  assert.equal(reviewLink(f,null,registry).step[0],'prism-volume/7');
+  assert.equal(reviewLink(f,null,registry,qs[5]).step[0],'prism-volume/7');
+});
+test('prism volume needs three aligned answers with no assistance, contradictory answers disarm the suggestion',()=>{
+  const f=prism;
+  for(const seq of [['54','48','55'],['384','9','405'],['384','6','450'],['54','19','405'],['384','8','405']]){
+    const r=run(f);for(const v of seq)r.answer(v);assert.equal(r.tip,null);assert.equal(r.o.focusAttempts,2);
+  }
+  for(const [a,i,b,c] of [['５４',1,'19','55'],['３８４',2,'6','405']]){
+    for(const mode of ['match','hint','input','reading','skip','unsure','support','guess']){
+      const r=run(f);
+      for(const v of ['288cm³','288/1','28.8'])assert.throws(()=>r.answer(v),/invalid_input/);
+      assert.equal(r.s.answers.length,0);r.answer(a);assert.equal(r.q,f.items[i]);assert.equal(r.tip,null);
+      if(mode==='hint')r.act('hint');else r.answer(b,mode==='match'?null:mode);
+      assert.equal(r.tip,null);assert.equal(r.o.focusAttempts,1);
+      if(r.q){assert.equal(r.q,f.items[3]);r.answer(c);}
+      assert.equal(r.tip,mode==='match'?f.hypotheses[i-1]:null);
+    }
+    const r=run(f),survey=E.transition(bank,E.create(),'start',{grade:6,revision:0},t);
+    Object.assign(r.s,{scope:survey.scope,queue:['G6CIRCLE'],routing:{...survey.routing,frontier:6,
+      why:{kind:'breadth',to:f.code,item:r.q.id},tallies:{6:{anchors:1,correct:0}}}});
+    for(const v of [a,b,c])r.answer(v);
+    assert.equal(r.s.routing.practice.code,f.code);assert.equal(r.s.routing.detours,0);
+  }
+});
+test('both prism orientations need independent replies before returning two days later',()=>{
+  const f=prism,code=f.code;
+  for(const second of [false,true])for(const mode of ['wrong','hint','input','reading','support','guess','unsure']){
+    const r=run(f);r.answer('288');assert.equal(r.o.status,'more');
+    r.act('independent',{code});if(second)r.answer('336');
+    if(mode==='hint')r.act('hint');else if(mode==='wrong')r.answer(second?'605':'294');else r.answer(r.q.answer,mode);
+    assert.equal(r.o.pendingDate,null);
+    if(r.s.step==='summary')r.act('practice',{code});
+    const n=r.s.answers.length;r.act('external');assert.equal(r.s.answers.length,n);
+    r.act('independent',{code});
+    for(const q of f.retryPair){assert.equal(r.q,q);assert.equal(r.o.pendingDate,null);r.answer(q.answer);}
+    const due=t+2*E.DAY;
+    assert.equal(r.o.status,'independent');assert.equal(r.o.pendingDate,due);
+    const later=at=>E.transition(bank,r.s,'delayed',{revision:r.s.revision,code},at);
+    assert.throws(()=>later(due-1),/not_due/);
+    const d=later(due);assert.equal(E.current(bank,d),f.items[6]);
+    const done=E.transition(bank,d,'answer',{revision:d.revision,value:'308',reason:second?'support':null},due);
+    assert.equal(E.observation(bank,done,code,due).status,second?'independent':'delayed');
+  }
+});
+
 const diameter=bank.families.find(f=>f.code==='G5B3DIAM');
 test('circle diameter keys invert 3.14 exactly and separate both partial tasks from circumference evidence',()=>{
   const f=diameter,qs=[...f.items,...f.retryPair],keys=[50,26,18,75,40,17.5,30,35,22.5];

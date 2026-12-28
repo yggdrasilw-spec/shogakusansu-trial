@@ -133,6 +133,7 @@ const unitRequest=/(?:(秒速|分速|時速)\s*)?(?:何|なん)\s*(平方ミリ�
 
 export function responseUnit(q){
   if(q.choices||!['integer','decimal'].includes(q.format))return null;
+  if(q.prismTask)return q.prismTask.view==='height'?'cm':'cm³';
   if(q.diameterTask)return 'cm';
   if(q.cubicUnits)return q.cubicUnits.unit;
   if(q.volumeBox)return q.component?'こ':'cm³';
