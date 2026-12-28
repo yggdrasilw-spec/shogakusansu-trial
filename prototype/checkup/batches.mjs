@@ -1,4 +1,5 @@
 import {appendUniqueFamilies} from './grade3.mjs';
+import {reviewedChoices} from './reviewed-choices.mjs';
 import {withPrimaryGaps} from './primary-gaps.mjs';
 import {lowerPriority} from './lower-priority.mjs';
 import {crossGrade} from './cross-grade.mjs';
@@ -68,7 +69,7 @@ function withVerifiedStage(family){
 }
 
 export function withReleaseBank(original,grade3,upper){
-  const additions=upper.flat().map(family=>({...family,stagePolicy:'verified'}));
+  const additions=upper.flat().map(family=>reviewedChoices({...family,stagePolicy:'verified'}));
   const bank=appendUniqueFamilies(withPrimaryComplete(original,grade3),additions);
   return {...bank,families:bank.families.map(withVerifiedStage)};
 }

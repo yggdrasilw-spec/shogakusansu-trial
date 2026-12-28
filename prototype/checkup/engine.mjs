@@ -78,6 +78,11 @@ export function oracle({oracle:op,args}) {
     case 'pct': case 'conv': return [100n*a,b];
     case 'ratio': case 'div': return [a,b];
     case 'prop': return [b*c,a];
+    case 'proportionalTable': {
+      const [x1,x2,x3,y1,y2,y3]=values;
+      if(values.length!==6||!(0n<x1&&x1<x2&&x2<x3))throw Error('invalid_table');
+      return [x1*y2===x2*y1&&x1*y3===x3*y1?1n:2n,1n];
+    }
     case 'med': {
       const ordered=[...values].sort((x,y)=>x<y?-1:x>y?1:0);
       const mid=Math.floor(ordered.length/2);
@@ -89,7 +94,8 @@ export function oracle({oracle:op,args}) {
 
 const split = (q,hypotheses) => {
   const values={ordinary:q.answer,...q.predictions};
-  return hypotheses.flatMap((a,i)=>hypotheses.slice(i+1).filter(b=>!equalValue(values[a],values[b]))).length;
+  const known=hypotheses.filter(h=>rational(values[h]));
+  return known.flatMap((a,i)=>known.slice(i+1).filter(b=>!equalValue(values[a],values[b]))).length;
 };
 export function chooseProbe(family, answer) {
   const matching=Object.keys(family.items[0].predictions).filter(h=>equalValue(family.items[0].predictions[h],answer));
@@ -107,13 +113,17 @@ const familyFor = (bank,code) => bank.families.find(f=>f.code===code);
 const reserveFor = (bank,code) => bank?.recovery?.[code];
 export const current = (bank,s) => {
   const reserve=reserveFor(bank,s.focus);
-  return familyFor(bank,s.focus)?.items.find(q=>q.id===s.active) ||
+  const q=familyFor(bank,s.focus)?.items.find(q=>q.id===s.active) ||
     (reserve && reserve.id===s.active ? reserve : null);
+  // Never change the question or the meaning of a radio button mid-draft.
+  return q?.legacy&&!s.activeEdition?q.legacy:q;
 };
 function summary(s) { s.active=null; s.step='summary'; delete s.questionReason; }
 function show(s,q) {
   if (!q || s.seen.includes(q.id)) {summary(s);return false;}
   delete s.questionReason;
+  if(q.edition)s.activeEdition=q.edition;
+  else delete s.activeEdition;
   s.active=q.id;s.step='question';s.seen.push(q.id);return true;
 }
 function advanceSurvey(bank,s,last,heldReason) {
@@ -492,8 +502,11 @@ export function surveyProgress(bank,s,now=Date.now()) {
     const correct=own.filter(row=>row.result==='correct').length, wrong=own.length-correct;
     const established=observation(bank,s,f.code,now);
     const trailingWrong=own.slice(1+own.findLastIndex(row=>row.result==='correct')).filter(diagnosticAnswer);
-    const hypotheses=[...new Set(trailingWrong.flatMap(row=>row.matches||[]))].map(key=>({
-      key,contexts:new Set(trailingWrong.filter(row=>row.matches?.includes(key)).map(row=>row.context)).size
+    // H1/H2 are local to a family. A component can contribute a direct
+    // response for another target, never that other family's hypothesis.
+    const localErrors=trailingWrong.filter(row=>row.code===f.code);
+    const hypotheses=[...new Set(localErrors.flatMap(row=>row.matches||[]))].map(key=>({
+      key,contexts:new Set(localErrors.filter(row=>row.matches?.includes(key)).map(row=>row.context)).size
     }));
     const disputed=lastWrong&&own.some(row=>row.result==='correct')&&lastWrong.revision>own.filter(row=>row.result==='correct').at(-1).revision;
     const observationState=disputed?'mixed':established.status==='delayed'?'delayed':established.status==='independent'?'independent':
@@ -525,6 +538,21 @@ export function nextCheck(family,s,bank) {
   return undefined;
 }
 
+// A practice choice is a suggestion based on an observed sequence, not a
+// diagnosis. A component alone cannot establish a repeated difficulty.
+export function percentPractice(s){
+  const rows=s.answers.filter(r=>r.code==='R');
+  const anchor=rows.find(r=>r.item==='R1'&&r.result==='wrong');
+  const repeat=rows.find(r=>r.item==='R4'&&r.result==='wrong');
+  if(!anchor||!repeat||repeat.revision<=anchor.revision||
+    rows.some(r=>r.revision>repeat.revision&&r.result==='correct'))return null;
+  for(const [probe,key,stage] of [['R2','H1','percentage-ratio/4'],['R3','H2','percentage-ratio/3']]){
+    const check=rows.find(r=>r.item===probe&&r.result==='wrong'&&r.revision>anchor.revision&&r.revision<repeat.revision);
+    if(check&&[anchor,check,repeat].every(r=>r.matches?.includes(key)))return {probe,stage};
+  }
+  return null;
+}
+
 export function observation(bank,s,code,now) {
   const f=familyFor(bank,code);
   const rows=s.answers.filter(e=>e.code===code);
@@ -535,18 +563,30 @@ export function observation(bank,s,code,now) {
   // A replacement can follow the transfer item. Both roles still require uncued correct answers.
   const firstContext=first&&transfer&&first.revision<transfer.revision ? first : reserve;
   const pair=firstContext&&transfer&&firstContext.context!==transfer.context;
-  const due=pair ? Math.max(firstContext.at,transfer.at)+2*DAY : null;
-  const delayed=pair && rows.find(e=>e.phase==='delayed'&&e.result==='correct'&&e.at>=due);
   const delayedAttempt=rows.find(e=>e.phase==='delayed');
+  // A worked example or another visit to practice restarts the spacing
+  // interval. Later visits cannot invalidate a completed delayed observation.
+  const beforeCheck=e=>!delayedAttempt||e.revision<delayedAttempt.revision;
+  const lastSupport=practice.filter(beforeCheck).reduce((last,e)=>Math.max(last,e.at),0);
+  const due=pair ? Math.max(firstContext.at,transfer.at,lastSupport)+2*DAY : null;
+  const delayed=pair&&delayedAttempt?.result==='correct'&&delayedAttempt.at>=due;
   const pendingDate=pair && !s.seen.includes(f.items[6].id) ? due : null;
   const observed=rows.filter(e=>e.result==='correct'||e.result==='wrong');
+  const isFocus=e=>!f.items.some(q=>q.id===e.item&&q.target!==f.target);
+  const own=observed.filter(isFocus);
   const disagreement=rows.filter(e=>e.result==='wrong').length;
   const relatedItems=rows.filter(e=>f.items.some(q=>q.id===e.item&&q.target!==f.target)).length;
   const supported=rows.filter(e=>e.result==='supported_correct'||e.result==='supported_wrong');
   const held=rows.filter(e=>e.result==='held');
   const supportCorrect=supported.filter(e=>e.result==='supported_correct').length;
+  const focusSupport=supported.filter(isFocus);
   const status=delayed ? 'delayed' : pair ? 'independent' : supported.length||practice.length ? 'supported' : observed.length ? 'more' : 'unseen';
   return {status,attempts:observed.length,correct:observed.filter(e=>e.result==='correct').length,
+    focusAttempts:own.length,focusCorrect:own.filter(e=>e.result==='correct').length,
+    focusWrong:own.filter(e=>e.result==='wrong').length,
+    focusSupported:focusSupport.length,focusSupportedCorrect:focusSupport.filter(e=>e.result==='supported_correct').length,
+    recentPractice:!!pair&&lastSupport>Math.max(firstContext.at,transfer.at),
+    legacyChoices:!!f.items[0].edition&&rows.some(e=>!e.edition),
     disagreement,held,relatedItems,supportCorrect,supportAttempts:supported.length,delayedResult:delayedAttempt?.result,
     pendingDate,canDelay:pendingDate!==null&&now>=pendingDate};
 }
@@ -609,6 +649,7 @@ export function transition(bank,input,action,args={},now=Date.now()) {
     case 'hint':
       if(input.step!=='question'||!old) throw Error('wrong_screen');
       s.answers.push({code:s.focus,item:old.id,context:old.context,phase:phaseFor(old),result:'held',reason:'hint',revision:s.revision,at:now});
+      if(old.edition)s.answers.at(-1).edition=old.edition;
       if(phaseFor(old)==='diagnostic') s.scanCount++;
       goPractice(s.focus,'hint');return s;
     case 'independent':
@@ -632,6 +673,7 @@ export function transition(bank,input,action,args={},now=Date.now()) {
       const phase=phaseFor(old);
       const matches=result==='wrong'?Object.keys(old.predictions||{}).filter(key=>equalValue(old.predictions[key],args.value)):[];
       s.answers.push({code:s.focus,item:old.id,context:old.context,phase,result,reason,revision:s.revision,at:now,
+        ...(old.edition?{edition:old.edition}:{}),
         ...(matches.length?{matches}:{})});
       if(phase==='diagnostic') {
         resumeLegacyRouting(bank,s,old);

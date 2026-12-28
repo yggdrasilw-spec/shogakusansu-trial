@@ -18,11 +18,26 @@ const tutorTests=spawnSync(process.execPath,['--test','tutor-lab/math.test.cjs']
 assert.equal(tutorTests.status,0,tutorTests.stdout+tutorTests.stderr);
 console.log(tutorCheck.stdout.trim(),tutorTests.stdout.trim().split('\n').slice(-8).join('\n'));
 delete reportFiles['tutor-lab/index.html'];
-// Freeze the two pre-beta entry files at 78bb327 before checking older report layers.
+// Verify current checkup observations separately from the older report layers.
+const checkup=spawnSync(process.execPath,['--test','prototype/checkup-quality.test.mjs'],{cwd:root,encoding:'utf8'});
+assert.equal(checkup.status,0,checkup.stdout+checkup.stderr);
+console.log(checkup.stdout.trim().split('\n').slice(-8).join('\n'));
+for (const file of ['engine.mjs','batches.mjs','ui.mjs','style.css','reviewed-choices.mjs']){
+  const name='checkup/'+file;
+  const bytes=fs.readFileSync(path.join(root,'docs',name));
+  assert.deepEqual(manifest.files[name],{bytes:bytes.length,sha256:digest(bytes)});
+  assert.ok(bytes.equals(fs.readFileSync(path.join(root,'prototype',name))),name);
+}
+delete reportFiles['checkup/reviewed-choices.mjs'];
+// Freeze the pre-beta entry and checkup files at 78bb327 before checking older report layers.
 bindReportBase({artifact_sha256:'a237a82aa51705c8b17a01d91efa6f5237e1dba28fc1a31cf54016e697ac0693',files:{
+  'checkup/engine.mjs':{bytes:34980,sha256:'c0bb6030cf0c6ca849ba7adf47b59e87990eb91b0e103c6daf6198363ed6613e'},
+  'checkup/batches.mjs':{bytes:9861,sha256:'7235bbe994bc98178a460ca590fe5de259c9bbad9e1e10f7c31b555de812c11f'},
+  'checkup/style.css':{bytes:4212,sha256:'f75adacda7b037d43930cd9740cf198241aac88cbc4c8141d2e330dadd163ebd'},
+  'checkup/ui.mjs':{bytes:32000,sha256:'ba94f373662e68f785c3798e010ab2750257deada63d99bdb974643e6a61d5a5'},
   'index.html':{bytes:21350,sha256:'767bda26a6be4403a41c94519f985f1b1b7a8020538189e659413b900341b64b'},
   'relearning.css':{bytes:26532,sha256:'d4f6ddf61fa9b49e2cd20e2dbbaf89314b6fa3ffc870e5f1608fe278fd8d8aad'},
-}},['index.html','relearning.css']);
+}},['index.html','relearning.css','checkup/engine.mjs','checkup/batches.mjs','checkup/style.css','checkup/ui.mjs']);
 // Added after the archived reports. The current manifest and the frozen source
 // revision both attest to the bytes of this separately shared asset.
 const enclosureCore = 'enclosure-input.js';
