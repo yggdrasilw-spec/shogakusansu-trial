@@ -260,7 +260,13 @@ const only=process.argv[2]
  try{
   if(!live&&!only){
    await p.goto(origin+'/sansu-hitotsuzutsu/#carry/1')
-   await click('#carry-try');await click('#carry-begin');await click('#carry-hint')
+   // The standalone warmup forms ten and moves the leftover block before practice.
+   await click('#carry-try')
+   await click('#carry-model-ring')
+   await click('#carry-model-move')
+   await click('#carry-begin')
+   await click('#carry-hint')
+   await p.locator('#carry-help').waitFor()
    assert(!await visible('#lesson-pause'))
    const before=await p.evaluate(()=>localStorage.getItem('sansu-hitotsuzutsu-carry-v1'))
    assert(before)
