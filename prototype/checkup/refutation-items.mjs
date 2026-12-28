@@ -146,7 +146,7 @@ export function withRefutations(f){
 export function reviewLink(f,tip,registry,task){
   const r=f.review||f.quantityReview;
   const index=f.hypotheses.indexOf(tip);
-  const part=task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor||task?.fractionProduct)&&task.role==='transfer'?r.transfer:null;
+  const part=task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor||task?.fractionProduct||task?.mixedNumber)&&task.role==='transfer'?r.transfer:null;
   const topic=part?.topic||r.topics?.[index]||r.topic||f.topic,stage=part?.stage||r.stages?.[index]||r.stage||f.stage;
   const step=r.local?null:registry?.steps.find(([id,,...topics])=>id===stage&&topics.includes(topic));
   return {topic,step,guide:part?.guide||r.guides[index]||f.practice};
@@ -851,7 +851,46 @@ function withFractionProduct(f){
         {a:3,b:11,c:2,d:3,phase:'wire'}]}};
 }
 
+// Distinguish losing the unit inside each whole from stopping at the
+// last whole. Neither a zero whole nor a zero remainder can test both.
+function withMixedNumber(f){
+  const rows=[[2,4,7],[4,0,5],[2,2,5],[3,2,9],[3,2,5],[3,4,7],[2,4,9],[4,3,8],[3,5,6]];
+  const tasks=rows.map(([w,r,d],i)=>{
+    const retry=i>=7,base=f.items[retry?i-3:i],n=w*d+r;
+    const phase=i===1?'units':i===2?'end':base.role==='transfer'?'reverse':'whole';
+    const reverse=phase==='reverse',probe=i===1||i===2;
+    const mixed=w+' と '+r+'/'+d;
+    const display=i===1?'上の帯 4 本を、どれも 5 等分します。全部で 何こ できますか。':
+      i===2?'0 から ● までに、5 分の 1 は 何こ分 ありますか。':
+      '同じ大きさに なるように、□ に 入る数を 書きましょう。';
+    const context=i===1?'整数の中の小さいまとまり':i===2?'2 をこえたところまで':reverse?'仮分数から帯分数へ':mixed;
+    const prompt=display+'\n'+(i===1?'1 の帯が 4 本。1 こ分は 1/5。':i===2?'● は '+mixed+'。':
+      reverse?n+'/'+d+' ＝ '+w+' と □/'+d:mixed+' ＝ □/'+d);
+    const predictions=i===1?{H1:String(w)}:i===2?{H2:String(w*d)}:
+      i<4?{H1:String(w+r),H2:String(w*d)}:{};
+    const q={...base,quantity:true,edition:18,context,display,prompt,format:'integer',
+      mixedNumber:{w,r,d,phase},oracle:reverse?'mixedRemainder':'units',args:reverse?[n,d]:[w,d,r],
+      answer:String(reverse?r:n),predictions,...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    if(i===0)q.contrast={[predictions.H1]:2,[predictions.H2]:3};
+    if(probe)Object.assign(q,{component:true,purpose:i===1?'1 の帯を 同じ長さに 分けます。':'数直線で 大きさを 確かめます。'});
+    if(i===3)q.purpose='別の数で、もう一度 確かめます。';
+    return q;
+  });
+  const title='帯分数と 仮分数';
+  const hypotheses=['まるごとの 1 も、小さい 1 こ分として数えた場合','整数の分だけを数えて、はしの分を入れなかった場合'];
+  const practice='上と下は 同じ長さです。まるごとの 1 を 7 等分しました。はしの 2 こも 合わせると、全部で 何こですか。';
+  return {...f,title,claim:title,practice,process:practice,items:tasks.slice(0,7),retryPair:tasks.slice(7),
+    observedScope:'帯分数と仮分数で 同じ大きさを表す問題です。答えだけでは、どこを数えたかは分かりません。',
+    hypotheses,models:hypotheses.join('／'),
+    quantityReview:{stage:'fraction-meaning/7',stages:['fraction-meaning/7','fraction-meaning/5'],
+      guides:[practice,'0 から 1 までと、1 から ● までに 分けて見ます。6 分の 1 ずつ、あと 何回 進みますか。'],
+      transfer:{stage:'fraction-meaning/6',guide:'9 こで 1 になります。13 こから 1 のまとまりを 作ると、何こ 残りますか。'},
+      lesson:['unbundle','「帯分数を 仮分数へ」を見る'],
+      examples:[{w:1,r:2,d:7,phase:'split'},{w:1,r:5,d:6,phase:'steps'},{w:1,r:4,d:9,phase:'group'}]}};
+}
+
 export function withQuantities(f){
+  if(f.code==='G4B3MIX')return withMixedNumber(f);
   if(f.code==='G6FMUL')return withFractionProduct(f);
   if(f.code==='G6FDIV')return withFractionDivisor(f);
   if(f.code==='G5DIVCALC')return withDecimalQuotient(f);

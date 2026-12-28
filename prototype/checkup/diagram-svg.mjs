@@ -707,7 +707,60 @@ function fractionDivisorDiagram({a,b,c,d,phase}){
   return svg;
 }
 
+function mixedNumberDiagram({w,r,d,phase}){
+  const n=w*d+r,spoken=w+' と '+d+' 分の '+r;
+  if(phase==='whole'||phase==='reverse'){
+    const reverse=phase==='reverse';
+    const {svg,line}=canvas(84,reverse?d+' 分の '+n+' は '+w+' と '+d+' 分の 空らん':
+      spoken+' は '+d+' 分の 空らん');
+    const {mark,frac}=fractionMarks(svg,line);
+    const x=reverse?184:53;
+    mark(x,41,w,30);frac(x+40,41,reverse?'□':r,d);
+    mark(147,41,'＝');frac(reverse?75:215,41,reverse?n:'□',d);
+    return svg;
+  }
+  if(phase==='units'){
+    const {svg,line,rect,text}=canvas(188,'長さが 1 の帯が 4 本。下は 1 本を 5 等分した見本。');
+    for(let i=0;i<w;i++){
+      rect(53,4+i*30,190,21);text(264,20+i*30,'1');
+    }
+    line(10,128,290,128,grid);
+    text(148,149,'1 本を 5 等分した 見本');
+    for(let i=0;i<d;i++)rect(53+190*i/d,157,190/d,21,i===0?'#ffdc8c':'#fff');
+    return svg;
+  }
+  if(phase==='end'||phase==='steps'){
+    const limit=w+1,unit=254/(limit*d),x=i=>23+i*unit;
+    const {svg,line,text,dot}=canvas(121,'数直線。1 を '+d+' 等分。点は '+spoken+'。');
+    line(x(0),62,x(limit*d),62,ink,{'stroke-width':2});
+    for(let i=0;i<=limit*d;i++){
+      const whole=i%d===0,h=whole?14:7;
+      line(x(i),62-h,x(i),62+h,ink,{'stroke-width':whole?2:1.5});
+      if(whole)text(x(i),97,i/d);
+    }
+    if(phase==='steps'){
+      line(x(w*d),62,x(n),62,accent,{'stroke-width':5});
+      text(x(w*d)-13,24,'ここから');line(x(w*d),29,x(w*d),44,accent);
+    }
+    dot(x(n),62,6);text(x(n),24,'↓');
+    return svg;
+  }
+  const split=phase==='split',pitch=252/n;
+  const {svg,line,rect,text}=canvas(161,split?spoken+'。上の 1 を下では 7 等分。はしは同じ 2 こ。':
+    d+' 分の '+n+'。'+n+' こから '+d+' こを 1 にまとめる。');
+  const band=(y,joined)=>{
+    if(joined){rect(24,y,d*pitch,30);text(24+d*pitch/2,y+20,'1');}
+    for(let i=joined?d:0;i<n;i++)rect(24+pitch*i,y,pitch,30,i<d?pale:'#ffdc8c');
+  };
+  text(150,18,split?'1 と 7 分の 2':'9 分の 13');
+  band(28,split);band(118,!split);
+  line(24+d*pitch,58,24+d*pitch,118,ink,{'stroke-dasharray':'3 3'});
+  text(24+d*pitch/2,93,split?'7 等分する ↓':'1 にまとめる ↓');
+  return svg;
+}
+
 export function renderQuestionDiagram(q){
+  if(q.mixedNumber)return {prompt:q.display,svg:mixedNumberDiagram(q.mixedNumber)};
   if(q.fractionProduct)return {prompt:q.display,svg:fractionProductDiagram(q.fractionProduct)};
   if(q.fractionDivisor)return {prompt:q.display,svg:fractionDivisorDiagram(q.fractionDivisor)};
   if(q.decimalQuotient)return {prompt:q.display,svg:q.decimalQuotient.phase==='pieces'?null:decimalQuotientDiagram(q.decimalQuotient)};

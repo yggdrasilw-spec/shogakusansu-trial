@@ -208,6 +208,11 @@ function fractions(row,grid){
 }
 
 const variants={
+ ofset:{"name":"数直線で みる","heading":"数直線","base":"parts","reason":"分子と分母の逆転→1倍の組数と取り出す組数を別々に動かす"},
+ crossgrid:{"name":"帯で みる","heading":"帯","base":"ofset","reason":"分母を残す→細かくなった1ますと全体の数を見比べる"},
+ howmany:{"name":"数直線で みる","heading":"数直線","base":"division","reason":"端を元の1mで読む→一組の幅に対してどれだけ残ったかを見る"},
+ flipunit:{"name":"帯を のばす・縮める","heading":"帯","base":"howmany","reason":"両方を逆数にする→わる数を1にする倍率がわられる数にかかることを見る"},
+
  hundredths:{"name":"目もりで みる","heading":"目もり","base":"tenths","reason":"0.1を1と取り違える→0から0.1までの間だけを分け直す"},
  pointsum:{"name":"ますを 集める","heading":"ます","base":"hundredths","reason":"右端をそろえる→0.01を1ますとして集める"},
  growten:{"name":"点を 動かす","heading":"点","base":"hundredths","reason":"末尾に0を足す→点を固定した数字の移動と、数字を固定した点の移動を対比"},
@@ -285,6 +290,10 @@ function sequence(show,index,alt){
   case 'subpen':return writtenLoss(value,alt)
   case 'hundredths':return hundredthStory(value,alt)
   case 'pointsum':return alignDecimalStory(value,alt)
+  case 'ofset':return ofsetStory(value,alt)
+  case 'crossgrid':return crossgridStory(value,alt)
+  case 'howmany':return howmanyStory(value,alt)
+  case 'flipunit':return flipunitStory(value,alt)
   case 'growten':case 'splitten':return shiftDecimalStory(value,alt,show.id==='splitten')
   case 'chainadd':return exchangeStory(value,alt,false)
   case 'pastzero':return exchangeStory(value,alt,true)

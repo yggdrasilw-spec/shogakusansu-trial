@@ -40,6 +40,10 @@ const lecture=(()=>{
    addpen:penIcon('＋','27','15'),subpen:penIcon('−','42','17'),mulpen:penIcon('×','16',' 2'),
    hundredths:many(10,i=>box(8+10*i,20,10,34,i<2?mint18:'white',sea,0)),
    pointsum:word(65,29,'0.20',24)+word(18,58,'＋',23)+word(65,58,'0.03',24)+line(11,66,108,66),
+   ofset:pieces(3,30,21,sea)+pieces(3,30,51,sun)+box(16,6,54,60,'none',ink,6),
+   crossgrid:many(6,i=>box(21+25*(i%3),12+25*Math.floor(i/3),25,25,i<2?sun:i===5?'white':mint,ink,1)),
+   howmany:box(12,10,31,18,lemon,ink,2)+many(3,i=>box(12+31*i,41,31,18,i%2?mint:lemon,ink,2)),
+   flipunit:unitFraction(28,36,2,3,22)+word(58,44,'→',22)+unitFraction(90,36,3,2,22),
    growten:word(58,30,'0.24',24)+word(58,60,'× 10',25,sea),
    splitten:word(58,30,'2.4',24)+word(58,60,'÷ 10',25,sea),
    chainadd:penIcon('＋','146','154'),pastzero:penIcon('−','302','117'),
@@ -116,7 +120,8 @@ const lecture=(()=>{
     <h2>ひっ算の しくみ</h2><div class="showgrid">${shows.slice(57,61).map(card).join('')}</div>
     <h2>商と あまり</h2><div class="showgrid">${shows.slice(61,65).map(card).join('')}</div>
     <h2>位を つなぐ 筆算</h2><div class="showgrid">${shows.slice(65,69).map(card).join('')}</div>
-    <h2>小数と 位</h2><div class="showgrid">${shows.slice(69).map(card).join('')}</div>
+    <h2>小数と 位</h2><div class="showgrid">${shows.slice(69,73).map(card).join('')}</div>
+    <h2>分数を かける・わる</h2><div class="showgrid">${shows.slice(73).map(card).join('')}</div>
     <details class="former"><summary>手を うごかす 練習から はじめる</summary>${legacy}</details>
     <a href="../">算数ステップに もどる</a></section>`
  }
@@ -179,6 +184,7 @@ const lecture=(()=>{
    }
    if(forward&&f.exchange)animateExchange(film,animations,f.exchange)
    if(forward&&f.tool)animateQuotientTool(film,animations,f.tool)
+   if(show.id==='flipunit')resize19(node('filmBoard'),from,animations)
    if(forward&&f.transfer)animateTransfer(film,animations)
    // Trace only newly added spaces. In particular, never animate the needle
    // through a reading that is different from the one being explained.
@@ -300,7 +306,7 @@ const lecture=(()=>{
     :prior&&prior!==show?`<a href="#watch/${prior.id}/for-${show.id}">「${prior.title}」から みる</a>`:''
   const practice=Object.hasOwn(itineraries,show.id)
     ?data('practice','手を うごかす 練習')
-    :`<a href="/sansu-hitotsuzutsu/?lecture=${show.id}#${show.route}">${show.id==="splitten"?"10倍 → 10で わる 練習":"手を うごかす 練習"}</a>`
+    :`<a href="/sansu-hitotsuzutsu/?lecture=${show.id}#${show.route}">${({splitten:"10倍 → 10で わる 練習",ofset:"紙を 分ける 練習",crossgrid:"分子と 分母を かける 練習",howmany:"帯で はかる 練習",flipunit:"逆数を 使う 練習"})[show.id]||"手を うごかす 練習"}</a>`
   const linked=new URLSearchParams(location.search).get('from')==='checkup'
   film.innerHTML=`<div class="filmline"><small>見て わかる 算数　れい ${index+1}</small><small id="filmProgress"></small></div>
    <h1 tabindex="-1">${show.title}${other?'　'+(variant.heading||variant.name):''}</h1>
@@ -311,7 +317,7 @@ const lecture=(()=>{
    <button type="button" id="filmPlay" data-movie="play" class="primary"></button>
    <button type="button" id="filmNext" data-movie="next">つぎへ</button></div>
    <div class="secondary">${data('again','ここを もう一度')}${data('voice','声')}</div>
-   <small id="voiceStatus" role="status"></small><div id="filmMore">${data('change',tenfold&&index===2?'お金の れい':tenfold&&index===3?'リボンの れい':'べつの れい')}${tenfold&&index<2?data('coins','お金で みる'):''}${variant?data('variant',other?({hundredths:'ますで みる',pointsum:'筆算で みる',growten:'数字を 動かす',splitten:'数字を 動かす',chainadd:'たばで みる',pastzero:'たばで みる',tensrow:'たばで みる',addrows:'ますで みる',midzero:'分けて みる',trydigit:'テープで みる',putback:'ふくろで みる',restunit:'束で みる',addpen:'束で みる',subpen:'束で みる',mulpen:'束で みる',divpen:'束で みる',twos:'電車で みる',gridstep:'表で みる',inverse:'玉で みる',meeting:'ベルで みる',parity:'玉で みる',multiple:'組で みる',divisor:'玉で みる',greatest:'ますで みる',hundred:'ぼうで みる',emptyplace:'数える',hundredrest:'箱で みる',thousand:'百の カード',interval:'間を みる',offset:'たどる',needle:'はかりで',kilo:'おもりで',pace:'ならべて みる',patch:'くみに する',squareunit:'しきつめる',rectangle:'横に みる',align:'ひだりを そろえる',copy:'かみで みる',centimetre:'ものさしで みる',millimetre:'ものさしで みる',hands:'いっしょに',hours:'時計で みる',seconds:'秒針で みる',elapsed:'時計で みる',integers:'板で みる',reduce:'帯で みる',common:'帯で みる',order:'帯で みる',ribbon:'リボンで みる',boundary:'板で みる',unbundle:'板で みる',quotient:'板で みる',farther:'帯で みる',join:'帯で みる',redivide:'帯で みる',milli:'ますで みる',tenths:'水で みる',parts:'長い 紙で みる',point:'数直線で みる',pour:'うつして みる',litre:'ますで みる',mean:'ならして みる',together:'ぜんぶ みる',packs:'ボタンで みる',times:'おさらで みる',compare:'くだもので みる',carry:'たまで みる',fraction:'帯で みる'})[show.id]:variant.name):''}</div>
+   <small id="voiceStatus" role="status"></small><div id="filmMore">${data('change',tenfold&&index===2?'お金の れい':tenfold&&index===3?'リボンの れい':'べつの れい')}${tenfold&&index<2?data('coins','お金で みる'):''}${variant?data('variant',other?({ofset:"玉で みる",crossgrid:"紙で みる",howmany:"帯で みる",flipunit:"針金で みる",hundredths:'ますで みる',pointsum:'筆算で みる',growten:'数字を 動かす',splitten:'数字を 動かす',chainadd:'たばで みる',pastzero:'たばで みる',tensrow:'たばで みる',addrows:'ますで みる',midzero:'分けて みる',trydigit:'テープで みる',putback:'ふくろで みる',restunit:'束で みる',addpen:'束で みる',subpen:'束で みる',mulpen:'束で みる',divpen:'束で みる',twos:'電車で みる',gridstep:'表で みる',inverse:'玉で みる',meeting:'ベルで みる',parity:'玉で みる',multiple:'組で みる',divisor:'玉で みる',greatest:'ますで みる',hundred:'ぼうで みる',emptyplace:'数える',hundredrest:'箱で みる',thousand:'百の カード',interval:'間を みる',offset:'たどる',needle:'はかりで',kilo:'おもりで',pace:'ならべて みる',patch:'くみに する',squareunit:'しきつめる',rectangle:'横に みる',align:'ひだりを そろえる',copy:'かみで みる',centimetre:'ものさしで みる',millimetre:'ものさしで みる',hands:'いっしょに',hours:'時計で みる',seconds:'秒針で みる',elapsed:'時計で みる',integers:'板で みる',reduce:'帯で みる',common:'帯で みる',order:'帯で みる',ribbon:'リボンで みる',boundary:'板で みる',unbundle:'板で みる',quotient:'板で みる',farther:'帯で みる',join:'帯で みる',redivide:'帯で みる',milli:'ますで みる',tenths:'水で みる',parts:'長い 紙で みる',point:'数直線で みる',pour:'うつして みる',litre:'ますで みる',mean:'ならして みる',together:'ぜんぶ みる',packs:'ボタンで みる',times:'おさらで みる',compare:'くだもので みる',carry:'たまで みる',fraction:'帯で みる'})[show.id]:variant.name):''}</div>
    ${bridge}
    <div id="follow" hidden><div class="guide">ここまで。つぎは えらべるよ。</div>
    ${practice}<a href="../?topic=${show.topic}">じぶんで たしかめる</a>

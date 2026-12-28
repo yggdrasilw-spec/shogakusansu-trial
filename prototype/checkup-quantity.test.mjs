@@ -94,7 +94,7 @@ test('invalid entries do not advance the diagnosis and a single correct quantity
   }
 });
 test('pre-update drafts keep the old arithmetic and cannot generate new tips or spurious choice warnings',()=>{
-  for(const f of [...families,...ratios,triangle,elapsed,...means,squares,division,product,exchange,decimals,quotients,fractionDivision,fractionProduct])for(const key of ['H1','H2']){
+  for(const f of [...families,...ratios,triangle,elapsed,...means,squares,division,product,exchange,decimals,quotients,fractionDivision,fractionProduct,mixedNumbers])for(const key of ['H1','H2']){
     const r=run(f);r.answer(r.q.predictions[key]);
     delete r.s.activeEdition;
     const old=r.q;assert.equal(old,f.items.find(q=>q.id===old.id).legacy);
@@ -365,6 +365,89 @@ test('column exchange practice, external links, and hints never count as indepen
   }
 });
 const quotients=bank.families.find(f=>f.code==='G5DIVCALC');
+const mixedNumbers=bank.families.find(f=>f.code==='G4B3MIX');
+test('mixed numbers preserve the same unit in both directions and separate tests from worked examples',()=>{
+  const tasks=[...mixedNumbers.items,...mixedNumbers.retryPair];
+  const files=fs.readdirSync(new URL('../docs/topics/',import.meta.url)).filter(n=>n.startsWith('tb-f4-frac-mixed.'));
+  assert.equal(files.length,1);
+  const excluded=new Set(read('../topics/'+files[0]).rows.map(row=>row.answer/row.parameters.b));
+  for(const v of [4/3,5/3,8/3])excluded.add(v); // unbundle
+  // Snapshot of the fraction-meaning/5,6,7 example cycles at design time.
+  for(let i=0;i<2520;i++){
+    const d=[4,5,6,7,8,9,3,10,5,8][i%10],r=1+(i*3+1)%(d-1);
+    excluded.add(((1+i%3)*d+(i%4===0?0:r))/d);
+    excluded.add(((1+i%2)*d+r)/d);
+  }
+  for(const {w,r,d} of [...tasks.map(q=>q.mixedNumber),...mixedNumbers.quantityReview.examples]){
+    const total=(w*d+r)/d;
+    assert.ok(!excluded.has(total),'repeated amount '+total);excluded.add(total);
+  }
+  const expected=[18,20,12,29,17,4,22,35,5];
+  for(const [i,q] of tasks.entries()){
+    const {w,r,d,phase}=q.mixedNumber;
+    assert.equal(q.edition,18);assert.equal(q.format,'integer');
+    assert.equal(q.answer,String(expected[i]));
+    assert.deepEqual(E.oracle(q),[BigInt(expected[i]),1n]);
+    assert.equal(phase==='reverse',i===5||i===8);
+    assert.ok(w>=2&&r<d&&(r>0||i===1));
+    assert.equal(phase==='reverse'?w*d+expected[i]:expected[i],w*d+r);
+    assert.equal(!!q.component,i===1||i===2);
+    assert.equal(M.responseUnit(q),q.component?'こ':null);
+    if(i===0||i===3){
+      assert.deepEqual(q.predictions,{H1:String(w+r),H2:String(w*d)});
+      assert.equal(new Set([w*d+r,w+r,w*d,r,w,d,d+r]).size,7);
+    }
+  }
+});
+test('mixed numbers require agreement across an equation, a strip or number line and another equation',()=>{
+  const f=mixedNumbers;
+  for(const [a,b,c] of [['6','20','5'],['14','12','27'],['14','13','27'],['6','4','27'],['14','10','29'],['1','4','5']]){
+    const r=run(f);r.answer(a);r.answer(b);r.answer(c);assert.equal(r.tip,null);assert.equal(r.o.focusAttempts,2);
+  }
+  for(const [a,i,b,c] of [['６',1,'４','5'],['14',2,'10','27']]){
+    for(const mode of ['match','hint','reading','input','unsure','support','guess','skip']){
+      const r=run(f);r.answer(a);assert.equal(r.q,f.items[i]);assert.equal(r.tip,null);
+      for(const v of ['4.5','4/1','□','10こ'])assert.throws(()=>r.answer(v),/invalid_input/);
+      assert.equal(r.s.answers.length,1);
+      if(mode==='hint')r.act('hint');else r.answer(b,mode==='match'?null:mode);
+      assert.equal(r.tip,null);assert.equal(r.o.focusAttempts,1);
+      if(r.q){assert.equal(r.q,f.items[3]);r.answer(c);}
+      assert.equal(r.tip,mode==='match'?f.hypotheses[i-1]:null);
+      assert.equal(r.o.pendingDate,null);
+    }
+    const r=run(f),survey=E.transition(bank,E.create(),'start',{grade:4,revision:0},t);
+    Object.assign(r.s,{scope:survey.scope,queue:['G4FRACFORM','G3FSUM'],routing:{...survey.routing,frontier:4,
+      why:{kind:'breadth',to:f.code,item:r.q.id},tallies:{4:{anchors:1,correct:0}}}});
+    for(const n of [a,b,c])r.answer(n);
+    assert.equal(r.s.routing.practice.code,f.code);assert.equal(r.s.routing.detours,0);
+  }
+});
+test('mixed numbers require a fresh numerator and reverse remainder pair before a two-day check',()=>{
+  const f=mixedNumbers,code=f.code;
+  for(const second of [false,true])for(const mode of ['wrong','hint','input','reading','support','guess','unsure']){
+    const r=run(f);r.answer('18');assert.equal(r.o.status,'more');
+    r.act('independent',{code});if(second)r.answer('17');
+    if(mode==='hint')r.act('hint');else if(mode==='wrong')r.answer('1');else r.answer(r.q.answer,mode);
+    assert.equal(r.o.pendingDate,null);
+    if(r.s.step==='summary')r.act('practice',{code});
+    const n=r.s.answers.length;r.act('external');assert.equal(r.s.answers.length,n);
+    r.act('independent',{code});
+    for(const q of f.retryPair){assert.equal(r.q,q);assert.equal(r.o.pendingDate,null);r.answer(q.answer);}
+    const due=t+2*E.DAY;
+    assert.equal(r.o.status,'independent');assert.equal(r.o.pendingDate,due);
+    const later=at=>E.transition(bank,r.s,'delayed',{revision:r.s.revision,code},at);
+    assert.throws(()=>later(due-1),/not_due/);
+    const d=later(due);assert.equal(E.current(bank,d),f.items[6]);
+    const done=E.transition(bank,d,'answer',{revision:d.revision,value:'22',reason:second?'support':null},due);
+    assert.equal(E.observation(bank,done,code,due).status,second?'independent':'delayed');
+  }
+  const r=run(f);r.answer('18');
+  for(const pair of [f.items.slice(4,6),f.retryPair]){
+    r.act('independent',{code});assert.equal(r.q,pair[0]);r.answer(pair[0].answer);r.act('hint');
+  }
+  assert.equal(E.nextCheck(f,r.s,bank),undefined);assert.equal(r.o.pendingDate,null);
+});
+
 const fractionProduct=bank.families.find(f=>f.code==='G6FMUL');
 test('fraction products have exact keys and no interchangeable shortcuts even after switching order',()=>{
   const tasks=[...fractionProduct.items,...fractionProduct.retryPair];

@@ -133,6 +133,7 @@ const unitRequest=/(?:(秒速|分速|時速)\s*)?(?:何|なん)\s*(平方ミリ�
 
 export function responseUnit(q){
   if(q.choices||!['integer','decimal'].includes(q.format))return null;
+  if(q.mixedNumber)return q.component?'こ':null;
   if(q.fractionProduct)return {mass:'kg',change:'倍'}[q.fractionProduct.phase]||null;
   if(q.fractionDivisor)return q.fractionDivisor.phase==='length'?'本分':null;
   if(q.decimalQuotient)return q.decimalQuotient.phase==='pieces'?'本':null;

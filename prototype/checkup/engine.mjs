@@ -59,6 +59,7 @@ export function oracle({oracle:op,args}) {
       const index=[0,1,2].find(i=>values[2+i*3]===1n&&values[3+i*3]===a&&values[4+i*3]===b);
       return [BigInt(index+1),1n];
     }
+    case 'mixedRemainder': return [a%b,1n];
     case 'units': return [a*b+c,1n];
     case 'balance': return [a+b-c,1n];
     case 'countSides': return [BigInt(values.slice(1).filter(s=>s===a).length),1n];
@@ -477,6 +478,8 @@ function considerPractice(bank,s,f) {
   if(f.items[0].fractionDivisor)return false;
   // A product alone does not establish a need to relearn fraction meaning.
   if(f.items[0].fractionProduct)return false;
+  // Counting the fractional pieces does not test addition or classification.
+  if(f.items[0].mixedNumber)return false;
   const allowed=hardPrerequisites[f.target]||[];
   const candidates=bank.families.filter(p=>allowed.includes(p.target)&&s.queue.includes(p.code)&&
     !s.seen.includes(p.items[0].id)&&p.grade<=f.grade&&p.grade>=f.grade-2);
@@ -726,7 +729,7 @@ export function transition(bank,input,action,args={},now=Date.now()) {
     case 'answer': {
       if(input.step!=='question'||!old) throw Error('wrong_screen');
       const reason=['reading','input','skip','guess','unsure','support'].includes(args.reason)?args.reason:null;
-      const wholeNumber=old.columnProduct||old.exchange||(old.decimalProduct&&old.component)||old.decimalQuotient?.phase==='pieces'||old.fractionProduct?.phase==='bottom';
+      const wholeNumber=!!old.mixedNumber||old.columnProduct||old.exchange||(old.decimalProduct&&old.component)||old.decimalQuotient?.phase==='pieces'||old.fractionProduct?.phase==='bottom';
       if(wholeNumber&&typeof args.value==='string'){
         const digits=args.value.normalize('NFKC').trim();
         if(/^\d{1,3}(,\d{3})+$/.test(digits))args={...args,value:digits.replaceAll(',','')};

@@ -74,5 +74,9 @@ const shows=[
  ["pointsum","f4-dec-addsub","点を そろえて たす","0.2と 0.20","tb-f4-dec-addsub","grade-four-decimal-add-sub/1",[30,230,320],"0.2は同じ広さのまま0.20と書ける。小数点をそろえた各列の単位を確かめる。","GradeFourDecimals.ledger / addpen"],
  ["growten","f4-dec-times","小数を 10倍","同じ 長さを 10本","tb-f4-dec-times","decimal-place/9",["0.24","0.34","0.04","12"],"リボン10本・12円10組で、同じ単位が10こ集まると１つ上の位になる。位の変化を数字と小数点の両方から見る。","10bai.html buildStepsMultiply / cardCenterX / movableDigitsForDecimal / img"],
  ["splitten","n5-scale10","小数を 10で わる","10等分した 1本分","s5-scale-tenth","decimal-structure/1",["2.4","3.4","0.4","120"],"リボンや120円を等しく10組に分け、1組を取り出す。0.4から0.04になるときの0に注目する。","10bai.html buildStepsDivide / cardCenterX / decimalShift / img"],
+ ["ofset","f6-frac-mul-meaning","分数倍の いみ","1倍を 分けて 集める","tb-f6-frac-mul-meaning","fraction-multiply/1",[[6,2,3],[8,3,4],[6,4,3]],"玉を同じ数ずつ分け、指定の組数分を集める。1倍を超えるときは同じ組を足す。","bunsu_shosu_seisu.html integerTape / nl / review"],
+ ["crossgrid","f6-frac-mul","分数の かけ算","重なる ますと 全部の ます","s6-frac-mul","fraction-multiply/4",[[2,3,1,2],[3,5,2,3],[2,5,2,3]],"1枚の紙で斜線と点が重なる部分を数える。帯では各片を同じ数に分け、取り出して並べる。","fraction-operations-app.js areaFigure / tape"],
+ ["howmany","f6-frac-div-meaning","分数で わる いみ","1組の 長さで はかる","tb-f6-frac-div-meaning","fraction-divide/1",[[3,4,1,4],[5,6,1,3],[2,5,3,5]],"一組の見本を並べ、端の長さが何組分かを読む。数直線では一組を1に合わせる。","bunsu_shosu_seisu.html integerTape / nl + fraction-operations-app.js divideBoard"],
+ ["flipunit","f6-frac-div","わる数を 逆数にする わけ","1m分に そろえる","s6-frac-div","fraction-divide/4",[[3,5,2,3],[2,3,3,4],[3,4,5,4]],"均一な針金で同じ長さの短い部分を1つ取り出し、分母の数だけ並べて1m。別説明では同じ倍率で両方の帯を伸縮し割る長さを1にする。","bunsu_shosu_seisu.html review / nl + fraction-operations-data.js problem"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows
