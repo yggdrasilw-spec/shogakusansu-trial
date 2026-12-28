@@ -146,7 +146,7 @@ export function withRefutations(f){
 export function reviewLink(f,tip,registry,task){
   const r=f.review||f.quantityReview;
   const index=f.hypotheses.indexOf(tip);
-  const part=task?.oracle==='onCommonGrid'||task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor||task?.fractionProduct||task?.mixedNumber||task?.fractionDecimal||task?.benchmark||task?.bandTask||task?.pairTask||task?.lineRead||task?.spreadTask||task?.modeTask||task?.frequency||task?.plotTask||task?.equalRatio||task?.inverseTask||task?.percentBase||task?.densityTask||task?.tripTask||task?.speedTask||task?.netTask||task?.prismTask||task?.diameterTask||task?.cubicUnits||task?.volumeBox||task?.splitAngle)&&task.role==='transfer'?r.transfer:null;
+  const part=task?.oracle==='onCommonGrid'||task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor||task?.fractionProduct||task?.mixedNumber||task?.fractionDecimal||task?.benchmark||task?.bandTask||task?.pairTask||task?.barTask||task?.lineRead||task?.spreadTask||task?.modeTask||task?.frequency||task?.plotTask||task?.equalRatio||task?.inverseTask||task?.percentBase||task?.densityTask||task?.tripTask||task?.speedTask||task?.netTask||task?.prismTask||task?.diameterTask||task?.cubicUnits||task?.volumeBox||task?.splitAngle)&&task.role==='transfer'?r.transfer:null;
   const topic=part?.topic||r.topics?.[index]||r.topic||f.topic,stage=part?.stage||r.stages?.[index]||r.stage||f.stage;
   const step=r.local?null:registry?.steps.find(([id,,...topics])=>id===stage&&topics.includes(topic));
   return {topic,step,guide:part?.guide||r.guides[index]||f.practice};
@@ -1848,7 +1848,101 @@ function withMode(f){
       transfer:{stage:'data-investigation/3',topic:'tb-d6-dotplot',guide:'点 1 つが 1 人です。いちばん高い列の点は 3 つ。その列の下にある 7 冊が最頻値です。'}}};
 }
 
+// Read two adjacent points. The first-to-last change and the value at the
+// requested end are distinct even when another segment changes direction.
+function withLineChange(f){
+  const rows=[
+    [2,[1,5,8],0,'月曜日から火曜日の変化'],
+    [3,[4,1,6],1,'後ろの区間を読む'],
+    [3,[6,4,1],0,'浅くなった分を読む'],
+    [2,[7,8,3],1,'別の週の変化'],
+    [4,[8,5,1],0,'曜日と変化'],
+    [3,[4,5,7],1,'時刻と変化'],
+    [4,[2,6,7],0,'日をあけて確かめる'],
+    [3,[8,3,2],0,'新しい週の変化'],
+    [4,[3,2,7],1,'新しい時刻の変化'],
+  ];
+  const tasks=rows.map(([unit,heights,column,context],i)=>{
+    const retry=i>=7,base=f.items[retry?i-3:i],time=base.role==='transfer';
+    const labels=time?['9時','10時','11時']:['月','火','水'];
+    const when=j=>labels[j]+(time?'':'曜日');
+    const allTicks=i===1||i===2,top=allTicks?6:8;
+    const values=heights.map(h=>h*unit),start=values[column],end=values[column+1];
+    const whole=Math.abs(values[2]-values[0]),other=Math.abs(values[2-2*column]-values[1]);
+    const answer=Math.abs(end-start),rise=end>start;
+    if(new Set([...values,whole,other,answer]).size!==6||!answer||heights.some(h=>h<=0||h>top)||
+       [whole,end,answer].some(n=>n===unit||n===answer/unit))throw Error('ambiguous_change');
+    const predictions=i===0||i===3?{H1:String(whole),H2:String(end)}:i===1?{H1:String(whole)}:i===2?{H2:String(end)}:{};
+    const ask=when(column)+'から'+when(column+1)+'までに、何 cm '+(rise?'深く':'浅く')+'なりましたか。';
+    const grid=Array.from({length:top+1},(_,k)=>(top-k)*unit+'｜'+heights.map(h=>h===top-k?'●':'・').join(' ・ '));
+    const prompt=['水そうの水の深さ。単位は cm 。',...grid,labels.join('　'),ask].join('\n');
+    const display='水そうの水の深さです。\n'+ask.replace('、','、\n');
+    const lineRead={change:true,unit,top,heights,column,labels,time,allTicks,rise};
+    const q={...base,edition:42,quantity:true,context,display,prompt,lineRead,
+      format:'integer',oracle:'sub',args:[Math.max(start,end),Math.min(start,end)],answer:String(answer),predictions,
+      ...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    if(!i)q.contrast={[whole]:2,[end]:3};
+    if(allTicks)Object.assign(q,{component:true,purpose:'目盛りに数字のある図で確かめます。'});
+    if(i===3)q.purpose='別の週のグラフで確かめます。';
+    return q;
+  });
+  const title='折れ線で、変わった分を読む';
+  const hypotheses=['グラフの最初と最後の差を求めた場合','たずねた区間の終わりの深さを答えた場合'];
+  return {...f,title,claim:title,hypotheses,models:hypotheses.join('／'),
+    practice:'月曜日は 4 cm、火曜日は 10 cm。深くなった分は、10 − 4 で 6 cm です。',
+    process:'どの二つの点を使ったか指してもらう。両方の深さと、変わった分を分けて聞く。',
+    observedScope:'指定した二つの点の高さの差を読みます。深くなったか浅くなったかは、問題文に書いてあります。',
+    items:tasks.slice(0,7),retryPair:tasks.slice(7),
+    quantityReview:{stage:f.stage,
+      guides:['月曜日から火曜日までを見ます。水曜日の点は使いません。4 cm から 10 cm なので、10 − 4 で 6 cm 深くなりました。',
+        '火曜日は 10 cm、次の水曜日は 6 cm。6 cm は水曜日の深さです。浅くなった分は、10 − 6 で 4 cm です。'],
+      transfer:{stage:f.stage,guide:'10 時は 10 cm、11 時は 6 cm。点の高さの差は、10 − 6 で 4 cm。4 cm 浅くなりました。'}}};
+}
+
+// Difference and total use the same chart conventions. Only a difference
+// can contrast the sum with the larger count. A sum never votes for H2.
+function withBarCompare(f){
+  // people per space, class 1 and class 2 in grid spaces, horizontal
+  const rows=[[2,3,7,false],[3,5,2,false],[4,2,5,true],[3,8,3,false],
+    [2,7,2,false],[3,3,7,true],[4,1,5,true],[4,3,8,true],[2,7,4,false]];
+  const tasks=rows.map(([unit,a,b,horizontal],i)=>{
+    const retry=i>=7,base=f.items[retry?i-3:i],sum=base.role==='transfer';
+    const top=i===1||i===2?6:8,allTicks=top===6;
+    const hi=Math.max(a,b)*unit,lo=Math.min(a,b)*unit,total=hi+lo,gap=hi-lo;
+    if(Math.max(a,b)>top||!lo||!gap||(sum&&total<=top*unit)||new Set([hi,lo,total,gap]).size!==4||
+       [hi,gap,total].some(n=>[a,b,a+b,Math.abs(a-b),unit].includes(n)))throw Error('ambiguous_bar');
+    const ask=sum?'1組と 2組を あわせると、\n何人ですか。':
+      i===1||i===2||i===4||i===7?(a>b?'1組は 2組より、':'2組は 1組より、')+'\n何人 多いですか。':
+      '1組と 2組の 人数の ちがいは\n何人ですか。';
+    const display='図書室に 来た 人数です。\n'+ask;
+    const barTask={unit,levels:[a,b],top,allTicks,horizontal,sum};
+    const context=(horizontal?'横の棒で':'たての棒で')+(sum?'合計を求める':ask.includes('多い')?'多い分を求める':'ちがいを求める');
+    const predictions=i===0||i===3?{H1:String(hi),H2:String(total)}:i===1?{H1:String(hi)}:i===2?{H2:String(total)}:{};
+    const prompt=display+'\n1目もりは '+unit+' 人。\n1組 '+'■'.repeat(a)+'\n2組 '+'■'.repeat(b);
+    const q={...base,edition:43,quantity:true,context,prompt,display,barTask,
+      format:'integer',oracle:sum?'add':'sub',args:[hi,lo],answer:String(sum?total:gap),predictions,
+      ...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    if(!i)q.contrast={[hi]:2,[total]:3};
+    if(allTicks)Object.assign(q,{component:true,purpose:i===1?'多い分をたずねる問題です。':'横にのびる棒で確かめます。'});
+    if(i===3)q.purpose='別の日のグラフです。';
+    return q;
+  });
+  const title='棒グラフで、ちがいと合計を求める';
+  const hypotheses=['長い棒の人数をそのまま答えた場合','ちがいを聞かれて、二つの人数を合わせた場合'];
+  const practice='1組は 10 人、2組は 4 人。ちがいは、長い棒がはみ出した分です。10 − 4 で 6 人です。';
+  return {...f,title,claim:title,practice,hypotheses,models:hypotheses.join('／'),
+    process:'二つの棒の人数を聞いてから、どの部分がちがいか指してもらう。目盛りの読み、言葉の意味、計算を分ける。',
+    observedScope:'二つの組の人数を読み、ちがいや合計を求める問題です。棒グラフをかく力は別に確かめます。',
+    items:tasks.slice(0,7),retryPair:tasks.slice(7),
+    quantityReview:{stage:f.stage,
+      guides:['10 人は 1組の人数です。2組の 4 人と同じ高さまでをのぞくと、10 − 4 で 6 人多いです。',
+        '1組は 10 人、2組は 4 人。ちがいは、右に出ている分です。10 − 4 で 6 人です。'],
+      transfer:{stage:f.stage,guide:'1組は 10 人、2組は 4 人。あわせるときは、両方の棒をぜんぶ使います。10 ＋ 4 で 14 人です。'}}};
+}
+
 export function withQuantities(f){
+  if(f.code==='G3BAR')return withBarCompare(f);
+  if(f.code==='G4LINE')return withLineChange(f);
   if(f.code==='G4B2READ')return withLineReading(f);
   if(f.code==='G6SPREAD')return withSpread(f);
   if(f.code==='G6MODE')return withMode(f);

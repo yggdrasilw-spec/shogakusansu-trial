@@ -733,9 +733,60 @@ function fractionDivisorDiagram({a,b,c,d,phase}){
   return svg;
 }
 
-function readingDiagram({unit,top,heights,labels,allTicks,example=false}){
+function compareBars({unit,levels,top,horizontal,allTicks,example,sum}){
+  const label='図書室に来た人数の'+(horizontal?'横':'たて')+'の棒グラフ。0 から '+top*unit+' 人まで '+top+' ます。'+
+    levels.map((n,i)=>(i+1)+'組は '+n+' ます').join('、')+'。'+
+    (example?(sum?'両方の棒を合わせます。':'長い棒のはみ出した分を示します。'):'');
+  const {svg,line,rect,text}=canvas(horizontal?193:84+22*top,label);
+  svg.style.fontSize='18px';
+  const marks=Array.from({length:top+1},(_,i)=>i);
+  const color='#8fcfd5',highlight='#ffd47a',rule='#88430b';
+  if(horizontal){
+    const x=n=>51+28*n;
+    for(const i of marks){
+      line(x(i),13,x(i),141,i?grid:ink);
+      if(allTicks||i%2===0)text(x(i),163,i*unit);
+    }
+    text(267,185,'（人）');
+    levels.forEach((n,i)=>{
+      const y=26+i*63;
+      text(44,y+23,(i+1)+'組','end');
+      rect(x(0),y,x(n)-x(0),35,example&&sum?highlight:color);
+      for(let k=1;k<n;k++)line(x(k),y+1,x(k),y+34,'#407580');
+    });
+    if(example&&!sum){
+      const [a,b]=levels;
+      rect(x(b),26,x(a)-x(b),35,highlight);
+      for(let k=b+1;k<a;k++)line(x(k),27,x(k),60,rule);
+      line(x(b),23,x(b),126,rule,{'stroke-width':2,'stroke-dasharray':'4 3'});
+    }
+  }else{
+    const y=n=>44+(top-n)*22;
+    text(38,24,'（人）');
+    for(const i of marks){
+      line(46,y(i),278,y(i),i?grid:ink);
+      if(allTicks||i%2===0)text(38,y(i)+6,i*unit,'end');
+    }
+    line(46,y(0),46,y(top));
+    levels.forEach((n,i)=>{
+      const x=78+i*112;
+      text(x+26,y(0)+26,(i+1)+'組');
+      rect(x,y(n),52,y(0)-y(n),example&&sum?highlight:color);
+      for(let k=1;k<n;k++)line(x+1,y(k),x+51,y(k),'#407580');
+    });
+    if(example&&!sum){
+      const [a,b]=levels;
+      rect(78,y(a),52,y(b)-y(a),highlight);
+      for(let k=b+1;k<a;k++)line(79,y(k),129,y(k),rule);
+      line(46,y(b),244,y(b),rule,{'stroke-width':2,'stroke-dasharray':'4 3'});
+    }
+  }
+  return svg;
+}
+
+function readingDiagram({unit,top,heights,labels,allTicks,example=false,change,column}){
   const desc='水の深さの折れ線グラフ。たては 0 から '+top*unit+' cm まで '+top+' ます。'+
-    labels.map((label,i)=>label+'は下から '+heights[i]+' ます').join('、')+'。'+(example?'真ん中の点から左にたどると 8 cm。':'');
+    labels.map((label,i)=>label+'は下から '+heights[i]+' ます').join('、')+'。'+(example?(change?'点線は '+labels[column]+'と'+labels[column+1]+'の点から左へ。二つの高さの差を示します。':'真ん中の点から左にたどると 8 cm。'):'');
   const bottom=46+top*22;
   const {svg,line,text,dot}=canvas(bottom+50,desc);
   svg.style.fontSize='18px';
@@ -754,10 +805,21 @@ function readingDiagram({unit,top,heights,labels,allTicks,example=false}){
   });
   if(example){
     const guide={'stroke-width':3,'stroke-dasharray':'6 3'};
-    line(x(1),bottom,x(1),y(heights[1]),'#94480a',guide);
-    line(47,y(heights[1]),x(1),y(heights[1]),'#94480a',guide);
+    if(change){
+      for(const i of [column,column+1]){
+        line(47,y(heights[i]),x(i),y(heights[i]),'#94480a',guide);
+        line(54,y(heights[i]),66,y(heights[i]),'#94480a',{'stroke-width':3});
+      }
+      line(60,y(heights[column]),60,y(heights[column+1]),'#94480a',{'stroke-width':3});
+    }else{
+      line(x(1),bottom,x(1),y(heights[1]),'#94480a',guide);
+      line(47,y(heights[1]),x(1),y(heights[1]),'#94480a',guide);
+    }
   }
-  heights.forEach((h,i)=>dot(x(i),y(h),example&&i===1?8:6,example&&i===1?'#ffe2a1':accent));
+  heights.forEach((h,i)=>{
+    const active=example&&(change?i===column||i===column+1:i===1);
+    dot(x(i),y(h),active?8:6,active?'#ffe2a1':accent);
+  });
   return svg;
 }
 
@@ -1619,6 +1681,7 @@ function mixedNumberDiagram({w,r,d,phase}){
 }
 
 export function renderQuestionDiagram(q){
+  if(q.barTask)return {prompt:q.display,svg:compareBars(q.barTask)};
   if(q.bandTask)return {prompt:q.display,svg:bandDiagram(q.bandTask)};
   if(q.pairTask)return {prompt:q.display,svg:medianDiagram(q.pairTask)};
   if(q.lineRead)return {prompt:q.display,svg:readingDiagram(q.lineRead)};

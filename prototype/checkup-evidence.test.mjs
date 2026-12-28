@@ -59,7 +59,8 @@ const now=Date.UTC(2026,11,27);
 const scope=bank.families.map(f=>f.code);
 function respond(id,args={},prior=engine.create()){
   const {f,q}=bankItems.get(id);
-  const question={...prior,scope,step:'question',focus:f.code,active:id};
+  const question={...prior,scope,step:'question',focus:f.code,active:id,activeEdition:q.edition};
+  assert.equal(engine.current(bank,question),q,id);
   return engine.transition(bank,question,'answer',{revision:question.revision,value:q.answer,...args},now);
 }
 const result=(state,target)=>engine.surveyProgress(bank,state,now).concepts.find(c=>c.target===target);

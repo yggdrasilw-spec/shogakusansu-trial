@@ -8,7 +8,8 @@ export const diagramFamilies=Object.freeze({
 });
 
 export function diagramFor(q){
-  const family=q.lineRead?'G4B2READ':q.id.replace(/-?\d+$/,'');
+  if(q.barTask)return {prompt:q.display,data:{type:'bar',rows:[['',q.barTask.levels]],unitPerTick:q.barTask.unit}};
+  const family=q.lineRead?.change?'G4LINE':q.lineRead?'G4B2READ':q.id.replace(/-?\d+$/,'');
   const type=diagramFamilies[family];
   if(!type)return null;
   const lines=q.prompt.split('\n');

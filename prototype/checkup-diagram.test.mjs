@@ -23,7 +23,14 @@ test('numeric geometry agrees with the assessment, including the zero bar and or
      assert.ok(d.series.every(s=>s.length===3),label);
      const query=q.prompt.split('\n').at(-1);
      const x=(query.match(/([ABC])で|([ABC])の 点/)||[]).slice(1).find(Boolean);
-     if(q.lineRead){
+     if(q.lineRead?.change){
+       const [left,right]=query.split('までに')[0].split('から').map(s=>d.labels.indexOf(s.replace('曜日','')));
+       assert.equal(d.unit,'cm',label);
+       assert.ok(left>=0&&right===left+1,label);
+       const delta=y(0,right)-y(0,left);
+       assert.ok(query.includes(delta>0?'深く':'浅く'),label);
+       assert.equal(Math.abs(delta),ans,label);
+     }else if(q.lineRead){
        const [,when]=/^([月火水]|\d+時)(?:曜日)?は何 cm/.exec(query);
        assert.equal(d.unit,'cm',label);
        assert.equal(d.labels.indexOf(when),q.lineRead.column,label);
@@ -38,6 +45,13 @@ test('numeric geometry agrees with the assessment, including the zero bar and or
        const [a,b]=q.args;
        if(d.rows.length===3)assert.deepEqual(d.rows[ans-1][1],[a,b],label);
        else assert.deepEqual(d.rows[0][1],[a,b],label);
+     }else if(q.barTask){
+       const scale=Number(/1目もりは (\d+) 人/.exec(q.prompt)[1]);
+       const counts=q.prompt.split('\n').slice(-2).map(line=>line.match(/■/g).length);
+       assert.equal(d.unitPerTick,scale,label);
+       assert.deepEqual(d.rows[0][1],counts,label);
+       const [a,b]=counts.map(n=>n*scale);
+       assert.equal(q.prompt.includes('あわせる')?a+b:Math.abs(a-b),ans,label);
      }else if(q.id.startsWith('G3BAR')){
        const scale=Number(/■1こ分は\s*(\d+)/.exec(q.prompt)[1]);
        const [a,b]=d.rows[0][1].map(n=>n*scale);

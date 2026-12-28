@@ -195,7 +195,7 @@ export const current = (bank,s) => {
   if(q?.legacy&&!s.activeEdition)return q.legacy;
   // Fewer rows are an alternative direct reading after a reading hold.
   // After a wrong number the same graph is only a contrast.
-  if(q?.lineRead&&q.component&&(s.routing?.why??s.questionReason)?.kind==='accessible')
+  if((q?.lineRead||q?.barTask)&&q.component&&(s.routing?.why??s.questionReason)?.kind==='accessible')
     return {...q,component:false};
   return q;
 };
@@ -427,6 +427,8 @@ const accessHold=reason=>reason==='reading'||reason==='input';
 // Reviewed pairs with fewer graph rows and the same reading task.
 // A shorter prompt or reduced maths load alone does not qualify.
 const readingAlternatives={
+  'G3BAR-1':'G3BAR-2',
+  'G4LINE-1':'G4LINE-2',
   'G4B2READ-1':'G4B2READ-3',
   'G4B2TWO-1':'G4B2TWO-3',
 };
@@ -657,7 +659,7 @@ export function surveyProgress(bank,s,now=Date.now()) {
 function checkPair(f,s){
   const standard=f.items.slice(4,6);
   // Never combine one old response with one item of a redesigned pair.
-  if((standard[0].lineRead||standard[0].spreadTask||standard[0].modeTask||standard[0].frequency)&&s.answers.some(r=>r.item===standard[0].id&&!r.edition)&&
+  if((standard[0].barTask||standard[0].lineRead||standard[0].spreadTask||standard[0].modeTask||standard[0].frequency)&&s.answers.some(r=>r.item===standard[0].id&&!r.edition)&&
     !s.answers.some(r=>r.item===standard[1].id))return f.retryPair;
   if(f.retryPair&&s.answers.some(r=>r.code===f.code&&r.result!=='correct'&&standard.some(q=>q.id===r.item)))return f.retryPair;
   return standard;
@@ -825,7 +827,7 @@ export function transition(bank,input,action,args={},now=Date.now()) {
     case 'answer': {
       if(input.step!=='question'||!old) throw Error('wrong_screen');
       const reason=['reading','input','skip','guess','unsure','support'].includes(args.reason)?args.reason:null;
-      const wholeNumber=!!old.bandTask||!!old.lineRead||!!old.spreadTask||!!old.modeTask||!!old.frequency||!!old.plotTask||!!old.equalRatio||!!old.inverseTask||!!old.netTask||!!old.prismTask||!!old.cubicUnits||!!old.volumeBox||!!old.splitAngle||old.oracle==='equalNumerator'||old.oracle==='leastGrid'||old.reduction?.phase==='groups'||!!old.mixedNumber||old.columnProduct||old.exchange||(old.decimalProduct&&old.component)||old.decimalQuotient?.phase==='pieces'||old.fractionProduct?.phase==='bottom';
+      const wholeNumber=!!old.bandTask||!!old.barTask||!!old.lineRead||!!old.spreadTask||!!old.modeTask||!!old.frequency||!!old.plotTask||!!old.equalRatio||!!old.inverseTask||!!old.netTask||!!old.prismTask||!!old.cubicUnits||!!old.volumeBox||!!old.splitAngle||old.oracle==='equalNumerator'||old.oracle==='leastGrid'||old.reduction?.phase==='groups'||!!old.mixedNumber||old.columnProduct||old.exchange||(old.decimalProduct&&old.component)||old.decimalQuotient?.phase==='pieces'||old.fractionProduct?.phase==='bottom';
       if(wholeNumber&&typeof args.value==='string'){
         const digits=args.value.normalize('NFKC').trim();
         if(/^\d{1,3}(,\d{3})+$/.test(digits))args={...args,value:digits.replaceAll(',','')};
