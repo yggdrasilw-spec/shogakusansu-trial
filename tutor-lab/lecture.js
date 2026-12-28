@@ -249,6 +249,7 @@ const lecture=(()=>{
   node('filmPlay').textContent=playing?'とめる':last()?'はじめから':'▶ さいせい'
   node('filmPlay').setAttribute('aria-pressed',String(playing))
   node('filmNext').disabled=last()
+  node('filmNext').textContent=last()?'おわり':'つぎへ'
   node('filmPrev').disabled=!part
   node('filmProgress').textContent=(part+1)+' / '+frames.length
   node('filmSteps').innerHTML=many(frames.length,i=>'<i class="'+(i<=part?'seen':'')+'"></i>')
@@ -554,12 +555,12 @@ const lecture=(()=>{
    <div class="transport"><button type="button" id="filmPrev" data-movie="prev">もどす</button>
    <button type="button" id="filmPlay" data-movie="play" class="primary"></button>
    <button type="button" id="filmNext" data-movie="next">つぎへ</button></div>
+   <div id="follow" hidden>
+   ${practice}${transition}${show.id==="classmark"?`<a href="/sansu-hitotsuzutsu/?lecture=classmark${practiceContext}#data-investigation/2">棒の 高さを 合わせる 練習</a>`:""}<a href="../?topic=${show.topic}">じぶんで たしかめる</a>
+   ${data('home','ほかの おはなし')}</div>
    <div class="secondary">${data('again','ここを もう一度')}${data('voice','声')}</div>
    <small id="voiceStatus" role="status"></small><div id="filmMore">${data('change',tenfold&&index===2?'お金の れい':tenfold&&index===3?'リボンの れい':'べつの れい')}${tenfold&&index<2?data('coins','お金で みる'):''}${variant?data('variant',other?({slideguide:"定規で みる",sidepairs:"辺を 重ねる",tilehalf:"2まいで みる",buildbox:"段で みる",needleturn:"コンパスで みる",equalturn:"角で みる",rollrim:"車輪で みる",morelayers:"上に 重ねる",foldpair:"折って みる",cubicstep:"1cmから 見る",fanstrip:"切って みる",tripile:"段で みる",strawbox:"向きで 分ける",edgegap:"箱で 見る",twocaps:"向きを かえる",wrapwalls:"辺から 見る",perbox:"配って みる",yardrate:"1ますで 見る",pacecar:"1秒で みる",switchref:"リボンで 見る",goalpct:"道で 見る",warimark:"ますで 見る",findbase:"テープで 見る",endmark:"目盛りで 見る",frontback:"ひもで 見る",samepack:"組で 見る",splitpool:"皿で 見る",tblgrow:"玉で 見る",startgift:"シールで 見る",waterline:"水で 見る",classmark:"カードで 分ける",midpair:"カードで 見る",tallest:"カードを 積む",pollpair:"帯で 見る",tickgap:"間を 数える",barcap:"線で 見る",dotstack:"点を 積む",dotspan:"両はしを 見る",fruitrow:"えを うごかす",namegrid:"下から おく",bargap:"棒で 見る",dayrise:"線で 見る",readtray:"玉で 見る",turntray:"わくで 見る",cuttray:"切って 見る",tenpacks:"棒で 見る",storysign:"たまで みる",storyop:"玉で 見る",backpart:"玉で 見る",boxstory:"テープで 見る",tilepair:"タイルで みる",twoarrivals:"カードで みる",swapadd:"玉で 見る",pairfirst:"玉で 見る",takeout:"はこで みる",stepmark:"いしで みる",takepacks:"ぼうで みる",clothpart:"テープで 見る",endrank:"ゆびで たどる",twoplaces:"たばで みる",crosshundred:"つぶで みる",lengthgap:"おびで みる",fixedshare:"玉で 見る",triptime:"車で 見る",sidestick:"ものさしで みる",fanopen:"開きを 重ねる",zeroray:"0°から みる",straightcorners:"角を 集める",repeatfrac:"テープで みる",sharefrac:"まとめて わける",blendfrac:"まとまりで みる",splitprod:"長方形を 分ける",faircut:"紙で みる",halfmark:"リボンで みる",decimalmark:"目もりで みる",threeways:"リボンで みる",ofset:"玉で みる",crossgrid:"紙で みる",howmany:"帯で みる",flipunit:"針金で みる",hundredths:'ますで みる',pointsum:'筆算で みる',growten:'数字を 動かす',splitten:'数字を 動かす',chainadd:'たばで みる',pastzero:'たばで みる',tensrow:'たばで みる',addrows:'ますで みる',midzero:'分けて みる',trydigit:'テープで みる',putback:'ふくろで みる',restunit:'束で みる',addpen:'束で みる',subpen:'束で みる',mulpen:'束で みる',divpen:'束で みる',twos:'電車で みる',gridstep:'表で みる',inverse:'玉で みる',meeting:'ベルで みる',parity:'玉で みる',multiple:'組で みる',divisor:'玉で みる',greatest:'ますで みる',hundred:'ぼうで みる',emptyplace:'数える',hundredrest:'箱で みる',thousand:'百の カード',interval:'間を みる',offset:'たどる',needle:'はかりで',kilo:'おもりで',pace:'ならべて みる',patch:'くみに する',squareunit:'しきつめる',rectangle:'横に みる',align:'ひだりを そろえる',copy:'かみで みる',centimetre:'ものさしで みる',millimetre:'ものさしで みる',hands:'いっしょに',hours:'時計で みる',seconds:'秒針で みる',elapsed:'時計で みる',integers:'板で みる',reduce:'帯で みる',common:'帯で みる',order:'帯で みる',ribbon:'リボンで みる',boundary:'板で みる',unbundle:'板で みる',quotient:'板で みる',farther:'帯で みる',join:'帯で みる',redivide:'帯で みる',milli:'ますで みる',tenths:'水で みる',parts:'長い 紙で みる',point:'数直線で みる',pour:'うつして みる',litre:'ますで みる',mean:'ならして みる',together:'ぜんぶ みる',packs:'ボタンで みる',times:'おさらで みる',compare:'くだもので みる',carry:'たまで みる',fraction:'帯で みる'})[show.id]:variant.name):''}</div>
    ${bridge}
-   <div id="follow" hidden><div class="guide">ここまで。つぎは えらべるよ。</div>
-   ${transition}${practice}${show.id==="classmark"?`<a href="/sansu-hitotsuzutsu/?lecture=classmark${practiceContext}#data-investigation/2">棒の 高さを 合わせる 練習</a>`:""}<a href="../?topic=${show.topic}">じぶんで たしかめる</a>
-   ${data('home','ほかの おはなし')}</div>
    ${linked?'<a href="../checkup/">総チェックの 結果に もどる</a>':''}`
   draw()
   film.querySelector('h1').focus({preventScroll:true})
