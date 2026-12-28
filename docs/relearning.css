@@ -116,3 +116,11 @@ select,input{min-height:44px}#answer-fields input:focus{border-color:var(--accen
 .practice-enclosure-choices:not([hidden]) { display: grid; gap: 0.35rem; grid-template-columns: repeat(var(--columns), minmax(0,1fr)); margin-top: 0.5rem; }
 .practice-enclosure-choices button:last-child { grid-column: 1 / -1; }
 .practice-enclosure-choices [aria-pressed="true"] { outline: 3px solid #155f58; outline-offset: -3px; font-weight: 700; }
+
+/* Keep the registered teacher action in normal flow and off the exercise board. */
+body:not(.learning) header{flex-wrap:wrap}
+body.learning header>[data-edu-feedback]{display:none}
+.learning-entry-options .tutor-entry{flex-basis:100%;display:grid;gap:2px;text-decoration:none;background:#f4faf8;color:#075e54;border-color:#b6dace}
+.tutor-entry span{font-size:.875em;font-weight:500;color:#304c50}
+.tutor-entry strong{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:700px){body:not(.learning) header{row-gap:5px}header>[data-edu-feedback]{margin-left:auto}}

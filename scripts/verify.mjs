@@ -11,6 +11,18 @@ const digest = raw => crypto.createHash('sha256').update(raw).digest('hex');
 // update independently checks the current bytes, numeric rows and guided-return flow.
 let reportArtifact = manifest.artifact_sha256;
 let reportFiles = {...manifest.files};
+// The new beta has its own tests. Historical curriculum reports predate this file.
+const tutorCheck=spawnSync(process.execPath,['tutor-lab/publish.cjs'],{cwd:root,encoding:'utf8'});
+assert.equal(tutorCheck.status,0,tutorCheck.stderr);
+const tutorTests=spawnSync(process.execPath,['--test','tutor-lab/math.test.cjs'],{cwd:root,encoding:'utf8'});
+assert.equal(tutorTests.status,0,tutorTests.stdout+tutorTests.stderr);
+console.log(tutorCheck.stdout.trim(),tutorTests.stdout.trim().split('\n').slice(-8).join('\n'));
+delete reportFiles['tutor-lab/index.html'];
+// Freeze the two pre-beta entry files at 78bb327 before checking older report layers.
+bindReportBase({artifact_sha256:'a237a82aa51705c8b17a01d91efa6f5237e1dba28fc1a31cf54016e697ac0693',files:{
+  'index.html':{bytes:21350,sha256:'767bda26a6be4403a41c94519f985f1b1b7a8020538189e659413b900341b64b'},
+  'relearning.css':{bytes:26532,sha256:'d4f6ddf61fa9b49e2cd20e2dbbaf89314b6fa3ffc870e5f1608fe278fd8d8aad'},
+}},['index.html','relearning.css']);
 // Added after the archived reports. The current manifest and the frozen source
 // revision both attest to the bytes of this separately shared asset.
 const enclosureCore = 'enclosure-input.js';
