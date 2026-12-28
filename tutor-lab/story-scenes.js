@@ -135,14 +135,14 @@ function boxstoryStory([first,change,role],cards){
     g+=word(leftLow?306:137,154,leftLow?'外す 5まい':minus?'とった 3まい':role===1?'ふえた □まい':'入れる 3まい',20)
     g+=word(leftLow?284:136,55,leftLow?'□まい':minus?'あと 5まい':label(0)+'まい',20)
    }else{
-    g+=word(137,151,label(0)+'まい',21)+word(303,151,label(1)+'まい',21)
+    g+='<g data-after-join>'+word(137,151,label(0)+'まい',21)+word(303,151,label(1)+'まい',21)+'</g>'
    }
   }else{
    const split=minus?(k===1||k===2):k===3,x=40,w=40
    g+=at('head35',x,split&&role===1?148:96,box(0,0,first*w,36,sky29,ink,2)+word(100,26,label(0)+'まい',21))
    g+=at('tail35',x+first*w,split&&role!==1?148:96,box(0,0,change*w,36,sun,ink,2)+word(60,26,label(1)+'まい',21))
    if(!split)g+=arc35(x,sum*w,96,false,(minus?'とる前 ':'あと ')+label(2)+'まい')
-   if(!split)g+=arc35(40,200,132,true,minus?'のこり':'はじめ')+arc35(240,120,132,true,minus?'とった分':'ふえた分')
+   if(!split)g+='<g data-after-join>'+arc35(40,200,132,true,minus?'のこり':'はじめ')+arc35(240,120,132,true,minus?'とった分':'ふえた分')+'</g>'
    else g+=word(role===1?300:140,172,minus?'とった 分 →':role===0?'右を 外す':'左を 外す',20)
   }
   const caption=[

@@ -269,6 +269,14 @@ const variants={
  twoarrivals:{"name":"せんで みる","heading":"せん","base":"storysign","reason":"途中で計算を終える→数直線で1回目の終点を2回目の始点にする"},
  swapadd:{"name":"テープで 見る","heading":"テープ","base":"tilepair","reason":"＋まで変える→二つの部分が逆になっても長さが同じことを示す"},
  pairfirst:{"name":"テープで 見る","heading":"テープ","base":"twoarrivals","reason":"足し忘れ→先に囲む2群と残りの1群を同じ長さのテープで確認"},
+ takeout:{"name":"せんで けす","heading":"せん","base":"count","reason":"取った個数を答える→消した印のない玉だけを数える"},
+ stepmark:{"name":"せんで みる","heading":"せん","base":"count","reason":"出発点を1回目とする→出発点を固定し、着地に印を残す"},
+ takepacks:{"name":"おかねで みる","heading":"おかね","base":"bundle","reason":"20を2とみなす→10円玉を2枚だけ動かし1円玉を固定"},
+ clothpart:{"name":"1cmずつ 見る","heading":"1cmずつ","base":"boxstory","reason":"全体に既知部分を加える→1cmごとに区切って外す部分と残す部分を見る"},
+ endrank:{"name":"いくつと くらべる","heading":"いくつ","base":"count","reason":"指定個数を全部選ぶ→先頭からの範囲と最後の1個の枠を見比べる"},
+ twoplaces:{"name":"カードで みる","heading":"カード","base":"bundle","reason":"2と4を足してしまう→十に置いた数字の値を長い棒で見せる"},
+ crosshundred:{"name":"せんで みる","heading":"せん","base":"stepmark","reason":"100の境目で一つ飛ばす→目盛りを等間隔に置いて100の両隣を見る"},
+ lengthgap:{"name":"こまを くむ","heading":"こま","base":"align","reason":"長い方の全長を答える→上下にそろった組を除いて余ったこまだけ数える"},
  fixedshare:{"name":"ますで 見る","heading":"ます","base":"tblgrow","reason":"減れば反比例→人数と1人分をかけていつも全部の数か確かめる"},
  perbox:{"name":"帯で 見る","heading":"帯で","base":"division","reason":"箱数を総数で割る→分けるものと箱の数を色と単位で追う"},
  yardrate:{"name":"広さを 倍に","heading":"4ますで","base":"perbox","reason":"合計だけで判断→全体の数と1ますの数を隣に並べて比べる"},
@@ -419,6 +427,14 @@ function sequence(show,index,alt){
   case 'twoarrivals':return twoarrivalsStory(value,alt)
   case 'swapadd':return swapaddStory(value,alt)
   case 'pairfirst':return pairfirstStory(value,alt)
+  case 'takeout':return takeoutStory(value,alt)
+  case 'stepmark':return stepmarkStory(value,alt)
+  case 'takepacks':return takepacksStory(value,alt)
+  case 'clothpart':return clothpartStory(value,alt)
+  case 'endrank':return endrankStory(value,alt)
+  case 'twoplaces':return twoplacesStory(value,alt)
+  case 'crosshundred':return crosshundredStory(value,alt)
+  case 'lengthgap':return lengthgapStory(value,alt)
   case 'fixedshare':return fixedshareStory(value,alt)
   case 'perbox':return perboxStory(value,alt)
   case 'yardrate':return yardrateStory(value,alt)

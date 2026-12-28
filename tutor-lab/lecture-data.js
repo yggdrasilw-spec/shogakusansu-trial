@@ -146,5 +146,13 @@ const shows=[
  ["twoarrivals","o1-three-num","2かい もらう","とちゅうと さいご","s1-three-add","three/1",[[3,2,1],[3,2,3],[3,2,0]],"カードを2回受け取る。途中の5枚を次の出発点にし、最後が0枚なら動かない。","ThreeData.middle / app-56 runChain / storysign axis"],
  ["swapadd","o2-add-exchange","足す 順番を かえる","同じ 二つの 部分","tb-o2-add-exchange","g2-inverse-parts/1",[[2,5],[5,2],[4,4]],"二つのまとまりを上下別の道で入れ替える。合計を保ち、最後に左の元の部分を取って残りを確かめる。","app-56 commitSwap / g2-number-operations inverseActivity / tape-diagram introJoin"],
  ["pairfirst","o2-add-assoc","どの 二つを 先に？","順番は そのまま","tb-o2-add-assoc","strategy/1",[[6,4,3],[3,6,4],[13,7,2]],"カードの順は固定。隣り合う二つを枠で示し、どちらを先に足しても合計が同じことを見せる。","app-56 renderQuantityGrouping / StrategyData.work / arc35"],
+ ["takeout","o1-sub-basic","とった あとに のこる かず","とった かずと のこり","as-sub-basic","remain/1",[[6,2],[6,5],[6,6]],"箱から選んだ玉だけを外へ移し、中に残る玉を印で追う。全部を取ると空になる。","hikizan.html hMoveDashToDots / RemainData take, mark / bead29"],
+ ["stepmark","n1-orderline","めもりを すすむ・もどる","はじめは かぞえない","s1-order","early-tens/3",[[8,1],[12,-1],[8,2]],"出発位置から2回移動。1ずつ進む、1ずつ戻る、2ずつ進む。足場を目盛りに替える。","1nen_first_kazu_gainen nara / EarlyTensData.landings / chip35"],
+ ["takepacks","o1-addsub-2digit-simple","20は 十の たば ふたつ","ばらは そのまま","tb-o1-addsub-2digit-simple","numbers/17",[[50,-20],[53,-20],[53,20]],"十の棒を2本動かし、ばらを残す。10円と1円の硬貨で同じ操作を見る。","10en100en.html renderP2 / filmDecimal.coins / tenpacksStory rods / arithmetic bundled"],
+ ["clothpart","x3-diagram-expression","テープの □の 長さ","全体から 一つの 部分を はずす","tb-x3-diagram-expression","unknown-equation/4",[[12,4,0],[12,4,1],[12,8,1]],"長さの分かる部分を外して□だけを残し、元の並びの式で確かめる。別表示は1cm片で追う。","tape-diagram engine.model, rangeArc / arc35 / RelationData.write"],
+ ["endrank","g1-position","はしから なんばんめ","ひとつだけを さす","tb-g1-position","ordinal/1",[[1,3],[-1,3],[-1,2]],"最初のりんごを1番目として指を進める。別表示では取る個数と順番の違いを見る。","1nen_first_kazu_gainen.nanban / fruit / OrdinalData"],
+ ["twoplaces","n1-two-digit","十と 一の すうじ","おく ばしょで かわる","tb-n1-two-digit","numbers/3",[[2,4],[4,2],[4,0]],"10の束とばらから数字をそれぞれの欄に移す。カードを置いて値を確かめ直す。","10en100en.renderP1 / NumbersPracticeData.split / tenpacksStory"],
+ ["crosshundred","n1-three-digit-simple","100の まえと あと","1こずつ ふやす・へらす","tb-n1-three-digit-simple","numbers/11",[[99,1],[100,1],[101,-2]],"100の枠の最後の空きと枠の外の1個を追い、数直線でも一つずつたどる。","1000_dots.drawHundredStage / drawNumberLine / Lessons.sequence"],
+ ["lengthgap","me1-length-compare","ながさの ちがい","でた ところだけ","tb-me1-length-compare","length/3",[[6,4],[4,6],[4,4]],"左端をそろえ、共通の長さを隠して余分だけ見る。別表示は上下のこまを組にする。","nagasa-tashi-hiki.animateDifference / LengthData.measure / arc35"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows
