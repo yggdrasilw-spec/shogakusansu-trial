@@ -41,7 +41,7 @@ function keepDraft() {
 }
 function prepareDraft(q) {
   if(draft.item===q.id)return;
-  draft={item:q.id,edition:q.edition,format:q.quantity&&!q.elapsed&&!q.squareUnits?'decimal':q.format,values:{},guess:false};
+  draft={item:q.id,edition:q.edition,format:q.quantity&&!q.elapsed&&!q.squareUnits&&!q.divisionWork?'decimal':q.format,values:{},guess:false};
   if(!saved)return;
   try {
     const d=JSON.parse(sessionStorage.getItem(draftKey));
@@ -83,6 +83,9 @@ async function dispatch(action,args={},after) {
       const field=document.getElementById(id);
       const msg=current(bank,s).elapsed?'何分かを、整数で入れてください。「分」や「:」は入れません。':
         current(bank,s).squareUnits?'単位は右にあります。整数を、数字だけで入れてください。':
+        current(bank,s).divisionWork?.phase==='tens'?'商の全部ではなく、□ の数字を 1 つだけ入れてください。':
+        current(bank,s).divisionWork?.phase==='drop'?'？ に入る数だけを、1 けたか 2 けたで入れてください。':
+        current(bank,s).divisionWork?'数字だけで入れてください。式や「あまり」は書きません。':
         fraction?(id==='numerator'?'上の欄に分子を整数で入れてください。':'下の欄に分母を 1 以上の整数で入れてください。'):
         '単位は欄の右にあります。整数か小数を、数だけ入れてください。';
       report(msg+' まだ採点していません。');
@@ -237,6 +240,8 @@ function fields(form,q) {
     bar.setAttribute('aria-hidden','true');
     out.append(bar);
     add('denominator','分母');
+  }else if(q.divisionWork){
+    add('value',{tens:'□ に書く数字',drop:'？ に入る数',whole:'商（答えの数）'}[q.divisionWork.phase]);
   }else add('value',suffix?'答え（数だけ）':/[％%]/.test(q.prompt)&&q.oracle!=='ratio'?'答え（％の前の数）':'答え');
   if(fraction&&suffix){
     const row=el('div',undefined,'unit-field');
@@ -244,7 +249,7 @@ function fields(form,q) {
     row.append(out,unit);form.append(row);
   }else form.append(out);
   if(q.quantity){
-    for(const field of out.querySelectorAll('input'))field.setAttribute('aria-describedby','answer-unit message');
+    for(const field of out.querySelectorAll('input'))field.setAttribute('aria-describedby',suffix?'answer-unit message':'message');
   }
 }
 function clockFace([hour,minute]){
@@ -537,6 +542,7 @@ function summary(){
       const again=nextCheck(f,s,bank)===f.retryPair[0];
       item.append(el('p',again?'前の記録は残ります。練習で見直してから、新しい 2 問で自分で確かめられます。':
         f.items[0].squareUnits?'「練習を選ぶ」で 1 m² の中を見られます。「別の問題を試す」では、単位を直す向きも変わります。':
+        f.items[0].divisionWork?'「練習を選ぶ」で別の筆算を見直せます。自分で確かめるときは、新しい 2 問で商を求めます。':
         f.items[0].triangle?'「練習を選ぶ」で図を見直せます。「別の問題を試す」では、新しい三角形を 2 問出します。':
         f.items[0].mean?'「練習を選ぶ」で、同じ量にならす図を見られます。「別の問題を試す」では、新しい記録で 2 問確かめます。':
         f.items[0].elapsed?'「練習を選ぶ」で時間の線を見られます。「別の問題を試す」では、線のない 2 問で確かめます。':
@@ -570,7 +576,17 @@ function practice(){
   const partial=last&&last.result!=='correct'&&[...f.items,...f.retryPair].find(q=>
     q.id===last.item&&q.edition===last.edition&&(q.practiceFigure?.partial||q.triangle?.run<0||(q.elapsed||q.mean)&&q.role==='transfer'));
   const tip=contrastTip(f,s);
-  const reviewed=(f.review||f.quantityReview)&&reviewLink(f,tip,registry,partial);
+  // A requested hint follows that step even when there is no repeated pattern.
+  const lastDivision=f.items[0].divisionWork&&s.answers.findLast(row=>row.code===f.code);
+  const hintStep=lastDivision?.reason==='hint'&&f.items.find(q=>q.id===lastDivision.item&&q.edition===lastDivision.edition&&q.component);
+  const guideKey=hintStep?f.hypotheses[hintStep.divisionWork.phase==='drop'?1:0]:tip;
+  const reviewed=(f.review||f.quantityReview)&&reviewLink(f,guideKey,registry,partial);
+  if(f.items[0].divisionWork){
+    const example={...f.quantityReview.example};
+    if(guideKey===f.hypotheses[1])example.phase='drop';
+    body.append(el('p','練習用の別の式　'+example.a+' ÷ '+example.b,'note'),
+      renderQuestionDiagram({divisionWork:example}).svg);
+  }
   if(f.items[0].mean){
     const first=partial||f.items[0];
     body.append(el('p',first.context+'。点線は同じ量にならした高さです。','note'),renderQuestionDiagram({...first,reviewMean:true}).svg);
@@ -620,7 +636,11 @@ function practice(){
     ? '関連する練習：'+pack.topics[f.topic].label+'（別タブ）'
     : step?'さんすうひとつずつで練習（別タブ）':'算数ステップで練習（別タブ）',href);
   const links=[out];
-  const lesson=f.review?.lesson||(tip===f.hypotheses?.[0]&&f.quantityReview?.unitLesson)||f.quantityReview?.lesson;
+  if(f.items[0].divisionWork){
+    links.push(link('わり算れんしゅうで「6-1」を選ぶ（横向きがおすすめ）','https://yggdrasilw-spec.github.io/suji-ninshiki/warizan_renshu_hint.html'));
+    links.push(link('筆算ノートの「問題」で 824 ÷ 8 を試す','https://yggdrasilw-spec.github.io/sonohoka/warizan-hissan.html'));
+  }
+  const lesson=f.review?.lesson||(guideKey===f.hypotheses?.[0]&&f.quantityReview?.unitLesson)||f.quantityReview?.lesson;
   if(lesson){
     const [id,name]=lesson;
     links.push(link(name+'（別タブ）','../tutor-lab/#watch/'+id));

@@ -432,7 +432,45 @@ function squareUnitDiagram(edge,review){
   return svg;
 }
 
+// A written prefix, not a second long-division tutor. These exact divisions
+// start in the hundreds column. Probes stop before the requested cell.
+function divisionPrefix({a,b,phase}){
+  const [hundreds,tens,ones]=String(a).split('').map(Number);
+  const first=Math.floor(hundreds/b),drop=phase==='drop',full=phase==='whole';
+  const label=a+' わる '+b+' の筆算。'+(full?'商は空欄。':
+    '商の百の位は '+first+'。百の位をひき終えて、十の位の '+tens+' をおろしました。'+
+    (drop?'商の十の位は 0。'+tens+' から 0 をひき、一の位の '+ones+' をおろすところです。':'商の十の位が空欄です。'));
+  const {svg,text,line,rect}=canvas(full?82:drop?256:182,label);
+  const col=[131,175,219];
+  const digit=(i,y,n)=>svg.append(svgNode('text',{x:col[i],y,'text-anchor':'middle','font-size':24,fill:ink},String(n)));
+  const rule=(l,r,y)=>line(l,y,r,y,ink,{'stroke-width':2});
+  const y=full?61:89;
+  if(!full){
+    ['百','十','一'].forEach((s,i)=>text(col[i],19,s));
+    digit(0,49,first);
+    if(drop)digit(1,49,0);else rect(col[1]-14,25,28,28,'#ffe3a9');
+  }
+  svg.append(svgNode('path',{d:'M 98 '+(y+8)+' Q 115 '+(y-9)+' 98 '+(y-26)+' H 243',fill:'none',stroke:ink,'stroke-width':2}));
+  svg.append(svgNode('text',{x:73,y,'text-anchor':'middle','font-size':24,fill:ink},String(b)));
+  [hundreds,tens,ones].forEach((n,i)=>digit(i,y,n));
+  if(!full){
+    const arrow=(x,from,to)=>{
+      line(x,from,x,to,accent,{'stroke-width':2});
+      svg.append(svgNode('path',{d:'M '+(x-5)+' '+(to-7)+' l 5 7 5 -7',stroke:accent,'stroke-width':2,fill:'none'}));
+    };
+    digit(0,121,first*b);rule(110,152,130);
+    arrow(col[1],97,133);digit(1,160,tens);
+    if(drop){
+      digit(1,192,0);rule(154,196,201);
+      arrow(col[2],97,204);
+      rect(155,211,84,35,'#ffe3a9');text(197,234,'？');
+    }
+  }
+  return svg;
+}
+
 export function renderQuestionDiagram(q){
+  if(q.divisionWork)return {prompt:q.display,svg:divisionPrefix(q.divisionWork)};
   if(q.mean)return {prompt:q.display,svg:meanDiagram(q.mean,q.component||q.reviewMean,q.reviewMean)};
   if(q.elapsed)return {prompt:q.display,svg:q.component||q.reviewLine?elapsedLine(q.elapsed,q.reviewLine):null};
   if(q.squareUnits)return {prompt:q.display,svg:q.component||q.reviewUnit?squareUnitDiagram(q.squareUnits.edge,q.reviewUnit):null};

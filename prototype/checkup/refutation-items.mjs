@@ -579,7 +579,43 @@ function withSquareUnits(f){
       lesson:['squareunit','動く説明「1 cm² の広さ」'],unitLesson:['rectangle','動く説明「長方形の面積」']}};
 }
 
+// Only the completed quotient is evidence on the full task. The middle
+// column and the next partial dividend are observations of separate steps.
+function withDivisionWork(f){
+  const rows=[[624,6],[432,4],[749,7],[918,3],[814,2],[896,7],[954,9],[654,6],[936,8]];
+  const tasks=rows.map(([a,b],i)=>{
+    const retry=i>=7,base=f.items[retry?i-3:i],probe=i===1||i===2;
+    const phase=i===1?'tens':i===2?'drop':'whole';
+    const quotient=a/b,first=Math.floor(quotient/100),ones=a%10;
+    const prompt=a+' ÷ '+b+'\n'+(i===1?'十の位の 3 をおろしました。\n商の □ に何を書きますか。':
+      i===2?'一の位の 9 をおろします。\n？ に入る数は何ですか。':'商を答えましょう。');
+    // H1 closes the gap, H2 uses the last digit without the remaining tens.
+    const predictions=i===1?{H1:String(quotient%10)}:i===2?{H2:String(ones)}:i<4?
+      {H1:String(first*10+quotient%10),H2:String(first*100+Math.floor(ones/b))}:{};
+    const q={...base,edition:11,quantity:true,divisionWork:{a,b,phase},context:a+' ÷ '+b,
+      prompt,display:prompt,oracle:i===1?'columnTens':i===2?'columnDrop':'div',args:[a,b],
+      answer:String(i===1?Math.floor(quotient/10)%10:i===2?a%(10*b):quotient),predictions,
+      ...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    if(i===0)q.contrast={[predictions.H1]:2,[predictions.H2]:3};
+    if(probe)Object.assign(q,{component:true,context:i===1?'商の十の位':'おろしたあとの数',
+      purpose:i===1?'今回は、商の十の位だけを見ます。':'今回は、おろしてできる数だけを見ます。'});
+    if(i===3)q.purpose='別の筆算で、商の全体を確かめます。';
+    return q;
+  });
+  const hypotheses=['商の十の位をとばして、数字をつめた場合','十の位に残った数を使わず、一の位だけをわった場合'];
+  return {...f,title:'わり算の筆算',items:tasks.slice(0,7),retryPair:tasks.slice(7),
+    hypotheses,models:hypotheses.join('／'),process:'商を同じ位の列に書き、残った数の右へ次の数字をおろす。',
+    observedScope:'途中の位に気をつけて商を求める問題です。答えだけでは、どんな手順で計算したかは分かりません。',
+    practice:'今見ているのは何の位でしょう。商を書く場所と、次におろす数字の場所を指でたどりましょう。',
+    quantityReview:{stage:'division-column/5',stages:['division-column/5','division-column/3'],
+      guides:['おろした 2 に、8 は何回入りますか。次の 4 をおろす前に、商のどの列に書くかを確かめましょう。',
+        '十の位には 2 が残っています。一の位の 4 を同じ列におろすと、次に 8 でわる数はいくつでしょう。'],
+      lesson:['inverse','動く説明「かけ算で商を確かめる」'],unitLesson:['emptyplace','動く説明「空いた位の書き方」'],
+      example:{a:824,b:8,phase:'tens'}}};
+}
+
 export function withQuantities(f){
+  if(f.code==='G4B2DIV')return withDivisionWork(f);
   if(meanPlans[f.code])return withMean(f,meanPlans[f.code]);
   if(f.code==='G4B2AREA')return withSquareUnits(f);
   if(f.code==='G3B2ELAP')return withElapsed(f);

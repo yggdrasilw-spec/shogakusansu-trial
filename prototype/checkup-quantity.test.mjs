@@ -94,7 +94,7 @@ test('invalid entries do not advance the diagnosis and a single correct quantity
   }
 });
 test('pre-update drafts keep the old arithmetic and cannot generate new tips or spurious choice warnings',()=>{
-  for(const f of [...families,...ratios,triangle,elapsed,...means,squares])for(const key of ['H1','H2']){
+  for(const f of [...families,...ratios,triangle,elapsed,...means,squares,division])for(const key of ['H1','H2']){
     const r=run(f);r.answer(r.q.predictions[key]);
     delete r.s.activeEdition;
     const old=r.q;assert.equal(old,f.items.find(q=>q.id===old.id).legacy);
@@ -285,6 +285,89 @@ test('ambiguous time formats are not scored and practice cannot supply either in
     assert.throws(()=>later(due-1),/not_due/);
     const d=later(due);assert.equal(E.current(bank,d),elapsed.items[6]);
     const done=E.transition(bank,d,'answer',{revision:d.revision,value:'32',reason:second?'support':null},due);
+    assert.equal(E.observation(bank,done,code,due).status,second?'independent':'delayed');
+  }
+});
+const division=bank.families.find(f=>f.code==='G4B2DIV');
+test('partial long division agrees with grade-school remainders and never reuses practice examples',()=>{
+  const files=fs.readdirSync(new URL('../docs/topics/',import.meta.url)).filter(f=>f.startsWith('s4-div-column.'));
+  assert.equal(files.length,1);
+  const ordinary=read('../topics/'+files[0]).rows.map(r=>r.parameters.a+'/'+r.parameters.b);
+  const tasks=[...division.items,...division.retryPair];
+  const pairs=[...tasks.map(q=>q.divisionWork),division.quantityReview.example];
+  assert.equal(new Set(pairs.map(({a,b})=>a+'/'+b)).size,10);
+  for(const {a,b} of pairs){
+    const q=a/b;
+    assert.ok(!ordinary.includes(a+'/'+b));
+    assert.ok(a>=300&&a<1000&&b<10&&q>=100&&Number.isInteger(q));
+    // Existing hint practice 6-1 and 6-3 exact three-digit quotient ranges.
+    assert.ok(!(b>=2&&b<=4&&q<=404&&q%100>=1&&q%100<=4));
+    assert.ok(!(b>=3&&b<=6&&q>=112&&q<=250));
+    assert.notEqual(a+'/'+b,'756/3');
+    for(let n=0;n<130;n++){
+      const d=3+n%5;
+      assert.ok(b!==d||a!==d*(n%2?120+n*10:203+n)+n%3);
+      assert.ok(b!==d||a!==d*(24+n)+n%3);
+    }
+  }
+  for(const [i,q] of tasks.entries()){
+    const {a,b}=q.divisionWork;
+    const digits=[...String(a)].map(Number);
+    let carry=0;const columns=digits.map(n=>{
+      const partial=carry*10+n;
+      const digit=Math.floor(partial/b);
+      carry=partial-digit*b;
+      return {partial,digit,carry};
+    });
+    assert.equal(columns[0].carry>0,q.role==='transfer');
+    assert.equal(carry,0);assert.equal(columns[1].digit===0,q.role!=='transfer');
+    const expected=i===1?columns[1].digit:i===2?columns[2].partial:Number(columns.map(col=>col.digit).join(''));
+    assert.equal(expected,[104,0,49,306,407,128,106,109,117][i]);
+    assert.equal(q.answer,String(expected));assert.equal(q.edition,11);
+    const [n,d]=E.oracle(q);assert.equal(n,BigInt(expected)*d);
+    assert.equal(!!q.component,i===1||i===2);assert.equal(M.responseUnit(q),null);
+    if(i<7)assert.equal(q.legacy.id,q.id);
+  }
+});
+test('closing the middle gap and discarding a partial remainder need distinct corroboration',()=>{
+  for(const [a,i,b,c] of [['14',1,'8','36'],['100',2,'9','302']]){
+    for(const mode of ['match','counter','other','support','guess','input','reading','unsure','skip','final-correct','hint']){
+      const r=run(division);r.answer(a);assert.equal(r.q,division.items[i]);assert.equal(r.tip,null);
+      for(const value of [i===1?'108':'107','0.0','1/1'])assert.throws(()=>r.answer(value),/invalid_input/);
+      assert.equal(r.s.answers.length,1);
+      if(mode==='hint')r.act('hint');
+      else r.answer(mode==='counter'?r.q.answer:mode==='other'?'5':b,['match','counter','other','final-correct'].includes(mode)?null:mode);
+      assert.equal(r.o.focusAttempts,1);assert.equal(r.tip,null);
+      if(r.q){assert.equal(r.q,division.items[3]);r.answer(mode==='final-correct'?'306':c);}
+      assert.equal(r.tip,mode==='match'?division.hypotheses[i-1]:null);assert.equal(r.o.pendingDate,null);
+      assert.equal(r.s.step,mode==='hint'?'practice':'summary');
+    }
+    const r=run(division),survey=E.transition(bank,E.create(),'start',{grade:4,revision:0},t);
+    Object.assign(r.s,{scope:survey.scope,queue:['DFACT'],routing:{...survey.routing,frontier:4,
+      why:{kind:'breadth',to:division.code,item:r.q.id},tallies:{4:{anchors:1,correct:0}}}});
+    for(const n of [a,b,c])r.answer(n);
+    assert.equal(r.s.routing.practice.code,division.code);assert.equal(r.s.routing.detours,0);
+  }
+  const r=run(division);r.answer('1');r.answer('8');r.answer('36');assert.equal(r.tip,null);
+});
+test('long division practice, external links, and hints never count as independent checks',()=>{
+  const code=division.code;
+  for(const second of [false,true])for(const reason of ['wrong','support','hint','guess','input','reading','unsure']){
+    const r=run(division);
+    r.answer('１０４');assert.equal(r.o.status,'more');
+    r.act('independent',{code});if(second)r.answer('407');
+    if(reason==='hint')r.act('hint');else if(reason==='wrong')r.answer('0');else r.answer(r.q.answer,reason);
+    assert.equal(r.o.pendingDate,null);
+    if(r.s.step==='summary')r.act('practice',{code});
+    const n=r.s.answers.length;r.act('external');assert.equal(r.s.answers.length,n);
+    r.act('independent',{code});
+    for(const q of division.retryPair){assert.equal(r.q,q);assert.equal(r.o.pendingDate,null);r.answer(q.answer);}
+    const due=t+2*E.DAY;
+    assert.equal(r.o.status,'independent');assert.equal(r.o.pendingDate,due);
+    const later=at=>E.transition(bank,r.s,'delayed',{revision:r.s.revision,code},at);
+    assert.throws(()=>later(due-1),/not_due/);
+    const d=later(due);assert.equal(E.current(bank,d),division.items[6]);
+    const done=E.transition(bank,d,'answer',{revision:d.revision,value:'106',reason:second?'support':null},due);
     assert.equal(E.observation(bank,done,code,due).status,second?'independent':'delayed');
   }
 });

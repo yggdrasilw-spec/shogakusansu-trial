@@ -70,6 +70,8 @@ export function oracle({oracle:op,args}) {
     }
     case 'digit': return [a/b%10n,1n];
     case 'quot': return [a,b];
+    case 'columnTens': return [a/b/10n%10n,1n];
+    case 'columnDrop': return [a%(10n*b),1n];
     case 'sub': return [a-b,1n];
     case 'gap': return [b-a,1n];
     case 'area': case 'mul': case 'tile': case 'array': return [a*b,1n];
@@ -464,6 +466,8 @@ function considerPractice(bank,s,f) {
   // This task checks averaging, not mode or median calculation. The grade 5
   // missing-observation check probes a separate issue and is not a proxy.
   if(f.items[0].mean)return false;
+  // Neither position nor bringing a digit down is a test of division facts.
+  if(f.items[0].divisionWork)return false;
   const allowed=hardPrerequisites[f.target]||[];
   const candidates=bank.families.filter(p=>allowed.includes(p.target)&&s.queue.includes(p.code)&&
     !s.seen.includes(p.items[0].id)&&p.grade<=f.grade&&p.grade>=f.grade-2);
@@ -716,6 +720,11 @@ export function transition(bank,input,action,args={},now=Date.now()) {
       const value=rational(args.value);
       const scored=!reason||reason==='support';
       if((old.elapsed||old.squareUnits)&&(scored||reason==='guess')&&value&&value[0]%value[1]!==0n)throw Error('invalid_input');
+      if(old.divisionWork&&(scored||reason==='guess')&&value){
+        const digits=args.value.normalize('NFKC').trim();
+        const limit={tens:1,drop:2,whole:12}[old.divisionWork.phase];
+        if(!/^\d+$/.test(digits)||digits.length>limit)throw Error('invalid_input');
+      }
       if((scored||reason==='guess')&&(!value||old.choices&&!old.choices.some(choice=>equalValue(choice,args.value)))) throw Error('invalid_input');
       const correct=equal(value,oracle(old));
       const result=scored ? (reason==='support'?'supported_':'')+(correct?'correct':'wrong') : 'held';
