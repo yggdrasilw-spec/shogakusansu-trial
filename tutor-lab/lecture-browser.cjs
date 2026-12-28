@@ -61,7 +61,7 @@ const shows=require('./lecture-data.js'),out=path.resolve(__dirname,'../../sansu
   await go(g.id)
   if(await p.locator('[data-movie=voice]').getAttribute('aria-pressed')==='true')await click('voice')
   assert.equal(await p.locator('#movie input').count(),0)
-  if(['together','packs','times','pour','litre','mean','milli','tenths','parts','point','farther','join','redivide','ribbon','boundary','unbundle','quotient','integers','reduce','common','order','hands','hours','seconds','elapsed','align','copy','centimetre','millimetre','pace','patch','squareunit','rectangle','interval','offset','needle','kilo','hundred','emptyplace','hundredrest','thousand'].includes(g.id)){
+  if(['together','packs','times','pour','litre','mean','milli','tenths','parts','point','farther','join','redivide','ribbon','boundary','unbundle','quotient','integers','reduce','common','order','hands','hours','seconds','elapsed','align','copy','centimetre','millimetre','pace','patch','squareunit','rectangle','interval','offset','needle','kilo','hundred','emptyplace','hundredrest','thousand','parity','multiple','divisor','greatest'].includes(g.id)){
    await p.setViewportSize({width:320,height:720})
    await click('change')
    await click('variant')
@@ -161,6 +161,22 @@ const shows=require('./lecture-data.js'),out=path.resolve(__dirname,'../../sansu
      assert((await p.locator('#place-to-'+col).innerText()).includes(String(digit)))
     }
     await shot('marked-'+g.id)
+   }
+   if(['parity','multiple','divisor','greatest'].includes(g.id)){
+    const key=({parity:'ng-pair-add',multiple:'ng-group-add',divisor:'ng-share-0',greatest:'ng-show-a'})[g.id]
+    const control=p.locator('#g5-'+key)
+    const intro=p.locator('[data-action="intro"]')
+    for(let j=0;j<4&&await intro.isVisible();j++)await intro.tap()
+    const before=await p.locator('#app').innerText()
+    await control.tap()
+    assert.notEqual(await p.locator('#app').innerText(),before)
+    if(g.id==='greatest'){
+     await p.locator('#g5-ng-show-b').press('Enter')
+     assert.equal(await p.locator('.g5-ng-tiles').count(),2)
+     assert.match(await p.locator('#app').innerText(),/一番 大きい/)
+    }
+    await shot('marked-'+g.id)
+    if(['parity','multiple'].includes(g.id))await p.locator('#g5-'+key.replace('add','back')).press('Enter')
    }
    if(g.id==='hundredrest'){
     const intro=p.locator('[data-action="intro"]')

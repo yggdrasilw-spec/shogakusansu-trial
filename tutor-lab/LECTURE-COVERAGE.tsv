@@ -99,11 +99,11 @@ g6-scale-shape	拡大図の辺	未着手		g5-congruence	tb-g6-scale-shape	scale-
 g6-scale-survey	縮尺と実際の長さ	未着手	g6-scale-correspondence		s6-scale	scale-drawings/7 scale-drawings/8	scale-drawings/7							専用の説明部品を要探索
 g6-symmetry	線対称と点対称	未着手		g5-congruence	tb-g6-symmetry	shape-symmetry/1 shape-symmetry/4 shape-symmetry/7 shape-symmetry/8	shape-symmetry/7							専用の説明部品を要探索
 g6-symmetry-properties	対称軸からの距離	未着手	g6-symmetry		tb-g6-symmetry-properties	shape-symmetry/2 shape-symmetry/3 shape-symmetry/4 shape-symmetry/5 shape-symmetry/6 shape-symmetry/8	shape-symmetry/2							専用の説明部品を要探索
-i5-divisor	約数か確かめる	未着手		o3-div-basic	s5-divisor	number-groups/3 number-groups/4 number-groups/5 number-groups/6 number-groups/8	number-groups/3	app-58 app-63						動作・誤概念との対応を要精査
-i5-even-odd	偶数と奇数	未着手		n2-classify-number	s5-parity	number-groups/1 number-groups/8	number-groups/1	app-58 app-63						動作・誤概念との対応を要精査
-i5-gcd	最大公約数	未着手	i5-divisor		s5-gcd	number-groups/5 number-groups/6 number-groups/8	number-groups/6	app-58 app-63						動作・誤概念との対応を要精査
+i5-divisor	約数か確かめる	講義あり		o3-div-basic	s5-divisor	number-groups/3 number-groups/4 number-groups/5 number-groups/6 number-groups/8	number-groups/3	app-58 app-63	divisor	app-58 tryD / GradeFiveNumberGroup.share	number-groups/3	12個のうち何個ずつなら余らないか、枠の外に残る玉を追う。	商を約数と呼ぶ→試した幅と余りを分離	学習効果未検証	3個、5個、4個ずつ	全体は12個	5個ずつのときだけ2個余る
+i5-even-odd	偶数と奇数	講義あり		n2-classify-number	s5-parity	number-groups/1 number-groups/8	number-groups/1	app-58 app-63	parity	app-58 renderGrouping / initEvenOddLineMode	number-groups/1	玉を2個ずつ組にする。余りの有無を見て0も分類する。	0を除外→2×0と余り0	学習効果未検証	6個、7個、0個	2個ずつの組	余りがなければ0も偶数
+i5-gcd	最大公約数	講義あり	i5-divisor		s5-gcd	number-groups/5 number-groups/6 number-groups/8	number-groups/6	app-58 app-63	greatest	app-58 tryS / app-63 divisors / GradeFiveNumberGroup.common	number-groups/5	8と別の数を同じ幅に区切る。8の約数を大きい順に試し両方の余りを見る。	一方だけ割れる→上下をそろえて比較	学習効果未検証	下の数12、10、9	上は8。上下を同じ幅で区切る	両方を割り切る最大の幅は4、2、1
 i5-lcm	最小公倍数	未着手	i5-multiple		s5-lcm	number-groups/5 number-groups/7 number-groups/8	number-groups/7	app-58 app-63						動作・誤概念との対応を要精査
-i5-multiple	指定された番目の正の倍数	未着手		o2-kuku	s5-multiple	number-groups/2 number-groups/4 number-groups/5 number-groups/7 number-groups/8	number-groups/2	app-58 app-63						動作・誤概念との対応を要精査
+i5-multiple	指定された番目の正の倍数	講義あり		o2-kuku	s5-multiple	number-groups/2 number-groups/4 number-groups/5 number-groups/7 number-groups/8	number-groups/2	app-58 app-63	multiple	app-58 nextHop / GradeFiveNumberGroup.groups	number-groups/2	同じ数の玉を一組ずつ置く。正の倍数の順と着地点を比べる。	0も数える→最初の着地が正の1番目	学習効果未検証	3個を3組→4組、4個を3組	1組分ずつ増やす	同じ12でも正の倍数としての順番が変わる
 m-conservation	並べ方を変えた個数	直接接続不足			tb-m-conservation			app-68						固有の練習先を要照合
 m-correspondence	一つずつ組にしたときの残り	講義あり			s1-match-visual	group/1 group/5 sort/2 sort/4 capacity/2	group/1	app-68	match	app-68	group/1	りんごに印を一つずつ運ぶ。大きさを変えても印の数は変えない。	同じりんごの１対１から大小へ。印の重複や抜けに注目	学習効果未検証
 m-corresponding-pairs	対応する値を組にする	未着手			tb-m-corresponding-pairs	change-patterns/1 change-patterns/3	change-patterns/1							専用の説明部品を要探索

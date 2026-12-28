@@ -49,6 +49,10 @@ const shows=[
  ['hundred','n2-unit-ten-hundred-thousand','十の たばを 百に','10本で 板 1まい','tb-n2-unit-ten-hundred-thousand','place/2',[9,10,12],'十の棒を10本枠へ運ぶ。9本は一つ足りず、12本なら2本残る。','app-21 checkAutoCarry PlaceData.exchange'],
  ['emptyplace','n2-placevalue','からの くらいに 0','百・十・一','s2-place','place/5',[235,205,250],'位ごとにカードを数え、ない所にも0を置く。十と一の5を見比べる。','app-21 placeDef PlaceData.digits'],
  ['hundredrest','n2-relative','百が いくつと のこり','箱と ばら','tb-n2-relative','g2-hundreds-rest/1',[312,412,402],'百の箱を集め、十と一は残りとして合わせる。百の箱だけを数えた数と全部を分ける。','app-21 gatherDigits G2NumberOperations'],
- ['thousand','n2-four-digit','千と のこり','千の 右は 3つ','s2-four-digit','place4/3',[1023,1203,2203],'百のカード10枚で千。残りが23と203のとき千の右の3つの位を保つ。','app-21 moveAggregateDigits PlaceData.place4']
+ ['thousand','n2-four-digit','千と のこり','千の 右は 3つ','s2-four-digit','place4/3',[1023,1203,2203],'百のカード10枚で千。残りが23と203のとき千の右の3つの位を保つ。','app-21 moveAggregateDigits PlaceData.place4'],
+ ['parity','i5-even-odd','偶数と 奇数','2こずつ ペアに','s5-parity','number-groups/1',[6,7,0],'玉を2個ずつ組にする。余りの有無を見て0も分類する。','app-58 renderGrouping / initEvenOddLineMode'],
+ ['multiple','i5-multiple','倍数','同じ数ずつ ふえる','s5-multiple','number-groups/2',[[3,3],[3,4],[4,3]],'同じ数の玉を一組ずつ置く。正の倍数の順と着地点を比べる。','app-58 nextHop / GradeFiveNumberGroup.groups'],
+ ['divisor','i5-divisor','約数','余らず 分ける','s5-divisor','number-groups/3',[3,5,4],'12個のうち何個ずつなら余らないか、枠の外に残る玉を追う。','app-58 tryD / GradeFiveNumberGroup.share'],
+ ['greatest','i5-gcd','最大公約数','両方を 分け切る','s5-gcd','number-groups/5',[12,10,9],'8と別の数を同じ幅に区切る。8の約数を大きい順に試し両方の余りを見る。','app-58 tryS / app-63 divisors / GradeFiveNumberGroup.common']
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows

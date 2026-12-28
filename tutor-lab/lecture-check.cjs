@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto')
 process.chdir(__dirname)
-const scripts=['components','lesson','lecture-data','teaching-parts','collections','measure-parts','measures','unit-scenes','fraction-scenes','whole-scenes','group-scenes','clock-scenes','length-scenes','area-scenes','scale-scenes','place-scenes','lecture-boards'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')
+const scripts=['components','lesson','lecture-data','teaching-parts','collections','measure-parts','measures','unit-scenes','fraction-scenes','whole-scenes','group-scenes','clock-scenes','length-scenes','area-scenes','scale-scenes','place-scenes','integer-scenes','lecture-boards'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')
 const {sequence,shows,variants,mlDigits}=vm.runInNewContext(scripts+';({sequence,shows,variants,mlDigits})',{structuredClone})
 const examples=id=>shows.find(s=>s.id===id).examples
 const amounts=examples('together').map(([a,b,swap])=>swap?[b,a]:[a,b])
@@ -21,6 +21,50 @@ for(const g of shows)for(const alt of variants[g.id]?[false,true]:[false])g.exam
  }
  const end=stages.at(-1)
  const pieces=(f,id)=>f.art.split('data-piece="'+id).length-1
+ if(g.id==='parity'){
+  const n=[6,7,0][i]
+  assert.equal(value,n)
+  assert(end.caption.includes(i===1?'奇数':'偶数'))
+  if(!alt)for(const stage of stages)assert.equal(pieces(stage,'marble'),n)
+  else assert.equal(end.art.split('data-trace=').length-1,[3,4,0][i])
+ }
+ if(g.id==='multiple'){
+  const [size,total]=[[3,9],[3,12],[4,12]][i]
+  const steps=total/size
+  for(let k=alt?0:1;k<=steps;k++){
+   const f=stages[k-(alt?0:1)]
+   assert(f.art.includes('>'+size+' × '+k+' ＝ '+size*k+'<'))
+   if(alt)assert.equal(f.art.split('data-trace=').length-1,k)
+   else assert.equal(pieces(f,'bead'),k*size)
+  }
+  assert(end.caption.includes(steps+'番目'))
+ }
+ if(g.id==='divisor'){
+  const size=[3,5,4][i],q=[4,2,3][i],r=[0,2,0][i]
+  for(const stage of stages)assert.equal(alt?stage.art.split('width="30" height="47"').length-1:pieces(stage,'divBall'),12)
+  assert(end.art.includes('>'+size+'<')||r)
+  assert.equal(end.art.split(alt?'#ffe4ab':'#ffb54e').length-1,r)
+  assert.equal(end.caption.includes('ではない'),r!==0)
+  assert.equal(end.art.split(alt?'data-trace=':'#d5f4eb').length-1,q)
+ }
+ if(g.id==='greatest'){
+  const b=[12,10,9][i],best=[4,2,1][i]
+  assert.equal(value,b)
+  assert(end.art.includes('最大公約数 は '+best))
+  if(alt){
+   const rows=[75,131].map(y=>[...end.art.matchAll(/<text [^>]+>/g)].filter(m=>m[0].includes('y="'+(y+9)+'"')).map(m=>Number(end.art.slice(m.index+m[0].length).split('<')[0])))
+   assert.deepEqual(rows[0],[1,2,4,8])
+   assert.deepEqual(rows[1],[[1,2,3,4,6,12],[1,2,5,10],[1,3,9]][i])
+   assert.equal(end.art.split('stroke-width:4').length-1,3-i)
+  }else{
+   for(const stage of stages)assert.equal(stage.art.split('width="27" height="34"').length-1,8+b)
+   for(const [k,d] of [8,4,2,1].slice(0,2+i).entries()){
+    const f=stages[k+2]
+    assert.equal(f.art.split('#ffdc95').length-1,b%d)
+    assert.equal(f.art.split('stroke-width:4').length-1,8/d+Math.floor(b/d))
+   }
+  }
+ }
  if(['hundred','emptyplace','hundredrest','thousand'].includes(g.id)){
   const labels=f=>[...f.art.matchAll(/<text [^>]*>([^<]+)<\/text>/g)].map(m=>m[1])
   if(g.id==='hundred'){

@@ -208,6 +208,10 @@ function fractions(row,grid){
 }
 
 const variants={
+ parity:{name:'線で みる',heading:'数直線',base:'packs',reason:'0のときは2ずつ進む線の出発点と2×0で見る'},
+ multiple:{name:'とんで みる',heading:'ジャンプ',base:'times',reason:'何番目か迷うときはジャンプの回数と着地点を対応させる'},
+ divisor:{name:'帯で みる',heading:'帯',base:'packs',reason:'組の数と1組分が混ざるときは12ますを同じ幅で区切る'},
+ greatest:{name:'表で みる',heading:'約数の表',base:'divisor',reason:'一方だけで選ぶときは上下に同じ約数がある列を見る'},
  pace:{name:'1こで はかる',heading:'しるし',base:'align',reason:'置き終わりを見失う時は右端を残す'},
  patch:{name:'かたちを そろえる',heading:'かたち',base:'pace',reason:'数えるのが難しければ同じ形に寄せて見る'},
  squareunit:{name:'1列で みる',heading:'1列',base:'patch',reason:'白い所を数える時は色のますを外して並べる'},
@@ -256,6 +260,10 @@ const variants={
 function sequence(show,index,alt){
  const value=show.examples[index]
  switch(show.id){
+  case 'parity':return evenPairs(value,alt)
+  case 'multiple':return growMultiples(value,alt)
+  case 'divisor':return testDivisor(value,alt)
+  case 'greatest':return commonSize(value,alt)
   case 'hundred':return tradeTens(value,alt)
   case 'emptyplace':return zeroPlace(value,alt)
   case 'hundredrest':return countHundreds(value,alt)
