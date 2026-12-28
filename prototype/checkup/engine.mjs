@@ -535,7 +535,7 @@ function considerPractice(bank,s,f) {
   // The orientation of a prism and equal layers do not test solid classification.
   if(f.items[0].prismTask)return false;
   // A missing panel does not establish a prism identification gap.
-  if(f.items[0].netTask)return false;
+  if(f.items[0].speedTask||f.items[0].netTask)return false;
   // A usable nonminimal denominator does not establish a comparison gap.
   if(f.items[0].commonGrid)return false;
   const allowed=hardPrerequisites[f.target]||[];

@@ -146,7 +146,7 @@ export function withRefutations(f){
 export function reviewLink(f,tip,registry,task){
   const r=f.review||f.quantityReview;
   const index=f.hypotheses.indexOf(tip);
-  const part=task?.oracle==='onCommonGrid'||task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor||task?.fractionProduct||task?.mixedNumber||task?.fractionDecimal||task?.benchmark||task?.netTask||task?.prismTask||task?.diameterTask||task?.cubicUnits||task?.volumeBox||task?.splitAngle)&&task.role==='transfer'?r.transfer:null;
+  const part=task?.oracle==='onCommonGrid'||task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor||task?.fractionProduct||task?.mixedNumber||task?.fractionDecimal||task?.benchmark||task?.speedTask||task?.netTask||task?.prismTask||task?.diameterTask||task?.cubicUnits||task?.volumeBox||task?.splitAngle)&&task.role==='transfer'?r.transfer:null;
   const topic=part?.topic||r.topics?.[index]||r.topic||f.topic,stage=part?.stage||r.stages?.[index]||r.stage||f.stage;
   const step=r.local?null:registry?.steps.find(([id,,...topics])=>id===stage&&topics.includes(topic));
   return {topic,step,guide:part?.guide||r.guides[index]||f.practice};
@@ -1162,6 +1162,50 @@ function withCubicUnits(f){
       transfer:{stage:'box-volume/6',guide:'1 m³ に 1 cm³ が何こ入るか考えましょう。その数で何組できるかを調べると、m³ に戻せます。'}}};
 }
 
+function withSpeedComparison(f){
+  // When one record is both longer and slower to finish, the two shortcuts
+  // point in opposite directions. Only equal rates can refute both at once.
+  const rows=[
+    ['歩いた記録','分',180,3,300,5,'ABE'],
+    ['同じ道のりを歩いた記録','分',240,4,240,6,'EAB'],
+    ['同じ時間を走った記録','秒',28,7,42,7,'AEB'],
+    ['走った記録','秒',96,16,54,9,'EAB'],
+    ['歩いた記録（別問）','分',150,3,200,5,'AEB'],
+    ['走った記録','秒',36,9,60,12,'EAB'],
+    ['歩いた記録','分',210,3,320,4,'ABE'],
+    ['走った記録','秒',35,7,80,10,'ABE'],
+    ['歩いた記録','分',140,2,250,5,'AEB'],
+  ];
+  const compare=(a,b)=>a>b?'A':a<b?'B':'E';
+  const tasks=rows.map(([context,unit,d1,t1,d2,t2,order],i)=>{
+    const retry=i>=7,base=f.items[retry?i-3:i],component=i===1||i===2;
+    const index=k=>String(order.indexOf(k)+1);
+    const answer=index(compare(d1*t2,d2*t1));
+    const distance=index(compare(d1,d2)),time=index(compare(t2,t1));
+    const display='A さんと B さんが'+(unit==='秒'?'走った':'歩いた')+'記録です。平均の速さを比べましょう。';
+    const q={...base,edition:29,context,prompt:display,display,
+      speedTask:{unit,records:[[d1,t1],[d2,t2]],table:[3,5,8].includes(i),sameTime:i===2},
+      labels:[...order].map(k=>({A:'A さんの方が速い',B:'B さんの方が速い',E:'同じ速さ'})[k]),
+      legend:'平均の速さは？',choices:['1','2','3'],oracle:'stated',args:[Number(answer)],answer,
+      predictions:i===1?{H1:distance}:i===2?{H2:time}:i<4?{H1:distance,H2:time}:{},
+      ...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    if(i===0)q.contrast={[distance]:2,[time]:3};
+    if(component)Object.assign(q,{component,purpose:i===1?'同じ道のりで確かめます。':'同じ時間で確かめます。'});
+    if(i===3)q.purpose='今度は表の記録で確かめます。';
+    return q;
+  });
+  const title='道のりと時間から平均の速さを比べる';
+  const hypotheses=['道のりだけで比べた場合','時間だけで比べた場合'];
+  const practice='時間がちがうときは、同じ長さの時間にそろえます。図のひと区切りは 1 秒分です。どちらが 1 秒で長く進みますか。';
+  return {...f,title,claim:title,practice,hypotheses,models:hypotheses.join('／'),
+    items:tasks.slice(0,7),retryPair:tasks.slice(7),
+    observedScope:'秒どうし、分どうしで平均の速さを比べます。速さを表す式や、秒と分の直し方は別に確かめます。',
+    quantityReview:{stage:'unit-speed/5',stages:['unit-speed/5','unit-speed/4'],
+      guides:['道のりはどちらも 12 m です。1 秒分ずつに分けたとき、ひと区切りが長いのはどちらですか。',
+        '時間はどちらも 3 秒です。同じ時間に長く進んだのは、どちらですか。'],
+      transfer:{stage:'unit-speed/5',guide:'表の時間と道のりを、1 人ずつ組にします。時間を 1 秒または 1 分にそろえて、道のりを比べましょう。'}}};
+}
+
 function withPrismNet(f){
   // The four cards cross two independent decisions. A combined miss is ambiguous.
   // The permutations refer to correct, one base, extra side, both, in that order.
@@ -1289,6 +1333,7 @@ function withDiameter(f){
 }
 
 export function withQuantities(f){
+  if(f.code==='G5SPEED')return withSpeedComparison(f);
   if(f.code==='G5B3NET')return withPrismNet(f);
   if(f.code==='G6PRISM')return withPrismVolume(f);
   if(f.code==='G5B3DIAM')return withDiameter(f);

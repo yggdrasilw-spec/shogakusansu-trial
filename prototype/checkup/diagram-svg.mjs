@@ -707,6 +707,33 @@ function fractionDivisorDiagram({a,b,c,d,phase}){
   return svg;
 }
 
+function speedDiagram({records,unit,table,segments}){
+  const desc=records.map(([d,t],i)=>'AB'[i]+' さんは '+t+' '+unit+'で '+d+' m').join('。');
+  const {svg,rect,text,line}=canvas(132,desc+(segments?'。線で 1 秒分ずつに分けています。':''));
+  svg.style.fontSize='17px';
+  if(table){
+    text(107,21,'かかった時間');text(237,21,'道のり');
+    for(const y of [31,79,127])line(4,y,296,y,grid);
+    for(const x of [40,177])line(x,3,x,127,grid);
+  }else{
+    text(108,21,'道のり');text(242,21,'かかった時間');
+    line(183,3,183,127,grid);
+  }
+  const max=Math.max(...records.map(([d])=>d));
+  records.forEach(([d,t],i)=>{
+    const y=61+48*i;
+    text(21,y,'AB'[i]);
+    text(table?107:242,y,t+' '+unit);
+    const width=136*d/max;
+    text(table?237:40+width/2,table?y:y-9,d+' m');
+    if(!table){
+      rect(40,y-2,width,13);
+      if(segments)for(let j=1;j<t;j++)line(40+width*j/t,y-2,40+width*j/t,y+11,accent,{'stroke-width':1.5});
+    }
+  });
+  return svg;
+}
+
 function prismNetDiagram({view,n,ready}){
   const regular=(x,y,r,angle=-Math.PI/2,scale=1)=>Array.from({length:n},(_,i)=>{
     const a=angle+2*Math.PI*i/n;
@@ -1141,6 +1168,7 @@ function mixedNumberDiagram({w,r,d,phase}){
 }
 
 export function renderQuestionDiagram(q){
+  if(q.speedTask)return {prompt:q.display,svg:speedDiagram(q.speedTask)};
   if(q.netTask)return {prompt:q.display,svg:prismNetDiagram(q.netTask)};
   if(q.prismTask)return {prompt:q.display,svg:prismDiagram(q.prismTask)};
   if(q.diameterTask)return {prompt:q.display,svg:diameterDiagram(q.diameterTask)};
