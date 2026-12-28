@@ -154,5 +154,9 @@ const shows=[
  ["twoplaces","n1-two-digit","十と 一の すうじ","おく ばしょで かわる","tb-n1-two-digit","numbers/3",[[2,4],[4,2],[4,0]],"10の束とばらから数字をそれぞれの欄に移す。カードを置いて値を確かめ直す。","10en100en.renderP1 / NumbersPracticeData.split / tenpacksStory"],
  ["crosshundred","n1-three-digit-simple","100の まえと あと","1こずつ ふやす・へらす","tb-n1-three-digit-simple","numbers/11",[[99,1],[100,1],[101,-2]],"100の枠の最後の空きと枠の外の1個を追い、数直線でも一つずつたどる。","1000_dots.drawHundredStage / drawNumberLine / Lessons.sequence"],
  ["lengthgap","me1-length-compare","ながさの ちがい","でた ところだけ","tb-me1-length-compare","length/3",[[6,4],[4,6],[4,4]],"左端をそろえ、共通の長さを隠して余分だけ見る。別表示は上下のこまを組にする。","nagasa-tashi-hiki.animateDifference / LengthData.measure / arc35"],
+ ["roweq","o2-mul-expression","絵から かけ算へ","よこ ひと列が ひと組","tb-o2-mul-expression","multiply/1",[[3,2],[3,4],[4,3]],"皿の中を数え、次に皿を数える。別表示では1列分ずつのたし算を短い式にする。","kakezan_bunshodai.draw / multiply.read / fruit"],
+ ["addrow","o2-mul-properties","ひと組 ふえると","ふえるのは 何こぶん","tb-o2-mul-properties","multiply/3",[[2,2],[2,3],[4,2]],"あとから来た1段の玉だけを取り出して見る。別表示は等しい長さのジャンプを一つ延ばす。","kakezan_fueru.step / multiply.grow"],
+ ["emptyplate","o3-div-basic","0や 1の わり算","おさら 1まいぶん","b-basic","division/7",[[6,3],[3,3],[0,3],[3,1]],"同じ数ずつ配った後の1皿を見る。タイルでは一段分と段数を区別。空でも皿は残す。","warizan-imi-anime.equalShareResultText / division.share"],
+ ["lastbox","o3-div-rem","あまりと はこの 数","いっぱい と ぜんぶ","b-ceiling","division-remainder/5",[[8,3,0],[8,3,1],[9,3,1]],"満杯の箱を先に詰め、全部を収めるときだけ残りのためにもう1箱を開く。別表示は定員の区切り。","warizan-imi-anime.groupingResultText / remainder.scene"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows

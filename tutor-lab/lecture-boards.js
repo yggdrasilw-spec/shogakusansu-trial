@@ -277,6 +277,10 @@ const variants={
  twoplaces:{"name":"カードで みる","heading":"カード","base":"bundle","reason":"2と4を足してしまう→十に置いた数字の値を長い棒で見せる"},
  crosshundred:{"name":"せんで みる","heading":"せん","base":"stepmark","reason":"100の境目で一つ飛ばす→目盛りを等間隔に置いて100の両隣を見る"},
  lengthgap:{"name":"こまを くむ","heading":"こま","base":"align","reason":"長い方の全長を答える→上下にそろった組を除いて余ったこまだけ数える"},
+ roweq:{"name":"たし算で みる","heading":"たし算","base":"times","reason":"順序の混同→一列の個数と何列あるかを別々に指す"},
+ addrow:{"name":"せんで みる","heading":"ジャンプ","base":"roweq","reason":"答えも1だけ増える→追加した1段の玉を数える"},
+ emptyplate:{"name":"わくで みる","heading":"わく","base":"division","reason":"0個を分けるときや1皿のときの混同→皿を消さずに見る"},
+ lastbox:{"name":"くぎりで みる","heading":"くぎり","base":"division","reason":"無条件に1を足す→満杯だけか、全部か、余りがあるかを順に確認"},
  fixedshare:{"name":"ますで 見る","heading":"ます","base":"tblgrow","reason":"減れば反比例→人数と1人分をかけていつも全部の数か確かめる"},
  perbox:{"name":"帯で 見る","heading":"帯で","base":"division","reason":"箱数を総数で割る→分けるものと箱の数を色と単位で追う"},
  yardrate:{"name":"広さを 倍に","heading":"4ますで","base":"perbox","reason":"合計だけで判断→全体の数と1ますの数を隣に並べて比べる"},
@@ -435,6 +439,10 @@ function sequence(show,index,alt){
   case 'twoplaces':return twoplacesStory(value,alt)
   case 'crosshundred':return crosshundredStory(value,alt)
   case 'lengthgap':return lengthgapStory(value,alt)
+  case 'roweq':return roweqStory(value,alt)
+  case 'addrow':return addrowStory(value,alt)
+  case 'emptyplate':return emptyplateStory(value,alt)
+  case 'lastbox':return lastboxStory(value,alt)
   case 'fixedshare':return fixedshareStory(value,alt)
   case 'perbox':return perboxStory(value,alt)
   case 'yardrate':return yardrateStory(value,alt)
