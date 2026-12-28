@@ -249,6 +249,10 @@ const variants={
  midpair:{"name":"点で 見る","heading":"点","base":"mean","reason":"記録した順の中央→目盛り上の点を左右から追う"},
  tallest:{"name":"表で 見る","heading":"表","base":"classmark","reason":"最多人数を答える→表の下段から上段を読む"},
  pollpair:{"name":"10人なら","heading":"10人なら","base":"endmark","reason":"人数だけで判断→同じ割合のまま10人あたりへ"},
+ tickgap:{"name":"人を 分ける","heading":"人","base":"count","reason":"線を数えてしまう→同じ数ずつの玉を間に置く"},
+ barcap:{"name":"積んで 見る","heading":"積む","base":"tickgap","reason":"人数だけ目盛りを進める→1段分の人数を積む"},
+ dotstack:{"name":"表で 拾う","heading":"表","base":"count","reason":"3冊を3人と読む→表で3冊の人だけ印をつけて対応"},
+ dotspan:{"name":"左を そろえる","heading":"帯","base":"dotstack","reason":"点の高さや右端だけで判断→端から端の帯を左ぞろえ"},
  fixedshare:{"name":"ますで 見る","heading":"ます","base":"tblgrow","reason":"減れば反比例→人数と1人分をかけていつも全部の数か確かめる"},
  perbox:{"name":"帯で 見る","heading":"帯で","base":"division","reason":"箱数を総数で割る→分けるものと箱の数を色と単位で追う"},
  yardrate:{"name":"広さを 倍に","heading":"4ますで","base":"perbox","reason":"合計だけで判断→全体の数と1ますの数を隣に並べて比べる"},
@@ -379,6 +383,10 @@ function sequence(show,index,alt){
   case 'midpair':return midpairStory(value,alt)
   case 'tallest':return tallestStory(value,alt)
   case 'pollpair':return pollpairStory(value,alt)
+  case 'tickgap':return tickgapStory(value,alt)
+  case 'barcap':return barcapStory(value,alt)
+  case 'dotstack':return dotstackStory(value,alt)
+  case 'dotspan':return dotspanStory(value,alt)
   case 'fixedshare':return fixedshareStory(value,alt)
   case 'perbox':return perboxStory(value,alt)
   case 'yardrate':return yardrateStory(value,alt)

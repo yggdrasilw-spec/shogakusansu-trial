@@ -126,5 +126,9 @@ const shows=[
  ["midpair","d6-median","中央の 記録","両はしから 1人ずつ","tb-d6-median","data-investigation/5",[[7,2,9,4,3],[7,2,9,4,3,6],[7,2,9,4,3,5]],"記録を並べ替えて両端を対で除き、残る人数で読み方を変える。","grade6 sortValues / median / dotplot"],
  ["tallest","d6-mode","最頻値","多いのは 何冊の 人","tb-d6-mode","data-investigation/6",[[4,2,5,4,3,2,4],[4,2,5,4,3,2,2],[4,2,5,4,3,2,5]],"1人1枚を積み、人数が最多の列から冊数へ視線を戻す。表の人数と冊数を上下で対応。","app-96 heikin-narasu-render bead columns / grade6 modes"],
  ["pollpair","d5-stat-conclude","人数と 割合","調べた 2組を 比べる","tb-d5-stat-conclude","g5-ratio-two-bases/1",[[4],[6],[8]],"希望者の数と、全体の幅をそろえた希望率を見比べ、調べた2組に限って結論を述べる。","tape-diagram percentView / upper-curriculum-operations ratioPair"],
+ ["tickgap","d3-bar-scale","1目もりの 大きさ","線と 線の あいだ","tb-d3-bar-scale","bar-table/3",[[8,4],[20,4],[20,5]],"0から上までの間を数え、人数を同じ数ずつ分ける。","comparison-model cp-spacing-band / plotLab grid"],
+ ["barcap","d3-bar-create","棒の 高さ","表から 棒グラフへ","tb-d3-bar-create","bar-table/4",[[2,8],[4,8],[4,0]],"表の人数に目印を置き、横に移して棒の上端を決める。","comparison-model cp-sight / renderLab + plotLab"],
+ ["dotstack","d6-dotplot","点と 人数","横は 冊数、縦は 人数","tb-d6-dotplot","data-investigation/3",[[1,3,3,4,5],[1,2,3,4,5],[1,2,4,4,5]],"1人1枚の読書記録を同じ横位置に積む。3冊の列を下からたどる。","grade6-relations-stats-visuals dotplot / renderLab"],
+ ["dotspan","d6-distribution","記録の 広がり","いちばん 小さい値と 大きい値","tb-d6-distribution","data-investigation/3",[[3,4,4,4,5],[1,3,4,5,7],[2,3,4,5,6]],"同じ目盛りで2組の両端を結び、幅をそろえて比べる見方も示す。","grade6-relations-stats-visuals dotsPicture / cp-spacing-band"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows
