@@ -146,7 +146,7 @@ export function withRefutations(f){
 export function reviewLink(f,tip,registry,task){
   const r=f.review||f.quantityReview;
   const index=f.hypotheses.indexOf(tip);
-  const part=task?.oracle==='onCommonGrid'||task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor||task?.fractionProduct||task?.mixedNumber||task?.fractionDecimal||task?.benchmark||task?.bandTask||task?.pairTask||task?.modeTask||task?.frequency||task?.plotTask||task?.equalRatio||task?.inverseTask||task?.percentBase||task?.densityTask||task?.tripTask||task?.speedTask||task?.netTask||task?.prismTask||task?.diameterTask||task?.cubicUnits||task?.volumeBox||task?.splitAngle)&&task.role==='transfer'?r.transfer:null;
+  const part=task?.oracle==='onCommonGrid'||task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor||task?.fractionProduct||task?.mixedNumber||task?.fractionDecimal||task?.benchmark||task?.bandTask||task?.pairTask||task?.lineRead||task?.spreadTask||task?.modeTask||task?.frequency||task?.plotTask||task?.equalRatio||task?.inverseTask||task?.percentBase||task?.densityTask||task?.tripTask||task?.speedTask||task?.netTask||task?.prismTask||task?.diameterTask||task?.cubicUnits||task?.volumeBox||task?.splitAngle)&&task.role==='transfer'?r.transfer:null;
   const topic=part?.topic||r.topics?.[index]||r.topic||f.topic,stage=part?.stage||r.stages?.[index]||r.stage||f.stage;
   const step=r.local?null:registry?.steps.find(([id,,...topics])=>id===stage&&topics.includes(topic));
   return {topic,step,guide:part?.guide||r.guides[index]||f.practice};
@@ -1714,6 +1714,95 @@ export function medianPair(){
       transfer:{stage,guide:'同じ時間の点も 1 人ずつ数えます。左から 3 番目と 4 番目は 5 分と 8 分。その平均が中央値です。'}}};
 }
 
+// Line charts. Keep a shorter version available for a reading hold.
+function withLineReading(f){
+  // cm per grid space, top row, heights in grid spaces, selected column, context
+  const rows=[
+    [2,8,[2,5,6],1,'火曜日の水の深さ'],
+    [3,6,[4,2,5],0,'左の点で目盛りを読む'],
+    [2,6,[5,4,3],2,'短い目盛りで水曜日を読む'],
+    [5,8,[7,5,3],2,'別の週の水曜日'],
+    [4,6,[3,5,6],1,'別の週の火曜日'],
+    [2,8,[8,2,7],2,'時刻のグラフを読む'],
+    [3,8,[5,2,7],2,'日をあけて確かめる'],
+    [4,8,[7,3,6],2,'新しい曜日のグラフ'],
+    [4,8,[5,7,3],1,'新しい時刻のグラフ'],
+  ];
+  const tasks=rows.map(([unit,top,heights,column,context],i)=>{
+    const retry=i>=7,base=f.items[retry?i-3:i],time=base.role==='transfer';
+    const labels=time?['9時','10時','11時']:['月','火','水'];
+    const level=heights[column],answer=level*unit,previous=heights[column-1]*unit;
+    if(heights.some(h=>h<=0||h>top)||new Set([level,unit,answer,...(column?[previous]:[])]).size!==(column?4:3))throw Error('ambiguous_reading');
+    const predictions=i===0||i===3?{H1:String(level),H2:String(previous)}:i===1?{H1:String(level)}:i===2?{H2:String(previous)}:{};
+    const display='水そうの水の深さです。\n'+labels[column]+(time?'':'曜日')+'は何 cm ですか。';
+    const lineRead={unit,top,heights,column,labels,time,allTicks:i===1||i===2};
+    const grid=Array.from({length:top+1},(_,k)=>(top-k)*unit+'｜'+heights.map(h=>h===top-k?'●':'・').join(' ・ '));
+    const prompt=['水そうの水の深さ。単位は cm 。',...grid,labels.join('　'),display.split('\n')[1]].join('\n');
+    const q={...base,edition:41,quantity:true,context,display,prompt,lineRead,
+      format:'integer',oracle:'mul',args:[level,unit],answer:String(answer),predictions,
+      ...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    if(!i)q.contrast={[level]:2,[previous]:3};
+    if(i===1||i===2)Object.assign(q,{component:true,purpose:i===1?'左の点で確かめます。':'目盛りの数字を全部書いた図です。'});
+    if(i===3)q.purpose='別の週のグラフで確かめます。';
+    return q;
+  });
+  const title='折れ線の点と目盛りを読む';
+  const hypotheses=['たてのますの数をそのまま深さにした場合','一つ前の曜日の点を読んだ場合'];
+  return {...f,title,claim:title,hypotheses,models:hypotheses.join('／'),
+    practice:'火曜日から上にたどり、点から左へ。0 から 4 までが 2 ますで、1 ますは 2 cm。火曜日は 4 ます分の 8 cm です。',
+    process:'指定した曜日と点を順に指し、1 ますは何 cm か聞く。読み間違いと目盛りの大きさの混同を分ける。',
+    observedScope:'1 本の折れ線で、指定した曜日や時刻の点の高さを読みます。ふえた量や 2 本の比較は別に確かめます。',
+    items:tasks.slice(0,7),retryPair:tasks.slice(7),
+    quantityReview:{stage:f.stage,stages:[f.stage,'line-graph/3'],
+      guides:['0 から 4 までが 2 ますです。1 ますは 2 cm。火曜日は 4 ます分なので、2 × 4 で 8 cm です。',
+        '月曜日の点は 2 cm。火曜日は「火」から上にたどり、点から左に進みます。火曜日の深さは 8 cm です。'],
+      transfer:{stage:f.stage,guide:'10 時の上の点から左へ。0 から 4 までが 2 ますなので、1 ますは 2 cm。10 時は 4 ます分で 8 cm です。'}}};
+}
+
+// Replace the two zero-information contrasts, retaining unfinished old items.
+function withSpread(f){
+  const rows=[
+    ['dots',[11,13,13,14,17,19],10,'読書時間の範囲'],
+    ['ends',[16,21],null,'最小値と最大値から差を求める'],
+    ['dots',[13,13,14,14,14,17,17],11,'重なる点がある記録の差'],
+    ['dots',[15,18,18,20,22],12,'別の組の範囲'],
+    ['dots',[13,15,15,18,20,22],12,'別の点の図で確かめる'],
+    ['cards',[18,14,25,16,14,23],null,'カードで確かめる'],
+    ['dots',[15,15,16,16,17,18,18],11,'日をあけて範囲を求める'],
+    ['dots',[17,18,18,20,20,21,21,23],13,'新しい点の図で確かめる'],
+    ['cards',[19,24,12,21,10,23],null,'新しいカードで確かめる'],
+  ];
+  const tasks=rows.map(([view,values,start,context],i)=>{
+    const retry=i>=7,base=f.items[retry?i-3:i];
+    const high=Math.max(...values),low=Math.min(...values),answer=high-low;
+    if(new Set([answer,low,high,values.length]).size!==4||values.includes(answer))throw Error('ambiguous_spread');
+    const display=view==='ends'?'読書時間の記録です。\n最大値と最小値の差は何分ですか。':
+      '読書時間の記録です。\n'+(view==='cards'?'カード1枚が1人分です。':'点1つが1人分です。')+'\n'+
+      (i===2?'最も長い時間と最も短い時間の差は何分ですか。':'範囲は何分ですか。');
+    const predictions=i===0||i===3?{H1:String(high),H2:String(values.length)}:
+      i===1?{H1:String(high)}:i===2?{H2:String(values.length)}:{};
+    const q={...base,edition:40,quantity:true,context,display,
+      prompt:display+' '+(view==='ends'?'最小値と最大値':'記録')+'（分）'+values.join('、'),
+      spreadTask:{view,values,start},format:'integer',oracle:'dataRange',args:values,answer:String(answer),predictions,
+      ...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    if(!i)q.contrast={[high]:2,[values.length]:3};
+    if(i===1||i===2)Object.assign(q,{component:true,purpose:i===1?'両はしの値だけで確かめます。':'今度は時間の差を確かめます。'});
+    if(i===3)q.purpose='別の組の記録で確かめます。';
+    return q;
+  });
+  const title='記録の範囲を求める';
+  const hypotheses=['最大値をそのまま範囲とした場合','時間の差の代わりに人数を答えた場合'];
+  return {...f,title,claim:title,hypotheses,models:hypotheses.join('／'),
+    practice:'範囲は最大値と最小値の差です。点があるのは 5 分から 15 分まで。15 − 5 で 10 分です。',
+    process:'両端の点とその値を指してもらう。範囲という言葉、目盛りの読み、人数と時間、ひき算を分けて聞く。',
+    observedScope:'読書時間の最大値と最小値の差を確かめます。集団の比べ方や散らばり全体の説明は別に確かめます。',
+    items:tasks.slice(0,7),retryPair:tasks.slice(7),
+    quantityReview:{stage:f.stage,
+      guides:['15 分は最も長い時間です。範囲は最も短い 5 分からの差。15 − 5 で 10 分です。',
+        '点は 7 つで、7 人分です。範囲は時間の差です。両はしの点の下を見ると 5 分と 15 分。15 − 5 で 10 分です。'],
+      transfer:{stage:f.stage,guide:'カードの中で最も短いのは 5 分、最も長いのは 15 分。範囲は 15 − 5 で 10 分です。'}}};
+}
+
 function withMode(f){
   const rows=[
     ['cards',[6,10,6,8,9,6,8],'読んだ冊数の最頻値'],
@@ -1760,6 +1849,8 @@ function withMode(f){
 }
 
 export function withQuantities(f){
+  if(f.code==='G4B2READ')return withLineReading(f);
+  if(f.code==='G6SPREAD')return withSpread(f);
   if(f.code==='G6MODE')return withMode(f);
   if(f.code==='G6HIST')return withFrequency(f);
   if(f.code==='G6REQ')return withEquivalentRatios(f);

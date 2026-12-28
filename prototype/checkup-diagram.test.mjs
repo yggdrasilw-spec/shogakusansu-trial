@@ -23,7 +23,12 @@ test('numeric geometry agrees with the assessment, including the zero bar and or
      assert.ok(d.series.every(s=>s.length===3),label);
      const query=q.prompt.split('\n').at(-1);
      const x=(query.match(/([ABC])で|([ABC])の 点/)||[]).slice(1).find(Boolean);
-     if(q.id.startsWith('G4LINE')){
+     if(q.lineRead){
+       const [,when]=/^([月火水]|\d+時)(?:曜日)?は何 cm/.exec(query);
+       assert.equal(d.unit,'cm',label);
+       assert.equal(d.labels.indexOf(when),q.lineRead.column,label);
+       assert.equal(y(0,d.labels.indexOf(when)),ans,label);
+     }else if(q.id.startsWith('G4LINE')){
        const [,a,b]=/([AB]) から ([BC]) まで/.exec(query);
        assert.equal(y(0,'ABC'.indexOf(b))-y(0,'ABC'.indexOf(a)),ans,label);
      }else if(q.id.startsWith('G4B2TWO'))assert.equal(Math.abs(y(0,'ABC'.indexOf(x))-y(1,'ABC'.indexOf(x))),ans,label);

@@ -8,7 +8,7 @@ export const diagramFamilies=Object.freeze({
 });
 
 export function diagramFor(q){
-  const family=q.id.replace(/-?\d+$/,'');
+  const family=q.lineRead?'G4B2READ':q.id.replace(/-?\d+$/,'');
   const type=diagramFamilies[family];
   if(!type)return null;
   const lines=q.prompt.split('\n');
@@ -30,9 +30,10 @@ export function diagramFor(q){
       });
     });
     lines.forEach((line,i)=>{if(/^\s*(?:A\s+B\s+C|0\s+1\s+2)\s*$/.test(line))take(line,i);});
+    if(q.lineRead)omitted.add(lines.indexOf(q.lineRead.labels.join('　')));
     if(!ticks.length)return null;
     const unit=/単位は\s*([^\s。]+)/.exec(lines[0])?.[1]||(family==='G4LINE'?'回':'');
-    data={type,ticks,series:series.filter(s=>s.length).map(s=>s.sort((a,b)=>a[0]-b[0])),labels:type==='line'?['A','B','C']:['0','1','2'],unit};
+    data={type,ticks,series:series.filter(s=>s.length).map(s=>s.sort((a,b)=>a[0]-b[0])),labels:q.lineRead?.labels??(type==='line'?['A','B','C']:['0','1','2']),unit};
   }else if(type==='bar'){
     const rows=[];
     const [a,b,...rest]=q.args;

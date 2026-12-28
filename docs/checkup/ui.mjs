@@ -41,7 +41,7 @@ function keepDraft() {
 }
 function prepareDraft(q) {
   if(draft.item===q.id)return;
-  draft={item:q.id,edition:q.edition,format:q.quantity&&!q.bandTask&&!q.modeTask&&!q.frequency&&!q.plotTask&&!q.equalRatio&&!q.inverseTask&&!q.netTask&&!q.prismTask&&!q.cubicUnits&&!q.volumeBox&&!q.splitAngle&&!q.benchmark&&!q.commonGrid&&!q.reduction&&!q.mixedNumber&&!q.elapsed&&!q.squareUnits&&!q.divisionWork&&!q.columnProduct&&!q.exchange&&!q.decimalProduct&&!q.decimalQuotient&&!q.fractionDivisor&&(!q.fractionProduct||q.fractionProduct.phase==='change')?'decimal':q.format,values:{},guess:false};
+  draft={item:q.id,edition:q.edition,format:q.quantity&&!q.bandTask&&!q.lineRead&&!q.spreadTask&&!q.modeTask&&!q.frequency&&!q.plotTask&&!q.equalRatio&&!q.inverseTask&&!q.netTask&&!q.prismTask&&!q.cubicUnits&&!q.volumeBox&&!q.splitAngle&&!q.benchmark&&!q.commonGrid&&!q.reduction&&!q.mixedNumber&&!q.elapsed&&!q.squareUnits&&!q.divisionWork&&!q.columnProduct&&!q.exchange&&!q.decimalProduct&&!q.decimalQuotient&&!q.fractionDivisor&&(!q.fractionProduct||q.fractionProduct.phase==='change')?'decimal':q.format,values:{},guess:false};
   if(!saved)return;
   try {
     const d=JSON.parse(sessionStorage.getItem(draftKey));
@@ -87,7 +87,7 @@ async function dispatch(action,args={},after) {
         current(bank,s).diameterTask?'整数か小数で入れてください。cm は欄の右にあります。':
         current(bank,s).cubicUnits?'整数を入れてください。単位は入れません。コンマは右から 3 桁ごとに使えます。':
         current(bank,s).equalRatio?'答えの数だけを入れてください。比の記号や単位は書きません。':
-        (current(bank,s).bandTask||current(bank,s).modeTask||current(bank,s).frequency||current(bank,s).plotTask||current(bank,s).inverseTask||current(bank,s).netTask||current(bank,s).prismTask||current(bank,s).volumeBox)?'数字だけで入れてください。単位は欄の右にあります。':
+        (current(bank,s).bandTask||current(bank,s).lineRead||current(bank,s).spreadTask||current(bank,s).modeTask||current(bank,s).frequency||current(bank,s).plotTask||current(bank,s).inverseTask||current(bank,s).netTask||current(bank,s).prismTask||current(bank,s).volumeBox)?'数字だけで入れてください。単位は欄の右にあります。':
         current(bank,s).splitAngle?'角度は数字だけで入れてください。° は欄の右にあります。':
         current(bank,s).benchmark?'□ に入る数を、数字だけで入れてください。分数全体は書きません。':
         current(bank,s).fractionDecimal?'小数を数字と小数点で入れてください。分数の形や単位は書きません。':
@@ -263,6 +263,10 @@ function fields(form,q) {
     add('value',q.bandTask.total===null?'割合（数字だけ）':'人数（数字だけ）');
   }else if(q.pairTask){
     add('value','中央値（整数か小数）');
+  }else if(q.lineRead){
+    add('value','水の深さ（数字だけ）');
+  }else if(q.spreadTask){
+    add('value',(q.component?'時間の差':'範囲')+'（数字だけ）');
   }else if(q.modeTask){
     add('value','冊数（数字だけ）');
   }else if(q.frequency){
@@ -641,6 +645,8 @@ function summary(){
         f.items[0].exchange?'「練習を選ぶ」で別の例を見られます。自分で確かめるときは、新しいひき算と文章題を出します。':
         f.items[0].bandTask?'次は、3 色の帯と 4 色の帯で人数を確かめます。':
         f.items[0].pairTask?'次は、カードと点の図で中央値を 1 問ずつ確かめます。':
+        f.items[0].lineRead?'次は、曜日と時刻のグラフで点を 1 問ずつ読みます。':
+        f.items[0].spreadTask?'次は、点の図とカードで範囲を 1 問ずつ確かめます。':
         f.items[0].modeTask?'次は、カードと点の図で最頻値を 1 問ずつ確かめます。':
         f.items[0].frequency?'次は、カードと点の図で、別の組の人数を数えます。':
         f.items[0].plotTask?'次は、水の量と時間を別のグラフで 1 問ずつ読みます。':
@@ -695,16 +701,16 @@ function practice(){
   if(!f){summary();return;}
   const focus=f.code==='R'?percentPractice(s):null;
   const registry=typeof SansuDbLinks!=='undefined' ? SansuDbLinks : null;
-  const last=(f.items[0].bandTask||f.items[0].pairTask||f.items[0].modeTask||f.items[0].frequency||f.items[0].plotTask||f.items[0].equalRatio||f.items[0].inverseTask||f.items[0].percentBase||f.items[0].densityTask||f.items[0].tripTask||f.items[0].speedTask||f.items[0].netTask||f.items[0].prismTask||f.items[0].diameterTask||f.items[0].cubicUnits||f.items[0].volumeBox||f.items[0].splitAngle||f.items[0].benchmark||f.items[0].fractionDecimal||f.items[0].commonGrid||f.items[0].ratioTask||f.items[0].triangle||f.items[0].elapsed||f.items[0].mean||f.items[0].exchange||f.items[0].decimalProduct||f.items[0].decimalQuotient||f.items[0].fractionDivisor||f.items[0].fractionProduct||f.items[0].mixedNumber)&&s.answers.findLast(r=>r.code===f.code);
+  const last=(f.items[0].lineRead||f.items[0].spreadTask||f.items[0].bandTask||f.items[0].pairTask||f.items[0].modeTask||f.items[0].frequency||f.items[0].plotTask||f.items[0].equalRatio||f.items[0].inverseTask||f.items[0].percentBase||f.items[0].densityTask||f.items[0].tripTask||f.items[0].speedTask||f.items[0].netTask||f.items[0].prismTask||f.items[0].diameterTask||f.items[0].cubicUnits||f.items[0].volumeBox||f.items[0].splitAngle||f.items[0].benchmark||f.items[0].fractionDecimal||f.items[0].commonGrid||f.items[0].ratioTask||f.items[0].triangle||f.items[0].elapsed||f.items[0].mean||f.items[0].exchange||f.items[0].decimalProduct||f.items[0].decimalQuotient||f.items[0].fractionDivisor||f.items[0].fractionProduct||f.items[0].mixedNumber)&&s.answers.findLast(r=>r.code===f.code);
   const partial=last&&last.result!=='correct'&&[...f.items,...f.retryPair].find(q=>
-    q.id===last.item&&q.edition===last.edition&&(q.oracle==='onCommonGrid'||q.practiceFigure?.partial||q.triangle?.run<0||(q.elapsed||q.mean||q.exchange||q.decimalProduct||q.decimalQuotient||q.fractionDivisor||q.fractionProduct||q.mixedNumber||q.fractionDecimal||q.benchmark||q.bandTask||q.pairTask||q.modeTask||q.frequency||q.plotTask||q.equalRatio||q.inverseTask||q.percentBase||q.densityTask||q.tripTask||q.speedTask||q.netTask||q.prismTask||q.diameterTask||q.cubicUnits||q.volumeBox||q.splitAngle)&&q.role==='transfer'));
+    q.id===last.item&&q.edition===last.edition&&(q.oracle==='onCommonGrid'||q.practiceFigure?.partial||q.triangle?.run<0||(q.elapsed||q.mean||q.exchange||q.decimalProduct||q.decimalQuotient||q.fractionDivisor||q.fractionProduct||q.mixedNumber||q.fractionDecimal||q.benchmark||q.bandTask||q.pairTask||q.lineRead||q.spreadTask||q.modeTask||q.frequency||q.plotTask||q.equalRatio||q.inverseTask||q.percentBase||q.densityTask||q.tripTask||q.speedTask||q.netTask||q.prismTask||q.diameterTask||q.cubicUnits||q.volumeBox||q.splitAngle)&&q.role==='transfer'));
   const tip=contrastTip(f,s);
   // A requested hint follows that step even when there is no repeated pattern.
-  const lastWritten=(f.items[0].bandTask||f.items[0].pairTask||f.items[0].modeTask||f.items[0].frequency||f.items[0].plotTask||f.items[0].equalRatio||f.items[0].inverseTask||f.items[0].percentBase||f.items[0].densityTask||f.items[0].tripTask||f.items[0].speedTask||f.items[0].netTask||f.items[0].prismTask||f.items[0].diameterTask||f.items[0].cubicUnits||f.items[0].volumeBox||f.items[0].splitAngle||f.items[0].benchmark||f.items[0].fractionDecimal||f.items[0].commonGrid||f.items[0].reduction||f.items[0].divisionWork||f.items[0].columnProduct||f.items[0].exchange||f.items[0].decimalProduct||f.items[0].decimalQuotient||f.items[0].fractionDivisor||f.items[0].fractionProduct||f.items[0].mixedNumber)&&s.answers.findLast(row=>row.code===f.code);
+  const lastWritten=(f.items[0].lineRead||f.items[0].spreadTask||f.items[0].bandTask||f.items[0].pairTask||f.items[0].modeTask||f.items[0].frequency||f.items[0].plotTask||f.items[0].equalRatio||f.items[0].inverseTask||f.items[0].percentBase||f.items[0].densityTask||f.items[0].tripTask||f.items[0].speedTask||f.items[0].netTask||f.items[0].prismTask||f.items[0].diameterTask||f.items[0].cubicUnits||f.items[0].volumeBox||f.items[0].splitAngle||f.items[0].benchmark||f.items[0].fractionDecimal||f.items[0].commonGrid||f.items[0].reduction||f.items[0].divisionWork||f.items[0].columnProduct||f.items[0].exchange||f.items[0].decimalProduct||f.items[0].decimalQuotient||f.items[0].fractionDivisor||f.items[0].fractionProduct||f.items[0].mixedNumber)&&s.answers.findLast(row=>row.code===f.code);
   const hintStep=lastWritten?.reason==='hint'&&f.items.find(q=>q.id===lastWritten.item&&q.edition===lastWritten.edition&&q.component);
   const missing=f.items[0].benchmark&&lastWritten&&lastWritten.result!=='correct'&&
     [...f.items,...f.retryPair].some(q=>q.id===lastWritten.item&&q.edition===lastWritten.edition&&q.benchmark.phase==='missing');
-  const guideKey=missing?f.hypotheses[0]:f.items[0].reduction&&(hintStep?.reduction?.phase==='continue'||lastWritten?.sameValue)?f.hypotheses[1]:hintStep?f.hypotheses[(hintStep.divisionWork?.phase==='drop'||hintStep.columnProduct?.phase==='sum'||hintStep.exchange?.phase==='tens'||hintStep.decimalProduct?.phase==='restore'||hintStep.decimalQuotient?.phase==='dividend'||hintStep.fractionDivisor?.phase==='check'||hintStep.fractionProduct?.phase==='change'||hintStep.mixedNumber?.phase==='end'||hintStep.commonGrid?.phase==='offset'||hintStep.fractionDecimal?.phase==='grid'||hintStep.benchmark?.phase==='strips'||hintStep.bandTask?.cuts.length===1||hintStep.pairTask?.view==='cards'||hintStep.modeTask?.view==='dots'||hintStep.frequency?.view==='lower'||hintStep.plotTask?.view==='scale'||hintStep.equalRatio?.view==='groups'||hintStep.inverseTask?.view==='table'||hintStep.percentBase?.view==='left'||hintStep.densityTask?.sameArea||hintStep.tripTask?.view==='rate'||hintStep.speedTask?.sameTime||hintStep.netTask?.view==='rim'||hintStep.prismTask?.view==='height'||hintStep.diameterTask?.view==='tapes'||hintStep.cubicUnits?.view==='face'||hintStep.volumeBox?.view==='top'||hintStep.splitAngle?.total===90)?1:0]:tip;
+  const guideKey=missing?f.hypotheses[0]:f.items[0].reduction&&(hintStep?.reduction?.phase==='continue'||lastWritten?.sameValue)?f.hypotheses[1]:hintStep?f.hypotheses[(hintStep.divisionWork?.phase==='drop'||hintStep.columnProduct?.phase==='sum'||hintStep.exchange?.phase==='tens'||hintStep.decimalProduct?.phase==='restore'||hintStep.decimalQuotient?.phase==='dividend'||hintStep.fractionDivisor?.phase==='check'||hintStep.fractionProduct?.phase==='change'||hintStep.mixedNumber?.phase==='end'||hintStep.commonGrid?.phase==='offset'||hintStep.fractionDecimal?.phase==='grid'||hintStep.benchmark?.phase==='strips'||hintStep.bandTask?.cuts.length===1||hintStep.pairTask?.view==='cards'||hintStep.lineRead?.column===2||hintStep.spreadTask?.view==='dots'||hintStep.modeTask?.view==='dots'||hintStep.frequency?.view==='lower'||hintStep.plotTask?.view==='scale'||hintStep.equalRatio?.view==='groups'||hintStep.inverseTask?.view==='table'||hintStep.percentBase?.view==='left'||hintStep.densityTask?.sameArea||hintStep.tripTask?.view==='rate'||hintStep.speedTask?.sameTime||hintStep.netTask?.view==='rim'||hintStep.prismTask?.view==='height'||hintStep.diameterTask?.view==='tapes'||hintStep.cubicUnits?.view==='face'||hintStep.volumeBox?.view==='top'||hintStep.splitAngle?.total===90)?1:0]:tip;
   const reviewed=(f.review||f.quantityReview)&&reviewLink(f,guideKey,registry,partial);
   if(f.items[0].bandTask){
     const bandTask=partial?{total:40,cuts:[20,40,70],colors:'黄赤緑青',chosen:'緑'}:
@@ -716,6 +722,17 @@ function practice(){
     const pairTask=partial?{view:'dotExample',values:[4,4,5,8,9,10]}:{view:'example',values:[5,10,12,4,8,4]};
     body.append(el('p',partial?'別の例　点を左から札に写します。':'別の例　同じ 6 枚の札を並べ替えます。','note'),
       renderQuestionDiagram({pairTask}).svg);
+  }
+  if(f.items[0].lineRead){
+    const labels=partial?['9時','10時','11時']:['月','火','水'];
+    const lineRead={unit:2,top:6,heights:[1,4,3],labels,example:true};
+    body.append(el('p','別の例　'+(partial?'10 時':'火曜日')+'の水の深さを読みます。','note'),
+      renderQuestionDiagram({lineRead}).svg);
+  }
+  if(f.items[0].spreadTask){
+    const spreadTask=partial?{view:'cards',values:[11,15,9,9,5,13]}:{view:'dots',values:[5,7,9,9,9,12,15],start:4};
+    body.append(el('p',partial?'別の例　最小と最大の札を探します。':'別の例　点があるところを見ます。','note'),
+      renderQuestionDiagram({spreadTask:{...spreadTask,example:true}}).svg);
   }
   if(f.items[0].modeTask){
     body.append(el('p','別の例　点の数と、下の冊数を見比べます。','note'),
@@ -1026,7 +1043,9 @@ function practice(){
   ]).get(f.items[0].diameterTask?(!partial&&guideKey===f.hypotheses[0]?'g3-circle-elements':'g5-pi'):f.target);
   // Keep the targeted prerequisite first. The conversion story uses other examples.
   if(story&&(!lesson||((f.code==='G5B3FRACDEC'||f.code==='G5FEQ'||f.code==='G5CUBUNIT')&&lesson[0]!==story[0]))){
-    links.push(link((lesson?'別の見方　':'')+story[1]+'説明を見る（別タブ）','../tutor-lab/#watch/'+story[0]));
+    const caption=story[0]==='dotspan'?'「記録の広がり」で両はしの点を見比べる（別タブ）':
+      (lesson?'別の見方　':'')+story[1]+'説明を見る（別タブ）';
+    links.push(link(caption,'../tutor-lab/#watch/'+story[0]));
   }
   if(f.code==='F')links.push(link('分数のたし算の動く説明を見る（別タブ）','../tutor-lab/#watch/fraction'));
   if(!reviewed&&related&&related!==f.topic){
@@ -1034,7 +1053,10 @@ function practice(){
   }
   // Open in the click gesture. Logging never copies the other app's results.
   links.forEach(a=>a.onclick=()=>{void dispatch('external');});
-  body.append(el('p','練習を開くと別タブが出ます。練習のあと、この総チェックのタブに戻ってください。','note'),actionRow(...links));
+  const returnNote=story?.[0]==='dotspan'?
+    '「記録の広がり」では、読んだ本の冊数を 2 組で比べます。どちらも 5 人です。両はしの点の間の広さに注目しましょう。説明や練習のあと、この総チェックのタブに戻ってください。':
+    '練習を開くと別タブが出ます。練習のあと、この総チェックのタブに戻ってください。';
+  body.append(el('p',returnNote,'note'),actionRow(...links));
   const controls=actionRow(button('確認のまとめへ戻る',()=>dispatch('summary')));
   if(nextCheck(f,s,bank))controls.prepend(button('元の内容を別の問題で確かめる',()=>dispatch('independent'),true));
   else body.append(el('p','この内容で出せる新問はここまでです。自力で確かめる問題が足りない場合は、練習を続けるか、まとめから別の内容を選べます。','note'));

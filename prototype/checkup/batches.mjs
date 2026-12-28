@@ -139,6 +139,8 @@ export function responseUnit(q){
   if(q.choices||!['integer','decimal'].includes(q.format))return null;
   if(q.bandTask)return q.bandTask.total===null?'％':'人';
   if(q.pairTask)return '分';
+  if(q.lineRead)return 'cm';
+  if(q.spreadTask)return '分';
   if(q.modeTask)return '冊';
   if(q.frequency)return '人';
   if(q.plotTask)return q.plotTask.view==='time'?'分':'L';

@@ -733,6 +733,70 @@ function fractionDivisorDiagram({a,b,c,d,phase}){
   return svg;
 }
 
+function readingDiagram({unit,top,heights,labels,allTicks,example=false}){
+  const desc='水の深さの折れ線グラフ。たては 0 から '+top*unit+' cm まで '+top+' ます。'+
+    labels.map((label,i)=>label+'は下から '+heights[i]+' ます').join('、')+'。'+(example?'真ん中の点から左にたどると 8 cm。':'');
+  const bottom=46+top*22;
+  const {svg,line,text,dot}=canvas(bottom+50,desc);
+  svg.style.fontSize='18px';
+  const x=i=>79+92*i,y=h=>bottom-h*22;
+  text(49,24,'深さ（cm）');
+  for(let i=0;i<=top;i++){
+    const labelled=allTicks||i%2===0;
+    line(47,y(i),287,y(i),i?grid:ink,{'stroke-width':labelled?1.4:0.8});
+    if(labelled)text(39,y(i)+6,i*unit,'end');
+  }
+  line(47,46,47,bottom);
+  labels.forEach((label,i)=>{
+    line(x(i),46,x(i),bottom,grid);
+    text(x(i),bottom+27,label);
+    if(i)line(x(i-1),y(heights[i-1]),x(i),y(heights[i]),accent,{'stroke-width':3});
+  });
+  if(example){
+    const guide={'stroke-width':3,'stroke-dasharray':'6 3'};
+    line(x(1),bottom,x(1),y(heights[1]),'#94480a',guide);
+    line(47,y(heights[1]),x(1),y(heights[1]),'#94480a',guide);
+  }
+  heights.forEach((h,i)=>dot(x(i),y(h),example&&i===1?8:6,example&&i===1?'#ffe2a1':accent));
+  return svg;
+}
+
+function spreadDiagram({view,values,start,example}){
+  const lo=Math.min(...values),hi=Math.max(...values),cards=view==='cards',ends=view==='ends';
+  const description=ends?'最小値 '+lo+' 分、最大値 '+hi+' 分。':
+    '読書時間（分）。'+(cards?'札 1 枚':'点 1 つ')+'が 1 人分。'+values.join('、')+'。';
+  const {svg,line,rect,text,dot}=canvas(ends?95:cards?(example?156:94):example?192:139,
+    description+(example?' 最小値 '+lo+' 分、最大値 '+hi+' 分。':''));
+  svg.style.fontSize='18px';
+  text(150,23,'読書時間（分）');
+  if(ends){
+    text(80,53,'最小値');text(220,53,'最大値');
+    text(80,79,lo);text(220,79,hi);
+  }else if(cards){
+    values.forEach((n,i)=>{
+      const x=27.5+49*i;
+      rect(x-21,38,42,40,example&&(n===lo||n===hi)?'#ffe2a1':'#f6fbfc');
+      text(x,64,n);
+      if(example&&(n===lo||n===hi))text(x,103,n===lo?'最小':'最大');
+    });
+    if(example)text(150,137,hi+' − '+lo+' ＝ '+(hi-lo)+'（分）');
+  }else{
+    const steps=example?12:11;
+    const x=n=>example?18+22*(n-start):15.25+24.5*(n-start);
+    svg.style.fontSize=example?'16px':'17px';
+    line(12,98,288,98);
+    for(let n=start;n<=start+steps;n++){
+      line(x(n),94,x(n),103);text(x(n),124,n);
+      values.filter(v=>v===n).forEach((_,k)=>dot(x(n),80-21*k,8));
+    }
+    if(example){
+      line(x(lo),134,x(lo),145);line(x(lo),145,x(hi),145);line(x(hi),134,x(hi),145);
+      text((x(lo)+x(hi))/2,173,'範囲 '+(hi-lo)+' 分');
+    }
+  }
+  return svg;
+}
+
 function medianDiagram({view,values}){
   const dots=view==='dots'||view==='dotExample',example=view==='example'||view==='dotExample';
   const sorted=values.slice().sort((a,b)=>a-b);
@@ -1557,6 +1621,8 @@ function mixedNumberDiagram({w,r,d,phase}){
 export function renderQuestionDiagram(q){
   if(q.bandTask)return {prompt:q.display,svg:bandDiagram(q.bandTask)};
   if(q.pairTask)return {prompt:q.display,svg:medianDiagram(q.pairTask)};
+  if(q.lineRead)return {prompt:q.display,svg:readingDiagram(q.lineRead)};
+  if(q.spreadTask)return {prompt:q.display,svg:spreadDiagram(q.spreadTask)};
   if(q.modeTask)return {prompt:q.display,svg:modeDiagram(q.modeTask)};
   if(q.frequency)return {prompt:q.display,svg:frequencyDiagram(q.frequency)};
   if(q.plotTask)return {prompt:q.display,svg:plotDiagram(q.plotTask)};
