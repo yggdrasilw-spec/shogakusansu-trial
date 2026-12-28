@@ -61,7 +61,7 @@ const shows=require('./lecture-data.js'),out=path.resolve(__dirname,'../../sansu
   await go(g.id)
   if(await p.locator('[data-movie=voice]').getAttribute('aria-pressed')==='true')await click('voice')
   assert.equal(await p.locator('#movie input').count(),0)
-  if(['together','packs','times','pour','litre','mean','milli','tenths','parts','point','farther','join','redivide','ribbon','boundary','unbundle','quotient','integers','reduce','common','order','hands','hours','seconds','elapsed','align','copy','centimetre','millimetre','pace','patch','squareunit','rectangle','interval','offset','needle','kilo','hundred','emptyplace','hundredrest','thousand','parity','multiple','divisor','greatest','twos','gridstep','inverse','meeting','addpen','subpen','mulpen','divpen'].includes(g.id)){
+  if(['together','packs','times','pour','litre','mean','milli','tenths','parts','point','farther','join','redivide','ribbon','boundary','unbundle','quotient','integers','reduce','common','order','hands','hours','seconds','elapsed','align','copy','centimetre','millimetre','pace','patch','squareunit','rectangle','interval','offset','needle','kilo','hundred','emptyplace','hundredrest','thousand','parity','multiple','divisor','greatest','twos','gridstep','inverse','meeting','addpen','subpen','mulpen','divpen','midzero','trydigit','putback','restunit'].includes(g.id)){
    await p.setViewportSize({width:320,height:720})
    await click('change')
    await click('variant')
@@ -98,6 +98,15 @@ const shows=require('./lecture-data.js'),out=path.resolve(__dirname,'../../sansu
    assert.equal(new URL(p.url()).hash,'#'+g.route)
    await p.waitForSelector('#app .lesson-panel')
    await shot('return-'+g.id)
+   if(['midzero','trydigit','restunit'].includes(g.id)){
+    await p.locator('#g4next-trace').tap()
+    await shot('marked-'+g.id)
+   }
+   if(g.id==='putback'){
+    await p.locator('#rl-hint').press('Enter')
+    await p.locator('#rl-help').waitFor()
+    await shot('marked-'+g.id)
+   }
    if(g.id==='addpen'){
     await p.getByRole('button',{name:'10こを たばに する'}).tap()
     await p.getByText(/ばらは7こ/).first().waitFor()

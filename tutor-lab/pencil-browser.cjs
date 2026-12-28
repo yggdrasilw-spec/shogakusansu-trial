@@ -1,13 +1,23 @@
 const assert=require('node:assert/strict'), path=require('node:path')
-const exercise=process.env.LECTURE_PRACTICE_ROOT||path.resolve(__dirname,'../../sansu-lecture-fifteen-return')
+const exercise=process.env.LECTURE_PRACTICE_ROOT||path.resolve(__dirname,'../../sansu-lecture-16-practice')
 const prep=require(path.join(exercise,'prep-data.js')),column=require(path.join(exercise,'column-data.js'))
 const multiply=require(path.join(exercise,'written-multiply-data.js')),division=require(path.join(exercise,'grade-four-division.js'))
 const routes=require(path.join(exercise,'db-links.js')).exerciseSteps
 const {chromium}=require('playwright'),server=require('./preview.cjs')()
-const shows=require('./lecture-data.js').filter(s=>['addpen','subpen','mulpen','divpen'].includes(s.id))
-assert.equal(shows.length,4)
+const shows=require('./lecture-data.js').filter(s=>['addpen','subpen','mulpen','divpen','midzero','trydigit','putback','restunit'].includes(s.id))
+assert.equal(shows.length,8)
 // Compare with the real practice engines without loading any learner state.
 function expected(id,[a,b]){
+ if(['midzero','trydigit','putback','restunit'].includes(id)){
+  const {quotient,remainder,rounds}=division.calculate(a,b)
+  assert.equal(quotient*b+remainder,a)
+  assert(remainder>=0&&remainder<b)
+  if(id==='midzero')assert.equal(rounds[1].q,0)
+  if(id==='trydigit')assert([0,1].includes(Math.floor(a/20)-quotient))
+  if(id==='putback')assert.equal(quotient,3)
+  if(id==='restunit')assert.equal(remainder,(a/(b/3)%3)*(b/3))
+  return {quotient,remainder,rounds}
+ }
  if(id==='divpen'){
   const {quotient,remainder,rounds}=division.calculate(a,b)
   assert.equal(rounds.length,2)
@@ -81,7 +91,27 @@ function expected(id,[a,b]){
     const [a,b]=show.examples[j]
     const at=(x,y)=>board().querySelector('text[x="'+x+'"][y="'+y+'"]')?.textContent
     const count=name=>board().querySelectorAll('[data-piece^="'+name+'"]').length
-    if(id==='divpen'){
+    if(id==='midzero'){
+     if(!alt)check(count('hundred')*100+count('one')===a,'conservation')
+     if(k>=3)check(at(318,32)==='0','missing zero')
+     if(k>=5)check(Number(at(266,32)+at(318,32)+at(370,32))===m.quotient,'quotient')
+     if(k===6)check(at(370,203)==='0','remainder')
+    }else if(id==='trydigit'){
+     const small=alt&&a===72
+     const trial=small?2:Math.floor(a/20)
+     if(k===2)check(at(363,38)==trial && at(320,124)+at(363,124)==trial*b,'trial')
+     if(f.tool?.erase)check(!f.art.includes('data-new')&&trial!==m.quotient&&dir&&motion.length>=4,'erase')
+     if(k===total-1){
+      check(at(363,38)==m.quotient&&at(320,124)+at(363,124)==m.quotient*b,'replacement')
+      check(at(363-(m.remainder>9?21:0),169)==m.remainder,'remainder')
+     }
+    }else if(id==='putback'){
+     if(!alt)check(count('bead')===a,'conservation')
+     if(k===total-1)check(at(200,213)===b+' × 3 ＋ '+m.remainder+' ＝ '+a,'restored')
+    }else if(id==='restunit'){
+     if(!alt)check(count('unit')*b/3===a,'conservation')
+     if(k===total-1)check(at(200,210)===a+' ÷ '+b+' ＝ 2 あまり '+m.remainder,'remainder units')
+    }else if(id==='divpen'){
      if(!alt)check(count('share')===a,'conservation')
      const [first,last]=m.rounds
      if(k>=1)check(at(331,32)==first.q,'first quotient')

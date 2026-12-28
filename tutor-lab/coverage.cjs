@@ -11,12 +11,16 @@ const read=n=>table(path.join(source,fs.readdirSync(source).find(f=>f.startsWith
 const original=read('01'),units=read('02'),cards=read('03')
 const shows=require('./lecture-data.js')
 const graph=require(path.resolve(db||resolve('../../sansu-title-sync-db'),'concept-map/index.json'))
-const {exerciseSteps}=require(path.resolve(practice||resolve('../../sansu-lecture-fifteen-return'),'db-links.js'))
+const {exerciseSteps}=require(path.resolve(practice||resolve('../../sansu-lecture-16-practice'),'db-links.js'))
 const worked=table(resolve('../WORKED-EXAMPLE-ASSETS.tsv'))
 const ids=graph.nodes.filter(n=>n.active&&n.kind==='concept').map(n=>n.id)
 assert.deepEqual(ids.sort(),original.map(r=>r.概念ID).sort())
 assert.deepEqual([ids.length,exerciseSteps.length,worked.length,cards.length,units.length],[260,921,281,114,112])
 const plans={
+ midzero:"0をとばす→200と一の位を重ねずに並べる",
+ trydigit:"何を消すか→積の表で大きすぎる行と入る行を比較",
+ putback:"余りを忘れる→最後の短い区間を重ねる",
+ restunit:"余り1と10の混同→端のテープと1目盛りを対応",
  addpen:'小さい1の値→10カードを移す',subpen:'渡した束を二重に数える→ほどく前後の数を比べる',mulpen:'小さい1まで倍にする→十の部分積を先に作る',divpen:'1あまりの位→配った40と残り10を分離',
  twos:'車両数と人数の混同→2ますを一緒に置く',gridstep:'右で常に1増加→同じ一列の個数を見る',inverse:'商と全部の混同→進んだ回数と到達点を分ける',meeting:'今日を数える→左端の次の境界へ',
  parity:'0を除外→2×0と余り0',multiple:'0も数える→最初の着地が正の1番目',divisor:'商を約数と呼ぶ→試した幅と余りを分離',greatest:'一方だけ割れる→上下をそろえて比較',
@@ -74,6 +78,10 @@ const variations={
  twos:['3両、5両、6両','1両に2人','1両増すたび人数は2人増える'],
  gridstep:['2と3の段、3列目と4列目から','右へ一マス','段の数だけ増える'],
  inverse:['12を3個ずつ、4個ずつ、6を3個ずつ','1組分×組数で元に戻す','全体と一組分のどちらが変わっても元の数で確かめる'],
+ midzero:["残り6、9、12","百6枚を3人に分ける","十が1本でも十の商は0"],
+ trydigit:["62、72、91","24ずつ、十の位で見当","積がぴったりなら消さない"],
+ putback:["残り1、3、0","4個ずつ3袋","12から元に戻す長さだけ変わる"],
+ restunit:["7束と8束、1束10と100","3束ずつ2組","余る束数が同じでも元の量は変わる"],
  addpen:['一の和が12、10、9','27に十を1本とばらを足す','一に0を書く場合と束を作らない場合を区別'],
  subpen:['42、40から17。140から70','左の1まとまりを右の10まとまりに交換','渡す側が1減る。十の位でもできる'],
  mulpen:['一の積が12、10、8','十1本ずつの同じ量が2組','小さい1は2組分からできた束。もう一度倍にしない'],

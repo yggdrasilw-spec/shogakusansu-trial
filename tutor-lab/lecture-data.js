@@ -61,6 +61,10 @@ const shows=[
  ['addpen','o2-addsub-column','たし算の ひっ算','小さな 1','s2-add-column','prep/2',[[27,15],[27,13],[27,12]],'一が10こ集まったら十の束1本。答えの一と小さな1の置き場を分ける。','app-28 buildSteps / PrepData'],
  ['subpen','o2-addsub-column','ひき算の ひっ算','1つ ほどく','s2-sub-column','column/7',[[42,17],[40,17],[140,70]],'10をほどいた分だけ十を減らす。百をほどくと十が10本増える。','app-29 buildSteps / ColumnArithmetic.analyze'],
  ['mulpen','o3-mul-column','かけ算の 筆算','小さな 1は あとで','s3-mul-carry','written-multiply/3',[[16,2],[15,2],[14,2]],'2組の一の位で作った十の束は、もとの十を2倍したあとに足す。','app-6 advanceStep / updateHints / 3nen_kakezan_hissan'],
- ['divpen','o4-div-column','わり算の 筆算','おろす わけ','s4-div-column','division-column/3',[[52,2],[54,2],[53,2]],'十のあまり1と一をあわせる。上に書く商と下に書く残りを見分ける。','app-52 genLevel5_2 / hissanConceptHint / app-10 applyStepUI']
+ ['divpen','o4-div-column','わり算の 筆算','おろす わけ','s4-div-column','division-column/3',[[52,2],[54,2],[53,2]],'十のあまり1と一をあわせる。上に書く商と下に書く残りを見分ける。','app-52 genLevel5_2 / hissanConceptHint / app-10 applyStepUI'],
+ ["midzero","o4-div-column","商の とちゅうの 0","十の位を あけない","s4-div-column","division-column/5",[[606,3],[609,3],[612,3]],"3人に十の束が1本ずつ渡せない。十に0を書いてから一へ。","app-52 genLevel6_1 / app-10 build-zero"],
+ ["trydigit","o4-div-column","かりの 商","消して なおす とき","s4-div-column","division-column/8",[[62,24],[72,24],[91,24]],"見当の積と全体を比べる。大きすぎたら消す。残りも割る数と比べる。","app-52 genLevel8_2,8_3 / app-10 writeWithPencil"],
+ ["putback","o3-check-strategy","あまりも もどす","わり算の たしかめ","tb-o3-check-strategy","division-remainder/4",[[13,4],[15,4],[12,4]],"満杯の袋を掛け戻し、残りを足した時に元の数になることを示す。","RelationData division-remainder/4 / GradeFourDivision verify"],
+ ["restunit","o4-div-invariance","あまりの 大きさ","ひと束の 数に もどす","s4-div-invariance","division-column/11",[[70,30],[80,30],[800,300]],"同じ単位に束ねる。組数は保存され、余りは束の大きさを掛けて戻す。","GradeFourDivision invariant / app-10 createBundleEl"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows

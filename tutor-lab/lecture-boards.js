@@ -208,6 +208,10 @@ function fractions(row,grid){
 }
 
 const variants={
+ midzero:{"name":"カードで みる","heading":"カード","base":"divpen","reason":"0をとばす→200と一の位を重ねずに並べる"},
+ trydigit:{"name":"表で みる","heading":"表","base":"divpen","reason":"何を消すか→積の表で大きすぎる行と入る行を比較"},
+ putback:{"name":"線で みる","heading":"数直線","base":"packs","reason":"余りを忘れる→最後の短い区間を重ねる"},
+ restunit:{"name":"テープで みる","heading":"テープ","base":"putback","reason":"余り1と10の混同→端のテープと1目盛りを対応"},
  addpen:{name:'カードで みる',heading:'カード',base:'bundle',reason:'小さく書く1を一つ分と読んだら10のカードを十の列へ'},
  subpen:{name:'カードで みる',heading:'カード',base:'hundred',reason:'ほどいた後に元の十も使う時は両側の数の合計を見る'},
  mulpen:{name:'カードで みる',heading:'カード',base:'addpen',reason:'繰り上げまでかける時は10のカードは一度しか動かないことを示す'},
@@ -270,6 +274,10 @@ function sequence(show,index,alt){
  switch(show.id){
   case 'addpen':case 'mulpen':return writtenGain(value,show.id==='mulpen',alt)
   case 'subpen':return writtenLoss(value,alt)
+  case 'midzero':return midzeroStory(value,alt)
+  case 'trydigit':return trydigitStory(value,alt)
+  case 'putback':return putbackStory(value,alt)
+  case 'restunit':return restunitStory(value,alt)
   case 'divpen':return writtenShare(value,alt)
   case 'twos':return twoTimes(value,alt)
   case 'gridstep':return tableStep(value,alt)

@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto')
 process.chdir(__dirname)
-const scripts=['components','lesson','lecture-data','teaching-parts','collections','measure-parts','measures','unit-scenes','fraction-scenes','whole-scenes','group-scenes','clock-scenes','length-scenes','area-scenes','scale-scenes','place-scenes','integer-scenes','fact-scenes','pencil-scenes','lecture-boards'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')
+const scripts=['components','lesson','lecture-data','teaching-parts','collections','measure-parts','measures','unit-scenes','fraction-scenes','whole-scenes','group-scenes','clock-scenes','length-scenes','area-scenes','scale-scenes','place-scenes','integer-scenes','fact-scenes','pencil-scenes','quotient-scenes','lecture-boards'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')
 const {sequence,shows,variants,mlDigits}=vm.runInNewContext(scripts+';({sequence,shows,variants,mlDigits})',{structuredClone})
 const examples=id=>shows.find(s=>s.id===id).examples
 const amounts=examples('together').map(([a,b,swap])=>swap?[b,a]:[a,b])
@@ -21,6 +21,39 @@ for(const g of shows)for(const alt of variants[g.id]?[false,true]:[false])g.exam
  }
  const end=stages.at(-1)
  const pieces=(f,id)=>f.art.split('data-piece="'+id).length-1
+ if(['midzero','trydigit','putback','restunit'].includes(g.id)){
+  const [n,d]=value,q=Math.floor(n/d),r=n%d
+  assert(r>=0 && r<d && d*q+r===n)
+  const rows={midzero:[606,609,612],trydigit:[62,72,91],putback:[13,15,12],restunit:[70,80,800]}
+  assert.equal(n,rows[g.id][i])
+  assert.equal(d,{midzero:3,trydigit:24,putback:4,restunit:i===2?300:30}[g.id])
+  const equation=n+' ÷ '+d+' ＝ '+q+(r?' あまり '+r:'')
+  assert(end.art.includes('>'+equation+'<'))
+  if(g.id==='midzero'){
+   assert.equal(Math.floor(q/10)%10,0)
+   if(!alt)for(const s of stages)assert.equal(pieces(s,'hundred')*100+pieces(s,'one'),n)
+  }
+  if(g.id==='trydigit'){
+   const trial=alt&&n===72?2:Math.floor(n/20)
+   const erase=stages.filter(s=>s.tool?.erase)
+   assert.equal(erase.length,Number(trial!==q))
+   if(trial<q)assert(n-d*trial>=d)
+   if(trial>q)assert(d*trial>n)
+   if(trial!==q)assert(erase[0].art.includes('>'+trial+' → '+q+'<'))
+   if(alt&&n===72)assert(erase[0].spoken.includes('よんじゅうハチ'))
+  }
+  if(g.id==='putback'){
+   assert(end.art.includes('>4 × 3 ＋ '+r+' ＝ '+n+'<'))
+   if(alt)assert.equal(end.art.split('data-trace=').length-1,q+Number(!!r))
+   else for(const s of stages)assert.equal(pieces(s,'bead'),n)
+  }
+  if(g.id==='restunit'){
+   const unit=d/3
+   assert.equal((n/unit%3)*unit,r)
+   assert(stages[4].art.includes('>'+unit+' × '+r/unit+' ＝ '+r+'<'))
+   if(!alt)for(const s of stages)assert.equal(pieces(s,'unit')*unit,n)
+  }
+ }
  // The notation, exchange direction and narration are specific to these
  // lessons. A new operand pair needs a deliberate review of those steps.
  if(['addpen','subpen','mulpen','divpen'].includes(g.id)){
