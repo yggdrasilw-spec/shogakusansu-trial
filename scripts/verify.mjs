@@ -41,6 +41,10 @@ for (const file of ['engine.mjs','batches.mjs','ui.mjs','style.css','reviewed-ch
 delete reportFiles['checkup/reviewed-choices.mjs'];
 delete reportFiles['checkup/contrast-items.mjs'];
 delete reportFiles['checkup/refutation-items.mjs'];
+// Four secondary destinations (lectures 29–31) postdate the frozen 78bb327 registry.
+const registryBytes=fs.readFileSync(path.join(root,'docs','sansu-db-links.js'));
+assert.deepEqual(manifest.files['sansu-db-links.js'],{bytes:registryBytes.length,sha256:digest(registryBytes)});
+reportFiles['sansu-db-links.js']={bytes:94674,sha256:'081f2664a90ac42035ee35659b39bd3c9136a4f54ab37ae2597a3caef2776822'};
 // Freeze the pre-beta entry and checkup files at 78bb327 before checking older report layers.
 bindReportBase({artifact_sha256:'a237a82aa51705c8b17a01d91efa6f5237e1dba28fc1a31cf54016e697ac0693',files:{
   'checkup/engine.mjs':{bytes:34980,sha256:'c0bb6030cf0c6ca849ba7adf47b59e87990eb91b0e103c6daf6198363ed6613e'},

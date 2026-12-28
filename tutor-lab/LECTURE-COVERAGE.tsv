@@ -16,7 +16,7 @@ d5-pie-band	全体を基準にしたグラフ	未着手			tb-d5-pie-band	g5-rati
 d5-pie-band-create	帯グラフにする割合	未着手	d5-pie-band		tb-d5-pie-band-create	part-graphs/2 part-graphs/4	part-graphs/2							専用の説明部品を要探索
 d5-pie-band-read	帯グラフの割合を読む	未着手	d5-pie-band		tb-d5-pie-band-read	part-graphs/3 part-graphs/5 part-graphs/6 part-graphs/8	part-graphs/3							専用の説明部品を要探索
 d5-stat-analyze	問いに合う分析	未着手			tb-d5-stat-analyze	part-graphs/7								専用の説明部品を要探索
-d5-stat-conclude	根拠と結論を結ぶ	直接接続不足			tb-d5-stat-conclude									固有の練習先を要照合
+d5-stat-conclude	根拠と結論を結ぶ	講義あり			tb-d5-stat-conclude	g5-ratio-two-bases/1			pollpair	tape-diagram percentView / upper-curriculum-operations ratioPair	g5-ratio-two-bases/1	希望者の数と、全体の幅をそろえた希望率を見比べ、調べた2組に限って結論を述べる。	人数だけで判断→同じ割合のまま10人あたりへ	学習効果未検証	Bの希望者4・6・8人	Aは5人中3人、Bの全体10人	Bの人数が多くても割合はAが高い・同じ・Bが高い
 d5-stat-cycle	統計の問題解決の順	直接接続不足		d5-pie-band x-all-model	tb-d5-stat-cycle									固有の練習先を要照合
 d5-stat-plan	公平な調査計画	直接接続不足			tb-d5-stat-plan									固有の練習先を要照合
 d5-stat-problem	調べられる問い	直接接続不足		d5-stat-cycle	tb-d5-stat-problem									固有の練習先を要照合
@@ -26,9 +26,9 @@ d6-center	代表値としての平均	未着手	d5-average d6-median d6-mode		tb
 d6-critical	資料からいえる範囲	未着手	d6-stat-choice		tb-d6-critical	g6-study-conditions/1 data-investigation/7 data-investigation/8 compare-conditions/1 compare-conditions/2 compare-conditions/3	data-investigation/7							専用の説明部品を要探索
 d6-distribution	分布の散らばり	未着手		d3-classify-table d6-dotplot d6-histogram	tb-d6-distribution	data-investigation/3 data-investigation/8	data-investigation/3							専用の説明部品を要探索
 d6-dotplot	ドットプロットの度数	未着手			tb-d6-dotplot	data-investigation/3	data-investigation/3							専用の説明部品を要探索
-d6-histogram	階級の境界を読む	未着手			tb-d6-histogram	data-investigation/1 data-investigation/2 data-investigation/8	data-investigation/1							専用の説明部品を要探索
-d6-median	並べて中央の値	未着手			tb-d6-median	data-investigation/5 data-investigation/8	data-investigation/5							専用の説明部品を要探索
-d6-mode	最も多い値	未着手			tb-d6-mode	data-investigation/6 data-investigation/8	data-investigation/6							専用の説明部品を要探索
+d6-histogram	階級の境界を読む	講義あり			tb-d6-histogram	data-investigation/1 data-investigation/2 data-investigation/8	data-investigation/1		classmark	grade6-relations-stats-visuals assigned / histogram	data-investigation/1	同じ4人に加わる1人を動かして、階級に分け、1人を縦の1目盛りに写す。	境界を二度数える→左端に入れる。横の分と縦の人数を分ける	学習効果未検証	5・6・10分	3・7・9・11分と階級幅4分	6分は中央の階級に入り、10分は次へ。度数2→3→2
+d6-median	並べて中央の値	講義あり			tb-d6-median	data-investigation/5 data-investigation/8	data-investigation/5		midpair	grade6 sortValues / median / dotplot	data-investigation/5	記録を並べ替えて両端を対で除き、残る人数で読み方を変える。	記録した順の中央→目盛り上の点を左右から追う	学習効果未検証	5人に6分の1人を追加し、その1人を5分に	元の5人と時間の単位	中央の1人または2人の平均。4分、5分、4.5分
+d6-mode	最も多い値	講義あり			tb-d6-mode	data-investigation/6 data-investigation/8	data-investigation/6		tallest	app-96 heikin-narasu-render bead columns / grade6 modes	data-investigation/6	1人1枚を積み、人数が最多の列から冊数へ視線を戻す。表の人数と冊数を上下で対応。	最多人数を答える→表の下段から上段を読む	学習効果未検証	最後の1人だけ4・2・5冊	残る6人の読書冊数	高さは人数、最頻値は冊数。同じ高さの最多が3列もある
 d6-stat-choice	代表値の選択	未着手	d5-stat-cycle	d6-center d6-distribution	tb-d6-stat-choice	g6-study-conditions/1 data-investigation/6 data-investigation/8 compare-conditions/1 compare-conditions/2 compare-conditions/3	data-investigation/6							専用の説明部品を要探索
 f2-simple-frac	同じ大きさに分けた一つ分	講義あり	n1-equal-share		tb-f2-simple-frac	fraction/1 fraction/2 fraction/3 fraction/4 fraction/5 fraction/6 fraction/7	fraction/3		faircut	fraction-data.js widths / onaji_okisa_bunsuu.html tape	fraction/1	紙の切れを重ねて不ぞろいを確かめ、同じ幅に切り直す。板チョコは同じ個数ずつ配る。	切れの数だけで判断→端を合わせるか一対一に配る	学習効果未検証	2、3、4人	同じ紙1枚、または同じ12粒の板チョコ	同じ大きさに分けて初めて一つ分が何分の一と言える
 f3-dec-addsub	小数の足し算 / 小数の引き算	未着手	f3-dec-meaning		s3-dec-add s3-dec-sub	decimal-add-sub/1 decimal-add-sub/2 decimal-add-sub/3 decimal-add-sub/4 decimal-add-sub/5 decimal-add-sub/6	decimal-add-sub/1							専用の説明部品を要探索

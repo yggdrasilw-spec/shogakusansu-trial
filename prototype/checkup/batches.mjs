@@ -54,6 +54,7 @@ const establishedStages=new Map([
   ['G4B4SYM',{target:'x4-symbol-expression',topic:'tb-x4-symbol-expression',stage:'concept-bridges/2'}],
   ['G5B2EXPR',{target:'x5-quantity-expression',topic:'tb-x5-quantity-expression',stage:'simple-proportion/8'}],
   ['G5B2MEASURE',{target:'m-equivalence',topic:'tb-m-equivalence',stage:'unit-speed/10'}],
+  ['G5B3CONCLUDE',{target:'d5-stat-conclude',topic:'tb-d5-stat-conclude',stage:'g5-ratio-two-bases/1'}],
   ['G5B3FRACORDER',{target:'f5-frac-order-diffden',topic:'tb-f5-frac-order-diffden',stage:'fraction-add-subtract/8'}],
   ['G5B4EXPRREAD',{target:'x5-expression-read-general',topic:'tb-x5-expression-read-general',stage:'simple-proportion/9'}],
   ['G6FRULE',{target:'o6-frac-properties',topic:'tb-o6-frac-properties',stage:'fraction-distributive/1'}],

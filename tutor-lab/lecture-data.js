@@ -122,5 +122,9 @@ const shows=[
  ["startgift","r5-proportional-assumption","はじめの シール","同じずつ ふえても","tb-r5-proportional-assumption","simple-proportion/6",[[2,0],[2,2],[3,1]],"毎日もらう青と最初の黄を分ける。初日の2組と2日目の実物を比べ、別の図では0日目の点から追う。","ichiji_kansu_lab_v11 plotLab / prop-assess"],
  ["waterline","r6-proportion","比例の グラフ","時間と 水の 量","s6-proportion","proportional-change/4",[[2,2],[2,3],[1.5,4]],"空の水そうに一定の速さで入れる。時間と水量を順に横軸と縦軸へ写す。別の図は表の一組から点を打ち、原点と結ぶ。","ichiji_kansu_lab_v11 renderLab / grade6-relations-stats-visuals coordinatePicture"],
  ["fixedshare","r6-inverse-prop","反比例の わけ方","人数と 1人分","s6-inverse","proportional-change/5",[[8,2,4],[12,2,6],[18,3,6]],"総数を変えず、1人の列を2人分または3人分に分ける。別の図では縦横を入れ替えず長方形を組み直し、積を確かめる。","grade6-relations-stats relationTable / ichiji_kansu_lab_v11 customTable"],
+ ["classmark","d6-histogram","階級と 度数","境目と 棒の 高さ","tb-d6-histogram","data-investigation/1",[[5],[6],[10]],"同じ4人に加わる1人を動かして、階級に分け、1人を縦の1目盛りに写す。","grade6-relations-stats-visuals assigned / histogram"],
+ ["midpair","d6-median","中央の 記録","両はしから 1人ずつ","tb-d6-median","data-investigation/5",[[7,2,9,4,3],[7,2,9,4,3,6],[7,2,9,4,3,5]],"記録を並べ替えて両端を対で除き、残る人数で読み方を変える。","grade6 sortValues / median / dotplot"],
+ ["tallest","d6-mode","最頻値","多いのは 何冊の 人","tb-d6-mode","data-investigation/6",[[4,2,5,4,3,2,4],[4,2,5,4,3,2,2],[4,2,5,4,3,2,5]],"1人1枚を積み、人数が最多の列から冊数へ視線を戻す。表の人数と冊数を上下で対応。","app-96 heikin-narasu-render bead columns / grade6 modes"],
+ ["pollpair","d5-stat-conclude","人数と 割合","調べた 2組を 比べる","tb-d5-stat-conclude","g5-ratio-two-bases/1",[[4],[6],[8]],"希望者の数と、全体の幅をそろえた希望率を見比べ、調べた2組に限って結論を述べる。","tape-diagram percentView / upper-curriculum-operations ratioPair"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows

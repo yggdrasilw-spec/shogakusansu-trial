@@ -11,7 +11,7 @@ const server=require('./preview.cjs')()
  p.on("response",r=>{if(r.status()>=400)errors.push([r.status(),r.url()])})
  p.on("pageerror",e=>errors.push(e.message))
  await p.addInitScript(()=>{window.voiced=[];document.addEventListener("playing",e=>window.voiced.push(e.target.currentSrc),true);const play=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){this.addEventListener("playing",()=>window.voiced.push(this.currentSrc),{once:true});return play.call(this)}})
- for(const g of require("./lecture-data.js").filter(g=>['integers','reduce','common','order','hands','hours','seconds','elapsed','align','copy','centimetre','millimetre','pace','patch','squareunit','rectangle','interval','offset','needle','kilo','hundred','emptyplace','hundredrest','thousand','parity','multiple','divisor','greatest','twos','gridstep','inverse','meeting','addpen','subpen','mulpen','divpen','midzero','trydigit','putback','restunit','chainadd','pastzero','tensrow','addrows','hundredths','pointsum','growten','splitten','ofset','crossgrid','howmany','flipunit','faircut','halfmark','decimalmark','threeways','repeatfrac','sharefrac','blendfrac','splitprod','sidestick','fanopen','zeroray','straightcorners','slideguide','sidepairs','tilehalf','buildbox','needleturn','equalturn','rollrim','morelayers','foldpair','cubicstep','fanstrip','tripile','strawbox','edgegap','twocaps','wrapwalls','perbox','yardrate','pacecar','triptime','switchref','goalpct','warimark','findbase','endmark','frontback','samepack','splitpool','tblgrow','startgift','waterline','fixedshare'].includes(g.id))){
+ for(const g of require("./lecture-data.js").filter(g=>['integers','reduce','common','order','hands','hours','seconds','elapsed','align','copy','centimetre','millimetre','pace','patch','squareunit','rectangle','interval','offset','needle','kilo','hundred','emptyplace','hundredrest','thousand','parity','multiple','divisor','greatest','twos','gridstep','inverse','meeting','addpen','subpen','mulpen','divpen','midzero','trydigit','putback','restunit','chainadd','pastzero','tensrow','addrows','hundredths','pointsum','growten','splitten','ofset','crossgrid','howmany','flipunit','faircut','halfmark','decimalmark','threeways','repeatfrac','sharefrac','blendfrac','splitprod','sidestick','fanopen','zeroray','straightcorners','slideguide','sidepairs','tilehalf','buildbox','needleturn','equalturn','rollrim','morelayers','foldpair','cubicstep','fanstrip','tripile','strawbox','edgegap','twocaps','wrapwalls','perbox','yardrate','pacecar','triptime','switchref','goalpct','warimark','findbase','endmark','frontback','samepack','splitpool','tblgrow','startgift','waterline','fixedshare','classmark','midpair','tallest','pollpair'].includes(g.id))){
  await p.goto(root+"tutor-lab/#watch/"+g.id)
  await p.locator('#filmCaption').waitFor()
  const spoken=await p.evaluate(id=>lecture.sequence(lecture.shows.find(x=>x.id===id),0,false)[0].spoken,g.id)
@@ -30,7 +30,7 @@ const server=require('./preview.cjs')()
  await p.waitForFunction(t=>document.getElementById('filmCaption')?.textContent===t,m)
  if(await p.locator('[data-movie=voice]').getAttribute('aria-pressed')==='true')await p.locator('[data-movie=voice]').tap()
  for(let i=0;i<14&&!await p.locator('#follow').isVisible();i++)await p.locator('#filmNext').press('Enter')
- await p.locator('#follow a[href*="topic="]').tap()
+ await p.locator('#follow a[href^="../?topic="]').tap()
  await p.waitForFunction(t=>document.querySelector('#topic')?.value===t,g.topic)
  console.log('PASS audio/restore/topic',g.id,g.topic)
  }

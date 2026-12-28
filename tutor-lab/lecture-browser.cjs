@@ -61,7 +61,7 @@ const shows=require('./lecture-data.js'),out=path.resolve(__dirname,'../../sansu
   await go(g.id)
   if(await p.locator('[data-movie=voice]').getAttribute('aria-pressed')==='true')await click('voice')
   assert.equal(await p.locator('#movie input').count(),0)
-  if(['together','packs','times','pour','litre','mean','milli','tenths','parts','point','farther','join','redivide','ribbon','boundary','unbundle','quotient','integers','reduce','common','order','hands','hours','seconds','elapsed','align','copy','centimetre','millimetre','pace','patch','squareunit','rectangle','interval','offset','needle','kilo','hundred','emptyplace','hundredrest','thousand','parity','multiple','divisor','greatest','twos','gridstep','inverse','meeting','addpen','subpen','mulpen','divpen','midzero','trydigit','putback','restunit','chainadd','pastzero','tensrow','addrows','hundredths','pointsum','growten','splitten','ofset','crossgrid','howmany','flipunit','faircut','halfmark','decimalmark','threeways','repeatfrac','sharefrac','blendfrac','splitprod','sidestick','fanopen','zeroray','straightcorners','slideguide','sidepairs','tilehalf','buildbox','needleturn','equalturn','rollrim','morelayers','foldpair','cubicstep','fanstrip','tripile','strawbox','edgegap','twocaps','wrapwalls','perbox','yardrate','pacecar','triptime','switchref','goalpct','warimark','findbase','endmark','frontback','samepack','splitpool','tblgrow','startgift','waterline','fixedshare'].includes(g.id)){
+  if(['together','packs','times','pour','litre','mean','milli','tenths','parts','point','farther','join','redivide','ribbon','boundary','unbundle','quotient','integers','reduce','common','order','hands','hours','seconds','elapsed','align','copy','centimetre','millimetre','pace','patch','squareunit','rectangle','interval','offset','needle','kilo','hundred','emptyplace','hundredrest','thousand','parity','multiple','divisor','greatest','twos','gridstep','inverse','meeting','addpen','subpen','mulpen','divpen','midzero','trydigit','putback','restunit','chainadd','pastzero','tensrow','addrows','hundredths','pointsum','growten','splitten','ofset','crossgrid','howmany','flipunit','faircut','halfmark','decimalmark','threeways','repeatfrac','sharefrac','blendfrac','splitprod','sidestick','fanopen','zeroray','straightcorners','slideguide','sidepairs','tilehalf','buildbox','needleturn','equalturn','rollrim','morelayers','foldpair','cubicstep','fanstrip','tripile','strawbox','edgegap','twocaps','wrapwalls','perbox','yardrate','pacecar','triptime','switchref','goalpct','warimark','findbase','endmark','frontback','samepack','splitpool','tblgrow','startgift','waterline','fixedshare','classmark','midpair','tallest','pollpair'].includes(g.id)){
    await p.setViewportSize({width:320,height:720})
    await click('change')
    await click('variant')
@@ -89,11 +89,11 @@ const shows=require('./lecture-data.js'),out=path.resolve(__dirname,'../../sansu
   }
   for(let k=0;k<20&&!await p.locator('#follow').isVisible();k++)await p.locator('#filmNext').press('Enter')
   await p.waitForSelector('#follow')
-  assert.equal(await p.locator('#follow a[href*="topic="]').getAttribute('href'),'../?topic='+g.topic)
+  assert.equal(await p.locator('#follow a[href^="../?topic="]').getAttribute('href'),'../?topic='+g.topic)
   assert.deepEqual(await events(),previous)
   await shot(g.id)
   if((i<8||i>=11)&&(!live||i===0||i>=11)){
-   await p.locator('#follow a[href*="lecture="]').tap()
+   await p.locator('#follow a[href*="lecture="]').first().tap()
    await p.waitForSelector('a[href*="return=practice"]')
    assert.equal(new URL(p.url()).hash,'#'+g.route)
    await p.waitForSelector('#app .lesson-panel')
@@ -424,7 +424,7 @@ const shows=require('./lecture-data.js'),out=path.resolve(__dirname,'../../sansu
  await p.goto(base+'tutor-lab/#watch/ten')
  await wait();await click('voice')
  while(!await p.locator('#follow').isVisible())await click('next')
- await p.locator('#follow a[href*="topic="]').tap()
+ await p.locator('#follow a[href^="../?topic="]').tap()
  await p.waitForFunction(()=>document.querySelector('#topic')?.value==='a-complement')
  await p.goto(base+'tutor-lab/#watch/carry')
  await wait();await click('voice')
