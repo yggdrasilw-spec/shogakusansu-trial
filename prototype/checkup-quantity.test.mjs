@@ -365,6 +365,92 @@ test('column exchange practice, external links, and hints never count as indepen
   }
 });
 const quotients=bank.families.find(f=>f.code==='G5DIVCALC');
+const benchmark=bank.families.find(f=>f.code==='G5FEQ');
+test('each benchmark compares equal wholes or generates a numerator with an unchanged value',()=>{
+  const f=benchmark,tasks=[...f.items,...f.retryPair];
+  const answers=['2','6','1','3','12','3','2','4','1'];
+  const pairs=new Set(['2/3 3/4','3/5 5/8','2/6 3/9','3/4 5/8']);
+  assert.equal(tasks.length,9);
+  for(const [i,q] of tasks.entries()){
+    const {a,b,c,d,phase}=q.benchmark;
+    assert.equal(q.edition,22);assert.equal(q.answer,answers[i]);assert.equal(!!q.component,i===1||i===2);
+    assert.equal(M.responseUnit(q),null);
+    assert.equal(phase,['cards','missing','strips','cards','missing','line','cards','missing','line'][i]);
+    const [n,k]=E.oracle(q);assert.equal(n,k*BigInt(q.answer));
+    if(c===null){
+      assert.equal(a*d,Number(q.answer)*b);assert.equal(q.choices,undefined);
+    }else{
+      assert.deepEqual(q.choices.map(x=>q.labels[x-1]),['A の方が大きい','同じ大きさ','B の方が大きい']);
+      assert.equal(q.answer,a/b>c/d?'3':a/b<c/d?'2':'1');
+    }
+    const key=[a+'/'+b,(c??q.answer)+'/'+d].sort().join(' ');
+    assert.ok(!pairs.has(key));pairs.add(key);
+    if(i<4)for(const [h,v] of Object.entries(q.predictions)){
+      assert.notEqual(q.answer,v);
+      if(h==='H1'){
+        if(c===null)assert.equal(+v-a,d-b);
+        else {assert.equal(c-a,d-b);assert.equal(v,'1');}
+      }else assert.equal(v,b<d?'3':'2');
+    }
+  }
+});
+test('a constant button, isolated miss or conflicting followup cannot establish a comparison pattern',()=>{
+  const f=benchmark;
+  for(const values of [['1','6','1'],['3','1','2'],['1','11','3'],['3','2','1'],['3','3','3'],['1','1','1']]){
+    const r=run(f);for(const v of values)r.answer(v);assert.equal(r.tip,null);assert.equal(r.o.focusAttempts,2);
+  }
+  for(const [a,i,b,c] of [['1',1,'１１','1'],['3',2,'2','2']]){
+    for(const mode of ['match','hint','reading','input','unsure','support','guess','skip']){
+      const r=run(f);r.answer(a);assert.equal(r.q,f.items[i]);assert.equal(r.tip,null);
+      for(const v of ['6/16','6こ','6.0'])assert.throws(()=>r.answer(v),/invalid_input/);
+      assert.equal(r.s.answers.length,1);
+      if(mode==='hint')r.act('hint');else r.answer(b,mode==='match'?null:mode);
+      assert.equal(r.tip,null);assert.equal(r.o.focusAttempts,1);
+      if(r.q){assert.equal(r.q,f.items[3]);r.answer(c);}
+      assert.equal(r.tip,mode==='match'?f.hypotheses[i-1]:null);
+      assert.equal(r.o.pendingDate,null);
+    }
+    const r=run(f),survey=E.transition(bank,E.create(),'start',{grade:5,revision:0},t);
+    Object.assign(r.s,{scope:survey.scope,queue:['G4EQUIV'],routing:{...survey.routing,frontier:5,
+      why:{kind:'breadth',to:f.code,item:r.q.id},tallies:{5:{anchors:1,correct:0}}}});
+    for(const v of [a,b,c])r.answer(v);
+    assert.equal(r.s.routing.practice.code,f.code);assert.equal(r.s.routing.detours,0);
+  }
+});
+test('saved old comparison codes retain their original meaning and never support the new tips',()=>{
+  for(const q of benchmark.items){
+    const r=run(benchmark);r.s.active=q.id;delete r.s.activeEdition;
+    assert.equal(r.q,q.legacy);assert.equal(r.q.choices.length,3);
+    r.answer(q.legacy.answer);assert.equal(r.s.answers.at(-1).result,'correct');assert.equal(r.tip,null);
+    assert.equal(r.o.legacyChoices,true);
+  }
+});
+test('a fresh numerator and comparison on a number line are required before the delayed check',()=>{
+  const f=benchmark,code=f.code;
+  for(const second of [false,true])for(const mode of ['wrong','hint','input','reading','support','guess','unsure']){
+    const r=run(f);r.answer('2');assert.equal(r.o.status,'more');
+    r.act('independent',{code});if(second)r.answer('12');
+    if(mode==='hint')r.act('hint');else if(mode==='wrong')r.answer(second?'2':'14');else r.answer(r.q.answer,mode);
+    assert.equal(r.o.pendingDate,null);
+    if(r.s.step==='summary')r.act('practice',{code});
+    const n=r.s.answers.length;r.act('external');assert.equal(r.s.answers.length,n);
+    r.act('independent',{code});
+    for(const q of f.retryPair){assert.equal(r.q,q);assert.equal(r.o.pendingDate,null);r.answer(q.answer);}
+    const due=t+2*E.DAY;
+    assert.equal(r.o.status,'independent');assert.equal(r.o.pendingDate,due);
+    const later=at=>E.transition(bank,r.s,'delayed',{revision:r.s.revision,code},at);
+    assert.throws(()=>later(due-1),/not_due/);
+    const d=later(due);assert.equal(E.current(bank,d),f.items[6]);
+    const done=E.transition(bank,d,'answer',{revision:d.revision,value:'2',reason:second?'support':null},due);
+    assert.equal(E.observation(bank,done,code,due).status,second?'independent':'delayed');
+  }
+  const r=run(f);r.answer('2');
+  for(const pair of [f.items.slice(4,6),f.retryPair]){
+    r.act('independent',{code});assert.equal(r.q,pair[0]);r.answer(pair[0].answer);r.act('hint');
+  }
+  assert.equal(E.nextCheck(f,r.s,bank),undefined);assert.equal(r.o.pendingDate,null);
+});
+
 const fractionDecimal=bank.families.find(f=>f.code==='G5B3FRACDEC');
 test('nine distinct terminating quotients, with exact reciprocal distractors and independent diagram keys',()=>{
   const f=fractionDecimal,tasks=[...f.items,...f.retryPair];

@@ -146,7 +146,7 @@ export function withRefutations(f){
 export function reviewLink(f,tip,registry,task){
   const r=f.review||f.quantityReview;
   const index=f.hypotheses.indexOf(tip);
-  const part=task?.oracle==='onCommonGrid'||task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor||task?.fractionProduct||task?.mixedNumber||task?.fractionDecimal)&&task.role==='transfer'?r.transfer:null;
+  const part=task?.oracle==='onCommonGrid'||task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor||task?.fractionProduct||task?.mixedNumber||task?.fractionDecimal||task?.benchmark)&&task.role==='transfer'?r.transfer:null;
   const topic=part?.topic||r.topics?.[index]||r.topic||f.topic,stage=part?.stage||r.stages?.[index]||r.stage||f.stage;
   const step=r.local?null:registry?.steps.find(([id,,...topics])=>id===stage&&topics.includes(topic));
   return {topic,step,guide:part?.guide||r.guides[index]||f.practice};
@@ -1007,7 +1007,49 @@ function withFractionDecimal(f){
       examples:[{phase:'share',n:3,d:8},{phase:'grid',n:6,d:100},{phase:'line',n:6,d:4,start:1}]}};
 }
 
+function withFractionBenchmark(f){
+  // The two cards differ by the same additive shift on top and bottom.
+  // Reverse the larger side on the repeat. A selected tie requires a
+  // generated numerator on a fresh pair before suggesting a pattern.
+  const specs=[[3,7,5,9],[3,8,null,16],[6,8,3,4],[5,8,2,5],[4,5,null,15],
+    [5,6,7,9],[4,9,6,11],[2,7,null,14],[4,6,8,12]];
+  const tasks=specs.map(([a,b,c,d],i)=>{
+    const retry=i>=7,base=f.items[retry?i-3:i],blank=c===null;
+    const phase=blank?'missing':i===2?'strips':base.role==='transfer'?'line':'cards';
+    const context=blank?a+'/'+b+' ＝ □/'+d:a+'/'+b+' と '+c+'/'+d;
+    const display=blank?'左右の分数を同じ大きさにします。□ に入る数はいくつですか。':
+      phase==='strips'?'同じ長さの帯です。色の部分の長さを比べましょう。':
+      phase==='line'?'数直線の点 A が表す数と、分数 B を比べましょう。':'A と B の大きさを比べましょう。';
+    // fractionOrder returns 1 for equality, 2 for B larger, 3 for A larger.
+    const labels=['同じ大きさ','B の方が大きい','A の方が大きい'];
+    const predictions=i===1?{H1:String(a+d-b)}:i===2?{H2:'2'}:
+      i<4?{H1:'1',H2:b<d?'3':'2'}:{};
+    const q={...base,edition:22,context,display,benchmark:{a,b,c,d,phase},predictions,
+      prompt:display+'\n'+context,format:'integer',
+      ...(blank?{quantity:true,choices:undefined,oracle:'equalNumerator',args:[a,b,d],answer:String(a*d/b)}:
+        {labels,legend:'一つ選びましょう',choices:['3','1','2'],oracle:'fractionOrder',args:[a,b,c,d],
+          answer:a*d===c*b?'1':a*d<c*b?'2':'3'}),
+      ...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    if(i===0)q.contrast={[predictions.H1]:2,[predictions.H2]:3};
+    if(i===1||i===2)Object.assign(q,{component:true,purpose:blank?'同じ大きさの分数を作ります。':'今度は帯で確かめます。'});
+    if(i===3)q.purpose='別の分数で確かめます。';
+    return q;
+  });
+  const title='分数の大きさを比べる',practice='どちらの帯も全体が 1 です。点線は半分の場所です。色の端は、点線の左ですか、右ですか。';
+  const hypotheses=['分子と分母に同じ数を足すと大きさが変わらないと考えた場合','分母が小さい方をいつも大きいと考えた場合'];
+  return {...f,title,claim:title,practice,process:practice,items:tasks.slice(0,7),retryPair:tasks.slice(7),
+    hypotheses,models:hypotheses.join('／'),
+    observedScope:'分数の大小と、同じ大きさへの書きかえを確かめます。比べ方は答えだけでは分かりません。',
+    quantityReview:{stage:'g5-compare-converted/1',stages:['fraction-add-subtract/1','g5-compare-converted/1'],
+      guides:['上の帯のどの 1 切れも、下では 3 つに分けました。色の端は動きません。色の切れ数は何倍になりましたか。',practice],
+      unitLesson:['redivide','「等しい分数」を見る'],
+      transfer:{stage:'number-representations/1',topic:'tb-f5-frac-meaning-integrate',
+        guide:'0 から 1 までの区切りを数えましょう。0 から A までいくつ進みますか。A を分数に直したら、B と同じ分母にそろえて比べられます。'},
+      examples:[{a:1,b:5,c:3,d:15,phase:'strips'},{a:3,b:8,c:6,d:10,phase:'half'},{a:3,b:5,c:7,d:10,phase:'line'}]}};
+}
+
 export function withQuantities(f){
+  if(f.code==='G5FEQ')return withFractionBenchmark(f);
   if(f.code==='G5B3FRACDEC')return withFractionDecimal(f);
   if(f.code==='G5COMMON')return withCommonDenominator(f);
   if(f.code==='G5REDUCE')return withReduction(f);

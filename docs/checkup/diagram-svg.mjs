@@ -707,6 +707,40 @@ function fractionDivisorDiagram({a,b,c,d,phase}){
   return svg;
 }
 
+function benchmarkDiagram({a,b,c,d,phase}){
+  const pair='A は '+b+' 分の '+a+'、B は '+d+' 分の '+c;
+  if(phase==='line'){
+    const {svg,line,dot,text}=canvas(146,'0 から 1 を '+b+' 等分し、0 から右に '+a+' 目もり進んだ点 A。B は '+d+' 分の '+c);
+    const {mark,frac}=fractionMarks(svg,line);
+    const x=i=>18+264*i/b;
+    line(18,42,282,42);
+    for(let i=0;i<=b;i++)line(x(i),i&&i<b?35:30,x(i),i&&i<b?49:54);
+    mark(x(a),17,'A',18);dot(x(a),42,5);text(18,75,'0');text(282,75,'1');
+    mark(111,110,'B',18);frac(166,110,c,d);
+    return svg;
+  }
+  if(phase==='strips'||phase==='half'){
+    const half=phase==='half';
+    const {svg,line,text,rect}=canvas(152,'同じ長さの帯。色の部分は '+pair+(half?'。中央に半分の線。':'。'));
+    for(const [n,k,y,id] of [[a,b,38,'A'],[c,d,114,'B']]){
+      text(14,y-10,id+'　'+n+'/'+k,'start');
+      for(let j=0;j<k;j++)rect(15+j*270/k,y,270/k,27,j<n?'#65b9cb':'#fff');
+    }
+    if(half){
+      text(150,22,'半分');
+      line(150,28,150,148,'#994400',{'stroke-dasharray':'5 3','stroke-width':2});
+    }
+    return svg;
+  }
+  const blank=phase==='missing';
+  const {svg,line}=canvas(82,blank?b+' 分の '+a+' は '+d+' 分の 四角':pair);
+  const {mark,frac}=fractionMarks(svg,line);
+  if(blank)mark(150,41,'＝');
+  else {mark(36,41,'A',18);mark(184,41,'B',18);}
+  frac(86,41,a,b);frac(234,41,blank?'□':c,d);
+  return svg;
+}
+
 function fractionDecimalDiagram({n,d,phase,start}){
   if(phase==='share'){
     const {svg,rect,text}=canvas(138,n+' L を '+d+' 人で等分。上は 1 L ずつ、下の最初の 1 区切りが 1 人分。');
@@ -843,6 +877,7 @@ function mixedNumberDiagram({w,r,d,phase}){
 }
 
 export function renderQuestionDiagram(q){
+  if(q.benchmark)return {prompt:q.display,svg:benchmarkDiagram(q.benchmark)};
   if(q.fractionDecimal)return {prompt:q.display,svg:fractionDecimalDiagram(q.fractionDecimal)};
   if(q.commonGrid)return {prompt:q.display,svg:commonGridDiagram(q.commonGrid)};
   if(q.reduction)return {prompt:q.display,svg:reductionDiagram(q.reduction)};
