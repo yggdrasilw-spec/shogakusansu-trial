@@ -130,5 +130,13 @@ const shows=[
  ["barcap","d3-bar-create","棒の 高さ","表から 棒グラフへ","tb-d3-bar-create","bar-table/4",[[2,8],[4,8],[4,0]],"表の人数に目印を置き、横に移して棒の上端を決める。","comparison-model cp-sight / renderLab + plotLab"],
  ["dotstack","d6-dotplot","点と 人数","横は 冊数、縦は 人数","tb-d6-dotplot","data-investigation/3",[[1,3,3,4,5],[1,2,3,4,5],[1,2,4,4,5]],"1人1枚の読書記録を同じ横位置に積む。3冊の列を下からたどる。","grade6-relations-stats-visuals dotplot / renderLab"],
  ["dotspan","d6-distribution","記録の 広がり","いちばん 小さい値と 大きい値","tb-d6-distribution","data-investigation/3",[[3,4,4,4,5],[1,3,4,5,7],[2,3,4,5,6]],"同じ目盛りで2組の両端を結び、幅をそろえて比べる見方も示す。","grade6-relations-stats-visuals dotsPicture / cp-spacing-band"],
+ ["fruitrow","d1-picture","えを ならべる","りんごの れつ","tb-d1-picture","sort/1",[[0,1,0,1,0],[1,0,1,0,0],[1,0,1,0,1]],"果物を1個1枠に置き、りんごの列だけ数える。","sort-data compact lanes / fruit / heikin-narasu-render bead transfer"],
+ ["namegrid","d2-table-graph","ひょうと グラフ","おなじ 名前を 見つける","tb-d2-table-graph","graph/5",[[0,3],[1,3],[1,0]],"表の丸と四角を名前で列に対応させる。下から積む動きと表に戻す動き。","graph-app reordered columns / heikin-narasu-render beads"],
+ ["bargap","d3-bar","棒の ちがいと 合計","出た 分と 全部","tb-d3-bar","bar-table/5",[[2],[4],[6]],"2冊刻みの棒で上に出た部分と合計を区別し、別の見方は本を対にする。","comparison-model bar chart / heikin-narasu-render beads"],
+ ["dayrise","d4-line","折れ線の 変化","となりの 2日を 比べる","tb-d4-line","line-graph/4",[[6],[2],[4]],"指定した日の点だけをたどり、横の1日と縦の変化を分ける。別型で実物を突き合わせる。","ichiji_kansu_lab_v11 plotLab renderLab rate / GradeFourLineGraph changes"],
+ ["readtray","x2-mul-expression-read","式から まとまりへ","ひと組の 数と 組の 数","tb-x2-mul-expression-read","multiply/2",[[4,2],[4,3],[3,4]],"式の左から1組を作り、右の数だけ同じ組を作る。","kakezan_ohajiki demoAdvance / multiply buildControls"],
+ ["turntray","o2-mul-exchange","たてと 横を 入れかえる","むきを かえても 同じ 数","tb-o2-mul-exchange","multiply/4",[[3,2],[2,3],[3,3]],"同じ配列のまま囲む向きを変える。別の方法では敷板ごと90度回す。","multiply swap / pose22 / kakezan_wakeyou axes"],
+ ["cuttray","o3-distributive","一つ分を 分ける","右も 左も 同じ 列の 数","tb-o3-distributive","multiply/6",[[6,3,4],[6,3,3],[6,4,3]],"どの列も同じ位置で切る。両側の列の数を保って部分ごとの数を合わせる。","kakezan_wakeyou showCutView drawTotals / multiply cols"],
+ ["tenpacks","o2-tens-mul","十の 束で かける","束の 数から 全部の 数へ","tb-o2-tens-mul","multiply/8",[[2,3],[2,4],[4,4]],"10個の棒を1本と数え、箱の数を掛けてから個数に戻す。","kuraidorihyo drawJuuSingle / tradeTens / multiply tens"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows

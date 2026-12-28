@@ -85,6 +85,14 @@ const lecture=(()=>{
    barcap:box(20,34,28,26,sky29,ink,0)+box(65,8,28,52,sun,ink,0)+line(7,60,105,60),
    dotstack:many(4,i=>many([1,2,1,3][i],j=>bead29(22+23*i,55-j*19,9,i===1?sun:sky29))),
    dotspan:line(18,49,96,49,sea,6)+many(3,i=>bead29(18+i*39,26,10,i===1?sky29:sun)),
+   fruitrow:many(2,i=>many(3-i,j=>at('icon'+i+j,22+j*33,20+i*31,fruit(0,i?'pear':'apple',.69)))),
+   namegrid:many(2,i=>many(2+i,j=>box(25+i*34,46-j*20,26,19,i?sky29:sun,ink,2))),
+   bargap:box(18,12,30,46,sky29,ink,0)+box(63,35,30,23,mint28,ink,0)+line(15,35,100,35,red29,3),
+   dayrise:line(13,50,54,17,navy,5)+line(54,17,99,46,navy,5)+bead29(13,50,8,sun)+bead29(54,17,8,sun)+bead29(99,46,8,sky29),
+   readtray:many(2,i=>box(9,6+i*31,96,27,'white',ink,6)+many(4,j=>bead29(24+22*j,20+i*31,8,sky29))),
+   turntray:many(3,i=>box(15+i*30,6,27,56,'white',sea,6)+many(2,j=>bead29(28+i*30,21+j*25,9,i+j?sky29:sun))),
+   cuttray:many(4,i=>many(3,j=>bead29(20+i*23+(i>=2?8:0),13+j*20,8,i<2?sun:sky29))),
+   tenpacks:many(3,i=>box(6+36*i,11,31,45,mint28,ink,4)+word(22+36*i,41,'10',19)),
    fixedshare:many(12,i=>box(12+21*(i%4),7+18*Math.floor(i/4),20,17,i<6?mint28:sky29,ink,0)),
    perbox:many(2,j=>box(6+51*j,15,45,38,'#ebf9f5',sea,5)+many(2,i=>group23(19+j*51+i*20,34,0,fruit(i,'apple',.57)))),
    yardrate:many(2,i=>box(6+50*i,11,46,46,'#fff2cc',ink,4)+many(1+i,j=>group23(29+50*i+(j-i/2)*20,35,0,bunny27()))),
@@ -185,7 +193,9 @@ const lecture=(()=>{
     <h2>割合と 比</h2><div class="showgrid">${shows.slice(109,117).map(card).join('')}</div>
     <h2>比例と 反比例</h2><div class="showgrid">${shows.slice(117,121).map(card).join('')}</div>
     <h2>データの 見方</h2><div class="showgrid">${shows.slice(121,125).map(card).join('')}</div>
-    <h2>目もりと グラフ</h2><div class="showgrid">${shows.slice(125).map(card).join('')}</div>
+    <h2>目もりと グラフ</h2><div class="showgrid">${shows.slice(125,129).map(card).join('')}</div>
+    <h2>絵から 表、グラフへ</h2><div class="showgrid">${shows.slice(129,133).map(card).join('')}</div>
+    <h2>かけ算の まとまり</h2><div class="showgrid">${shows.slice(133).map(card).join('')}</div>
     <details class="former"><summary>手を うごかす 練習から はじめる</summary>${legacy}</details>
     <a href="../">算数ステップに もどる</a></section>`
  }
@@ -240,7 +250,7 @@ const lecture=(()=>{
   const caption=node('filmCaption')
   caption.textContent=f.caption
   // Keep spoken fraction names together on a narrow display.
-  caption.style.wordBreak=['farther','join','redivide','ribbon','boundary','unbundle','quotient','integers','reduce','common','order','faircut','halfmark','decimalmark','threeways','repeatfrac','sharefrac','blendfrac','splitprod','sidestick','fanopen','zeroray','straightcorners','slideguide','sidepairs','tilehalf','buildbox','needleturn','equalturn','rollrim','morelayers','foldpair','cubicstep','fanstrip','tripile','strawbox','edgegap','twocaps','wrapwalls','perbox','yardrate','pacecar','triptime','switchref','goalpct','warimark','findbase','endmark','frontback','samepack','splitpool','tblgrow','startgift','waterline','fixedshare','classmark','midpair','tallest','pollpair','tickgap','barcap','dotstack','dotspan'].includes(show.id)?'keep-all':''
+  caption.style.wordBreak=['farther','join','redivide','ribbon','boundary','unbundle','quotient','integers','reduce','common','order','faircut','halfmark','decimalmark','threeways','repeatfrac','sharefrac','blendfrac','splitprod','sidestick','fanopen','zeroray','straightcorners','slideguide','sidepairs','tilehalf','buildbox','needleturn','equalturn','rollrim','morelayers','foldpair','cubicstep','fanstrip','tripile','strawbox','edgegap','twocaps','wrapwalls','perbox','yardrate','pacecar','triptime','switchref','goalpct','warimark','findbase','endmark','frontback','samepack','splitpool','tblgrow','startgift','waterline','fixedshare','classmark','midpair','tallest','pollpair','tickgap','barcap','dotstack','dotspan','fruitrow','namegrid','bargap','dayrise','readtray','turntray','cuttray','tenpacks'].includes(show.id)?'keep-all':''
   node('voiceStatus').textContent=''
   if(from&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
    if(forward&&show.id==='tensrow'&&part===3){
@@ -272,11 +282,27 @@ const lecture=(()=>{
     bar.style.transformOrigin='0px 151px'
     animations.push(bar.animate([{transform:'scaleY('+ratio+')'},{transform:'scaleY(1)'}],{duration:770,easing:'ease-in-out'}))
    }
+   if(show.id==='namegrid'&&forward&&!other&&(part===1||part===2)){
+    const marks=film.querySelectorAll('[data-piece^="token'+(part-1)+'"]')
+    marks.forEach((mark,i)=>animations.push(mark.animate([{opacity:0},{opacity:1}],
+     {duration:220,delay:270*i,fill:'backwards'})))
+   }
    if(show.id==='barcap'&&forward&&part===3){
     const bar=film.querySelector('[data-rise]')
     if(bar){
      bar.style.transformOrigin='0px 161px'
      animations.push(bar.animate([{transform:'scaleY(0)'},{transform:'scaleY(1)'}],{duration:850,easing:'ease-in-out'}))
+    }
+   }
+   if(forward&&show.id==='readtray'){
+    const items=film.querySelectorAll('[data-piece^="tray"],[data-piece^="term"]')
+    items.forEach((el,i)=>{
+     if(!from.has(el.dataset.piece))animations.push(el.animate([{opacity:0},{opacity:1}],{duration:260,delay:i*240,fill:'backwards'}))
+    })
+   }
+   if(forward&&show.id==='tenpacks'&&part===1){
+    for(const el of film.querySelectorAll('[data-piece]')){
+     if(!from.has(el.dataset.piece))animations.push(el.animate([{opacity:0},{opacity:1}],{delay:640,duration:300,fill:'backwards'}))
     }
    }
    const next=coords()
@@ -308,6 +334,13 @@ const lecture=(()=>{
     if(show.id==='pollpair'&&!other&&g.dataset.piece.startsWith('vote0-')){
      const rect=g.querySelector('rect')
      if(rect)animations.push(rect.animate([{transform:'scaleX(.5)'},{transform:'scaleX(1)'}],{duration:770,easing:'ease-in-out'}))
+    }
+    if(show.id==='fruitrow'&&g.dataset.piece.startsWith('item')){
+     const up=forward?end:start
+     const offset=Number(g.dataset.piece.slice(4))
+     const via=up[1]>140?[[358,63],[358,up[1]]]:[[up[0],60]]
+     const path33=[...Array(offset*2+1).fill(forward?start:end),...via,...Array(10-offset*2).fill(up)]
+     path.splice(0,2,...(forward?path33:path33.reverse()))
     }
     // One record at a time. Put the lower cards down first.
     if((show.id==='tallest'||show.id==='classmark')&&g.dataset.piece.startsWith('record')){
@@ -383,7 +416,7 @@ const lecture=(()=>{
      path.splice(1,0,[start[0]+57,y],[end[0]-57,y])
     }
     if(forward&&['growten','splitten'].includes(show.id)&&g.dataset.piece==='slide1')path.unshift(start)
-    animations.push(g.animate(path.map(p=>({transform:translate(p)})),{duration:show.id==='midpair'||show.id==='tallest'?1850:show.id==='classmark'&&path.length>2?1250:770,easing:'ease-in-out'}))
+    animations.push(g.animate(path.map(p=>({transform:translate(p)})),{duration:show.id==='fruitrow'||show.id==='midpair'||show.id==='tallest'?1850:show.id==='classmark'&&path.length>2?1250:770,easing:'ease-in-out'}))
    }
   }
   controls()
@@ -465,7 +498,7 @@ const lecture=(()=>{
     ?data('bridgeExample',show.id==='halfmark'?'両方が 半分を こえたら':show.id==='blendfrac'?'帯分数の ときも みる':'1を こえる ときも みる'):''
   const practice=backToTape?data('backTape','練習の つづきへ'):Object.hasOwn(itineraries,show.id)
     ?data('practice','手を うごかす 練習')
-    :`<a href="/sansu-hitotsuzutsu/?lecture=${show.id}${['pollpair','tickgap','barcap','dotstack','dotspan'].includes(show.id)?'&amp;topic='+show.topic:''}#${show.route}">${({slideguide:"平行な 線を 引く 練習",sidepairs:"四角形を 分ける 練習",tilehalf:"2まいを 合わせる 練習",buildbox:"1段ずつ 重ねる 練習",needleturn:"直径を 分ける 練習",equalturn:"頂点を 置く 練習",rollrim:"円周を はかる 練習",morelayers:"高さを 変える 練習",foldpair:"展開図を たどる 練習",cubicstep:"立方単位を かえる 練習",fanstrip:"扇形を ならべる 練習",tripile:"三角柱の 体積の 練習",strawbox:"箱の 辺や 面を 数える 練習",edgegap:"辺と 面を くらべる 練習",twocaps:"底面から 名前を えらぶ 練習",wrapwalls:"底面を つなぐ 練習",perbox:"1m²あたりの 人数を 見る 練習",yardrate:"同じ 広さで くらべる 練習",pacecar:"1秒あたりを 求める 練習",switchref:"もとを 入れかえる 練習",goalpct:"割合を 求める 練習",warimark:"小数と ％の 練習",findbase:"もとの 量を 求める 練習",endmark:"はしに 合う 割合を えらぶ",frontback:"比の 値を 求める 練習",samepack:"等しい 比を つくる 練習",splitpool:"ぜんぶを 分ける 練習",tblgrow:"何倍かを たしかめる",startgift:"はじめの 数を 見る 練習",waterline:"表の 組を 点に する 練習",classmark:"階級に 分ける 練習",midpair:"小さい順に 並べる 練習",tallest:"最も 多い 値の 練習",pollpair:"二組の 割合を 比べる 練習",tickgap:"目もりを 読む 練習",barcap:"棒の 高さを 合わせる 練習",dotstack:"点を 数える 練習",dotspan:"2組の 点を 比べる 練習",fixedshare:"同じ 積を たしかめる",triptime:"時間を 求める 練習",sidestick:"辺の 長さで 分ける 練習",fanopen:"角を 重ねる 練習",zeroray:"目もりを 読む 練習",straightcorners:"残りの 角を 求める 練習",repeatfrac:"分数に 整数を かける 練習",sharefrac:"一人分を 帯で たしかめる",blendfrac:"帯分数や 小数を 直す 練習",splitprod:"両方に かける 練習",faircut:"紙の 分け方を えらぶ",halfmark:"分母を そろえて くらべる",decimalmark:"分数を 小数に 直す",threeways:"長さ・商・割合を たしかめる",splitten:"10倍 → 10で わる 練習",ofset:"紙を 分ける 練習",crossgrid:"分子と 分母を かける 練習",howmany:"帯で はかる 練習",flipunit:"逆数を 使う 練習"})[show.id]||"手を うごかす 練習"}</a>`
+    :`<a href="/sansu-hitotsuzutsu/?lecture=${show.id}${['pollpair','tickgap','barcap','dotstack','dotspan','fruitrow','namegrid','bargap','dayrise','readtray','turntray','cuttray','tenpacks'].includes(show.id)?'&amp;topic='+show.topic:''}#${show.route}">${({slideguide:"平行な 線を 引く 練習",sidepairs:"四角形を 分ける 練習",tilehalf:"2まいを 合わせる 練習",buildbox:"1段ずつ 重ねる 練習",needleturn:"直径を 分ける 練習",equalturn:"頂点を 置く 練習",rollrim:"円周を はかる 練習",morelayers:"高さを 変える 練習",foldpair:"展開図を たどる 練習",cubicstep:"立方単位を かえる 練習",fanstrip:"扇形を ならべる 練習",tripile:"三角柱の 体積の 練習",strawbox:"箱の 辺や 面を 数える 練習",edgegap:"辺と 面を くらべる 練習",twocaps:"底面から 名前を えらぶ 練習",wrapwalls:"底面を つなぐ 練習",perbox:"1m²あたりの 人数を 見る 練習",yardrate:"同じ 広さで くらべる 練習",pacecar:"1秒あたりを 求める 練習",switchref:"もとを 入れかえる 練習",goalpct:"割合を 求める 練習",warimark:"小数と ％の 練習",findbase:"もとの 量を 求める 練習",endmark:"はしに 合う 割合を えらぶ",frontback:"比の 値を 求める 練習",samepack:"等しい 比を つくる 練習",splitpool:"ぜんぶを 分ける 練習",tblgrow:"何倍かを たしかめる",startgift:"はじめの 数を 見る 練習",waterline:"表の 組を 点に する 練習",classmark:"階級に 分ける 練習",midpair:"小さい順に 並べる 練習",tallest:"最も 多い 値の 練習",pollpair:"二組の 割合を 比べる 練習",tickgap:"目もりを 読む 練習",barcap:"棒の 高さを 合わせる 練習",dotstack:"点を 数える 練習",dotspan:"2組の 点を 比べる 練習",fruitrow:"えを ならべる れんしゅう",namegrid:"名前を 見て うつす 練習",bargap:"ちがいと 合計の 練習",dayrise:"変化と 差の 練習",readtray:"式に 合う 組を 作る 練習",turntray:"たての 列に かえる 練習",cuttray:"一つ分を 分ける 練習",tenpacks:"十の 束に 分ける 練習",fixedshare:"同じ 積を たしかめる",triptime:"時間を 求める 練習",sidestick:"辺の 長さで 分ける 練習",fanopen:"角を 重ねる 練習",zeroray:"目もりを 読む 練習",straightcorners:"残りの 角を 求める 練習",repeatfrac:"分数に 整数を かける 練習",sharefrac:"一人分を 帯で たしかめる",blendfrac:"帯分数や 小数を 直す 練習",splitprod:"両方に かける 練習",faircut:"紙の 分け方を えらぶ",halfmark:"分母を そろえて くらべる",decimalmark:"分数を 小数に 直す",threeways:"長さ・商・割合を たしかめる",splitten:"10倍 → 10で わる 練習",ofset:"紙を 分ける 練習",crossgrid:"分子と 分母を かける 練習",howmany:"帯で はかる 練習",flipunit:"逆数を 使う 練習"})[show.id]||"手を うごかす 練習"}</a>`
   const linked=new URLSearchParams(location.search).get('from')==='checkup'
   film.innerHTML=`<div class="filmline"><small>見て わかる 算数　れい ${index+1}</small><small id="filmProgress"></small></div>
    <h1 tabindex="-1">${show.title}${other?'　'+(variant.heading||variant.name):''}</h1>
@@ -476,7 +509,7 @@ const lecture=(()=>{
    <button type="button" id="filmPlay" data-movie="play" class="primary"></button>
    <button type="button" id="filmNext" data-movie="next">つぎへ</button></div>
    <div class="secondary">${data('again','ここを もう一度')}${data('voice','声')}</div>
-   <small id="voiceStatus" role="status"></small><div id="filmMore">${data('change',tenfold&&index===2?'お金の れい':tenfold&&index===3?'リボンの れい':'べつの れい')}${tenfold&&index<2?data('coins','お金で みる'):''}${variant?data('variant',other?({slideguide:"定規で みる",sidepairs:"辺を 重ねる",tilehalf:"2まいで みる",buildbox:"段で みる",needleturn:"コンパスで みる",equalturn:"角で みる",rollrim:"車輪で みる",morelayers:"上に 重ねる",foldpair:"折って みる",cubicstep:"1cmから 見る",fanstrip:"切って みる",tripile:"段で みる",strawbox:"向きで 分ける",edgegap:"箱で 見る",twocaps:"向きを かえる",wrapwalls:"辺から 見る",perbox:"配って みる",yardrate:"1ますで 見る",pacecar:"1秒で みる",switchref:"リボンで 見る",goalpct:"道で 見る",warimark:"ますで 見る",findbase:"テープで 見る",endmark:"目盛りで 見る",frontback:"ひもで 見る",samepack:"組で 見る",splitpool:"皿で 見る",tblgrow:"玉で 見る",startgift:"シールで 見る",waterline:"水で 見る",classmark:"カードで 分ける",midpair:"カードで 見る",tallest:"カードを 積む",pollpair:"帯で 見る",tickgap:"間を 数える",barcap:"線で 見る",dotstack:"点を 積む",dotspan:"両はしを 見る",fixedshare:"玉で 見る",triptime:"車で 見る",sidestick:"ものさしで みる",fanopen:"開きを 重ねる",zeroray:"0°から みる",straightcorners:"角を 集める",repeatfrac:"テープで みる",sharefrac:"まとめて わける",blendfrac:"まとまりで みる",splitprod:"長方形を 分ける",faircut:"紙で みる",halfmark:"リボンで みる",decimalmark:"目もりで みる",threeways:"リボンで みる",ofset:"玉で みる",crossgrid:"紙で みる",howmany:"帯で みる",flipunit:"針金で みる",hundredths:'ますで みる',pointsum:'筆算で みる',growten:'数字を 動かす',splitten:'数字を 動かす',chainadd:'たばで みる',pastzero:'たばで みる',tensrow:'たばで みる',addrows:'ますで みる',midzero:'分けて みる',trydigit:'テープで みる',putback:'ふくろで みる',restunit:'束で みる',addpen:'束で みる',subpen:'束で みる',mulpen:'束で みる',divpen:'束で みる',twos:'電車で みる',gridstep:'表で みる',inverse:'玉で みる',meeting:'ベルで みる',parity:'玉で みる',multiple:'組で みる',divisor:'玉で みる',greatest:'ますで みる',hundred:'ぼうで みる',emptyplace:'数える',hundredrest:'箱で みる',thousand:'百の カード',interval:'間を みる',offset:'たどる',needle:'はかりで',kilo:'おもりで',pace:'ならべて みる',patch:'くみに する',squareunit:'しきつめる',rectangle:'横に みる',align:'ひだりを そろえる',copy:'かみで みる',centimetre:'ものさしで みる',millimetre:'ものさしで みる',hands:'いっしょに',hours:'時計で みる',seconds:'秒針で みる',elapsed:'時計で みる',integers:'板で みる',reduce:'帯で みる',common:'帯で みる',order:'帯で みる',ribbon:'リボンで みる',boundary:'板で みる',unbundle:'板で みる',quotient:'板で みる',farther:'帯で みる',join:'帯で みる',redivide:'帯で みる',milli:'ますで みる',tenths:'水で みる',parts:'長い 紙で みる',point:'数直線で みる',pour:'うつして みる',litre:'ますで みる',mean:'ならして みる',together:'ぜんぶ みる',packs:'ボタンで みる',times:'おさらで みる',compare:'くだもので みる',carry:'たまで みる',fraction:'帯で みる'})[show.id]:variant.name):''}</div>
+   <small id="voiceStatus" role="status"></small><div id="filmMore">${data('change',tenfold&&index===2?'お金の れい':tenfold&&index===3?'リボンの れい':'べつの れい')}${tenfold&&index<2?data('coins','お金で みる'):''}${variant?data('variant',other?({slideguide:"定規で みる",sidepairs:"辺を 重ねる",tilehalf:"2まいで みる",buildbox:"段で みる",needleturn:"コンパスで みる",equalturn:"角で みる",rollrim:"車輪で みる",morelayers:"上に 重ねる",foldpair:"折って みる",cubicstep:"1cmから 見る",fanstrip:"切って みる",tripile:"段で みる",strawbox:"向きで 分ける",edgegap:"箱で 見る",twocaps:"向きを かえる",wrapwalls:"辺から 見る",perbox:"配って みる",yardrate:"1ますで 見る",pacecar:"1秒で みる",switchref:"リボンで 見る",goalpct:"道で 見る",warimark:"ますで 見る",findbase:"テープで 見る",endmark:"目盛りで 見る",frontback:"ひもで 見る",samepack:"組で 見る",splitpool:"皿で 見る",tblgrow:"玉で 見る",startgift:"シールで 見る",waterline:"水で 見る",classmark:"カードで 分ける",midpair:"カードで 見る",tallest:"カードを 積む",pollpair:"帯で 見る",tickgap:"間を 数える",barcap:"線で 見る",dotstack:"点を 積む",dotspan:"両はしを 見る",fruitrow:"えを うごかす",namegrid:"下から おく",bargap:"棒で 見る",dayrise:"線で 見る",readtray:"玉で 見る",turntray:"わくで 見る",cuttray:"切って 見る",tenpacks:"棒で 見る",fixedshare:"玉で 見る",triptime:"車で 見る",sidestick:"ものさしで みる",fanopen:"開きを 重ねる",zeroray:"0°から みる",straightcorners:"角を 集める",repeatfrac:"テープで みる",sharefrac:"まとめて わける",blendfrac:"まとまりで みる",splitprod:"長方形を 分ける",faircut:"紙で みる",halfmark:"リボンで みる",decimalmark:"目もりで みる",threeways:"リボンで みる",ofset:"玉で みる",crossgrid:"紙で みる",howmany:"帯で みる",flipunit:"針金で みる",hundredths:'ますで みる',pointsum:'筆算で みる',growten:'数字を 動かす',splitten:'数字を 動かす',chainadd:'たばで みる',pastzero:'たばで みる',tensrow:'たばで みる',addrows:'ますで みる',midzero:'分けて みる',trydigit:'テープで みる',putback:'ふくろで みる',restunit:'束で みる',addpen:'束で みる',subpen:'束で みる',mulpen:'束で みる',divpen:'束で みる',twos:'電車で みる',gridstep:'表で みる',inverse:'玉で みる',meeting:'ベルで みる',parity:'玉で みる',multiple:'組で みる',divisor:'玉で みる',greatest:'ますで みる',hundred:'ぼうで みる',emptyplace:'数える',hundredrest:'箱で みる',thousand:'百の カード',interval:'間を みる',offset:'たどる',needle:'はかりで',kilo:'おもりで',pace:'ならべて みる',patch:'くみに する',squareunit:'しきつめる',rectangle:'横に みる',align:'ひだりを そろえる',copy:'かみで みる',centimetre:'ものさしで みる',millimetre:'ものさしで みる',hands:'いっしょに',hours:'時計で みる',seconds:'秒針で みる',elapsed:'時計で みる',integers:'板で みる',reduce:'帯で みる',common:'帯で みる',order:'帯で みる',ribbon:'リボンで みる',boundary:'板で みる',unbundle:'板で みる',quotient:'板で みる',farther:'帯で みる',join:'帯で みる',redivide:'帯で みる',milli:'ますで みる',tenths:'水で みる',parts:'長い 紙で みる',point:'数直線で みる',pour:'うつして みる',litre:'ますで みる',mean:'ならして みる',together:'ぜんぶ みる',packs:'ボタンで みる',times:'おさらで みる',compare:'くだもので みる',carry:'たまで みる',fraction:'帯で みる'})[show.id]:variant.name):''}</div>
    ${bridge}
    <div id="follow" hidden><div class="guide">ここまで。つぎは えらべるよ。</div>
    ${transition}${practice}${show.id==="classmark"?'<a href="/sansu-hitotsuzutsu/?lecture=classmark#data-investigation/2">棒の 高さを 合わせる 練習</a>':""}<a href="../?topic=${show.topic}">じぶんで たしかめる</a>

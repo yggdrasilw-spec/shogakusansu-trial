@@ -253,6 +253,14 @@ const variants={
  barcap:{"name":"積んで 見る","heading":"積む","base":"tickgap","reason":"人数だけ目盛りを進める→1段分の人数を積む"},
  dotstack:{"name":"表で 拾う","heading":"表","base":"count","reason":"3冊を3人と読む→表で3冊の人だけ印をつけて対応"},
  dotspan:{"name":"左を そろえる","heading":"帯","base":"dotstack","reason":"点の高さや右端だけで判断→端から端の帯を左ぞろえ"},
+ fruitrow:{"name":"しるしで みる","heading":"しるし","base":"match","reason":"両方足してしまう→りんごだけに印を付けて1対1で写す"},
+ namegrid:{"name":"ひょうに もどす","heading":"ひょう","base":"fruitrow","reason":"左から順に写す→列の名前から表の行へ戻す"},
+ bargap:{"name":"本で 見る","heading":"本","base":"tickgap","reason":"棒2本を常に足す→同じ数ずつ組にして残りを見る"},
+ dayrise:{"name":"箱で 見る","heading":"箱","base":"bargap","reason":"最後の値や斜線の長さを読む→同じ数の箱を対応させ差を見る"},
+ readtray:{"name":"たし算で 見る","heading":"たし算","base":"times","reason":"二つの数の役割を逆にする→同じ数を何回足すかを順に見る"},
+ turntray:{"name":"回して 見る","heading":"回す","base":"readtray","reason":"入れ替えると数が変わる→目印付きの板を回して同じ玉を追う"},
+ cuttray:{"name":"紙で かくす","heading":"紙","base":"readtray","reason":"片側だけ列数を掛ける→紙をずらし左右それぞれの全列を見る"},
+ tenpacks:{"name":"10の 札で 見る","heading":"札","base":"bundle","reason":"束数で答えてしまう→10の札を数え、単位を個に戻す"},
  fixedshare:{"name":"ますで 見る","heading":"ます","base":"tblgrow","reason":"減れば反比例→人数と1人分をかけていつも全部の数か確かめる"},
  perbox:{"name":"帯で 見る","heading":"帯で","base":"division","reason":"箱数を総数で割る→分けるものと箱の数を色と単位で追う"},
  yardrate:{"name":"広さを 倍に","heading":"4ますで","base":"perbox","reason":"合計だけで判断→全体の数と1ますの数を隣に並べて比べる"},
@@ -387,6 +395,14 @@ function sequence(show,index,alt){
   case 'barcap':return barcapStory(value,alt)
   case 'dotstack':return dotstackStory(value,alt)
   case 'dotspan':return dotspanStory(value,alt)
+  case 'fruitrow':return fruitrowStory(value,alt)
+  case 'namegrid':return namegridStory(value,alt)
+  case 'bargap':return bargapStory(value,alt)
+  case 'dayrise':return dayriseStory(value,alt)
+  case 'readtray':return readtrayStory(value,alt)
+  case 'turntray':return turntrayStory(value,alt)
+  case 'cuttray':return cuttrayStory(value,alt)
+  case 'tenpacks':return tenpacksStory(value,alt)
   case 'fixedshare':return fixedshareStory(value,alt)
   case 'perbox':return perboxStory(value,alt)
   case 'yardrate':return yardrateStory(value,alt)
