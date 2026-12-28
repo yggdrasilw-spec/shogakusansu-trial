@@ -94,5 +94,9 @@ const shows=[
  ["sidepairs","g4-quadrilaterals","向かい合う 辺を 調べる","平行な 組を 数える","tb-g4-quadrilaterals","parallel-shapes/6",[[37,-18,0],[37,37,0],[37,-18,22]],"辺を回さず重ねる。長さに惑わされる時は離して向きを比べる。","shikakukei_nakamawake.html renderRulers / renderCheckMarks"],
  ["tilehalf","me5-area-polygons","三角形を 2まい 合わせる","高さと 半分の わけ","s5-triangle","polygon-area/4",[[6,4,3],[6,4,1],[6,3,4]],"同じ紙を重ね、斜辺の中点を軸に半回転。高さで分けると長方形にも戻せる。","grade-five-measure.js transform / triangle_naikaku.html updatePhase2"],
  ["buildbox","me5-volume-box","積み木で 体積を みる","奥まで うめて 重ねる","s5-volume","box-volume/3",[[3,2,2],[3,3,2],[3,2,3]],"1cm³を並べて奥まで埋め、同じ段を積む。別表示は手前の壁を何列も置く。","taiseki_koushiki.html cameraPoint / addCubeFaces / grade-five-solid.js"],
+ ["needleturn","g3-circle-elements","半径を ふたつ つなぐ","中心を 通る 直径","tb-g3-circle-elements","circle/4",[[2,0],[2,-45],[3,-45]],"針と開きを固定して円を描き、反対側へ半径を回す。逆向きには直径を中心で切って揃える。","compass_3d.html compass-model.js R/phi、circle/4 split"],
+ ["equalturn","g5-regular-polygon","円から 正多角形を 作る","中心の 角を そろえる","tb-g5-regular-polygon","circle-perimeter/2",[[4],[6],[3]],"同じ扇形を回して頂点を打つ。もう一つは時計のように12の間を数えて印を打つ。","compass-model.js flower/rosette、grade-five-geometry.js orbit"],
+ ["rollrim","g5-pi","車輪を ひと回り","円周は 直径の 何倍","tb-g5-pi","circle-perimeter/4",[[5],[8],[6]],"印が床に戻るまで転がす。もう一つは円周の糸に直径を3回移す。","grade-five-geometry.js roll、circle-perimeter/4"],
+ ["morelayers","me5-volume-prop","箱の 体積は 何倍","高さだけを 変える","tb-me5-volume-prop","box-volume/5",[[1,2,2,2],[1,2,2,3],[2,2,1,3]],"もとの箱を残し同じ箱を上に積む。別視点では高さを保ち底面を横に広げる。","taiseki_koushiki.html Takasa/Yoko、grade-five-solid.js volume-proportion"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows

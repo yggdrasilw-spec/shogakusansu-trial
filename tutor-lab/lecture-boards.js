@@ -222,6 +222,10 @@ const variants={
  sidepairs:{"name":"辺を ならべる","heading":"辺の 向き","base":"slideguide","reason":"一組見て終了→別の二辺も向きを保って比べる"},
  tilehalf:{"name":"高さで 切る","heading":"長方形","base":"rectangle","reason":"半分にし忘れる→高さで分け、2色で1つの長方形を作る"},
  buildbox:{"name":"柱から 作る","heading":"柱","base":"rectangle","reason":"手前だけ数える→積み木の柱を作り奥の列も見る"},
+ needleturn:{"name":"直径を 分ける","heading":"直径から","base":"centimetre","reason":"直径と半径が逆→中心を切れ目に端をそろえる"},
+ equalturn:{"name":"目もりで みる","heading":"12の 間","base":"needleturn","reason":"内角と混同→中心と円周上の印を対応づける"},
+ rollrim:{"name":"糸と くらべる","heading":"糸の 長さ","base":"needleturn","reason":"3倍と見なす→直径3本を並べて残る部分を拡大せず示す"},
+ morelayers:{"name":"横に ならべる","heading":"底面を 広げる","base":"buildbox","reason":"全部の辺を変える→高さ固定と底面固定を見比べる"},
  straightcorners:{"name":"上の 頂点へ 回す","heading":"平行な 線","base":"zeroray","reason":"角の和を暗記→両端と頂点の角で半回転を埋める"},
  faircut:{"name":"チョコで みる","heading":"チョコ","base":"match","reason":"切れの数だけで判断→端を合わせるか一対一に配る"},
  halfmark:{"name":"数直線で みる","heading":"数直線","base":"redivide","reason":"分子だけで判断→1/2と一致する目盛りを探す"},
@@ -320,6 +324,10 @@ function sequence(show,index,alt){
   case 'sidepairs':return sidepairsStory(value,alt)
   case 'tilehalf':return tilehalfStory(value,alt)
   case 'buildbox':return buildboxStory(value,alt)
+  case 'needleturn':return needleturnStory(value,alt)
+  case 'equalturn':return equalturnStory(value,alt)
+  case 'rollrim':return rollrimStory(value,alt)
+  case 'morelayers':return morelayersStory(value,alt)
   case 'straightcorners':return straightcornersStory(value,alt)
   case 'faircut':return faircutStory(value,alt)
   case 'halfmark':return halfmarkStory(value,alt)
