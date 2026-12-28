@@ -707,6 +707,51 @@ function fractionDivisorDiagram({a,b,c,d,phase}){
   return svg;
 }
 
+function tripDiagram({view,unit,a,b,line:track,example}){
+  if(example){
+    const desc=view==='time'?a+' m を秒速 '+a/b+' m で進む時間は？':view==='rate'?a+' m を '+b+' 秒で進む速さは？':'秒速 '+a/b+' m で '+b+' 秒進む道のりは？';
+    const {svg,line,text}=canvas(123,'一定の速さ。'+desc+' 上は道のり、下は時間。');
+    svg.style.fontSize='17px';
+    text(7,22,'道のり（m）','start');text(7,118,'時間（秒）','start');
+    for(const y of [51,71])line(22,y,278,y,accent,{'stroke-width':2});
+    for(let j=0;j<=b;j++){
+      const x=22+j*256/b;
+      line(x,46,x,76,ink);
+      text(x,42,j===0?'0':view==='distance'&&j===b?'□':view==='rate'&&j===1?'□':j===b||j===1?j*a/b:'');
+      text(x,94,j===0?'0':j===b&&view==='time'?'□':j);
+    }
+    return svg;
+  }
+  if(track){
+    const {svg,line,text,dot}=canvas(105,'出発点から '+a+' m がゴール。1 '+unit+'で '+b+' m。');
+    svg.style.fontSize='17px';
+    const x=22+252*a/b;
+    line(22,54,274,54,grid,{'stroke-width':4});
+    line(22,54,x,54,accent,{'stroke-width':4});
+    for(const pos of [22,x,274])dot(pos,54);
+    text(22,39,'出発');text(x,22,'ゴール');text(x,42,a+' m');
+    text(274,83,'1 '+unit+'で '+b+' m','end');
+    return svg;
+  }
+  if(view==='groups'){
+    const eq=b+' × □ ＝ '+a;
+    const {svg,text}=canvas(55,eq);
+    svg.style.fontSize='23px';text(150,36,eq);
+    return svg;
+  }
+  const distance=view==='distance',rate=view==='rate';
+  const first=rate?'□':distance?a:b,total=distance?'□':a,time=distance||rate?b:'□';
+  const {svg,text,line}=canvas(96,'1 '+unit+'で '+first+' m。'+time+' '+unit+'で '+total+' m。');
+  svg.style.fontSize='17px';
+  text(50,33,'時間');text(50,76,'道のり');
+  for(const [x,t,d] of [[147,1,first],[243,time,total]]){
+    text(x,33,t+' '+unit);text(x,76,d+' m');
+  }
+  for(const x of [98,195])line(x,4,x,92,grid);
+  line(6,48,294,48,grid);
+  return svg;
+}
+
 function speedDiagram({records,unit,table,segments}){
   const desc=records.map(([d,t],i)=>'AB'[i]+' さんは '+t+' '+unit+'で '+d+' m').join('。');
   const {svg,rect,text,line}=canvas(132,desc+(segments?'。線で 1 秒分ずつに分けています。':''));
@@ -1168,6 +1213,7 @@ function mixedNumberDiagram({w,r,d,phase}){
 }
 
 export function renderQuestionDiagram(q){
+  if(q.tripTask)return {prompt:q.display,svg:tripDiagram(q.tripTask)};
   if(q.speedTask)return {prompt:q.display,svg:speedDiagram(q.speedTask)};
   if(q.netTask)return {prompt:q.display,svg:prismNetDiagram(q.netTask)};
   if(q.prismTask)return {prompt:q.display,svg:prismDiagram(q.prismTask)};

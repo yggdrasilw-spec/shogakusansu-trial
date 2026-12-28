@@ -146,7 +146,7 @@ export function withRefutations(f){
 export function reviewLink(f,tip,registry,task){
   const r=f.review||f.quantityReview;
   const index=f.hypotheses.indexOf(tip);
-  const part=task?.oracle==='onCommonGrid'||task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor||task?.fractionProduct||task?.mixedNumber||task?.fractionDecimal||task?.benchmark||task?.speedTask||task?.netTask||task?.prismTask||task?.diameterTask||task?.cubicUnits||task?.volumeBox||task?.splitAngle)&&task.role==='transfer'?r.transfer:null;
+  const part=task?.oracle==='onCommonGrid'||task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor||task?.fractionProduct||task?.mixedNumber||task?.fractionDecimal||task?.benchmark||task?.tripTask||task?.speedTask||task?.netTask||task?.prismTask||task?.diameterTask||task?.cubicUnits||task?.volumeBox||task?.splitAngle)&&task.role==='transfer'?r.transfer:null;
   const topic=part?.topic||r.topics?.[index]||r.topic||f.topic,stage=part?.stage||r.stages?.[index]||r.stage||f.stage;
   const step=r.local?null:registry?.steps.find(([id,,...topics])=>id===stage&&topics.includes(topic));
   return {topic,step,guide:part?.guide||r.guides[index]||f.practice};
@@ -1162,6 +1162,63 @@ function withCubicUnits(f){
       transfer:{stage:'box-volume/6',guide:'1 m³ に 1 cm³ が何こ入るか考えましょう。その数で何組できるかを調べると、m³ に戻せます。'}}};
 }
 
+function withTripTime(f){
+  // Numbers are given quantities only. Two directions of division are both
+  // plausible expressions; one record intentionally lasts less than one minute.
+  const rows=[
+    ['time','秒',42,6,'模型の車が進む時間','MCR'],
+    ['groups','分',200,40,'1 分の道のりが何こ分か','CRM'],
+    ['rate','秒',32,8,'1 秒に進む道のり'],
+    ['time','分',35,70,'歩く時間','RMC'],
+    ['time','秒',80,8,'ラジコンカーが進む時間'],
+    ['distance','分',60,4,'歩いた道のり'],
+    ['time','秒',6,8,'短いコースを走る時間'],
+    ['time','分',270,45,'坂道を歩く時間'],
+    ['distance','秒',5,9,'走った道のり'],
+  ];
+  const tasks=rows.map(([view,unit,a,b,context,order],i)=>{
+    const retry=i>=7,base=f.items[retry?i-3:i],distance=view==='distance',rate=view==='rate';
+    const tripTask={view,unit,a,b,line:i===3||i===6};
+    const display=[
+      '模型の車は 1 秒に 6 m 進みます。42 m 進むのに何秒かかるか、式を選びましょう。',
+      '1 分に 40 m ずつ歩きます。200 m は 40 m のいくつ分ですか。□ を求める式を選びましょう。',
+      '32 m を 8 秒で走りました。秒速何 m ですか。',
+      '35 m 先の門まで分速 70 m で歩きます。何分かかるか、式を選びましょう。',
+      'ラジコンカーが 80 m 進みます。秒速 8 m なら何秒かかりますか。',
+      '分速 60 m で 4 分歩きます。何 m 進みますか。',
+      '秒速 8 m で 6 m 走ります。何秒かかりますか。小数で答えましょう。',
+      '分速 45 m で坂道を 270 m 歩きます。何分かかりますか。',
+      '9 秒間、秒速 5 m で走ります。何 m 進みますか。',
+    ][i];
+    const q={...base,edition:30,context,prompt:display,display,tripTask,
+      ...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    if(order){
+      const index=k=>String(order.indexOf(k)+1);
+      const expr={M:a+' × '+b,C:a+' ÷ '+b,R:b+' ÷ '+a};
+      Object.assign(q,{format:'integer',choices:['1','2','3'],labels:[...order].map(k=>expr[k]),
+        legend:i===1?'□ を求める式':'かかる時間を求める式',oracle:'stated',args:[Number(index('C'))],answer:index('C'),
+        predictions:i===1?{H1:index('M')}:{H1:index('M'),H2:index('R')}});
+      if(i===0)q.contrast={[index('M')]:2,[index('R')]:3};
+    }else{
+      Object.assign(q,{quantity:true,format:'decimal',oracle:distance?'mul':'quot',args:[a,b],
+        answer:String(distance?a*b:a/b),predictions:rate?{H2:String(b/a)}:{}});
+    }
+    if(i===1||rate)Object.assign(q,{component:true,purpose:rate?'今度は、1 秒に進む道のりを確かめます。':'1 分に進む道のりをひとまとまりにします。'});
+    if(i===3)q.purpose='今度は、門まで歩く時間を考えます。';
+    return q;
+  });
+  const title='速さから、かかる時間や進む道のりを求める';
+  const hypotheses=['時間や何こ分かを求めるときに、かけた場合','わり算で二つの数を逆にした場合'];
+  const practice='1 秒分の道のりをいくつつなぐとゴールに着きますか。上の道のりと下の時間を一緒にたどりましょう。';
+  return {...f,title,claim:title,practice,hypotheses,models:hypotheses.join('／'),
+    items:tasks.slice(0,7),retryPair:tasks.slice(7),
+    observedScope:'秒や分をそろえた問題です。式を選ぶことと、数で答えることを分けて確かめます。速さの単位の換算は含みません。',
+    quantityReview:{stage:'unit-speed/8',stages:['unit-speed/8','unit-speed/5'],topics:[f.topic,'s5-speed'],
+      guides:['全部で 20 m です。1 秒分の 5 m を何こつなぐと 20 m になりますか。5 × □ ＝ 20 の □ を考えましょう。',
+        '全部で 18 m を 3 秒で進みます。道のりを 3 等分すると、1 秒で何 m 進みますか。'],
+      transfer:{stage:'unit-speed/7',guide:'今度は道のりを求めます。1 秒分の 7 m を、時間の数だけつなぎましょう。'}}};
+}
+
 function withSpeedComparison(f){
   // When one record is both longer and slower to finish, the two shortcuts
   // point in opposite directions. Only equal rates can refute both at once.
@@ -1333,6 +1390,7 @@ function withDiameter(f){
 }
 
 export function withQuantities(f){
+  if(f.code==='G5B4SPEED')return withTripTime(f);
   if(f.code==='G5SPEED')return withSpeedComparison(f);
   if(f.code==='G5B3NET')return withPrismNet(f);
   if(f.code==='G6PRISM')return withPrismVolume(f);
