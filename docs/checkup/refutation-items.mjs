@@ -144,9 +144,107 @@ export function withRefutations(f){
 
 // Never substitute an unrelated first stage when a reviewed target is missing.
 export function reviewLink(f,tip,registry){
-  const r=f.review;
+  const r=f.review||f.quantityReview;
   const index=f.hypotheses.indexOf(tip);
   const topic=r.topic||f.topic,stage=r.stages?.[index]||r.stage||f.stage;
   const step=r.local?null:registry?.steps.find(([id,,...topics])=>id===stage&&topics.includes(topic));
   return {topic,step,guide:r.guides[index]||f.practice};
+}
+
+// Only these four reviewed quantity series use a single field first. The
+// presentation is fixed by family, never by inspecting the correct answer.
+const quantities={
+ G6CIRCLE:{
+  title:'円の面積を求める',
+  practice:'円の内側の広さを調べます。直径が分かっているときは、まず中心からふちまでの長さを確かめましょう。',
+  cues:['円のまわりの長さを求めた場合','直径をそのまま半径に使った場合'],
+  review:{stages:['circle-area/3','circle-area/4'],guides:[
+   '円のふちの長さは cm、内側の広さは cm² です。内側の広さを求める式を、図から見直しましょう。',
+   '中心からふちまでが半径です。直径の線を中心で二つに分けてから、面積を考えましょう。']},
+  scope:'直径や半径が書かれた図で、面積を求める問題です。自分で長さを測る力は別に確かめます。',
+  probes:[['直径から面積へ','別の直径で、円の面積を確かめます。'],['半径から面積へ','今度は半径が分かっている円で確かめます。']],
+  repeat:'もう一度、直径が分かっている円で試します。',
+  order:[3,2],
+  build(q,i){
+    // At diameter 4, area and circumference both give 12.56.
+    const change=i===1?{prompt:q.prompt.replace('直径は 4 cm','直径は 6 cm'),answer:'2826/100',
+      args:[2826,100],predictions:{H1:'1884/100',H2:'11304/100'}}:{};
+    const [,kind,n]=(change.prompt||q.prompt).match(/(直径|半径)は (\d+) cm/);
+    return {...change,circle:{kind,n},display:'円の面積は何 cm² ですか。\n円周率は 3.14 とします。'};
+  },
+ },
+ G6PROP:{
+  title:'同じ速さで進む道のりを求める',
+  practice:'1 分で進む道のりを求め、何分ぶんかを考えましょう。時間と道のりは、表の上下を一組で読みます。',
+  cues:['時間の差をそのまま道のりに足した場合','時間の比を逆に使った場合'],
+  review:{guides:['3 分長く進んでも、3 m 長く進むとは限りません。1 分で何 m 進むか見直しましょう。',
+   '同じ速さなら、時間が長いほど道のりも長くなります。時間の変わり方と道のりの変わり方を比べましょう。']},
+  scope:'時間と道のりの表から、同じ速さで進む距離を求める問題です。比例の式を自分で作る力は別に確かめます。',
+  probes:[['長く進むとき','時間を長くしたときの道のりを確かめます。'],['短く進むとき','時間を短くしたときの道のりを確かめます。']],
+  repeat:'別の速さでも、表から道のりを求めてみましょう。',
+  order:[2,3],
+  build(q,i){
+    // A rate of 1 or an unchanged time lets addition or copying succeed.
+    const [t,d,u]=i===1?[2,12,6]:i===2?[6,24,3]:q.prompt.match(/(\d+) 分で (\d+) m 進みます。(\d+) 分/).slice(1).map(Number);
+    const scene=['台車','おもちゃの車','模型の電車','模型の車','ベルト','糸','材料'][i];
+    const display=scene+'が同じ速さで進みます。'+u+' 分で進む道のりは何 m ですか。';
+    return {display,prompt:scene+'が '+t+' 分で '+d+' m 進みます。同じ速さで '+u+' 分で進む道のりは何 m ですか。',
+      table:{xLabel:'時間（分）',yLabel:'道のり（m）',x:[t,u],y:[d,'？']},
+      ...([1,2].includes(i)?{answer:d*u+'/'+t,args:[d*u,t],predictions:{H1:String(d+u-t),H2:d*t+'/'+u}}:{})};
+  },
+ },
+ G6SURVEY:{
+  title:'縮尺から実際の長さを求める',
+  practice:'まず、地図の 1 cm が実際の何 cm かを見ます。実際の長さを求めたら、答える単位も確かめましょう。',
+  cues:['cm の数をそのまま m の欄に書いた場合','図の数をそのまま使った場合'],
+  review:{guides:['実際の長さを cm で求めたら、100 cm が 1 m になることを使って単位を直します。',
+    '縮尺 1：250 の図で、図の 1 cm は実際の 250 cm です。図の長さが何 cm かを見て、何個分か考えましょう。']},
+  scope:'図の長さから実際の長さを求める問題です。地図上の距離を自分で測る力は別に確かめます。',
+  probes:[['実際の長さを cm で','今度は実際の長さを cm で答えます。'],['実際の長さを m で','違う縮尺でも、実際の長さを m で確かめます。']],
+  repeat:'別の図でも、答える長さの単位に注目しましょう。',
+  order:[3,2],
+  build(q,i){
+    // At 1:100, copying the cm numeral happens to give the right metres.
+    const change=i===2?{prompt:q.prompt.replace('1：100 ','1：300 '),answer:'2700/100',
+      args:[2700,100],predictions:{H1:'2700',H2:'9'}}:{};
+    const [,ratio,length,unit]=(change.prompt||q.prompt).match(/縮尺 1：(\d+) の図で (\d+) cm です。実際の長さは何 (cm|m) /);
+    return {...change,display:'縮尺　1：'+ratio+'\n図の長さ　'+length+' cm\n実際の長さは何 '+unit+' ですか。'};
+  },
+ },
+ G6RSCALE:{
+  title:'実際の長さから図の長さを求める',
+  practice:'実際の長さと図の長さを、表の上下で一組ずつ見ます。実際の長さが 2 倍なら、図の長さはどうなるでしょう。',
+  cues:['実際の数をそのまま図に使った場合','実際と図で同じ数だけ増減させた場合'],
+  review:{guides:['実際の長さは m、図の長さは cm です。図の何 cm が実際の何 m に当たるか、一組を確かめましょう。',
+    '実際の長さが 2 倍なら図の長さも 2 倍です。何倍になったかを比べましょう。']},
+  scope:'実際と図の長さが一組分かっているときの問題です。縮尺から実際の長さを求める問題は別です。',
+  probes:[['長い道を図にする','実際の道が長くなる場合を、別の図で確かめます。'],['短い道を図にする','今度は実際の道が短くなる場合を考えます。']],
+  repeat:'別の図でも、実際の長さに合う図の長さを求めます。',
+  order:[2,3],
+  build(q,i){
+    const [m,cm,u]=i===1?[10,2,30]:i===2?[12,8,9]:q.prompt.match(/実際の (\d+) m が図の (\d+) cm に当たります。実際の (\d+) m/).slice(1).map(Number);
+    return {prompt:'実際の '+m+' m が図の '+cm+' cm に当たります。実際の '+u+' m は同じ図で何 cm になりますか。',
+      display:'実際に '+u+' m ある道は、この図では何 cm になりますか。',
+      table:{xLabel:'実際（m）',yLabel:'図（cm）',x:[m,u],y:[cm,'？']},
+      ...([1,2].includes(i)?{answer:u*cm+'/'+m,args:[u*cm,m],predictions:{H1:String(u),H2:String(cm+u-m)}}:{})};
+  },
+ },
+};
+
+export function withQuantities(f){
+  const plan=quantities[f.code];
+  if(!plan)return f;
+  const [a,b]=plan.order;
+  const items=f.items.map((q,i)=>{
+    const task={...q,...plan.build(q,i),legacy:q,edition:4,quantity:true};
+    if(i===0)task.contrast={[q.predictions.H1]:a,[q.predictions.H2]:b};
+    if(q.role==='probe'){
+      [task.context,task.purpose]=plan.probes[i-1];
+      task.component=true;
+    }
+    if(q.role==='replicate')task.purpose=plan.repeat;
+    return task;
+  });
+  return {...f,items,title:plan.title,practice:plan.practice,hypotheses:plan.cues,
+    quantityReview:plan.review,observedScope:plan.scope};
 }

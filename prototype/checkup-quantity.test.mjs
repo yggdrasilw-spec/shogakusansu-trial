@@ -1,0 +1,95 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import * as E from '../docs/checkup/engine.mjs';
+import * as M from '../docs/checkup/batches.mjs';
+import {reviewLink} from '../docs/checkup/refutation-items.mjs';
+const read=f=>JSON.parse(fs.readFileSync(new URL('../docs/checkup/'+f,import.meta.url)));
+const bank=M.withPublishedBank(read('bank.json'),M.grade3BatchFiles.map(read),M.upperBatchFiles.map(read));
+const families=bank.families.filter(f=>f.quantityReview);
+const expected={
+  G6CIRCLE:['50.24','28.26','153.86','113.04','254.34','78.5','379.94'],
+  G6PROP:['63','36','12','99','169','238','120'],
+  G6SURVEY:['20','240','27','35','54','875','44'],
+  G6RSCALE:['8','6','6','12','16','17','15'],
+};
+const units={G6CIRCLE:'cm²',G6PROP:'m',G6SURVEY:'m',G6RSCALE:'cm'};
+const t=Date.UTC(2026,11,28);
+function run(f){
+  let s=E.create();
+  function act(action,args={}){s=E.transition(bank,s,action,{revision:s.revision,...args},t);}
+  act('start',{code:f.code});
+  return {act,get s(){return s;},get q(){return E.current(bank,s);},get tip(){return E.contrastTip(f,s);},
+    get o(){return E.observation(bank,s,f.code,t);},answer(value,reason){act('answer',{value,reason});}};
+}
+test('28 rendered quantities agree with the exact keys, diagram labels, table ratios and requested units',()=>{
+  assert.deepEqual(families.map(f=>f.code).sort(),Object.keys(expected).sort());
+  for(const f of families)for(const [i,q] of f.items.entries()){
+    assert.equal(q.edition,4);assert.equal(q.legacy.id,q.id);assert.equal(q.format,'fraction');
+    const [n,d]=E.oracle(q);
+    assert.equal(n*100n%d,0n);
+    assert.ok(E.equalValue(q.answer,expected[f.code][i]),q.id);
+    assert.ok(E.equalValue(n+'/'+d,q.answer));
+    const suffix=f.code==='G6SURVEY'&&[1,5].includes(i)?'cm':units[f.code];
+    assert.equal(M.responseUnit({...q,format:'decimal'}),suffix);
+    assert.ok(q.display.includes('何 '+suffix+' '));
+    if(q.circle){
+      const r=Number(q.circle.n)/(q.circle.kind==='直径'?2:1);
+      assert.equal(n*100n,BigInt(r*r*314)*d);
+      if(q.role==='probe')assert.notEqual(r,2);
+    }else if(q.table){
+      const {x,y}=q.table;
+      assert.equal(y[1],'？');assert.notEqual(x[0],x[1]);assert.notEqual(x[0],y[0]);
+      assert.equal(n*BigInt(x[0]),d*BigInt(x[1]*y[0]));
+    }else{
+      const [one,scale,len]=q.display.match(/\d+/g).map(Number);
+      assert.equal(one,1);
+      assert.equal(n*(suffix==='cm'?1n:100n),BigInt(scale*len)*d);
+      assert.ok(!E.equalValue(String(len),q.answer));
+    }
+  }
+});
+test('two routes per family, no diagnosis after a counterexample or noise, independent follow-up remains separate',()=>{
+  for(const f of families)for(const [i,key] of ['H1','H2'].entries()){
+    const a=f.items[0],probe=E.chooseProbe(f,a.predictions[key]);
+    assert.notEqual(probe,E.chooseProbe(f,a.predictions[i?'H1':'H2']));
+    assert.ok(probe.component&&probe.purpose);
+    assert.ok(!E.equalValue(probe.answer,probe.predictions[key]));
+    for(const mode of ['match','counter','support','unsure','guess','reading','input']){
+      const r=run(f);
+      r.answer(a.predictions[key]);assert.equal(r.q,probe);assert.equal(r.tip,null);
+      r.answer(mode==='counter'?probe.answer:probe.predictions[key],['match','counter'].includes(mode)?null:mode);
+      if(['match','counter'].includes(mode)){
+        assert.equal(r.q,f.items[3]);r.answer(r.q.predictions[key]);
+        assert.equal(r.o.focusAttempts,2);assert.equal(r.o.focusCorrect,0);
+      }else assert.equal(r.o.focusAttempts,1);
+      assert.equal(r.tip,mode==='match'?f.hypotheses[i]:null);
+      assert.equal(reviewLink(f,r.tip,null).guide,mode==='match'?f.quantityReview.guides[i]:f.practice);
+      assert.equal(r.s.step,'summary');
+      r.act('independent',{code:f.code});r.answer(r.q.answer);
+      assert.equal(r.tip,null);assert.notEqual(r.o.status,'independent');
+      r.answer(r.q.answer);assert.equal(r.o.status,'independent');assert.equal(r.o.canDelay,false);
+    }
+  }
+});
+test('invalid entries do not advance the diagnosis and a single correct quantity remains one observation',()=>{
+  for(const f of families){
+    const r=run(f);
+    for(const value of ['','42cm','12/0','4..1']){
+      assert.throws(()=>r.answer(value),/invalid_input/);
+      assert.equal(r.s.answers.length,0);
+    }
+    r.answer(expected[f.code][0]);assert.equal(r.o.focusCorrect,1);assert.equal(r.o.status,'more');
+  }
+});
+test('pre-update drafts keep the old arithmetic and cannot generate new tips or spurious choice warnings',()=>{
+  for(const f of families)for(const key of ['H1','H2']){
+    const r=run(f);r.answer(r.q.predictions[key]);
+    delete r.s.activeEdition;
+    const old=r.q;assert.equal(old,f.items.find(q=>q.id===old.id).legacy);
+    r.answer(old.answer);assert.equal(r.s.answers.at(-1).result,'correct');
+    r.answer(r.q.predictions[key]);assert.equal(r.tip,null);assert.equal(r.o.legacyChoices,false);
+    const fromOld=run(f);delete fromOld.s.activeEdition;
+    fromOld.answer('0');assert.equal(fromOld.q,f.items[3]);
+  }
+});

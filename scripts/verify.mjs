@@ -29,7 +29,7 @@ for (const key of ['tutor-lab/index.html','checkup/ui.mjs','index.html',...clips
   if(key.startsWith('tutor-lab/'))delete reportFiles[key];
 }
 // Verify current checkup observations separately from the older report layers.
-const checkup=spawnSync(process.execPath,['--test','prototype/checkup-quality.test.mjs','prototype/checkup-contrast.test.mjs','prototype/checkup-refutation.test.mjs'],{cwd:root,encoding:'utf8'});
+const checkup=spawnSync(process.execPath,['--test','prototype/checkup-quality.test.mjs','prototype/checkup-contrast.test.mjs','prototype/checkup-refutation.test.mjs','prototype/checkup-quantity.test.mjs'],{cwd:root,encoding:'utf8'});
 assert.equal(checkup.status,0,checkup.stdout+checkup.stderr);
 console.log(checkup.stdout.trim().split('\n').slice(-8).join('\n'));
 for (const file of ['engine.mjs','batches.mjs','ui.mjs','style.css','reviewed-choices.mjs','contrast-items.mjs','refutation-items.mjs','diagram-svg.mjs']){

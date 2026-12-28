@@ -448,7 +448,7 @@ function adaptiveAdvance(bank,s,last,result,heldReason) {
 const targetErrors=(s,f)=>s.answers.filter(row=>!row.component&&row.code===f.code&&row.result==='wrong'&&row.phase==='diagnostic'&&
   f.items.some(q=>q.id===row.item&&q.target===f.target&&q.edition===row.edition));
 function considerPractice(bank,s,f) {
-  if(f.review&&!contrastTip(f,s))return false;
+  if((f.review||f.quantityReview)&&!contrastTip(f,s))return false;
   const route=s.routing;
   const errors=targetErrors(s,f).filter(row=>row.revision>=route.revision);
   if(new Set(errors.map(row=>row.context)).size<2)return false;
@@ -513,7 +513,7 @@ export function surveyProgress(bank,s,now=Date.now()) {
     // H1/H2 are local to a family. A component can contribute a direct
     // response for another target, never that other family's hypothesis.
     const localErrors=trailingWrong.filter(row=>row.code===f.code&&row.edition===f.items.find(q=>q.id===row.item)?.edition);
-    const hypotheses=f.review&&!contrastTip(f,s)?[]:[...new Set(localErrors.flatMap(row=>row.matches||[]))].map(key=>({
+    const hypotheses=(f.review||f.quantityReview)&&!contrastTip(f,s)?[]:[...new Set(localErrors.flatMap(row=>row.matches||[]))].map(key=>({
       key,contexts:new Set(localErrors.filter(row=>row.matches?.includes(key)).map(row=>row.context)).size
     }));
     const disputed=lastWrong&&own.some(row=>row.result==='correct')&&lastWrong.revision>own.filter(row=>row.result==='correct').at(-1).revision;
@@ -569,7 +569,7 @@ export function contrastTip(f,s){
   if(rows.length!==3||rows.some(r=>r.phase!=='diagnostic'||!['correct','wrong'].includes(r.result)))return null;
   const qs=rows.map(r=>f.items.find(q=>q.id===r.item&&q.edition===r.edition));
   if(qs.some(q=>!q)||qs.map(q=>q.role).join()!=='anchor,probe,replicate')return null;
-  if(f.review&&(rows.some(r=>r.result!=='wrong'||r.matches?.length!==1)||
+  if((f.review||f.quantityReview)&&(rows.some(r=>r.result!=='wrong'||r.matches?.length!==1)||
     chooseProbe(f,qs[0].predictions[rows[0].matches[0]])!==qs[1]))return null;
   const fits=['H1','H2'].filter(key=>rows.every((r,i)=>r.result==='wrong'?r.matches?.includes(key):
     equalValue(qs[i].predictions[key],qs[i].answer)));
@@ -610,7 +610,7 @@ export function observation(bank,s,code,now) {
     focusWrong:own.filter(e=>e.result==='wrong').length,
     focusSupported:focusSupport.length,focusSupportedCorrect:focusSupport.filter(e=>e.result==='supported_correct').length,
     recentPractice:!!pair&&lastSupport>Math.max(firstContext.at,transfer.at),
-    legacyChoices:rows.some(e=>!e.edition&&f.items.some(q=>q.id===e.item&&q.edition)),
+    legacyChoices:rows.some(e=>!e.edition&&f.items.some(q=>q.id===e.item&&q.edition&&q.choices)),
     disagreement,held,relatedItems,supportCorrect,supportAttempts:supported.length,delayedResult:delayedAttempt?.result,
     pendingDate,canDelay:pendingDate!==null&&now>=pendingDate};
 }

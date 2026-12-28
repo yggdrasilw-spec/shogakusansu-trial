@@ -230,7 +230,17 @@ function solidOptions(q){
   });
   return svg;
 }
+function circleMeasure({kind,n}){
+  const radius=kind==='半径';
+  const {svg,dot,line,text}=canvas(142,'円の'+kind+'は '+n+' cm。'+(radius?'中心からふちまでの線です。':'中心を通り、ふちからふちまで引いた線です。'));
+  svg.append(svgNode('circle',{cx:150,cy:71,r:63,fill:'#eff7f8',stroke:ink,'stroke-width':2}));
+  line(radius?150:87,71,213,71,accent,{'stroke-width':3});
+  dot(150,71,3);text(150,94,'中心');text(radius?181:150,60,n+' cm');
+  text(236,76,kind);
+  return svg;
+}
 export function renderQuestionDiagram(q){
+  if(q.quantity)return {prompt:q.display,svg:q.circle?circleMeasure(q.circle):null};
   if(q.solids)return {prompt:q.prompt,svg:solidOptions(q)};
   if(q.net)return {prompt:q.prompt,svg:netDrawing(q.net)};
   if(q.point)return {prompt:q.prompt,svg:locationDrawing(q.point)};
