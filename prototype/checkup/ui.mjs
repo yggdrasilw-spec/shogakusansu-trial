@@ -1,5 +1,5 @@
 import {renderQuestionDiagram} from './diagram-svg.mjs';
-import {create,current,nextCheck,nextQuestionReason,observation,surveyProgress,transition,version,inGradeScope} from './engine.mjs';
+import {create,current,nextCheck,nextQuestionReason,observation,surveyProgress,transition,version,inGradeScope,percentPractice} from './engine.mjs';
 import {grade3BatchFiles,upperBatchFiles,withPublishedBank,resolvedPracticeStep,responseUnit,rulerFigure} from './batches.mjs';
 const main=document.querySelector('#checkup'), storageNote=document.querySelector('#storage-note');
 const key='sansu-step:checkup:1', draftKey=key+':draft';
@@ -40,11 +40,11 @@ function keepDraft() {
 }
 function prepareDraft(q) {
   if(draft.item===q.id)return;
-  draft={item:q.id,format:q.format,values:{},guess:false};
+  draft={item:q.id,edition:q.edition,format:q.format,values:{},guess:false};
   if(!saved)return;
   try {
     const d=JSON.parse(sessionStorage.getItem(draftKey));
-    if(d?.item===q.id && ['integer','decimal','fraction'].includes(d.format)) draft=d;
+    if(d?.item===q.id && d.edition===q.edition && ['integer','decimal','fraction'].includes(d.format)) draft=d;
   }catch{}
 }
 async function dispatch(action,args={},after) {
@@ -163,16 +163,30 @@ function scope(){
   }),help);
   frame('どこまで確かめますか',body);
 }
+function quantityTable({xLabel,yLabel,x,y}){
+  const table=el('table',undefined,'quantity-table');
+  table.setAttribute('aria-label','たてに並んだ二つの数が一組です');
+  const rows=el('tbody');
+  for(const [name,values] of [[xLabel,x],[yLabel,y]]){
+    const row=el('tr'),head=el('th',name);
+    head.scope='row';row.append(head);
+    for(const n of values)row.append(el('td',String(n)));
+    rows.append(row);
+  }
+  table.append(rows);
+  return table;
+}
 function fields(form,q) {
   if(q.choices){
-    const options=el('fieldset');options.append(el('legend','答えを一つ選ぶ'));
+    const options=el('fieldset');options.append(el('legend',q.labels&&!q.table?'合う調べ方を一つ選ぶ':'答えを一つ選ぶ'));
     const row=actionRow(...q.choices.map(value=>{
       const label=el('label',undefined,'button toggle');
       const radio=el('input');radio.type='radio';radio.name='choice';radio.value=value;
       radio.checked=draft.values.value===value;
       radio.onchange=()=>{draft.values.value=value;keepDraft();};
-      label.append(radio,el('span',value));return label;
+      label.append(radio,el('span',q.labels?.[Number(value)-1]??value));return label;
     }));
+    if(q.labels)row.classList.add('meaning-choices');
     options.append(row);form.append(options);return;
   }
   const fraction=draft.format==='fraction';
@@ -295,7 +309,11 @@ function evidenceDetails(parent,concept,progress){
     details.append(list);
     for(const basis of new Set(concept.evidence.map(row=>row.basis)))details.append(el('p',basis,'note'));
   }
-  for(const h of concept.hypotheses)details.append(el('p','誤答の見方 '+h.key+'：別場面 '+h.contexts+'件。','note'));
+  if(concept.hypotheses.length)details.append(el('p','答えが同じでも、考え方は一つとは限りません。','note'));
+  for(const h of concept.hypotheses.filter(h=>h.contexts>=2)){
+    const pattern=family(concept.code)?.hypotheses?.[h.key==='H1'?0:1];
+    if(pattern)details.append(el('p','「'+pattern+'」と同じ答えになった場面が '+h.contexts+'件あります。原因はまだ分かりません。','note'));
+  }
   details.append(el('p','解き方を確認した問題は全バンクで '+progress.reviewedItems+'問です。その他の問題は、その問題の主な内容だけを観察します。','note'));
   parent.append(details);
 }
@@ -314,7 +332,7 @@ const latestLabels={
   wrong:'今回は正答とちがいました。別の問題でも確かめられます。',
   held:'保留にしました。誤答には数えません。',
   supported_correct:'手がかりを使った正答を記録しました。',
-  supported_wrong:'手がかりを使った回答を記録しました。',
+  supported_wrong:'正答とはちがいました。支援ありで記録しました。',
 };
 
 function liveProgress(progress,activeTarget,nextReason,feedback=false){
@@ -324,11 +342,12 @@ function liveProgress(progress,activeTarget,nextReason,feedback=false){
     ...group,concepts:progress.concepts.filter(concept=>group.states.includes(
       concept.code==='G3B3BARMAKE'&&directEvidenceStates.includes(concept.state)?'partial-scale':concept.state)),
   }));
-  const latest=s.scanCount?s.answers.findLast(row=>row.phase==='diagnostic'):null;
+  const latest=s.scanCount?s.answers.findLast(row=>s.scope.includes(row.code)):null;
   const status=el('p',latest?'前の問題：'+latestLabels[latest.result]:'回答すると、ここに確認状況が出ます。','note latest-observation');
   if(s.feedbackRevision!==s.revision)panel.append(status);
   panel.append(el('p',buckets.filter((group,index)=>index<4||group.concepts.length)
     .map(group=>group.label+' '+group.concepts.length+'件').join(' ｜ '),'note survey-evidence'));
+  if(progress.concepts.some(c=>c.state==='mixed'))panel.append(el('p','自力で正答した問題と、答えがちがった問題がある項目は「要確認」に含めます。','note'));
   if(nextReason)panel.append(el('p',nextReason,'note next-question-reason'));
   if(!activeTarget&&!feedback)return panel;
   const details=el('details',undefined,'survey-progress');
@@ -353,16 +372,17 @@ function question(){
   prepareDraft(q);
   const body=el('div'),form=el('form'),next=el('button','回答を記録','primary');
   const reason=nextReasonText(nextQuestionReason(bank,s),q);
-  const label=q.role==='anchor'?'まずは1問':q.role==='probe'||q.role==='replicate'?'別の数でもう1問':q.role==='delayed'?'日をあけて確認':'別の問題で確認';
+  const label=q.role==='anchor'?'まずは1問':q.role==='probe'||q.role==='replicate'?(q.labels?'もう1問':'別の数でもう1問'):q.role==='delayed'?'日をあけて確認':'別の問題で確認';
   const f=family(s.focus);
   const heading=label+gradeLabel(f);
   const inSurvey=['anchor','probe','replicate'].includes(q.role);
-  const progress=inSurvey ? 'この回の '+(s.scanCount+1)+' 問目・最大12問' : q.role==='delayed' ? 'あとで試す新しい問題' : q.role==='transfer' ? '別の場面の問題' : '練習と別の問題';
-  body.append(el('p',title(f)+' ｜ '+progress,'note'));
-  const live=inSurvey?liveProgress(surveyProgress(bank,s),q.target,reason):null;
-  if(live)body.append(live);
+  const progress=inSurvey ? 'この回の '+(s.scanCount+1)+' 問目・最大'+(s.scope.length===1?3:12)+'問' : q.role==='delayed' ? 'あとで試す新しい問題' : q.role==='transfer' ? '別の場面の問題' : '練習と別の問題';
+  body.append(el('p',(q.labels?'':q.id==='R3'?'何倍かを確かめる ｜ ':title(f)+' ｜ ')+progress,'note'));
+  const live=inSurvey?liveProgress(surveyProgress(bank,s),q.target,s.routing||s.scanCount?reason:null):null;
+  if(live&&!q.labels)body.append(live);
   const figure=renderQuestionDiagram(q);
   body.append(el('p',figure.prompt,'prompt'));
+  if(q.table)body.append(quantityTable(q.table));
   if(figure.svg)body.append(figure.svg);
   const ruler=rulerFigure(q);
   if(ruler)body.append(rulerSvg(ruler));
@@ -391,6 +411,7 @@ function question(){
   const help=el('details');help.append(el('summary','読み方や入力が気になる'));
   help.append(actionRow(button('文の読み方を確認したい',()=>dispatch('answer',{reason:'reading'})),button('入力を確認したい',()=>dispatch('answer',{reason:'input'}))));
   body.append(help);
+  if(live&&q.labels)body.append(live);
   const details=live?.querySelector(".survey-progress");
   if(details)body.append(details);
   frame(heading,body);
@@ -404,7 +425,7 @@ function summary(){
   const concepts=new Map(progress?.concepts.map(c=>[c.code,c]));
   const hasResponse=o=>o.attempts||o.supportAttempts||o.held.length;
   const unconfirmed=({f,o})=>!hasResponse(o)&&(concepts.has(f.code)?concepts.get(f.code).state==='unconfirmed':o.status==='unseen');
-  const ranked=table.sort((a,b)=>b.o.disagreement-a.o.disagreement||Number(a.o.status==='independent')-Number(b.o.status==='independent'));
+  const ranked=table.sort((a,b)=>b.o.focusWrong-a.o.focusWrong||Number(a.o.status==='independent')-Number(b.o.status==='independent'));
   const recordScope=saved ? 'このブラウザーに保存した前の回答も含みます。' :
     '一時利用中の回答です。再読込するとこの回を終了します。';
   body.append(el('p',recordScope+' 別の練習アプリは別の保存です。','note'));
@@ -427,6 +448,22 @@ function summary(){
   if(suggestion&&family(suggestion.code)){
     body.append(el('p','ちがう場面でも確かめたい内容：'+title(family(suggestion.code))),
       button('この内容を練習する',()=>dispatch('practice',{code:suggestion.code}),true));
+    // Offer an explanation only after the existing cross-context suggestion.
+    // No individual answer, learner identifier or inference in the URL.
+    const target=family(suggestion.code).target;
+    const film=new Map([['m-correspondence','match'],['n1-count','count'],['n1-compare','compare'],
+      ['n1-tens-unit','bundle'],['o1-compose10','ten'],['o3-div-meaning','division'],['f5-frac-addsub-diffden','fraction']]).get(target);
+    if(film&&suggestion.contexts>=2){
+      const direct=id=>progress.concepts.some(c=>c.target===id&&directEvidenceStates.includes(c.state));
+      const other=film==='compare'&&direct('m-correspondence')||film==='fraction'&&direct('f5-common-denom');
+      const link=el('a','まず、動く説明を見る','button');
+      link.href='../tutor-lab/'+(saved?'?from=checkup':'')+'#watch/'+film+(other?'/other':'');
+      if(!saved){
+        link.target='_blank';link.rel='noopener';
+        link.textContent+='（別のタブ）';
+      }
+      body.append(link);
+    }
   }
   const unopened=el('details',undefined,'unstarted');
   const unopenedRows=el('div',undefined,'observations');
@@ -435,7 +472,7 @@ function summary(){
   for(const {f,o} of ranked){
     const item=el('article',undefined,'observation');item.dataset.family=f.code;
     const concept=concepts.get(f.code);
-    const status=concept?.state;
+    const status=concept?.state??(o.delayedResult==='wrong'?'mixed':undefined);
     const partial=f.code==='G3B3BARMAKE'&&(directEvidenceStates.includes(status)||(!status&&o.correct>0));
     item.append(el('h2',title(f)),el('p',partial?'目盛りの計算のみ確認':evidenceLabels[status]||statusLabels[o.status],
       'tag '+(partial?'partial-scale':status||o.status)));
@@ -443,15 +480,19 @@ function summary(){
     if(status==='indirect-consistent')item.append(el('p','関連する複数の問題に手がかりがあります。この内容は直接確かめていません。','note'));
     if(status==='check-again'||status==='mixed')item.append(el('p','別の問題で、もう一度確かめられます。','note'));
     if(concept&&(concept.evidence.length||concept.hypotheses.length))evidenceDetails(item,concept,progress);
-    if(o.attempts)item.append(el('p','自力：'+o.attempts+'問中 '+o.correct+'問正答','note'));
-    if(o.relatedItems)item.append(el('p','この記録には、関連する内容の対照問 '+o.relatedItems+'問を含みます。','note'));
-    if(o.supportAttempts)item.append(el('p','支援あり：'+o.supportAttempts+'問中 '+o.supportCorrect+'問正答','note'));
+    if(o.focusAttempts)item.append(el('p','自力：'+o.focusAttempts+'問中 '+o.focusCorrect+'問正答','note'));
+    if(o.relatedItems)item.append(el('p','関連する内容の問題 '+o.relatedItems+'問は、この項目の正答数に含めていません。','note'));
+    if(o.legacyChoices)item.append(el('p','以前の選択式の記録を含みます。答えの番号が続く問題があったため、考え方は別に確かめてください。','note'));
+    if(f.code==='R'&&percentPractice(s))item.append(el('p',percentPractice(s).probe==='R2'
+      ?'小数を％で表す問題でも答えがちがいました。1が何％か、練習で見直せます。'
+      :'何倍かを求める問題でも答えがちがいました。どちらをもとにするか、練習で見直せます。','note'));
+    if(o.focusSupported)item.append(el('p','支援あり：'+o.focusSupported+'問中 '+o.focusSupportedCorrect+'問正答','note'));
     if(o.status==='supported'&&!o.supportAttempts)item.append(el('p','練習・手がかりを開いた記録があります。','note'));
     if(o.held.length)item.append(el('p','保留 '+o.held.length+'問（'+[...new Set(o.held.map(e=>heldLabels[e.reason]).filter(Boolean))].join('・')+'）','note'));
     if(['independent','delayed'].includes(status||o.status))item.append(el('p','新しい2つの場面で自分で正答しました。','note'));
     if(o.delayedResult&&o.delayedResult!=='correct')item.append(el('p','後日の問題では自力での正答を確認できませんでした。練習を選べます。','note'));
-    if(o.pendingDate) item.append(el('p','後日復習：'+new Date(o.pendingDate).toLocaleDateString('ja-JP')+' から','note'));
-    const next=actionRow(button('練習を選ぶ',()=>dispatch('practice',{code:f.code}),!progress&&o.disagreement>=2));
+    if(o.pendingDate) item.append(el('p','後日復習：'+new Date(o.pendingDate).toLocaleString('ja-JP',{dateStyle:'medium',timeStyle:'short'})+' から'+(o.recentPractice?'（練習を開いてから2日後）':''),'note'));
+    const next=actionRow(button('練習を選ぶ',()=>dispatch('practice',{code:f.code}),!progress&&o.focusWrong>=2));
     if(nextCheck(f,s,bank))next.append(button('別の問題を試す',()=>dispatch('independent',{code:f.code})));
     else if(!o.pendingDate)item.append(el('p','ここから出せる新問はここまでです。練習を選んで、この内容を続けられます。','note'));
     if(o.canDelay)next.append(button('後日復習を始める',()=>dispatch('delayed',{code:f.code})));
@@ -465,10 +506,18 @@ function summary(){
 function practice(){
   const f=family(s.focus),body=el('div');
   if(!f){summary();return;}
-  body.append(el('p',f.practice,'prompt'));
+  const focus=f.code==='R'?percentPractice(s):null;
+  if(f.items[0].table){
+    body.append(el('p','箱の数と重さの表で考えてみましょう。','note'),quantityTable(f.items[0].table));
+  }
+  const guidance=focus?.probe==='R2'?'1は100％です。0.1は1を10等分したうちの1つ分です。何％になるでしょう。':
+    focus?.probe==='R3'?'もとにする量を1と見ます。くらべる量は、もとにする量の何倍ですか。':
+    f.code==='R'?'全部で10枚のうち、青は1枚です。10枚が100％なら、1枚は何％でしょう。':
+    f.code==='F'?'テープの半分に色をぬりました。テープ全体を4等分すると、色をぬった部分は何こ分でしょう。':f.practice;
+  body.append(el('p',guidance,'prompt'));
   const registry=typeof SansuDbLinks!=='undefined' ? SansuDbLinks : null;
   const related=Object.values(pack.topics).find(t=>t.owner===f.related)?.id;
-  const step=resolvedPracticeStep(f,registry);
+  const step=resolvedPracticeStep(focus?{...f,stage:focus.stage}:f,registry)??resolvedPracticeStep(f,registry);
   const local=topic=>'../?topic='+encodeURIComponent(topic);
   const href=step ? new URL(registry.appUrl(step[0],f.topic)) : local(f.topic);
   if(step)href.searchParams.set('via','checkup');
@@ -476,6 +525,7 @@ function practice(){
     ? '関連する練習：'+pack.topics[f.topic].label+'（別タブ）'
     : step?'さんすうひとつずつで練習（別タブ）':'算数ステップで練習（別タブ）',href);
   const links=[out];
+  if(f.code==='F')links.push(link('分数のたし算の動く説明を見る（別タブ）','../tutor-lab/#watch/fraction'));
   if(related&&related!==f.topic){
     links.push(link('関連する練習：'+pack.topics[related].label+'（別タブ）',local(related)));
   }
@@ -486,16 +536,18 @@ function practice(){
   if(nextCheck(f,s,bank))controls.prepend(button('元の内容を別の問題で確かめる',()=>dispatch('independent'),true));
   else body.append(el('p','この内容で出せる新問はここまでです。自力で確かめる問題が足りない場合は、練習を続けるか、まとめから別の内容を選べます。','note'));
   controls.append(button('休む',()=>dispatch('pause')));
-  body.append(controls);frame(title(f)+'の練習',body);
+  body.append(controls);frame(f.code==='G5B4PROPASSUME'?'表と比例の練習':title(f)+'の練習',body);
 }
 function answerFeedback(){
   const row=s.answers.at(-1);
   const headings={correct:'○ 正解です',wrong:'今回は 正答とちがいました',held:'保留にしました',
-    supported_correct:'○ 手がかりを使って 正解です',supported_wrong:'手がかりを使った答えを記録しました'};
+    supported_correct:'○ 手がかりを使って 正解です',supported_wrong:'手がかりを使った答えは正答とちがいました'};
   const body=el('div');
   const answered=family(row.code)?.items.find(q=>q.id===row.item);
   const target=bank.families.find(f=>f.target===answered?.target);
   if(target)body.append(el('p','今の問題：'+title(target),'note'));
+  if(row.item==='R3')body.append(el('p','ここでは何倍かを確かめました。百分率の問題とは分けて記録します。','note'));
+  if(row.item==='R2')body.append(el('p','ここでは小数を％で表すところを確かめました。','note'));
   if(row.code==='G3B3BARMAKE')body.append(el('p','確かめたのは、棒の高さに必要な目盛りの計算です。','note'));
   if(row.result!=='wrong')body.append(el('p',latestLabels[row.result],'note'));
   const progress=surveyProgress(bank,s);

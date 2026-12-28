@@ -39,3 +39,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .live-progress p:last-child{margin-bottom:0}
 .live-progress details{margin:0}
 .live-progress summary{min-height:44px;padding:.55rem 0;font-size:.9rem}
+.quantity-table{width:100%;border-collapse:collapse;margin:.7rem 0 1rem;font-size:1.12rem;font-variant-numeric:tabular-nums;table-layout:fixed}
+.quantity-table th,.quantity-table td{border:1px solid #8da7b4;padding:.5rem .12rem;text-align:center;overflow-wrap:anywhere}
+.quantity-table th{width:40%;background:#f0f5f7;font-size:.96rem}
+.meaning-choices{display:grid;grid-template-columns:minmax(0,1fr);gap:.42rem}
+.meaning-choices label{min-height:48px;cursor:pointer;overflow-wrap:anywhere}
+.meaning-choices input{flex:none;margin:0;width:1.1rem;height:1.1rem;accent-color:#125570}
+.meaning-choices label:has(:checked){background:#e2f2f5;box-shadow:inset 0 0 0 2px #125570}
+fieldset{min-inline-size:0}

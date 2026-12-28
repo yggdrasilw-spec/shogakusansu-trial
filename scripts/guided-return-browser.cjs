@@ -96,6 +96,9 @@ async function run(browser,topic,width,touch) {
       assert.equal((await state()).session.detour.phase,"external");
       await act(external);await p.waitForURL("**/sansu-hitotsuzutsu/**");
       await visible("#early-tens-prompt");
+      // The current lesson starts in drawing mode. Exercise the accessible
+      // tap/keyboard option before selecting the ten counters.
+      if(await p.locator("#early-tens-enclosure").isVisible())await act("#early-tens-mode");
       for(let i=0;i<10;i++) await act("#early-tens-mark-"+i);
       await act("#early-tens-check");await act("#early-tens-check");
       await p.locator("#early-tens-value-0").fill("12");
