@@ -146,7 +146,7 @@ export function withRefutations(f){
 export function reviewLink(f,tip,registry,task){
   const r=f.review||f.quantityReview;
   const index=f.hypotheses.indexOf(tip);
-  const part=task?.oracle==='onCommonGrid'||task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor||task?.fractionProduct||task?.mixedNumber||task?.fractionDecimal||task?.benchmark||task?.frequency||task?.plotTask||task?.equalRatio||task?.inverseTask||task?.percentBase||task?.densityTask||task?.tripTask||task?.speedTask||task?.netTask||task?.prismTask||task?.diameterTask||task?.cubicUnits||task?.volumeBox||task?.splitAngle)&&task.role==='transfer'?r.transfer:null;
+  const part=task?.oracle==='onCommonGrid'||task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor||task?.fractionProduct||task?.mixedNumber||task?.fractionDecimal||task?.benchmark||task?.modeTask||task?.frequency||task?.plotTask||task?.equalRatio||task?.inverseTask||task?.percentBase||task?.densityTask||task?.tripTask||task?.speedTask||task?.netTask||task?.prismTask||task?.diameterTask||task?.cubicUnits||task?.volumeBox||task?.splitAngle)&&task.role==='transfer'?r.transfer:null;
   const topic=part?.topic||r.topics?.[index]||r.topic||f.topic,stage=part?.stage||r.stages?.[index]||r.stage||f.stage;
   const step=r.local?null:registry?.steps.find(([id,,...topics])=>id===stage&&topics.includes(topic));
   return {topic,step,guide:part?.guide||r.guides[index]||f.practice};
@@ -1664,7 +1664,53 @@ function withFrequency(f){
       transfer:{stage:'data-investigation/2',guide:'点 1 つが 1 人です。8 分以上 12 分未満なら、8 分の 2 つの点と、9 分の点を数えます。12 分の点は次の階級です。'}}};
 }
 
+function withMode(f){
+  const rows=[
+    ['cards',[6,10,6,8,9,6,8],'読んだ冊数の最頻値'],
+    ['table',[7,8,8,8,8,9,9,10,10,11,11,11],'冊数と人数の表で読む'],
+    ['dots',[10,11,12,13,14,14,15,16],'同じ冊数の人を見つける'],
+    ['cards',[14,11,12,11,13,8,15],'別の組の最頻値'],
+    ['cards',[14,16,12,15,12,14,12,13],'新しいカードを調べる'],
+    ['dots',[5,5,6,7,7,8,9,9,9,10,10],'点の図から最頻値を読む'],
+    ['cards',[11,13,16,13,16,17,13,18],'日をあけて最頻値を求める'],
+    ['cards',[7,5,5,6,7,5,8,9],'別のカードから最頻値を求める'],
+    ['dots',[4,4,4,5,6,6,7,8,8],'別の点の図から最頻値を読む'],
+  ];
+  const tasks=rows.map(([view,values,context],i)=>{
+    const retry=i>=7,base=f.items[retry?i-3:i];
+    const counts=new Map();
+    for(const n of values)counts.set(n,(counts.get(n)||0)+1);
+    const [[mode,height],runner]=[...counts].sort((a,b)=>b[1]-a[1]);
+    const max=Math.max(...values);
+    if(!runner||runner[1]===height||new Set([mode,height,max]).size!==3)throw Error('ambiguous_mode');
+    const cue=view==='cards'?'カード1枚が1人分です。':view==='dots'?'点1つが1人分です。':'冊数ごとの人数の表です。';
+    const display='1か月に読んだ本の数です。\n'+cue+'\n'+
+      (i===2?'同じ冊数の人がいちばん多いのは、\n何冊のところですか。':'最頻値は何冊ですか。');
+    const predictions=i===0||i===3?{H1:String(height),H2:String(max)}:
+      i===1?{H1:String(height)}:i===2?{H2:String(max)}:{};
+    const q={...base,edition:37,quantity:true,context,display,prompt:display+' 記録（冊）'+values.join('、'),
+      modeTask:{view,values},format:'integer',oracle:'singleMode',args:values,answer:String(mode),predictions,
+      ...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    if(!i)q.contrast={[height]:2,[max]:3};
+    if(i===1||i===2)Object.assign(q,{component:true,purpose:i===1?'今度は人数を表にまとめました。':'点の図で確かめます。'});
+    if(i===3)q.purpose='別の組のカードで確かめます。';
+    return q;
+  });
+  const title='最頻値を冊数で答える';
+  const hypotheses=['冊数の代わりに、その冊数の人数を答えた場合','いちばん多く読んだ人の冊数を答えた場合'];
+  return {...f,title,claim:title,hypotheses,models:hypotheses.join('／'),
+    practice:'点がいちばん多い列を見ます。7 冊のところに 3 人います。最頻値は、この列の下にある 7 冊です。',
+    process:'一番多い列の人数と、その列が表す冊数をそれぞれ指してもらう。',
+    observedScope:'最頻値が一つの記録です。同じ人数で並ぶ場合や、どの代表値が適切かは別に確かめます。',
+    items:tasks.slice(0,7),retryPair:tasks.slice(7),
+    quantityReview:{stage:f.stage,
+      guides:['7 冊の人は 3 人。点の数は人数です。最頻値を答えるときは、この列の下の 7 冊を読みます。',
+        'いちばん右の 9 冊は 2 人。7 冊は 3 人です。最頻値は、同じ冊数の人がいちばん多い 7 冊です。'],
+      transfer:{stage:'data-investigation/3',topic:'tb-d6-dotplot',guide:'点 1 つが 1 人です。いちばん高い列の点は 3 つ。その列の下にある 7 冊が最頻値です。'}}};
+}
+
 export function withQuantities(f){
+  if(f.code==='G6MODE')return withMode(f);
   if(f.code==='G6HIST')return withFrequency(f);
   if(f.code==='G6REQ')return withEquivalentRatios(f);
   if(f.code==='G6INV')return withInverse(f);

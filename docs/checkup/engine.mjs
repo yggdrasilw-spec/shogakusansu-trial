@@ -32,6 +32,11 @@ export function oracle({oracle:op,args}) {
     case 'estimateAdd': return [((a+5n)/10n+(b+5n)/10n)*10n,1n];
     // The reading times are nonnegative. -1 omits one side of a probe.
     case 'classFrequency': return [BigInt(values.slice(2).filter(v=>(a<0n||a<=v)&&(b<0n||v<b)).length),1n];
+    case 'singleMode': {
+      const counts=[...new Set(values)].map(n=>[n,values.filter(v=>v===n).length]).sort((a,b)=>b[1]-a[1]);
+      if(!counts.length||counts[0][1]===counts[1]?.[1])throw Error('ambiguous_mode');
+      return [counts[0][0],1n];
+    }
     case 'rangeCount': return [BigInt(values.slice(2).filter(n=>n>a&&n<b).length),1n];
     case 'place4': return [1000n*a+100n*b+10n*c+d,1n];
     case 'groupChange': return [a*(b>c?b-c:c-b),1n];
@@ -631,7 +636,7 @@ export function surveyProgress(bank,s,now=Date.now()) {
 function checkPair(f,s){
   const standard=f.items.slice(4,6);
   // A previous card-only answer cannot replace the first of the new card/dot pair.
-  if(standard[0].frequency&&s.answers.some(r=>r.item===standard[0].id&&!r.edition)&&
+  if((standard[0].modeTask||standard[0].frequency)&&s.answers.some(r=>r.item===standard[0].id&&!r.edition)&&
     !s.answers.some(r=>r.item===standard[1].id))return f.retryPair;
   if(f.retryPair&&s.answers.some(r=>r.code===f.code&&r.result!=='correct'&&standard.some(q=>q.id===r.item)))return f.retryPair;
   return standard;
@@ -799,7 +804,7 @@ export function transition(bank,input,action,args={},now=Date.now()) {
     case 'answer': {
       if(input.step!=='question'||!old) throw Error('wrong_screen');
       const reason=['reading','input','skip','guess','unsure','support'].includes(args.reason)?args.reason:null;
-      const wholeNumber=!!old.frequency||!!old.plotTask||!!old.equalRatio||!!old.inverseTask||!!old.netTask||!!old.prismTask||!!old.cubicUnits||!!old.volumeBox||!!old.splitAngle||old.oracle==='equalNumerator'||old.oracle==='leastGrid'||old.reduction?.phase==='groups'||!!old.mixedNumber||old.columnProduct||old.exchange||(old.decimalProduct&&old.component)||old.decimalQuotient?.phase==='pieces'||old.fractionProduct?.phase==='bottom';
+      const wholeNumber=!!old.modeTask||!!old.frequency||!!old.plotTask||!!old.equalRatio||!!old.inverseTask||!!old.netTask||!!old.prismTask||!!old.cubicUnits||!!old.volumeBox||!!old.splitAngle||old.oracle==='equalNumerator'||old.oracle==='leastGrid'||old.reduction?.phase==='groups'||!!old.mixedNumber||old.columnProduct||old.exchange||(old.decimalProduct&&old.component)||old.decimalQuotient?.phase==='pieces'||old.fractionProduct?.phase==='bottom';
       if(wholeNumber&&typeof args.value==='string'){
         const digits=args.value.normalize('NFKC').trim();
         if(/^\d{1,3}(,\d{3})+$/.test(digits))args={...args,value:digits.replaceAll(',','')};

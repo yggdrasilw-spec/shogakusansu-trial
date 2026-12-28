@@ -136,6 +136,7 @@ const unitRequest=/(?:(秒速|分速|時速)\s*)?(?:何|なん)\s*(平方ミリ�
 
 export function responseUnit(q){
   if(q.choices||!['integer','decimal'].includes(q.format))return null;
+  if(q.modeTask)return '冊';
   if(q.frequency)return '人';
   if(q.plotTask)return q.plotTask.view==='time'?'分':'L';
   if(q.equalRatio)return {groups:'組',cards:'枚',tape:'cm'}[q.equalRatio.view]||null;

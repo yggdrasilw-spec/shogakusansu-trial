@@ -707,6 +707,47 @@ function fractionDivisorDiagram({a,b,c,d,phase}){
   return svg;
 }
 
+function modeDiagram({view,values}){
+  const cards=view==='cards',table=view==='table',example=view==='example';
+  const start=Math.min(...values),span=Math.max(...values)-start;
+  const counts=Array.from({length:span+1},(_,j)=>values.filter(n=>n===start+j).length);
+  const label=cards?'読んだ本の数（冊）。カード 1 枚が 1 人分。'+values.join('、'):
+    (table?'冊数と人数の表。':'点 1 つが 1 人分。')+counts.map((n,i)=>(start+i)+' 冊が '+n+' 人').join('、');
+  const {svg,line,rect,dot,text}=canvas(cards?126:table?110:example?214:180,label);
+  svg.style.fontSize='19px';
+  if(cards){
+    text(150,22,'読んだ本の数（冊）');
+    const cols=Math.ceil(values.length/2);
+    values.forEach((v,i)=>{
+      const x=150+56*(i%cols-(cols-1)/2),y=35+45*Math.floor(i/cols);
+      rect(x-24,y,48,36,'#f6fbfc');text(x,y+25,v);
+    });
+  }else if(table){
+    for(let j=0;j<2;j++){
+      const y=8+44*j;
+      rect(7,y,66,44,pale);text(40,y+29,j?'人数':'冊数');
+      counts.forEach((n,i)=>{
+        rect(73+44*i,y,44,44,'#fff');text(95+44*i,y+29,j?n:start+i);
+      });
+    }
+  }else{
+    const step=240/span;
+    if(example){
+      const x=30+step*counts.indexOf(Math.max(...counts));
+      rect(x-24,37,48,104,'#e4f5f1');text(x,26,Math.max(...counts)+' 人');
+    }
+    line(17,112,283,112);
+    counts.forEach((n,i)=>{
+      const x=30+i*step;
+      line(x,108,x,118);text(x,137,start+i);
+      for(let k=0;k<n;k++)dot(x,94-22*k,9);
+    });
+    text(150,167,'読んだ本の数（冊）');
+    if(example)text(150,201,'点 1 つが 1 人分');
+  }
+  return svg;
+}
+
 function frequencyDiagram({view,values}){
   const dots=view==='dots',hist=view==='example';
   const counts=hist?[4,8,12].map(a=>values.filter(v=>a<=v&&v<a+4).length):[];
@@ -1452,6 +1493,7 @@ function mixedNumberDiagram({w,r,d,phase}){
 }
 
 export function renderQuestionDiagram(q){
+  if(q.modeTask)return {prompt:q.display,svg:modeDiagram(q.modeTask)};
   if(q.frequency)return {prompt:q.display,svg:frequencyDiagram(q.frequency)};
   if(q.plotTask)return {prompt:q.display,svg:plotDiagram(q.plotTask)};
   if(q.equalRatio)return {prompt:q.display,svg:equivalentRatioDiagram(q.equalRatio)};
