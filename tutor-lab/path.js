@@ -27,13 +27,16 @@ function finishedJob(job){
   return route==='strip/align'?[2,3].every(n=>r.progress.some(x=>x.op===n)):r.progress.every(x=>x.op===route)
  }))
 }
-function launchPath(restart=false){
+function launchPath(restart=false,lectureContext){
  const id=s.id,existing=jobFor(id)
  const pending=existing&&['paused','active'].includes(existing.status)
  const job=!restart&&pending?existing:{
   id,ticket:Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join(''),
   routes:itineraries[id],tried:existing?.tried||[],at:0,revision:0,rounds:[],work:null
  }
+ const returned=history.state?.practiceLecture
+ if(lectureContext)job.lectureContext=lectureContext
+ else if(s.phase==='path'&&returned?.id===id)job.lectureContext={view:returned.view,fromCheckup:returned.fromCheckup}
  job.status='active'
  job.revision++
  if(s.phase!=='path')stage('path')
@@ -59,6 +62,10 @@ function acceptPath(){
  const job=jobFor(id)
  history.replaceState(null,'',location.pathname)
  if(!job||job.ticket!==search.get('ticket'))return
+ const context=job.lectureContext
+ if(context&&(context.view==='main'||context.view==='other')){
+  history.replaceState({practiceLecture:{id,view:context.view,fromCheckup:context.fromCheckup===true}},'',location.pathname)
+ }
  s=fresh(id)
  home=false
  if(job.status==='demo'){record('見本に戻った');return}
@@ -77,6 +84,14 @@ function acceptPath(){
   job.status='returned'
   try{localStorage.setItem(jobKey(id),JSON.stringify(job))}catch{saved=false}
  }
+}
+function pathReturnLinks(){
+ const context=history.state?.practiceLecture
+ if(context?.id!==s.id||!knownId(context.id)||!['main','other'].includes(context.view))return ''
+ const from=context.fromCheckup===true?'&amp;from=checkup':''
+ return `<div class="actions"><a href="?return=practice${from}&amp;view=${context.view}#watch/${context.id}">おはなしに もどる</a>${
+  from?'<a href="../checkup/">総チェックの 結果に もどる</a>':''
+ }</div>`
 }
 function knownId(id){return Object.hasOwn(itineraries,id)}
 function pathView(){
