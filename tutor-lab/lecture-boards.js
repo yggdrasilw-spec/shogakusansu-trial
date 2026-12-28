@@ -208,6 +208,10 @@ function fractions(row,grid){
 }
 
 const variants={
+ addpen:{name:'カードで みる',heading:'カード',base:'bundle',reason:'小さく書く1を一つ分と読んだら10のカードを十の列へ'},
+ subpen:{name:'カードで みる',heading:'カード',base:'hundred',reason:'ほどいた後に元の十も使う時は両側の数の合計を見る'},
+ mulpen:{name:'カードで みる',heading:'カード',base:'addpen',reason:'繰り上げまでかける時は10のカードは一度しか動かないことを示す'},
+ divpen:{name:'カードで みる',heading:'カード',base:'division',reason:'残りの1が一個に見える時は50と40の差を10のカードで示す'},
  twos:{name:'ますで みる',heading:'ます',base:'times',reason:'人数と車両を取り違えるときは2マスを1つのまとまりにする'},
  gridstep:{name:'玉で みる',heading:'玉',base:'twos',reason:'右に1進むと答えも1増えると思ったら縦一列の玉を見せる'},
  inverse:{name:'線で みる',heading:'数直線',base:'division',reason:'組数と全部を取り違えたら回数と到達点を区別する'},
@@ -264,6 +268,9 @@ const variants={
 function sequence(show,index,alt){
  const value=show.examples[index]
  switch(show.id){
+  case 'addpen':case 'mulpen':return writtenGain(value,show.id==='mulpen',alt)
+  case 'subpen':return writtenLoss(value,alt)
+  case 'divpen':return writtenShare(value,alt)
   case 'twos':return twoTimes(value,alt)
   case 'gridstep':return tableStep(value,alt)
   case 'inverse':return checkProduct(value,alt)

@@ -1,0 +1,134 @@
+const assert=require('node:assert/strict'), path=require('node:path')
+const exercise=process.env.LECTURE_PRACTICE_ROOT||path.resolve(__dirname,'../../sansu-lecture-fifteen-return')
+const prep=require(path.join(exercise,'prep-data.js')),column=require(path.join(exercise,'column-data.js'))
+const multiply=require(path.join(exercise,'written-multiply-data.js')),division=require(path.join(exercise,'grade-four-division.js'))
+const routes=require(path.join(exercise,'db-links.js')).exerciseSteps
+const {chromium}=require('playwright'),server=require('./preview.cjs')()
+const shows=require('./lecture-data.js').filter(s=>['addpen','subpen','mulpen','divpen'].includes(s.id))
+assert.equal(shows.length,4)
+// Compare with the real practice engines without loading any learner state.
+function expected(id,[a,b]){
+ if(id==='divpen'){
+  const {quotient,remainder,rounds}=division.calculate(a,b)
+  assert.equal(rounds.length,2)
+  assert.equal(rounds[1].partial,(Math.floor(a/10)%b)*10+a%10)
+  assert.equal(quotient*b+remainder,a)
+  assert(remainder>=0&&remainder<b)
+  return {answer:quotient,remainder,rounds}
+ }
+ if(id==='subpen'){
+  const m=column.analyze(a,b,'−')
+  assert.equal(m.result,a-b)
+  const val=x=>100*x[0]+10*x[1]+x[2]
+  assert.equal(m.transitions.length,1)
+  assert.equal(val(m.transitions[0].after),a)
+  return {answer:m.result,after:m.transitions[0].after}
+ }
+ if(id==='addpen'){
+  const m=prep.problem([a,b])
+  assert.equal(m.answer,a+b)
+  return {answer:m.answer,carry:m.carry,loose:m.loose}
+ }
+ const steps=multiply.phases('digits',{a,b})
+ const col=i=>steps.find(s=>s.type==='digit'&&s.place===i)
+ assert.equal(col(0).answer+10*col(1).answer,a*b)
+ return {answer:a*b,loose:col(0).amount,carry:col(1).carry}
+}
+;(async()=>{
+ await new Promise(r=>server.listen(0,'127.0.0.1',r))
+ const b=await chromium.launch({channel:'chrome'})
+ try{
+ const root='http://127.0.0.1:'+server.address().port+'/shogakusansu-trial/tutor-lab/'
+ const p=await b.newPage({viewport:{width:320,height:720},hasTouch:true})
+ await p.route('https://**',r=>r.abort())
+ p.on('pageerror',e=>{throw e})
+ for(const g of shows){
+  assert(routes.some(([r,,...topics])=>r===g.route&&topics.includes(g.topic)))
+  await p.goto(root+'?qa='+g.id+'#watch/'+g.id)
+  await p.waitForSelector('#filmCaption')
+  const stats=await p.evaluate(async({id,results,clips})=>{
+   const show=lecture.shows.find(s=>s.id===id)
+   const board=()=>document.querySelector('#filmBoard')
+   const button=k=>document.querySelector('[data-movie="'+k+'"]'),hit=k=>button(k).click()
+   if(button('voice').getAttribute('aria-pressed')==='true')hit('voice')
+   let frames=0,changes=0
+   const voices=new Set()
+   const check=(ok,label)=>{if(!ok)throw Error(id+' '+label)}
+   const test=(f,j,alt,k,total,dir)=>{
+    const label=[alt,j,k,dir].join('-'),m=results[j]
+    check(document.querySelector('#filmCaption').textContent===f.caption,label+' caption')
+    check(document.documentElement.scrollWidth<=innerWidth,'width')
+    const motion=board().getAnimations({subtree:true})
+    if(dir)changes++
+    for(let t=0;t<=10;t++){
+     for(const a of motion){a.pause();a.currentTime=t*a.effect.getTiming().duration/10}
+     const bounds=board().getBoundingClientRect()
+     for(const x of board().querySelectorAll('text, [data-piece] rect')){
+      const q=x.getBoundingClientRect()
+      check(q.left>=bounds.left-1&&q.right<=bounds.right+1&&q.top>=bounds.top-1&&q.bottom<=bounds.bottom+1,label+' clip '+x.outerHTML)
+     }
+     const drop=board().querySelector('[data-piece="downDigit"]')
+     if(drop)check(new DOMMatrix(getComputedStyle(drop).transform).e===372,'drop left its column')
+     if(t===10||t===0){
+      const txt=[...board().querySelectorAll('text')].map(e=>e.getBoundingClientRect())
+      if(t===10)for(const r of txt)for(const s of txt)if(r!==s)
+       check(r.right<=s.left||s.right<=r.left||r.bottom<=s.top||s.bottom<=r.top,label+' labels')
+     }
+    }
+    if(dir<0)return
+    frames++
+    voices.add(clips[f.spoken])
+    const [a,b]=show.examples[j]
+    const at=(x,y)=>board().querySelector('text[x="'+x+'"][y="'+y+'"]')?.textContent
+    const count=name=>board().querySelectorAll('[data-piece^="'+name+'"]').length
+    if(id==='divpen'){
+     if(!alt)check(count('share')===a,'conservation')
+     const [first,last]=m.rounds
+     if(k>=1)check(at(331,32)==first.q,'first quotient')
+     if(k>=2)check(at(331,96)==first.product,'first product')
+     if(k>=3)check(at(331,129)==first.remainder,'remaining tens')
+     if(k>=5)check(board().querySelector('[data-piece=downDigit]').textContent==a%10,'drop')
+     if(k>=6)check(at(372,32)==last.q,'last quotient')
+     if(k>=7)check(at(331,159)+at(372,159)==last.product,'last product')
+     if(k>=8)check(at(372,195)==m.remainder,'last remainder')
+    }else{
+     if(id==='subpen'){
+      if(k>=2)check(at(a>=100?321:365,53)==m.after[a>=100?1:2],'borrow')
+      if(alt&&k===total-1)check(at(56,86)==(a>=100?0:20),'stale card')
+     }else{
+      if(!alt)check(count('rod')+count('unit')===m.answer,label+' sum '+count('rod')+' '+count('unit')+' expected '+m.answer+' sample '+board().innerHTML.slice(-260))
+      if(k>=2)check((at(321,53)||0)==m.carry,'carry note')
+      if(k===1)check(f.art.includes('＝ '+m.loose+'<'),'ones computation')
+     }
+     if(k===total-1)check(at(321,166)+at(365,166)==m.answer,'wrong paper result')
+    }
+   }
+   for(const alt of [false,true]){
+    for(let j=0;j<3;j++){
+     const seq=lecture.sequence(show,j,alt)
+     test(seq[0],j,alt,0,seq.length,0)
+     for(let k=1;k<seq.length;k++){hit('next');test(seq[k],j,alt,k,seq.length,1)}
+     for(let k=seq.length-2;k>=0;k--){hit('prev');test(seq[k],j,alt,k,seq.length,-1)}
+     hit('change')
+    }
+    hit('next');hit('variant')
+    check(!board().getAnimations({subtree:true}).length,'stale animation')
+   }
+   return {frames,changes,voice:[...voices]}
+  },{id:g.id,results:g.examples.map(v=>expected(g.id,v)),clips:require('./lecture-lines.json')})
+  // Read the exact local Pages files. The production CSP restricts fetch.
+  const media=stats.voice.map(key=>require('node:fs').readFileSync(path.join(__dirname,'../docs/tutor-lab/voice/'+key+'.mp3'),'base64'))
+  await p.evaluate(async clips=>{
+   const ctx=new OfflineAudioContext(1,1,24000)
+   for(const data of clips){
+    const sound=await ctx.decodeAudioData(Uint8Array.from(atob(data),c=>c.charCodeAt(0)).buffer)
+    if(sound.duration<.3||!sound.getChannelData(0).some(x=>Math.abs(x)>.1))throw Error('silent or short voice')
+   }
+  },media)
+  console.log(g.id,stats.frames,stats.changes,media.length)
+  await p.goto(root+'?from=checkup#watch/'+g.id+'/other')
+  await p.locator('#movie a[href="../checkup/"]').tap()
+  await p.waitForSelector('#checkup')
+ }
+ }finally{await b.close();server.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

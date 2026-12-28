@@ -61,7 +61,7 @@ const shows=require('./lecture-data.js'),out=path.resolve(__dirname,'../../sansu
   await go(g.id)
   if(await p.locator('[data-movie=voice]').getAttribute('aria-pressed')==='true')await click('voice')
   assert.equal(await p.locator('#movie input').count(),0)
-  if(['together','packs','times','pour','litre','mean','milli','tenths','parts','point','farther','join','redivide','ribbon','boundary','unbundle','quotient','integers','reduce','common','order','hands','hours','seconds','elapsed','align','copy','centimetre','millimetre','pace','patch','squareunit','rectangle','interval','offset','needle','kilo','hundred','emptyplace','hundredrest','thousand','parity','multiple','divisor','greatest','twos','gridstep','inverse','meeting'].includes(g.id)){
+  if(['together','packs','times','pour','litre','mean','milli','tenths','parts','point','farther','join','redivide','ribbon','boundary','unbundle','quotient','integers','reduce','common','order','hands','hours','seconds','elapsed','align','copy','centimetre','millimetre','pace','patch','squareunit','rectangle','interval','offset','needle','kilo','hundred','emptyplace','hundredrest','thousand','parity','multiple','divisor','greatest','twos','gridstep','inverse','meeting','addpen','subpen','mulpen','divpen'].includes(g.id)){
    await p.setViewportSize({width:320,height:720})
    await click('change')
    await click('variant')
@@ -98,6 +98,34 @@ const shows=require('./lecture-data.js'),out=path.resolve(__dirname,'../../sansu
    assert.equal(new URL(p.url()).hash,'#'+g.route)
    await p.waitForSelector('#app .lesson-panel')
    await shot('return-'+g.id)
+   if(g.id==='addpen'){
+    await p.getByRole('button',{name:'10こを たばに する'}).tap()
+    await p.getByText(/ばらは7こ/).first().waitFor()
+    await shot('marked-'+g.id)
+   }
+   if(g.id==='subpen'){
+    await p.getByRole('button',{name:'百から 十へ 分ける'}).press('Enter')
+    await p.getByText(/十は 11こ/).first().waitFor()
+    await shot('marked-'+g.id)
+   }
+   if(g.id==='mulpen'){
+    await p.locator('#wm-value').fill('18')
+    await p.locator('#wm-check').press('Enter')
+    await p.locator('#wm-bundle-0').tap()
+    await p.locator('#wm-undo').waitFor()
+    await shot('marked-'+g.id)
+    await p.locator('#wm-undo').press('Enter')
+   }
+   if(g.id==='divpen'){
+    for(let n=0;n<12 && await p.locator('#g4next-trace').isVisible();n++){
+     if(n%2)await p.locator('#g4next-trace').press('Enter')
+     else await p.locator('#g4next-trace').tap()
+    }
+    await p.locator('#g4next-next').press('Enter')
+    await p.locator('#g4next-hint').tap()
+    await p.locator('#g4next-help').waitFor()
+    await shot('marked-'+g.id)
+   }
    if(g.id==='ribbon'){
     await p.locator('#ns-mark-next').tap()
     await p.locator('#ns-mark-0[aria-pressed="true"]').waitFor()

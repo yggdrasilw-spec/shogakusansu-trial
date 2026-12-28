@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto')
 process.chdir(__dirname)
-const scripts=['components','lesson','lecture-data','teaching-parts','collections','measure-parts','measures','unit-scenes','fraction-scenes','whole-scenes','group-scenes','clock-scenes','length-scenes','area-scenes','scale-scenes','place-scenes','integer-scenes','fact-scenes','lecture-boards'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')
+const scripts=['components','lesson','lecture-data','teaching-parts','collections','measure-parts','measures','unit-scenes','fraction-scenes','whole-scenes','group-scenes','clock-scenes','length-scenes','area-scenes','scale-scenes','place-scenes','integer-scenes','fact-scenes','pencil-scenes','lecture-boards'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')
 const {sequence,shows,variants,mlDigits}=vm.runInNewContext(scripts+';({sequence,shows,variants,mlDigits})',{structuredClone})
 const examples=id=>shows.find(s=>s.id===id).examples
 const amounts=examples('together').map(([a,b,swap])=>swap?[b,a]:[a,b])
@@ -21,6 +21,37 @@ for(const g of shows)for(const alt of variants[g.id]?[false,true]:[false])g.exam
  }
  const end=stages.at(-1)
  const pieces=(f,id)=>f.art.split('data-piece="'+id).length-1
+ // The notation, exchange direction and narration are specific to these
+ // lessons. A new operand pair needs a deliberate review of those steps.
+ if(['addpen','subpen','mulpen','divpen'].includes(g.id)){
+  const [a,b]=value
+  const displayed=(f,x,y,n)=>assert(f.art.includes('x="'+x+'" y="'+y+'"')&&
+   f.art.match(new RegExp('<text [^>]*x="'+x+'" y="'+y+'"[^>]*>([^<]*)<'))?.[1]===String(n),g.id+' '+i+' at '+x+','+y)
+  const expected={addpen:[[27,15],[27,13],[27,12]],subpen:[[42,17],[40,17],[140,70]],
+   mulpen:[[16,2],[15,2],[14,2]],divpen:[[52,2],[54,2],[53,2]]}
+  assert.deepEqual(Array.from(value),expected[g.id][i])
+  if(g.id==='divpen'){
+   const q=Math.floor(a/b)
+   if(!alt)for(const f of stages)assert.equal(pieces(f,'share'),a)
+   displayed(end,331,32,Math.floor(q/10))
+   displayed(end,372,32,q%10)
+   displayed(end,372,195,a%b)
+   assert(stages[5].art.includes('>10 ＋ '+a%10+' ＝ '+(10+a%10)+'<'))
+  }else{
+   const ans=g.id==='subpen'?a-b:g.id==='mulpen'?a*b:a+b
+   displayed(end,321,166,Math.floor(ans/10))
+   displayed(end,365,166,ans%10)
+   if(g.id==='subpen'){
+    const factor=i===2?10:1
+    displayed(stages[2],365-(i===2?44:0),53,10+a/factor%10)
+    if(alt)displayed(end,56,86,Math.floor(ans/(factor*10))*10*factor)
+   }else{
+    if(!alt)for(const f of stages)assert.equal(pieces(f,'rod')+pieces(f,'unit'),ans)
+    if(i<2)displayed(stages[2],321,53,1)
+    else assert(!end.art.includes('x="321" y="53"'))
+   }
+  }
+ }
  if(g.id==='twos'){
   const n=[3,5,6][i]
   assert.equal(value,n)

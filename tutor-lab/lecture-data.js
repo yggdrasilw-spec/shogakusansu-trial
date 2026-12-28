@@ -57,6 +57,10 @@ const shows=[
  ['twos','o2-kuku','九九の 2の段','1両 ふえると','s2-kuku','kuku/3',[3,5,6],'2人乗りの車両が一つ増すと、人数は2人増す。10人を超える変化も見せる。','app-61 renderTrainLearning / KukuData'],
  ['gridstep','r2-product-view','九九の 表','右に ひとます','tb-r2-product-view','kuku/11',[[2,4],[3,4],[3,5]],'表を右に一マス進む増分を、縦に並べた玉の一組と対応させる。','app-38 changeBase / KukuData.table'],
  ['inverse','o3-div-relations','わり算を たしかめる','かけて もどす','b-inverse','division/6',[[3,4],[4,3],[3,2]],'何組できたかを数え、1組分に組数を掛けて元の総数との一致を見る。','app-11 m2TypeBtnB / DivisionData.inverse'],
- ['meeting','i5-lcm','最小公倍数','次に そろう 日','s5-lcm','number-groups/7',[2,4,6],'3日ごとのベルと別の周期のベルを上下に置く。今日より後に初めて同じ日になる列を探す。','app-58 initStage4 / app-63 timelineLab']
+ ['meeting','i5-lcm','最小公倍数','次に そろう 日','s5-lcm','number-groups/7',[2,4,6],'3日ごとのベルと別の周期のベルを上下に置く。今日より後に初めて同じ日になる列を探す。','app-58 initStage4 / app-63 timelineLab'],
+ ['addpen','o2-addsub-column','たし算の ひっ算','小さな 1','s2-add-column','prep/2',[[27,15],[27,13],[27,12]],'一が10こ集まったら十の束1本。答えの一と小さな1の置き場を分ける。','app-28 buildSteps / PrepData'],
+ ['subpen','o2-addsub-column','ひき算の ひっ算','1つ ほどく','s2-sub-column','column/7',[[42,17],[40,17],[140,70]],'10をほどいた分だけ十を減らす。百をほどくと十が10本増える。','app-29 buildSteps / ColumnArithmetic.analyze'],
+ ['mulpen','o3-mul-column','かけ算の 筆算','小さな 1は あとで','s3-mul-carry','written-multiply/3',[[16,2],[15,2],[14,2]],'2組の一の位で作った十の束は、もとの十を2倍したあとに足す。','app-6 advanceStep / updateHints / 3nen_kakezan_hissan'],
+ ['divpen','o4-div-column','わり算の 筆算','おろす わけ','s4-div-column','division-column/3',[[52,2],[54,2],[53,2]],'十のあまり1と一をあわせる。上に書く商と下に書く残りを見分ける。','app-52 genLevel5_2 / hissanConceptHint / app-10 applyStepUI']
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows
