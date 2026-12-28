@@ -238,6 +238,14 @@ const variants={
  goalpct:{"name":"ますで 見る","heading":"ます","base":"switchref","reason":"100％を上限と考える→同じ目標を通過した先にも同じ大きさの区切りを置く"},
  warimark:{"name":"帯で 見る","heading":"帯","base":"goalpct","reason":"35％を3.5と読む→10ますで1割、1ますで1分を分けて示す"},
  findbase:{"name":"2本の 線で","heading":"線","base":"goalpct","reason":"既知の長さに割合をかける→既知は何区間か、100％は何区間かを分けて追う"},
+ endmark:{"name":"区切って 見る","heading":"等分","base":"switchref","reason":"長い方がいつも1→もとの右端に1を残し、比べる端だけ動かす"},
+ frontback:{"name":"分けて 見る","heading":"等分","base":"endmark","reason":"合計で割る→後ろを1として前がその何倍かを見る"},
+ samepack:{"name":"帯で 比べる","heading":"帯","base":"frontback","reason":"同じ数を足す→同じ組を増やして得た長さと、同数を足した長さを重ねて見る"},
+ splitpool:{"name":"線で 見る","heading":"線","base":"samepack","reason":"片方の数だけで割る→全部の皿の数で割り、合計に戻す"},
+ tblgrow:{"name":"表で 見る","heading":"表","base":"samepack","reason":"増えた個数を倍率にする→初めの2袋が何組か見る"},
+ startgift:{"name":"点で 見る","heading":"点","base":"tblgrow","reason":"同じずつ増えれば比例→最初に持つ分は毎日もらえない"},
+ waterline:{"name":"表から 見る","heading":"表","base":"tblgrow","reason":"横と縦を逆にする→時間を右へ、水量を上へたどる"},
+ fixedshare:{"name":"ますで 見る","heading":"ます","base":"tblgrow","reason":"減れば反比例→人数と1人分をかけていつも全部の数か確かめる"},
  perbox:{"name":"帯で 見る","heading":"帯で","base":"division","reason":"箱数を総数で割る→分けるものと箱の数を色と単位で追う"},
  yardrate:{"name":"広さを 倍に","heading":"4ますで","base":"perbox","reason":"合計だけで判断→全体の数と1ますの数を隣に並べて比べる"},
  pacecar:{"name":"2秒で みる","heading":"並走","base":"perbox","reason":"遠くまで行った車を選ぶ→同じ時刻にそろえて位置を比べる"},
@@ -356,6 +364,14 @@ function sequence(show,index,alt){
   case 'goalpct':return goalpctStory(value,alt)
   case 'warimark':return warimarkStory(value,alt)
   case 'findbase':return findbaseStory(value,alt)
+  case 'endmark':return endmarkStory(value,alt)
+  case 'frontback':return frontbackStory(value,alt)
+  case 'samepack':return samepackStory(value,alt)
+  case 'splitpool':return splitpoolStory(value,alt)
+  case 'tblgrow':return tblgrowStory(value,alt)
+  case 'startgift':return startgiftStory(value,alt)
+  case 'waterline':return waterlineStory(value,alt)
+  case 'fixedshare':return fixedshareStory(value,alt)
   case 'perbox':return perboxStory(value,alt)
   case 'yardrate':return yardrateStory(value,alt)
   case 'pacecar':return pacecarStory(value,alt)
