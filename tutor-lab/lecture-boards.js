@@ -208,6 +208,10 @@ function fractions(row,grid){
 }
 
 const variants={
+ ribbon:{name:'歩いて みる',heading:'歩数',base:'parts',reason:'終点の数字を長さにした時は区間を歩幅で測る'},
+ boundary:{name:'数直線で みる',heading:'数直線',base:'parts',reason:'分子と分母が同数の時は1の目盛りとの一致を見る'},
+ unbundle:{name:'数直線で みる',heading:'数直線',base:'boundary',reason:'整数をそのまま足す時は0から一歩ずつ数え直す'},
+ quotient:{name:'水で みる',heading:'水',base:'division',reason:'一切れと一人分を混同した時は各人の容器の水位を比べる'},
  farther:{name:'数直線で みる',base:'parts',reason:'帯の端を比べにくい時は0から等しい歩幅で進む'},
  join:{name:'数直線で みる',heading:'数直線',base:'parts',reason:'分母もたしてしまう時は一歩の幅を残して続きを進む'},
  redivide:{name:'ますで みる',base:'farther',reason:'細かくした方が増えたと思う時はぬった面積を固定する'},
@@ -228,6 +232,10 @@ const variants={
 function sequence(show,index,alt){
  const value=show.examples[index]
  switch(show.id){
+  case 'ribbon':return ribbonMeasure(value,alt)
+  case 'boundary':return fractionBoundary(value,alt)
+  case 'unbundle':return unpackThirds(value,alt)
+  case 'quotient':return quotientStory(value,alt)
   case 'farther':return fartherStory(value,alt)
   case 'join':return joinStory(value,alt)
   case 'redivide':return redivideStory(value,alt)

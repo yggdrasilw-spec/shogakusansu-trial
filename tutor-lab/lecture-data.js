@@ -21,6 +21,10 @@ const shows=[
  ['point','f3-dec-frac-tenth','小数と 分数','同じ ところに しるし','tb-f3-dec-frac-tenth','decimal-meaning/7',[2,5,8],'0と1の間を10等分し、進んだ点を動かさず二通りに読む。帯の端でも見比べる。','app-87 ReviewDecimalData'],
  ['farther','f3-frac-comparable','分数の 大きさ','同じ はばで くらべる','tb-f3-frac-comparable','fraction-three/5',[[1,3,5],[4,3,5],[3,3,5]],'下の3/5を残し、上の帯だけ変える。起点と一つ分をそろえて端を追う。','app-87 DecimalFractionData'],
  ['join','f3-frac-addsub','分母が 同じ たし算','一つ分を つなげる','c-same','fraction-three/7',[[1,2,6],[2,1,6],[2,4,6]],'1/6の切れ端をつなぎ、動かした分だけ長くなる様子を数直線でもたどる。','DecimalFractionData app-97'],
- ['redivide','f4-equivalent-frac','等しい 分数','線を ふやしても 同じ','tb-f4-equivalent-frac','g4-fraction-build/1',[[1,3,2],[1,3,3],[2,3,3]],'ぬった所の端を固定してすべての区画に同じ数の仕切りを足す。面積でも確かめる。','app-99 onaji_okisa_bunsuu.html g4-fraction-build']
+ ['redivide','f4-equivalent-frac','等しい 分数','線を ふやしても 同じ','tb-f4-equivalent-frac','g4-fraction-build/1',[[1,3,2],[1,3,3],[2,3,3]],'ぬった所の端を固定してすべての区画に同じ数の仕切りを足す。面積でも確かめる。','app-99 onaji_okisa_bunsuu.html g4-fraction-build'],
+ ['ribbon','f3-frac-meaning','分数で 表す 長さ','はしを 0に そろえる','tb-f3-frac-meaning','fraction-three/3',[[0,2],[2,2],[2,3]],'1 mの5等分を固定し、途中から置いたリボンを0に戻す。点の位置と区間の長さを分ける。','app-87 DecimalFractionData'],
+ ['boundary','f4-fraction-types','真分数と 仮分数','1に とどく ところ','tb-f4-fraction-types','fraction-meaning/10',[3,4,5],'同じ大きさの板を4等分。1枚に足りない、ぴったり、こえる場面と分子・分母を結ぶ。','GradeFourFractionModel app-87'],
+ ['unbundle','f4-frac-mixed','帯分数を 仮分数へ','1を 同じ 小片に','tb-f4-frac-mixed','fraction-meaning/7',[[1,1],[1,2],[2,2]],'端の1/3を基準に、まるごとの1も同じ幅に分け、残りまで通して数える。','GradeFourFractions GradeFourFractionModel'],
+ ['quotient','f5-div-as-frac','わり算と 分数','一人分を 集める','tb-f5-div-as-frac','number-representations/2',[[1,2],[3,2],[3,4]],'一枚ずつ人数で等分し、同じ人の分を一列へ。水も同じ量ずつ分け、一人分を読む。','app-87 GradeFiveRatioData']
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows

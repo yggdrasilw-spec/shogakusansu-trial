@@ -11,7 +11,7 @@ const read=n=>table(path.join(source,fs.readdirSync(source).find(f=>f.startsWith
 const original=read('01'),units=read('02'),cards=read('03')
 const shows=require('./lecture-data.js')
 const graph=require(path.resolve(db||resolve('../../sansu-title-sync-db'),'concept-map/index.json'))
-const {exerciseSteps}=require(path.resolve(practice||resolve('../../sansu-lecture-five-return'),'db-links.js'))
+const {exerciseSteps}=require(path.resolve(practice||resolve('../../sansu-lecture-six-return'),'db-links.js'))
 const worked=table(resolve('../WORKED-EXAMPLE-ASSETS.tsv'))
 const ids=graph.nodes.filter(n=>n.active&&n.kind==='concept').map(n=>n.id)
 assert.deepEqual(ids.sort(),original.map(r=>r.概念ID).sort())
@@ -20,6 +20,10 @@ const plans={
  milli:'単位を変えると量も変わると考える時は同じ水面へ。目盛りで迷えば100 mLの杯数へ',
  tenths:'0.1の1が何を表すか迷う時は1 Lの10等分へ。単位換算が負担なら1 mのテープに切替',
  parts:'取った数と等分数を混同したら1枚から一つ分へ。幅だけに着目するときは円に切替',
+ ribbon:'目盛りの値を長さにした時は、端を0に合わせるか両端の間を歩く',
+ boundary:'分子＝分母を真分数とした時は1枚の枠と数直線の1を重ねる',
+ unbundle:'整数部分をそのまま足す時は、1枚の区切りと一歩をそろえる',
+ quotient:'枚数と人数を逆にした時は、一切れの幅と集める数を見る。容器も使う',
  farther:'数える幅をそろえずに比べる時は0から等しい歩幅で進む',
  join:'分母も足す時は一定の幅の切れ端から同じ歩幅のジャンプへ',
  redivide:'個数が増えて量も増えたと思う時は面積を固定して横線を足す',
@@ -43,6 +47,10 @@ const variations={
  milli:['1→5→10 dL','1杯100 mLと同じます。読み替え中は水面を固定','1 dLと100 mLは同じ量。10杯で1 Lと1000 mL'],
  tenths:['1→4→10こ','一つ分は1を10等分した0.1。ますまたはテープ','0.1が4こで0.4。10こ集めると1に戻る'],
  parts:['1/4→3/4→3/5','初めは4等分、次は取る数3。全体は同じ紙1枚','下は全体の等分数、上はその何個分か。3個でも一つ分が違えば量は変わる'],
+ ribbon:['左端を0から2区間目へ。次にリボンを1区間伸ばす','1 mを5等分した一つ分','右端の位置が変わっても長さは両端の間の数で決まる'],
+ boundary:['1/4が3、4、5個','1枚の幅と4等分した一つ分','1と同じ4/4から仮分数。5/4を帯分数でも表し、量と書き方の名前を区別する'],
+ unbundle:['余りを1片から2片へ、次に板を1枚から2枚へ','1枚が1/3の3片','小片に換えた数と残りを合わせると同じ量の仮分数になる'],
+ quotient:['1枚を2人、3枚を2人、3枚を4人。水も同じ数','1枚または1 Lを全員に等しく配る','一つを人数で分けると分母が、もとの数で一人分の分子が決まる'],
  farther:['上だけ1、4、3個分','同じ長さを5等分。下は3/5','同じ一つ分なら、端が遠いほど大きい。重なれば同じ'],
  join:['1＋2、2＋1、2＋4個分','一つ分はいつも1/6。0から1の距離を固定','動かしても一つ分の幅はそのまま。6個で1に戻る'],
  redivide:['1/3を二分、三分、次に2/3を三分','もとの1と、分け直す前後の色の端を固定','全部の区画を同じように分けると数え方が変わっても大きさは同じ'],

@@ -7,7 +7,7 @@ const b=await chromium.launch({channel:'chrome'})
 try{
  const p=await b.newPage({viewport:{width:320,height:680},reducedMotion:'reduce'})
  await p.route('https://**',r=>r.abort())
- for(const g of require('./lecture-data.js').filter(g=>['farther','join','redivide'].includes(g.id))){
+ for(const g of require('./lecture-data.js').filter(g=>['farther','join','redivide','ribbon','boundary','unbundle','quotient'].includes(g.id))){
   await p.goto('http://127.0.0.1:'+srv.address().port+'/shogakusansu-trial/tutor-lab/#watch/'+g.id)
   await p.waitForSelector('#filmCaption')
   const count=await p.evaluate(()=>{
@@ -25,8 +25,9 @@ try{
        if(s.getClientRects().length>1)throw Error('split '+c.innerText)
       }
       for(const t of document.querySelectorAll('#filmBoard text')){
-       const b=t.getBBox()
-       if(b.x<0||b.y<0||b.x+b.width>400||b.y+b.height>228)throw Error(t.outerHTML)
+       // Nested translations place local coordinates in the SVG viewport.
+       const b=t.getBoundingClientRect(),v=t.ownerSVGElement.getBoundingClientRect()
+       if(b.left<v.left-.1||b.top<v.top-.1||b.right>v.right+.1||b.bottom>v.bottom+.1)throw Error(t.outerHTML)
       }
       count++
       if(document.getElementById('filmNext').disabled)break
@@ -38,9 +39,9 @@ try{
    }
    return count
   })
-  assert.equal(count,({farther:22,join:20,redivide:24})[g.id])
+  assert.equal(count,({farther:22,join:20,redivide:24,ribbon:24,boundary:24,unbundle:26,quotient:25})[g.id])
   console.log(g.id,count)
-  await p.screenshot({path:'../../sansu-tutor-scenes-preview/five-final-'+g.id+'.png'})
+  await p.screenshot({path:'../../sansu-tutor-scenes-preview/six-final-'+g.id+'.png'})
  }
 }finally{await b.close();srv.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

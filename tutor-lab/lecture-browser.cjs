@@ -61,7 +61,7 @@ const shows=require('./lecture-data.js'),out=path.resolve(__dirname,'../../sansu
   await go(g.id)
   if(await p.locator('[data-movie=voice]').getAttribute('aria-pressed')==='true')await click('voice')
   assert.equal(await p.locator('#movie input').count(),0)
-  if(['together','packs','times','pour','litre','mean','milli','tenths','parts','point','farther','join','redivide'].includes(g.id)){
+  if(['together','packs','times','pour','litre','mean','milli','tenths','parts','point','farther','join','redivide','ribbon','boundary','unbundle','quotient'].includes(g.id)){
    await p.setViewportSize({width:320,height:720})
    await click('change')
    await click('variant')
@@ -98,6 +98,24 @@ const shows=require('./lecture-data.js'),out=path.resolve(__dirname,'../../sansu
    assert.equal(new URL(p.url()).hash,'#'+g.route)
    await p.waitForSelector('#app .lesson-panel')
    await shot('return-'+g.id)
+   if(g.id==='ribbon'){
+    await p.locator('#ns-mark-next').tap()
+    await p.locator('#ns-mark-0[aria-pressed="true"]').waitFor()
+    await p.locator('#ns-undo').press('Enter')
+    await p.locator('#ns-mark-0[aria-pressed="false"]').waitFor()
+   }
+   if(g.id==='boundary'){
+    await p.locator('#g4next-option-1').press('Enter')
+    await shot('marked-'+g.id)
+   }
+   if(g.id==='unbundle'){
+    await p.locator('#g4next-trace').tap()
+    await shot('marked-'+g.id)
+   }
+   if(g.id==='quotient'){
+    await p.locator('#g5-hint').tap()
+    await shot('marked-'+g.id)
+   }
    if(g.id==='farther'){
     const less=p.locator('#app button[data-option]').filter({hasText:'＜'})
     await less.press('Enter')

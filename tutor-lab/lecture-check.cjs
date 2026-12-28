@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto')
 process.chdir(__dirname)
-const scripts=['components','lesson','lecture-data','teaching-parts','collections','measure-parts','measures','unit-scenes','fraction-scenes','lecture-boards'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')
+const scripts=['components','lesson','lecture-data','teaching-parts','collections','measure-parts','measures','unit-scenes','fraction-scenes','whole-scenes','lecture-boards'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')
 const {sequence,shows,variants,mlDigits}=vm.runInNewContext(scripts+';({sequence,shows,variants,mlDigits})',{structuredClone})
 const examples=id=>shows.find(s=>s.id===id).examples
 const amounts=examples('together').map(([a,b,swap])=>swap?[b,a]:[a,b])
@@ -105,6 +105,65 @@ for(const g of shows)for(const alt of variants[g.id]?[false,true]:[false])g.exam
    }
    assert.equal(countArt(end,'stroke-dasharray="7 4"'),(k-1)*(alt?1:den))
    assert.deepEqual(numbers(end).slice(0,-4),Array.from({length:n*k},(_,j)=>j+1))
+  }
+ }
+ if(['ribbon','boundary','unbundle','quotient'].includes(g.id)){
+  const nums=f=>[...f.art.matchAll(/<text [^>]*>(\d+)<\/text>/g)].map(m=>Number(m[1]))
+  const hits=(f,text)=>f.art.split(text).length-1
+  const where=(f,id)=>f.art.match(new RegExp('data-piece="'+id+'" transform="translate[(]([0-9.]+) ([0-9.]+)[)]"')).slice(1).map(Number)
+  assert(!stages.some(f=>/[？?]|こたえよう|えらぼう/.test(f.caption)))
+  if(g.id==='ribbon'){
+   const [start,n]=value
+   assert.deepEqual([start,n],[[0,2],[2,2],[2,3]][i])
+   for(const [j,f] of stages.entries()){
+    assert.equal(where(f,'strip')[0],35+66*(j&&!alt?0:start))
+    assert(f.art.includes('width="'+66*n+'" height="32"'))
+   }
+   assert.deepEqual(nums(end).slice(-2),[n,5])
+   assert.equal(hits(end,alt?'q33 -48':'fill="#7ed9c5"'),n)
+  }
+  if(g.id==='boundary'){
+   assert.equal(value,3+i)
+   const classified=value===5?stages.at(-2):end
+   if(value===5){
+    assert.deepEqual(nums(end).slice(-5),[5,4,1,1,4])
+    assert(end.caption.includes('帯分数'))
+   }
+   assert.deepEqual(nums(classified).slice(-3),[value,4,1])
+   assert(classified.art.includes('>'+['＜','＝','＞'][i]+'<'))
+   assert(classified.caption.includes(i?'仮分数':'真分数'))
+   if(alt)assert.equal(where(end,'tip'+value)[0],32+value*42)
+   else assert.equal(hits(end,'fill="#7ed9c5"')+hits(end,'fill="#ffd178"'),value)
+  }
+  if(g.id==='unbundle'){
+   const [whole,left]=value,total=[4,5,8][i]
+   assert.deepEqual([whole,left],[Math.floor(total/3),total%3])
+   assert.deepEqual(nums(end).slice(-5),[whole,left,3,total,3])
+   if(alt)assert(stages.every(f=>Math.abs(where(f,'tip'+total)[0]-32-336*total/9)<.01))
+   else{
+    assert.equal(hits(end,'fill="#7ed9c5"'),3*whole)
+    assert.equal(hits(end,'fill="#ffd178"'),left)
+   }
+  }
+  if(g.id==='quotient'){
+   const [n,d]=value
+   assert.deepEqual([n,d],[[1,2],[3,2],[3,4]][i])
+   assert.deepEqual(nums(end).slice(-2),[n,d])
+   assert(end.art.includes('>'+n+' ÷ '+d+' ＝<'))
+   if(alt){
+    const area=f=>[...f.art.matchAll(/width="(\d+)" height="(\d+)" fill="#69c9f0"/g)].map(m=>m[1]*m[2])
+    const total=n*46*40
+    assert.deepEqual(area(stages[0]),[total])
+    assert.deepEqual(area(end),Array(d).fill(total/d))
+    assert.equal(hits(stages[1],'data-flow="in"'),d)
+    assert.equal(hits(stages[1],'data-flow="out"'),1)
+   }else{
+    assert.equal(pieces(end,'shareCut'),n)
+    for(let j=0;j<n;j++){
+     assert.deepEqual(where(end,'shareCut'+j),[182+j*132/d,80])
+     assert.equal(where(stages[1],'shareCut'+j)[0],142-132/d)
+    }
+   }
   }
  }
  if(g.id==='pour'){
