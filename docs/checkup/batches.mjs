@@ -135,6 +135,7 @@ const unitRequest=/(?:(秒速|分速|時速)\s*)?(?:何|なん)\s*(平方ミリ�
 
 export function responseUnit(q){
   if(q.choices||!['integer','decimal'].includes(q.format))return null;
+  if(q.inverseTask)return q.inverseTask.view==='area'?'cm':'枚';
   if(q.percentBase)return q.percentBase.view==='left'?'%':'cm';
   if(q.densityTask)return q.densityTask.unit;
   if(q.tripTask)return q.tripTask.view==='rate'?'m/s':q.tripTask.view==='distance'?'m':q.tripTask.unit;

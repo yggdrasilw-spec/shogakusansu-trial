@@ -707,6 +707,44 @@ function fractionDivisorDiagram({a,b,c,d,phase}){
   return svg;
 }
 
+function inverseDiagram({view,x,y,n,example}){
+  const area=view==='area',bands=view==='bags';
+  const units=area?['cm','cm']:['袋','枚'],labels=area?['たて','横']:['袋の数','1 袋分'];
+  const desc=(area?'同じ面積。':'同じ総枚数。')+labels[0]+'が '+x+' '+units[0]+' のとき、'+labels[1]+' は '+y+' '+units[1]+'。'+labels[0]+' が '+n+' '+units[0]+' のとき、'+labels[1]+' は □ '+units[1]+'。';
+  // Only the worked 6 by 5 example is cut into two congruent pieces.
+  if(area&&example){
+    const {svg,text,rect}=canvas(154,desc+'上下に重ねた同じ長方形 2 枚を、横に並べます。');
+    svg.style.fontSize='17px';
+    const w=y*13,h=n*13;
+    for(const [left,top,fill] of [[38,38,pale],[38,38+h,'#ffedac'],[157,58,pale],[157+w,58,'#ffedac']]){
+      rect(left,top,w,h,fill);
+    }
+    text(38+w/2,25,'はじめ');text(157+w,25,'変えた後');
+    text(19,74,x);text(19,93,'cm');text(130,84,'→');text(222,50,'たて '+n+' cm');
+    text(38+w/2,139,y+' cm');text(157+w,121,'□ cm');
+    return svg;
+  }
+  const {svg,line,rect,text}=canvas(bands?166:118,desc);
+  svg.style.fontSize='17px';
+  if(bands){
+    text(150,25,'1 区切りが 1 袋分');
+    for(const [k,num,top] of [[x,y,58],[n,'□',128]]){
+      text(150,top-8,k+' 袋　1 袋に '+num+' 枚');
+      for(let j=0;j<k;j++)rect(10+j*280/k,top,280/k,29,j===0?'#ffedac':pale);
+      if(example)for(let j=0;j<x*y;j++)line(10+(j+.5)*280/(x*y),top+6,10+(j+.5)*280/(x*y),top+23,ink);
+    }
+  }else{
+    for(const p of [94,195])line(p,3,p,115,grid);
+    for(const p of [37,76])line(4,p,296,p,grid);
+    text(144,25,'はじめ');text(246,25,'変えた後');
+    for(const [i,a,b] of [[0,x,n],[1,y,'□']]){
+      const top=63+39*i;
+      text(48,top,labels[i]);text(144,top,a+' '+units[i]);text(246,top,b+' '+units[i]);
+    }
+  }
+  return svg;
+}
+
 function percentBaseDiagram({view,p,known,forward,example}){
   const scale=view==='scale',cut=view==='cut',left=view==='left';
   const base=forward?known:'□',value=forward?'□':known;
@@ -1286,6 +1324,7 @@ function mixedNumberDiagram({w,r,d,phase}){
 }
 
 export function renderQuestionDiagram(q){
+  if(q.inverseTask)return {prompt:q.display,svg:inverseDiagram(q.inverseTask)};
   if(q.percentBase)return {prompt:q.display,svg:percentBaseDiagram(q.percentBase)};
   if(q.densityTask)return {prompt:q.display,svg:densityDiagram(q.densityTask)};
   if(q.tripTask)return {prompt:q.display,svg:tripDiagram(q.tripTask)};

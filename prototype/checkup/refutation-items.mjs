@@ -146,7 +146,7 @@ export function withRefutations(f){
 export function reviewLink(f,tip,registry,task){
   const r=f.review||f.quantityReview;
   const index=f.hypotheses.indexOf(tip);
-  const part=task?.oracle==='onCommonGrid'||task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor||task?.fractionProduct||task?.mixedNumber||task?.fractionDecimal||task?.benchmark||task?.percentBase||task?.densityTask||task?.tripTask||task?.speedTask||task?.netTask||task?.prismTask||task?.diameterTask||task?.cubicUnits||task?.volumeBox||task?.splitAngle)&&task.role==='transfer'?r.transfer:null;
+  const part=task?.oracle==='onCommonGrid'||task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor||task?.fractionProduct||task?.mixedNumber||task?.fractionDecimal||task?.benchmark||task?.inverseTask||task?.percentBase||task?.densityTask||task?.tripTask||task?.speedTask||task?.netTask||task?.prismTask||task?.diameterTask||task?.cubicUnits||task?.volumeBox||task?.splitAngle)&&task.role==='transfer'?r.transfer:null;
   const topic=part?.topic||r.topics?.[index]||r.topic||f.topic,stage=part?.stage||r.stages?.[index]||r.stage||f.stage;
   const step=r.local?null:registry?.steps.find(([id,,...topics])=>id===stage&&topics.includes(topic));
   return {topic,step,guide:part?.guide||r.guides[index]||f.practice};
@@ -1488,7 +1488,49 @@ function withDiameter(f){
       transfer:{stage:'circle-perimeter/4',topic:'tb-g5-pi',guide:'車輪の印がもう一度地面に着くまでに、円のふちがちょうど 1 周します。この長さと直径を比べましょう。'}}};
 }
 
+function withInverse(f){
+  // x groups of y objects (or x cm by y cm), redistributed to n groups.
+  // Keep n distinct from BOTH x and y. Otherwise preserving the sum can pass.
+  const rows=[
+    ['bags',3,10,6,'カードを分け直す'],
+    ['bags',10,8,5,'袋を半分にする'],
+    ['table',4,12,6,'袋を二つ増やす'],
+    ['table',8,12,4,'袋を減らす'],
+    ['table',5,14,7,'別の袋数に分け直す'],
+    ['area',9,10,6,'たてを短くする'],
+    ['table',7,12,6,'日をあけて分け直す'],
+    ['bags',6,9,3,'半分の袋に分け直す'],
+    ['area',4,18,8,'たてを長くする'],
+  ];
+  const tasks=rows.map(([view,x,y,n,context],i)=>{
+    const retry=i>=7,base=f.items[retry?i-3:i],area=view==='area';
+    const display=area?'たて '+x+' cm、横 '+y+' cm の長方形です。面積を変えずに、たてを '+n+' cm にすると、横は何 cm ですか。':
+      'カードを '+x+' 袋に '+y+' 枚ずつ入れました。同じカードを全部、'+n+' 袋に同じ枚数ずつ分け直します。1 袋に何枚入りますか。';
+    const sameFactor=String(y*n/x),sameSum=String(y+x-n);
+    const predictions=i===0||i===3?{H1:sameFactor,H2:sameSum}:i===1?{H1:sameFactor}:i===2?{H2:sameSum}:{};
+    const q={...base,edition:33,quantity:true,context,display,prompt:display,inverseTask:{view,x,y,n},
+      format:'integer',oracle:'quot',args:[x*y,n],answer:String(x*y/n),predictions,
+      ...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    if(!i)q.contrast={[sameFactor]:2,[sameSum]:3};
+    if(i===1||i===2)Object.assign(q,{component:true,purpose:i===1?'今度は、袋を少なくします。':'今度は、袋が 2 袋増えるときです。'});
+    if(i===3)q.purpose='表で別の組を確かめます。';
+    return q;
+  });
+  const title='同じ枚数を分け直すときの反比例';
+  const hypotheses=['袋の数と同じ倍に、1 袋の枚数も変えた場合','袋が増えた数だけ枚数を引き、減った数だけ足した場合'];
+  const practice='袋の数を変えても、カードは全部で何枚ですか。その枚数を新しい袋に等しく分けてみましょう。';
+  return {...f,title,claim:title,practice,hypotheses,models:hypotheses.join('／'),
+    process:'袋の数と 1 袋分をそれぞれ指し、分ける前と後の総数をどう確かめたか聞く。',
+    items:tasks.slice(0,7),retryPair:tasks.slice(7),
+    observedScope:'全部の枚数や面積が変わらないときの反比例です。表から反比例かどうかを見分ける力や、グラフの読み方は別に確かめます。',
+    quantityReview:{stage:f.stage,stages:[f.stage,f.stage],
+      guides:['同じカードを、少ない袋に分け直します。1 袋に入る枚数は増えますか、減りますか。帯の 1 区切りを比べましょう。',
+        '袋は 2 袋増えました。1 袋の枚数は何枚減りましたか。上下の帯で、左はしの 1 袋にある線を数えましょう。'],
+      transfer:{stage:f.stage,guide:'たての長さを半分にしました。横には、もとの 5 cm がいくつ並びますか。面積が同じか、たて × 横で確かめましょう。'}}};
+}
+
 export function withQuantities(f){
+  if(f.code==='G6INV')return withInverse(f);
   if(f.code==='G5RATIO')return withPercentBase(f);
   if(f.code==='G5B4PERAREA')return withDensity(f);
   if(f.code==='G5B4SPEED')return withTripTime(f);
