@@ -94,7 +94,7 @@ test('invalid entries do not advance the diagnosis and a single correct quantity
   }
 });
 test('pre-update drafts keep the old arithmetic and cannot generate new tips or spurious choice warnings',()=>{
-  for(const f of [...families,...ratios,triangle,elapsed,...means,squares,division,product,exchange,decimals])for(const key of ['H1','H2']){
+  for(const f of [...families,...ratios,triangle,elapsed,...means,squares,division,product,exchange,decimals,quotients])for(const key of ['H1','H2']){
     const r=run(f);r.answer(r.q.predictions[key]);
     delete r.s.activeEdition;
     const old=r.q;assert.equal(old,f.items.find(q=>q.id===old.id).legacy);
@@ -361,6 +361,99 @@ test('column exchange practice, external links, and hints never count as indepen
     assert.throws(()=>later(due-1),/not_due/);
     const d=later(due);assert.equal(E.current(bank,d),exchange.items[6]);
     const done=E.transition(bank,d,'answer',{revision:d.revision,value:'8136',reason:second?'support':null},due);
+    assert.equal(E.observation(bank,done,code,due).status,second?'independent':'delayed');
+  }
+});
+const quotients=bank.families.find(f=>f.code==='G5DIVCALC');
+test('decimal division uses equal scaling and exact length counts on fresh problems',()=>{
+  const files=fs.readdirSync(new URL('../docs/topics/',import.meta.url)).filter(f=>f.startsWith('s5-dec-div.'));
+  assert.equal(files.length,1);
+  const key=(a,b)=>Number(a)+'/'+Number(b);
+  const ordinary=new Set(read('../topics/'+files[0]).rows.map(r=>key(...r.prompt.split('＝')[0].split('÷'))));
+  const tasks=[...quotients.items,...quotients.retryPair];
+  const pairs=[...tasks.map(q=>q.decimalQuotient),...quotients.quantityReview.examples];
+  assert.equal(new Set(pairs.map(({left,right})=>key(left,right))).size,12);
+  for(const {left,right} of pairs)assert.ok(!ordinary.has(key(left,right)));
+  const expected=['7.8','40','450','28','4.2','24','0.7','5.6','18'];
+  for(const [i,q] of tasks.entries()){
+    const {left,right,phase}=q.decimalQuotient;
+    const [n,d]=E.oracle(q);
+    const hundredths=s=>BigInt(Math.round(Number(s)*100));
+    const a=hundredths(left),b=hundredths(right);
+    assert.equal(q.answer,expected[i]);assert.equal(q.edition,15);
+    assert.equal(hundredths(expected[i])*d,100n*n);
+    assert.equal(!!q.component,i===1||i===2);
+    assert.equal(M.responseUnit(q),phase==='pieces'?'本':null);
+    if(i<7)assert.equal(q.legacy.id,q.id);
+    if(i===1)assert.equal(a*n,b*216n*d);
+    else if(i===2)assert.equal(a*18n*d,b*n);
+    else assert.equal(n*b,d*a);
+    if(i===0||i===3){
+      const integer=s=>BigInt(s.replace('.',''));
+      assert.equal(hundredths(q.predictions.H1)*integer(right),integer(left)*100n);
+      assert.equal(hundredths(q.predictions.H2)*integer(right),a);
+    }
+  }
+});
+test('a fixed tenfold error, a conflicting model or an entry problem do not justify a decimal division tip',()=>{
+  for(const [a,b,c] of [['78','4','280'],['0.78','4.5','2.8'],['78','40','2.8'],['0.78','45','0.28']]){
+    const r=run(quotients);
+    for(const s of ['7..8','7,8','78/10','7.8m'])assert.throws(()=>r.answer(s),/invalid_input/);
+    assert.equal(r.s.answers.length,0);
+    r.answer(a);r.answer(b);r.answer(c);assert.equal(r.tip,null);
+  }
+  const r=run(quotients);r.answer('7.8');assert.equal(r.o.status,'more');
+  r.act('independent',{code:quotients.code});r.answer('４．２０');
+  for(const s of ['24本','2.4','24/1'])assert.throws(()=>r.answer(s),/invalid_input/);
+  r.answer('24');assert.equal(r.o.pendingDate,t+2*E.DAY);
+});
+test('removing both decimal points and scaling only the divisor need distinct corroboration',()=>{
+  for(const [a,i,b,c] of [['78',1,'4','2.8'],['0.78',2,'4.5','0.28']]){
+    for(const mode of ['match','counter','other','support','guess','input','reading','unsure','skip','final-correct','hint']){
+      const r=run(quotients);r.answer(a);assert.equal(r.q,quotients.items[i]);assert.equal(r.tip,null);
+      for(const value of ['1,08','5.46÷0.7','100倍','0..0','1/1'])assert.throws(()=>r.answer(value),/invalid_input/);
+      assert.equal(r.s.answers.length,1);
+      if(mode==='hint')r.act('hint');
+      else r.answer(mode==='counter'?r.q.answer:mode==='other'?'5':b,['match','counter','other','final-correct'].includes(mode)?null:mode);
+      assert.equal(r.o.focusAttempts,1);assert.equal(r.tip,null);
+      if(r.q){assert.equal(r.q,quotients.items[3]);r.answer(mode==='final-correct'?'28':c);}
+      assert.equal(r.tip,mode==='match'?quotients.hypotheses[i-1]:null);assert.equal(r.o.pendingDate,null);
+      assert.equal(r.s.step,mode==='hint'?'practice':'summary');
+    }
+    const r=run(quotients),survey=E.transition(bank,E.create(),'start',{grade:5,revision:0},t);
+    Object.assign(r.s,{scope:survey.scope,queue:['G4B2DIV','G5DIVMEAN'],routing:{...survey.routing,frontier:5,
+      why:{kind:'breadth',to:quotients.code,item:r.q.id},tallies:{5:{anchors:1,correct:0}}}});
+    for(const n of [a,b,c])r.answer(n);
+    assert.equal(r.s.routing.practice.code,quotients.code);assert.equal(r.s.routing.detours,0);
+  }
+  const r=run(quotients);r.answer('1');r.answer('4');r.answer('2.8');assert.equal(r.tip,null);
+});
+test('decimal division practice, external links, and hints never count as independent checks',()=>{
+  const code=quotients.code;
+  const exhausted=run(quotients);
+  exhausted.answer('7.8');
+  for(const pair of [quotients.items.slice(4,6),quotients.retryPair]){
+    exhausted.act('independent',{code});assert.equal(exhausted.q,pair[0]);
+    exhausted.answer(pair[0].answer);assert.equal(exhausted.q,pair[1]);exhausted.act('hint');
+  }
+  assert.equal(E.nextCheck(quotients,exhausted.s,bank),undefined);
+  assert.equal(exhausted.o.pendingDate,null);
+  for(const second of [false,true])for(const reason of ['wrong','support','hint','guess','input','reading','unsure']){
+    const r=run(quotients);
+    r.answer('７．８');assert.equal(r.o.status,'more');
+    r.act('independent',{code});if(second)r.answer('４．２');
+    if(reason==='hint')r.act('hint');else if(reason==='wrong')r.answer('0');else r.answer(r.q.answer,reason);
+    assert.equal(r.o.pendingDate,null);
+    if(r.s.step==='summary')r.act('practice',{code});
+    const n=r.s.answers.length;r.act('external');assert.equal(r.s.answers.length,n);
+    r.act('independent',{code});
+    for(const q of quotients.retryPair){assert.equal(r.q,q);assert.equal(r.o.pendingDate,null);r.answer(q.answer);}
+    const due=t+2*E.DAY;
+    assert.equal(r.o.status,'independent');assert.equal(r.o.pendingDate,due);
+    const later=at=>E.transition(bank,r.s,'delayed',{revision:r.s.revision,code},at);
+    assert.throws(()=>later(due-1),/not_due/);
+    const d=later(due);assert.equal(E.current(bank,d),quotients.items[6]);
+    const done=E.transition(bank,d,'answer',{revision:d.revision,value:'0.7',reason:second?'support':null},due);
     assert.equal(E.observation(bank,done,code,due).status,second?'independent':'delayed');
   }
 });

@@ -561,7 +561,47 @@ function decimalProductDiagram({left,right,phase}){
   return svg;
 }
 
+function decimalQuotientDiagram({left,right,phase}){
+  const problem=left+' わる '+right;
+  if(phase==='whole'){
+    const {svg,line}=canvas(96,problem+' の筆算');
+    const write=(value,x)=>[...value].forEach(c=>{
+      if(c==='.'){
+        svg.append(svgNode('circle',{cx:x-16,cy:70,r:3,fill:ink}));
+      }else{
+        svg.append(svgNode('text',{x,y:72,'text-anchor':'middle','font-size':24,fill:ink},c));x+=32;
+      }
+    });
+    write(right,102-32*(right.length-2));write(left,151);
+    svg.append(svgNode('path',{d:'M119 39 Q139 63 119 84',stroke:ink,'stroke-width':2,fill:'none'}));
+    line(119,39,235,39,ink,{'stroke-width':2});
+    return svg;
+  }
+  const length=phase==='length',guide=length||phase==='guide';
+  const factor=phase==='divisor'?10**left.split('.')[1].length:10**right.split('.')[1].length;
+  const scaled=s=>String(Number(s.replace('.',''))*factor/(10**s.split('.')[1].length));
+  const a=phase==='dividend'?'□':scaled(left),b=phase==='divisor'?'□':scaled(right);
+  const alt=length?left+' m と '+right+' m を '+a+' cm と '+b+' cm に直す':
+    problem+' と同じ商。'+(a==='□'?'空らん':a)+' わる '+(b==='□'?'空らん':b);
+  const {svg,line,rect,text}=canvas(185,alt);
+  const row=(y,l,r,unit)=>{
+    for(const [x,v] of [[81,l],[219,r]]){
+      rect(x-54,y-30,108,43,v==='□'?'#ffe9b8':pale);
+      svg.append(svgNode('text',{x,y,'text-anchor':'middle','font-size':22,fill:ink},v+unit));
+    }
+    svg.append(svgNode('text',{x:150,y,'text-anchor':'middle','font-size':22,fill:ink},'÷'));
+  };
+  text(81,17,length?'全部の長さ':'わられる数');text(219,17,length?'1 本分':'わる数');
+  row(57,left,right,length?' m':'');row(161,a,b,length?' cm':'');
+  for(const x of [81,219]){
+    line(x,75,x,124);line(x-5,117,x,124);line(x+5,117,x,124);
+    if(guide)text(x+32,105,factor+'倍');
+  }
+  return svg;
+}
+
 export function renderQuestionDiagram(q){
+  if(q.decimalQuotient)return {prompt:q.display,svg:q.decimalQuotient.phase==='pieces'?null:decimalQuotientDiagram(q.decimalQuotient)};
   if(q.decimalProduct)return {prompt:q.display,svg:q.decimalProduct.phase==='mass'?null:decimalProductDiagram(q.decimalProduct)};
   if(q.exchange)return {prompt:q.display,svg:q.exchange.phase==='story'?null:exchangeDiagram(q.exchange)};
   if(q.columnProduct)return {prompt:q.display,svg:q.columnProduct.phase==='story'?null:productDiagram(q.columnProduct)};

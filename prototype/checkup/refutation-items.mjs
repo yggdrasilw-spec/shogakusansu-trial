@@ -146,7 +146,7 @@ export function withRefutations(f){
 export function reviewLink(f,tip,registry,task){
   const r=f.review||f.quantityReview;
   const index=f.hypotheses.indexOf(tip);
-  const part=task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct)&&task.role==='transfer'?r.transfer:null;
+  const part=task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient)&&task.role==='transfer'?r.transfer:null;
   const topic=part?.topic||r.topics?.[index]||r.topic||f.topic,stage=part?.stage||r.stages?.[index]||r.stage||f.stage;
   const step=r.local?null:registry?.steps.find(([id,,...topics])=>id===stage&&topics.includes(topic));
   return {topic,step,guide:part?.guide||r.guides[index]||f.practice};
@@ -731,7 +731,48 @@ function withDecimalProduct(f){
       example:{left:'0.24',right:'0.3',phase:'guide'}}};
 }
 
+// Dividing after removing both decimal points has opposite effects
+// when the longer decimal switches sides. Scale the two operands together.
+function withDecimalQuotient(f){
+  const rows=[['5.46','0.7'],['2.16','0.4'],['4.5','0.18'],['4.2','0.15'],
+    ['3.78','0.9'],['3.6','0.15'],['0.84','1.2'],['4.48','0.8'],['4.5','0.25']];
+  const tasks=rows.map(([left,right],i)=>{
+    const retry=i>=7,base=f.items[retry?i-3:i],probe=i===1||i===2;
+    const phase=i===1?'divisor':i===2?'dividend':base.role==='transfer'?'pieces':'whole';
+    const [a,b]=[left,right].map(s=>Number(s.replace('.','')));
+    const [x,y]=[left,right].map(s=>10**s.split('.')[1].length);
+    const formula=left+' ÷ '+right;
+    const context=probe?(i===1?'商を変えないわる数':'商を変えないわられる数'):phase==='pieces'?'同じ長さに切る':formula;
+    const prompt=probe?'上下の式の答えが同じに\nなるように、□ に入る数を\n答えましょう。':
+      phase==='pieces'?left+' m の'+(retry?'ひも':'リボン')+'を\n'+right+' m ずつに切ります。\n何本できますか。':formula+' はいくつ？';
+    const args=i===1?[b*x,y]:i===2?[a*y,x]:[a*y,b*x];
+    const predictions=i===1?{H1:String(b)}:i===2?{H2:left}:i<4?
+      {H1:String(a/b),H2:String(a/(x*b))}:{};
+    const q={...base,edition:15,quantity:true,decimalQuotient:{left,right,phase},context,prompt,
+      display:prompt.replace(/(\d) m/gu,'$1\u00a0m'),format:phase==='pieces'?'integer':'decimal',
+      oracle:'quot',args,answer:String(args[0]/args[1]),predictions,
+      ...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    if(!i)q.contrast={[predictions.H1]:2,[predictions.H2]:3};
+    if(probe)Object.assign(q,{component:true,purpose:'今回は、'+(i===1?'右':'左')+'の数をどう変えるかを見ます。'});
+    if(i===3)q.purpose='別のわり算で、全体の答えを確かめます。';
+    return q;
+  });
+  const hypotheses=['両方の小数点をそのまま取った場合','わる数だけを整数にした場合'];
+  const title='小数でわる計算';
+  const practice='わる数を整数に変えるとき、わられる数はどう変えますか。二つの矢印を見くらべましょう。';
+  return {...f,title,claim:title,items:tasks.slice(0,7),retryPair:tasks.slice(7),hypotheses,models:hypotheses.join('／'),
+    observedScope:'小数でわる計算です。答えだけでは、小数点をどう動かしたかは分かりません。',
+    practice,process:practice,
+    quantityReview:{stage:'decimal-division/1',stages:['decimal-division/1','decimal-division/2'],
+      guides:['0.6 を 10 倍して 6 にします。左も 10 倍です。もし 2.46 の小数点を消して 246 にしたら、何倍になるでしょう。',
+        '0.24 を 100 倍して 24 にします。左の 3.6 は 10 倍した 36 で止めてよいでしょうか。もう 10 倍するとどうなりますか。'],
+      transfer:{stage:'decimal-division/1',guide:'1.05 m のひもを 0.35 m ずつに切ります。全部の長さと 1 本分を両方とも cm で表すと、本数は変わるでしょうか。'},
+      lesson:['restunit','同じ単位で数え直す（整数の例）'],
+      examples:[{left:'2.46',right:'0.6',phase:'guide'},{left:'3.6',right:'0.24',phase:'guide'},{left:'1.05',right:'0.35',phase:'length'}]}};
+}
+
 export function withQuantities(f){
+  if(f.code==='G5DIVCALC')return withDecimalQuotient(f);
   if(f.code==='G5B2MUL')return withDecimalProduct(f);
   if(f.code==='G3B3BIGCALC')return withZeroExchange(f);
   if(f.code==='G3MCOL')return withColumnProduct(f);
