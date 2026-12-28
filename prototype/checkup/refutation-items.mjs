@@ -146,7 +146,7 @@ export function withRefutations(f){
 export function reviewLink(f,tip,registry,task){
   const r=f.review||f.quantityReview;
   const index=f.hypotheses.indexOf(tip);
-  const part=task?.practiceFigure?.partial||task?.triangle?.run<0||task?.elapsed&&task.role==='transfer'?r.transfer:null;
+  const part=task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean)&&task.role==='transfer'?r.transfer:null;
   const topic=part?.topic||r.topics?.[index]||r.topic||f.topic,stage=part?.stage||r.stages?.[index]||r.stage||f.stage;
   const step=r.local?null:registry?.steps.find(([id,,...topics])=>id===stage&&topics.includes(topic));
   return {topic,step,guide:part?.guide||r.guides[index]||f.practice};
@@ -464,7 +464,90 @@ function withElapsed(f){
       transfer:{topic:f.topic,stage:'time-calc/3',guide:'下の線は 1 時間分です。上の線は、それより何分長いでしょう。60 分と合わせてみましょう。'}}};
 }
 
+// Keep measured zero as a value. A missing observation has no bar or share.
+const meanPlans={
+ G5MEAN:{
+  title:'記録の平均',
+  scope:'0 と記録なしがあるときの平均を確かめます。記録の数だけを答えたときは別に記録します。',
+  hypotheses:['0 の記録も外して割った場合','記録のない回も数えて割った場合'],
+  practice:'0 は調べた結果です。「記録なし」の回は、いくつだったか分かりません。記録がある回だけで、同じ数にならしましょう。',
+  review:{stage:'average/4',stages:['average/4','average/4'],guides:[
+   '2 回目は玉が 0 個でした。0 でも記録はあります。2 回目にも玉を分けると、何回分になりますか。',
+   '3 回目は記録がありません。0 個だったとは分かりません。数字のある回だけを数えましょう。']},
+  rows:[
+   ['箱に入った玉','個',[10,0,null,14]],
+   ['当たった矢','本',[6,0,12,10]],
+   ['集めたカード','枚',[6,null,12,9]],
+   ['紙の船が進んだ長さ','cm',[21,null,12,0,27]],
+   ['取ったカード','枚',[null,0,8,null,10]],
+   ['玉が進んだ長さ','cm',[null,0,10,6,2]],
+   ['拾ったどんぐり','個',[6,null,0,18,20,null]],
+   ['箱に入ったボール','個',[null,12,0,9]],
+   ['車のおもちゃが進んだ長さ','cm',[8,0,null,16,6]],
+  ],
+ },
+ G6MEAN:{
+  title:'平均とデータの見方',
+  scope:'すべての値を使って平均を求める問題です。どの代表値がよいかを選ぶ力は別に確かめます。',
+  hypotheses:['小さい順に並べて真ん中の値を答えた場合','最小と最大の 2 つだけで平均を出した場合'],
+  practice:'長さを全部合わせて、同じ長さの 5 本に分けると、1 本は何 cm でしょう。',
+  review:{stage:'data-investigation/4',stages:['data-investigation/4','average/1'],topics:['tb-d6-center','s5-average'],guides:[
+   '真ん中の 7 cm は中央値です。平均では、5 本の合計を変えずに、全部を同じ長さにします。',
+   '3 cm と 16 cm の間にも、テープがあります。短いものも長いものも、5 本すべてを使ってならしましょう。']},
+  rows:[
+   ['テープの長さ','cm',[3,3,7,11,16]],
+   ['テープの長さ','cm',[3,3,7,11,21]],
+   ['テープの長さ','cm',[3,8,7,11,16]],
+   ['拾った石の数','個',[8,19,2,4,17]],
+   ['苗の高さ','cm',[14,6,21,9,10]],
+   ['水','mL',[2,4,8,20]],
+   ['集めた切手の数','枚',[1,17,5,9,18]],
+   ['ひもの長さ','cm',[12,6,21,9,7]],
+   ['砂','g',[8,16,1,5]],
+  ],
+ },
+};
+function withMean(f,plan){
+  const countRecords=f.code==='G5MEAN';
+  const tasks=plan.rows.map(([context,unit,values],i)=>{
+    const retry=i>=7,base=f.items[retry?i-3:i],probe=i===1||i===2;
+    const data=values.filter(n=>n!==null),sum=data.reduce((a,b)=>a+b,0),count=data.length;
+    const sorted=data.slice().sort((a,b)=>a-b);
+    const mean={values,unit,countRecords};
+    const countOnly=countRecords&&probe;
+    const args=countOnly?[count,1]:[sum,count];
+    let prompt=context+'（'+unit+'）\n平均は何 '+unit+' ですか。';
+    if(countRecords)prompt=context+'（'+unit+'）\n'+(probe?'平均を出すのに、何回分の記録を使いますか。':'記録のある回の平均は何 '+unit+' ですか。');
+    else if(probe){
+      const j=values.findIndex((v,k)=>v!==plan.rows[0][2][k]);
+      mean.changed=j;
+      prompt='テープを 1 本だけかえました。\n'+plan.rows[0][2][j]+' cm → '+values[j]+' cm\n今の平均は何 cm ですか。';
+    }else if(base.role==='transfer'){
+      prompt='4 つのカップの'+context+'を、同じ量ずつに分け直します。\n1 つ分は何 '+unit+' ですか。';
+    }
+    let predictions={};
+    if(i<4){
+      if(countOnly)predictions=i===1?{H1:String(data.filter(n=>n>0).length)}:{H2:String(values.length)};
+      else if(countRecords)predictions={H1:sum+'/'+data.filter(n=>n>0).length,H2:sum+'/'+values.length};
+      else predictions={H1:String(sorted[2]),H2:(sorted[0]+sorted.at(-1))+'/2'};
+    }
+    const q={...base,edition:9,quantity:true,mean,context,prompt,display:prompt.replace(/(何|\d) (cm|個|枚|g|mL)/gu,'$1\u00a0$2'),
+      args,answer:args.join('/'),predictions,...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    if(i===0)q.contrast={[predictions.H1]:2,[predictions.H2]:3};
+    if(probe)Object.assign(q,{component:true,context:countRecords?'記録の数':'1 本かえたときの平均',
+      purpose:countRecords?'まず、記録があるのは何回分か確かめます。':'1 本だけかえて、平均を確かめます。'});
+    if(i===3)q.purpose='次は、別の記録で平均を確かめます。';
+    return q;
+  });
+  return {...f,title:plan.title,items:tasks.slice(0,7),retryPair:tasks.slice(7),hypotheses:plan.hypotheses,
+    observedScope:plan.scope,practice:plan.practice,quantityReview:{...plan.review,lesson:['mean','動く説明「平均」'],
+      transfer:{topic:'s5-average',stage:'average/5',guide:countRecords?
+        '数字のある 4 回分の長さを合わせます。4 等分すると、何 cm でしょう。小数でも答えられます。':
+        '4 つのカップの中身を全部合わせます。4 等分すると、1 つ分はいくつでしょう。小数でも答えられます。'}}};
+}
+
 export function withQuantities(f){
+  if(meanPlans[f.code])return withMean(f,meanPlans[f.code]);
   if(f.code==='G3B2ELAP')return withElapsed(f);
   if(f.code==='G5B4AREA')return withTriangleArea(f);
   if(ratioPlans[f.code])return withRatioTasks(f,ratioPlans[f.code]);

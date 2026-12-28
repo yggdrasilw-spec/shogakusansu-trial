@@ -461,6 +461,9 @@ function considerPractice(bank,s,f) {
   if(f.items[0].elapsed&&contrastTip(f,s)!==f.hypotheses[0])return false;
   // A height-selection pattern does not justify a detour to rectangle multiplication.
   if(f.quantityReview?.skipRectangleForHeight&&contrastTip(f,s)===f.hypotheses[1])return false;
+  // This task checks averaging, not mode or median calculation. The grade 5
+  // missing-observation check probes a separate issue and is not a proxy.
+  if(f.items[0].mean)return false;
   const allowed=hardPrerequisites[f.target]||[];
   const candidates=bank.families.filter(p=>allowed.includes(p.target)&&s.queue.includes(p.code)&&
     !s.seen.includes(p.items[0].id)&&p.grade<=f.grade&&p.grade>=f.grade-2);

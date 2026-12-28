@@ -6,7 +6,8 @@ import * as M from '../docs/checkup/batches.mjs';
 import {reviewLink} from '../docs/checkup/refutation-items.mjs';
 const read=f=>JSON.parse(fs.readFileSync(new URL('../docs/checkup/'+f,import.meta.url)));
 const bank=M.withPublishedBank(read('bank.json'),M.grade3BatchFiles.map(read),M.upperBatchFiles.map(read));
-const families=bank.families.filter(f=>f.quantityReview&&!f.items[0].ratioTask&&!f.items[0].triangle&&!f.items[0].elapsed);
+const families=bank.families.filter(f=>f.quantityReview&&!f.items[0].ratioTask&&!f.items[0].triangle&&!f.items[0].elapsed&&!f.items[0].mean);
+const means=bank.families.filter(f=>f.items[0].mean);
 const ratios=bank.families.filter(f=>f.items[0].ratioTask);
 const expected={
   G6CIRCLE:['50.24','28.26','153.86','113.04','254.34','78.5','379.94'],
@@ -93,7 +94,7 @@ test('invalid entries do not advance the diagnosis and a single correct quantity
   }
 });
 test('pre-update drafts keep the old arithmetic and cannot generate new tips or spurious choice warnings',()=>{
-  for(const f of [...families,...ratios,triangle,elapsed])for(const key of ['H1','H2']){
+  for(const f of [...families,...ratios,triangle,elapsed,...means])for(const key of ['H1','H2']){
     const r=run(f);r.answer(r.q.predictions[key]);
     delete r.s.activeEdition;
     const old=r.q;assert.equal(old,f.items.find(q=>q.id===old.id).legacy);
@@ -156,6 +157,77 @@ test('ratio checks keep partial, supported and later unaided observations distin
     assert.equal(E.current(bank,later),f.items[6]);
     const end=E.transition(bank,later,'answer',{revision:later.revision,value:f.items[6].answer},r.o.pendingDate);
     assert.equal(E.observation(bank,end,code,r.o.pendingDate).status,'delayed');
+  }
+});
+test('averages use the recorded population, not a constant divisor, median or midrange',()=>{
+  const checks={
+    G5MEAN:[[8,4,3,15,6,4.5,11,7,7.5],'個 回 回 cm 枚 cm 個 個 cm'],
+    G6MEAN:[[8,9,9,10,12,8.5,10,11,7.5],'cm cm cm 個 cm mL 枚 cm g'],
+  };
+  assert.deepEqual(means.map(f=>f.code).sort(),Object.keys(checks));
+  for(const f of means){
+    const [answers,units]=checks[f.code],tasks=[...f.items,...f.retryPair];
+    assert.equal(new Set(tasks.map(q=>q.id)).size,9);
+    for(const [i,q] of tasks.entries()){
+      const {values,changed,countRecords}=q.mean;
+      const data=values.filter(Number.isFinite).sort((a,b)=>a-b),n=data.length;
+      const sum=data.reduce((a,b)=>a+b,0),avg=sum/n;
+      const answer=answers[i],[a,b]=E.oracle(q);
+      assert.equal(q.edition,9);assert.equal(M.responseUnit(q),units.split(' ')[i]);
+      assert.equal(q.component===true,i===1||i===2);
+      assert.equal(Number(a)/Number(b),answer);assert.ok(E.equalValue(q.answer,String(answer)));
+      assert.equal(countRecords&&q.component?n:avg,answer);
+      for(const v of Object.values(q.predictions))assert.ok(!E.equalValue(q.answer,v));
+      if(countRecords){
+        if(q.component){
+          assert.ok(![3,4].includes(avg));
+          assert.equal(data.includes(0),i===1);assert.equal(values.includes(null),i===2);
+        }else{
+          assert.ok(data.includes(0)&&values.includes(null));
+          if([3,5,6,8].includes(i))assert.notEqual(avg,sum/3);
+        }
+      }else{
+        const median=(data[Math.floor((n-1)/2)]+data[Math.floor(n/2)])/2;
+        const extremes=(data[0]+data.at(-1))/2;
+        assert.equal(new Set([median,avg,extremes]).size,3);
+        if(q.component)assert.deepEqual(values.flatMap((v,j)=>v===tasks[0].mean.values[j]?[]:[j]),[changed]);
+      }
+      if(q.role==='transfer')assert.equal(reviewLink(f,null,{steps:[['average/5','','s5-average']]},q).step[0],'average/5');
+    }
+  }
+});
+test('only a repeated response pattern across the three records offers a possible interpretation',()=>{
+  for(const [code,a,i,b,c] of [['G5MEAN','12',1,'3','20'],['G5MEAN','6',2,'4','12'],
+      ['G6MEAN','7',1,'7','8'],['G6MEAN','9.5',2,'9.5','10.5']]){
+    const f=means.find(v=>v.code===code);
+    for(const mode of ['match','counter','other','reading','input','unsure','skip','guess','support','final-correct']){
+      const r=run(f);r.answer(a);assert.equal(r.q,f.items[i]);assert.equal(r.tip,null);
+      r.answer(mode==='counter'?r.q.answer:mode==='other'?'99':b,['match','counter','other','final-correct'].includes(mode)?null:mode);
+      assert.equal(r.o.focusAttempts,1);assert.equal(r.tip,null);
+      if(r.q){assert.equal(r.q,f.items[3]);r.answer(mode==='final-correct'?r.q.answer:c);}
+      assert.equal(r.tip,mode==='match'?f.hypotheses[i-1]:null);
+      assert.equal(r.s.step,'summary');assert.equal(r.o.pendingDate,null);
+    }
+  }
+});
+test('practice, holds and help do not substitute for a fresh pair and a later independent average',()=>{
+  for(const f of means)for(const second of [false,true])for(const reason of ['support','guess','reading','input','unsure','hint','wrong']){
+    const code=f.code,r=run(f);
+    assert.throws(()=>r.answer('8個'),/invalid_input/);assert.equal(r.s.answers.length,0);
+    r.answer('８');assert.equal(r.o.status,'more');
+    r.act('independent',{code});if(second)r.answer(r.q.answer);
+    if(reason==='hint')r.act('hint');else if(reason==='wrong')r.answer('0');else r.answer(r.q.answer,reason);
+    assert.equal(r.o.pendingDate,null);
+    if(r.s.step==='summary')r.act('practice',{code});
+    r.act('external');r.act('independent',{code});
+    for(const q of f.retryPair){assert.equal(r.q,q);assert.equal(r.o.pendingDate,null);r.answer(q.answer);}
+    const due=t+2*E.DAY;
+    assert.equal(r.o.status,'independent');assert.equal(r.o.pendingDate,due);
+    const later=at=>E.transition(bank,r.s,'delayed',{revision:r.s.revision,code},at);
+    assert.throws(()=>later(due-1),/not_due/);
+    const d=later(due);assert.equal(E.current(bank,d),f.items[6]);
+    const done=E.transition(bank,d,'answer',{revision:d.revision,value:f.items[6].answer,reason:second?'support':null},due);
+    assert.equal(E.observation(bank,done,code,due).status,second?'independent':'delayed');
   }
 });
 const elapsed=bank.families.find(f=>f.code==='G3B2ELAP');

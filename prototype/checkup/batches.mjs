@@ -134,6 +134,10 @@ const unitRequest=/(?:(秒速|分速|時速)\s*)?(?:何|なん)\s*(平方ミリ�
 export function responseUnit(q){
   if(q.choices||!['integer','decimal'].includes(q.format))return null;
   if(q.ratioTask&&q.prompt.endsWith('何個ですか。'))return '個';
+  if(q.mean){
+    if(q.prompt.includes('何回分'))return '回';
+    if(['個','枚','本'].includes(q.mean.unit)&&q.prompt.includes('何 '+q.mean.unit+' '))return q.mean.unit;
+  }
   const asks=[...q.prompt.normalize('NFKC').matchAll(unitRequest)];
   if(asks.length!==1)return null;
   const [,rate,token]=asks[0];

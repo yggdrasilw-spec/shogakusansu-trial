@@ -376,7 +376,37 @@ function elapsedLine({start,end},practice){
   return svg;
 }
 
+function meanDiagram({values,unit,countRecords,changed},bars,review){
+  const nums=values.filter(n=>n!==null);
+  const avg=nums.reduce((a,b)=>a+b,0)/nums.length;
+  const desc=values.map((n,i)=>(countRecords?i+1+'回目、':'')+(n===null?'記録なし':n+' '+unit)+
+    (changed===i?'（かえたテープ）':'')).join('。');
+  const {svg,text,line,rect}=canvas(bars?176:countRecords?92:60,desc+(review?'。点線は同じ量にならした高さです。':''));
+  const w=292/values.length,scale=86/Math.max(...nums);
+  const bottom=bars?131:countRecords?48:21;
+  values.forEach((n,i)=>{
+    const x=4+w*i,c=x+w/2;
+    if(countRecords)text(c,20,(i+1)+'回目');
+    if(bars){
+      if(n!==null){
+        if(n>0)rect(x+7,bottom-scale*n,w-14,n*scale,i===changed?'#ffe1ac':'#c4e6ef');
+        line(x+3,bottom,x+w-3,bottom,ink,{'stroke-width':2});
+      }else{
+        text(c,82,'記録');text(c,102,'なし');
+      }
+      if(i===changed)text(c,24,'変更');
+    }else rect(x+1,bottom-16,w-2,countRecords?48:38,n===null?'#f2f2f2':'#eef7fa');
+    const y=bars?155:bottom+(countRecords?13:8);
+    if(n===null&&!bars){
+      text(c,y-9,'記録');text(c,y+9,'なし');
+    }else text(c,y,n===null?'―':n+' '+unit);
+    if(review&&n!==null)line(x+2,bottom-avg*scale,x+w-2,bottom-avg*scale,'#9c3514',{'stroke-width':2.5,'stroke-dasharray':'5 3'});
+  });
+  return svg;
+}
+
 export function renderQuestionDiagram(q){
+  if(q.mean)return {prompt:q.display,svg:meanDiagram(q.mean,q.component||q.reviewMean,q.reviewMean)};
   if(q.elapsed)return {prompt:q.display,svg:q.component||q.reviewLine?elapsedLine(q.elapsed,q.reviewLine):null};
   if(q.triangle)return {prompt:q.display,svg:triangleDiagram(q.triangle,q.joinCopy)};
   if(q.ratioFigure)return {prompt:q.display,svg:ratioDiagram(q.ratioFigure)};
