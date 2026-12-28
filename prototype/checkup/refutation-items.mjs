@@ -146,7 +146,7 @@ export function withRefutations(f){
 export function reviewLink(f,tip,registry,task){
   const r=f.review||f.quantityReview;
   const index=f.hypotheses.indexOf(tip);
-  const part=task?.oracle==='onCommonGrid'||task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor||task?.fractionProduct||task?.mixedNumber||task?.fractionDecimal||task?.benchmark||task?.tripTask||task?.speedTask||task?.netTask||task?.prismTask||task?.diameterTask||task?.cubicUnits||task?.volumeBox||task?.splitAngle)&&task.role==='transfer'?r.transfer:null;
+  const part=task?.oracle==='onCommonGrid'||task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor||task?.fractionProduct||task?.mixedNumber||task?.fractionDecimal||task?.benchmark||task?.percentBase||task?.densityTask||task?.tripTask||task?.speedTask||task?.netTask||task?.prismTask||task?.diameterTask||task?.cubicUnits||task?.volumeBox||task?.splitAngle)&&task.role==='transfer'?r.transfer:null;
   const topic=part?.topic||r.topics?.[index]||r.topic||f.topic,stage=part?.stage||r.stages?.[index]||r.stage||f.stage;
   const step=r.local?null:registry?.steps.find(([id,,...topics])=>id===stage&&topics.includes(topic));
   return {topic,step,guide:part?.guide||r.guides[index]||f.practice};
@@ -1162,6 +1162,105 @@ function withCubicUnits(f){
       transfer:{stage:'box-volume/6',guide:'1 m³ に 1 cm³ が何こ入るか考えましょう。その数で何組できるかを調べると、m³ に戻せます。'}}};
 }
 
+function withPercentBase(f){
+  // Keep known lengths on the requested part of the tape. At 50% a swap
+  // would be invisible, at 100% multiplying would also recover the base.
+  const rows=[
+    ['cut',40,30,'切った部分から全体へ','テープ全体の 40% を切り取りました。切り取ったのは 30 cm です。切る前は何 cm ですか。'],
+    ['scale',120,60,'1 倍の長さ','拡大した線は 60 cm です。これは、もとの線の 1.2 倍です。もとの線は何 cm ですか。'],
+    ['left',30,null,'残った割合','リボンの 30% を切り取りました。残ったのは、切る前の何 % ですか。'],
+    ['table',75,48,'残った部分から全体へ','紙テープが 48 cm 残っています。これは、切る前の長さの 75% です。切る前は何 cm ですか。'],
+    ['pair',80,44,'短くした線からもとへ','線をもとの長さの 80% に縮めたら 44 cm になりました。もとの線は何 cm ですか。'],
+    ['table',125,32,'拡大した線','長さ 32 cm の線を、もとの長さの 125% にします。何 cm になりますか。'],
+    ['table',120,72,'拡大前の長さ','コピーした線の長さは 72 cm です。これは、もとの長さの 120% です。もとの線は何 cm ですか。'],
+    ['table',150,63,'長くした線からもとへ','線をもとの長さの 150% に伸ばしたら 63 cm になりました。もとの線は何 cm ですか。'],
+    ['pair',35,80,'縮めた線','長さ 80 cm の線を、もとの長さの 35% にします。何 cm になりますか。'],
+  ];
+  const tasks=rows.map(([view,p,known,context,display],i)=>{
+    const retry=i>=7,base=f.items[retry?i-3:i],forward=base.role==='transfer',left=view==='left';
+    const multiply=known*p/100;
+    const predictions=i===0||i===3?{H1:String(multiply),H2:String(known*100/(100-p))}:
+      i===1?{H1:String(multiply)}:left?{H2:String(p)}:{};
+    const q={...base,edition:32,quantity:true,context,prompt:display,display,format:'decimal',
+      percentBase:{view,p,known,forward},predictions,
+      oracle:left?'unpaired':'quot',args:left?[100,p]:forward?[known*p,100]:[known*100,p],
+      answer:String(left?100-p:forward?multiply:known*100/p),
+      ...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    if(i===0)q.contrast={[predictions.H1]:2,[predictions.H2]:3};
+    if(i===1||left)Object.assign(q,{component:true,purpose:left?'残った部分の割合を確かめます。':'今度は倍で表した問題です。'});
+    if(i===3)q.purpose='今度は、残っている長さから考えます。';
+    return q;
+  });
+  const title='割合から、もとの長さと変えた後の長さを求める';
+  const hypotheses=['分かっている長さに、そのまま割合をかけた場合','切った部分と残った部分の割合を入れ替えた場合'];
+  const practice='20% 分が 8 cm です。100% の長さには、8 cm がいくつ入りますか。';
+  return {...f,title,claim:title,practice,hypotheses,models:hypotheses.join('／'),
+    process:'分かっている長さに対応する割合を指し、求めるのが 100% の長さか、変えた後の長さかを聞く。',
+    items:tasks.slice(0,7),retryPair:tasks.slice(7),
+    observedScope:'長さと割合を対応させる問題です。100% をこえる場合もあります。途中の式や、歩合への直し方は別に確かめます。',
+    quantityReview:{stage:'percentage-ratio/6',stages:['percentage-ratio/6','percentage-ratio/7'],topics:[f.topic,'s5-part'],
+      guides:[practice,'切った部分は 60% です。左の 3 つ分を切り取ると、右に何 % 残りますか。'],
+      transfer:{stage:'percentage-ratio/5',topic:'s5-part',guide:'今度は 100% の長さが分かっています。25 cm を 5 等分すると、20% は何 cm ですか。140% はそのいくつ分ですか。'}}};
+}
+
+function withDensity(f){
+  // Three locations let the largest total, smallest area and highest density
+  // point to three distinct answers. Four on transfer avoid a middle-rank rule.
+  const rows=[
+    ['本','花だんの苗',[[8,24],[3,6],[5,20]]],
+    ['本','同じ本数の苗',[[4,12],[6,12]],'A=B'],
+    ['本','同じ広さの花だん',[[5,10],[5,15]],'=AB'],
+    ['人','立ち見の場所',[[3,9],[4,16],[9,18]]],
+    ['人','待合室の人数',[[7,21]]],
+    ['本','畑の苗',[[6,30],[9,36],[4,8],[2,6]]],
+    ['本','学校の花だん',[[8,32],[5,30],[4,12],[7,35]]],
+    ['本','花だんの苗の本数',[[9,45]]],
+    ['人','広場の人の集まり',[[9,27],[7,14],[2,2],[3,12]]],
+  ];
+  const tasks=rows.map(([unit,context,plots,order],i)=>{
+    const retry=i>=7,base=f.items[retry?i-3:i],people=unit==='人',single=plots.length===1;
+    const display=single?(people?'待合室に人がいます。1 m² あたり平均何人ですか。':'花だんに苗を植えました。1 m² あたり平均何本ですか。'):
+      people?'人が集まっています。1 m² あたりの人数がいちばん多いのはどこですか。':
+      i===1||i===2?'二つの花だんに苗を植えました。1 m² あたりの本数を比べましょう。':
+      '苗を植えました。1 m² あたりの本数がいちばん多いのはどこですか。';
+    const densityTask={unit,plots,table:i===3||i===5||i===6,sameArea:i===2};
+    const q={...base,edition:31,context,prompt:display,display,densityTask,
+      ...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    if(single){
+      const [[area,count]]=plots;
+      delete q.choices;
+      Object.assign(q,{quantity:true,format:'decimal',oracle:'quot',args:[count,area],answer:String(count/area),predictions:{}});
+    }else{
+      order??='ABCD'.slice(0,plots.length);
+      const pick=fn=>{
+        const scores=plots.map(([area,count])=>fn(area,count)),best=Math.max(...scores);
+        const key=scores.indexOf(best)===scores.lastIndexOf(best)?'ABCD'[scores.indexOf(best)]:'=';
+        return String(order.indexOf(key)+1);
+      };
+      const answer=pick((area,count)=>count/area),total=pick((_,count)=>count),small=pick(area=>-area);
+      Object.assign(q,{legend:people?'1 m² あたりの人数は？':'1 m² あたりの本数は？',
+        labels:[...order].map(k=>k==='='?'1 m² あたりは同じ':k+(plots.length===2?' の方が多い':' がいちばん多い')),
+        choices:[...order].map((_,j)=>String(j+1)),oracle:'stated',args:[Number(answer)],answer,
+        predictions:i===1?{H1:total}:i===2?{H2:small}:i<4?{H1:total,H2:small}:{}});
+      if(i===0)q.contrast={[total]:2,[small]:3};
+      if(i===1||i===2)Object.assign(q,{component:true,purpose:i===1?'全部の本数が同じ場合です。':'面積が同じ場合です。'});
+      if(i===3)q.purpose='今度は表で人のこみぐあいを比べます。';
+    }
+    return q;
+  });
+  const title='1 m² あたりの本数や人数で比べる';
+  const hypotheses=['全部の数だけで比べた場合','面積だけを見て比べた場合'];
+  const practice='同じ広さで比べるために、人数をますに同じ数ずつ分けました。色のついた 1 m² ずつを比べてみましょう。';
+  return {...f,title,claim:title,practice,hypotheses,models:hypotheses.join('／'),
+    process:'1 m² にそろえたか、同じ面積の倍数にそろえたか、比べた数の単位を聞く。',
+    items:tasks.slice(0,7),retryPair:tasks.slice(7),
+    observedScope:'1 m² あたりの平均を比べます。1 人あたりの広さや、面積の単位の換算は別に確かめます。',
+    quantityReview:{stage:'unit-speed/2',stages:['unit-speed/2','unit-speed/1'],
+      guides:['全部の人数はどちらも 6 人です。同じ数ずつ分けると、色のついた 1 m² に何人ずついますか。',
+        'どちらも 3 m² です。同じ広さのますに何人ずつ入っているか、色のついたところで比べましょう。'],
+      transfer:{stage:'unit-speed/1',guide:'人数を同じ数ずつ分けました。それぞれ 1 m² の人数を取り出してから比べましょう。'}}};
+}
+
 function withTripTime(f){
   // Numbers are given quantities only. Two directions of division are both
   // plausible expressions; one record intentionally lasts less than one minute.
@@ -1390,6 +1489,8 @@ function withDiameter(f){
 }
 
 export function withQuantities(f){
+  if(f.code==='G5RATIO')return withPercentBase(f);
+  if(f.code==='G5B4PERAREA')return withDensity(f);
   if(f.code==='G5B4SPEED')return withTripTime(f);
   if(f.code==='G5SPEED')return withSpeedComparison(f);
   if(f.code==='G5B3NET')return withPrismNet(f);

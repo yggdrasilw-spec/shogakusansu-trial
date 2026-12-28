@@ -707,6 +707,79 @@ function fractionDivisorDiagram({a,b,c,d,phase}){
   return svg;
 }
 
+function percentBaseDiagram({view,p,known,forward,example}){
+  const scale=view==='scale',cut=view==='cut',left=view==='left';
+  const base=forward?known:'□',value=forward?'□':known;
+  const rate=scale?p/100+' 倍':p+'%',one=scale?'1 倍':'100%';
+  const desc=left?'切った部分 '+rate+'、残り □ %。全体は 100%。':
+    one+' が '+base+' cm、'+rate+' が '+value+' cm。';
+  const {svg,line,rect,text}=canvas(view==='table'?99:134,desc+(example?' 1 区切りは 20%。':''));
+  svg.style.fontSize='17px';
+  if(view==='table'){
+    for(const x of [82,184])line(x,5,x,94,grid);
+    line(3,49,297,49,grid);
+    text(42,32,'割合');text(42,80,'長さ');
+    text(133,32,one);text(241,32,rate);
+    text(133,80,base+' cm');text(241,80,value+' cm');
+  }else if(cut||left){
+    const width=270*p/100,end=15+width;
+    text(150,21,'切る前　100%'+(left?'':'　□ cm'));
+    rect(15,55,width,27,pale);rect(end,55,270-width,27,'#ffedac');
+    text(15+width/2,47,'切った分');text((285+end)/2,47,'残り');
+    text(15+width/2,104,rate);text((285+end)/2,104,left?'□ %':'');
+    if(cut)text(15+width/2,127,known+' cm');
+    if(example)for(let j=1;j<5;j++)line(15+j*54,55,15+j*54,82);
+  }else{
+    const step=270/Math.max(p,100);
+    for(const [n,label,len,y] of [[100,one,base,35],[p,rate,value,101]]){
+      text(15,y-10,label,'start');
+      if(step*n<120)text(24+step*n,y+17,len+' cm','start');
+      else text(n>100?190:15+step*n,y-10,len+' cm','end');
+      rect(15,y,step*n,22,n===100?pale:'#ffedac');
+      if(example)for(let j=20;j<n;j+=20)line(15+step*j,y,15+step*j,y+22);
+    }
+    line(15+100*step,57,15+100*step,123,accent,{'stroke-dasharray':'4 4'});
+  }
+  return svg;
+}
+
+function densityDiagram({plots,unit,table,example}){
+  const name=i=>plots.length===1?'':'ABCD'[i];
+  const desc=plots.map(([area,n],i)=>name(i)+' '+area+' m² に全部で '+n+' '+unit).join('。');
+  const {svg,text,line,rect,dot}=canvas(40+plots.length*46,desc+(example?'。同じ数ずつ分けたときの最初の 1 m² を色で示します。':''));
+  svg.style.fontSize='17px';
+  const side=example?38:19;
+  if(table){
+    text(107,23,'面積');text(236,23,unit==='人'?'全部の人数':'全部の本数');
+    for(const x of [39,174])line(x,3,x,32+plots.length*46,grid);
+  }else{
+    text(109,23,example?'● は 1 人':'1 ますは 1 m²');
+    text(249,23,'全部で');
+  }
+  line(4,32,296,32,grid);
+  plots.forEach(([area,n],i)=>{
+    const y=55+46*i;
+    text(16,y+6,name(i));
+    text(table?236:249,y+6,n+' '+unit);
+    if(table){
+      text(107,y+6,area+' m²');line(4,y+23,296,y+23,grid);
+      return;
+    }
+    const start=example?31:32;
+    for(let j=0;j<area;j++){
+      const x=start+j*side;
+      rect(x,example?y-side/2:y,side,side,example&&j===0?'#ffedac':pale);
+      if(example)for(let k=0;k<n/area;k++){
+        const count=n/area;
+        dot(x+side/2+(k-(count-1)/2)*10,y,3.7);
+      }
+    }
+    if(example)text(start+area*side+6,y+6,area+' m²','start');
+    else text(start+area*side/2,y-4,area+' m²');
+  });
+  return svg;
+}
+
 function tripDiagram({view,unit,a,b,line:track,example}){
   if(example){
     const desc=view==='time'?a+' m を秒速 '+a/b+' m で進む時間は？':view==='rate'?a+' m を '+b+' 秒で進む速さは？':'秒速 '+a/b+' m で '+b+' 秒進む道のりは？';
@@ -1213,6 +1286,8 @@ function mixedNumberDiagram({w,r,d,phase}){
 }
 
 export function renderQuestionDiagram(q){
+  if(q.percentBase)return {prompt:q.display,svg:percentBaseDiagram(q.percentBase)};
+  if(q.densityTask)return {prompt:q.display,svg:densityDiagram(q.densityTask)};
   if(q.tripTask)return {prompt:q.display,svg:tripDiagram(q.tripTask)};
   if(q.speedTask)return {prompt:q.display,svg:speedDiagram(q.speedTask)};
   if(q.netTask)return {prompt:q.display,svg:prismNetDiagram(q.netTask)};

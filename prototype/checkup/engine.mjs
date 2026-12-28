@@ -535,7 +535,7 @@ function considerPractice(bank,s,f) {
   // The orientation of a prism and equal layers do not test solid classification.
   if(f.items[0].prismTask)return false;
   // A missing panel does not establish a prism identification gap.
-  if(f.items[0].tripTask||f.items[0].speedTask||f.items[0].netTask)return false;
+  if(f.items[0].percentBase||f.items[0].densityTask||f.items[0].tripTask||f.items[0].speedTask||f.items[0].netTask)return false;
   // A usable nonminimal denominator does not establish a comparison gap.
   if(f.items[0].commonGrid)return false;
   const allowed=hardPrerequisites[f.target]||[];
@@ -709,7 +709,7 @@ export function observation(bank,s,code,now) {
     focusWrong:own.filter(e=>e.result==='wrong').length,
     focusSupported:focusSupport.length,focusSupportedCorrect:focusSupport.filter(e=>e.result==='supported_correct').length,
     recentPractice:!!pair&&lastSupport>Math.max(firstContext.at,transfer.at),
-    legacyChoices:rows.some(e=>!e.edition&&f.items.some(q=>q.id===e.item&&q.edition&&((q.tripTask||q.netTask||q.benchmark)?q.legacy?.choices:q.choices))),
+    legacyChoices:rows.some(e=>!e.edition&&f.items.some(q=>q.id===e.item&&q.edition&&((q.densityTask||q.tripTask||q.netTask||q.benchmark)?q.legacy?.choices:q.choices))),
     disagreement,held,relatedItems,supportCorrect,supportAttempts:supported.length,delayedResult:delayedAttempt?.result,
     pendingDate,canDelay:pendingDate!==null&&now>=pendingDate};
 }
@@ -801,7 +801,7 @@ export function transition(bank,input,action,args={},now=Date.now()) {
       }
       const value=rational(args.value);
       const scored=!reason||reason==='support';
-      if((old.tripTask||old.diameterTask)&&(scored||reason==='guess')&&typeof args.value==='string'&&args.value.normalize('NFKC').includes('/'))throw Error('invalid_input');
+      if((old.percentBase||old.densityTask||old.tripTask||old.diameterTask)&&(scored||reason==='guess')&&typeof args.value==='string'&&args.value.normalize('NFKC').includes('/'))throw Error('invalid_input');
       if(wholeNumber&&(scored||reason==='guess')&&value&&!/^\d+$/.test(args.value.normalize('NFKC').trim()))throw Error('invalid_input');
       if((old.elapsed||old.squareUnits)&&(scored||reason==='guess')&&value&&value[0]%value[1]!==0n)throw Error('invalid_input');
       if(old.divisionWork&&(scored||reason==='guess')&&value){

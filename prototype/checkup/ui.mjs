@@ -83,7 +83,7 @@ async function dispatch(action,args={},after) {
       const field=document.getElementById(id);
       const msg=current(bank,s).elapsed?'何分かを、整数で入れてください。「分」や「:」は入れません。':
         current(bank,s).squareUnits?'単位は右にあります。整数を、数字だけで入れてください。':
-        current(bank,s).tripTask?'整数か小数を、数だけ入れてください。単位は右にあります。':
+        (current(bank,s).percentBase||current(bank,s).densityTask||current(bank,s).tripTask)?'整数か小数を、数だけ入れてください。単位は右にあります。':
         current(bank,s).diameterTask?'整数か小数で入れてください。cm は欄の右にあります。':
         current(bank,s).cubicUnits?'整数を入れてください。単位は入れません。コンマは右から 3 桁ごとに使えます。':
         (current(bank,s).netTask||current(bank,s).prismTask||current(bank,s).volumeBox)?'数字だけで入れてください。単位は欄の右にあります。':
@@ -261,6 +261,10 @@ function fields(form,q) {
     add('value',q.netTask.view==='cap'?'あと必要な底面（数字だけ）':'側面の数（数字だけ）');
   }else if(q.prismTask){
     add('value',q.prismTask.view==='height'?'三角柱の高さ（数字だけ）':'体積（数字だけ）');
+  }else if(q.percentBase){
+    add('value',(q.percentBase.forward?'変えた後の長さ':q.percentBase.view==='left'?'残った割合':'もとの長さ')+'（数だけ）');
+  }else if(q.densityTask){
+    add('value','1 m² あたりの'+(q.densityTask.unit==='人'?'人数':'本数')+'（数だけ）');
   }else if(q.tripTask){
     add('value',({rate:'1 秒で進む道のり',distance:'道のり',time:'かかる時間'})[q.tripTask.view]+'（数だけ）');
   }else if(q.diameterTask){
@@ -618,6 +622,8 @@ function summary(){
       item.append(el('p',again?'前の記録は残ります。練習で見直してから、新しい 2 問で自分で確かめられます。':
         f.items[0].squareUnits?'「練習を選ぶ」で 1 m² の中を見られます。「別の問題を試す」では、単位を直す向きも変わります。':
         f.items[0].exchange?'「練習を選ぶ」で別の例を見られます。自分で確かめるときは、新しいひき算と文章題を出します。':
+        f.items[0].percentBase?'次は、もとの長さと、変えた後の長さを別の問題で 1 問ずつ確かめます。':
+        f.items[0].densityTask?'次は 1 m² あたりの数を求めてから、別の問題で 4 か所を比べます。':
         f.items[0].tripTask?'今度は時間と道のりを、別の問題で 1 問ずつ、数で答えます。':
         f.items[0].speedTask?'今度は、道のりの図と表で 1 問ずつ、別の記録を比べます。':
         f.items[0].netTask?'次は別の箱で、全部の枚数と、あと必要な枚数を確かめます。':
@@ -665,17 +671,29 @@ function practice(){
   if(!f){summary();return;}
   const focus=f.code==='R'?percentPractice(s):null;
   const registry=typeof SansuDbLinks!=='undefined' ? SansuDbLinks : null;
-  const last=(f.items[0].tripTask||f.items[0].speedTask||f.items[0].netTask||f.items[0].prismTask||f.items[0].diameterTask||f.items[0].cubicUnits||f.items[0].volumeBox||f.items[0].splitAngle||f.items[0].benchmark||f.items[0].fractionDecimal||f.items[0].commonGrid||f.items[0].ratioTask||f.items[0].triangle||f.items[0].elapsed||f.items[0].mean||f.items[0].exchange||f.items[0].decimalProduct||f.items[0].decimalQuotient||f.items[0].fractionDivisor||f.items[0].fractionProduct||f.items[0].mixedNumber)&&s.answers.findLast(r=>r.code===f.code);
+  const last=(f.items[0].percentBase||f.items[0].densityTask||f.items[0].tripTask||f.items[0].speedTask||f.items[0].netTask||f.items[0].prismTask||f.items[0].diameterTask||f.items[0].cubicUnits||f.items[0].volumeBox||f.items[0].splitAngle||f.items[0].benchmark||f.items[0].fractionDecimal||f.items[0].commonGrid||f.items[0].ratioTask||f.items[0].triangle||f.items[0].elapsed||f.items[0].mean||f.items[0].exchange||f.items[0].decimalProduct||f.items[0].decimalQuotient||f.items[0].fractionDivisor||f.items[0].fractionProduct||f.items[0].mixedNumber)&&s.answers.findLast(r=>r.code===f.code);
   const partial=last&&last.result!=='correct'&&[...f.items,...f.retryPair].find(q=>
-    q.id===last.item&&q.edition===last.edition&&(q.oracle==='onCommonGrid'||q.practiceFigure?.partial||q.triangle?.run<0||(q.elapsed||q.mean||q.exchange||q.decimalProduct||q.decimalQuotient||q.fractionDivisor||q.fractionProduct||q.mixedNumber||q.fractionDecimal||q.benchmark||q.tripTask||q.speedTask||q.netTask||q.prismTask||q.diameterTask||q.cubicUnits||q.volumeBox||q.splitAngle)&&q.role==='transfer'));
+    q.id===last.item&&q.edition===last.edition&&(q.oracle==='onCommonGrid'||q.practiceFigure?.partial||q.triangle?.run<0||(q.elapsed||q.mean||q.exchange||q.decimalProduct||q.decimalQuotient||q.fractionDivisor||q.fractionProduct||q.mixedNumber||q.fractionDecimal||q.benchmark||q.percentBase||q.densityTask||q.tripTask||q.speedTask||q.netTask||q.prismTask||q.diameterTask||q.cubicUnits||q.volumeBox||q.splitAngle)&&q.role==='transfer'));
   const tip=contrastTip(f,s);
   // A requested hint follows that step even when there is no repeated pattern.
-  const lastWritten=(f.items[0].tripTask||f.items[0].speedTask||f.items[0].netTask||f.items[0].prismTask||f.items[0].diameterTask||f.items[0].cubicUnits||f.items[0].volumeBox||f.items[0].splitAngle||f.items[0].benchmark||f.items[0].fractionDecimal||f.items[0].commonGrid||f.items[0].reduction||f.items[0].divisionWork||f.items[0].columnProduct||f.items[0].exchange||f.items[0].decimalProduct||f.items[0].decimalQuotient||f.items[0].fractionDivisor||f.items[0].fractionProduct||f.items[0].mixedNumber)&&s.answers.findLast(row=>row.code===f.code);
+  const lastWritten=(f.items[0].percentBase||f.items[0].densityTask||f.items[0].tripTask||f.items[0].speedTask||f.items[0].netTask||f.items[0].prismTask||f.items[0].diameterTask||f.items[0].cubicUnits||f.items[0].volumeBox||f.items[0].splitAngle||f.items[0].benchmark||f.items[0].fractionDecimal||f.items[0].commonGrid||f.items[0].reduction||f.items[0].divisionWork||f.items[0].columnProduct||f.items[0].exchange||f.items[0].decimalProduct||f.items[0].decimalQuotient||f.items[0].fractionDivisor||f.items[0].fractionProduct||f.items[0].mixedNumber)&&s.answers.findLast(row=>row.code===f.code);
   const hintStep=lastWritten?.reason==='hint'&&f.items.find(q=>q.id===lastWritten.item&&q.edition===lastWritten.edition&&q.component);
   const missing=f.items[0].benchmark&&lastWritten&&lastWritten.result!=='correct'&&
     [...f.items,...f.retryPair].some(q=>q.id===lastWritten.item&&q.edition===lastWritten.edition&&q.benchmark.phase==='missing');
-  const guideKey=missing?f.hypotheses[0]:f.items[0].reduction&&(hintStep?.reduction?.phase==='continue'||lastWritten?.sameValue)?f.hypotheses[1]:hintStep?f.hypotheses[(hintStep.divisionWork?.phase==='drop'||hintStep.columnProduct?.phase==='sum'||hintStep.exchange?.phase==='tens'||hintStep.decimalProduct?.phase==='restore'||hintStep.decimalQuotient?.phase==='dividend'||hintStep.fractionDivisor?.phase==='check'||hintStep.fractionProduct?.phase==='change'||hintStep.mixedNumber?.phase==='end'||hintStep.commonGrid?.phase==='offset'||hintStep.fractionDecimal?.phase==='grid'||hintStep.benchmark?.phase==='strips'||hintStep.tripTask?.view==='rate'||hintStep.speedTask?.sameTime||hintStep.netTask?.view==='rim'||hintStep.prismTask?.view==='height'||hintStep.diameterTask?.view==='tapes'||hintStep.cubicUnits?.view==='face'||hintStep.volumeBox?.view==='top'||hintStep.splitAngle?.total===90)?1:0]:tip;
+  const guideKey=missing?f.hypotheses[0]:f.items[0].reduction&&(hintStep?.reduction?.phase==='continue'||lastWritten?.sameValue)?f.hypotheses[1]:hintStep?f.hypotheses[(hintStep.divisionWork?.phase==='drop'||hintStep.columnProduct?.phase==='sum'||hintStep.exchange?.phase==='tens'||hintStep.decimalProduct?.phase==='restore'||hintStep.decimalQuotient?.phase==='dividend'||hintStep.fractionDivisor?.phase==='check'||hintStep.fractionProduct?.phase==='change'||hintStep.mixedNumber?.phase==='end'||hintStep.commonGrid?.phase==='offset'||hintStep.fractionDecimal?.phase==='grid'||hintStep.benchmark?.phase==='strips'||hintStep.percentBase?.view==='left'||hintStep.densityTask?.sameArea||hintStep.tripTask?.view==='rate'||hintStep.speedTask?.sameTime||hintStep.netTask?.view==='rim'||hintStep.prismTask?.view==='height'||hintStep.diameterTask?.view==='tapes'||hintStep.cubicUnits?.view==='face'||hintStep.volumeBox?.view==='top'||hintStep.splitAngle?.total===90)?1:0]:tip;
   const reviewed=(f.review||f.quantityReview)&&reviewLink(f,guideKey,registry,partial);
+  if(f.items[0].percentBase){
+    const percentBase=partial?{view:'pair',p:140,known:25,forward:true}:
+      guideKey===f.hypotheses[1]?{view:'left',p:60}:{view:'pair',p:20,known:8};
+    body.append(el('p','別の例　1 区切りは 20% です。','note'),
+      renderQuestionDiagram({percentBase:{...percentBase,example:true}}).svg);
+  }
+  if(f.items[0].densityTask){
+    const plots=!partial&&guideKey===f.hypotheses[0]?[[2,6],[3,6]]:
+      !partial&&guideKey===f.hypotheses[1]?[[3,3],[3,6]]:[[3,6],[2,4]];
+    body.append(el('p','別の例　1 ますは 1 m²。左はしのますに色をつけました。','note'),
+      renderQuestionDiagram({densityTask:{plots,unit:'人',example:true}}).svg);
+  }
   if(f.items[0].tripTask){
     const [view,a,b]=partial?['distance',21,3]:guideKey===f.hypotheses[1]?['rate',18,3]:['time',20,4];
     body.append(el('p','別の例　一定の速さで進みます。縦の線は 1 秒ごとの印です。','note'),
@@ -828,13 +846,17 @@ function practice(){
     }
     links.push(link('算数ステップで「ここを練習する」→「別の数で やり方を見る」（別タブ）',local(f.topic)));
   }
-  if((f.items[0].prismTask||f.items[0].speedTask)&&step){
+  if((f.items[0].densityTask||f.items[0].prismTask||f.items[0].speedTask)&&step){
     const other=f.quantityReview.stages.find(id=>id!==step[0]);
     const alternate=registry.steps.find(([id,,...topics])=>id===other&&topics.includes(f.topic));
     if(alternate){
       const url=new URL(registry.appUrl(other,f.topic));url.searchParams.set('via','checkup');
       links.push(link('ひとつずつで「'+alternate[1]+'」（別タブ）',url));
     }
+  }
+  if(f.items[0].percentBase&&step&&step[0]!==f.stage&&registry.steps.some(([id,,...topics])=>id===f.stage&&topics.includes(f.topic))){
+    const back=new URL(registry.appUrl(f.stage,f.topic));back.searchParams.set('via','checkup');
+    links.push(link('ひとつずつでもとの長さを求める（別タブ）',back));
   }
   if(f.items[0].tripTask&&step&&step[0]!==f.stage&&registry.steps.some(([id,,...topics])=>id===f.stage&&topics.includes(f.topic))){
     const back=new URL(registry.appUrl(f.stage,f.topic));back.searchParams.set('via','checkup');
