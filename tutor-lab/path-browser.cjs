@@ -27,6 +27,7 @@ const only=process.argv[2]
   await p.setViewportSize({width,height:width>500?768:800})
   assert.equal((await p.goto(base)).status(),200)
   // A paused regular exercise can resume first on the next visit.
+  await p.waitForLoadState('networkidle')
   if(await visible('#pause'))await p.locator('#pause').tap()
   await p.locator('a[href="./tutor-lab/"]').tap()
   await tap('open-'+id)
