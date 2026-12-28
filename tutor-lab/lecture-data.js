@@ -66,5 +66,9 @@ const shows=[
  ["trydigit","o4-div-column","かりの 商","消して なおす とき","s4-div-column","division-column/8",[[62,24],[72,24],[91,24]],"見当の積と全体を比べる。大きすぎたら消す。残りも割る数と比べる。","app-52 genLevel8_2,8_3 / app-10 writeWithPencil"],
  ["putback","o3-check-strategy","あまりも もどす","わり算の たしかめ","tb-o3-check-strategy","division-remainder/4",[[13,4],[15,4],[12,4]],"満杯の袋を掛け戻し、残りを足した時に元の数になることを示す。","RelationData division-remainder/4 / GradeFourDivision verify"],
  ["restunit","o4-div-invariance","あまりの 大きさ","ひと束の 数に もどす","s4-div-invariance","division-column/11",[[70,30],[80,30],[800,300]],"同じ単位に束ねる。組数は保存され、余りは束の大きさを掛けて戻す。","GradeFourDivision invariant / app-10 createBundleEl"],
+ ["chainadd","o2-addsub-3simple","つづく くり上がり","小さな 1の 大きさ","tb-o2-addsub-3simple","written/2",[[146,154],[146,153],[146,155]],"一の和が10になると十の和も10。最初の1は十、次の1は百。","app-29 tashizan_hissan buildSteps / WrittenData.plan"],
+ ["pastzero","o3-addsub-large","0を またいで ひく","左から 順に ほどく","tb-o3-addsub-large","written/7",[[302,117],[300,117],[1000,117]],"ひとつ左が空ならさらに左を探す。十や百は10個にした後、1個を右へ渡すので9個残る。","hikizan_hissan buildSteps / WrittenData.plan"],
+ ["tensrow","o3-mul-column","2だん目の ばしょ","十の位から 書くわけ","s3-mul-two","written-multiply/7",[[12,12],[12,22],[12,32]],"12個ずつ10組、20組、30組と束ねる。2段目に書いた数は十の束の本数なので一の位は空ける。","app-6 kakezan buildTable / drawArrow / WrittenMultiplyData.part"],
+ ["addrows","o3-mul-column","2だんを 足すわけ","2つで ぜんぶ","s3-mul-two","written-multiply/8",[[23,12],[23,13],[23,14]],"23個ずつを十組と残りに分ける。どちらも全部に含めて同じ位で足す。","app-6 kakezan advanceStep / WrittenMultiplyData.phases"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows

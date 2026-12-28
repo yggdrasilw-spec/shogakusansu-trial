@@ -61,7 +61,7 @@ const shows=require('./lecture-data.js'),out=path.resolve(__dirname,'../../sansu
   await go(g.id)
   if(await p.locator('[data-movie=voice]').getAttribute('aria-pressed')==='true')await click('voice')
   assert.equal(await p.locator('#movie input').count(),0)
-  if(['together','packs','times','pour','litre','mean','milli','tenths','parts','point','farther','join','redivide','ribbon','boundary','unbundle','quotient','integers','reduce','common','order','hands','hours','seconds','elapsed','align','copy','centimetre','millimetre','pace','patch','squareunit','rectangle','interval','offset','needle','kilo','hundred','emptyplace','hundredrest','thousand','parity','multiple','divisor','greatest','twos','gridstep','inverse','meeting','addpen','subpen','mulpen','divpen','midzero','trydigit','putback','restunit'].includes(g.id)){
+  if(['together','packs','times','pour','litre','mean','milli','tenths','parts','point','farther','join','redivide','ribbon','boundary','unbundle','quotient','integers','reduce','common','order','hands','hours','seconds','elapsed','align','copy','centimetre','millimetre','pace','patch','squareunit','rectangle','interval','offset','needle','kilo','hundred','emptyplace','hundredrest','thousand','parity','multiple','divisor','greatest','twos','gridstep','inverse','meeting','addpen','subpen','mulpen','divpen','midzero','trydigit','putback','restunit','chainadd','pastzero','tensrow','addrows'].includes(g.id)){
    await p.setViewportSize({width:320,height:720})
    await click('change')
    await click('variant')
@@ -106,6 +106,33 @@ const shows=require('./lecture-data.js'),out=path.resolve(__dirname,'../../sansu
     await p.locator('#rl-hint').press('Enter')
     await p.locator('#rl-help').waitFor()
     await shot('marked-'+g.id)
+   }
+   if(['chainadd','pastzero'].includes(g.id)){
+    const start=g.id==='chainadd'?0:3
+    await p.locator('#written-move-'+start).tap()
+    await p.locator('#written-undo').press('Enter')
+    await p.locator('#written-hint').tap()
+    await p.locator('#written-help').waitFor()
+    await shot('marked-'+g.id)
+   }
+   if(['tensrow','addrows'].includes(g.id)){
+    const a=g.id==='tensrow'?23:68,b=g.id==='tensrow'?32:36
+    await p.locator('#wm-place-0').tap()
+    await p.locator('#wm-value').fill(String(a*(b%10)))
+    await p.locator('#wm-check').press('Enter')
+    await p.locator('#wm-place-1').tap()
+    await p.locator('#wm-place-1').press('Enter')
+    await p.locator('#wm-value').fill(String(a*Math.floor(b/10)))
+    await p.locator('#wm-check').press('Enter')
+    await p.locator('#wm-status').filter({hasText:/十|位/}).waitFor()
+    await shot('marked-'+g.id)
+    await p.locator('#wm-value').fill(String(a*Math.floor(b/10)*10))
+    await p.locator('#wm-check').press('Enter')
+    if(g.id==='addrows'){
+     await p.locator('#wm-value').fill(String(a*b))
+     await p.locator('#wm-check').press('Enter')
+    }
+    await p.locator('#wm-next').waitFor()
    }
    if(g.id==='addpen'){
     await p.getByRole('button',{name:'10こを たばに する'}).tap()

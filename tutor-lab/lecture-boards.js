@@ -208,6 +208,10 @@ function fractions(row,grid){
 }
 
 const variants={
+ chainadd:{"name":"金額で みる","heading":"金額","base":"addpen","reason":"同じ1を二度足す→10円と100円を両替して区別"},
+ pastzero:{"name":"金額で みる","heading":"金額","base":"subpen","reason":"10のまま引く→1枚くずした後の金額を確認"},
+ tensrow:{"name":"位で みる","heading":"位","base":"mulpen","reason":"2段目を一から書く→十のまとまりを位の表に置く"},
+ addrows:{"name":"位で みる","heading":"位","base":"tensrow","reason":"一方の部分積だけ→一と十の重なる列を縦に合計"},
  midzero:{"name":"カードで みる","heading":"カード","base":"divpen","reason":"0をとばす→200と一の位を重ねずに並べる"},
  trydigit:{"name":"表で みる","heading":"表","base":"divpen","reason":"何を消すか→積の表で大きすぎる行と入る行を比較"},
  putback:{"name":"線で みる","heading":"数直線","base":"packs","reason":"余りを忘れる→最後の短い区間を重ねる"},
@@ -274,6 +278,10 @@ function sequence(show,index,alt){
  switch(show.id){
   case 'addpen':case 'mulpen':return writtenGain(value,show.id==='mulpen',alt)
   case 'subpen':return writtenLoss(value,alt)
+  case 'chainadd':return exchangeStory(value,alt,false)
+  case 'pastzero':return exchangeStory(value,alt,true)
+  case 'tensrow':return productStory(value,alt,false)
+  case 'addrows':return productStory(value,alt,true)
   case 'midzero':return midzeroStory(value,alt)
   case 'trydigit':return trydigitStory(value,alt)
   case 'putback':return putbackStory(value,alt)

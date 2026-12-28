@@ -1,13 +1,22 @@
 const assert=require('node:assert/strict'), path=require('node:path')
-const exercise=process.env.LECTURE_PRACTICE_ROOT||path.resolve(__dirname,'../../sansu-lecture-16-practice')
+const exercise=process.env.LECTURE_PRACTICE_ROOT||path.resolve(__dirname,'../../sansu-lecture-17-practice')
 const prep=require(path.join(exercise,'prep-data.js')),column=require(path.join(exercise,'column-data.js'))
 const multiply=require(path.join(exercise,'written-multiply-data.js')),division=require(path.join(exercise,'grade-four-division.js'))
 const routes=require(path.join(exercise,'db-links.js')).exerciseSteps
 const {chromium}=require('playwright'),server=require('./preview.cjs')()
-const shows=require('./lecture-data.js').filter(s=>['addpen','subpen','mulpen','divpen','midzero','trydigit','putback','restunit'].includes(s.id))
-assert.equal(shows.length,8)
+const shows=require('./lecture-data.js').filter(s=>['addpen','subpen','mulpen','divpen','midzero','trydigit','putback','restunit','chainadd','pastzero','tensrow','addrows'].includes(s.id))
+assert.equal(shows.length,12)
 // Compare with the real practice engines without loading any learner state.
 function expected(id,[a,b]){
+ if(id==='chainadd'||id==='pastzero'){
+  const written=require(path.join(exercise,'written-data.js'))
+  const p={a,b,op:id==='chainadd'?'＋':'−'}
+  return {answer:written.sum(p),rows:written.plan(p).filter(x=>x.type==='exchange')}
+ }
+ if(id==='tensrow'||id==='addrows'){
+  const steps=multiply.phases('sum',{a,b})
+  return {answer:steps.at(-1).answer,parts:steps.filter(x=>x.type==='line').map(x=>x.answer)}
+ }
  if(['midzero','trydigit','putback','restunit'].includes(id)){
   const {quotient,remainder,rounds}=division.calculate(a,b)
   assert.equal(quotient*b+remainder,a)
@@ -91,7 +100,33 @@ function expected(id,[a,b]){
     const [a,b]=show.examples[j]
     const at=(x,y)=>board().querySelector('text[x="'+x+'"][y="'+y+'"]')?.textContent
     const count=name=>board().querySelectorAll('[data-piece^="'+name+'"]').length
-    if(id==='midzero'){
+    if(id==='chainadd'||id==='pastzero'){
+     if(f.exchange){
+      const {from,to,after}=f.exchange
+      const goal=m.rows.find(x=>x.from===from)
+      check(goal.to===to&&goal.after.join()===after.join(),'agreement with practice')
+      check(at(369-40*to,57)==(from<to?1:after[to]),label+' exchange note')
+      if(!alt)after.forEach((n,i)=>check(count('chip'+i+'-')===n,label+' inventory'))
+      if(dir===1)check(motion.length>=(alt?1:10),'motion')
+     }
+     if(k===total-1){
+      check([289,329,369].map(x=>at(x,173)).join('')==m.answer,label+' result')
+      if(!alt)check([0,1,2,3].reduce((sum,i)=>sum+count('chip'+i+'-')*10**i,0)===m.answer,label+' remaining')
+     }
+    }else if(id==='tensrow'||id==='addrows'){
+     const [u,tens]=m.parts
+     if(k||id==='addrows')check(at(329,117)+at(369,117)==u,label+' first')
+     if(id==='tensrow'){
+      if(k===4)check(at(329,147)==Math.floor(tens/10)%10&&!at(289,147),'start at tens')
+      if(k>=5)check(at(289,147)+at(329,147)==tens/10,label+' second')
+      check(k===6?at(369,147)==='0':at(369,147)==null,label+' empty vs explicit zero')
+      if(!alt)check(k<2?count('piece')===u:count('rod')*10===tens,label+' bundles')
+     }else{
+      check(at(289,147)+at(329,147)==tens/10,'shift')
+      if(!alt)check(board().querySelectorAll('[data-piece^="row"] rect').length===m.answer,'cells')
+      if(k>=4)check([289,329,369].map(x=>at(x,183)).join('')==m.answer,'total')
+     }
+    }else if(id==='midzero'){
      if(!alt)check(count('hundred')*100+count('one')===a,'conservation')
      if(k>=3)check(at(318,32)==='0','missing zero')
      if(k>=5)check(Number(at(266,32)+at(318,32)+at(370,32))===m.quotient,'quotient')

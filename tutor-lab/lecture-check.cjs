@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto')
 process.chdir(__dirname)
-const scripts=['components','lesson','lecture-data','teaching-parts','collections','measure-parts','measures','unit-scenes','fraction-scenes','whole-scenes','group-scenes','clock-scenes','length-scenes','area-scenes','scale-scenes','place-scenes','integer-scenes','fact-scenes','pencil-scenes','quotient-scenes','lecture-boards'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')
+const scripts=['components','lesson','lecture-data','teaching-parts','collections','measure-parts','measures','unit-scenes','fraction-scenes','whole-scenes','group-scenes','clock-scenes','length-scenes','area-scenes','scale-scenes','place-scenes','integer-scenes','fact-scenes','pencil-scenes','quotient-scenes','exchange-parts','exchange-scenes','lecture-boards'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')
 const {sequence,shows,variants,mlDigits}=vm.runInNewContext(scripts+';({sequence,shows,variants,mlDigits})',{structuredClone})
 const examples=id=>shows.find(s=>s.id===id).examples
 const amounts=examples('together').map(([a,b,swap])=>swap?[b,a]:[a,b])
@@ -21,6 +21,32 @@ for(const g of shows)for(const alt of variants[g.id]?[false,true]:[false])g.exam
  }
  const end=stages.at(-1)
  const pieces=(f,id)=>f.art.split('data-piece="'+id).length-1
+ if(['chainadd','pastzero','tensrow','addrows'].includes(g.id)){
+  const [a,b]=value
+  const examples={chainadd:[[146,154],[146,153],[146,155]],pastzero:[[302,117],[300,117],[1000,117]],
+   tensrow:[[12,12],[12,22],[12,32]],addrows:[[23,12],[23,13],[23,14]]}
+  assert.deepEqual(Array.from(value),examples[g.id][i])
+  const valueOf=counts=>counts.reduce((n,x,i)=>n+x*10**i,0)
+  const moves=stages.filter(f=>f.exchange).map(f=>f.exchange)
+  if(g.id==='chainadd'||g.id==='pastzero'){
+   const minus=g.id==='pastzero'
+   assert.equal(moves.length,minus?(a===1000?3:2):b===153?0:2)
+   for(const {from,to,before,after} of moves){
+    assert.equal(valueOf(before),minus?a:a+b)
+    assert.equal(valueOf(before),valueOf(after))
+    assert.equal(to-from,minus?-1:1)
+    assert.equal(before[from]-after[from],minus?1:10)
+    assert.equal(after[to]-before[to],minus?10:1)
+   }
+   assert(end.caption.includes(minus?a-b:a+b))
+   if(b===155)assert(stages[1].spoken.includes('じゅういっこ'))
+  }else{
+   const tens=a*(b-b%10),first=a*(b%10)
+   assert.equal(tens+first,a*b)
+   assert(end.art.includes('＝ '+(g.id==='tensrow'?tens:a*b)+'<'))
+   if(g.id==='addrows'&&b===14&&alt)assert(stages[3].art.includes('90 ＋ 30 ＝ 100 ＋ 20'))
+  }
+ }
  if(['midzero','trydigit','putback','restunit'].includes(g.id)){
   const [n,d]=value,q=Math.floor(n/d),r=n%d
   assert(r>=0 && r<d && d*q+r===n)

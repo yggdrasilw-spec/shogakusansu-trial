@@ -11,12 +11,16 @@ const read=n=>table(path.join(source,fs.readdirSync(source).find(f=>f.startsWith
 const original=read('01'),units=read('02'),cards=read('03')
 const shows=require('./lecture-data.js')
 const graph=require(path.resolve(db||resolve('../../sansu-title-sync-db'),'concept-map/index.json'))
-const {exerciseSteps}=require(path.resolve(practice||resolve('../../sansu-lecture-16-practice'),'db-links.js'))
+const {exerciseSteps}=require(path.resolve(practice||resolve('../../sansu-lecture-17-practice'),'db-links.js'))
 const worked=table(resolve('../WORKED-EXAMPLE-ASSETS.tsv'))
 const ids=graph.nodes.filter(n=>n.active&&n.kind==='concept').map(n=>n.id)
 assert.deepEqual(ids.sort(),original.map(r=>r.概念ID).sort())
 assert.deepEqual([ids.length,exerciseSteps.length,worked.length,cards.length,units.length],[260,921,281,114,112])
 const plans={
+ chainadd:"同じ1を二度足す→10円と100円を両替して区別",
+ pastzero:"10のまま引く→1枚くずした後の金額を確認",
+ tensrow:"2段目を一から書く→十のまとまりを位の表に置く",
+ addrows:"一方の部分積だけ→一と十の重なる列を縦に合計",
  midzero:"0をとばす→200と一の位を重ねずに並べる",
  trydigit:"何を消すか→積の表で大きすぎる行と入る行を比較",
  putback:"余りを忘れる→最後の短い区間を重ねる",
@@ -78,6 +82,10 @@ const variations={
  twos:['3両、5両、6両','1両に2人','1両増すたび人数は2人増える'],
  gridstep:['2と3の段、3列目と4列目から','右へ一マス','段の数だけ増える'],
  inverse:['12を3個ずつ、4個ずつ、6を3個ずつ','1組分×組数で元に戻す','全体と一組分のどちらが変わっても元の数で確かめる'],
+ chainadd:["154、153、155","146と足す。十の数字は4と5","一が9、10、11で十の交換と残りが変わる"],
+ pastzero:["302、300、1000","117を引く。十はいつも0","百や千から一つずつ右へほどく"],
+ tensrow:["12、22、32を掛ける","12と一の位の2。1段目は24","十の段は120、240、360"],
+ addrows:["12、13、14組","1組23個、10組で230","1段目が変わり、最後は十から百へ繰り上がる"],
  midzero:["残り6、9、12","百6枚を3人に分ける","十が1本でも十の商は0"],
  trydigit:["62、72、91","24ずつ、十の位で見当","積がぴったりなら消さない"],
  putback:["残り1、3、0","4個ずつ3袋","12から元に戻す長さだけ変わる"],
