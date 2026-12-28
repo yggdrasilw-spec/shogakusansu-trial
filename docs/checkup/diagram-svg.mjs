@@ -707,6 +707,60 @@ function fractionDivisorDiagram({a,b,c,d,phase}){
   return svg;
 }
 
+function equivalentRatioDiagram({view,a,b,n,left,copies}){
+  const red='#fce3de',blue='#d7eafa';
+  if(view==='ratio'){
+    const expr=a+'：'+b+' ＝ '+(left?'□：'+n:n+'：□');
+    const {svg,text}=canvas(64,expr);
+    svg.style.fontSize='25px';text(150,41,expr);
+    return svg;
+  }
+  if(view==='cards'){
+    const r=left?'□':n,s=left?n:'□';
+    const {svg,line,text}=canvas(118,'赤と青の比は '+a+' 対 '+b+'。赤 '+r+' 枚、青 '+s+' 枚。');
+    svg.style.fontSize='17px';
+    for(const x of [100,198])line(x,3,x,115,grid);
+    for(const y of [37,76])line(5,y,295,y,grid);
+    text(149,25,'赤');text(247,25,'青');
+    text(50,63,'比');text(149,63,a);text(247,63,b);
+    text(50,102,'枚数');text(149,102,r+' 枚');text(247,102,s+' 枚');
+    return svg;
+  }
+  if(view==='groups'){
+    const {svg,text,rect}=canvas(126,'1 組に赤 '+a+' 枚。全部で '+n+' 枚。組の数は □。');
+    svg.style.fontSize='17px';
+    for(const [label,num,top] of [['1 組',a,7],['全部',n,59]]){
+      text(45,top+23,label);
+      for(let k=0;k<num;k++)rect(92+(k%10)*20,top+Math.floor(k/10)*27,16,23,red);
+    }
+    return svg;
+  }
+  if(view==='tape'){
+    const {svg,text,rect}=canvas(148,'赤 '+a+' 区切りが '+n+' cm。青 '+b+' 区切りは □ cm。1 区切りの長さは同じ。');
+    svg.style.fontSize='17px';
+    text(150,24,'1 区切りの長さは同じ');
+    for(const [name,num,top,fill,value] of [['赤',a,40,red,n],['青',b,99,blue,'□']]){
+      text(23,top+20,name);
+      for(let k=0;k<num;k++)rect(47+k*36,top,36,25,fill);
+      text(263,top+20,value+' cm');
+    }
+    return svg;
+  }
+  const {svg,text,rect}=canvas(150,'同じ組が '+copies+' 組。赤は全部で '+a*copies+' 枚、青は全部で '+b*copies+' 枚。');
+  svg.style.fontSize='17px';
+  text(150,24,'線で囲んだところが 1 組');
+  text(24,66,'赤');text(24,102,'青');
+  const width=240/copies,step=Math.min(22,(width-12)/Math.max(a,b));
+  for(let j=0;j<copies;j++){
+    const start=46+j*width;
+    rect(start,35,width-4,85,'#fff');
+    for(const [num,top,fill] of [[a,46,red],[b,82,blue]])
+      for(let k=0;k<num;k++)rect(start+5+k*step,top,step-3,25,fill);
+  }
+  text(150,143,'全部で　赤 '+a*copies+' 枚　青 '+b*copies+' 枚');
+  return svg;
+}
+
 function inverseDiagram({view,x,y,n,example}){
   const area=view==='area',bands=view==='bags';
   const units=area?['cm','cm']:['袋','枚'],labels=area?['たて','横']:['袋の数','1 袋分'];
@@ -1324,6 +1378,7 @@ function mixedNumberDiagram({w,r,d,phase}){
 }
 
 export function renderQuestionDiagram(q){
+  if(q.equalRatio)return {prompt:q.display,svg:equivalentRatioDiagram(q.equalRatio)};
   if(q.inverseTask)return {prompt:q.display,svg:inverseDiagram(q.inverseTask)};
   if(q.percentBase)return {prompt:q.display,svg:percentBaseDiagram(q.percentBase)};
   if(q.densityTask)return {prompt:q.display,svg:densityDiagram(q.densityTask)};

@@ -146,7 +146,7 @@ export function withRefutations(f){
 export function reviewLink(f,tip,registry,task){
   const r=f.review||f.quantityReview;
   const index=f.hypotheses.indexOf(tip);
-  const part=task?.oracle==='onCommonGrid'||task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor||task?.fractionProduct||task?.mixedNumber||task?.fractionDecimal||task?.benchmark||task?.inverseTask||task?.percentBase||task?.densityTask||task?.tripTask||task?.speedTask||task?.netTask||task?.prismTask||task?.diameterTask||task?.cubicUnits||task?.volumeBox||task?.splitAngle)&&task.role==='transfer'?r.transfer:null;
+  const part=task?.oracle==='onCommonGrid'||task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor||task?.fractionProduct||task?.mixedNumber||task?.fractionDecimal||task?.benchmark||task?.equalRatio||task?.inverseTask||task?.percentBase||task?.densityTask||task?.tripTask||task?.speedTask||task?.netTask||task?.prismTask||task?.diameterTask||task?.cubicUnits||task?.volumeBox||task?.splitAngle)&&task.role==='transfer'?r.transfer:null;
   const topic=part?.topic||r.topics?.[index]||r.topic||f.topic,stage=part?.stage||r.stages?.[index]||r.stage||f.stage;
   const step=r.local?null:registry?.steps.find(([id,,...topics])=>id===stage&&topics.includes(topic));
   return {topic,step,guide:part?.guide||r.guides[index]||f.practice};
@@ -1529,7 +1529,54 @@ function withInverse(f){
       transfer:{stage:f.stage,guide:'たての長さを半分にしました。横には、もとの 5 cm がいくつ並びますか。面積が同じか、たて × 横で確かめましょう。'}}};
 }
 
+function withEquivalentRatios(f){
+  // The known part and the number of copies must be distinguishable.
+  // Equal terms make adding the difference a correct shortcut.
+  const rows=[
+    ['cards',3,4,9,false,'赤の枚数から青を求める'],
+    ['tape',2,5,6,false,'リボンの図で比べる'],
+    ['groups',4,null,20,false,'何組できるか'],
+    ['ratio',7,2,8,true,'比の左を求める'],
+    ['cards',5,6,15,false,'別の組で青を求める'],
+    ['ratio',21,12,4,true,'両方を割って左を求める'],
+    ['ratio',8,5,15,true,'日をあけて等しい比を作る'],
+    ['cards',4,5,25,true,'青の枚数から赤を求める'],
+    ['ratio',15,24,5,false,'両方を割って右を求める'],
+  ];
+  const tasks=rows.map(([view,a,b,n,left,context],i)=>{
+    const retry=i>=7,base=f.items[retry?i-3:i],groups=view==='groups';
+    const [known,other]=left?[b,a]:[a,groups?1:b];
+    const [given,want]=left?['青','赤']:['赤','青'];
+    const display=groups?'赤いカード '+a+' 枚で 1 組です。全部で '+n+' 枚あります。何組できますか。':
+      view==='tape'?'赤と青のリボンの長さの比は、赤：青 ＝ '+a+'：'+b+' です。赤が '+n+' cm のとき、青は何 cm ですか。':
+      view==='cards'?'カードの枚数の比は、赤：青 ＝ '+a+'：'+b+' です。'+given+'が '+n+' 枚のとき、'+want+'は何枚ですか。':
+      '等しい比になるように、□ に入る数を求めましょう。';
+    const add=String(other+n-known),multiply=String(other*n);
+    const predictions=i===0||i===3?{H1:add,H2:multiply}:i===1?{H1:add}:groups?{H2:String(n)}:{};
+    const expr=a+'：'+b+' ＝ '+(left?'□：'+n:n+'：□');
+    const q={...base,edition:34,quantity:true,context,display,prompt:view==='ratio'?display+' '+expr:display,
+      equalRatio:{view,a,b,n,left},format:'integer',oracle:'quot',args:[other*n,known],
+      answer:String(other*n/known),predictions,...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    if(!i)q.contrast={[add]:2,[multiply]:3};
+    if(i===1||groups)Object.assign(q,{component:true,purpose:groups?'今度は、組の数だけを考えます。':'リボンの図で、同じ比を確かめます。'});
+    if(i===3)q.purpose='今度は、左の数を求めます。';
+    return q;
+  });
+  const title='等しい比の □ に入る数';
+  const hypotheses=['片方に足した数を、もう片方にも足した場合','変えた後の数を、そのまま倍率に使った場合'];
+  const practice='赤が 3 枚、青が 5 枚で 1 組です。赤が 6 枚なら何組できますか。青も同じ組数で考えましょう。';
+  return {...f,title,claim:title,practice,hypotheses,models:hypotheses.join('／'),
+    process:'分かっている側の 1 組分と全部の数を指し、もう片方をどう求めたか聞く。',
+    items:tasks.slice(0,7),retryPair:tasks.slice(7),
+    observedScope:'片方の数から等しい比を作る問題です。比の値を求めたり、合計を比で分けたりする力は別に確かめます。',
+    quantityReview:{stage:f.stage,stages:[f.stage,'ratio/6'],
+      guides:['赤を 2 枚から 4 枚にすると、同じ組が二つできます。青も 2 枚増やすと、二つの組に足りますか。図で数えましょう。',
+        '赤は全部で 12 枚。1 組に 3 枚ずつなら、何組できますか。青の 2 枚にかけるのは、赤の枚数と組の数のどちらでしょう。'],
+      transfer:{stage:'ratio/5',guide:'赤 8 枚、青 12 枚を 4 組に等しく分けます。1 組に赤と青がそれぞれ何枚あるか、線の間を見ましょう。'}}};
+}
+
 export function withQuantities(f){
+  if(f.code==='G6REQ')return withEquivalentRatios(f);
   if(f.code==='G6INV')return withInverse(f);
   if(f.code==='G5RATIO')return withPercentBase(f);
   if(f.code==='G5B4PERAREA')return withDensity(f);
