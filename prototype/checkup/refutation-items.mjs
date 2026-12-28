@@ -146,7 +146,7 @@ export function withRefutations(f){
 export function reviewLink(f,tip,registry,task){
   const r=f.review||f.quantityReview;
   const index=f.hypotheses.indexOf(tip);
-  const part=task?.oracle==='onCommonGrid'||task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor||task?.fractionProduct||task?.mixedNumber||task?.fractionDecimal||task?.benchmark||task?.equalRatio||task?.inverseTask||task?.percentBase||task?.densityTask||task?.tripTask||task?.speedTask||task?.netTask||task?.prismTask||task?.diameterTask||task?.cubicUnits||task?.volumeBox||task?.splitAngle)&&task.role==='transfer'?r.transfer:null;
+  const part=task?.oracle==='onCommonGrid'||task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor||task?.fractionProduct||task?.mixedNumber||task?.fractionDecimal||task?.benchmark||task?.frequency||task?.plotTask||task?.equalRatio||task?.inverseTask||task?.percentBase||task?.densityTask||task?.tripTask||task?.speedTask||task?.netTask||task?.prismTask||task?.diameterTask||task?.cubicUnits||task?.volumeBox||task?.splitAngle)&&task.role==='transfer'?r.transfer:null;
   const topic=part?.topic||r.topics?.[index]||r.topic||f.topic,stage=part?.stage||r.stages?.[index]||r.stage||f.stage;
   const step=r.local?null:registry?.steps.find(([id,,...topics])=>id===stage&&topics.includes(topic));
   return {topic,step,guide:part?.guide||r.guides[index]||f.practice};
@@ -1575,7 +1575,97 @@ function withEquivalentRatios(f){
       transfer:{stage:'ratio/5',guide:'赤 8 枚、青 12 枚を 4 組に等しく分けます。1 組に赤と青がそれぞれ何枚あるか、線の間を見ましょう。'}}};
 }
 
+// A separately selected graph reading task for the existing r6-proportion
+// concept. It must not change the grade survey or share evidence with P.
+export function proportionalGraph(){
+  const code='G6PLOT',target='r6-proportion',topic='s6-proportion',stage='proportional-change/4';
+  const rows=[
+    ['water',2,5,1,3,'水の量を読む'],
+    ['axis',5,3,1,3,'縦の数字が全部あるグラフ'],
+    ['scale',0,4,0,4,'水の量の目盛りだけを読む'],
+    ['water',4,3,1,6,'目盛りを変えて水の量を読む'],
+    ['water',3,4,1,2,'別のグラフで水の量を読む'],
+    ['time',3,2,2,5,'時間を読む'],
+    ['water',3,5,1,4,'日をあけて水の量を読む'],
+    ['water',4,5,1,5,'水の量をもう一度読む'],
+    ['time',5,4,2,3,'時間をもう一度読む'],
+  ];
+  const roles=['anchor','probe','probe','replicate','independent','transfer','delayed','independent','transfer'];
+  const tasks=rows.map(([view,col,row,dx,dy,context],i)=>{
+    const time=view==='time',component=i===1||i===2;
+    const display=view==='scale'?'水の量を表す目盛りです。点 A は何 L ですか。':
+      '空の水そうに、一定の速さで水を入れます。点 A のとき、'+(time?'水を入れ始めてから何分ですか。':'水は何 L 入っていますか。');
+    const predictions=i===0||i===3?{H1:String(col*dx),H2:String(row)}:
+      i===1?{H1:String(col*dx)}:i===2?{H2:String(row)}:{};
+    const q={id:code+(i>=7?'-retry-'+(i-6):'-'+(i+1)),target,role:roles[i],context,
+      scope:'focus',load:component?'reduced':'core',edition:35,quantity:true,
+      display,prompt:display,plotTask:{view,col,row,dx,dy},format:'integer',oracle:'mul',
+      args:time?[col,dx]:[row,dy],answer:String(time?col*dx:row*dy),predictions};
+    if(!i)q.contrast={[predictions.H1]:2,[predictions.H2]:3};
+    if(component)Object.assign(q,{component:true,purpose:i===1?'今度は、目盛りを変えて確かめます。':'水の量の目盛りだけを見ます。'});
+    if(i===3)q.purpose='別のグラフで確かめます。';
+    return q;
+  });
+  const title='比例のグラフで水の量と時間を読む';
+  const hypotheses=['水の量の代わりに時間を読んだ場合','1 目盛りを 1 L として数えた場合'];
+  const practice='点 A から左にたどると水の量、下にたどると時間が分かります。0 から次の数字までに、何目盛りありますか。';
+  return {code,grade:6,target,topic,stage,stagePolicy:'verified',title,claim:title,practice,hypotheses,models:hypotheses.join('／'),
+    process:'点からどちらの軸にたどったか、1 目盛りの大きさをどう決めたか聞く。',
+    items:tasks.slice(0,7),retryPair:tasks.slice(7),
+    observedScope:'比例のグラフに示された点を読む問題です。比例の式を作る力や、比例するか見分ける力は別に確かめます。',
+    quantityReview:{stage,stages:[stage,'line-graph/6'],topics:[topic,'tb-d4-line-read'],
+      guides:['同じ点から左にたどると L、下にたどると分です。水の量を聞かれたら、どちらを読みますか。',
+        '0 L から 10 L までは 2 目盛りです。1 目盛りは何 L ですか。まず、目盛りを読む練習から始めましょう。'],
+      transfer:{stage,guide:'時間は横の軸です。点 A から下にたどって、横の 1 目盛りが何分かも見ましょう。'}}};
+}
+
+function withFrequency(f){
+  // Two one-sided checks isolate the boundary words. In the full problems,
+  // unequal multiplicities keep the reversed half-open interval distinct.
+  const rows=[
+    ['cards',12,16,[11,12,13,14,16,16,17],'読書時間を分ける'],
+    ['upper',null,25,[21,24,25,25,26],'「未満」だけで数える'],
+    ['lower',18,null,[16,18,18,19],'「以上」だけで数える'],
+    ['cards',24,28,[23,24,24,25,26,27,28,29],'境目を変えて数える'],
+    ['cards',15,20,[13,15,16,18,19,20,20,22],'別の記録を数える'],
+    ['dots',8,12,[7,8,8,9,10,10,11,12,13],'点の図から数える'],
+    ['cards',30,35,[29,30,30,31,32,32,33,34,35,36],'日をあけて数える'],
+    ['cards',20,24,[19,20,20,21,24,26],'別の組の記録を数える'],
+    ['dots',10,14,[9,10,11,12,12,13,14,14,15],'別の組の点から数える'],
+  ];
+  const tasks=rows.map(([view,lo,hi,values,context],i)=>{
+    const retry=i>=7,base=f.items[retry?i-3:i],lower=view==='lower',upper=view==='upper';
+    const range=[lo!==null&&lo+'分以上',hi!==null&&hi+'分未満'].filter(Boolean).join(' ');
+    const display='読書時間を調べました。\n'+(view==='dots'?'点1つが1人分です。\n':'カード1枚が1人分です。\n')+
+      range+'の人は何人ですか。';
+    const interior=values.filter(v=>(upper||v>lo)&&(lower||v<hi)).length;
+    const answer=interior+values.filter(v=>v===lo).length;
+    const right=String(answer+values.filter(v=>v===hi).length),left=String(interior);
+    const predictions=i===0||i===3?{H1:right,H2:left}:upper?{H1:right}:lower?{H2:left}:{};
+    const q={...base,edition:36,quantity:true,context,display,prompt:display+' 記録（分）'+values.join('、'),
+      frequency:{view,lo,hi,values},format:'integer',oracle:'classFrequency',
+      args:[lo??-1,hi??-1,...values],answer:String(answer),predictions,
+      ...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    if(!i)q.contrast={[right]:2,[left]:3};
+    if(lower||upper)Object.assign(q,{component:true,purpose:lower?'「以上」だけを見ます。':'「未満」だけを見ます。'});
+    if(i===3)q.purpose='別の組の記録で、両方の境目を確かめます。';
+    return q;
+  });
+  const title='「以上」「未満」で人数を数える';
+  const hypotheses=['「未満」の境目の人も数えた場合','「以上」の境目の人を外した場合'];
+  return {...f,title,claim:title,hypotheses,models:hypotheses.join('／'),
+    practice:'8 分以上 12 分未満の棒を見ましょう。8 分の 2 人はこの棒、12 分の人は右となりの棒に入ります。',
+    process:'境目の記録をどの棒に入れたか、同じ時間の人を一人ずつ数えたか確かめる。',
+    observedScope:'記録を指定の範囲に分けて数える問題です。グラフを作る力や分布を比べる力は別に確かめます。',
+    items:tasks.slice(0,7),retryPair:tasks.slice(7),
+    quantityReview:{stage:f.stage,stages:[f.stage,'data-investigation/2'],
+      guides:['12 分未満に、ちょうど 12 分の人は入りません。12 分の人を右となりの棒に入れると、二重に数えずにすみます。',
+        '8 分以上には、ちょうど 8 分の人も入ります。8 分の 2 人と 9 分の 1 人で、真ん中の棒は 3 人です。'],
+      transfer:{stage:'data-investigation/2',guide:'点 1 つが 1 人です。8 分以上 12 分未満なら、8 分の 2 つの点と、9 分の点を数えます。12 分の点は次の階級です。'}}};
+}
+
 export function withQuantities(f){
+  if(f.code==='G6HIST')return withFrequency(f);
   if(f.code==='G6REQ')return withEquivalentRatios(f);
   if(f.code==='G6INV')return withInverse(f);
   if(f.code==='G5RATIO')return withPercentBase(f);

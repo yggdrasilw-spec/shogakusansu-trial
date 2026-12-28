@@ -707,6 +707,80 @@ function fractionDivisorDiagram({a,b,c,d,phase}){
   return svg;
 }
 
+function frequencyDiagram({view,values}){
+  const dots=view==='dots',hist=view==='example';
+  const counts=hist?[4,8,12].map(a=>values.filter(v=>a<=v&&v<a+4).length):[];
+  const desc='読書時間（分）。'+(dots?'点 1 つ':'カード 1 枚')+'が 1 人分。'+values.join('、')+'。'+
+    (hist?'4 分ずつの階級。4 分以上から順に '+counts.join(' 人、')+' 人。':'');
+  const {svg,line,rect,dot,text}=canvas(dots?148:hist?282:values.length>5?125:80,desc);
+  svg.style.fontSize='19px';
+  text(150,22,'読書時間（分）');
+  if(dots){
+    const first=values[0],step=40;
+    for(let v=first;v<=values.at(-1);v++){
+      const x=30+(v-first)*step;
+      line(x,94,x,104);
+      text(x,128,v);
+      values.filter(n=>n===v).forEach((_,j)=>dot(x,78-27*j,10));
+    }
+    line(20,98,280,98);
+    return svg;
+  }
+  const cols=values.length<=5?values.length:Math.ceil(values.length/2);
+  values.forEach((v,i)=>{
+    const x=150+56*(i%cols-(cols-1)/2),y=35+45*Math.floor(i/cols);
+    rect(x-24,y,48,36,'#f6fbfc');text(x,y+25,v);
+  });
+  if(hist){
+    text(32,119,'人');
+    line(54,135,54,218,ink,{'stroke-width':2});
+    for(let n=0;n<=3;n++){
+      line(54,218-n*26,264,218-n*26,grid);
+      text(43,224-n*26,n,'end');
+    }
+    counts.forEach((n,i)=>rect(54+70*i,218-n*26,70,n*26,i===1?'#85cfc8':pale));
+    [4,8,12,16].forEach((n,i)=>text(54+70*i,244,n));
+    text(159,271,'読書時間（分）');
+  }
+  return svg;
+}
+
+function plotDiagram({view,col,row,dx,dy,example}){
+  const scale=view==='scale',all=view==='axis';
+  const interval=all?1:scale?3:2;
+  const yMarks=Array.from({length:6/interval},(_,i)=>(i+1)*interval*dy);
+  const desc=(scale?'水の量の目盛り。':'原点からの直線。横は時間で、右に 2 目盛りで '+2*dx+' 分。')+
+    '縦は水の量。下から '+interval+' 目盛りごとに 0、'+yMarks.join('、')+' L。点 A は 0 から '+
+    (scale?'':'右に '+col+' 目盛り、')+'上に '+row+' 目盛り。';
+  const {svg,line,dot,text}=canvas(scale?240:276,desc);
+  svg.style.fontSize='17px';
+  const x0=scale?125:49,y0=216,step=30,x=x0+col*step,y=y0-row*step;
+  text(x0,22,'水の量（L）','start');
+  for(let i=0;i<=6;i++){
+    const px=x0+i*step,py=y0-i*step;
+    if(!scale){
+      line(x0,py,x0+180,py,i?grid:ink);
+      line(px,y0,px,y0-180,i?grid:ink);
+      if(i&&(!(i%2)||dx===1))text(px,240,i*dx);
+    }
+    line(x0-5,py,x0+(scale?9:0),py);
+    if(i%interval===0)text(x0-10,py+6,i*dy,'end');
+  }
+  line(x0,y0,x0,y0-180,ink,{'stroke-width':2});
+  if(!scale){
+    text(x0+90,266,'時間（分）');
+    line(x0,y0,x0+180,y0,ink,{'stroke-width':2});
+    const k=180/Math.max(col,row);
+    line(x0,y0,x0+k*col,y0-k*row,accent,{'stroke-width':3});
+    if(example){
+      const dash={'stroke-width':2.5,'stroke-dasharray':'6 4'};
+      line(x,y,x0,y,'#9d4305',dash);line(x,y,x,y0,'#9d4305',dash);
+    }
+  }
+  dot(x,y,6.5,'#ffcf42');text(x+13,y+12,'A','start');
+  return svg;
+}
+
 function equivalentRatioDiagram({view,a,b,n,left,copies}){
   const red='#fce3de',blue='#d7eafa';
   if(view==='ratio'){
@@ -1378,6 +1452,8 @@ function mixedNumberDiagram({w,r,d,phase}){
 }
 
 export function renderQuestionDiagram(q){
+  if(q.frequency)return {prompt:q.display,svg:frequencyDiagram(q.frequency)};
+  if(q.plotTask)return {prompt:q.display,svg:plotDiagram(q.plotTask)};
   if(q.equalRatio)return {prompt:q.display,svg:equivalentRatioDiagram(q.equalRatio)};
   if(q.inverseTask)return {prompt:q.display,svg:inverseDiagram(q.inverseTask)};
   if(q.percentBase)return {prompt:q.display,svg:percentBaseDiagram(q.percentBase)};

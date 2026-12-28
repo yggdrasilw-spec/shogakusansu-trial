@@ -30,6 +30,8 @@ export function oracle({oracle:op,args}) {
     case 'collection': return [a+b,1n];
     case 'sumThree': return [a+b+c,1n];
     case 'estimateAdd': return [((a+5n)/10n+(b+5n)/10n)*10n,1n];
+    // The reading times are nonnegative. -1 omits one side of a probe.
+    case 'classFrequency': return [BigInt(values.slice(2).filter(v=>(a<0n||a<=v)&&(b<0n||v<b)).length),1n];
     case 'rangeCount': return [BigInt(values.slice(2).filter(n=>n>a&&n<b).length),1n];
     case 'place4': return [1000n*a+100n*b+10n*c+d,1n];
     case 'groupChange': return [a*(b>c?b-c:c-b),1n];
@@ -158,7 +160,8 @@ export const create = () => ({
 });
 const phaseFor = q => ['anchor','probe','replicate'].includes(q.role) ? 'diagnostic' : q.role==='delayed' ? 'delayed' : 'independent';
 export const inGradeScope=(family,grade)=>Number.isInteger(family.grade)&&family.grade<=grade;
-const familyFor = (bank,code) => bank.families.find(f=>f.code===code);
+export const selectableFamilies = bank => bank.focusChecks ? [...bank.families,...bank.focusChecks] : bank.families;
+const familyFor = (bank,code) => bank.families.find(f=>f.code===code)??bank.focusChecks?.find(f=>f.code===code);
 const reserveFor = (bank,code) => bank?.recovery?.[code];
 export const current = (bank,s) => {
   const reserve=reserveFor(bank,s.focus);
@@ -583,6 +586,10 @@ function currentObservations(bank,s) {
 }
 
 export function surveyProgress(bank,s,now=Date.now()) {
+  // Graph reading is selected on its own. Do not merge its direct answers
+  // with P, even though both belong to the same curriculum concept.
+  const focused=bank.focusChecks?.find(f=>s.scope.length===1&&s.scope[0]===f.code);
+  if(focused)bank={...bank,families:[focused]};
   const evidence=currentObservations(bank,s);
   const scoped=bank.families.filter(f=>s.scope.includes(f.code));
   const concepts=scoped.map(f=>{
@@ -623,6 +630,9 @@ export function surveyProgress(bank,s,now=Date.now()) {
 // Start the replacement pair together and never join answers across pairs.
 function checkPair(f,s){
   const standard=f.items.slice(4,6);
+  // A previous card-only answer cannot replace the first of the new card/dot pair.
+  if(standard[0].frequency&&s.answers.some(r=>r.item===standard[0].id&&!r.edition)&&
+    !s.answers.some(r=>r.item===standard[1].id))return f.retryPair;
   if(f.retryPair&&s.answers.some(r=>r.code===f.code&&r.result!=='correct'&&standard.some(q=>q.id===r.item)))return f.retryPair;
   return standard;
 }
@@ -738,7 +748,7 @@ export function transition(bank,input,action,args={},now=Date.now()) {
       summary(s);return s;
     case 'start': {
       if(input.step!=='scope') throw Error('wrong_screen');
-      const choice=bank.families.filter(f=>args.code ? f.code===args.code
+      const choice=(args.code?selectableFamilies(bank):bank.families).filter(f=>args.code ? f.code===args.code
         : args.crossGrade ? f.grade===null : inGradeScope(f,args.grade));
       if(!choice.length) throw Error('empty_scope');
       s.scope=choice.map(f=>f.code);s.queue=[...s.scope];s.scanCount=0;
@@ -789,7 +799,7 @@ export function transition(bank,input,action,args={},now=Date.now()) {
     case 'answer': {
       if(input.step!=='question'||!old) throw Error('wrong_screen');
       const reason=['reading','input','skip','guess','unsure','support'].includes(args.reason)?args.reason:null;
-      const wholeNumber=!!old.equalRatio||!!old.inverseTask||!!old.netTask||!!old.prismTask||!!old.cubicUnits||!!old.volumeBox||!!old.splitAngle||old.oracle==='equalNumerator'||old.oracle==='leastGrid'||old.reduction?.phase==='groups'||!!old.mixedNumber||old.columnProduct||old.exchange||(old.decimalProduct&&old.component)||old.decimalQuotient?.phase==='pieces'||old.fractionProduct?.phase==='bottom';
+      const wholeNumber=!!old.frequency||!!old.plotTask||!!old.equalRatio||!!old.inverseTask||!!old.netTask||!!old.prismTask||!!old.cubicUnits||!!old.volumeBox||!!old.splitAngle||old.oracle==='equalNumerator'||old.oracle==='leastGrid'||old.reduction?.phase==='groups'||!!old.mixedNumber||old.columnProduct||old.exchange||(old.decimalProduct&&old.component)||old.decimalQuotient?.phase==='pieces'||old.fractionProduct?.phase==='bottom';
       if(wholeNumber&&typeof args.value==='string'){
         const digits=args.value.normalize('NFKC').trim();
         if(/^\d{1,3}(,\d{3})+$/.test(digits))args={...args,value:digits.replaceAll(',','')};
