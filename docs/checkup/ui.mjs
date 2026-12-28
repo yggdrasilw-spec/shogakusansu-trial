@@ -560,7 +560,15 @@ function practice(){
   if(!f){summary();return;}
   const focus=f.code==='R'?percentPractice(s):null;
   const registry=typeof SansuDbLinks!=='undefined' ? SansuDbLinks : null;
-  const reviewed=(f.review||f.quantityReview)&&reviewLink(f,contrastTip(f,s),registry);
+  const last=f.items[0].ratioTask&&s.answers.findLast(r=>r.code===f.code);
+  const partial=last&&last.result!=='correct'&&[...f.items,...f.retryPair].find(q=>
+    q.id===last.item&&q.edition===last.edition&&q.practiceFigure?.partial);
+  const reviewed=(f.review||f.quantityReview)&&reviewLink(f,contrastTip(f,s),registry,partial);
+  if(f.items[0].practiceFigure){
+    const task=partial||f.items[0];
+    body.append(el('p',task.display,'note'),renderQuestionDiagram({...task,ratioFigure:task.practiceFigure}).svg);
+    if(nextCheck(f,s,bank)===f.retryPair[0])body.append(el('p','次は前とちがう 2 問で確かめます。支援を使った答えは、自力の正答に含めません。','note'));
+  }
   if(f.items[0].practiceBand){
     const anchor=f.items[0];
     body.append(el('p',anchor.display,'note'),renderQuestionDiagram({...anchor,band:anchor.practiceBand}).svg);

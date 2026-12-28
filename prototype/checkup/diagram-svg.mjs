@@ -255,7 +255,46 @@ function factorBands({known,n,d,unit,inverse,ribbons}){
   });
   return svg;
 }
+function ratioDiagram(f){
+  const fill=name=>({白:'#ffffff',黒:'#495560',黄:'#ffe198',緑:'#abe2c5',赤:'#ffd5ce',青:'#c2e3ff'})[name]||pale;
+  if(f.kind==='bags'){
+    const {svg,rect,text,line}=canvas(92,'同じ米の袋の重さを kg と g で表します。'+f.kg+' kg は何 g ですか。');
+    rect(22,15,92,59,'#f9ebcc');line(22,24,114,24);text(68,54,f.kg+' kg');
+    text(149,52,'＝');rect(184,15,92,59,'#f9ebcc');line(184,24,276,24);text(230,54,'？ g');
+    return svg;
+  }
+  if(f.kind==='weight'){
+    const {base,other,a,b,x,u,y,v}=f;
+    const {svg,rect,text}=canvas(141,base+'は '+x+' '+u+' で 1 倍。'+other+'は '+y+' '+v+' で何倍か。帯の長さは重さを表します。');
+    const scale=216/Math.max(a,b);
+    for(const [i,label,n,value,multiple] of [[0,base,a,x+' '+u,'1 倍'],[1,other,b,y+' '+v,'？ 倍']]){
+      const top=32+i*68;
+      text(23,top+20,label);text(44,top-9,value,'start');text(260,top-9,multiple,'end');
+      rect(44,top,n*scale,29,fill(label));
+    }
+    return svg;
+  }
+  const {left,right,a,b,value,unit,askRight,partial}=f;
+  const ask=askRight?right:left,known=askRight?left:right;
+  const label=(partial?known:'全部')+' '+value+' '+unit;
+  const {svg,rect,text,line}=canvas(134,left+'は '+a+' つ分、'+right+'は '+b+' つ分。一区切りは同じ量です。'+label+'。'+ask+'の量を求めます。');
+  const w=260/(a+b),middle=20+a*w;
+  const [start,end]=partial?(askRight?[20,middle]:[middle,280]):[20,280];
+  text((start+end)/2,19,label);line(start,30,end,30);line(start,30,start,38);line(end,30,end,38);
+  for(let k=0;k<a+b;k++)rect(20+k*w,44,w,34,fill(k<a?left:right));
+  for(let k=1;k<a+b;k++){
+    if(k!==a&&(k<a?left:right)==='黒')line(20+k*w,44,20+k*w,78,'white',{'stroke-width':2});
+  }
+  for(const [name,x,y] of [[left,20,middle],[right,middle,280]]){
+    const center=(x+y)/2;
+    line(x+4,86,y-4,86);line(center,86,center,94);
+    text(center,114,name+(name===ask?' ？ '+unit:''));
+  }
+  return svg;
+}
+
 export function renderQuestionDiagram(q){
+  if(q.ratioFigure)return {prompt:q.display,svg:ratioDiagram(q.ratioFigure)};
   if(q.band)return {prompt:q.display,svg:factorBands(q.band)};
   if(q.quantity)return {prompt:q.display,svg:q.circle?circleMeasure(q.circle):null};
   if(q.solids)return {prompt:q.prompt,svg:solidOptions(q)};

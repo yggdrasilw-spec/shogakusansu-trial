@@ -143,12 +143,13 @@ export function withRefutations(f){
 }
 
 // Never substitute an unrelated first stage when a reviewed target is missing.
-export function reviewLink(f,tip,registry){
+export function reviewLink(f,tip,registry,task){
   const r=f.review||f.quantityReview;
   const index=f.hypotheses.indexOf(tip);
-  const topic=r.topic||f.topic,stage=r.stages?.[index]||r.stage||f.stage;
+  const part=task?.practiceFigure?.partial?r.transfer:null;
+  const topic=part?.topic||r.topics?.[index]||r.topic||f.topic,stage=part?.stage||r.stages?.[index]||r.stage||f.stage;
   const step=r.local?null:registry?.steps.find(([id,,...topics])=>id===stage&&topics.includes(topic));
-  return {topic,step,guide:r.guides[index]||f.practice};
+  return {topic,step,guide:part?.guide||r.guides[index]||f.practice};
 }
 
 // Only these four reviewed quantity series use a single field first. The
@@ -297,7 +298,93 @@ function withFactors(f,plan){
     items:tasks.slice(0,7),retryPair:tasks.slice(7)};
 }
 
+// Keep numeric answers and explanations tied to the same labelled quantities.
+// The new pair is separate from both the first pair and the delayed task.
+const ratioPlans={
+ G6RUNIT:{
+  title:'重さは何倍か',
+  cues:['もとにする重さと比べる重さを逆にした場合','kg を g に直さず、書いてある数を使った場合'],
+  scope:'重さをそろえて何倍かを求める問題です。単位の換算だけの正答は分けて記録します。',
+  practice:'赤い箱の重さが 1 倍です。赤と青の重さをどちらも g で表してから、青が赤の何倍かを考えましょう。',
+  review:{stages:['ratio/3','weight/6'],topics:['tb-r6-ratio-meaning','s3-weight'],guides:[
+   '赤が 1 倍です。青のほうが重いので、答えは 1 倍より大きくなります。青の重さを赤の重さで割って確かめましょう。',
+   '1 kg は 1000 g です。赤の 2 kg を g で表すといくつですか。二つの重さを同じ単位にしてから比べましょう。']},
+  tasks:[
+   weight('箱','赤',2,'kg','青',5200,'g'),
+   weight('袋','白',500,'g','黒',800,'g'),
+   {context:'kg を g で表す',prompt:'米の袋の重さは 4 kg です。何 g ですか。',args:[4000,1],
+    predictions:{H2:'4'},figure:{kind:'bags',kg:4},purpose:'まず kg を g で表せるか確かめます。'},
+   weight('荷物','A',4,'kg','B',1600,'g'),
+   weight('箱','黄',4,'kg','緑',7000,'g'),
+   weight('袋','白',2500,'g','黒',2,'kg',true),
+   weight('荷物','A',3200,'g','B',2,'kg'),
+   weight('箱','青',5,'kg','赤',3500,'g',true),
+   weight('荷物','B',1250,'g','A',3,'kg')],
+ },
+ G6RSHARE:{
+  title:'比と片方の量',
+  cues:['全部をもう一方の量と見て比を使った場合','求める側と反対の量を答えた場合'],
+  scope:'合計から分ける問題と、片方の量からもう一方を求める問題があります。',
+  practice:'帯の一つ分には同じ数ずつ入ります。70 個は帯の全部です。赤は何区切り分でしょう。',
+  review:{stages:['ratio/7','ratio/2'],topics:['tb-r6-ratio','tb-r6-ratio-meaning'],guides:[
+   '70 個は青だけの数でしょうか。赤の 2 つ分と青の 5 つ分を合わせた 7 つ分です。まず一つ分を求めましょう。',
+   '求めるのは赤の数です。赤と青の順に比を読み、赤の 2 つ分を指でたどりましょう。'],
+   transfer:{topic:'s6-ratio',stage:'ratio/6',guide:'今回は片方の量だけが分かっています。分かっている側の区切りを数え、一つ分を求めましょう。'}},
+  tasks:[
+   share('玉','赤','青',2,5,70,'個'),
+   share('ボール','白','黒',2,3,45,'個'),
+   share('玉','赤','青',3,4,84,'個',true),
+   share('テープ','赤','青',4,5,90,'cm'),
+   share('シール','星','月',5,4,72,'個',true),
+   share('ひも','白','黒',7,3,27,'cm',false,true),
+   share('ビー玉','白','青',5,6,99,'個'),
+   share('リボン','赤','白',3,5,64,'cm'),
+   share('玉','黄','緑',4,7,20,'個',true,true)],
+ },
+};
+
+function weight(object,base,x,u,other,y,v,reverse=false){
+  const a=x*(u==='kg'?1000:1),b=y*(v==='kg'?1000:1);
+  const facts=[base+'は '+x+' '+u,other+'は '+y+' '+v];
+  const prompt='二つの'+object+'の重さです。\n'+(reverse?facts.reverse():facts).join('、')+'。\n'+other+'は'+base+'の何倍ですか。';
+  const predictions={H1:a+'/'+b};
+  if(u!==v)predictions.H2=y+'/'+x;
+  return {context:object,prompt,args:[b,a],predictions,figure:{kind:'weight',base,other,a,b,x,u,y,v},
+    purpose:'同じ単位で、どちらを 1 倍にするか確かめます。'};
+}
+function share(object,left,right,a,b,value,unit,askRight=false,partial=false){
+  const [want,known,n,m]=askRight?[right,left,b,a]:[left,right,a,b];
+  const measure=unit==='cm'?'長さ':'数';
+  const prompt=object+'の'+measure+'の比は\n'+left+'：'+right+' ＝ '+a+'：'+b+' です。\n'+
+    (partial?known+'は':'合わせて')+' '+value+' '+unit+' です。\n'+want+'は何'+unit+'ですか。';
+  const predictions=partial?{}:{H1:value*n+'/'+m,H2:value*m+'/'+(n+m)};
+  return {context:object,prompt,args:[value*n,partial?m:n+m],predictions,
+    figure:{kind:'share',left,right,a,b,value,unit,askRight,partial},
+    purpose:askRight?'図で、求める側がどちらか確かめます。':'図で、合わせた数がどこまでか確かめます。'};
+}
+function withRatioTasks(f,plan){
+  const {title,cues,scope,practice,review}=plan;
+  const tasks=plan.tasks.map(({context,prompt,args,predictions,figure,purpose},i)=>{
+    const retry=i>=7,probe=i===1||i===2;
+    const base=f.items[retry?i-3:i];
+    const display=prompt.replace(/(\d) (kg|g|cm|個)/gu,'$1\u00a0$2');
+    const q={...base,edition:6,quantity:true,ratioTask:true,context,prompt,display,args,answer:args.join('/'),
+      predictions:i<4?predictions:{},...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    if(i===0){
+      q.contrast={[predictions.H1]:2,[predictions.H2]:3};
+      q.practiceFigure=figure;
+    }
+    if(probe)Object.assign(q,{component:true,ratioFigure:figure,purpose,context:figure.kind==='bags'?context:
+      figure.kind==='weight'?'同じ単位で何倍かを求める':figure.askRight?'図で求める側を選ぶ':'図で全体を確かめる'});
+    if(i===3)q.purpose='今度は図を使わず、別の数で確かめます。';
+    if(figure.partial)q.practiceFigure=figure;
+    return q;
+  });
+  return {...f,title,practice,hypotheses:cues,quantityReview:review,observedScope:scope,items:tasks.slice(0,7),retryPair:tasks.slice(7)};
+}
+
 export function withQuantities(f){
+  if(ratioPlans[f.code])return withRatioTasks(f,ratioPlans[f.code]);
   if(factors[f.code])return withFactors(f,factors[f.code]);
   const plan=quantities[f.code];
   if(!plan)return f;

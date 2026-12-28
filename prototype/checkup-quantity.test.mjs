@@ -6,7 +6,8 @@ import * as M from '../docs/checkup/batches.mjs';
 import {reviewLink} from '../docs/checkup/refutation-items.mjs';
 const read=f=>JSON.parse(fs.readFileSync(new URL('../docs/checkup/'+f,import.meta.url)));
 const bank=M.withPublishedBank(read('bank.json'),M.grade3BatchFiles.map(read),M.upperBatchFiles.map(read));
-const families=bank.families.filter(f=>f.quantityReview);
+const families=bank.families.filter(f=>f.quantityReview&&!f.items[0].ratioTask);
+const ratios=bank.families.filter(f=>f.items[0].ratioTask);
 const expected={
   G6CIRCLE:['50.24','28.26','153.86','113.04','254.34','78.5','379.94'],
   G6PROP:['63','36','12','99','169','238','120'],
@@ -92,7 +93,7 @@ test('invalid entries do not advance the diagnosis and a single correct quantity
   }
 });
 test('pre-update drafts keep the old arithmetic and cannot generate new tips or spurious choice warnings',()=>{
-  for(const f of families)for(const key of ['H1','H2']){
+  for(const f of [...families,...ratios])for(const key of ['H1','H2']){
     const r=run(f);r.answer(r.q.predictions[key]);
     delete r.s.activeEdition;
     const old=r.q;assert.equal(old,f.items.find(q=>q.id===old.id).legacy);
@@ -100,6 +101,61 @@ test('pre-update drafts keep the old arithmetic and cannot generate new tips or 
     r.answer(r.q.predictions[key]);assert.equal(r.tip,null);assert.equal(r.o.legacyChoices,false);
     const fromOld=run(f);delete fromOld.s.activeEdition;
     fromOld.answer('0');assert.equal(fromOld.q,f.items[3]);
+  }
+});
+test('18 ratio prompts, keys and response units match independent readings, including both retries',()=>{
+  const answers={
+    G6RUNIT:['2.6','1.6','4000','0.4','1.75','0.8','0.625','0.7','2.4'],
+    G6RSHARE:['20','18','48','40','32','63','45','24','35'],
+  };
+  assert.deepEqual(ratios.map(f=>f.code).sort(),Object.keys(answers).sort());
+  for(const f of ratios)for(const [i,q] of [...f.items,...f.retryPair].entries()){
+    const [n,d]=E.oracle(q);
+    assert.equal(q.edition,6);assert.ok(E.equalValue(n+'/'+d,answers[f.code][i]));
+    assert.ok(E.equalValue(q.answer,n+'/'+d));
+    assert.equal(!!q.ratioFigure,q.role==='probe');
+    const unit=f.code==='G6RUNIT'?(i===2?'g':'倍'):[3,5,7].includes(i)?'cm':'個';
+    assert.equal(M.responseUnit({...q,format:'decimal'}),unit);
+    assert.ok(q.prompt.replaceAll(' ','').includes('何'+unit+'ですか'));
+    if(q.role==='probe')assert.ok(q.component&&q.purpose);
+    for(const v of Object.values(q.predictions))assert.ok(!E.equalValue(v,q.answer));
+    if(q.predictions.H1&&q.predictions.H2)assert.ok(!E.equalValue(q.predictions.H1,q.predictions.H2));
+    if(i<7)assert.equal(q.legacy.id,q.id);
+  }
+});
+test('ratio probes separate reversal, conversion, whole and side, and suppress advice after contradictory evidence',()=>{
+  for(const [code,anchor,pos,probe,repeat,stage] of [
+    ['G6RUNIT','5/13',1,'0.625','2.5','ratio/3'],['G6RUNIT','2600',2,'4','400','weight/6'],
+    ['G6RSHARE','28',1,'30','72','ratio/7'],['G6RSHARE','50',2,'36','50','ratio/2']]){
+    const f=ratios.find(f=>f.code===code);
+    for(const mode of ['match','counter','support','reading','input','guess','skip','unsure','unrelated']){
+      const r=run(f);r.answer(anchor);assert.equal(r.q,f.items[pos]);assert.equal(r.tip,null);
+      r.answer(mode==='counter'?r.q.answer:mode==='unrelated'?'999':probe,
+        ['counter','match','unrelated'].includes(mode)?null:mode);
+      if(r.q){assert.equal(r.q,f.items[3]);r.answer(repeat);}
+      assert.equal(r.s.step,'summary');assert.equal(r.o.focusCorrect,0);
+      assert.equal(r.tip,mode==='match'?f.hypotheses[pos-1]:null);
+      if(mode==='match')assert.equal(f.quantityReview.stages[pos-1],stage);
+      assert.equal(r.o.pendingDate,null);
+    }
+  }
+});
+test('ratio checks keep partial, supported and later unaided observations distinct',()=>{
+  for(const f of ratios)for(const second of [false,true])for(const mode of ['wrong','support','hint','unsure','input']){
+    const r=run(f),code=f.code;
+    r.answer(r.q.answer);r.act('independent',{code});
+    if(second)r.answer(r.q.answer);
+    if(mode==='hint')r.act('hint');else if(mode==='wrong')r.answer('0');else r.answer(r.q.answer,mode);
+    assert.equal(r.o.pendingDate,null);
+    if(r.s.step==='summary')r.act('practice',{code});
+    r.act('independent',{code});
+    for(const q of f.retryPair){assert.equal(r.q,q);assert.equal(r.o.pendingDate,null);r.answer(q.answer);}
+    assert.equal(r.o.status,'independent');assert.equal(r.o.pendingDate,t+2*E.DAY);
+    assert.throws(()=>r.act('delayed',{code}),/not_due/);
+    const later=E.transition(bank,r.s,'delayed',{code,revision:r.s.revision},r.o.pendingDate);
+    assert.equal(E.current(bank,later),f.items[6]);
+    const end=E.transition(bank,later,'answer',{revision:later.revision,value:f.items[6].answer},r.o.pendingDate);
+    assert.equal(E.observation(bank,end,code,r.o.pendingDate).status,'delayed');
   }
 });
 const factors=families.filter(f=>f.retryPair);

@@ -133,6 +133,7 @@ const unitRequest=/(?:(秒速|分速|時速)\s*)?(?:何|なん)\s*(平方ミリ�
 
 export function responseUnit(q){
   if(q.choices||!['integer','decimal'].includes(q.format))return null;
+  if(q.ratioTask&&q.prompt.endsWith('何個ですか。'))return '個';
   const asks=[...q.prompt.normalize('NFKC').matchAll(unitRequest)];
   if(asks.length!==1)return null;
   const [,rate,token]=asks[0];
