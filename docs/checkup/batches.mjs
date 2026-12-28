@@ -1,5 +1,6 @@
 import {appendUniqueFamilies} from './grade3.mjs';
 import {reviewedChoices} from './reviewed-choices.mjs';
+import {withContrasts} from './contrast-items.mjs';
 import {withPrimaryGaps} from './primary-gaps.mjs';
 import {lowerPriority} from './lower-priority.mjs';
 import {crossGrade} from './cross-grade.mjs';
@@ -93,7 +94,7 @@ export function withPublishedBank(original,grade3,upper){
   const recovery=Object.fromEntries(bank.families.filter(f=>Object.hasOwn(supplements,f.code)).map(f=>[
     f.code,{...f.items[4],...supplements[f.code],id:f.code+'-reserve-first-1'},
   ]));
-  return {...bank,recovery};
+  return {...bank,families:bank.families.map(withContrasts),recovery};
 }
 
 export function withCheckupBatches(original,[first,...later]){

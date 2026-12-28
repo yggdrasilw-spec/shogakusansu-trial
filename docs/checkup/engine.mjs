@@ -76,6 +76,8 @@ export function oracle({oracle:op,args}) {
     case 'fractionOrder': return [a*d===c*b?1n:a*d<c*b?2n:3n,1n];
     case 'frac': return [a*d+c*b,b*d];
     case 'pct': case 'conv': return [100n*a,b];
+    case 'fractionType': return [a<b?1n:2n,1n];
+    case 'compareParts': return [a*b===c*d?2n:a*b>c*d?1n:3n,1n];
     case 'ratio': case 'div': return [a,b];
     case 'prop': return [b*c,a];
     case 'proportionalTable': {
@@ -98,6 +100,10 @@ const split = (q,hypotheses) => {
   return known.flatMap((a,i)=>known.slice(i+1).filter(b=>!equalValue(values[a],values[b]))).length;
 };
 export function chooseProbe(family, answer) {
+  // A reviewed contrast varies just the part implicated by this response.
+  const plan=family.items[0].contrast;
+  const contrast=plan&&Object.entries(plan).find(([v])=>equalValue(v,answer));
+  if(contrast&&family.items[contrast[1]-1]?.role==='probe')return family.items[contrast[1]-1];
   const matching=Object.keys(family.items[0].predictions).filter(h=>equalValue(family.items[0].predictions[h],answer));
   const priority=['ordinary',...matching];
   const all=['ordinary','H1','H2'];
@@ -439,7 +445,7 @@ function adaptiveAdvance(bank,s,last,result,heldReason) {
   return showRoute(s,next,next.items[0],kind,last,heldReason);
 }
 const targetErrors=(s,f)=>s.answers.filter(row=>row.code===f.code&&row.result==='wrong'&&row.phase==='diagnostic'&&
-  f.items.some(q=>q.id===row.item&&q.target===f.target));
+  f.items.some(q=>q.id===row.item&&q.target===f.target&&q.edition===row.edition));
 function considerPractice(bank,s,f) {
   const route=s.routing;
   const errors=targetErrors(s,f).filter(row=>row.revision>=route.revision);
@@ -504,7 +510,7 @@ export function surveyProgress(bank,s,now=Date.now()) {
     const trailingWrong=own.slice(1+own.findLastIndex(row=>row.result==='correct')).filter(diagnosticAnswer);
     // H1/H2 are local to a family. A component can contribute a direct
     // response for another target, never that other family's hypothesis.
-    const localErrors=trailingWrong.filter(row=>row.code===f.code);
+    const localErrors=trailingWrong.filter(row=>row.code===f.code&&row.edition===f.items.find(q=>q.id===row.item)?.edition);
     const hypotheses=[...new Set(localErrors.flatMap(row=>row.matches||[]))].map(key=>({
       key,contexts:new Set(localErrors.filter(row=>row.matches?.includes(key)).map(row=>row.context)).size
     }));
@@ -553,6 +559,19 @@ export function percentPractice(s){
   return null;
 }
 
+// The probe can refute a reading of the anchor. A held or assisted response
+// cannot corroborate it. A later independent response supersedes the tip.
+export function contrastTip(f,s){
+  if(!f.items[0].contrast||!f.hypotheses)return null;
+  const rows=s.answers.filter(r=>r.code===f.code);
+  if(rows.length!==3||rows.some(r=>r.phase!=='diagnostic'||!['correct','wrong'].includes(r.result)))return null;
+  const qs=rows.map(r=>f.items.find(q=>q.id===r.item&&q.edition===r.edition));
+  if(qs.some(q=>!q)||qs.map(q=>q.role).join()!=='anchor,probe,replicate')return null;
+  const fits=['H1','H2'].filter(key=>rows.every((r,i)=>r.result==='wrong'?r.matches?.includes(key):
+    equalValue(qs[i].predictions[key],qs[i].answer)));
+  return fits.length===1&&new Set(rows.filter(r=>r.result==='wrong').map(r=>r.context)).size>=2?
+    f.hypotheses[fits[0]==='H1'?0:1]:null;
+}
 export function observation(bank,s,code,now) {
   const f=familyFor(bank,code);
   const rows=s.answers.filter(e=>e.code===code);
@@ -586,7 +605,7 @@ export function observation(bank,s,code,now) {
     focusWrong:own.filter(e=>e.result==='wrong').length,
     focusSupported:focusSupport.length,focusSupportedCorrect:focusSupport.filter(e=>e.result==='supported_correct').length,
     recentPractice:!!pair&&lastSupport>Math.max(firstContext.at,transfer.at),
-    legacyChoices:!!f.items[0].edition&&rows.some(e=>!e.edition),
+    legacyChoices:rows.some(e=>!e.edition&&f.items.some(q=>q.id===e.item&&q.edition)),
     disagreement,held,relatedItems,supportCorrect,supportAttempts:supported.length,delayedResult:delayedAttempt?.result,
     pendingDate,canDelay:pendingDate!==null&&now>=pendingDate};
 }
@@ -664,7 +683,7 @@ export function transition(bank,input,action,args={},now=Date.now()) {
     }
     case 'answer': {
       if(input.step!=='question'||!old) throw Error('wrong_screen');
-      const reason=['reading','input','skip','guess','support'].includes(args.reason)?args.reason:null;
+      const reason=['reading','input','skip','guess','unsure','support'].includes(args.reason)?args.reason:null;
       const value=rational(args.value);
       const scored=!reason||reason==='support';
       if((scored||reason==='guess')&&(!value||old.choices&&!old.choices.some(choice=>equalValue(choice,args.value)))) throw Error('invalid_input');
@@ -684,7 +703,8 @@ export function transition(bank,input,action,args={},now=Date.now()) {
         }
         const heldReason=accessHold(reason)?reason:null;
         const adapted=!wasDetour&&old.role==='anchor'&&heldReason;
-        const followup=adapted?accessibleProbe(family,old,reason,s.seen):!wasDetour&&old.role==='anchor'&&result==='wrong'?chooseProbe(family,args.value)
+        const followup=adapted?accessibleProbe(family,old,reason,s.seen):!wasDetour&&old.role==='anchor'&&result==='wrong'?
+          (old.edition!==family.items[0].edition?family.items[3]:chooseProbe(family,args.value))
           : !wasAccessible&&old.role==='probe'&&['correct','wrong'].includes(result)?family.items.find(q=>q.role==='replicate'):null;
         if(++s.scanCount>=12) {
           if(followup) {

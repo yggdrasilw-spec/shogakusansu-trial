@@ -169,7 +169,14 @@ function trace(implementation,grade,mode){
 test('all-correct and mixed routes with ordinary skips preserve item order and stored state',()=>{
   for(let grade=1;grade<=6;grade++){
     for(const mode of ['correct','mixed']){
-      assert.deepEqual(trace(engine,grade,mode),trace(baseline,grade,mode),grade+' '+mode);
+      const expected=trace(baseline,grade,mode);
+      // da67b11 predates edition-specific draft recovery. Only enrich
+      // expected observations whose exact bank item declares an edition.
+      for(const row of expected.state.answers){
+        const q=bankItems.get(row.item).q;
+        if(q.edition)row.edition=q.edition;
+      }
+      assert.deepEqual(trace(engine,grade,mode),expected,grade+' '+mode);
     }
   }
 });

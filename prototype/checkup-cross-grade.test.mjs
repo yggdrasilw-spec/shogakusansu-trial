@@ -7,6 +7,7 @@ import test from 'node:test';
 import {coverage} from './checkup-coverage.mjs';
 import {grade3BatchFiles,upperBatchFiles,withReleaseBank,withPublishedBank} from './checkup/batches.mjs';
 import {crossGrade} from './checkup/cross-grade.mjs';
+import {withContrasts} from './checkup/contrast-items.mjs';
 import {DAY,chooseProbe,create,current,observation,oracle,transition} from './checkup/engine.mjs';
 
 const read=file=>JSON.parse(fs.readFileSync(file,'utf8'));
@@ -20,7 +21,14 @@ const now=1800000000000;
 const act=(state,action,args={},at=now)=>transition(bank,state,action,{revision:state.revision,...args},at);
 
 test('all four active unmapped concepts have an independent series but never join a grade survey',()=>{
-  assert.deepEqual(bank.families.slice(0,256),baseline.families);
+  assert.deepEqual(bank.families.slice(0,256),baseline.families.map(withContrasts));
+  for(const [i,original] of baseline.families.entries()){
+    const revised=bank.families[i];
+    assert.equal(revised.target,original.target);
+    assert.equal(revised.topic,original.topic);
+    assert.equal(revised.stage,original.stage);
+    assert.deepEqual(revised.items.map(q=>q.edition!==original.items.find(r=>r.id===q.id)?.edition?q.legacy:q),original.items);
+  }
   assert.equal(bank.families.length,260);
   assert.equal(bank.families.flatMap(f=>f.items).length,1820);
   assert.equal(coverage(bank,db,pack).length,0);

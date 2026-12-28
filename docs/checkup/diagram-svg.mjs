@@ -109,7 +109,8 @@ function strips(d){
 function composition(d){
   const names=d.parts?.map(p=>p.label+(d.parts.length>1?' 全体 '+p.total+'人、徒歩 '+(100*p.ratio).toFixed(0)+'%':''));
   const label=d.type==='percent'?d.label+'は目盛 '+d.start+'% から '+d.end+'%':'割合の図。'+names.join('。');
-  const {svg,line,rect,text}=canvas(d.type==='percent'?90:d.pie?135:d.parts.length*54+15,label);
+  const extra=d.pie&&d.parts.length===2?22:0;
+  const {svg,line,rect,text}=canvas(d.type==='percent'?90:d.pie?135+extra:d.parts.length*54+15,label);
   const x=p=>18+264*p;
   if(d.type==='percent'){
     rect(x(0),30,264,30);rect(x(d.start/100),30,x(d.end/100)-x(d.start/100),30,accent);
@@ -121,18 +122,23 @@ function composition(d){
     ends.forEach((n,i)=>{if(!ends.slice(0,i).some(m=>Math.abs(n-m)<12))text(x(n/100),84,n+'%');});
   }else if(d.pie){
     d.parts.forEach((p,i)=>{
-      const cx=78+144*i,cy=68,r=40,a=-Math.PI/2+p.ratio*2*Math.PI;
+      const cx=78+144*i,cy=68+extra,r=40,a=-Math.PI/2+p.ratio*2*Math.PI;
       svg.append(svgNode('circle',{cx,cy,r,fill:pale,stroke:ink}));
       svg.append(svgNode('path',{d:'M '+cx+' '+cy+' V '+(cy-r)+' A '+r+' '+r+' 0 '+(p.ratio>.5?1:0)+' 1 '+(cx+r*Math.cos(a))+' '+(cy+r*Math.sin(a))+' Z',fill:accent,stroke:ink}));
       text(cx,19,p.label+'（'+p.total+'人）');
+      if(extra)text(cx,40,'徒歩 '+(100*p.ratio).toFixed(0)+'%');
     });
-    rect(72,118,15,12,accent);text(93,129,'徒歩','start');rect(153,118,15,12,pale);text(174,129,'その他','start');
+    rect(72,118+extra,15,12,accent);text(93,129+extra,'徒歩','start');rect(153,118+extra,15,12,pale);text(174,129+extra,'その他','start');
   }else{
     d.parts.forEach((p,i)=>{
       const y=24+i*54;
       text(18,y-4,p.label+(d.parts.length>1?'（全体 '+p.total+'人）':''),'start');
       if(d.parts.length>1)text(x(1),y-4,'100%','end');
       rect(x(0),y,264,22);rect(x(0),y,264*p.ratio,22,accent);
+      if(d.parts.length===2){
+        text(x(p.ratio/2),y+16,(100*p.ratio).toFixed(0)+'%');
+        svg.lastElementChild.setAttribute('fill','#fff');
+      }
     });
     if(d.parts.length>1){rect(72,108,15,12,accent);text(93,120,'徒歩','start');rect(153,108,15,12,pale);text(174,120,'その他','start');}
   }
@@ -151,11 +157,67 @@ function dots(d){
   return svg;
 }
 
+function netDrawing({rows,face}){
+  const size=51,cols=Math.max(...rows.map(r=>r.length));
+  const desc=rows.map((row,i)=>(i+1)+'段目、'+[...row].flatMap((c,k)=>c==='.'?[]:[(k+1)+'列目が'+c]).join('、'));
+  const {svg,rect,text}=canvas(rows.length*size+10,'立方体の展開図。左上から数えます。'+desc.join('。'));
+  rows.forEach((row,j)=>[...row].forEach((c,i)=>{
+    if(c==='.')return;
+    const x=(300-cols*size)/2+i*size,y=5+size*j;
+    rect(x,y,size,size,c===face?accent:'#fff');
+    text(x+size/2,y+size/2+7,c);
+    svg.lastElementChild.setAttribute('font-size',21);
+    if(c===face)svg.lastElementChild.setAttribute('fill','#fff');
+  }));
+  return svg;
+}
+function locationDrawing([x,y,z]){
+  const {svg,text,line,dot}=canvas(188,'上から見た図。●は左下の0から右へ'+x+'ます、上へ'+y+'ます。高さの図の●は0から上に'+z+'ます。');
+  text(100,16,'上から見た図');text(246,16,'高さ');
+  const X=t=>47+31*t,Y=t=>151-30*t;
+  for(let k=0;k<=4;k++){
+    line(X(0),Y(k),X(4),Y(k),k?grid:ink);
+    line(X(k),Y(0),X(k),Y(4),k?grid:ink);
+    text(X(k),172,k);text(33,Y(k)+5,k);
+    line(239,Y(k),253,Y(k));text(270,Y(k)+5,k);
+  }
+  line(246,Y(0),246,Y(4));text(11,81,'た');text(11,99,'て');text(194,172,'横');
+  dot(X(x),Y(y),7);dot(246,Y(z),7);
+  return svg;
+}
+function boxDrawing(){
+  const {svg,line,text}=canvas(166,'直方体。底は手前の左から右に A、B、奥の右から左に C、D。その真上が順に E、F、G、H。');
+  const nodes=[[62,143],[185,143],[237,104],[114,104],[62,60],[185,60],[237,21],[114,21]];
+  for(const [a,b] of [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]])
+    line(...nodes[a],...nodes[b],ink,{'stroke-width':2,...([a,b].includes(3)?{'stroke-dasharray':'5 4'}:{})});
+  const offsets=[[-12,13],[12,13],[13,12],[-14,-5],[-13,-5],[-12,-6],[13,-5],[-13,-5]];
+  nodes.forEach(([x,y],i)=>{
+    text(x+offsets[i][0],y+offsets[i][1],'ABCDEFGH'[i]);
+    svg.lastElementChild.setAttribute('font-size',17);
+  });
+  return svg;
+}
+function diagonals(){
+  const {svg,text,line,dot}=canvas(151,'頂点の位置の例。対角線は A、O、C と B、O、D の順に並びます。図から長さを測る必要はありません。');
+  const nodes=[[53,20],[214,20],[246,112],[69,112]];
+  nodes.forEach(([x,y],i)=>{
+    line(x,y,...nodes[(i+1)%4],grid);
+    text(x+(i===0||i===3?-14:14),y+5,'ABCD'[i]);
+  });
+  line(...nodes[0],...nodes[2]);line(...nodes[1],...nodes[3]);
+  const t=(214-53)/(246-53+214-69),x=53+193*t,y=20+92*t;
+  dot(x,y,3);text(x,y-7,'O');text(150,143,'位置の例です。長さは図とちがいます。');
+  return svg;
+}
 export function renderQuestionDiagram(q){
+  if(q.net)return {prompt:q.prompt,svg:netDrawing(q.net)};
+  if(q.point)return {prompt:q.prompt,svg:locationDrawing(q.point)};
+  if(q.box)return {prompt:q.prompt,svg:boxDrawing()};
+  if(q.diagonals)return {prompt:q.prompt,svg:diagonals()};
   const fig=diagramFor(q);
   if(!fig)return {prompt:q.prompt,svg:null};
   const {data:d,prompt}=fig;
   const renderers={line:lineGraph,points:lineGraph,bar:bars,scale,ruler:scale,tape:strips,blocks:strips,
     percent:composition,composition,dots};
-  return {prompt,svg:renderers[d.type](d)};
+  return {prompt:q.display||prompt,svg:renderers[d.type](d)};
 }
