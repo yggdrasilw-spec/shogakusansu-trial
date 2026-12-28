@@ -146,7 +146,7 @@ export function withRefutations(f){
 export function reviewLink(f,tip,registry,task){
   const r=f.review||f.quantityReview;
   const index=f.hypotheses.indexOf(tip);
-  const part=task?.oracle==='onCommonGrid'||task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor||task?.fractionProduct||task?.mixedNumber)&&task.role==='transfer'?r.transfer:null;
+  const part=task?.oracle==='onCommonGrid'||task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor||task?.fractionProduct||task?.mixedNumber||task?.fractionDecimal)&&task.role==='transfer'?r.transfer:null;
   const topic=part?.topic||r.topics?.[index]||r.topic||f.topic,stage=part?.stage||r.stages?.[index]||r.stage||f.stage;
   const step=r.local?null:registry?.steps.find(([id,,...topics])=>id===stage&&topics.includes(topic));
   return {topic,step,guide:part?.guide||r.guides[index]||f.practice};
@@ -970,7 +970,45 @@ function withCommonDenominator(f){
       examples:[{a:0,b:2,c:0,d:6,grid:6},{a:0,b:2,c:0,d:5,grid:10},{a:1,b:3,c:3,d:5,grid:15}]}};
 }
 
+function withFractionDecimal(f){
+  // Both inverses on the two cards terminate, so a reversed quotient
+  // can be entered exactly. The probes change representation and size.
+  const specs=[[5,8],[5,4],[7,100],[8,25],[17,25],[9,8],[29,25],[31,50],[23,20]];
+  const tasks=specs.map(([n,d],i)=>{
+    const retry=i>=7,base=f.items[retry?i-3:i];
+    const phase=i===1?'share':i===2?'grid':base.role==='transfer'?'line':'card';
+    const context=i===1?'5 L を 4 人で分ける':i===2?'100 マスのうち 7 マス':n+'/'+d;
+    const display=i===1?'5 L の水を 4 人で同じ量ずつ分けます。1 人分は何 L ですか。小数で書きましょう。':
+      i===2?'正方形全体を 1 とします。色のついた部分の大きさを 小数で書きましょう。':
+      phase==='line'?'1 目もりは 1/'+d+' です。● の位置を 小数で書きましょう。':
+      'この分数を 小数で書きましょう。';
+    const predictions=i===1?{H1:String(d/n)}:i===2?{H2:String(n/10)}:
+      i<4?{H1:String(d/n),H2:String(n/10)}:{};
+    const q={...base,quantity:true,edition:21,context,display,prompt:display+'\n'+context,
+      fractionDecimal:{n,d,phase,start:i===8?1:0},format:'decimal',oracle:'quot',args:[n,d],
+      answer:String(n/d),predictions,...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    if(i===0)q.contrast={[predictions.H1]:2,[predictions.H2]:3};
+    if(i===1||i===2)Object.assign(q,{component:true,purpose:i===1?'分ける場面で確かめます。':'マスの図で確かめます。'});
+    if(i===3)q.purpose='別の分数でも確かめます。';
+    return q;
+  });
+  const title='分数を小数に直す',practice='3 L を 8 人で分けます。全部の量が 3 L、下の帯の色の部分が 1 人分です。わられる数は 量と人数のどちらでしょう。';
+  const hypotheses=['わられる数とわる数を逆にした場合','上の数やマスの数を、0.1 の個数と見た場合'];
+  return {...f,title,claim:title,practice,process:practice,items:tasks.slice(0,7),retryPair:tasks.slice(7),
+    hypotheses,models:hypotheses.join('／'),
+    observedScope:'分数を小数に直し、数直線の目もりも小数で読めるか確かめます。',
+    quantityReview:{stage:'number-representations/4',
+      stages:['number-representations/2','number-representations/4'],topics:['tb-f5-div-as-frac',f.topic],
+      guides:[practice,'全体が 1 です。横 1 列で 0.1、その中の 1 マスで 0.01 です。色の部分は 0.01 が何こ分ですか。'],
+      lesson:['quotient','「わり算と分数」を見る'],hundredthsLesson:['hundredths','「0.01 の大きさ」を見る'],
+      transfer:{stage:'number-representations/1',topic:'tb-f5-frac-meaning-integrate',
+        guide:'1 から 2 までを 4 等分しました。1 目もりを小数に直して、1 から ● まで進んだ分を足してみましょう。',
+        lesson:['point','「小数と分数」を見る']},
+      examples:[{phase:'share',n:3,d:8},{phase:'grid',n:6,d:100},{phase:'line',n:6,d:4,start:1}]}};
+}
+
 export function withQuantities(f){
+  if(f.code==='G5B3FRACDEC')return withFractionDecimal(f);
   if(f.code==='G5COMMON')return withCommonDenominator(f);
   if(f.code==='G5REDUCE')return withReduction(f);
   if(f.code==='G4B3MIX')return withMixedNumber(f);

@@ -83,6 +83,7 @@ async function dispatch(action,args={},after) {
       const field=document.getElementById(id);
       const msg=current(bank,s).elapsed?'何分かを、整数で入れてください。「分」や「:」は入れません。':
         current(bank,s).squareUnits?'単位は右にあります。整数を、数字だけで入れてください。':
+        current(bank,s).fractionDecimal?'小数を数字と小数点で入れてください。分数の形や単位は書きません。':
         current(bank,s).decimalQuotient?(current(bank,s).format==='integer'?'本数を数字だけで入れてください。':'整数か小数を、数だけ入れてください。'):
         current(bank,s).decimalProduct?(current(bank,s).component?'整数を数字だけで入れてください。':'整数か小数を入れてください。式や単位は書きません。'):
         current(bank,s).exchange?'数字だけを入れてください。式や「こ」「まい」は書きません。':
@@ -250,6 +251,8 @@ function fields(form,q) {
     bar.setAttribute('aria-hidden','true');
     out.append(bar);
     add('denominator','分母');
+  }else if(q.fractionDecimal){
+    add('value',q.fractionDecimal.phase==='share'?'1 人分（小数だけ）':'答え（小数だけ）');
   }else if(q.commonGrid){
     add('value',q.component?'1 本を何等分（数字だけ）':'いちばん小さい共通の分母');
   }else if(q.reduction){
@@ -577,6 +580,7 @@ function summary(){
       item.append(el('p',again?'前の記録は残ります。練習で見直してから、新しい 2 問で自分で確かめられます。':
         f.items[0].squareUnits?'「練習を選ぶ」で 1 m² の中を見られます。「別の問題を試す」では、単位を直す向きも変わります。':
         f.items[0].exchange?'「練習を選ぶ」で別の例を見られます。自分で確かめるときは、新しいひき算と文章題を出します。':
+        f.items[0].fractionDecimal?'「練習を選ぶ」で別の図を見られます。次は新しい分数と、数直線上の点を小数で表します。':
         f.items[0].commonGrid?'「練習を選ぶ」で 切れ目を見直せます。次は別の数で、分母を決める問題と 分数を書きかえる問題です。':
         f.items[0].reduction?'「練習を選ぶ」で 帯の図を見られます。次は、別の分数と 色をぬった帯で 確かめます。':
         f.items[0].mixedNumber?'「練習を選ぶ」で 別の図を見られます。自分で確かめるときは、数をかえて 逆向きにも 直します。':
@@ -614,14 +618,14 @@ function practice(){
   if(!f){summary();return;}
   const focus=f.code==='R'?percentPractice(s):null;
   const registry=typeof SansuDbLinks!=='undefined' ? SansuDbLinks : null;
-  const last=(f.items[0].commonGrid||f.items[0].ratioTask||f.items[0].triangle||f.items[0].elapsed||f.items[0].mean||f.items[0].exchange||f.items[0].decimalProduct||f.items[0].decimalQuotient||f.items[0].fractionDivisor||f.items[0].fractionProduct||f.items[0].mixedNumber)&&s.answers.findLast(r=>r.code===f.code);
+  const last=(f.items[0].fractionDecimal||f.items[0].commonGrid||f.items[0].ratioTask||f.items[0].triangle||f.items[0].elapsed||f.items[0].mean||f.items[0].exchange||f.items[0].decimalProduct||f.items[0].decimalQuotient||f.items[0].fractionDivisor||f.items[0].fractionProduct||f.items[0].mixedNumber)&&s.answers.findLast(r=>r.code===f.code);
   const partial=last&&last.result!=='correct'&&[...f.items,...f.retryPair].find(q=>
-    q.id===last.item&&q.edition===last.edition&&(q.oracle==='onCommonGrid'||q.practiceFigure?.partial||q.triangle?.run<0||(q.elapsed||q.mean||q.exchange||q.decimalProduct||q.decimalQuotient||q.fractionDivisor||q.fractionProduct||q.mixedNumber)&&q.role==='transfer'));
+    q.id===last.item&&q.edition===last.edition&&(q.oracle==='onCommonGrid'||q.practiceFigure?.partial||q.triangle?.run<0||(q.elapsed||q.mean||q.exchange||q.decimalProduct||q.decimalQuotient||q.fractionDivisor||q.fractionProduct||q.mixedNumber||q.fractionDecimal)&&q.role==='transfer'));
   const tip=contrastTip(f,s);
   // A requested hint follows that step even when there is no repeated pattern.
-  const lastWritten=(f.items[0].commonGrid||f.items[0].reduction||f.items[0].divisionWork||f.items[0].columnProduct||f.items[0].exchange||f.items[0].decimalProduct||f.items[0].decimalQuotient||f.items[0].fractionDivisor||f.items[0].fractionProduct||f.items[0].mixedNumber)&&s.answers.findLast(row=>row.code===f.code);
+  const lastWritten=(f.items[0].fractionDecimal||f.items[0].commonGrid||f.items[0].reduction||f.items[0].divisionWork||f.items[0].columnProduct||f.items[0].exchange||f.items[0].decimalProduct||f.items[0].decimalQuotient||f.items[0].fractionDivisor||f.items[0].fractionProduct||f.items[0].mixedNumber)&&s.answers.findLast(row=>row.code===f.code);
   const hintStep=lastWritten?.reason==='hint'&&f.items.find(q=>q.id===lastWritten.item&&q.edition===lastWritten.edition&&q.component);
-  const guideKey=f.items[0].reduction&&(hintStep?.reduction?.phase==='continue'||lastWritten?.sameValue)?f.hypotheses[1]:hintStep?f.hypotheses[(hintStep.divisionWork?.phase==='drop'||hintStep.columnProduct?.phase==='sum'||hintStep.exchange?.phase==='tens'||hintStep.decimalProduct?.phase==='restore'||hintStep.decimalQuotient?.phase==='dividend'||hintStep.fractionDivisor?.phase==='check'||hintStep.fractionProduct?.phase==='change'||hintStep.mixedNumber?.phase==='end'||hintStep.commonGrid?.phase==='offset')?1:0]:tip;
+  const guideKey=f.items[0].reduction&&(hintStep?.reduction?.phase==='continue'||lastWritten?.sameValue)?f.hypotheses[1]:hintStep?f.hypotheses[(hintStep.divisionWork?.phase==='drop'||hintStep.columnProduct?.phase==='sum'||hintStep.exchange?.phase==='tens'||hintStep.decimalProduct?.phase==='restore'||hintStep.decimalQuotient?.phase==='dividend'||hintStep.fractionDivisor?.phase==='check'||hintStep.fractionProduct?.phase==='change'||hintStep.mixedNumber?.phase==='end'||hintStep.commonGrid?.phase==='offset'||hintStep.fractionDecimal?.phase==='grid')?1:0]:tip;
   const reviewed=(f.review||f.quantityReview)&&reviewLink(f,guideKey,registry,partial);
   if(f.items[0].exchange&&!partial){
     const example={...f.quantityReview.example};
@@ -629,6 +633,10 @@ function practice(){
     body.append(el('p','練習用の別の式　305 − 148','note'),
       el('p',example.phase==='tens'?'百を 1 こくずした後で、十を 1 こくずします。':'まず、百を 1 こくずします。','note'),
       renderQuestionDiagram({exchange:example}).svg);
+  }
+  if(f.items[0].fractionDecimal){
+    const example=f.quantityReview.examples[partial?2:guideKey===f.hypotheses[1]?1:0];
+    body.append(el('p','練習用の 別の数','note'),renderQuestionDiagram({fractionDecimal:example}).svg);
   }
   if(f.items[0].commonGrid){
     const example=f.quantityReview.examples[partial?2:guideKey===f.hypotheses[1]?1:0];
@@ -732,7 +740,8 @@ function practice(){
     links.push(link('わり算れんしゅうで「6-1」を選ぶ（横向きがおすすめ）','https://yggdrasilw-spec.github.io/suji-ninshiki/warizan_renshu_hint.html'));
     links.push(link('筆算ノートの「問題」で 824 ÷ 8 を試す','https://yggdrasilw-spec.github.io/sonohoka/warizan-hissan.html'));
   }
-  const lesson=(partial?.exchange&&f.quantityReview.transfer.lesson)||f.review?.lesson||(guideKey===f.hypotheses?.[0]&&f.quantityReview?.unitLesson)||f.quantityReview?.lesson;
+  const lesson=((partial?.exchange||partial?.fractionDecimal)&&f.quantityReview.transfer.lesson)||
+    (guideKey===f.hypotheses?.[1]&&f.quantityReview?.hundredthsLesson)||f.review?.lesson||(guideKey===f.hypotheses?.[0]&&f.quantityReview?.unitLesson)||f.quantityReview?.lesson;
   if(lesson){
     const [id,name]=lesson;
     links.push(link(name+'（別タブ）','../tutor-lab/#watch/'+id));

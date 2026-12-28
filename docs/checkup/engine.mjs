@@ -520,6 +520,8 @@ function considerPractice(bank,s,f) {
   if(f.items[0].mixedNumber)return false;
   // Unfinished simplification is not evidence of a fraction comparison error.
   if(f.items[0].reduction)return false;
+  // A decimal response alone cannot establish a gap in representing equal shares as fractions.
+  if(f.items[0].fractionDecimal)return false;
   // A usable nonminimal denominator does not establish a comparison gap.
   if(f.items[0].commonGrid)return false;
   const allowed=hardPrerequisites[f.target]||[];
@@ -778,7 +780,7 @@ export function transition(bank,input,action,args={},now=Date.now()) {
         const digits=args.value.normalize('NFKC').trim();
         if(/^\d{1,3}(,\d{3})+$/.test(digits))args={...args,value:digits.replaceAll(',','')};
       }
-      if((old.decimalProduct||old.decimalQuotient)&&!wholeNumber&&typeof args.value==='string'){
+      if((old.decimalProduct||old.decimalQuotient||old.fractionDecimal)&&!wholeNumber&&typeof args.value==='string'){
         const digits=args.value.normalize('NFKC').trim();
         if(/^\.\d+$/.test(digits))args={...args,value:'0'+digits};
         if(digits.includes('/'))throw Error('invalid_input');

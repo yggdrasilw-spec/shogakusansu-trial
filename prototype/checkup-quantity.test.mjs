@@ -94,7 +94,7 @@ test('invalid entries do not advance the diagnosis and a single correct quantity
   }
 });
 test('pre-update drafts keep the old arithmetic and cannot generate new tips or spurious choice warnings',()=>{
-  for(const f of [...families,...ratios,triangle,elapsed,...means,squares,division,product,exchange,decimals,quotients,fractionDivision,fractionProduct,mixedNumbers,reduction,commonGrid])for(const key of ['H1','H2']){
+  for(const f of [...families,...ratios,triangle,elapsed,...means,squares,division,product,exchange,decimals,quotients,fractionDivision,fractionProduct,mixedNumbers,reduction,commonGrid,fractionDecimal])for(const key of ['H1','H2']){
     const r=run(f);r.answer(r.q.predictions[key]);
     delete r.s.activeEdition;
     const old=r.q;assert.equal(old,f.items.find(q=>q.id===old.id).legacy);
@@ -365,6 +365,81 @@ test('column exchange practice, external links, and hints never count as indepen
   }
 });
 const quotients=bank.families.find(f=>f.code==='G5DIVCALC');
+const fractionDecimal=bank.families.find(f=>f.code==='G5B3FRACDEC');
+test('nine distinct terminating quotients, with exact reciprocal distractors and independent diagram keys',()=>{
+  const f=fractionDecimal,tasks=[...f.items,...f.retryPair];
+  const used=f.items.map(q=>q.legacy.args);
+  // Snapshot of number-representations/4 and /5 variants and review examples.
+  for(const offset of [0,18,43,44])for(let s=9+offset;s<=14+offset;s++){
+    const d=[4,5,8,10,20][s%5];used.push([(s%2?d:0)+1+Math.floor(s/5)%(d-1),d]);
+  }
+  for(const {n,d} of f.quantityReview.examples)used.push([n,d]);
+  const answers=['0.625','1.25','0.07','0.32','0.68','1.125','1.16','0.62','1.15'];
+  assert.equal(tasks.length,answers.length);
+  for(const [i,q] of tasks.entries()){
+    const {n,d,phase,start}=q.fractionDecimal;
+    assert.equal(q.edition,21);assert.equal(q.answer,answers[i]);assert.equal(!!q.component,i===1||i===2);
+    assert.equal(M.responseUnit(q),i===1?'L':null);
+    assert.equal(phase,['card','share','grid','card','card','line','card','card','line'][i]);
+    if(phase==='line'){assert.ok(n>d&&n<d*2);assert.equal(start,i===8?1:0);}
+    assert.ok(!used.some(([a,b])=>a*d===n*b),q.context);used.push([n,d]);
+    const [a,b]=E.oracle(q);assert.equal(a*BigInt(d),b*BigInt(n));
+    assert.equal(Math.round(Number(q.answer)*1000)*d,1000*n);
+    for(const [key,v] of Object.entries(q.predictions)){
+      assert.notEqual(v,q.answer);assert.match(v,/^\d+\.\d+$/);
+      assert.ok(E.equalValue(v,key==='H1'?d+'/'+n:n+'/10'));
+    }
+  }
+});
+test('quotient direction and decimal unit require three matching responses including the visual contrast',()=>{
+  const f=fractionDecimal;
+  for(const [a,b,c] of [['1.6','1.25','3.125'],['.5','.07','.8'],['.5','.7','.32'],['1.6','.8','.8'],['.5','.9','.8'],['.05','.7','.8']]){
+    const r=run(f);r.answer(a);r.answer(b);r.answer(c);assert.equal(r.tip,null);assert.equal(r.o.focusAttempts,2);
+  }
+  for(const [a,i,b,c] of [['１．６',1,'.8','3.125'],['.50',2,'０．７','.8']]){
+    for(const mode of ['match','hint','reading','input','unsure','support','guess','skip']){
+      const r=run(f);r.answer(a);assert.equal(r.q,f.items[i]);assert.equal(r.tip,null);
+      for(const v of ['5/4','1.25L','０．０．７'])assert.throws(()=>r.answer(v),/invalid_input/);
+      assert.equal(r.s.answers.length,1);
+      if(mode==='hint')r.act('hint');else r.answer(b,mode==='match'?null:mode);
+      assert.equal(r.tip,null);assert.equal(r.o.focusAttempts,1);
+      if(r.q){assert.equal(r.q,f.items[3]);r.answer(c);}
+      assert.equal(r.tip,mode==='match'?f.hypotheses[i-1]:null);
+      assert.equal(r.o.pendingDate,null);
+    }
+    const r=run(f),survey=E.transition(bank,E.create(),'start',{grade:5,revision:0},t);
+    Object.assign(r.s,{scope:survey.scope,queue:['G5B2DIVFRAC'],routing:{...survey.routing,frontier:5,
+      why:{kind:'breadth',to:f.code,item:r.q.id},tallies:{5:{anchors:1,correct:0}}}});
+    for(const v of [a,b,c])r.answer(v);
+    assert.equal(r.s.routing.practice.code,f.code);assert.equal(r.s.routing.detours,0);
+  }
+});
+test('a decimal from a fraction and a point on a number line are required before the delayed check',()=>{
+  const f=fractionDecimal,code=f.code;
+  for(const second of [false,true])for(const mode of ['wrong','hint','input','reading','support','guess','unsure']){
+    const r=run(f);r.answer('.625');assert.equal(r.o.status,'more');
+    r.act('independent',{code});if(second)r.answer('.68');
+    if(mode==='hint')r.act('hint');else if(mode==='wrong')r.answer(second?'.125':'6.8');else r.answer(r.q.answer,mode);
+    assert.equal(r.o.pendingDate,null);
+    if(r.s.step==='summary')r.act('practice',{code});
+    const n=r.s.answers.length;r.act('external');assert.equal(r.s.answers.length,n);
+    r.act('independent',{code});
+    for(const q of f.retryPair){assert.equal(r.q,q);assert.equal(r.o.pendingDate,null);r.answer(q.answer);}
+    const due=t+2*E.DAY;
+    assert.equal(r.o.status,'independent');assert.equal(r.o.pendingDate,due);
+    const later=at=>E.transition(bank,r.s,'delayed',{revision:r.s.revision,code},at);
+    assert.throws(()=>later(due-1),/not_due/);
+    const d=later(due);assert.equal(E.current(bank,d),f.items[6]);
+    const done=E.transition(bank,d,'answer',{revision:d.revision,value:'1.16',reason:second?'support':null},due);
+    assert.equal(E.observation(bank,done,code,due).status,second?'independent':'delayed');
+  }
+  const r=run(f);r.answer('.625');
+  for(const pair of [f.items.slice(4,6),f.retryPair]){
+    r.act('independent',{code});assert.equal(r.q,pair[0]);r.answer(pair[0].answer);r.act('hint');
+  }
+  assert.equal(E.nextCheck(f,r.s,bank),undefined);assert.equal(r.o.pendingDate,null);
+});
+
 const commonGrid=bank.families.find(f=>f.code==='G5COMMON');
 test('minimum denominators keep all original boundaries and the selected fraction keeps its length',()=>{
   const tasks=[...commonGrid.items,...commonGrid.retryPair];

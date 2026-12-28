@@ -707,6 +707,39 @@ function fractionDivisorDiagram({a,b,c,d,phase}){
   return svg;
 }
 
+function fractionDecimalDiagram({n,d,phase,start}){
+  if(phase==='share'){
+    const {svg,rect,text}=canvas(138,n+' L を '+d+' 人で等分。上は 1 L ずつ、下の最初の 1 区切りが 1 人分。');
+    for(const [count,y] of [[n,32],[d,102]])for(let i=0;i<count;i++)
+      rect(14+i*272/count,y,272/count,26,y===102&&!i?'#65b9cb':'#fff');
+    text(150,22,'全部で '+n+' L');
+    for(let i=0;i<n;i++)text(14+(i+.5)*272/n,51,'1 L');
+    text(150,92,d+' 人で等分（色の部分が 1 人分）');
+    return svg;
+  }
+  if(phase==='grid'){
+    const {svg,rect,text}=canvas(184,'たて 10、横 10 の正方形。上の列の左から '+n+' マスに色。');
+    text(150,20,'たて 10 × 横 10');
+    for(let i=0;i<100;i++)rect(75+15*(i%10),29+15*Math.floor(i/10),15,15,i<n?'#65b9cb':'#fff');
+    return svg;
+  }
+  if(phase==='line'){
+    const {svg,line,dot,text}=canvas(94,start+' から 2。1 から 2 を '+d+' 等分。1 の右に '+(n-d)+' 目もり進んだ点。');
+    const x=i=>18+264*(i-start*d)/((2-start)*d);
+    line(18,50,282,50);
+    for(let i=start*d;i<=2*d;i++){
+      const len=i%d?6:14;
+      line(x(i),50-len,x(i),50+len);
+      if(i%d===0)text(x(i),83,i/d);
+    }
+    dot(x(n),50,5);
+    return svg;
+  }
+  const {svg,line}=canvas(76,d+' 分の '+n);
+  fractionMarks(svg,line).frac(150,38,n,d);
+  return svg;
+}
+
 function commonGridDiagram({a,b,c,d,phase,grid}){
   const pair=b+' 分の '+a+' と '+d+' 分の '+c;
   if(phase==='minimum'||phase==='left'){
@@ -810,6 +843,7 @@ function mixedNumberDiagram({w,r,d,phase}){
 }
 
 export function renderQuestionDiagram(q){
+  if(q.fractionDecimal)return {prompt:q.display,svg:fractionDecimalDiagram(q.fractionDecimal)};
   if(q.commonGrid)return {prompt:q.display,svg:commonGridDiagram(q.commonGrid)};
   if(q.reduction)return {prompt:q.display,svg:reductionDiagram(q.reduction)};
   if(q.mixedNumber)return {prompt:q.display,svg:mixedNumberDiagram(q.mixedNumber)};
