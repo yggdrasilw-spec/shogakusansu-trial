@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto')
 process.chdir(__dirname)
-const scripts=['components','lesson','lecture-data','teaching-parts','collections','measure-parts','measures','unit-scenes','fraction-scenes','whole-scenes','group-scenes','clock-scenes','length-scenes','area-scenes','scale-scenes','lecture-boards'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')
+const scripts=['components','lesson','lecture-data','teaching-parts','collections','measure-parts','measures','unit-scenes','fraction-scenes','whole-scenes','group-scenes','clock-scenes','length-scenes','area-scenes','scale-scenes','place-scenes','lecture-boards'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')
 const {sequence,shows,variants,mlDigits}=vm.runInNewContext(scripts+';({sequence,shows,variants,mlDigits})',{structuredClone})
 const examples=id=>shows.find(s=>s.id===id).examples
 const amounts=examples('together').map(([a,b,swap])=>swap?[b,a]:[a,b])
@@ -21,6 +21,50 @@ for(const g of shows)for(const alt of variants[g.id]?[false,true]:[false])g.exam
  }
  const end=stages.at(-1)
  const pieces=(f,id)=>f.art.split('data-piece="'+id).length-1
+ if(['hundred','emptyplace','hundredrest','thousand'].includes(g.id)){
+  const labels=f=>[...f.art.matchAll(/<text [^>]*>([^<]+)<\/text>/g)].map(m=>m[1])
+  if(g.id==='hundred'){
+   const expected=[90,100,120][i]
+   for(const f of stages){
+    assert.equal(pieces(f,'ten')*10,expected)
+    if(!alt)assert.equal(f.art.split('stroke-width="1.2"').length-1,9*value)
+   }
+   assert(labels(end).includes('ぜんぶで '+expected))
+   assert.equal(labels(end).includes('100'),i!==0)
+   assert.equal(labels(end).includes('20'),i===2)
+   if(!alt)for(let k=0;k<value;k++)assert(end.art.includes('data-piece="ten'+k+'" transform="translate('+(k<10?39+k*12:205+k*15)+' 53)"'))
+  }
+  if(g.id==='emptyplace'||g.id==='thousand'){
+   const v=(g.id==='emptyplace'?[235,205,250]:[1023,1203,2203])[i]
+   assert.equal(v,value)
+   if(alt===(g.id==='thousand')){
+    const digits=String(v).split('')
+    for(const f of stages)digits.forEach((d,j)=>assert.equal(pieces(f,'card'+j+'-'),Number(d)))
+    const placed=[...end.art.matchAll(/<text [^>]*y="190"[^>]*>(\d)<\/text>/g)].map(m=>m[1])
+    assert.deepEqual(placed,digits)
+   }else{
+    if(g.id==='thousand')for(const f of stages){
+     assert.equal(pieces(f,'sheet')*100+Number(labels(f).at(labels(f).indexOf('のこり')+1)),v)
+    }
+    else for(const f of stages){
+     const amounts=[...f.art.matchAll(/data-piece="overlay(\d+)"/g)].map(m=>+m[1])
+     assert.equal(amounts.reduce((a,b)=>a+b,0),v)
+    }
+    assert(labels(end).at(-1).endsWith('＝ '+v))
+   }
+  }
+  if(g.id==='hundredrest'){
+   const v=[312,412,402][i],boxes=[3,4,4][i],rest=[12,12,2][i]
+   assert.equal(v,value)
+   assert.equal(100*boxes+rest,v)
+   if(alt)assert.equal(pieces(end,'finger'),1)
+   else for(const f of stages){
+    assert.equal(pieces(f,'packet'),boxes)
+    assert.equal(labels(f).filter(x=>x==='10').length*10+labels(f).filter(x=>x==='1').length,rest)
+   }
+   assert.equal(labels(end).at(-1),100*boxes+' ＋ '+rest+' ＝ '+v)
+  }
+ }
  if(g.id==='interval'){
   const [a,b]=value
   assert.deepEqual([a,b],[[0,40],[20,60],[22000,30000]][i])

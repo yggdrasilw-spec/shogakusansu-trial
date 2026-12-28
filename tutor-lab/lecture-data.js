@@ -45,6 +45,10 @@ const shows=[
  ['interval','me3-instrument','ひと目盛り','線と 線の あいだ','s3-tick-step','large-number/5',[[0,40],[20,60],[22000,30000]],'両端の差を同じ4区間に分ける。線の本数と区間数を区別。','ookii_kazu_lab.reviewNumberLineHTML NumberStructure.line'],
  ['offset','me3-length-measure','とちゅうから はかる','右はしと 長さ','tb-me3-length-measure','measure-length/5',[[2,5,1],[4,7,1],[2,5,10]],'両端の間をたどる。同じ長さの帯を0に滑らせて読み直す。','MeasureLengthData.scale'],
  ['needle','me3-weight-measure','はかりの 針','数字の つぎから','tb-me3-weight-measure','weight/4',[[25,6],[50,6],[50,9]],'数字の間を4つに分け、針の手前から短い弧をたどる。','omosa_lab.buildDialMarkup WeightData.dial'],
- ['kilo','me3-weight-gkg','kgと g','1000gの まとまり','s3-weight','weight/6',[1000,1300,2300],'100gの分銅10個を1kgにまとめ、端数のgを残す。','omosa_lab.piecesMark WeightData.convert']
+ ['kilo','me3-weight-gkg','kgと g','1000gの まとまり','s3-weight','weight/6',[1000,1300,2300],'100gの分銅10個を1kgにまとめ、端数のgを残す。','omosa_lab.piecesMark WeightData.convert'],
+ ['hundred','n2-unit-ten-hundred-thousand','十の たばを 百に','10本で 板 1まい','tb-n2-unit-ten-hundred-thousand','place/2',[9,10,12],'十の棒を10本枠へ運ぶ。9本は一つ足りず、12本なら2本残る。','app-21 checkAutoCarry PlaceData.exchange'],
+ ['emptyplace','n2-placevalue','からの くらいに 0','百・十・一','s2-place','place/5',[235,205,250],'位ごとにカードを数え、ない所にも0を置く。十と一の5を見比べる。','app-21 placeDef PlaceData.digits'],
+ ['hundredrest','n2-relative','百が いくつと のこり','箱と ばら','tb-n2-relative','g2-hundreds-rest/1',[312,412,402],'百の箱を集め、十と一は残りとして合わせる。百の箱だけを数えた数と全部を分ける。','app-21 gatherDigits G2NumberOperations'],
+ ['thousand','n2-four-digit','千と のこり','千の 右は 3つ','s2-four-digit','place4/3',[1023,1203,2203],'百のカード10枚で千。残りが23と203のとき千の右の3つの位を保つ。','app-21 moveAggregateDigits PlaceData.place4']
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows

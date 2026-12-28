@@ -211,6 +211,10 @@ const variants={
  pace:{name:'1こで はかる',heading:'しるし',base:'align',reason:'置き終わりを見失う時は右端を残す'},
  patch:{name:'かたちを そろえる',heading:'かたち',base:'pace',reason:'数えるのが難しければ同じ形に寄せて見る'},
  squareunit:{name:'1列で みる',heading:'1列',base:'patch',reason:'白い所を数える時は色のますを外して並べる'},
+ hundred:{name:'カードで みる',heading:'カード',base:'bundle',reason:'棒の本数と量を混同したら1枚10のカードで数える'},
+ emptyplace:{name:'かさねる',heading:'かさねる',base:'hundred',reason:'0を飛ばすときは百のカードに重ねて残る0を見る'},
+ hundredrest:{name:'線で みる',heading:'線で',base:'emptyplace',reason:'百を数えて終わるときは残りの区間を広げて見る'},
+ thousand:{name:'くらいで みる',heading:'くらい',base:'emptyplace',reason:'千の右の0が消えるときは百・十・一の欄に置く'},
  interval:{name:'同じ 数ずつ',heading:'まとまり',base:'pace',reason:'線を数えてしまう時は4つの等しい箱に対応させる'},
  offset:{name:'0に うつす',heading:'0から',base:'centimetre',reason:'右端を長さにしてしまう時は帯を0まで動かす'},
  needle:{name:'まっすぐに',heading:'線で',base:'interval',reason:'針に近い数字の先を直線で拡大する'},
@@ -252,6 +256,10 @@ const variants={
 function sequence(show,index,alt){
  const value=show.examples[index]
  switch(show.id){
+  case 'hundred':return tradeTens(value,alt)
+  case 'emptyplace':return zeroPlace(value,alt)
+  case 'hundredrest':return countHundreds(value,alt)
+  case 'thousand':return thousands(value,alt)
   case 'interval':return tickGaps(value,alt)
   case 'offset':return offsetBand(value,alt)
   case 'needle':return readScale(value,alt)

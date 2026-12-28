@@ -11,12 +11,16 @@ const read=n=>table(path.join(source,fs.readdirSync(source).find(f=>f.startsWith
 const original=read('01'),units=read('02'),cards=read('03')
 const shows=require('./lecture-data.js')
 const graph=require(path.resolve(db||resolve('../../sansu-title-sync-db'),'concept-map/index.json'))
-const {exerciseSteps}=require(path.resolve(practice||resolve('../../sansu-lecture-eleven-return'),'db-links.js'))
+const {exerciseSteps}=require(path.resolve(practice||resolve('../../sansu-lecture-twelve-return'),'db-links.js'))
 const worked=table(resolve('../WORKED-EXAMPLE-ASSETS.tsv'))
 const ids=graph.nodes.filter(n=>n.active&&n.kind==='concept').map(n=>n.id)
 assert.deepEqual(ids.sort(),original.map(r=>r.概念ID).sort())
 assert.deepEqual([ids.length,exerciseSteps.length,worked.length,cards.length,units.length],[260,921,281,114,112])
 const plans={
+ hundred:'9本でも交換する時は空き枠を見る。12本すべてが消える時は10のカードを2枚残す',
+ emptyplace:'0を詰める時は表。5と50を混同したら数字を右端でそろえて重ねる',
+ hundredrest:'百の箱の数が全体と思う時は箱の外も集める。残りの十を落とす時は線の端を拡大',
+ thousand:'千を百の1枚とみる時は百10枚を1組に。残りの位置は位の表で照合',
  interval:'線を数える時は隙間を塗る。出発点を含める時は差を箱に分ける',
  offset:'右端の数字だけ読む時は0に動かす。1目盛りが1cmと思う時は各区間をたどる',
  needle:'針が近い数字を選ぶ時は手前の大目盛りからたどる。弧が難しければ直線に広げる',
@@ -64,6 +68,10 @@ const plans={
  fraction:'分母も足す→帯。通分に直接正答あり→同じ大きさの紙をますに分けて面積を保つ'
 }
 const variations={
+ hundred:['十の棒9本・10本・12本','1本が10。百の板の幅は10本分','9本では足りず、10本で百。12本なら十2本が残る'],
+ emptyplace:['235・205・250','百は2。後2例の5は一と十で位置を変更','ない位に0を書くと5と50を区別できる'],
+ hundredrest:['312・412・402','初めは残り12を保ち、次は百4箱を保つ','百の数と、百に満たない残りを合わせて全体になる'],
+ thousand:['1023・1203・2203','千の右は3桁。後2例は残り203','千と残りを分け、23と203の空位を保つ'],
  interval:['0→40、20→60、22000→30000','端から端まで4区間。初めの2例は差40','5本の線の間は4つ。両端の差を間の数で割る'],
  offset:['2→5、4→7、20→50cm','最初の2例は同じ帯をずらす。各例とも3区間','右端の値から左端を除く。区間の長さも確かめる'],
  needle:['1区間25gから50g、次に針を6番目から9番目へ','大目盛りの間に4区間。初めの2例は同じ針の位置','針の向きが同じでも目盛りの値で重さが変わる'],

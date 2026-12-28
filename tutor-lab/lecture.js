@@ -34,6 +34,10 @@ const lecture=(()=>{
    pace:box(10,11,96,18,lengthGreen,ink,1)+many(3,i=>box(10+i*32,35,32,24,lengthPaper,ink,1)),
    patch:many(5,i=>box(18+(i%3)*25,10+25*Math.floor(i/3),25,25,lengthGreen,ink,0)),
    squareunit:box(37,5,40,40,lengthGreen,ink,0)+word(57,69,'1cm²',22),
+   hundred:many(10,i=>box(11+6*i,10,6,60,lengthGreen,ink,0))+many(2,i=>box(84+12*i,10,6,60,lengthPaper,ink,0)),
+   emptyplace:many(3,i=>box(6+i*36,11,36,56,i===1?lengthPaper:'white',ink,0)+word(24+i*36,51,[2,0,5][i],30)),
+   hundredrest:many(2,i=>box(6+i*54,17,51,39,lengthGreen,ink,3)+word(31+i*54,44,100,20)),
+   thousand:box(16,14,88,46,lengthGreen,ink,4)+word(60,46,'1000',28),
    interval:line(12,48,108,48)+many(5,i=>line(12+24*i,34,12+24*i,57))+spanMark(36,60,23),
    offset:box(5,36,110,24,'#fff3ce',ink,2)+many(8,i=>line(11+14*i,36,11+14*i,50))+box(39,15,56,19,lengthGreen,ink,1),
    needle:'<path d="M20 62 A45 45 0 0 1 100 62" fill="none" stroke="'+ink+'" stroke-width="4"/>'+line(60,43,82,18,callout,6)+box(56,39,8,8,ink),
@@ -81,7 +85,8 @@ const lecture=(()=>{
     <h2>とけいと 時間</h2><div class="showgrid">${shows.slice(29,33).map(card).join('')}</div>
     <h2>ながさを はかる</h2><div class="showgrid">${shows.slice(33,37).map(card).join('')}</div>
     <h2>こまと ますで はかる</h2><div class="showgrid">${shows.slice(37,41).map(card).join('')}</div>
-    <h2>目盛りと 重さ</h2><div class="showgrid">${shows.slice(41).map(card).join('')}</div>
+    <h2>目盛りと 重さ</h2><div class="showgrid">${shows.slice(41,45).map(card).join('')}</div>
+    <h2>百と 千の くらい</h2><div class="showgrid">${shows.slice(45).map(card).join('')}</div>
     <details class="former"><summary>手を うごかす 練習から はじめる</summary>${legacy}</details>
     <a href="../">算数ステップに もどる</a></section>`
  }
@@ -255,7 +260,7 @@ const lecture=(()=>{
    <button type="button" id="filmPlay" data-movie="play" class="primary"></button>
    <button type="button" id="filmNext" data-movie="next">つぎへ</button></div>
    <div class="secondary">${data('again','ここを もう一度')}${data('voice','声')}</div>
-   <small id="voiceStatus" role="status"></small><div id="filmMore">${data('change','べつの れい')}${variant?data('variant',other?({interval:'間を みる',offset:'たどる',needle:'はかりで',kilo:'おもりで',pace:'ならべて みる',patch:'くみに する',squareunit:'しきつめる',rectangle:'横に みる',align:'ひだりを そろえる',copy:'かみで みる',centimetre:'ものさしで みる',millimetre:'ものさしで みる',hands:'いっしょに',hours:'時計で みる',seconds:'秒針で みる',elapsed:'時計で みる',integers:'板で みる',reduce:'帯で みる',common:'帯で みる',order:'帯で みる',ribbon:'リボンで みる',boundary:'板で みる',unbundle:'板で みる',quotient:'板で みる',farther:'帯で みる',join:'帯で みる',redivide:'帯で みる',milli:'ますで みる',tenths:'水で みる',parts:'長い 紙で みる',point:'数直線で みる',pour:'うつして みる',litre:'ますで みる',mean:'ならして みる',together:'ぜんぶ みる',packs:'ボタンで みる',times:'おさらで みる',compare:'くだもので みる',carry:'たまで みる',fraction:'帯で みる'})[show.id]:variant.name):''}</div>
+   <small id="voiceStatus" role="status"></small><div id="filmMore">${data('change','べつの れい')}${variant?data('variant',other?({hundred:'ぼうで みる',emptyplace:'数える',hundredrest:'箱で みる',thousand:'百の カード',interval:'間を みる',offset:'たどる',needle:'はかりで',kilo:'おもりで',pace:'ならべて みる',patch:'くみに する',squareunit:'しきつめる',rectangle:'横に みる',align:'ひだりを そろえる',copy:'かみで みる',centimetre:'ものさしで みる',millimetre:'ものさしで みる',hands:'いっしょに',hours:'時計で みる',seconds:'秒針で みる',elapsed:'時計で みる',integers:'板で みる',reduce:'帯で みる',common:'帯で みる',order:'帯で みる',ribbon:'リボンで みる',boundary:'板で みる',unbundle:'板で みる',quotient:'板で みる',farther:'帯で みる',join:'帯で みる',redivide:'帯で みる',milli:'ますで みる',tenths:'水で みる',parts:'長い 紙で みる',point:'数直線で みる',pour:'うつして みる',litre:'ますで みる',mean:'ならして みる',together:'ぜんぶ みる',packs:'ボタンで みる',times:'おさらで みる',compare:'くだもので みる',carry:'たまで みる',fraction:'帯で みる'})[show.id]:variant.name):''}</div>
    ${bridge}
    <div id="follow" hidden><div class="guide">ここまで。つぎは えらべるよ。</div>
    ${practice}<a href="../?topic=${show.topic}">じぶんで たしかめる</a>

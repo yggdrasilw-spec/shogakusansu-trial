@@ -61,7 +61,7 @@ const shows=require('./lecture-data.js'),out=path.resolve(__dirname,'../../sansu
   await go(g.id)
   if(await p.locator('[data-movie=voice]').getAttribute('aria-pressed')==='true')await click('voice')
   assert.equal(await p.locator('#movie input').count(),0)
-  if(['together','packs','times','pour','litre','mean','milli','tenths','parts','point','farther','join','redivide','ribbon','boundary','unbundle','quotient','integers','reduce','common','order','hands','hours','seconds','elapsed','align','copy','centimetre','millimetre','pace','patch','squareunit','rectangle','interval','offset','needle','kilo'].includes(g.id)){
+  if(['together','packs','times','pour','litre','mean','milli','tenths','parts','point','farther','join','redivide','ribbon','boundary','unbundle','quotient','integers','reduce','common','order','hands','hours','seconds','elapsed','align','copy','centimetre','millimetre','pace','patch','squareunit','rectangle','interval','offset','needle','kilo','hundred','emptyplace','hundredrest','thousand'].includes(g.id)){
    await p.setViewportSize({width:320,height:720})
    await click('change')
    await click('variant')
@@ -130,6 +130,48 @@ const shows=require('./lecture-data.js'),out=path.resolve(__dirname,'../../sansu
     await shot('marked-'+g.id)
     await p.locator('#g4-undo').press('Enter')
     assert.equal(await p.locator('#g4-undo').getAttribute('aria-disabled'),'true')
+   }
+   if(['hundred','emptyplace','thousand'].includes(g.id)){
+    const demo=p.locator('#place-first-example')
+    for(let k=0;k<5&&await demo.isVisible();k++)await demo.tap()
+    await p.waitForSelector('#place-form')
+    if(g.id==='hundred'){
+     for(let n=0;n<9;n++)await p.locator('#place-tile-1-'+n).tap()
+     const tray=p.locator('.place-transfer-tray')
+     assert.match(await tray.innerText(),/9\s*\/\s*10/)
+     await p.locator('#place-tile-1-9').press('Enter')
+     assert.match(await tray.innerText(),/10\s*\/\s*10/)
+     const to=p.locator('#place-to-0')
+     await tray.evaluate(t=>t.scrollIntoView({block:'center'}))
+     const a=await tray.boundingBox(),z=await to.boundingBox()
+     await p.mouse.move(a.x+a.width/2,a.y+a.height/2)
+     await p.mouse.down()
+     await p.mouse.move(z.x+z.width/2,z.y+z.height/2,{steps:15})
+     await p.mouse.up()
+     const plate=p.locator('.place-transfer-arrival')
+     await plate.waitFor()
+     await plate.evaluate(async e=>{await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));await Promise.allSettled(e.getAnimations().map(a=>a.finished))})
+     assert.equal(await plate.locator('..').getAttribute('aria-label'),'100の まとまり 1こ')
+     const placed=await plate.boundingBox(),cell=await plate.locator('xpath=ancestor::section[1]').boundingBox()
+     assert(placed.y>=cell.y&&placed.y+placed.height<=cell.y+cell.height)
+    }else{
+     const digit=g.id==='emptyplace'?0:2,col=g.id==='emptyplace'?1:0
+     await p.locator('#place-card-'+digit).tap()
+     await p.locator('#place-to-'+col).press('Enter')
+     assert((await p.locator('#place-to-'+col).innerText()).includes(String(digit)))
+    }
+    await shot('marked-'+g.id)
+   }
+   if(g.id==='hundredrest'){
+    const intro=p.locator('[data-action="intro"]')
+    for(let k=0;k<3&&await intro.isVisible();k++)await intro.tap()
+    const collected=p.locator('[aria-label="集めた 分"]')
+    const amount=await collected.innerText()
+    await p.locator('[data-action="collect-0"]').tap()
+    assert.notEqual(await collected.innerText(),amount)
+    await shot('marked-'+g.id)
+    await p.locator('[data-action="return-0"]').press('Enter')
+    assert.equal(await collected.innerText(),amount)
    }
    if(g.id==='interval'){
     await p.locator('#ns-value').fill('1000')
