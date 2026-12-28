@@ -208,6 +208,9 @@ function fractions(row,grid){
 }
 
 const variants={
+ pour:{name:'コップで みる',base:'pour',reason:'水面の見比べが難しいときは同じコップの杯数にする'},
+ litre:{name:'ならべて みる',base:'pour',reason:'目盛りと1杯の関係が難しいときは10杯をひとまとまりにする'},
+ mean:{name:'合計で みる',base:'division',reason:'何で割るか迷うときは記録のある日を数えて等分する'},
  together:{name:'かくして みる',reason:'種類が変わると1から数え直す場合、最初の数を札で残す',base:'count'},
  packs:{name:'せんで みる',reason:'組数と総数が混じるとき、同じ幅の移動と残り1歩を対照',base:'together'},
  times:{name:'テープで みる',reason:'1皿の量と皿の数が混じるとき、1皿分を同じ長さのテープに置き換える',base:'packs'},
@@ -218,6 +221,9 @@ const variants={
 function sequence(show,index,alt){
  const value=show.examples[index]
  switch(show.id){
+  case 'pour':return transferWater(value,alt)
+  case 'litre':return litreMeasure(value,alt)
+  case 'mean':return dayMean(value,alt)
   case 'together':return together(value,alt)
   case 'packs':return packs(value,alt)
   case 'times':return times(value,alt)

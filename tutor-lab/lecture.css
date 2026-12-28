@@ -19,6 +19,7 @@ body.showing #history,body.showing #status,body.showing #home{display:none}
 #movie button,#movie a,#close-film{padding:8px 12px;min-height:46px;line-height:1.35}
 #movie a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
 #movie .transport{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:7px;margin:14px 0 6px}
+#filmPlay[aria-pressed=true]{color:white;background:#055d56}
 #movie :disabled{opacity:.5}
 #movie .secondary,#filmMore,#follow{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 #movie .secondary>*{flex:1 auto;font-size:.87em}

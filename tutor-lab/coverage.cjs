@@ -11,12 +11,15 @@ const read=n=>table(path.join(source,fs.readdirSync(source).find(f=>f.startsWith
 const original=read('01'),units=read('02'),cards=read('03')
 const shows=require('./lecture-data.js')
 const graph=require(path.resolve(db||resolve('../../sansu-title-sync-db'),'concept-map/index.json'))
-const {exerciseSteps}=require(path.resolve(practice||resolve('../../sansu-tutor-practice'),'db-links.js'))
+const {exerciseSteps}=require(path.resolve(practice||resolve('../../sansu-lecture-three-return'),'db-links.js'))
 const worked=table(resolve('../WORKED-EXAMPLE-ASSETS.tsv'))
 const ids=graph.nodes.filter(n=>n.active&&n.kind==='concept').map(n=>n.id)
 assert.deepEqual(ids.sort(),original.map(r=>r.概念ID).sort())
 assert.deepEqual([ids.length,exerciseSteps.length,worked.length,cards.length,units.length],[260,921,281,114,112])
 const plans={
+ pour:'水面の高さに引かれる→同じ容器に移す。差が読みづらければ同じ小さいコップで対にする',
+ litre:'1Lと10dLを別の量と考える→同じ水面のまま式を切替。目盛りから迷えば10杯の枠へ',
+ mean:'0と未記録が混じる→移し先のある日を確認。割る数で迷うときは日別の数から合計へ',
  together:'種類の変わり目で数え直す→初めの数を札に残す。数詞から迷うときは「かぞえる」へ',
  packs:'組の数と全部の個数の混同→同じ長さの跳びと端数の1歩を対比',
  times:'1皿分と皿の数の混同→テープの長さと本数を見分ける。まとめ方からならボタンへ',
@@ -30,6 +33,9 @@ const plans={
  fraction:'分母も足す→帯。通分に直接正答あり→同じ大きさの紙をますに分けて面積を保つ'
 }
 const variations={
+ pour:['左だけ1→2→3杯','細い左、太い右、右2杯、同じ受け容器','元の水面はいつも左が高い。右が多い、同量、左が多いと変わる'],
+ litre:['9→10→12dL','1杯が1dL、10杯分の枠','10dLと1Lは同じ量。12dLは1Lと残り2dL'],
+ mean:['6・2・4→8・0・4→8・未記録・4','記録の合計12ページ。後2例は月水も固定','0は記録。記録のある日で割ると平均は4、4、6'],
  together:['3と2の順を逆にし、最後にりんごを1個追加','2種類を果物として1個ずつ続けて数える','順を逆にしても5個。増やした時だけ6個'],
  packs:['6個から7個へ。7個のまま2個ずつから3個ずつへ','同じボタンを左から重ならない組にする','同数の組だけ進み、残り1個も数えるとどちらも7個'],
  times:['2個を3皿、3個を2皿、3個を4皿','どの皿も同数。テープの1マスはいつも1個','同じ6個でも一皿分と皿数は別。皿が増えれば一皿分ずつ増える']
@@ -48,7 +54,7 @@ const rows=original.map(r=>{
   else assert(routes.includes(card.route),id+' '+routes)
  }
  const assets=(r.ポートフォリオ既存対応.match(/app-\d+/g)||[]).filter(k=>cards.some(c=>c.カードID===k))
- return [id,group.map(w=>w.label).join(' / ')||r.診断系列,status,edges('hard'),edges('support'),topics.join(' '),routes.join(' '),r.明記された診断練習入口,assets.join(' '),card?.id,card?.source,card?.route,card?.purpose,plans[card?.id],card?'学習効果未検証':!topics.length?'固有の確認先を要照合':!routes.length?'固有の練習先を要照合':!assets.length?'専用の説明部品を要探索':'動作・誤概念との対応を要精査',...(variations[card?.id]||[])]
+ return [id,group.map(w=>w.label).join(' / ')||r.診断系列,status,edges('hard'),edges('support'),topics.join(' '),routes.join(' '),r.明記された診断練習入口,assets.join(' '),card?.id,card?.source,card?.route,card?.purpose,plans[card?.id],card?.id==='litre'?'LとdLのみ。mL未制作・学習効果未検証':card?'学習効果未検証':!topics.length?'固有の確認先を要照合':!routes.length?'固有の練習先を要照合':!assets.length?'専用の説明部品を要探索':'動作・誤概念との対応を要精査',...(variations[card?.id]||[])]
 })
 console.log(hist)
 assert.equal(hist['講義あり'],shows.length)

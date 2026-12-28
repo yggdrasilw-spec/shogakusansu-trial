@@ -12,7 +12,12 @@ dest=here.parent/'docs'/'tutor-lab'/'voice'
 dest.mkdir(exist_ok=True)
 number='れい いち に さん よん ご ろく なな はち きゅう じゅう じゅういち じゅうに'.split()
 def read(text):
+    if text.startswith(('あ は ','い は ')):
+        text=text[0]+'の いれものは、'+text[4:]
     for src,spoken in [
+        ('1ぱい','いっぱい'),('2はい','にはい'),('3ばい','さんばい'),
+        ('1まい','いちまい'),('2日','ふつか'),('3日','みっか'),('0も','ぜろも'),('0の','ぜろの'),
+        ('月から','げつようびから'),('火へ','かようびへ'),('水へ','すいようびへ'),('記録なし','きろくがないよ'),
         ('3さら','さんさら'),('4さら','よんさら'),('2さら','ふたさら'),
         ('14ほん','じゅうよんほん'),('17ほん','じゅうななほん'),('10ぽん','じゅっぽん'),
         ('1たば','ひとたば'),('1くみ','ひとくみ'),('1人','ひとり'),('2人','ふたり'),('3人','さんにん'),
@@ -27,6 +32,7 @@ def read(text):
 for text,stem in json.loads((here/'lecture-lines.json').read_text(encoding='utf8')).items():
     filename=dest/(stem+'.mp3')
     if '--missing' in sys.argv and filename.exists(): continue
+    if '--labels' in sys.argv and not text.startswith(('あ は ','い は ')): continue
     audio,sr=tts.tts(read(text),speed=.92,half_tone=-1.5)
     peak=np.abs(audio).max()
     assert peak>100 and len(audio)>sr*.25

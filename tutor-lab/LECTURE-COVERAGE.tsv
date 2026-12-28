@@ -11,7 +11,7 @@ d4-line-create	折れ線の点を置く値	未着手	d4-line		tb-d4-line-create	
 d4-line-read	折れ線の値を読む	未着手	d4-line		tb-d4-line-read	line-graph/3 line-graph/4 line-graph/6 line-graph/7 line-graph/8	line-graph/6							専用の説明部品を要探索
 d4-multiseries	二本の折れ線	未着手	d4-line		tb-d4-multiseries	g4-combined-chart/1 line-graph/9	line-graph/9							専用の説明部品を要探索
 d4-two-criteria	二つの観点の表	未着手	d3-classify-table		tb-d4-two-criteria	line-graph/10 line-graph/11 cross-classification/1 cross-classification/2 cross-classification/3	line-graph/10							専用の説明部品を要探索
-d5-average	平均	未着手			s5-average	average/1 average/2 average/3 average/4 average/5 average/6 average/7 average/8	average/4							専用の説明部品を要探索
+d5-average	平均	講義あり			s5-average	average/1 average/2 average/3 average/4 average/5 average/6 average/7 average/8	average/4		mean	app-129	average/1	合計を変えずに動かし、記録のある日だけでならす。0と記録なしを対比する。	0と未記録が混じる→移し先のある日を確認。割る数で迷うときは日別の数から合計へ	学習効果未検証	6・2・4→8・0・4→8・未記録・4	記録の合計12ページ。後2例は月水も固定	0は記録。記録のある日で割ると平均は4、4、6
 d5-pie-band	全体を基準にしたグラフ	未着手			tb-d5-pie-band	g5-ratio-two-bases/1 part-graphs/1 part-graphs/7	part-graphs/1							専用の説明部品を要探索
 d5-pie-band-create	帯グラフにする割合	未着手	d5-pie-band		tb-d5-pie-band-create	part-graphs/2 part-graphs/4	part-graphs/2							専用の説明部品を要探索
 d5-pie-band-read	帯グラフの割合を読む	未着手	d5-pie-band		tb-d5-pie-band-read	part-graphs/3 part-graphs/5 part-graphs/6 part-graphs/8	part-graphs/3							専用の説明部品を要探索
@@ -121,14 +121,14 @@ m-represent	図から式へ	未着手			tb-m-represent	grade-three-operations/2 
 m-unitize	まとまりを一つと見る	未着手			tb-m-unitize	make-units/1	make-units/1							専用の説明部品を要探索
 me1-arbitrary-unit	同じ単位を繰り返して測る	未着手			tb-me1-arbitrary-unit	measure-tiles/1	measure-tiles/1							専用の説明部品を要探索
 me1-area-compare	広さをますで比較	未着手		me1-direct-compare me1-arbitrary-unit me1-quantity-attribute	tb-me1-area-compare	cover-colour/1	cover-colour/1							専用の説明部品を要探索
-me1-capacity-compare	かさを同じ容器で比較	未着手		me1-direct-compare me1-arbitrary-unit me1-quantity-attribute	tb-me1-capacity-compare	capacity/1 capacity/2 capacity/3 capacity/4	capacity/1							専用の説明部品を要探索
+me1-capacity-compare	かさを同じ容器で比較	講義あり		me1-direct-compare me1-arbitrary-unit me1-quantity-attribute	tb-me1-capacity-compare	capacity/1 capacity/2 capacity/3 capacity/4	capacity/1		pour	CapacityData	capacity/1	高さだけで決めず、同じ容器へ移す。小さいコップで何杯かにも置き換える。	水面の高さに引かれる→同じ容器に移す。差が読みづらければ同じ小さいコップで対にする	学習効果未検証	左だけ1→2→3杯	細い左、太い右、右2杯、同じ受け容器	元の水面はいつも左が高い。右が多い、同量、左が多いと変わる
 me1-clock	時計の長針と短針	未着手			tb-me1-clock	half/1 half/2 half/3 half/4 half/5 minutes/1 minutes/2 minutes/3 minutes/4 minutes/5	half/4	app-39						動作・誤概念との対応を要精査
 me1-direct-compare	端をそろえて長さを比べる	未着手		n1-compare	tb-me1-direct-compare	length/1 length/4	length/1							専用の説明部品を要探索
 me1-indirect-compare	別のものへ写して比較	未着手			tb-me1-indirect-compare	length/2 length/4	length/2							専用の説明部品を要探索
 me1-length-compare	長さの差を比較	未着手		me1-direct-compare me1-arbitrary-unit me1-quantity-attribute	tb-me1-length-compare	length/1 length/2 length/3 length/4	length/3							専用の説明部品を要探索
 me1-quantity-attribute	何を測るかを区別	直接接続不足			tb-me1-quantity-attribute									固有の練習先を要照合
 me2-capacity	容量の加法 / 容量の減法	未着手	me1-arbitrary-unit me1-capacity-compare		s2-capacity-add s2-capacity-sub	water/4 water/5 water/6	water/5	app-36 app-8						動作・誤概念との対応を要精査
-me2-capacity-units	LとdLをそろえる / LとmLをそろえる	未着手	me2-capacity		s2-capacity-dl s2-capacity-ml	water/1 water/2 water/3 water/6	water/3	app-36 app-8						動作・誤概念との対応を要精査
+me2-capacity-units	LとdLをそろえる / LとmLをそろえる	講義あり	me2-capacity		s2-capacity-dl s2-capacity-ml	water/1 water/2 water/3 water/6	water/3	app-36 app-8	litre	app-8 app-36	water/3	1dLずつ同じ目盛りまで入れ、10杯分と残りを読み替える。	1Lと10dLを別の量と考える→同じ水面のまま式を切替。目盛りから迷えば10杯の枠へ	LとdLのみ。mL未制作・学習効果未検証	9→10→12dL	1杯が1dL、10杯分の枠	10dLと1Lは同じ量。12dLは1Lと残り2dL
 me2-estimate-unit	測るものに合う単位	未着手		me2-length-unit me2-capacity	tb-me2-estimate-unit	long-length/1 long-length/6	long-length/1							専用の説明部品を要探索
 me2-length-cm-mm-m	cmとmm	未着手	me2-length-unit		s2-length	review/4 ruler/2 ruler/3 ruler/4 ruler/5 ruler/6 long-length/2 long-length/3 long-length/4 long-length/5 long-length/6	ruler/3	app-9						動作・誤概念との対応を要精査
 me2-length-unit	共通単位で長さを表す	未着手	me1-arbitrary-unit		tb-me2-length-unit	ruler/1 ruler/2 ruler/3 ruler/5 ruler/6	ruler/1							専用の説明部品を要探索

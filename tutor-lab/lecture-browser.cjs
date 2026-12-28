@@ -61,7 +61,7 @@ const shows=require('./lecture-data.js'),out=path.resolve(__dirname,'../../sansu
   await go(g.id)
   if(await p.locator('[data-movie=voice]').getAttribute('aria-pressed')==='true')await click('voice')
   assert.equal(await p.locator('#movie input').count(),0)
-  if(['together','packs','times'].includes(g.id)){
+  if(['together','packs','times','pour','litre','mean'].includes(g.id)){
    await p.setViewportSize({width:320,height:720})
    await click('change')
    await click('variant')
@@ -88,7 +88,7 @@ const shows=require('./lecture-data.js'),out=path.resolve(__dirname,'../../sansu
   assert.equal(await p.locator('#follow a[href*="topic="]').getAttribute('href'),'../?topic='+g.topic)
   assert.deepEqual(await events(),previous)
   await shot(g.id)
-  if(i<8&&(!live||i===0)){
+  if((i<8||i>=11)&&(!live||i===0||i>=11)){
    await p.locator('#follow a[href*="lecture="]').tap()
    await p.waitForSelector('a[href*="return=practice"]')
    assert.equal(new URL(p.url()).hash,'#'+g.route)

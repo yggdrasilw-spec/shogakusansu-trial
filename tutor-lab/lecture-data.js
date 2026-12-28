@@ -11,6 +11,9 @@ const shows=[
  ['times','o2-mul-meaning','かけ算の いみ','ひとさらに いくつ','tb-o2-mul-meaning','kuku/1',[[2,3],[3,2],[3,4]],'1皿の量を固定し、同じ量が何皿あるかを見る。2と3を逆にした皿、同じ3個で皿だけ増やした例を対照。','app-61'],
  ['carry','o1-add-basic','くりあがり','10に うつす','as-add-transfer','carry/1',[[8,4],[6,5]],'後の数を空きと残りに分け、動かしても合計が変わらないことを見せる。','meaning-motion CarryData'],
  ['division','o3-div-meaning','わり算の いみ','わける・まとめる','b-share','division/1',[[3,4],[2,3]],'同じ式で人数を先に決める配布と1組分を先に決める組作りを実演。数える対象を照らす。','app-11 meaning-motion'],
- ['fraction','f5-frac-addsub-diffden','分数の たし算','ひと切れの はば','c-add','fraction-add-subtract/1',[[1,3,1,6],[1,2,1,5]],'帯の長さを変えずに線を増やし、同じ幅の小片だけを移して数える。','app-97 GradeFiveDivisionFraction']
+ ['fraction','f5-frac-addsub-diffden','分数の たし算','ひと切れの はば','c-add','fraction-add-subtract/1',[[1,3,1,6],[1,2,1,5]],'帯の長さを変えずに線を増やし、同じ幅の小片だけを移して数える。','app-97 GradeFiveDivisionFraction'],
+ ['pour','me1-capacity-compare','かさくらべ','いれものを そろえる','tb-me1-capacity-compare','capacity/1',[[1,2],[2,2],[3,2]],'高さだけで決めず、同じ容器へ移す。小さいコップで何杯かにも置き換える。','CapacityData'],
+ ['litre','me2-capacity-units','1Lと dL','10はいで 1L','s2-capacity-dl','water/3',[9,10,12],'1dLずつ同じ目盛りまで入れ、10杯分と残りを読み替える。','app-8 app-36'],
+ ['mean','d5-average','平均','同じ数に ならす','s5-average','average/1',[[6,2,4],[8,0,4],[8,null,4]],'合計を変えずに動かし、記録のある日だけでならす。0と記録なしを対比する。','app-129']
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows

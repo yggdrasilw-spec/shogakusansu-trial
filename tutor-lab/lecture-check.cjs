@@ -1,7 +1,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto')
 process.chdir(__dirname)
-const scripts=['components','lesson','lecture-data','teaching-parts','collections','lecture-boards'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')
-const {sequence,shows,variants}=vm.runInNewContext(scripts+';({sequence,shows,variants})',{structuredClone})
+const scripts=['components','lesson','lecture-data','teaching-parts','collections','measure-parts','measures','lecture-boards'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')
+const {sequence,shows,variants,mlDigits}=vm.runInNewContext(scripts+';({sequence,shows,variants,mlDigits})',{structuredClone})
 const examples=id=>shows.find(s=>s.id===id).examples
 const amounts=examples('together').map(([a,b,swap])=>swap?[b,a]:[a,b])
 assert.equal(JSON.stringify(amounts),'[[3,2],[3,2],[4,2]]')
@@ -21,6 +21,45 @@ for(const g of shows)for(const alt of variants[g.id]?[false,true]:[false])g.exam
  }
  const end=stages.at(-1)
  const pieces=(f,id)=>f.art.split('data-piece="'+id).length-1
+ if(g.id==='pour'){
+  const [a,b]=value
+  assert.equal(b,2)
+  assert(a/20>b/64)
+  assert(end.caption.includes(['い が おおい','おなじ かさ','あ が おおい'][i]))
+  if(alt)assert.equal(pieces(end,'cup'),a+b)
+  else{
+   assert.equal(stages.filter(f=>f.transfer).length,2)
+   for(const [side,f] of stages.filter(f=>f.transfer).entries()){
+    const levels=[...f.art.matchAll(/data-flow="(out|in)"[^>]*><rect [^>]*width="([\d.]+)" height="([\d.]+)"/g)]
+    assert.equal(levels.length,2)
+    for(const [,,w,h] of levels)assert(Math.abs(w*h/1.7-234*value[side])<.001)
+    assert(Math.abs(levels[0][2]*levels[0][3]-levels[1][2]*levels[1][3])<.001)
+   }
+  }
+ }
+ if(g.id==='litre'){
+  const quantities=[[1,1,9],[9,10,10],[10,12,12]][i]
+  stages.forEach((f,j)=>{
+   const label=[...f.art.matchAll(/<text [^>]*>([^<]+)<\/text>/g)].at(-1)[1]
+   const qty=quantities[j]
+   const [l,dl]=mlDigits(qty*100)
+   assert.equal(l*10+dl,qty)
+   assert(label.startsWith(qty+' dL'))
+   if(label.includes('＝'))assert.equal(label,qty+' dL ＝ 1 L'+(qty>10?' 2 dL':''))
+   if(j||i){
+    const levels=[...f.art.matchAll(/height="([\d.]+)" fill="#69c9f0"/g)]
+    assert.equal(levels.reduce((s,m)=>s+Number(m[1]),0),qty*(alt?37:14))
+   }
+  })
+ }
+ if(g.id==='mean'){
+  const n=value.filter(x=>Number.isFinite(x)).length
+  const sum=value.reduce((s,v)=>s+(v??0),0)
+  assert.equal(sum,12)
+  assert(end.art.includes(sum+' ÷ '+n+' ＝ '+sum/n))
+  for(const f of stages)if(f.art.includes('data-piece="page'))assert.equal(pieces(f,'page'),sum)
+  assert.equal(end.art.includes('>なし<'),n===2)
+ }
  if(g.id==='together'){
   const [a,b]=value
   assert(stages.every(f=>pieces(f,'fruit')===a+b))

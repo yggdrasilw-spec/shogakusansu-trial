@@ -21,6 +21,9 @@ const lecture=(()=>{
    together:at('a',21,37,fruit(0,'apple',.92))+at('b',59,37,fruit(1,'apple',.92))+at('c',97,37,fruit(2,'pear',.92)),
    packs:many(3,i=>box(5+i*38,7,31,62,'#eff8f7',sea,13)+at('c',20+38*i,24,ball(10))+at('d',20+38*i,52,ball(10))),
    times:many(3,i=>box(2+i*39,14,35,48,'#fff5df',ink,10)+at('a',19+39*i,28,fruit(i,'apple',.44))+at('b',19+39*i,48,fruit(i,'apple',.44))),
+   pour:box(19,7,21,61,'white',ink,3)+box(19,34,21,34,'#69cced',ink,3)+box(61,27,44,41,'white',ink,3)+box(61,47,44,21,'#69cced',ink,3),
+   litre:box(18,4,82,66,'#eafaff',navy,4)+word(59,47,'1 L',30),
+   mean:many(3,i=>box(10+i*35,69-[56,20,38][i],25,[56,20,38][i],'#87d9c6',sea,1))+line(4,31,114,31,'#963b0b',4,'stroke-dasharray="5 5"'),
    carry:word(59,51,'8＋4',36),
    division:box(2,13,48,50,'#edf8f5',sea)+box(66,13,48,50,'#edf8f5',sea)+pieces(2,13,37,sea)+pieces(2,77,37,sea),
    fraction:many(3,i=>box(5+i*36,11,36,23,i?'white':'#68c9b4',ink,0))+many(6,i=>box(5+i*18,43,18,23,i?'white':sun,ink,0))
@@ -39,7 +42,8 @@ const lecture=(()=>{
     ${resume}
     <h2>かずの はじめ</h2><div class="showgrid">${shows.slice(0,5).map(card).join('')}</div>
     <h2>まとめて かぞえる</h2><div class="showgrid">${shows.slice(5,8).map(card).join('')}</div>
-    <h2>けいさんの しくみ</h2><div class="showgrid">${shows.slice(8).map(card).join('')}</div>
+    <h2>けいさんの しくみ</h2><div class="showgrid">${shows.slice(8,11).map(card).join('')}</div>
+    <h2>かさと 平均</h2><div class="showgrid">${shows.slice(11).map(card).join('')}</div>
     <details class="former"><summary>手を うごかす 練習から はじめる</summary>${legacy}</details>
     <a href="../">算数ステップに もどる</a></section>`
  }
@@ -85,19 +89,26 @@ const lecture=(()=>{
    return [el.dataset.piece,[tr.e,tr.f]]
   }))
  }
- function draw(from){
+ function draw(from,forward=false){
   const f=frames[part]
   node('filmBoard').innerHTML=f.art
   node('filmBoard').setAttribute('aria-label',f.caption)
   node('filmCaption').textContent=f.caption
   node('voiceStatus').textContent=''
   if(from&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   if(forward&&f.transfer)animateTransfer(film,animations)
    const next=coords()
    for(const g of film.querySelectorAll('[data-piece]')){
     const start=from.get(g.dataset.piece),end=next.get(g.dataset.piece)
     if(!start||start.every((v,i)=>v===end[i]))continue
     const translate=([x,y])=>'translate('+x+'px,'+y+'px)'
-    animations.push(g.animate([{transform:translate(start)},{transform:translate(end)}],{duration:770,easing:'ease-in-out'}))
+    const path=[start,end]
+    // Keep the page strips clear of the missing record between Mon and Wed.
+    if(g.dataset.piece.startsWith('page')&&Math.abs(end[0]-start[0])>200){
+     const y=Math.min(start[1],end[1])-21
+     path.splice(1,0,[start[0]+57,y],[end[0]-57,y])
+    }
+    animations.push(g.animate(path.map(p=>({transform:translate(p)})),{duration:770,easing:'ease-in-out'}))
    }
   }
   controls()
@@ -148,8 +159,9 @@ const lecture=(()=>{
   halt()
   if(replay&&n>0)node('filmBoard').innerHTML=frames[n-1].art
   const from=coords()
+  const forward=replay||n>part
   part=n;playing=auto
-  draw(from);speak(auto)
+  draw(from,forward);speak(auto)
  }
  function setup(){
   halt()
@@ -173,7 +185,7 @@ const lecture=(()=>{
    <button type="button" id="filmPlay" data-movie="play" class="primary"></button>
    <button type="button" id="filmNext" data-movie="next">つぎへ</button></div>
    <div class="secondary">${data('again','ここを もう一度')}${data('voice','声')}</div>
-   <small id="voiceStatus" role="status"></small><div id="filmMore">${data('change','べつの れい')}${variant?data('variant',other?({together:'ぜんぶ みる',packs:'ボタンで みる',times:'おさらで みる',compare:'くだもので みる',carry:'たまで みる',fraction:'帯で みる'})[show.id]:variant.name):''}</div>
+   <small id="voiceStatus" role="status"></small><div id="filmMore">${data('change','べつの れい')}${variant?data('variant',other?({pour:'うつして みる',litre:'ますで みる',mean:'ならして みる',together:'ぜんぶ みる',packs:'ボタンで みる',times:'おさらで みる',compare:'くだもので みる',carry:'たまで みる',fraction:'帯で みる'})[show.id]:variant.name):''}</div>
    ${bridge}
    <div id="follow" hidden><div class="guide">ここまで。つぎは えらべるよ。</div>
    ${practice}<a href="../?topic=${show.topic}">じぶんで たしかめる</a>
