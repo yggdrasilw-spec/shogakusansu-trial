@@ -146,7 +146,7 @@ export function withRefutations(f){
 export function reviewLink(f,tip,registry,task){
   const r=f.review||f.quantityReview;
   const index=f.hypotheses.indexOf(tip);
-  const part=task?.oracle==='onCommonGrid'||task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor||task?.fractionProduct||task?.mixedNumber||task?.fractionDecimal||task?.benchmark||task?.volumeBox||task?.splitAngle)&&task.role==='transfer'?r.transfer:null;
+  const part=task?.oracle==='onCommonGrid'||task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor||task?.fractionProduct||task?.mixedNumber||task?.fractionDecimal||task?.benchmark||task?.cubicUnits||task?.volumeBox||task?.splitAngle)&&task.role==='transfer'?r.transfer:null;
   const topic=part?.topic||r.topics?.[index]||r.topic||f.topic,stage=part?.stage||r.stages?.[index]||r.stage||f.stage;
   const step=r.local?null:registry?.steps.find(([id,,...topics])=>id===stage&&topics.includes(topic));
   return {topic,step,guide:part?.guide||r.guides[index]||f.practice};
@@ -1126,7 +1126,44 @@ function withBoxVolume(f){
         {view:'solid',w:5,d:2,h:4},{view:'stack',w:4,d:3,h:2}]}};
 }
 
+function withCubicUnits(f){
+  // The ordinary pool asks 1..9 m³. Practice starts at 20 m³.
+  const specs=[['forward',12],['edge',4],['face',5],['inverse',15],
+    ['group',14],['inverse',17],['forward',16],['group',11],['inverse',13]];
+  const tasks=specs.map(([view,n],i)=>{
+    const retry=i>=7,base=f.items[retry?i-3:i],component=i===1||i===2,inverse=view==='inverse';
+    const amount=inverse?n*1000000:n;
+    const unit=component?'こ':inverse?'m³':'cm³';
+    const display=view==='edge'?'1 辺が 25 cm の立方体をすき間なく積んで、図の形を作りました。小さな立方体は全部で何こですか。':
+      view==='face'?'1 辺が 20 cm の立方体で、1 辺が 1 m の立方体を作ります。1 段に 25 こずつ、5 段重ねると何こですか。':
+      view==='group'?'1 こが 1 m³ の立方体が '+n+' こあります。合わせて何 cm³ ですか。':
+      inverse?amount.toLocaleString('en-US')+' cm³ は何 m³ ですか。':n+' m³ は何 cm³ ですか。';
+    const context=view==='edge'?'小さな立方体を 1 列から全体へ':view==='face'?'1 段の数から全体へ':display;
+    const predictions=view==='edge'?{H1:String(n)}:view==='face'?{H2:String(n*n)}:
+      i<4?{H1:String(inverse?amount/100:n*100),H2:String(inverse?amount/10000:n*10000)}:{};
+    const q={...base,quantity:true,edition:25,context,prompt:display,display,cubicUnits:{view,n,unit},
+      format:'integer',oracle:inverse?'quot':'mul',args:component?[n*n,n]:[amount,1000000],
+      answer:String(component?n**3:inverse?n:n*1000000),predictions,
+      ...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    if(!i)q.contrast={[predictions.H1]:2,[predictions.H2]:3};
+    if(component)Object.assign(q,{component:true,purpose:view==='edge'?'小さな立方体の数で確かめます。':'1 段の数が分かる図で確かめます。'});
+    if(i===3)q.purpose='単位を変える向きを逆にして確かめます。';
+    return q;
+  });
+  const hypotheses=['長さと同じ 100 倍で考えた場合','面積と同じ 10,000 倍で考えた場合'];
+  const title='体積の単位（m³ と cm³）',practice='1 辺が 1 m の立方体を、1 cm³ の立方体でうめます。横に何こ、奥に何列、高さは何段になりますか。';
+  return {...f,title,claim:title,practice,process:practice,hypotheses,models:hypotheses.join('／'),
+    items:tasks.slice(0,7),retryPair:tasks.slice(7),
+    observedScope:'m³ と cm³ の間で、整数になる換算を確かめます。式の理由や、L への換算は別に確かめます。',
+    quantityReview:{stage:'box-volume/6',stages:['box-volume/6','box-volume/3'],
+      topics:[f.topic,'s5-volume'],lesson:['buildbox','1 段から積み重ねる説明を見る'],
+      guides:['1 列に 100 こです。奥まで並べると何列になりますか。さらに何段重ねますか。',
+        '下の 1 段だけで 100 × 100 こです。高さ 1 cm の段を、1 m になるまで何段重ねますか。'],
+      transfer:{stage:'box-volume/6',guide:'1 m³ に 1 cm³ が何こ入るか考えましょう。その数で何組できるかを調べると、m³ に戻せます。'}}};
+}
+
 export function withQuantities(f){
+  if(f.code==='G5CUBUNIT')return withCubicUnits(f);
   if(f.code==='G5BOX')return withBoxVolume(f);
   if(f.code==='G4B3ANGLE')return withSplitAngles(f);
   if(f.code==='G5FEQ')return withFractionBenchmark(f);

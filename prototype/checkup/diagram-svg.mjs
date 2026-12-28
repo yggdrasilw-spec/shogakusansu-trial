@@ -707,7 +707,36 @@ function fractionDivisorDiagram({a,b,c,d,phase}){
   return svg;
 }
 
-function volumeDiagram({view,w,d,h}){
+function cubicUnitsDiagram({view,n}){
+  if(view==='edge')return volumeDiagram({view:'solid',w:n,d:n,h:n,metre:true});
+  if(view==='face')return volumeDiagram({view:'top',w:n,d:n,h:1});
+  if(view==='group'){
+    const {svg,text}=canvas(132,'1 こが 1 m³ の立方体が '+n+' こ。');
+    svg.style.fontSize='18px';
+    text(150,20,'1 こが 1 m³');
+    for(let i=0;i<n;i++){
+      const col=i%7,row=Math.floor(i/7);
+      const g=svgNode('g',{transform:'translate('+(11+40*col)+' '+(42+46*row)+')','data-cube':i});
+      for(const [points,fill] of [['0,0 21,0 21,21 0,21',pale],['0,0 9,-8 30,-8 21,0','#effafa'],['21,0 30,-8 30,13 21,21','#98cdd3']])
+        g.append(svgNode('polygon',{points,fill,stroke:ink}));
+      svg.append(g);
+    }
+    return svg;
+  }
+  if(view==='guide'){
+    const {svg,text}=canvas(180,'1 辺が 1 m の立方体。横、奥行き、高さはどれも 100 cm。');
+    svg.style.fontSize='18px';
+    for(const [points,fill] of [['90,52 188,52 188,150 90,150',pale],['90,52 135,18 233,18 188,52','#effafa'],['188,52 233,18 233,116 188,150','#98cdd3']])
+      svg.append(svgNode('polygon',{points,fill,stroke:ink}));
+    text(139,173,'100 cm');
+    text(80,106,'100 cm','end');
+    text(201,168,'100 cm','start');svg.lastChild.setAttribute('transform','rotate(-37 201 168)');
+    return svg;
+  }
+  return null;
+}
+
+function volumeDiagram({view,w,d,h,metre=false}){
   if(view==='stack'){
     const {svg,rect,text}=canvas(36+h*32,'1 段に '+w*d+' こずつ、同じ段が全部で '+h+' 段。');
     svg.style.fontSize='18px';
@@ -730,7 +759,7 @@ function volumeDiagram({view,w,d,h}){
   // Parallel projection. Draw only the three visible grids, sharing each boundary.
   const k=Math.min(32,222/(w+.65*d)),dx=k*.65,dy=k*.53;
   const x=55+(222-w*k-d*dx)/2,y=12+dy*d,bottom=y+h*k;
-  const {svg,text,line}=canvas(bottom+36,'1 cm³ の立方体を積んだ直方体。横 '+w+' cm、奥行き '+d+' cm、高さ '+h+' cm。');
+  const {svg,text,line}=canvas(bottom+36,metre?'1 辺 1 m の立方体。小さな立方体が横に '+w+' こ、奥に '+d+' 列、高さは '+h+' 段。':'1 cm³ の立方体を積んだ直方体。横 '+w+' cm、奥行き '+d+' cm、高さ '+h+' cm。');
   const point=(i,j,n)=>[x+k*i+dx*j,bottom-k*n-dy*j];
   function face(name,fill,cols,rows,at){
     const g=svgNode('g',{'data-face':name});
@@ -748,10 +777,10 @@ function volumeDiagram({view,w,d,h}){
   const a=x+w*k+12,b=a+dx*d;
   line(a,bottom+5,b,bottom+5-d*dy,accent,{'stroke-width':1.8});
   for(const [u,v] of [[a,bottom+5],[b,bottom+5-d*dy]])line(u-3,v-4,u+3,v+4,accent,{'stroke-width':1.8});
-  text(242,bottom+26,'奥行き '+d+' cm');
+  text(242,bottom+26,metre?'奥行き 1 m':'奥行き '+d+' cm');
   text(x-7,y+h*k/2-2,'高さ','end');
-  text(x-7,y+h*k/2+19,h+' cm','end');
-  text(x+w*k/2,bottom+26,'横 '+w+' cm');
+  text(x-7,y+h*k/2+19,metre?'1 m':h+' cm','end');
+  text(x+w*k/2,bottom+26,metre?'横 1 m':'横 '+w+' cm');
   return svg;
 }
 
@@ -949,6 +978,7 @@ function mixedNumberDiagram({w,r,d,phase}){
 }
 
 export function renderQuestionDiagram(q){
+  if(q.cubicUnits)return {prompt:q.display,svg:cubicUnitsDiagram(q.cubicUnits)};
   if(q.volumeBox)return {prompt:q.display,svg:volumeDiagram(q.volumeBox)};
   if(q.splitAngle)return {prompt:q.display,svg:splitAngleDiagram(q.splitAngle)};
   if(q.benchmark)return {prompt:q.display,svg:benchmarkDiagram(q.benchmark)};

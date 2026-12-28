@@ -94,7 +94,7 @@ test('invalid entries do not advance the diagnosis and a single correct quantity
   }
 });
 test('pre-update drafts keep the old arithmetic and cannot generate new tips or spurious choice warnings',()=>{
-  for(const f of [...families,...ratios,triangle,elapsed,...means,squares,division,product,exchange,decimals,quotients,fractionDivision,fractionProduct,mixedNumbers,reduction,commonGrid,fractionDecimal,angles,volume])for(const key of ['H1','H2']){
+  for(const f of [...families,...ratios,triangle,elapsed,...means,squares,division,product,exchange,decimals,quotients,fractionDivision,fractionProduct,mixedNumbers,reduction,commonGrid,fractionDecimal,angles,volume,cubic])for(const key of ['H1','H2']){
     const r=run(f);r.answer(r.q.predictions[key]);
     delete r.s.activeEdition;
     const old=r.q;assert.equal(old,f.items.find(q=>q.id===old.id).legacy);
@@ -365,6 +365,62 @@ test('column exchange practice, external links, and hints never count as indepen
   }
 });
 const quotients=bank.families.find(f=>f.code==='G5DIVCALC');
+const cubic=bank.families.find(f=>f.code==='G5CUBUNIT');
+test('cubic conversion uses both directions and separates row and layer counts from unit labels',()=>{
+  const tasks=[...cubic.items,...cubic.retryPair],keys=[12000000,64,125,15,14000000,17,16000000,11000000,13];
+  assert.equal(tasks.length,9);assert.equal(new Set(tasks.map(q=>q.id)).size,9);
+  for(const [i,q] of tasks.entries()){
+    const {n,view}=q.cubicUnits;
+    assert.equal(q.edition,25);assert.equal(q.answer,String(keys[i]));
+    const [num,den]=E.oracle(q);assert.equal(num,BigInt(keys[i])*den);
+    assert.equal(M.responseUnit(q),['cm³','こ','こ','m³','cm³','m³','cm³','cm³','m³'][i]);
+    if(q.component)assert.equal(n*(i===1?25:20),100);
+    else {assert.ok(n>9&&n<20);assert.equal(keys[i],view==='inverse'?n:n*100**3);}
+    for(const v of Object.values(q.predictions))assert.notEqual(v,q.answer);
+  }
+  const registry={steps:[['box-volume/6','',cubic.topic],['box-volume/3','','s5-volume']]};
+  for(const [i,stage] of [[0,6],[1,3]])assert.equal(reviewLink(cubic,cubic.hypotheses[i],registry).step[0],'box-volume/'+stage);
+  assert.equal(reviewLink(cubic,null,registry,cubic.items[5]).step[0],'box-volume/6');
+});
+test('a length or area factor needs a distinct block count and the same factor in reverse',()=>{
+  for(const seq of [['1200','64','150000'],['120000','125','1500'],['120000','25','15'],['1200','4','1500'],['120000','5','1500']]){
+    const r=run(cubic);for(const v of seq)r.answer(v);assert.equal(r.tip,null);assert.equal(r.o.focusAttempts,2);
+  }
+  for(const [a,i,b,c] of [['１，２００',1,'4','150,000'],['120000',2,'２５','1,500']]){
+    for(const mode of ['match','hint','reading','input','unsure','support','guess','skip']){
+      const r=run(cubic);
+      for(const v of ['12,0000','12,000,000 cm³','1200.0','12/1'])assert.throws(()=>r.answer(v),/invalid_input/);
+      assert.equal(r.s.answers.length,0);
+      r.answer(a);assert.equal(r.q,cubic.items[i]);assert.equal(r.tip,null);
+      if(mode==='hint')r.act('hint');else r.answer(b,mode==='match'?null:mode);
+      assert.equal(r.tip,null);assert.equal(r.o.focusAttempts,1);
+      if(r.q){assert.equal(r.q,cubic.items[3]);r.answer(c);}
+      assert.equal(r.tip,mode==='match'?cubic.hypotheses[i-1]:null);
+      assert.equal(r.o.pendingDate,null);
+    }
+  }
+});
+test('a fresh pair including the inverse conversion is needed after support, pause or error',()=>{
+  const f=cubic,code=f.code;
+  for(const second of [false,true])for(const mode of ['wrong','hint','input','reading','support','guess','unsure']){
+    const r=run(f);r.answer('１２，０００，０００');assert.equal(r.o.status,'more');
+    r.act('independent',{code});if(second)r.answer('14,000,000');
+    if(mode==='hint')r.act('hint');else if(mode==='wrong')r.answer(second?'1700':'1400');else r.answer(r.q.answer,mode);
+    assert.equal(r.o.pendingDate,null);
+    if(r.s.step==='summary')r.act('practice',{code});
+    const n=r.s.answers.length;r.act('external');assert.equal(r.s.answers.length,n);
+    r.act('independent',{code});
+    for(const q of f.retryPair){assert.equal(r.q,q);assert.equal(r.o.pendingDate,null);r.answer(q.answer);}
+    const due=t+2*E.DAY;
+    assert.equal(r.o.status,'independent');assert.equal(r.o.pendingDate,due);
+    const later=at=>E.transition(bank,r.s,'delayed',{revision:r.s.revision,code},at);
+    assert.throws(()=>later(due-1),/not_due/);
+    const d=later(due);assert.equal(E.current(bank,d),f.items[6]);
+    const done=E.transition(bank,d,'answer',{revision:d.revision,value:'16000000',reason:second?'support':null},due);
+    assert.equal(E.observation(bank,done,code,due).status,second?'independent':'delayed');
+  }
+});
+
 const volume=bank.families.find(f=>f.code==='G5BOX');
 test('each solid is full, two different partial counts stay wrong and all nine answers match a cube count',()=>{
   const tasks=[...volume.items,...volume.retryPair];
