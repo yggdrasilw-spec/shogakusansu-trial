@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto')
 process.chdir(__dirname)
-const scripts=['components','lesson','lecture-data','teaching-parts','collections','measure-parts','measures','unit-scenes','fraction-scenes','whole-scenes','group-scenes','clock-scenes','length-scenes','area-scenes','scale-scenes','place-scenes','integer-scenes','fact-scenes','pencil-scenes','quotient-scenes','exchange-parts','exchange-scenes','lecture-boards'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')
+const scripts=['components','lesson','lecture-data','teaching-parts','collections','measure-parts','measures','unit-scenes','fraction-scenes','whole-scenes','group-scenes','clock-scenes','length-scenes','area-scenes','scale-scenes','place-scenes','integer-scenes','fact-scenes','pencil-scenes','quotient-scenes','exchange-parts','exchange-scenes','decimal-parts','decimal-scenes','lecture-boards'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')
 const {sequence,shows,variants,mlDigits}=vm.runInNewContext(scripts+';({sequence,shows,variants,mlDigits})',{structuredClone})
 const examples=id=>shows.find(s=>s.id===id).examples
 const amounts=examples('together').map(([a,b,swap])=>swap?[b,a]:[a,b])
@@ -21,6 +21,40 @@ for(const g of shows)for(const alt of variants[g.id]?[false,true]:[false])g.exam
  }
  const end=stages.at(-1)
  const pieces=(f,id)=>f.art.split('data-piece="'+id).length-1
+ if(['hundredths','pointsum','growten','splitten'].includes(g.id)){
+  assert.equal(g.examples.length,3)
+  assert.equal(new Set(g.examples).size,3)
+  assert(variants[g.id])
+  const altStages=sequence(g,i,!alt)
+  assert(stages.some((s,k)=>s.art!==altStages[k]?.art))
+  if(g.id==='hundredths'){
+   assert([2,5,9].includes(value))
+   assert(end.art.includes('0.0'+value))
+   if(alt)assert(end.art.includes('translate('+(25+35*value)+' 112)'))
+   else assert.equal(end.art.match(/fill="#bdeee1"/g)?.length,value)
+  }else if(g.id==='pointsum'){
+   assert([30,230,320].includes(value))
+   assert(end.art.includes('0.2 ＋ 0.'+String(value/10).padStart(2,'0')+' ＝ 0.'+(20+value/10)))
+   if(alt)assert.equal(pieces(end,'small'),20+value/10)
+   else {
+    assert.equal(pieces(end,'dot'),3)
+    assert(stages[2].art.includes('0.2 ＝ 0.20'))
+   }
+  }else{
+   const up=g.id==='growten',size=[24,34,4][i]
+   const part='0.'+String(size).padStart(2,'0'),whole=Math.floor(size/10)+'.'+size%10
+   assert.equal(value,up?part:whole)
+   assert(end.art.includes(up?part+' × 10 ＝ '+whole:whole+' ÷ 10 ＝ '+part))
+   assert.equal(pieces(stages[1],'cut'),10)
+   assert.equal(pieces(end,'cut'),10)
+   // Gold cells belong to one row or the ten matching lengths in one column.
+   for(const k of [2,3]){
+    const gold=(stages[k].art.match(/fill="#ffb54e"/g)||[]).length
+    assert.equal(gold,(k===2)===up?size:10)
+   }
+   assert.equal(pieces(stages[5],alt?'redPoint':'slide'),alt?1:size>9?2:1)
+  }
+ }
  if(['chainadd','pastzero','tensrow','addrows'].includes(g.id)){
   const [a,b]=value
   const examples={chainadd:[[146,154],[146,153],[146,155]],pastzero:[[302,117],[300,117],[1000,117]],

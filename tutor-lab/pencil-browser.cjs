@@ -4,10 +4,17 @@ const prep=require(path.join(exercise,'prep-data.js')),column=require(path.join(
 const multiply=require(path.join(exercise,'written-multiply-data.js')),division=require(path.join(exercise,'grade-four-division.js'))
 const routes=require(path.join(exercise,'db-links.js')).exerciseSteps
 const {chromium}=require('playwright'),server=require('./preview.cjs')()
-const shows=require('./lecture-data.js').filter(s=>['addpen','subpen','mulpen','divpen','midzero','trydigit','putback','restunit','chainadd','pastzero','tensrow','addrows'].includes(s.id))
-assert.equal(shows.length,12)
+const shows=require('./lecture-data.js').filter(s=>['addpen','subpen','mulpen','divpen','midzero','trydigit','putback','restunit','chainadd','pastzero','tensrow','addrows','hundredths','pointsum','growten','splitten'].includes(s.id))
+assert.equal(shows.length,16)
 // Compare with the real practice engines without loading any learner state.
-function expected(id,[a,b]){
+function expected(id,value){
+ if(id==='hundredths')return {answer:'0.0'+value}
+ if(id==='pointsum')return {answer:'0.'+(20+value/10)}
+ if(id==='growten'||id==='splitten'){
+  const ref=require(path.join(exercise,'grade-five-decimal-structure-data.js'))
+  return {answer:ref.valueAt(value,id==='growten'?1:-1)}
+ }
+ const [a,b]=value
  if(id==='chainadd'||id==='pastzero'){
   const written=require(path.join(exercise,'written-data.js'))
   const p={a,b,op:id==='chainadd'?'＋':'−'}
@@ -97,7 +104,39 @@ function expected(id,[a,b]){
     if(dir<0)return
     frames++
     voices.add(clips[f.spoken])
-    const [a,b]=show.examples[j]
+    const input=show.examples[j]
+    if(['hundredths','pointsum','growten','splitten'].includes(id)){
+     const art=board().textContent
+     if(k===total-1)check(art.includes(m.answer),label+' result')
+     if(id==='hundredths'){
+      if(alt&&k===3)check(board().querySelector('[data-piece="marker18"]').transform.baseVal[0].matrix.e===25+input*35,label+' tick')
+     }else if(id==='pointsum'){
+      if(alt&&k>=1)check(board().querySelectorAll('[data-piece^="small"]').length===20+input/10,label+' cells')
+      if(!alt&&k===total-1)check([...board().querySelectorAll('[data-piece^="dot"]')].every(el=>el.transform.baseVal[0].matrix.e===264),'align')
+     }else{
+      const distance=id==='growten'?1:-1
+      if(k===1||k===total-1)check(board().querySelectorAll('[data-piece^="cut"]').length===10,'ten ribbons')
+      if(k===5&&dir===1)check(motion.length>0,'motion')
+      if(k===6){
+       const pos=q=>q.transform.baseVal[0].matrix.e
+       if(alt){
+        const mark=pos(board().querySelector('[data-piece="redPoint"]'))
+        check(mark===200+distance*39.5,'point marker')
+       }else{
+        const bottom=[...board().querySelectorAll('text')].filter(x=>x.getAttribute('y')==='167'||x.parentNode.dataset.piece?.startsWith('slide'))
+        const columns=['','','']
+        for(const e of bottom){
+         const i=[83,196,284].indexOf(e.hasAttribute('x')&&Number(e.getAttribute('x'))||pos(e.parentNode))
+         check(i>=0&&columns[i]==='','place collision')
+         columns[i]=e.textContent
+        }
+        check(columns[0]+'.'+columns.slice(1).join('')===m.answer,label+' value')
+       }
+      }
+     }
+     return
+    }
+    const [a,b]=input
     const at=(x,y)=>board().querySelector('text[x="'+x+'"][y="'+y+'"]')?.textContent
     const count=name=>board().querySelectorAll('[data-piece^="'+name+'"]').length
     if(id==='chainadd'||id==='pastzero'){

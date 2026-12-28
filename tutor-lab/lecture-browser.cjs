@@ -61,7 +61,7 @@ const shows=require('./lecture-data.js'),out=path.resolve(__dirname,'../../sansu
   await go(g.id)
   if(await p.locator('[data-movie=voice]').getAttribute('aria-pressed')==='true')await click('voice')
   assert.equal(await p.locator('#movie input').count(),0)
-  if(['together','packs','times','pour','litre','mean','milli','tenths','parts','point','farther','join','redivide','ribbon','boundary','unbundle','quotient','integers','reduce','common','order','hands','hours','seconds','elapsed','align','copy','centimetre','millimetre','pace','patch','squareunit','rectangle','interval','offset','needle','kilo','hundred','emptyplace','hundredrest','thousand','parity','multiple','divisor','greatest','twos','gridstep','inverse','meeting','addpen','subpen','mulpen','divpen','midzero','trydigit','putback','restunit','chainadd','pastzero','tensrow','addrows'].includes(g.id)){
+  if(['together','packs','times','pour','litre','mean','milli','tenths','parts','point','farther','join','redivide','ribbon','boundary','unbundle','quotient','integers','reduce','common','order','hands','hours','seconds','elapsed','align','copy','centimetre','millimetre','pace','patch','squareunit','rectangle','interval','offset','needle','kilo','hundred','emptyplace','hundredrest','thousand','parity','multiple','divisor','greatest','twos','gridstep','inverse','meeting','addpen','subpen','mulpen','divpen','midzero','trydigit','putback','restunit','chainadd','pastzero','tensrow','addrows','hundredths','pointsum','growten','splitten'].includes(g.id)){
    await p.setViewportSize({width:320,height:720})
    await click('change')
    await click('variant')
@@ -98,6 +98,29 @@ const shows=require('./lecture-data.js'),out=path.resolve(__dirname,'../../sansu
    assert.equal(new URL(p.url()).hash,'#'+g.route)
    await p.waitForSelector('#app .lesson-panel')
    await shot('return-'+g.id)
+   if(['hundredths','pointsum','growten'].includes(g.id)){
+    if(g.id==='hundredths'){
+     const slider=p.locator('#g4next-range')
+     for(let n=0;n<7;n++)await slider.press('ArrowRight')
+     assert.equal(await slider.inputValue(),'7')
+    }
+    await p.locator('#g4next-trace').tap()
+    await shot('marked-'+g.id)
+   }
+   if(g.id==='splitten'){
+    // The existing exercise introduces the inverse by showing x10 first.
+    await p.locator('#g5-dp-move-left').tap()
+    await p.locator('#g5-check').press('Enter')
+    await p.locator('#g5-next').tap()
+    assert.match(await p.locator('#app .lesson-panel').innerText(),/1\/10/)
+    await p.locator('#lesson-action-note[data-action-cue="choose"]').waitFor()
+    assert.doesNotMatch(await p.locator('#lesson-action-note').innerText(),/左へ|右へ/)
+    await p.locator('#g5-dp-move-right').press('Enter')
+    assert.match(await p.locator('#app .lesson-panel').innerText(),/0\.095/)
+    await shot('marked-'+g.id)
+    await p.locator('#g5-check').tap()
+    await p.locator('#g5-next').waitFor()
+   }
    if(['midzero','trydigit','restunit'].includes(g.id)){
     await p.locator('#g4next-trace').tap()
     await shot('marked-'+g.id)

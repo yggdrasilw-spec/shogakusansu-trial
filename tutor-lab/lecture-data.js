@@ -70,5 +70,9 @@ const shows=[
  ["pastzero","o3-addsub-large","0を またいで ひく","左から 順に ほどく","tb-o3-addsub-large","written/7",[[302,117],[300,117],[1000,117]],"ひとつ左が空ならさらに左を探す。十や百は10個にした後、1個を右へ渡すので9個残る。","hikizan_hissan buildSteps / WrittenData.plan"],
  ["tensrow","o3-mul-column","2だん目の ばしょ","十の位から 書くわけ","s3-mul-two","written-multiply/7",[[12,12],[12,22],[12,32]],"12個ずつ10組、20組、30組と束ねる。2段目に書いた数は十の束の本数なので一の位は空ける。","app-6 kakezan buildTable / drawArrow / WrittenMultiplyData.part"],
  ["addrows","o3-mul-column","2だんを 足すわけ","2つで ぜんぶ","s3-mul-two","written-multiply/8",[[23,12],[23,13],[23,14]],"23個ずつを十組と残りに分ける。どちらも全部に含めて同じ位で足す。","app-6 kakezan advanceStep / WrittenMultiplyData.phases"],
+ ["hundredths","f4-dec-relative","0.01の 大きさ","0.1を 10等分","tb-f4-dec-relative","decimal-place/2",[2,5,9],"0.1の1列を10等分し、同じ長さを数直線の目盛りに写す。","GradeFourDecimals.partition / strip"],
+ ["pointsum","f4-dec-addsub","点を そろえて たす","0.2と 0.20","tb-f4-dec-addsub","grade-four-decimal-add-sub/1",[30,230,320],"0.2は同じ広さのまま0.20と書ける。小数点をそろえた各列の単位を確かめる。","GradeFourDecimals.ledger / addpen"],
+ ["growten","f4-dec-times","小数を 10倍","同じ 長さを 10本","tb-f4-dec-times","decimal-place/9",["0.24","0.34","0.04"],"同じ長さのリボン10本を並べる。位の変化を数字と小数点の両方から見る。","10bai.html decimalShift / movableDigitsForDecimal"],
+ ["splitten","n5-scale10","小数を 10で わる","10等分した 1本分","s5-scale-tenth","decimal-structure/1",["2.4","3.4","0.4"],"リボンの10等分を元に戻す。0.4から0.04になるときの0に注目する。","10bai.html displayMapForDecimal / decimalShift"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows

@@ -208,6 +208,11 @@ function fractions(row,grid){
 }
 
 const variants={
+ hundredths:{"name":"目もりで みる","heading":"目もり","base":"tenths","reason":"0.1を1と取り違える→0から0.1までの間だけを分け直す"},
+ pointsum:{"name":"ますを 集める","heading":"ます","base":"hundredths","reason":"右端をそろえる→0.01を1ますとして集める"},
+ growten:{"name":"点を 動かす","heading":"点","base":"hundredths","reason":"末尾に0を足す→点を固定した数字の移動と、数字を固定した点の移動を対比"},
+ splitten:{"name":"点を 動かす","heading":"点","base":"growten","reason":"0の不足→小数点を動かした数と空位を埋めた位取り表を対比"},
+
  chainadd:{"name":"金額で みる","heading":"金額","base":"addpen","reason":"同じ1を二度足す→10円と100円を両替して区別"},
  pastzero:{"name":"金額で みる","heading":"金額","base":"subpen","reason":"10のまま引く→1枚くずした後の金額を確認"},
  tensrow:{"name":"位で みる","heading":"位","base":"mulpen","reason":"2段目を一から書く→十のまとまりを位の表に置く"},
@@ -278,6 +283,9 @@ function sequence(show,index,alt){
  switch(show.id){
   case 'addpen':case 'mulpen':return writtenGain(value,show.id==='mulpen',alt)
   case 'subpen':return writtenLoss(value,alt)
+  case 'hundredths':return hundredthStory(value,alt)
+  case 'pointsum':return alignDecimalStory(value,alt)
+  case 'growten':case 'splitten':return shiftDecimalStory(value,alt,show.id==='splitten')
   case 'chainadd':return exchangeStory(value,alt,false)
   case 'pastzero':return exchangeStory(value,alt,true)
   case 'tensrow':return productStory(value,alt,false)
