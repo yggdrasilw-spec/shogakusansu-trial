@@ -94,7 +94,7 @@ test('invalid entries do not advance the diagnosis and a single correct quantity
   }
 });
 test('pre-update drafts keep the old arithmetic and cannot generate new tips or spurious choice warnings',()=>{
-  for(const f of [...families,...ratios,triangle,elapsed,...means,squares,division,product,exchange,decimals,quotients,fractionDivision,fractionProduct,mixedNumbers,reduction])for(const key of ['H1','H2']){
+  for(const f of [...families,...ratios,triangle,elapsed,...means,squares,division,product,exchange,decimals,quotients,fractionDivision,fractionProduct,mixedNumbers,reduction,commonGrid])for(const key of ['H1','H2']){
     const r=run(f);r.answer(r.q.predictions[key]);
     delete r.s.activeEdition;
     const old=r.q;assert.equal(old,f.items.find(q=>q.id===old.id).legacy);
@@ -365,6 +365,104 @@ test('column exchange practice, external links, and hints never count as indepen
   }
 });
 const quotients=bank.families.find(f=>f.code==='G5DIVCALC');
+const commonGrid=bank.families.find(f=>f.code==='G5COMMON');
+test('minimum denominators keep all original boundaries and the selected fraction keeps its length',()=>{
+  const tasks=[...commonGrid.items,...commonGrid.retryPair];
+  const key=(b,d)=>[b,d].sort((x,y)=>x-y).join(':');
+  const pairs=new Set(commonGrid.items.map(q=>key(...q.legacy.prompt.match(/\d+/g).slice(0,2).map(Number))));
+  const oldF=bank.families.find(f=>f.code==='F');
+  for(const q of oldF.items)pairs.add(key(...Array.from(q.prompt.matchAll(/\/(\d+)/g),m=>Number(m[1]))));
+  // Unordered denominator pairs in the common lecture, worked example
+  // and all four exercise modes of fraction-add-subtract/3 at b719363.
+  for(const [b,d] of [[2,3],[2,4],[4,6],[2,5],[3,4],[5,6],[6,8],[4,9],[4,8],[5,8],[3,9],[5,7],[7,14],
+    [6,7],[4,10],[6,10],[9,12],[7,8],[8,9],[3,5],[4,5],[5,9],[4,12],[3,7],[6,9],[5,12],[8,12],[3,8],[4,7],[7,9]])pairs.add(key(b,d));
+  const expected=['40','8','28','30','56','20/30','25/60','48','33/55'];
+  for(const [i,q] of tasks.entries()){
+    const {a,b,c,d,phase}=q.commonGrid;
+    assert.equal(q.edition,20);assert.equal(q.answer,expected[i]);assert.equal(!!q.component,i===1||i===2);
+    assert.equal(M.responseUnit({...q,format:'decimal'}),q.component?'等分':null);
+    assert.ok(!pairs.has(key(b,d)),q.context);pairs.add(key(b,d));
+    for(const [n,k] of [[a,b],[c,d]])if(!q.component){
+      assert.ok(n>0&&n<k);for(let j=2;j<=n;j++)assert.ok(n%j||k%j);
+    }
+    const [n,k]=E.oracle(q).map(Number);
+    const m=Array.from({length:b*d},(_,j)=>j+1).find(j=>j%b===0&&j%d===0);
+    if([5,6,8].includes(i)){
+      assert.equal(k,m);assert.equal(n+'/'+k,q.answer);
+      assert.equal(phase,i===5?'top':i===8?'bottom':'left');
+      assert.equal(n*(i===8?d:b),k*(i===8?c:a));
+    }else{
+      assert.equal(k,1);assert.equal(n,m);assert.equal(n,Number(q.answer));
+    }
+    for(const [h,v] of Object.entries(q.predictions)){
+      assert.notEqual(v,q.answer);
+      if(h==='H1'){assert.equal(Number(v),b*d);assert.equal(v%m,0);}
+      else {assert.equal(Number(v),Math.max(b,d));assert.ok(v%b||v%d);}
+    }
+  }
+});
+test('nonminimal grids differ from unusable ones, including a multiple other than the product',()=>{
+  const f=commonGrid;
+  for(const [a,b,c] of [['80','8','90'],['10','28','15'],['120','16','90'],['10','14','30'],['80','16','15'],['8','14','15']]){
+    const r=run(f);r.answer(a);r.answer(b);r.answer(c);assert.equal(r.tip,null);assert.equal(r.o.focusAttempts,2);
+  }
+  for(const [a,i,b,c] of [['８０',1,'１６','90'],['10',2,'14','15']]){
+    for(const mode of ['match','hint','reading','input','unsure','support','guess','skip']){
+      const r=run(f);r.answer(a);assert.equal(r.q,f.items[i]);assert.equal(r.tip,null);
+      for(const v of ['16.0','9等分','8/1'])assert.throws(()=>r.answer(v),/invalid_input/);
+      assert.equal(r.s.answers.length,1);
+      if(mode==='hint')r.act('hint');else r.answer(b,mode==='match'?null:mode);
+      assert.equal(r.tip,null);assert.equal(r.o.focusAttempts,1);
+      if(r.q){assert.equal(r.q,f.items[3]);r.answer(c);}
+      assert.equal(r.tip,mode==='match'?f.hypotheses[i-1]:null);
+      assert.equal(r.o.pendingDate,null);
+    }
+    const r=run(f),survey=E.transition(bank,E.create(),'start',{grade:5,revision:0},t);
+    Object.assign(r.s,{scope:survey.scope,queue:['G5FEQ'],routing:{...survey.routing,frontier:5,
+      why:{kind:'breadth',to:f.code,item:r.q.id},tallies:{5:{anchors:1,correct:0}}}});
+    for(const v of [a,b,c])r.answer(v);
+    assert.equal(r.s.routing.practice.code,f.code);assert.equal(r.s.routing.detours,0);
+    assert.deepEqual(r.o.gridProgress,i===1?['multiple','multiple']:[]);
+  }
+  for(const a of ['0','8','48','120','160']){
+    const r=run(f);r.answer(a);assert.equal(r.q,f.items[Number(a)>=120?1:2]);assert.equal(r.s.answers[0].matches,undefined);
+  }
+});
+test('preserved size and correct unit give distinct evidence, neither suffices on its own',()=>{
+  for(const [v,key] of [['2/3','size'],['2/30','unit'],['40/60','multiple'],['2/10',null],['21/30','unit'],['２０／３０',null]]){
+    const r=run(commonGrid);r.answer('40');r.act('independent',{code:commonGrid.code});r.answer('56');
+    for(const bad of ['16','2/0','0.67'])assert.throws(()=>r.answer(bad),/invalid_input/);
+    r.answer(v);assert.deepEqual(r.o.gridProgress,key?[key]:[]);assert.equal(r.tip,null);
+    assert.equal(r.o.pendingDate,v==='２０／３０'?t+2*E.DAY:null);
+    assert.equal(r.s.answers.at(-1).sameValue,undefined);
+  }
+});
+test('a minimum denominator and a rewritten fraction are required before the delayed check',()=>{
+  const f=commonGrid,code=f.code;
+  for(const second of [false,true])for(const mode of ['wrong','hint','input','reading','support','guess','unsure']){
+    const r=run(f);r.answer('40');assert.equal(r.o.status,'more');
+    r.act('independent',{code});if(second)r.answer('56');
+    if(mode==='hint')r.act('hint');else if(mode==='wrong')r.answer(second?'2/3':'112');else r.answer(r.q.answer,mode);
+    assert.equal(r.o.pendingDate,null);
+    if(r.s.step==='summary')r.act('practice',{code});
+    const n=r.s.answers.length;r.act('external');assert.equal(r.s.answers.length,n);
+    r.act('independent',{code});
+    for(const q of f.retryPair){assert.equal(r.q,q);assert.equal(r.o.pendingDate,null);r.answer(q.answer);}
+    const due=t+2*E.DAY;
+    assert.equal(r.o.status,'independent');assert.equal(r.o.pendingDate,due);
+    const later=at=>E.transition(bank,r.s,'delayed',{revision:r.s.revision,code},at);
+    assert.throws(()=>later(due-1),/not_due/);
+    const d=later(due);assert.equal(E.current(bank,d),f.items[6]);
+    const done=E.transition(bank,d,'answer',{revision:d.revision,value:'25/60',reason:second?'support':null},due);
+    assert.equal(E.observation(bank,done,code,due).status,second?'independent':'delayed');
+  }
+  const r=run(f);r.answer('40');
+  for(const pair of [f.items.slice(4,6),f.retryPair]){
+    r.act('independent',{code});assert.equal(r.q,pair[0]);r.answer(pair[0].answer);r.act('hint');
+  }
+  assert.equal(E.nextCheck(f,r.s,bank),undefined);assert.equal(r.o.pendingDate,null);
+});
+
 const reduction=bank.families.find(f=>f.code==='G5REDUCE');
 test('simplification checks lowest terms independently, and only the grouping probe requests an integer',()=>{
   const tasks=[...reduction.items,...reduction.retryPair];

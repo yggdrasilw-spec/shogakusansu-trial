@@ -707,6 +707,30 @@ function fractionDivisorDiagram({a,b,c,d,phase}){
   return svg;
 }
 
+function commonGridDiagram({a,b,c,d,phase,grid}){
+  const pair=b+' 分の '+a+' と '+d+' 分の '+c;
+  if(phase==='minimum'||phase==='left'){
+    const {svg,line}=canvas(82,'左から '+pair);
+    const {mark,frac}=fractionMarks(svg,line);
+    frac(81,41,a,b);mark(150,41,'と',18);frac(219,41,c,d);
+    return svg;
+  }
+  const {svg,rect,text,line}=canvas(grid?181:150,'同じ長さの帯。'+(a?'色の部分は上から '+pair:'上は '+b+' 等分、下は '+d+' 等分。')+
+    (grid?'点線を足して両方を '+grid+' 等分。':''));
+  const band=(y,n,k,label)=>{
+    text(150,y-12,label+(grid?'　もとは ':'　')+(n?n+'/'+k:k+' 等分'));
+    for(let j=0;j<k;j++)rect(15+j*270/k,y,270/k,35,j<n?'#65b9cb':'#fff');
+    if(grid)for(let j=1;j<grid;j++){
+      if(j*k%grid===0)continue;
+      const x=15+270*j/grid;
+      line(x,y,x,y+35,ink,{'stroke-dasharray':'4 3','stroke-width':1.5});
+    }
+  };
+  band(32,a,b,'上');band(105,c,d,'下');
+  if(grid)text(150,169,'点線でそろえると '+grid+' 等分');
+  return svg;
+}
+
 function reductionDiagram({n,d,phase}){
   if(phase==='reduce'||phase==='continue'){
     const more=phase==='continue';
@@ -786,6 +810,7 @@ function mixedNumberDiagram({w,r,d,phase}){
 }
 
 export function renderQuestionDiagram(q){
+  if(q.commonGrid)return {prompt:q.display,svg:commonGridDiagram(q.commonGrid)};
   if(q.reduction)return {prompt:q.display,svg:reductionDiagram(q.reduction)};
   if(q.mixedNumber)return {prompt:q.display,svg:mixedNumberDiagram(q.mixedNumber)};
   if(q.fractionProduct)return {prompt:q.display,svg:fractionProductDiagram(q.fractionProduct)};

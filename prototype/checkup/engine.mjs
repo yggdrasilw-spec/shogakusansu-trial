@@ -65,6 +65,12 @@ export function oracle({oracle:op,args}) {
       const index=[0,1,2].find(i=>values[2+i*3]===1n&&values[3+i*3]===a&&values[4+i*3]===b);
       return [BigInt(index+1),1n];
     }
+    case 'leastGrid': case 'onCommonGrid': {
+      let x=a,y=b;
+      while(y)[x,y]=[y,x%y];
+      const m=a/x*b;
+      return op==='leastGrid'?[m,1n]:[c*m/d,m];
+    }
     case 'groupsOf': return [a/b,1n];
     case 'lowestTerms': {
       let x=a,y=b;
@@ -114,12 +120,28 @@ const split = (q,hypotheses) => {
   const known=hypotheses.filter(h=>rational(values[h]));
   return known.flatMap((a,i)=>known.slice(i+1).filter(b=>!matchesForm(q,values[a],values[b]))).length;
 };
+function gridEvidence(q,value,expected){
+  if(!q.commonGrid||!value)return null;
+  const fraction=q.oracle==='onCommonGrid',den=fraction?value[1]:value[0];
+  if(fraction&&den===expected[1])return 'unit';
+  if(fraction&&!equal(value,expected))return null;
+  const [b,d]=q.args.map(BigInt);
+  if(den>0n&&den%b===0n&&den%d===0n)return 'multiple';
+  return fraction?'size':null;
+}
 export function chooseProbe(family, answer) {
   // A reviewed contrast varies just the part implicated by this response.
   const plan=family.items[0].contrast;
   // Any unfinished equivalent answer warrants a check of when to stop.
   // The halving hypothesis still requires the specific written pair.
   const anchor=family.items[0];
+  if(anchor.commonGrid){
+    const v=rational(answer);
+    if(v&&v[1]===1n&&!equal(v,oracle(anchor))){
+      const common=gridEvidence(anchor,v,oracle(anchor));
+      return family.items[common==='multiple'?1:2];
+    }
+  }
   if(anchor.reduction&&equalValue(anchor.answer,answer)&&!matchesForm(anchor,anchor.answer,answer))return family.items[2];
   const contrast=plan&&Object.entries(plan).find(([v])=>matchesForm(family.items[0],v,answer));
   if(contrast&&family.items[contrast[1]-1]?.role==='probe')return family.items[contrast[1]-1];
@@ -498,6 +520,8 @@ function considerPractice(bank,s,f) {
   if(f.items[0].mixedNumber)return false;
   // Unfinished simplification is not evidence of a fraction comparison error.
   if(f.items[0].reduction)return false;
+  // A usable nonminimal denominator does not establish a comparison gap.
+  if(f.items[0].commonGrid)return false;
   const allowed=hardPrerequisites[f.target]||[];
   const candidates=bank.families.filter(p=>allowed.includes(p.target)&&s.queue.includes(p.code)&&
     !s.seen.includes(p.items[0].id)&&p.grade<=f.grade&&p.grade>=f.grade-2);
@@ -663,6 +687,7 @@ export function observation(bank,s,code,now) {
   const status=delayed ? 'delayed' : pair ? 'independent' : supported.length||practice.length ? 'supported' : observed.length ? 'more' : 'unseen';
   return {status,attempts:observed.length,correct:observed.filter(e=>e.result==='correct').length,
     focusAttempts:own.length,focusCorrect:own.filter(e=>e.result==='correct').length,
+    ...(f.items[0].commonGrid?{gridProgress:own.filter(e=>e.gridEvidence).map(e=>e.gridEvidence)}:{}),
     ...(f.items[0].reduction?{unfinished:own.filter(e=>e.sameValue).length}:{}),
     component:rows.find(e=>e.component),
     focusWrong:own.filter(e=>e.result==='wrong').length,
@@ -748,7 +773,7 @@ export function transition(bank,input,action,args={},now=Date.now()) {
     case 'answer': {
       if(input.step!=='question'||!old) throw Error('wrong_screen');
       const reason=['reading','input','skip','guess','unsure','support'].includes(args.reason)?args.reason:null;
-      const wholeNumber=old.reduction?.phase==='groups'||!!old.mixedNumber||old.columnProduct||old.exchange||(old.decimalProduct&&old.component)||old.decimalQuotient?.phase==='pieces'||old.fractionProduct?.phase==='bottom';
+      const wholeNumber=old.oracle==='leastGrid'||old.reduction?.phase==='groups'||!!old.mixedNumber||old.columnProduct||old.exchange||(old.decimalProduct&&old.component)||old.decimalQuotient?.phase==='pieces'||old.fractionProduct?.phase==='bottom';
       if(wholeNumber&&typeof args.value==='string'){
         const digits=args.value.normalize('NFKC').trim();
         if(/^\d{1,3}(,\d{3})+$/.test(digits))args={...args,value:digits.replaceAll(',','')};
@@ -769,15 +794,18 @@ export function transition(bank,input,action,args={},now=Date.now()) {
       }
       if((scored||reason==='guess')&&(!value||old.choices&&!old.choices.some(choice=>equalValue(choice,args.value)))) throw Error('invalid_input');
       const simplify=old.oracle==='lowestTerms';
-      if(simplify&&(scored||reason==='guess')&&!args.value.normalize('NFKC').includes('/'))throw Error('invalid_input');
+      const exactForm=simplify||old.oracle==='onCommonGrid';
+      if(exactForm&&(scored||reason==='guess')&&!args.value.normalize('NFKC').includes('/'))throw Error('invalid_input');
       const expected=oracle(old),same=equal(value,expected);
-      const correct=same&&(!simplify||value[1]===expected[1]);
+      const correct=same&&(!exactForm||value[1]===expected[1]);
+      const grid=scored&&!correct?gridEvidence(old,value,expected):null;
       const result=scored ? (reason==='support'?'supported_':'')+(correct?'correct':'wrong') : 'held';
       const phase=phaseFor(old);
       const matches=result==='wrong'?Object.keys(old.predictions||{}).filter(key=>matchesForm(old,old.predictions[key],args.value)):[];
       s.answers.push({code:s.focus,item:old.id,context:old.context,phase,result,reason,revision:s.revision,at:now,
         ...(old.edition?{edition:old.edition}:{}),
-        ...(scored&&same&&!correct?{sameValue:true}:{}),
+        ...(scored&&simplify&&same&&!correct?{sameValue:true}:{}),
+        ...(grid?{gridEvidence:grid}:{}),
         ...(old.component?{component:true}:{}),
         ...(matches.length?{matches}:{})});
       if(phase==='diagnostic') {

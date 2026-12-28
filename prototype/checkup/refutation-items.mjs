@@ -146,7 +146,7 @@ export function withRefutations(f){
 export function reviewLink(f,tip,registry,task){
   const r=f.review||f.quantityReview;
   const index=f.hypotheses.indexOf(tip);
-  const part=task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor||task?.fractionProduct||task?.mixedNumber)&&task.role==='transfer'?r.transfer:null;
+  const part=task?.oracle==='onCommonGrid'||task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor||task?.fractionProduct||task?.mixedNumber)&&task.role==='transfer'?r.transfer:null;
   const topic=part?.topic||r.topics?.[index]||r.topic||f.topic,stage=part?.stage||r.stages?.[index]||r.stage||f.stage;
   const step=r.local?null:registry?.steps.find(([id,,...topics])=>id===stage&&topics.includes(topic));
   return {topic,step,guide:part?.guide||r.guides[index]||f.practice};
@@ -929,7 +929,49 @@ function withReduction(f){
       examples:[{n:6,d:16,phase:'pair'},{n:16,d:20,phase:'again'}]}};
 }
 
+function withCommonDenominator(f){
+  // All given fractions are in lowest terms. Reducing one first cannot
+  // lead to a smaller correct grid. Only probes ask about unshaded strips.
+  const specs=[
+    [5,8,3,10,40],[0,2,0,8,8],[0,4,0,14,28],[7,15,5,6,30],[3,8,9,14,56],
+    [2,3,7,10,30,'top'],[5,12,3,10,60,'left'],[7,12,5,16,48],[5,11,3,5,55,'bottom'],
+  ];
+  const tasks=specs.map(([a,b,c,d,m,side],i)=>{
+    const retry=i>=7,base=f.items[retry?i-3:i],probe=i===1||i===2;
+    const phase=i===1?'nested':i===2?'offset':side||'minimum';
+    const pair=a+'/'+b+' と '+c+'/'+d;
+    const context=probe?b+' 等分と '+d+' 等分':pair;
+    const which=side==='top'?'上の色の部分':side==='bottom'?'下の色の部分':'左の分数';
+    const display=probe?'同じ長さの帯です。今の切れ目を残して、上下を同じ幅の小片にします。いちばん少なくて、1 本を何等分しますか。':
+      side?'いちばん小さい共通の分母で 通分します。'+which+'だけを、通分した分数で書きましょう。':
+      'この 2 つの分数を通分します。共通にできる いちばん小さい分母は いくつですか。';
+    const predictions=i===1?{H1:String(b*d)}:i===2?{H2:String(d)}:
+      i<4?{H1:String(b*d),H2:String(Math.max(b,d))}:{};
+    const [n,k]=side==='bottom'?[c,d]:[a,b];
+    const q={...base,quantity:true,edition:20,context,display,prompt:display+'\n'+context,
+      commonGrid:{a,b,c,d,phase},format:side?'fraction':'integer',
+      oracle:side?'onCommonGrid':'leastGrid',args:side?[b,d,n,k]:[b,d],
+      answer:side?n*m/k+'/'+m:String(m),predictions,
+      ...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    if(i===0)q.contrast={[predictions.H1]:2,[predictions.H2]:3};
+    if(probe)Object.assign(q,{component:true,purpose:'帯の切れ目で確かめます。'});
+    if(i===3)q.purpose='別の分母でも確かめます。';
+    return q;
+  });
+  const title='通分',practice='6 等分の線で、上の帯の真ん中にも切れ目が入ります。12 等分も使えます。切れ目が少ないのは どちらですか。';
+  const hypotheses=['使える分母のうち、2 つの分母をかけた数を選んだ場合','もとの分母の大きい方にそろえた場合'];
+  return {...f,title,claim:title,practice,process:practice,items:tasks.slice(0,7),retryPair:tasks.slice(7),
+    hypotheses,models:hypotheses.join('／'),
+    observedScope:'同じ幅にできることと、いちばん小さい分母を選ぶことを分けて見ます。',
+    quantityReview:{stage:'fraction-add-subtract/3',
+      guides:[practice,'5 等分の線だけでは、上の帯の真ん中を通りません。点線を足すと、上下で小片の幅はどうなりますか。'],
+      transfer:{stage:'fraction-add-subtract/1',guide:'点線を足しても、色の長さは同じです。上の色の部分は、小片の何こ分になりましたか。'},
+      lesson:['common','「通分」の説明を見る'],
+      examples:[{a:0,b:2,c:0,d:6,grid:6},{a:0,b:2,c:0,d:5,grid:10},{a:1,b:3,c:3,d:5,grid:15}]}};
+}
+
 export function withQuantities(f){
+  if(f.code==='G5COMMON')return withCommonDenominator(f);
   if(f.code==='G5REDUCE')return withReduction(f);
   if(f.code==='G4B3MIX')return withMixedNumber(f);
   if(f.code==='G6FMUL')return withFractionProduct(f);
