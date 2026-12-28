@@ -29,14 +29,29 @@ const out=path.resolve(__dirname,'../../sansu-tutor-scenes-preview')
  const clips=require('./lecture-lines.json')
  const tap=a=>p.locator('[data-movie="'+a+'"]').tap()
  const shot=name=>p.screenshot({path:path.join(out,'motion-'+name+'.png')})
- for(const [id,index] of [['pour',0],['litre',0],['mean',2]]){
+ const unit=process.argv[2]
+ const cases={milli:[0,2],tenths:[0,1],parts:[0,2],point:[0,2]}
+ if(unit)assert(Object.hasOwn(cases,unit))
+ const samples=unit?cases[unit].map((index,i)=>[unit,index,i===1]):[['pour',0],['litre',0],['mean',2]]
+ for(const [id,index,alt=false] of samples){
+  if(alt)await p.goto('about:blank')
   await p.goto(base+'#watch/'+id)
   await p.waitForFunction(id=>location.hash.startsWith('#watch/'+id)&&document.querySelector('#filmCaption')?.textContent===lecture.sequence(lecture.shows.find(s=>s.id===id),0,false)[0].caption,id)
   await p.evaluate(()=>window.traces.length=0)
+  if(alt)await tap('variant')
   for(let j=0;j<index;j++)await tap('change')
-  const source=await p.evaluate(({id,index})=>lecture.sequence(lecture.shows.find(s=>s.id===id),index,false).map(f=>[f.spoken,f.caption]),{id,index})
+  const source=await p.evaluate(({id,index,alt})=>lecture.sequence(lecture.shows.find(s=>s.id===id),index,alt).map(f=>[f.spoken,f.caption]),{id,index,alt})
   await tap('play')
   assert(await p.locator('#filmPlay').evaluate(b=>getComputedStyle(b).color!==getComputedStyle(b).backgroundColor&&getComputedStyle(b).backgroundColor==='rgb(5, 93, 86)'))
+  if(unit){
+   await p.waitForFunction(()=>document.querySelector('#filmBoard').getAnimations({subtree:true}).length>0)
+   const {clip,caption}=await p.evaluate(()=>({clip:window.traces.at(-1)?.id,caption:document.querySelector('#filmCaption').textContent}))
+   if(!clip||!source.some(([line,text])=>text===caption&&clips[line]+'.mp3'===clip)){
+    await p.waitForFunction(()=>window.traces.at(-1)?.event==='playing'&&window.traces.at(-1).caption===document.querySelector('#filmCaption').textContent)
+   }
+   await p.waitForTimeout(180)
+   await shot(id+(alt?'-other':''))
+  }
   if(id==='pour'){
    await p.waitForFunction(()=>document.querySelector('[data-flow="out"]')?.getAnimations().length>0)
    const [a,b]=await p.evaluate(async()=>{

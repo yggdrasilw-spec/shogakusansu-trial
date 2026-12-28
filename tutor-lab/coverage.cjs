@@ -11,12 +11,16 @@ const read=n=>table(path.join(source,fs.readdirSync(source).find(f=>f.startsWith
 const original=read('01'),units=read('02'),cards=read('03')
 const shows=require('./lecture-data.js')
 const graph=require(path.resolve(db||resolve('../../sansu-title-sync-db'),'concept-map/index.json'))
-const {exerciseSteps}=require(path.resolve(practice||resolve('../../sansu-lecture-three-return'),'db-links.js'))
+const {exerciseSteps}=require(path.resolve(practice||resolve('../../sansu-lecture-four-return'),'db-links.js'))
 const worked=table(resolve('../WORKED-EXAMPLE-ASSETS.tsv'))
 const ids=graph.nodes.filter(n=>n.active&&n.kind==='concept').map(n=>n.id)
 assert.deepEqual(ids.sort(),original.map(r=>r.概念ID).sort())
 assert.deepEqual([ids.length,exerciseSteps.length,worked.length,cards.length,units.length],[260,921,281,114,112])
 const plans={
+ milli:'単位を変えると量も変わると考える時は同じ水面へ。目盛りで迷えば100 mLの杯数へ',
+ tenths:'0.1の1が何を表すか迷う時は1 Lの10等分へ。単位換算が負担なら1 mのテープに切替',
+ parts:'取った数と等分数を混同したら1枚から一つ分へ。幅だけに着目するときは円に切替',
+ point:'線を数える時は0からの間隔を足跡で示す。点が読みにくければ帯の端へ',
  pour:'水面の高さに引かれる→同じ容器に移す。差が読みづらければ同じ小さいコップで対にする',
  litre:'1Lと10dLを別の量と考える→同じ水面のまま式を切替。目盛りから迷えば10杯の枠へ',
  mean:'0と未記録が混じる→移し先のある日を確認。割る数で迷うときは日別の数から合計へ',
@@ -33,6 +37,10 @@ const plans={
  fraction:'分母も足す→帯。通分に直接正答あり→同じ大きさの紙をますに分けて面積を保つ'
 }
 const variations={
+ milli:['1→5→10 dL','1杯100 mLと同じます。読み替え中は水面を固定','1 dLと100 mLは同じ量。10杯で1 Lと1000 mL'],
+ tenths:['1→4→10こ','一つ分は1を10等分した0.1。ますまたはテープ','0.1が4こで0.4。10こ集めると1に戻る'],
+ parts:['1/4→3/4→3/5','初めは4等分、次は取る数3。全体は同じ紙1枚','下は全体の等分数、上はその何個分か。3個でも一つ分が違えば量は変わる'],
+ point:['2→5→8区間。最後だけ分数から読む','0から1の間が10等分。ラベルが変わっても端点は固定','0.1と10分の1は同じ幅。重ねた両方の表示は同じ場所を示す'],
  pour:['左だけ1→2→3杯','細い左、太い右、右2杯、同じ受け容器','元の水面はいつも左が高い。右が多い、同量、左が多いと変わる'],
  litre:['9→10→12dL','1杯が1dL、10杯分の枠','10dLと1Lは同じ量。12dLは1Lと残り2dL'],
  mean:['6・2・4→8・0・4→8・未記録・4','記録の合計12ページ。後2例は月水も固定','0は記録。記録のある日で割ると平均は4、4、6'],
@@ -44,18 +52,20 @@ const hist={}
 const rows=original.map(r=>{
  const id=r.概念ID,group=worked.filter(w=>w.concept_id===id),topics=group.map(w=>w.topic_id)
  const routes=exerciseSteps.filter(([k,t,...ts])=>ts.some(t=>topics.includes(t))).map(a=>a[0])
- const card=shows.find(s=>s.concept===id)
+ const stories=shows.filter(s=>s.concept===id)
+ const field=fn=>stories.map(fn).join(' ／ ')
  const edges=type=>graph.edges.filter(e=>e.type===type&&e.target===id).map(e=>e.source).join(' ')
- const status=card?'講義あり':(!routes.length?'直接接続不足':'未着手')
+ const status=stories.length?'講義あり':(!routes.length?'直接接続不足':'未着手')
  hist[status]=(hist[status]||0)+1
- if(card){
+ for(const card of stories){
   assert(topics.includes(card.topic),id+' '+topics)
   if(card.id==='fraction')assert(exerciseSteps.some(([r,t,...ts])=>r===card.route&&ts.includes('c-equivalent')))
   else assert(routes.includes(card.route),id+' '+routes)
  }
  const assets=(r.ポートフォリオ既存対応.match(/app-\d+/g)||[]).filter(k=>cards.some(c=>c.カードID===k))
- return [id,group.map(w=>w.label).join(' / ')||r.診断系列,status,edges('hard'),edges('support'),topics.join(' '),routes.join(' '),r.明記された診断練習入口,assets.join(' '),card?.id,card?.source,card?.route,card?.purpose,plans[card?.id],card?.id==='litre'?'LとdLのみ。mL未制作・学習効果未検証':card?'学習効果未検証':!topics.length?'固有の確認先を要照合':!routes.length?'固有の練習先を要照合':!assets.length?'専用の説明部品を要探索':'動作・誤概念との対応を要精査',...(variations[card?.id]||[])]
+ return [id,group.map(w=>w.label).join(' / ')||r.診断系列,status,edges('hard'),edges('support'),topics.join(' '),routes.join(' '),r.明記された診断練習入口,assets.join(' '),field(c=>c.id),field(c=>c.source),field(c=>c.route),field(c=>c.purpose),field(c=>plans[c.id]),stories.length?'学習効果未検証':!topics.length?'固有の確認先を要照合':!routes.length?'固有の練習先を要照合':!assets.length?'専用の説明部品を要探索':'動作・誤概念との対応を要精査',...[0,1,2].map(i=>field(c=>variations[c.id]?.[i]))]
 })
 console.log(hist)
-assert.equal(hist['講義あり'],shows.length)
+assert.equal(hist['講義あり'],new Set(shows.map(s=>s.concept)).size)
+assert.equal(new Set(shows.map(s=>s.id)).size,shows.length)
 fs.writeFileSync(resolve('LECTURE-COVERAGE.tsv'),[['概念ID','内容または診断系列','講義状況','hard前提','support候補','直接所有topic','対応練習候補','診断練習入口候補','既存カード候補','講義ID','参照資産','練習先頭','何をどう見せるか','つまずき仮説と説明型','次の確認','変えるもの','そろえるもの','気づかせること'],...rows].map(row=>row.join('\t').trimEnd()).join('\n')+'\n')

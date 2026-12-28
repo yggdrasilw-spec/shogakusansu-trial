@@ -61,20 +61,24 @@ const shows=require('./lecture-data.js'),out=path.resolve(__dirname,'../../sansu
   await go(g.id)
   if(await p.locator('[data-movie=voice]').getAttribute('aria-pressed')==='true')await click('voice')
   assert.equal(await p.locator('#movie input').count(),0)
-  if(['together','packs','times','pour','litre','mean'].includes(g.id)){
+  if(['together','packs','times','pour','litre','mean','milli','tenths','parts','point'].includes(g.id)){
    await p.setViewportSize({width:320,height:720})
    await click('change')
    await click('variant')
+   const start=await current()
    await click('next')
-   const mark=await current()
+   // A short two-frame variation is already complete. Reload replays
+   // completed examples from the beginning but resumes partial ones.
+   const mark=await p.locator('#follow').isVisible()?start:await current()
    await p.reload();await wait()
    assert.equal(await current(),mark)
    assert.match(await p.locator('.filmline').innerText(),/れい 2/)
+   if(g.id==='milli'||g.id==='tenths')assert.match(await p.locator('#movie h1').innerText(),/コップ|テープ/)
    await shot('second-'+g.id)
    await click('change')
    assert.match(await p.locator('.filmline').innerText(),/れい 3/)
    await click('next')
-   await click('next')
+   if(await p.locator('#filmNext').isEnabled())await click('next')
    await p.waitForTimeout(850)
    await shot('third-'+g.id)
    await click('variant')
@@ -94,8 +98,21 @@ const shows=require('./lecture-data.js'),out=path.resolve(__dirname,'../../sansu
    assert.equal(new URL(p.url()).hash,'#'+g.route)
    await p.waitForSelector('#app .lesson-panel')
    await shot('return-'+g.id)
+   if(g.id==='milli'){
+    await p.locator('#water-demo').tap()
+    await p.reload()
+    assert.deepEqual(await p.locator('.water-model-demo section:last-child .visually-hidden').allTextContents(),['0L','13dL'])
+   }
+   if(['tenths','parts','point'].includes(g.id)){
+    const mark=p.locator('#ns-mark-next')
+    if(g.id==='parts')await mark.press('Enter')
+    else await mark.tap()
+    await p.waitForFunction(()=>!document.querySelector('#ns-mark-next:enabled'))
+    await shot('marked-'+g.id)
+   }
    await p.locator('a[href*="return=practice"]').tap()
    await wait();await p.waitForSelector('#follow')
+   assert.equal(new URL(p.url()).hash,'#watch/'+g.id)
    assert.deepEqual(await events(),previous)
   }
   console.log('PASS',g.id,'view only')

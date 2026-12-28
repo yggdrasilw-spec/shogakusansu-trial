@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto')
 process.chdir(__dirname)
-const scripts=['components','lesson','lecture-data','teaching-parts','collections','measure-parts','measures','lecture-boards'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')
+const scripts=['components','lesson','lecture-data','teaching-parts','collections','measure-parts','measures','unit-scenes','lecture-boards'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')
 const {sequence,shows,variants,mlDigits}=vm.runInNewContext(scripts+';({sequence,shows,variants,mlDigits})',{structuredClone})
 const examples=id=>shows.find(s=>s.id===id).examples
 const amounts=examples('together').map(([a,b,swap])=>swap?[b,a]:[a,b])
@@ -21,6 +21,49 @@ for(const g of shows)for(const alt of variants[g.id]?[false,true]:[false])g.exam
  }
  const end=stages.at(-1)
  const pieces=(f,id)=>f.art.split('data-piece="'+id).length-1
+ if(['milli','tenths','parts','point'].includes(g.id)){
+  assert(!stages.some(f=>/[？?]|こたえよう|えらぼう/.test(f.caption)))
+  assert(stages.some(f=>f.transfer))
+  const text=(f,v)=>f.art.includes('>'+v+'<')
+  const fills=(f,col)=>f.art.split('fill="'+col+'"').length-1
+  const depths=f=>[...f.art.matchAll(/height="([\d.]+)" fill="#69c9f0"/g)].map(m=>Number(m[1]))
+  if(g.id==='milli'){
+   assert.equal(JSON.stringify(examples(g.id)),'[1,5,10]')
+   for(const f of stages)assert.deepEqual(depths(f),alt?Array(value).fill(54):[14*value])
+   assert(stages.some(f=>text(f,value+' dL ＝ '+value*100+' mL')))
+   if(value===10)assert(text(end,'1 L ＝ 1000 mL'))
+  }
+  if(g.id==='tenths'){
+   assert.equal(JSON.stringify(examples(g.id)),'[1,4,10]')
+   const q=String(value/10)
+   if(alt){
+    assert.equal(fills(end,'#7ed9c5'),value)
+    assert(text(end,q+' m'))
+   }else{
+    assert.deepEqual(depths(end),[14*value])
+    assert(text(end,value+' dL ＝ '+q+' L'))
+   }
+  }
+  if(g.id==='parts'){
+   const [n,d]=value
+   assert.equal(JSON.stringify(examples(g.id)),'[[1,4],[3,4],[3,5]]')
+   const fig=d===5?stages.at(-2):end
+   assert.equal(fills(fig,'#ffd178'),n)
+   assert(text(fig,n)&&text(fig,d))
+   if(alt)assert.equal(fig.art.split('A65 65').length-1,d)
+   else assert.equal(fig.art.split('width="'+340/d+'"').length-1,d)
+   if(d===5)assert.equal(fills(end,'#ffd178'),6)
+  }
+  if(g.id==='point'){
+   assert.equal(JSON.stringify(examples(g.id)),'[2,5,8]')
+   const mark=30+34*value
+   const atMark=end.art.split('<text text-anchor="middle" x="'+mark+'"').slice(1).map(s=>s.split('>')[1].split('<')[0])
+   assert.deepEqual(atMark.sort(),[String(value/10),String(value),'10'].sort())
+   assert.equal(alt?fills(end,'#7ed9c5'):end.art.split('q17 -37').length-1,value)
+   const anchor=alt?'d="M'+mark+' 76 L'+mark+' 140"':'cx="'+mark+'" cy="113"'
+   assert(stages.slice(-3).every(f=>f.art.includes(anchor)))
+  }
+ }
  if(g.id==='pour'){
   const [a,b]=value
   assert.equal(b,2)

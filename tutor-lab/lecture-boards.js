@@ -208,6 +208,10 @@ function fractions(row,grid){
 }
 
 const variants={
+ milli:{name:'コップで みる',base:'litre',reason:'水面から量を読みづらい時は100 mLの杯数に置き換える'},
+ tenths:{name:'テープで みる',base:'litre',reason:'水の単位に迷う時は1 mの等分で見る'},
+ parts:{name:'丸い 紙で みる',base:'parts',reason:'一つ分を横幅だけで捉えている時は円を中心から等分する'},
+ point:{name:'帯で みる',base:'tenths',reason:'目盛りの線を数える時は帯の幅から同じ端を見る'},
  pour:{name:'コップで みる',base:'pour',reason:'水面の見比べが難しいときは同じコップの杯数にする'},
  litre:{name:'ならべて みる',base:'pour',reason:'目盛りと1杯の関係が難しいときは10杯をひとまとまりにする'},
  mean:{name:'合計で みる',base:'division',reason:'何で割るか迷うときは記録のある日を数えて等分する'},
@@ -221,6 +225,10 @@ const variants={
 function sequence(show,index,alt){
  const value=show.examples[index]
  switch(show.id){
+  case 'milli':return milliStory(value,alt)
+  case 'tenths':return decimalStory(value,alt)
+  case 'parts':return shareStory(value,alt)
+  case 'point':return sameMark(value,alt)
   case 'pour':return transferWater(value,alt)
   case 'litre':return litreMeasure(value,alt)
   case 'mean':return dayMean(value,alt)

@@ -14,6 +14,10 @@ const shows=[
  ['fraction','f5-frac-addsub-diffden','分数の たし算','ひと切れの はば','c-add','fraction-add-subtract/1',[[1,3,1,6],[1,2,1,5]],'帯の長さを変えずに線を増やし、同じ幅の小片だけを移して数える。','app-97 GradeFiveDivisionFraction'],
  ['pour','me1-capacity-compare','かさくらべ','いれものを そろえる','tb-me1-capacity-compare','capacity/1',[[1,2],[2,2],[3,2]],'高さだけで決めず、同じ容器へ移す。小さいコップで何杯かにも置き換える。','CapacityData'],
  ['litre','me2-capacity-units','1Lと dL','10はいで 1L','s2-capacity-dl','water/3',[9,10,12],'1dLずつ同じ目盛りまで入れ、10杯分と残りを読み替える。','app-8 app-36'],
- ['mean','d5-average','平均','同じ数に ならす','s5-average','average/1',[[6,2,4],[8,0,4],[8,null,4]],'合計を変えずに動かし、記録のある日だけでならす。0と記録なしを対比する。','app-129']
+ ['mean','d5-average','平均','同じ数に ならす','s5-average','average/1',[[6,2,4],[8,0,4],[8,null,4]],'合計を変えずに動かし、記録のある日だけでならす。0と記録なしを対比する。','app-129'],
+ ['milli','me2-capacity-units','mLと dL','同じ 水を はかる','s2-capacity-ml','water/3',[1,5,10],'同じ水面でdLとmLを対応させる。100mLのコップ10杯を1Lとつなぐ。','app-8 app-36'],
+ ['tenths','f3-dec-unit','0.1の 大きさ','1を 10こに 分ける','s3-dec-unit','decimal-meaning/1',[1,4,10],'1Lの目盛りを10等分。1dLを0.1Lと読み、集めて1に戻す。別例は1mの帯。','app-118 ReviewDecimalData'],
+ ['parts','f3-unit-frac','分数の 一つ分','分けた 数と とった 数','c-unit','fraction-three/2',[[1,4],[3,4],[3,5]],'紙1枚を等分し、一つ分を重ねず並べる。取る数だけ、次に分ける数だけを変える。','DecimalFractionData app-87'],
+ ['point','f3-dec-frac-tenth','小数と 分数','同じ ところに しるし','tb-f3-dec-frac-tenth','decimal-meaning/7',[2,5,8],'0と1の間を10等分し、進んだ点を動かさず二通りに読む。帯の端でも見比べる。','app-87 ReviewDecimalData']
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows

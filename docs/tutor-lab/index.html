@@ -658,7 +658,11 @@ const shows=[
  ['fraction','f5-frac-addsub-diffden','分数の たし算','ひと切れの はば','c-add','fraction-add-subtract/1',[[1,3,1,6],[1,2,1,5]],'帯の長さを変えずに線を増やし、同じ幅の小片だけを移して数える。','app-97 GradeFiveDivisionFraction'],
  ['pour','me1-capacity-compare','かさくらべ','いれものを そろえる','tb-me1-capacity-compare','capacity/1',[[1,2],[2,2],[3,2]],'高さだけで決めず、同じ容器へ移す。小さいコップで何杯かにも置き換える。','CapacityData'],
  ['litre','me2-capacity-units','1Lと dL','10はいで 1L','s2-capacity-dl','water/3',[9,10,12],'1dLずつ同じ目盛りまで入れ、10杯分と残りを読み替える。','app-8 app-36'],
- ['mean','d5-average','平均','同じ数に ならす','s5-average','average/1',[[6,2,4],[8,0,4],[8,null,4]],'合計を変えずに動かし、記録のある日だけでならす。0と記録なしを対比する。','app-129']
+ ['mean','d5-average','平均','同じ数に ならす','s5-average','average/1',[[6,2,4],[8,0,4],[8,null,4]],'合計を変えずに動かし、記録のある日だけでならす。0と記録なしを対比する。','app-129'],
+ ['milli','me2-capacity-units','mLと dL','同じ 水を はかる','s2-capacity-ml','water/3',[1,5,10],'同じ水面でdLとmLを対応させる。100mLのコップ10杯を1Lとつなぐ。','app-8 app-36'],
+ ['tenths','f3-dec-unit','0.1の 大きさ','1を 10こに 分ける','s3-dec-unit','decimal-meaning/1',[1,4,10],'1Lの目盛りを10等分。1dLを0.1Lと読み、集めて1に戻す。別例は1mの帯。','app-118 ReviewDecimalData'],
+ ['parts','f3-unit-frac','分数の 一つ分','分けた 数と とった 数','c-unit','fraction-three/2',[[1,4],[3,4],[3,5]],'紙1枚を等分し、一つ分を重ねず並べる。取る数だけ、次に分ける数だけを変える。','DecimalFractionData app-87'],
+ ['point','f3-dec-frac-tenth','小数と 分数','同じ ところに しるし','tb-f3-dec-frac-tenth','decimal-meaning/7',[2,5,8],'0と1の間を10等分し、進んだ点を動かさず二通りに読む。帯の端でも見比べる。','app-87 ReviewDecimalData']
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows
 
@@ -1060,6 +1064,150 @@ function dayMean(values,divide){
  return out
 }
 
+// Reuse showTenths (review-decimal-data.js) and the ten-level fill from
+// shousu_sekai.html. Keep the number of units integral up to formatting.
+const showTenths=n=>Math.floor(n/10)+"."+n%10
+const decimalName=n=>n===10?'1':showTenths(n)
+const sayDigit=['ぜろ','いち','に','さん','よん','ご','ろく','なな','はち','きゅう','じゅう']
+const sayDecimal=n=>n===10?'いち':'れいてん'+sayDigit[n]
+const callout='#98430b'
+function revealAt(ms,art){
+ return '<g data-end-label="'+ms+'">'+art+'</g>'
+}
+const moving=(caption,art,spoken)=>({...frame(caption,art,spoken),transfer:true})
+function measuredTank(n,left,right,rising=false,ticks=true){
+ const tankH=140,wh=(tankH/10)*n,x=200,y=171,h=y-wh
+ let art=vessel(x,y,100,tankH+7,wh,rising?{from:0,by:n}:'')
+ if(ticks)art+=many(10,i=>line(150,y-14*(i+1),i===9?250:166,y-14*(i+1),ink,2))
+ const reading=(left?line(122,h,148,h,sea,3)+word(77,h+7,left,22,sea):'')+
+   (right?line(252,h,270,h,callout,3)+word(330,h+7,right,21,callout):'')
+ return art+(rising?afterMotion(n>1?1600:760,reading):reading)
+}
+function milliStory(n,cups){
+ const total=100*n,[l,dl]=mlDigits(total),d=10*l+dl,first=n===1
+ const ml=total+' mL',unit=d+' dL'
+ const sayMl=({1:'ひゃく',5:'ごひゃく',10:'せん'})[n]+'ミリリットル'
+ const sayDl=sayDigit[d]+'デシリットル'
+ const image=(both,fill=false)=>{
+  if(!cups){
+   // The tick interval stays visible while we read each 100 mL group.
+   const layers=both?many(n-1,i=>line(152,171-14*(i+1),248,171-14*(i+1),navy,1.6,'stroke-dasharray="4 3"')):''
+   return measuredTank(n,unit,both?ml:'',fill)+layers
+  }
+  let art=word(200,23,both?'1ぱい ＝ 100 mL':'1ぱい ＝ 1 dL',22)
+  for(let i=0;i<n;i++)art+=vessel(first?200:60+i%5*70,(n===10?93:125)+78*Math.floor(i/5),50,60,54,fill?{cup:true,delay:i*145}:'')
+  return art
+ }
+ const out=[]
+ if(first)out.push(frame(cups?'この コップに 1 dL。':'水は ひと目もり。1 dLだよ。',image(false)+word(200,215,unit,26),'この みずは、いちデシリットルだよ。'))
+ else out.push(moving(cups?n===5?'同じ コップで 5はい。':'5はいずつで 10ぱい。':n+' dLまで 水を 入れたよ。',image(false,true)+afterMotion(1650,word(200,215,unit,26)),cups?n===5?'おなじ コップで ごはい。':'ごはいずつで じゅっぱい。':sayDl+'まで みずを いれたよ。'))
+ if(first)out.push(moving('水は そのまま。100 mLとも よむよ。',image(true)+revealAt(450,word(200,215,ml,26)),'みずは そのまま。ひゃくミリリットルとも よむよ。'))
+ const result=unit+' ＝ '+ml
+ const note=first?'1 dLと 100 mL。水の かさは 同じ。':n===5?'100 mLが 5つで 500 mL。':'100 mLが 10こで 1000 mL。'
+ out.push(moving(note,image(true)+revealAt(520,word(200,215,result,24)),first?sayDl+'と、'+sayMl+'。みずの かさは おなじ。':'ひゃくミリリットルが '+(n===5?'いつつ':'じゅっこ')+'で、'+sayMl+'。'))
+ if(l)out.push(frame('10 dLは 1 L。だから 1 Lは 1000 mL。',image(true)+word(200,215,'1 L ＝ 1000 mL',26),'じゅうデシリットルは いちリットル。だから いちリットルは せんミリリットル。'))
+ return out
+}
+function fullLength(y,label){
+ return line(30,y,370,y)+line(30,y-6,30,y+6)+line(370,y-6,370,y+6)+box(151,y-15,98,30,'white','none')+word(200,y+7,label,22)
+}
+function ribbon(n,d,y,h,walk=false){
+ let art=box(30,y,340,h,'white',ink,0)
+ for(let i=0;i<n;i++){
+  const fill=box(30+340*i/d,y,340/d,h,'#7ed9c5',ink,0)
+  art+=walk?revealAt(150*i,fill):fill
+ }
+ return art+many(d-1,i=>line(30+340*(i+1)/d,y,30+340*(i+1)/d,y+h))
+}
+function decimalStory(n,tape){
+ const unit=tape?'m':'L',whole='1 '+unit,first=n===1
+ const amount=decimalName(n)+' '+unit
+ const voice=tape?'メートル':'リットル'
+ const out=[]
+ const art=(count,fill=false,read=false)=>tape?
+   fullLength(38,whole)+ribbon(count,10,71,53,fill)+
+   (count?afterMotion(fill?count*150:0,line(30,141,30+count*34,141,sea,5)+word(200,173,read?amount:'0.1 m が '+count+'こ',23,sea)):''):
+   (count===1&&first?
+    measuredTank(1,'','')+box(152,31,96,124,'#e6f7ff','none',0)+box(151,157,98,14,'none',callout,0)+
+     afterMotion(fill?380:0,word(82,164,'1 dL',22,sea)+line(116,157,148,157,sea,3)+
+     line(252,157,270,157,callout,3)+word(329,164,'0.1 L',21,callout)):
+    measuredTank(count,count?count+' dL':'',read?amount:'',fill))+
+   (count<10?word(299,38,'1 L',22):'')+many(9,i=>line(152,45+14*i,248,45+14*i,navy,1.4,'stroke-dasharray="3 4"'))
+ if(first){
+  out.push(frame(tape?'この テープは 1 m。':'この 水は 1 L。',tape?fullLength(38,whole)+ribbon(0,1,71,53):measuredTank(10,'','1 L',false,false),tape?'この テープは いちメートル。':'この みずは いちリットル。'))
+  const divided=tape?art(0):measuredTank(10,'','1 L')+many(9,i=>line(152,45+14*i,248,45+14*i,navy,1.6))
+  out.push(frame('同じ 大きさに 10こに 分けるよ。',divided+word(200,213,'10等分',24),'おなじ おおきさに じゅっこに わけるよ。'))
+ }
+ const msg=first?'この 一つ分が 0.1 '+unit+'。':'0.1 '+unit+'を '+n+'こ 集めるよ。'
+ out.push(moving(msg,art(n,true,first),first?'この ひとつぶんが れいてんいち'+voice+'。':'れいてんいち'+voice+'を '+(n===4?'よんこ':'じゅっこ')+' あつめるよ。'))
+ if(tape&&first)return out
+ const result=tape?n===10?'もとの 1 mに もどったね。':'4こ分の 長さは 0.4 m。':n+' dLと '+amount+'は 同じ かさ。'
+ out.push(frame(result,art(n,false,true)+word(200,213,tape?(n+'こ分 ＝ '+amount):n+' dL ＝ '+amount,24),tape?n===10?'もとの いちメートルに もどったね。':'よんこぶんの ながさは れいてんよんメートル。':sayDigit[n]+'デシリットルと、'+sayDecimal(n)+voice+'は おなじ かさ。'))
+ return out
+}
+
+// Stacked labels and a common axis adapted from app-87 F and nl.
+// A fraction counts parts of one sheet, including in the circular view.
+function unitFraction(x,y,n,d,z=26){
+ return word(x,y-7,n,z,callout)+line(x-z*.72,y,x+z*.72,y,ink,3)+word(x,y+z+2,d,z,navy)
+}
+function shareStory([n,d],round){
+ const first=n===1,total=d===4?'よん':'ご',label=d+'分の'+n
+ function sheet(split,taken=0,move=false,den=d){
+  const art=[]
+  if(!round)art.push(box(30,53,340,73,'white',ink,0))
+  else art.push('<circle cx="200" cy="75" r="65" fill="white" stroke="'+ink+'" stroke-width="2"/>')
+  if(split)for(let i=0;i<den;i++){
+   const polar=k=>[200+65*Math.sin(k*2*Math.PI/den),75-65*Math.cos(k*2*Math.PI/den)].join(' ')
+   const fill=i<taken?'#ffd178':'white'
+   const piece=round?'<path d="M200 75 L'+polar(i)+' A65 65 0 0 1 '+polar(i+1)+' Z" fill="'+fill+'" stroke="'+ink+'" stroke-width="2"/>':
+    box(30+340*i/den,53,340/den,73,fill,ink,0)
+   art.push(move&&i<taken?revealAt(260*i,piece):piece)
+  }
+  return art.join('')
+ }
+ const out=[]
+ if(first)out.push(frame('この 紙 1まいが もとの 1。',sheet(false)+word(200,195,'1まい',26),'この かみ いちまいが もとの いち。'))
+ const split=first?'同じ 大きさに 4つに 分けるよ。':d===4?'こんども 4等分。':'こんどは 5等分。'
+ out.push(frame(split,sheet(true)+word(200,195,d+'等分',26,navy),first?'おなじ おおきさに よっつに わけるよ。':'こんどは '+total+'とうぶん。'))
+ const unit=sheet(true,1,true)+word(115,192,'一つ分',23)+unitFraction(217,184,1,d)+word(285,192,'まい',21)
+ out.push(moving('一つ分は '+d+'分の1まい。',unit,'ひとつぶんは '+total+'ぶんのいちまい。'))
+ if(first)out.push(frame('下の 4は 分けた 数。上の 1は ぬった 数。',sheet(true,1)+unitFraction(109,184,1,d)+word(229,175,'ぬった 数',20,callout)+word(229,211,'分けた 数',20,navy),'したの よんは わけた かず。うえの いちは ぬった かず。'))
+ else out.push(moving('3つ分で '+label+'まい。',sheet(true,n,true)+revealAt(800,word(115,192,'3つ分',23)+unitFraction(217,184,n,d)+word(285,192,'まい',21)),'みっつぶんで '+total+'ぶんのさんまい。'))
+ if(d===5){
+  const beside=(offset,den)=>'<g transform="translate('+offset+' 12) scale(.49)">'+sheet(true,3,false,den)+'</g>'
+  out.push(frame('同じ 3つ分でも、一つ分が 小さく なったね。',beside(0,4)+beside(200,5)+unitFraction(98,142,3,4)+unitFraction(298,142,3,5)+word(200,210,'同じ 大きさの 紙',21),'おなじ みっつぶんでも、ひとつぶんが ちいさく なったね。'))
+ }
+ return out
+}
+function sameMark(n,tape){
+ const x=30+34*n,dec=showTenths(n),frac='10分の'+n,first=n===2
+ const track=(k,walk=false)=>{
+  const end=30+34*k
+  let s=tape?ribbon(k,10,92,42,walk):line(30,113,370,113)+many(11,i=>line(30+34*i,102,30+34*i,124))
+  if(!tape)for(let i=0;i<k;i++){
+   const path='<path d="M'+(30+i*34)+' 108 q17 -37 34 0" fill="none" stroke="'+sea+'" stroke-width="4"/>'
+   s+=walk?revealAt(i*155,path):path
+  }
+  s+=word(30,163,'0',22)+word(370,163,'1',22)
+  const flag=tape?line(end,76,end,140,callout,4):'<circle cx="'+end+'" cy="113" r="8" fill="'+callout+'"/>'
+  return s+(walk?revealAt(k*155,flag):flag)
+ }
+ const out=[]
+ if(first)out.push(frame(tape?'1の 帯を 10等分するよ。':'0から 1までを 10等分するよ。',track(0)+word(200,44,'10等分',24),tape?'いちの おびを じゅっとうぶんするよ。':'ぜろから いちまでを じゅっとうぶんするよ。'))
+ if(first)out.push(moving('一つ分は 0.1。10分の1 とも 書くよ。',track(1,true)+revealAt(510,word(64,51,'0.1',27,sea))+revealAt(1510,unitFraction(64,192,1,10,24)),'ひとつぶんは れいてんいち。じゅうぶんのいち とも かくよ。'))
+ const intro=tape?n+'ます分 ぬるよ。':'0から '+n+'つ分 進むよ。'
+ const quantity={2:'ふたつ',5:'いつつ',8:'やっつ'}[n]
+ out.push(moving(intro,track(n,true)+word(200,38,tape?'ひとますずつ':'ひと目もりずつ',22),tape?sayDigit[n]+'ますぶん ぬるよ。':'ぜろから '+quantity+'ぶん すすむよ。'))
+ const a=word(x,51,dec,27,sea)+line(x,59,x,75,sea,2)
+ const b=line(x,142,x,151,callout,2)+unitFraction(x,192,n,10,24)
+ const reverse=n===8
+ out.push(frame(reverse?'分数で '+frac+'。':first?'0.1が 2つで 0.2。':'小数で '+dec+'。',track(n)+(reverse?b:a),reverse?'ぶんすうで じゅうぶんのはち。':first?'れいてんいちが ふたつで れいてんに。':'しょうすうで '+sayDecimal(n)+'。'))
+ const name=tape?'同じ はし':'同じ 点'
+ out.push(moving((reverse?dec+'も':frac+'も')+' '+name+'だね。',track(n)+(reverse?b:a)+revealAt(500,reverse?a:b),(reverse?'れいてんハチ':'じゅうぶんの'+sayDigit[n])+'も '+(tape?'おなじ はしだね。':'おなじ てんだね。')))
+ return out
+}
+
 // Pictures carry stable identities. Playback moves the existing mathematical
 // objects between the explicit states, including when replaying a step.
 const ink='#12394b',sea='#08796b',sun='#ffb54e',navy='#205493'
@@ -1270,6 +1418,10 @@ function fractions(row,grid){
 }
 
 const variants={
+ milli:{name:'コップで みる',base:'litre',reason:'水面から量を読みづらい時は100 mLの杯数に置き換える'},
+ tenths:{name:'テープで みる',base:'litre',reason:'水の単位に迷う時は1 mの等分で見る'},
+ parts:{name:'丸い 紙で みる',base:'parts',reason:'一つ分を横幅だけで捉えている時は円を中心から等分する'},
+ point:{name:'帯で みる',base:'tenths',reason:'目盛りの線を数える時は帯の幅から同じ端を見る'},
  pour:{name:'コップで みる',base:'pour',reason:'水面の見比べが難しいときは同じコップの杯数にする'},
  litre:{name:'ならべて みる',base:'pour',reason:'目盛りと1杯の関係が難しいときは10杯をひとまとまりにする'},
  mean:{name:'合計で みる',base:'division',reason:'何で割るか迷うときは記録のある日を数えて等分する'},
@@ -1283,6 +1435,10 @@ const variants={
 function sequence(show,index,alt){
  const value=show.examples[index]
  switch(show.id){
+  case 'milli':return milliStory(value,alt)
+  case 'tenths':return decimalStory(value,alt)
+  case 'parts':return shareStory(value,alt)
+  case 'point':return sameMark(value,alt)
   case 'pour':return transferWater(value,alt)
   case 'litre':return litreMeasure(value,alt)
   case 'mean':return dayMean(value,alt)
@@ -1299,7 +1455,7 @@ function sequence(show,index,alt){
  }
 }
 
- const clips={"下の まるを、りんごに ひとつずつ つけるよ。":"1f1869b415ae","左から。ここに ひとつ。":"910e85a9f9ef","つぎにも ひとつ。":"3f520d21f756","さいごの りんごにも ひとつ。":"648589baf11f","どの りんごにも しるしが ひとつ。あまりも ないね。":"087d53dcde90","小さくても 大きくても、しるしは ひとつずつ。":"70d6c1a0b0f9","左から ひとつずつ ゆびを さすよ。":"335e5d63828c","いち。":"5144808eedd5","に。":"3834e63f2e78","さん。":"d24a8e73e9b2","よん。":"8cc0cb736223","さいごに 言った「4」が、ぜんぶの かずだよ。":"0f1c78da63ef","りんごも なしも くだもの。下の 左から かぞえるよ。":"8cc15c39cde1","さいごに 言った「3」が、ぜんぶの かずだよ。":"84f77bde60ec","おさらに りんごが 1こ。":"a7c126875903","1こを おさらから 出すよ。":"396943e1ee63","おさらに ひとつも ない。これを れいこ と いうよ。":"d366e149f84a","ならびの ながさは、すきまで かわるよ。":"d6cc2c8ece1a","左の はしと、すきまを そろえたよ。":"7839874f2877","1くみ。ひとつずつ むすぶよ。":"536ceef78f99","2くみ。ひとつずつ むすぶよ。":"e1488bee71ea","3くみ。ひとつずつ むすぶよ。":"4ca2cff1b509","りんごが 1こ あまった。だから りんごの ほうが おおいね。":"16e9ef2151aa","なしが 1こ あまった。だから なしの ほうが おおいね。":"9ac31f8c6497","どちらも あまらない。おなじ かずだね。":"d370ab69bb4b","下を そろえて つむよ。":"9a8217125bf9","1こを 同じ 大きさの つみき 1こに かえたよ。":"3ac6f4d1f877","1だんめまで いっしょ。":"0b28c4e78035","2だんめまで いっしょ。":"3a4e0f52711c","3だんめまで いっしょ。":"ba7f870dd331","ぼうを まとめて みよう。":"8c7e7d130e47","左の 10ぽんに ちゅうもく。":"028fe1f99ae5","10ぽんを ひもで まとめると、1たば。":"182fb3d5bdff","十の くらいの 1 は、10ぽんの たばが ひとつ。":"27a069b09abb","1たばは 10ぽん。ばらと あわせて 14ほん。":"b65149281263","1たばは 10ぽん。ばらと あわせて 17ほん。":"cb993d6d48f0","上も 下も 5こずつ。いっぱいで 10こだよ。":"487c88f8db8a","あいている ところを かぞえると、あと 3こ。":"90d641525b1c","あきに 1こずつ 入れると、ぴったり 10こ。":"561a7d2cfd59","あいていた ところと、足した かずは おなじだね。":"cb9607f7bf49","7と 3を あわせて 10だよ。":"3287c9d9151c","あいている ところを かぞえると、あと 4こ。":"4b864ca05209","6と 4を あわせて 10だよ。":"f7e33e9f968d","りんごと なし。どちらも くだものだね。":"cb81ac4f16da","りんごは 3こ。ここから つづけるよ。":"a07b38784503","3の つぎ。ここが 4こめ。":"2d6270605721","5。":"2283f05de77b","なしも いれて、ぜんぶで 5こ。":"736354a5cb4d","こんどは なしから かぞえるよ。":"1191d2af1107","なしは 2こ。ここから つづけるよ。":"16325fdcd21a","2の つぎ。ここが 3こめ。":"b48f74d5a074","4。":"3e01ad383248","りんごも いれて、ぜんぶで 5こ。":"e7a81bc5b69d","りんごを 1こ ふやしたよ。":"cf56fc76d2e7","6。":"5649b6e452ab","りんごも いれて、ぜんぶで 6こ。":"41b87a1b553f","りんごは 3こ。この かずを のこすよ。":"729174a5b161","なしは 2こ。この かずを のこすよ。":"491128ec4971","ボタンを ふたつずつ まとめるよ。":"0aa053ad3eeb","はじめの 2こ。":"1f65aa222e46","また 2こで、4こ。":"90e318f756df","また 2こで、6こ。":"f34ae573c1ad","こんどは 1こ ふやすよ。":"af21af337eab","のこりは 1こ。6の つぎで 7こ。":"904d6774fe43","おなじ 7こを、みっつずつ。":"faa544f271bf","はじめの 3こ。":"b1fb3d1baed4","また 3こで、6こ。":"cc3701b7cd8c","ボタン 2こで、ふたつ すすむよ。":"4f2d8eba0bc7","ボタン 3こで、みっつ すすむよ。":"e4f607a5b334","ひとさらに りんごが 2こ。":"d4df5a3c8b26","同じ かずの おさらが 3さら。":"e260e801e8d2","2 たす 2 たす 2 で 6こ。":"f62de217e9d9","2こが 3さらぶん。2 かける 3 は 6。":"b8492f618d3f","こんどは ひとさらに 3こ。":"7d96d717ae78","同じ かずの おさらが 2さら。":"25b2aad63b43","3 たす 3 で 6こ。":"46b48295b912","3こが 2さらぶん。3 かける 2 は 6。":"04c26a2c30c4","ひとさらは 3このまま。":"548c422420af","同じ かずの おさらが 4さら。":"e6d790d8ed36","3 たす 3 たす 3 たす 3 で 12こ。":"d47727ae0867","3こが 4さらぶん。3 かける 4 は 12。":"f5df821d8380","りんご 1こに、テープの ひとます。":"9373616df7d7","この テープが 3さらぶん。":"8216fe50d373","はしまで かぞえると 6こ。":"8b4428bcd19a","この テープが 2さらぶん。":"b65d076cce93","この テープが 4さらぶん。":"86d49e5e6d74","はしまで かぞえると 12こ。":"a9546421faf0","左に 8こ、右に 4こ。左の わくを 見てね。":"6f04ed4ffe3b","あいている ところを かぞえると、あと 2こ。":"0d3e0a71ad35","右から 2こだけ うつすと、左は 10こ。":"3b10c1b998a1","うつしたのは 2こ。右には 2こ のこったね。":"c29e183ffaf3","うつしても ぜんぶの かずは かわらない。10と 2で 12。":"01d0685932ec","左に 6こ、右に 5こ。左の わくを 見てね。":"473a5975b9d6","右から 4こだけ うつすと、左は 10こ。":"d5a0c8fe421b","うつしたのは 4こ。右には 1こ のこったね。":"84f3b41a0a9a","うつしても ぜんぶの かずは かわらない。10と 1で 11。":"c263342cd8ee","8から 4つ すすむよ。出発の しるしは かぞえないよ。":"2c84a0a3024d","2つ すすんで、ちょうど 10。":"c7af9130d7b4","あと 2つ すすむと 12。":"381a7d603b78","二つの うごきを あわせると、4つ すすんだね。":"7a660c06a327","6から 5つ すすむよ。出発の しるしは かぞえないよ。":"36676f99b6bb","4つ すすんで、ちょうど 10。":"95811a731c4b","あと 1つ すすむと 11。":"3a9631df7f1a","二つの うごきを あわせると、5つ すすんだね。":"de32ac41bb7f","12こを 3人に わけるよ。人の わくを さきに おくよ。":"81589484fcb2","みんなに 1こずつ。いま 1人に 1こ。":"41f6b235da6b","みんなに 1こずつ。いま 1人に 2こ。":"d388c441fd7d","みんなに 1こずつ。いま 1人に 3こ。":"d185e54bc5d9","みんなに 1こずつ。いま 1人に 4こ。":"a00439dd4baa","見るのは 1人の わくの 中。1人分は 4こ。":"da35db3ee516","同じ 12こ。今度は 3こで ひとくみに するよ。":"6f1613b00935","3こを まとめたよ。いま 1くみ。":"a6afbd73706f","3こを まとめたよ。いま 2くみ。":"83617a73fcb8","3こを まとめたよ。いま 3くみ。":"03f22344f940","3こを まとめたよ。いま 4くみ。":"48bbbd04916e","数えるのは わくの かず。答えの 4は、くみの かずだね。":"316fd8ff87bb","6こを 2人に わけるよ。人の わくを さきに おくよ。":"f7d120c58245","見るのは 1人の わくの 中。1人分は 3こ。":"7e4874efa68c","同じ 6こ。今度は 2こで ひとくみに するよ。":"772e7b6a84ca","2こを まとめたよ。いま 1くみ。":"30dbf641d43b","2こを まとめたよ。いま 2くみ。":"4665dbcddd6b","2こを まとめたよ。いま 3くみ。":"5f0ed3b9c7eb","数えるのは わくの かず。答えの 3は、くみの かずだね。":"823e88d31c7f","帯1本が 1。上と下で ひと切れの 幅が ちがうね。":"9027a04dd339","上の帯に 線を足したよ。緑の 長さは そのまま。":"7dee9086d036","下は もう同じ幅。これで いっしょに 数えられるね。":"a5892769d973","同じ幅の ひと切れずつを、となりに ならべたよ。":"714722e9501c","6分の1が 2こと 1こ。合わせて 6分の3。":"df390f3396c2","下の帯にも 線を足すと、ひと切れの 幅が そろうよ。":"144a2409a18e","10分の1が 5こと 2こ。合わせて 10分の7。":"4a794398bb2a","同じ大きさの 紙が 2まい。左は 3分の1、右は 6分の1。":"1885ebf954cc","線を 足して、同じ 大きさの ますに そろえたよ。":"743c39dd5f96","紙 1まいが 6ます。1ますが 6分の1だよ。":"9919db28cc68","オレンジの 1ますを、左の 空いた所へ 動かしたよ。":"5ce2e03f014a","緑が 2ます、オレンジが 1ます。合わせて 6分の3。":"3b55f2dbb387","同じ大きさの 紙が 2まい。左は 2分の1、右は 5分の1。":"805e3b19c592","紙 1まいが 10ます。1ますが 10分の1だよ。":"ce55290c4cf8","オレンジの 2ますを、左の 空いた所へ 動かしたよ。":"58ff85d0be49","緑が 5ます、オレンジが 2ます。合わせて 10分の7。":"cb0e7ab978fa","あ は ほそくて、い は ふといね。":"8113f080d5fe","あ の 水が たかいね。おなじ いれものに うつすよ。":"5b2de113755d","下に おなじ コップを おいたよ。":"1023d4bccd5e","あ の 水を したへ。":"d94766470059","い も ぜんぶ うつすよ。":"0a27a5c9dba5","あ の 水が たかくても、い が おおいね。":"69b29dc99f24","あ の 水を ふやしたよ。":"83cf84928cb0","あ を うつすよ。":"678212ed55a3","い の 水も。":"cb4084f1dc89","水の たかさが そろった。おなじ かさね。":"c02007bcf448","あ に もう 1ぱい たしたよ。":"12e16d9fc756","おなじ いれものだと、あ が おおいね。":"c56a6e914fbd","おなじ 小さな コップで なんばいぶんか みるよ。":"7fc6cd23bab1","あ は 1ぱい。":"ccbc3fb3d453","い は 2はい。":"fa888d3af724","コップを ならべると、い が おおいね。":"b2088bdf1973","あ は 2はい。":"d3bffae3f782","コップを ならべると、おなじ かさね。":"2466bafd7c10","あ は 3ばい。":"26fb3d8d5c7d","コップを ならべると、あ が おおいね。":"8de8730c7f7c","この いっぱいが いちデシリットル。":"27c46a93f68a","いっぱいで、ひとめもり ふえるよ。":"d246df1cda71","きゅうはいで きゅうデシリットル。あと いっぱいで じゅっぱい。":"cebd35d68087","きゅうデシリットルに もう いっぱい。":"ce4f62cca47a","じゅっぱいで ぴったり。":"56444ea50682","じゅうデシリットルを いちリットルとも よぶよ。":"cff409fecba3","じゅうデシリットルで いちリットル。":"d0d08649cb5e","さらに 2はい。":"a10d70f064e9","じゅうデシリットルと にデシリットルで、いちリットル にデシリットル。":"a98e2f5c2e04","おなじ コップを じゅっこ ならべるよ。":"1f538589004a","1まいが 1ページ。3日分を ならすよ。":"ed66c6eb8099","月から 火へ、1ページ分 うつすよ。":"bd9a90b9518f","もう 1つ。どの日も 4ページ。":"301861450790","12ページを 3日で わると、平均は 4ページ。":"0647867446ac","0も 記録だよ。3日分だね。":"1ef40121127f","月から 火へ 4ページ分。0の日にも 分けるよ。":"51e7401a3745","火曜は 記録なし。記録のある 2日で くらべるよ。":"567ab55c80b1","月から 水へ 2ページ分。2日で ならすよ。":"0240b18ff43c","12ページを 2日で わると、平均は 6ページ。":"a80bdee6d267","合計は 12ページ。":"21148a5369d8","3日分に 同じ数ずつ 分けるよ。":"fb45e7bf949e","2日分に 同じ数ずつ 分けるよ。":"c9024465fedf"}
+ const clips={"下の まるを、りんごに ひとつずつ つけるよ。":"1f1869b415ae","左から。ここに ひとつ。":"910e85a9f9ef","つぎにも ひとつ。":"3f520d21f756","さいごの りんごにも ひとつ。":"648589baf11f","どの りんごにも しるしが ひとつ。あまりも ないね。":"087d53dcde90","小さくても 大きくても、しるしは ひとつずつ。":"70d6c1a0b0f9","左から ひとつずつ ゆびを さすよ。":"335e5d63828c","いち。":"5144808eedd5","に。":"3834e63f2e78","さん。":"d24a8e73e9b2","よん。":"8cc0cb736223","さいごに 言った「4」が、ぜんぶの かずだよ。":"0f1c78da63ef","りんごも なしも くだもの。下の 左から かぞえるよ。":"8cc15c39cde1","さいごに 言った「3」が、ぜんぶの かずだよ。":"84f77bde60ec","おさらに りんごが 1こ。":"a7c126875903","1こを おさらから 出すよ。":"396943e1ee63","おさらに ひとつも ない。これを れいこ と いうよ。":"d366e149f84a","ならびの ながさは、すきまで かわるよ。":"d6cc2c8ece1a","左の はしと、すきまを そろえたよ。":"7839874f2877","1くみ。ひとつずつ むすぶよ。":"536ceef78f99","2くみ。ひとつずつ むすぶよ。":"e1488bee71ea","3くみ。ひとつずつ むすぶよ。":"4ca2cff1b509","りんごが 1こ あまった。だから りんごの ほうが おおいね。":"16e9ef2151aa","なしが 1こ あまった。だから なしの ほうが おおいね。":"9ac31f8c6497","どちらも あまらない。おなじ かずだね。":"d370ab69bb4b","下を そろえて つむよ。":"9a8217125bf9","1こを 同じ 大きさの つみき 1こに かえたよ。":"3ac6f4d1f877","1だんめまで いっしょ。":"0b28c4e78035","2だんめまで いっしょ。":"3a4e0f52711c","3だんめまで いっしょ。":"ba7f870dd331","ぼうを まとめて みよう。":"8c7e7d130e47","左の 10ぽんに ちゅうもく。":"028fe1f99ae5","10ぽんを ひもで まとめると、1たば。":"182fb3d5bdff","十の くらいの 1 は、10ぽんの たばが ひとつ。":"27a069b09abb","1たばは 10ぽん。ばらと あわせて 14ほん。":"b65149281263","1たばは 10ぽん。ばらと あわせて 17ほん。":"cb993d6d48f0","上も 下も 5こずつ。いっぱいで 10こだよ。":"487c88f8db8a","あいている ところを かぞえると、あと 3こ。":"90d641525b1c","あきに 1こずつ 入れると、ぴったり 10こ。":"561a7d2cfd59","あいていた ところと、足した かずは おなじだね。":"cb9607f7bf49","7と 3を あわせて 10だよ。":"3287c9d9151c","あいている ところを かぞえると、あと 4こ。":"4b864ca05209","6と 4を あわせて 10だよ。":"f7e33e9f968d","りんごと なし。どちらも くだものだね。":"cb81ac4f16da","りんごは 3こ。ここから つづけるよ。":"a07b38784503","3の つぎ。ここが 4こめ。":"2d6270605721","5。":"2283f05de77b","なしも いれて、ぜんぶで 5こ。":"736354a5cb4d","こんどは なしから かぞえるよ。":"1191d2af1107","なしは 2こ。ここから つづけるよ。":"16325fdcd21a","2の つぎ。ここが 3こめ。":"b48f74d5a074","4。":"3e01ad383248","りんごも いれて、ぜんぶで 5こ。":"e7a81bc5b69d","りんごを 1こ ふやしたよ。":"cf56fc76d2e7","6。":"5649b6e452ab","りんごも いれて、ぜんぶで 6こ。":"41b87a1b553f","りんごは 3こ。この かずを のこすよ。":"729174a5b161","なしは 2こ。この かずを のこすよ。":"491128ec4971","ボタンを ふたつずつ まとめるよ。":"0aa053ad3eeb","はじめの 2こ。":"1f65aa222e46","また 2こで、4こ。":"90e318f756df","また 2こで、6こ。":"f34ae573c1ad","こんどは 1こ ふやすよ。":"af21af337eab","のこりは 1こ。6の つぎで 7こ。":"904d6774fe43","おなじ 7こを、みっつずつ。":"faa544f271bf","はじめの 3こ。":"b1fb3d1baed4","また 3こで、6こ。":"cc3701b7cd8c","ボタン 2こで、ふたつ すすむよ。":"4f2d8eba0bc7","ボタン 3こで、みっつ すすむよ。":"e4f607a5b334","ひとさらに りんごが 2こ。":"d4df5a3c8b26","同じ かずの おさらが 3さら。":"e260e801e8d2","2 たす 2 たす 2 で 6こ。":"f62de217e9d9","2こが 3さらぶん。2 かける 3 は 6。":"b8492f618d3f","こんどは ひとさらに 3こ。":"7d96d717ae78","同じ かずの おさらが 2さら。":"25b2aad63b43","3 たす 3 で 6こ。":"46b48295b912","3こが 2さらぶん。3 かける 2 は 6。":"04c26a2c30c4","ひとさらは 3このまま。":"548c422420af","同じ かずの おさらが 4さら。":"e6d790d8ed36","3 たす 3 たす 3 たす 3 で 12こ。":"d47727ae0867","3こが 4さらぶん。3 かける 4 は 12。":"f5df821d8380","りんご 1こに、テープの ひとます。":"9373616df7d7","この テープが 3さらぶん。":"8216fe50d373","はしまで かぞえると 6こ。":"8b4428bcd19a","この テープが 2さらぶん。":"b65d076cce93","この テープが 4さらぶん。":"86d49e5e6d74","はしまで かぞえると 12こ。":"a9546421faf0","左に 8こ、右に 4こ。左の わくを 見てね。":"6f04ed4ffe3b","あいている ところを かぞえると、あと 2こ。":"0d3e0a71ad35","右から 2こだけ うつすと、左は 10こ。":"3b10c1b998a1","うつしたのは 2こ。右には 2こ のこったね。":"c29e183ffaf3","うつしても ぜんぶの かずは かわらない。10と 2で 12。":"01d0685932ec","左に 6こ、右に 5こ。左の わくを 見てね。":"473a5975b9d6","右から 4こだけ うつすと、左は 10こ。":"d5a0c8fe421b","うつしたのは 4こ。右には 1こ のこったね。":"84f3b41a0a9a","うつしても ぜんぶの かずは かわらない。10と 1で 11。":"c263342cd8ee","8から 4つ すすむよ。出発の しるしは かぞえないよ。":"2c84a0a3024d","2つ すすんで、ちょうど 10。":"c7af9130d7b4","あと 2つ すすむと 12。":"381a7d603b78","二つの うごきを あわせると、4つ すすんだね。":"7a660c06a327","6から 5つ すすむよ。出発の しるしは かぞえないよ。":"36676f99b6bb","4つ すすんで、ちょうど 10。":"95811a731c4b","あと 1つ すすむと 11。":"3a9631df7f1a","二つの うごきを あわせると、5つ すすんだね。":"de32ac41bb7f","12こを 3人に わけるよ。人の わくを さきに おくよ。":"81589484fcb2","みんなに 1こずつ。いま 1人に 1こ。":"41f6b235da6b","みんなに 1こずつ。いま 1人に 2こ。":"d388c441fd7d","みんなに 1こずつ。いま 1人に 3こ。":"d185e54bc5d9","みんなに 1こずつ。いま 1人に 4こ。":"a00439dd4baa","見るのは 1人の わくの 中。1人分は 4こ。":"da35db3ee516","同じ 12こ。今度は 3こで ひとくみに するよ。":"6f1613b00935","3こを まとめたよ。いま 1くみ。":"a6afbd73706f","3こを まとめたよ。いま 2くみ。":"83617a73fcb8","3こを まとめたよ。いま 3くみ。":"03f22344f940","3こを まとめたよ。いま 4くみ。":"48bbbd04916e","数えるのは わくの かず。答えの 4は、くみの かずだね。":"316fd8ff87bb","6こを 2人に わけるよ。人の わくを さきに おくよ。":"f7d120c58245","見るのは 1人の わくの 中。1人分は 3こ。":"7e4874efa68c","同じ 6こ。今度は 2こで ひとくみに するよ。":"772e7b6a84ca","2こを まとめたよ。いま 1くみ。":"30dbf641d43b","2こを まとめたよ。いま 2くみ。":"4665dbcddd6b","2こを まとめたよ。いま 3くみ。":"5f0ed3b9c7eb","数えるのは わくの かず。答えの 3は、くみの かずだね。":"823e88d31c7f","帯1本が 1。上と下で ひと切れの 幅が ちがうね。":"9027a04dd339","上の帯に 線を足したよ。緑の 長さは そのまま。":"7dee9086d036","下は もう同じ幅。これで いっしょに 数えられるね。":"a5892769d973","同じ幅の ひと切れずつを、となりに ならべたよ。":"714722e9501c","6分の1が 2こと 1こ。合わせて 6分の3。":"df390f3396c2","下の帯にも 線を足すと、ひと切れの 幅が そろうよ。":"144a2409a18e","10分の1が 5こと 2こ。合わせて 10分の7。":"4a794398bb2a","同じ大きさの 紙が 2まい。左は 3分の1、右は 6分の1。":"1885ebf954cc","線を 足して、同じ 大きさの ますに そろえたよ。":"743c39dd5f96","紙 1まいが 6ます。1ますが 6分の1だよ。":"9919db28cc68","オレンジの 1ますを、左の 空いた所へ 動かしたよ。":"5ce2e03f014a","緑が 2ます、オレンジが 1ます。合わせて 6分の3。":"3b55f2dbb387","同じ大きさの 紙が 2まい。左は 2分の1、右は 5分の1。":"805e3b19c592","紙 1まいが 10ます。1ますが 10分の1だよ。":"ce55290c4cf8","オレンジの 2ますを、左の 空いた所へ 動かしたよ。":"58ff85d0be49","緑が 5ます、オレンジが 2ます。合わせて 10分の7。":"cb0e7ab978fa","あ は ほそくて、い は ふといね。":"8113f080d5fe","あ の 水が たかいね。おなじ いれものに うつすよ。":"5b2de113755d","下に おなじ コップを おいたよ。":"1023d4bccd5e","あ の 水を したへ。":"d94766470059","い も ぜんぶ うつすよ。":"0a27a5c9dba5","あ の 水が たかくても、い が おおいね。":"69b29dc99f24","あ の 水を ふやしたよ。":"83cf84928cb0","あ を うつすよ。":"678212ed55a3","い の 水も。":"cb4084f1dc89","水の たかさが そろった。おなじ かさね。":"c02007bcf448","あ に もう 1ぱい たしたよ。":"12e16d9fc756","おなじ いれものだと、あ が おおいね。":"c56a6e914fbd","おなじ 小さな コップで なんばいぶんか みるよ。":"7fc6cd23bab1","あ は 1ぱい。":"ccbc3fb3d453","い は 2はい。":"fa888d3af724","コップを ならべると、い が おおいね。":"b2088bdf1973","あ は 2はい。":"d3bffae3f782","コップを ならべると、おなじ かさね。":"2466bafd7c10","あ は 3ばい。":"26fb3d8d5c7d","コップを ならべると、あ が おおいね。":"8de8730c7f7c","この いっぱいが いちデシリットル。":"27c46a93f68a","いっぱいで、ひとめもり ふえるよ。":"d246df1cda71","きゅうはいで きゅうデシリットル。あと いっぱいで じゅっぱい。":"cebd35d68087","きゅうデシリットルに もう いっぱい。":"ce4f62cca47a","じゅっぱいで ぴったり。":"56444ea50682","じゅうデシリットルを いちリットルとも よぶよ。":"cff409fecba3","じゅうデシリットルで いちリットル。":"d0d08649cb5e","さらに 2はい。":"a10d70f064e9","じゅうデシリットルと にデシリットルで、いちリットル にデシリットル。":"a98e2f5c2e04","おなじ コップを じゅっこ ならべるよ。":"1f538589004a","1まいが 1ページ。3日分を ならすよ。":"ed66c6eb8099","月から 火へ、1ページ分 うつすよ。":"bd9a90b9518f","もう 1つ。どの日も 4ページ。":"301861450790","12ページを 3日で わると、平均は 4ページ。":"0647867446ac","0も 記録だよ。3日分だね。":"1ef40121127f","月から 火へ 4ページ分。0の日にも 分けるよ。":"51e7401a3745","火曜は 記録なし。記録のある 2日で くらべるよ。":"567ab55c80b1","月から 水へ 2ページ分。2日で ならすよ。":"0240b18ff43c","12ページを 2日で わると、平均は 6ページ。":"a80bdee6d267","合計は 12ページ。":"21148a5369d8","3日分に 同じ数ずつ 分けるよ。":"fb45e7bf949e","2日分に 同じ数ずつ 分けるよ。":"c9024465fedf","この みずは、いちデシリットルだよ。":"5cb73d1d0072","みずは そのまま。ひゃくミリリットルとも よむよ。":"3edf98f978dc","いちデシリットルと、ひゃくミリリットル。みずの かさは おなじ。":"e9212eb62dab","ごデシリットルまで みずを いれたよ。":"944696d9949f","ひゃくミリリットルが いつつで、ごひゃくミリリットル。":"035ebbad143f","じゅうデシリットルまで みずを いれたよ。":"99820504f93d","ひゃくミリリットルが じゅっこで、せんミリリットル。":"3a225f1bf1f3","じゅうデシリットルは いちリットル。だから いちリットルは せんミリリットル。":"12615e3ce3fd","おなじ コップで ごはい。":"f0b0eb95a7a7","ごはいずつで じゅっぱい。":"b00aaf306ad2","この みずは いちリットル。":"e1eebf53cbc5","おなじ おおきさに じゅっこに わけるよ。":"dc4d80cbda02","この ひとつぶんが れいてんいちリットル。":"816bdddba7d2","いちデシリットルと、れいてんいちリットルは おなじ かさ。":"d00a7e4ac4b6","れいてんいちリットルを よんこ あつめるよ。":"587d5dcd3b7f","よんデシリットルと、れいてんよんリットルは おなじ かさ。":"de08ec1b2e28","れいてんいちリットルを じゅっこ あつめるよ。":"26efe68b6bc2","じゅうデシリットルと、いちリットルは おなじ かさ。":"2fa27f00438a","この テープは いちメートル。":"077c6ae3d324","この ひとつぶんが れいてんいちメートル。":"246a387ffc4c","れいてんいちメートルを よんこ あつめるよ。":"64f571c2904b","よんこぶんの ながさは れいてんよんメートル。":"706e85d6a2e4","れいてんいちメートルを じゅっこ あつめるよ。":"f4fd834cd459","もとの いちメートルに もどったね。":"f5b16caa3033","この かみ いちまいが もとの いち。":"86dbff1473ec","おなじ おおきさに よっつに わけるよ。":"64fb14c8a71c","ひとつぶんは よんぶんのいちまい。":"f72fd01185b8","したの よんは わけた かず。うえの いちは ぬった かず。":"479d1a6d712e","こんどは よんとうぶん。":"aaf5f03a0191","みっつぶんで よんぶんのさんまい。":"32fada4f8fca","こんどは ごとうぶん。":"fa39217a24c1","ひとつぶんは ごぶんのいちまい。":"69dad4da334f","みっつぶんで ごぶんのさんまい。":"8e4c8588d917","おなじ みっつぶんでも、ひとつぶんが ちいさく なったね。":"d5669ac4225e","ぜろから いちまでを じゅっとうぶんするよ。":"9989e6804a8c","ひとつぶんは れいてんいち。じゅうぶんのいち とも かくよ。":"d1b9bc6001a1","ぜろから ふたつぶん すすむよ。":"3f945dc320aa","れいてんいちが ふたつで れいてんに。":"3ce55be6c6ef","じゅうぶんのにも おなじ てんだね。":"6ab0f227c2b7","ぜろから いつつぶん すすむよ。":"9852d74d32b4","しょうすうで れいてんご。":"a02f340d38f3","じゅうぶんのごも おなじ てんだね。":"d2fb8d652539","ぜろから やっつぶん すすむよ。":"0bb60b0c62f1","ぶんすうで じゅうぶんのはち。":"182602c2516d","れいてんハチも おなじ てんだね。":"2ae317b617c2","いちの おびを じゅっとうぶんするよ。":"90773cb7e59b","にますぶん ぬるよ。":"19147071a9b0","じゅうぶんのにも おなじ はしだね。":"4323d8d65c8c","ごますぶん ぬるよ。":"966b0e346b8a","じゅうぶんのごも おなじ はしだね。":"2692d2428219","はちますぶん ぬるよ。":"258e9933be51","れいてんハチも おなじ はしだね。":"0e64b87cf1ca"}
  const audio=new Audio()
  const byId=id=>shows.find(c=>c.id===id)
  const film=document.getElementById('movie'),back=document.getElementById('close-film')
@@ -1323,6 +1479,10 @@ function sequence(show,index,alt){
    pour:box(19,7,21,61,'white',ink,3)+box(19,34,21,34,'#69cced',ink,3)+box(61,27,44,41,'white',ink,3)+box(61,47,44,21,'#69cced',ink,3),
    litre:box(18,4,82,66,'#eafaff',navy,4)+word(59,47,'1 L',30),
    mean:many(3,i=>box(10+i*35,69-[56,20,38][i],25,[56,20,38][i],'#87d9c6',sea,1))+line(4,31,114,31,'#963b0b',4,'stroke-dasharray="5 5"'),
+   milli:vessel(59,69,101,65,37)+word(59,57,'mL',26),
+   tenths:many(10,i=>box(4+11*i,12,11,26,i===0?sun:'white',ink,0))+word(59,66,'0.1',25),
+   parts:many(4,i=>box(7+i*26,13,26,52,i<3?'#79d2ba':'white',ink,0)),
+   point:line(5,46,113,46)+many(11,i=>line(5+i*10.8,39,5+i*10.8,53))+at('p',59,46,ball(7,sun))+word(59,27,'0.5',23),
    carry:word(59,51,'8＋4',36),
    division:box(2,13,48,50,'#edf8f5',sea)+box(66,13,48,50,'#edf8f5',sea)+pieces(2,13,37,sea)+pieces(2,77,37,sea),
    fraction:many(3,i=>box(5+i*36,11,36,23,i?'white':'#68c9b4',ink,0))+many(6,i=>box(5+i*18,43,18,23,i?'white':sun,ink,0))
@@ -1342,7 +1502,8 @@ function sequence(show,index,alt){
     <h2>かずの はじめ</h2><div class="showgrid">${shows.slice(0,5).map(card).join('')}</div>
     <h2>まとめて かぞえる</h2><div class="showgrid">${shows.slice(5,8).map(card).join('')}</div>
     <h2>けいさんの しくみ</h2><div class="showgrid">${shows.slice(8,11).map(card).join('')}</div>
-    <h2>かさと 平均</h2><div class="showgrid">${shows.slice(11).map(card).join('')}</div>
+    <h2>かさと 平均</h2><div class="showgrid">${shows.slice(11,15).map(card).join('')}</div>
+    <h2>小数と 分数</h2><div class="showgrid">${shows.slice(15).map(card).join('')}</div>
     <details class="former"><summary>手を うごかす 練習から はじめる</summary>${legacy}</details>
     <a href="../">算数ステップに もどる</a></section>`
  }
@@ -1484,7 +1645,7 @@ function sequence(show,index,alt){
    <button type="button" id="filmPlay" data-movie="play" class="primary"></button>
    <button type="button" id="filmNext" data-movie="next">つぎへ</button></div>
    <div class="secondary">${data('again','ここを もう一度')}${data('voice','声')}</div>
-   <small id="voiceStatus" role="status"></small><div id="filmMore">${data('change','べつの れい')}${variant?data('variant',other?({pour:'うつして みる',litre:'ますで みる',mean:'ならして みる',together:'ぜんぶ みる',packs:'ボタンで みる',times:'おさらで みる',compare:'くだもので みる',carry:'たまで みる',fraction:'帯で みる'})[show.id]:variant.name):''}</div>
+   <small id="voiceStatus" role="status"></small><div id="filmMore">${data('change','べつの れい')}${variant?data('variant',other?({milli:'ますで みる',tenths:'水で みる',parts:'長い 紙で みる',point:'数直線で みる',pour:'うつして みる',litre:'ますで みる',mean:'ならして みる',together:'ぜんぶ みる',packs:'ボタンで みる',times:'おさらで みる',compare:'くだもので みる',carry:'たまで みる',fraction:'帯で みる'})[show.id]:variant.name):''}</div>
    ${bridge}
    <div id="follow" hidden><div class="guide">ここまで。つぎは えらべるよ。</div>
    ${practice}<a href="../?topic=${show.topic}">じぶんで たしかめる</a>
