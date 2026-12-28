@@ -11,7 +11,7 @@ const server=require('./preview.cjs')()
  p.on("response",r=>{if(r.status()>=400)errors.push([r.status(),r.url()])})
  p.on("pageerror",e=>errors.push(e.message))
  await p.addInitScript(()=>{window.voiced=[];document.addEventListener("playing",e=>window.voiced.push(e.target.currentSrc),true);const play=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){this.addEventListener("playing",()=>window.voiced.push(this.currentSrc),{once:true});return play.call(this)}})
- for(const g of require("./lecture-data.js").slice(-4)){
+ for(const g of require("./lecture-data.js").filter(g=>['integers','reduce','common','order','hands','hours','seconds','elapsed'].includes(g.id))){
  await p.goto(root+"tutor-lab/#watch/"+g.id)
  await p.locator('#filmCaption').waitFor()
  const spoken=await p.evaluate(id=>lecture.sequence(lecture.shows.find(x=>x.id===id),0,false)[0].spoken,g.id)
@@ -20,10 +20,13 @@ const server=require('./preview.cjs')()
  await p.locator('#filmPlay').tap()
  assert((await p.evaluate(()=>window.voiced)).some(u=>u.endsWith(require("./lecture-lines.json")[spoken]+".mp3")))
  const m=await p.locator('#filmCaption').innerText()
+ if(g.id==='hands')await p.reload()
+ else{
  await p.locator('#movie a[href*="/for-"]').tap()
  await p.locator('#movie a[href*="/resume"]').waitFor()
  await p.reload()
  await p.locator('#movie a[href*="/resume"]').tap()
+ }
  await p.waitForFunction(t=>document.getElementById('filmCaption')?.textContent===t,m)
  if(await p.locator('[data-movie=voice]').getAttribute('aria-pressed')==='true')await p.locator('[data-movie=voice]').tap()
  for(let i=0;i<8&&!await p.locator('#follow').isVisible();i++)await p.locator('#filmNext').press('Enter')

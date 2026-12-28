@@ -11,12 +11,16 @@ const read=n=>table(path.join(source,fs.readdirSync(source).find(f=>f.startsWith
 const original=read('01'),units=read('02'),cards=read('03')
 const shows=require('./lecture-data.js')
 const graph=require(path.resolve(db||resolve('../../sansu-title-sync-db'),'concept-map/index.json'))
-const {exerciseSteps}=require(path.resolve(practice||resolve('../../sansu-lecture-seven-return'),'db-links.js'))
+const {exerciseSteps}=require(path.resolve(practice||resolve('../../sansu-lecture-eight-return'),'db-links.js'))
 const worked=table(resolve('../WORKED-EXAMPLE-ASSETS.tsv'))
 const ids=graph.nodes.filter(n=>n.active&&n.kind==='concept').map(n=>n.id)
 assert.deepEqual(ids.sort(),original.map(r=>r.概念ID).sort())
 assert.deepEqual([ids.length,exerciseSteps.length,worked.length,cards.length,units.length],[260,921,281,114,112])
 const plans={
+ hands:'長い針の6を時と読む時は針を一本ずつに分け、何時と何分を別々に示す',
+ hours:'分針が12に戻ると0分と考える時は、15分ずつ帯をつなぎ経過した分を残す',
+ seconds:'長針と秒針の1周を混同したら、1秒1個の点を10個ずつ数え、60秒分を枠でまとめる',
+ elapsed:'時刻の数字をそのまま引く時は、10時で分けた2区間を直線でたどる',
  integers:'分母だけ変えた時は1枚分の小片を数えてから2枚へ。枚数と個数を混同したら歩幅へ',
  reduce:'分子だけを割る時は白い部分も含めて組にする。端数が見えづらければ縦の列でまとめる',
  common:'分母をかければ最小と思う時は両方の正の倍数の最初の一致を見る',
@@ -48,6 +52,10 @@ const plans={
  fraction:'分母も足す→帯。通分に直接正答あり→同じ大きさの紙をますに分けて面積を保つ'
 }
 const variations={
+ hands:['2時、2時半、11時半','時計の向きと針の長さ。後の2例は30分','半の短針は次の数字との間。まだ次の時ではない'],
+ hours:['60分、75分、135分','1周は60分。後の2例は残り15分','長針が同じ位置でも周回数で時間が異なる'],
+ seconds:['60秒、68秒、2分8秒','1周は60秒。後の2例は残り8秒','1分を60秒に戻して残りを加える'],
+ elapsed:['出発を9時50分、45分、47分と変える','10時ちょうどの境と到着10時10分。1分あたりの幅','変わるのは10時までの分数。境の前後を足す'],
  integers:['1枚から2枚、半分から3等分へ','1枚の幅を固定し、全ての枚を同じ幅に切る','1に分母と同じ数の小片。整数×分母が分子'],
  reduce:['2/6、3/6、4/8','全体と色の広さを保ち、2個ずつ、または3個ずつ組にする','分子も分母も同じ数で割る。もう一度まとめられる場合もある'],
  common:['分母2と3、2と4、4と6','同じ1と元の切れ目を保つ。正の倍数を小さい順に見る','分母の積より小さくてもそろう。分子と分母はそれぞれ同じ倍数にする'],

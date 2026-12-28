@@ -28,6 +28,10 @@ const lecture=(()=>{
    tenths:many(10,i=>box(4+11*i,12,11,26,i===0?sun:'white',ink,0))+word(59,66,'0.1',25),
    parts:many(4,i=>box(7+i*26,13,26,52,i<3?'#79d2ba':'white',ink,0)),
    point:line(5,46,113,46)+many(11,i=>line(5+i*10.8,39,5+i*10.8,53))+at('p',59,46,ball(7,sun))+word(59,27,'0.5',23),
+   hands:clockIcon(2,30),
+   hours:clockIcon(9,0)+word(95,46,60,25),
+   seconds:clockIcon(0,8,true)+word(94,46,'秒',25),
+   elapsed:line(6,42,112,42)+line(59,24,59,57)+word(59,20,10,21)+line(17,36,56,36,sea,7)+line(62,36,100,36,callout,7),
    integers:many(2,j=>many(3,i=>box(3+j*58+i*18,24,18,36,mint,ink,0)))+word(30,20,1,20)+word(88,20,1,20),
    reduce:many(6,i=>box(5+i*18,10,18,20,i<4?mint:'white',ink,0))+many(3,i=>box(5+i*36,43,36,23,i<2?mint:'white',ink,0)),
    common:many(2,i=>box(5+i*54,9,54,24,i?'white':mint,ink,0))+many(3,i=>box(5+i*36,42,36,24,i?'white':lemon,ink,0))+many(5,i=>line(23+18*i,5,23+18*i,70,ink,2,'stroke-dasharray="4 4"')),
@@ -61,7 +65,8 @@ const lecture=(()=>{
     <h2>かさと 平均</h2><div class="showgrid">${shows.slice(11,15).map(card).join('')}</div>
     <h2>小数と 分数</h2><div class="showgrid">${shows.slice(15,21).map(card).join('')}</div>
     <h2>分数で はかる・分ける</h2><div class="showgrid">${shows.slice(21,25).map(card).join('')}</div>
-    <h2>分数を そろえて くらべる</h2><div class="showgrid">${shows.slice(25).map(card).join('')}</div>
+    <h2>分数を そろえて くらべる</h2><div class="showgrid">${shows.slice(25,29).map(card).join('')}</div>
+    <h2>とけいと 時間</h2><div class="showgrid">${shows.slice(29).map(card).join('')}</div>
     <details class="former"><summary>手を うごかす 練習から はじめる</summary>${legacy}</details>
     <a href="../">算数ステップに もどる</a></section>`
  }
@@ -118,6 +123,7 @@ const lecture=(()=>{
   node('voiceStatus').textContent=''
   if(from&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
    if(forward&&f.transfer)animateTransfer(film,animations)
+   if(forward&&f.clock)animateClock(film,animations)
    const next=coords()
    for(const g of film.querySelectorAll('[data-piece]')){
     const start=from.get(g.dataset.piece),end=next.get(g.dataset.piece)
@@ -213,7 +219,7 @@ const lecture=(()=>{
    <button type="button" id="filmPlay" data-movie="play" class="primary"></button>
    <button type="button" id="filmNext" data-movie="next">つぎへ</button></div>
    <div class="secondary">${data('again','ここを もう一度')}${data('voice','声')}</div>
-   <small id="voiceStatus" role="status"></small><div id="filmMore">${data('change','べつの れい')}${variant?data('variant',other?({integers:'板で みる',reduce:'帯で みる',common:'帯で みる',order:'帯で みる',ribbon:'リボンで みる',boundary:'板で みる',unbundle:'板で みる',quotient:'板で みる',farther:'帯で みる',join:'帯で みる',redivide:'帯で みる',milli:'ますで みる',tenths:'水で みる',parts:'長い 紙で みる',point:'数直線で みる',pour:'うつして みる',litre:'ますで みる',mean:'ならして みる',together:'ぜんぶ みる',packs:'ボタンで みる',times:'おさらで みる',compare:'くだもので みる',carry:'たまで みる',fraction:'帯で みる'})[show.id]:variant.name):''}</div>
+   <small id="voiceStatus" role="status"></small><div id="filmMore">${data('change','べつの れい')}${variant?data('variant',other?({hands:'いっしょに',hours:'時計で みる',seconds:'秒針で みる',elapsed:'時計で みる',integers:'板で みる',reduce:'帯で みる',common:'帯で みる',order:'帯で みる',ribbon:'リボンで みる',boundary:'板で みる',unbundle:'板で みる',quotient:'板で みる',farther:'帯で みる',join:'帯で みる',redivide:'帯で みる',milli:'ますで みる',tenths:'水で みる',parts:'長い 紙で みる',point:'数直線で みる',pour:'うつして みる',litre:'ますで みる',mean:'ならして みる',together:'ぜんぶ みる',packs:'ボタンで みる',times:'おさらで みる',compare:'くだもので みる',carry:'たまで みる',fraction:'帯で みる'})[show.id]:variant.name):''}</div>
    ${bridge}
    <div id="follow" hidden><div class="guide">ここまで。つぎは えらべるよ。</div>
    ${practice}<a href="../?topic=${show.topic}">じぶんで たしかめる</a>

@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto')
 process.chdir(__dirname)
-const scripts=['components','lesson','lecture-data','teaching-parts','collections','measure-parts','measures','unit-scenes','fraction-scenes','whole-scenes','group-scenes','lecture-boards'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')
+const scripts=['components','lesson','lecture-data','teaching-parts','collections','measure-parts','measures','unit-scenes','fraction-scenes','whole-scenes','group-scenes','clock-scenes','lecture-boards'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')
 const {sequence,shows,variants,mlDigits}=vm.runInNewContext(scripts+';({sequence,shows,variants,mlDigits})',{structuredClone})
 const examples=id=>shows.find(s=>s.id===id).examples
 const amounts=examples('together').map(([a,b,swap])=>swap?[b,a]:[a,b])
@@ -21,6 +21,38 @@ for(const g of shows)for(const alt of variants[g.id]?[false,true]:[false])g.exam
  }
  const end=stages.at(-1)
  const pieces=(f,id)=>f.art.split('data-piece="'+id).length-1
+ if(['hands','hours','seconds','elapsed'].includes(g.id)){
+  assert(!stages.some(f=>/[？?]|こたえよう|えらぼう/.test(f.caption)))
+  const check=(f,h,m)=>{
+   const angle=role=>+f.art.match(new RegExp('data-hand="'+role+'" data-from="[^"]+" data-to="([^"]+)"'))[1]
+   assert.equal(angle('minute')%360,m*6)
+   assert.equal(angle('hour')%360,(60*h+m)/2)
+  }
+  if(g.id==='hands'){
+   const [h,m]=value
+   check(stages[0],h,0);check(end,h,m)
+   assert(end.caption.includes(h+'じ'+(m?'はん':'')))
+   assert.equal(end.art.split('<circle r="98"').length-1,alt?2:1)
+  }else if(g.id==='elapsed'){
+   const [from,to]=value,span=10*60+to-(9*60+from)
+   assert(end.caption.includes(span+'分'))
+   if(alt){
+    const lengths=[...end.art.matchAll(/ 87 h(\d+)/g)].map(m=>Number(m[1]))
+    assert.deepEqual(lengths,[9*(60-from),9*to])
+   }else{
+    check(stages[0],9,from);check(stages[1],10,0);check(end,10,to)
+   }
+  }else{
+   const sec=g.id==='seconds',lap=sec?'分':'時間',unit=sec?'秒':'分'
+   const rounds=Math.floor(value/60),tail=value%60
+   assert(end.art.includes('>'+(sec&&rounds===2?value+unit:rounds+lap+(tail?tail+unit:''))+'<'))
+   assert.equal(end.art.split('>60'+unit+'<').length-1,rounds)
+   if(alt&&sec)assert.equal(end.art.split(' r="6" fill=').length-1,value)
+   else if(alt)assert.equal((end.art.split('>15<').length-1)*15,value)
+   else if(sec)assert(end.art.includes('data-to="'+(value*6)+'"'))
+   else check(end,8+rounds,tail)
+  }
+ }
  if(['integers','reduce','common','order'].includes(g.id)){
   assert(!stages.some(f=>/[？?]|こたえよう|えらぼう/.test(f.caption)))
   assert(stages.some(f=>f.transfer&&f.art.includes('data-end-label')))

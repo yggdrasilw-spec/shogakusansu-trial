@@ -122,7 +122,7 @@ m-unitize	まとまりを一つと見る	未着手			tb-m-unitize	make-units/1	m
 me1-arbitrary-unit	同じ単位を繰り返して測る	未着手			tb-me1-arbitrary-unit	measure-tiles/1	measure-tiles/1							専用の説明部品を要探索
 me1-area-compare	広さをますで比較	未着手		me1-direct-compare me1-arbitrary-unit me1-quantity-attribute	tb-me1-area-compare	cover-colour/1	cover-colour/1							専用の説明部品を要探索
 me1-capacity-compare	かさを同じ容器で比較	講義あり		me1-direct-compare me1-arbitrary-unit me1-quantity-attribute	tb-me1-capacity-compare	capacity/1 capacity/2 capacity/3 capacity/4	capacity/1		pour	CapacityData	capacity/1	高さだけで決めず、同じ容器へ移す。小さいコップで何杯かにも置き換える。	水面の高さに引かれる→同じ容器に移す。差が読みづらければ同じ小さいコップで対にする	学習効果未検証	左だけ1→2→3杯	細い左、太い右、右2杯、同じ受け容器	元の水面はいつも左が高い。右が多い、同量、左が多いと変わる
-me1-clock	時計の長針と短針	未着手			tb-me1-clock	half/1 half/2 half/3 half/4 half/5 minutes/1 minutes/2 minutes/3 minutes/4 minutes/5	half/4	app-39						動作・誤概念との対応を要精査
+me1-clock	時計の長針と短針	講義あり			tb-me1-clock	half/1 half/2 half/3 half/4 half/5 minutes/1 minutes/2 minutes/3 minutes/4 minutes/5	half/4	app-39	hands	app-39 HalfClockData	half/4	長短2本の針を同時に動かし、半の時の短針が数字の間にあることを示す。	長い針の6を時と読む時は針を一本ずつに分け、何時と何分を別々に示す	学習効果未検証	2時、2時半、11時半	時計の向きと針の長さ。後の2例は30分	半の短針は次の数字との間。まだ次の時ではない
 me1-direct-compare	端をそろえて長さを比べる	未着手		n1-compare	tb-me1-direct-compare	length/1 length/4	length/1							専用の説明部品を要探索
 me1-indirect-compare	別のものへ写して比較	未着手			tb-me1-indirect-compare	length/2 length/4	length/2							専用の説明部品を要探索
 me1-length-compare	長さの差を比較	未着手		me1-direct-compare me1-arbitrary-unit me1-quantity-attribute	tb-me1-length-compare	length/1 length/2 length/3 length/4	length/3							専用の説明部品を要探索
@@ -132,14 +132,14 @@ me2-capacity-units	LとdLをそろえる / LとmLをそろえる	講義あり	me
 me2-estimate-unit	測るものに合う単位	未着手		me2-length-unit me2-capacity	tb-me2-estimate-unit	long-length/1 long-length/6	long-length/1							専用の説明部品を要探索
 me2-length-cm-mm-m	cmとmm	未着手	me2-length-unit		s2-length	review/4 ruler/2 ruler/3 ruler/4 ruler/5 ruler/6 long-length/2 long-length/3 long-length/4 long-length/5 long-length/6	ruler/3	app-9						動作・誤概念との対応を要精査
 me2-length-unit	共通単位で長さを表す	未着手	me1-arbitrary-unit		tb-me2-length-unit	ruler/1 ruler/2 ruler/3 ruler/5 ruler/6	ruler/1							専用の説明部品を要探索
-me2-time-units	時間と分	未着手		me1-clock	s2-time	review/5 time/1 time/2 time/3 time/4 time/5 time/6 time/7 day-span/1 day-span/2 day-span/3	time/5	app-39						動作・誤概念との対応を要精査
+me2-time-units	時間と分	講義あり		me1-clock	s2-time	review/5 time/1 time/2 time/3 time/4 time/5 time/6 time/7 day-span/1 day-span/2 day-span/3	time/5	app-39	hours	app-39 TimeData	time/5	長針1周を60分に対応させ、周回と残りを分ける。15分の帯を4本つないで確かめる。	分針が12に戻ると0分と考える時は、15分ずつ帯をつなぎ経過した分を残す	学習効果未検証	60分、75分、135分	1周は60分。後の2例は残り15分	長針が同じ位置でも周回数で時間が異なる
 me3-instrument	目盛りの1区間の値 / 目盛りの位置の値 / 図の目盛りを読む	未着手		me3-length-measure me3-weight-measure	s3-tick-step s3-tick-value s3-tick-visual	large-number/5 large-number/6	large-number/5	app-25						動作・誤概念との対応を要精査
 me3-length-km	kmとmをそろえる	直接接続不足	me2-length-cm-mm-m		s3-km									固有の練習先を要照合
 me3-length-measure	ものさしの途中から測る	未着手	me2-length-unit		tb-me3-length-measure	measure-length/1 measure-length/2 measure-length/3 measure-length/4 measure-length/5 measure-length/6 measure-length/7 measure-length/8 measure-length/9 measure-length/10								専用の説明部品を要探索
 me3-metric-prefix	kの表す1000倍	未着手		me3-length-measure me3-weight-measure	tb-me3-metric-prefix	g3-metric-compare/1 weight/6	weight/6							専用の説明部品を要探索
 me3-metric-structure	長さと重さの単位構造	未着手		me3-metric-prefix	tb-me3-metric-structure	g3-metric-compare/1 grade-three-operations/3	grade-three-operations/3	app-23						動作・誤概念との対応を要精査
-me3-second	分と秒をそろえる	未着手	me2-time-units		s3-seconds	time-calc/8 time-calc/9	time-calc/8	app-39						動作・誤概念との対応を要精査
-me3-timecalc	経過時間	未着手	me2-time-units	me3-second	s3-elapsed	time-calc/1 time-calc/2 time-calc/3 time-calc/4 time-calc/5 time-calc/6 time-calc/7 time-calc/9 review-three/2 review-three/5	time-calc/3	app-39						動作・誤概念との対応を要精査
+me3-second	分と秒をそろえる	講義あり	me2-time-units		s3-seconds	time-calc/8 time-calc/9	time-calc/8	app-39	seconds	app-39 TimeCalcData	time-calc/8	秒針の回数と余った秒を読んでから、まとまりをほどいて秒で数え直す。	長針と秒針の1周を混同したら、1秒1個の点を10個ずつ数え、60秒分を枠でまとめる	学習効果未検証	60秒、68秒、2分8秒	1周は60秒。後の2例は残り8秒	1分を60秒に戻して残りを加える
+me3-timecalc	経過時間	講義あり	me2-time-units	me3-second	s3-elapsed	time-calc/1 time-calc/2 time-calc/3 time-calc/4 time-calc/5 time-calc/6 time-calc/7 time-calc/9 review-three/2 review-three/5	time-calc/3	app-39	elapsed	app-39 TimeCalcData	time-calc/3	10時を境にして前後の長さを別に示す。出発だけを変え、時刻と経過時間を区別する。	時刻の数字をそのまま引く時は、10時で分けた2区間を直線でたどる	学習効果未検証	出発を9時50分、45分、47分と変える	10時ちょうどの境と到着10時10分。1分あたりの幅	変わるのは10時までの分数。境の前後を足す
 me3-weight-gkg	kgとg	未着手	me3-weight-measure		s3-weight	weight/2 weight/6 weight/7 weight/8	weight/6							専用の説明部品を要探索
 me3-weight-measure	はかりの目盛り	未着手			tb-me3-weight-measure	weight/1 weight/3 weight/4 weight/5 weight/8 weight/9 weight/10	weight/4							専用の説明部品を要探索
 me4-angle-measure	直線と角度	未着手	g3-angle		s4-angle	angle-size/1 angle-size/2 angle-size/3 angle-size/4 angle-size/5 angle-size/6 angle-size/7 angle-size/8 angle-size/9 angle-size/10 angle-size/11 angle-size/12	angle-size/4	app-51						動作・誤概念との対応を要精査

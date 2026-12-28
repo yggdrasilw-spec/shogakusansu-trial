@@ -208,6 +208,10 @@ function fractions(row,grid){
 }
 
 const variants={
+ hands:{name:'1ぽんずつ',heading:'1ぽんずつ',base:'hands',reason:'長針を時と読む時は分けて見る'},
+ hours:{name:'帯で みる',heading:'帯',base:'hands',reason:'1周すると消えたと思う時は帯をつなぐ'},
+ seconds:{name:'点で みる',heading:'点',base:'hours',reason:'1周の単位を混同した時は秒を10個ずつまとめる'},
+ elapsed:{name:'線で みる',heading:'線',base:'hours',reason:'時刻の差が見えない時はちょうどで分ける'},
  integers:{name:'歩いて みる',heading:'歩数',base:'boundary',reason:'整数を分子に写す時は1までの歩数を見る'},
  reduce:{name:'列で みる',heading:'列',base:'redivide',reason:'同じ数ずつまとめられない時は縦の列を数える'},
  common:{name:'倍数で みる',heading:'倍数',base:'redivide',reason:'そろう切り方のうち一番少ない数を見る'},
@@ -236,6 +240,10 @@ const variants={
 function sequence(show,index,alt){
  const value=show.examples[index]
  switch(show.id){
+  case 'hands':return readHands(value,alt)
+  case 'hours':return timeBundles(value,false,alt)
+  case 'seconds':return timeBundles(value,true,alt)
+  case 'elapsed':return acrossHour(value,alt)
   case 'integers':return integerStory(value,alt)
   case 'reduce':return reductionStory(value,alt)
   case 'common':return commonStory(value,alt)

@@ -29,6 +29,10 @@ const shows=[
  ['integers','f5-frac-number-rel','整数を 分数で','1の 中に 何こ','tb-f5-frac-number-rel','number-representations/3',[[1,2],[2,2],[2,3]],'1枚を等分し、2枚に増やしても一切れずつ数える。次は同じ2枚を別の幅で測る。','app-87 GradeFiveRatioData unitTrack'],
  ['reduce','f5-reduce','約分','まとめても 同じ 広さ','c-reduce','fraction-add-subtract/2',[[2,6],[3,6],[4,8]],'塗った部分と全体を同じ数ずつ組にする。4/8は二度まとめて既約にする。','app-100 app-99'],
  ['common','f5-common-denom','通分','切れ目を そろえる','c-common','fraction-add-subtract/3',[[1,2,1,3],[1,2,1,4],[1,4,1,6]],'元の切れ目を残して等分。別の見方では正の倍数を順に追い、初めに重なる数を選ぶ。','app-101'],
- ['order','f5-frac-order-diffden','分母の ちがう 分数','長い・同じ・短い','tb-f5-frac-order-diffden','fraction-add-subtract/8',[[1,3,1,6],[1,3,2,6],[1,3,3,6]],'1/3の端を固定。6等分した帯と長さを直接比べ、同じ幅での個数や数直線で確かめる。','app-99 app-101 GradeFivePracticeFourData']
+ ['order','f5-frac-order-diffden','分母の ちがう 分数','長い・同じ・短い','tb-f5-frac-order-diffden','fraction-add-subtract/8',[[1,3,1,6],[1,3,2,6],[1,3,3,6]],'1/3の端を固定。6等分した帯と長さを直接比べ、同じ幅での個数や数直線で確かめる。','app-99 app-101 GradeFivePracticeFourData'],
+ ['hands','me1-clock','とけいの はり','なんじと はん','tb-me1-clock','half/4',[[2,0],[2,30],[11,30]],'長短2本の針を同時に動かし、半の時の短針が数字の間にあることを示す。','app-39 HalfClockData'],
+ ['hours','me2-time-units','時間と 分','長い 針の ひと回り','s2-time','time/5',[60,75,135],'長針1周を60分に対応させ、周回と残りを分ける。15分の帯を4本つないで確かめる。','app-39 TimeData'],
+ ['seconds','me3-second','分と 秒','秒針の ひと回り','s3-seconds','time-calc/8',[60,68,128],'秒針の回数と余った秒を読んでから、まとまりをほどいて秒で数え直す。','app-39 TimeCalcData'],
+ ['elapsed','me3-timecalc','何分 たったかな','ちょうどで 分ける','s3-elapsed','time-calc/3',[[50,10],[45,10],[47,10]],'10時を境にして前後の長さを別に示す。出発だけを変え、時刻と経過時間を区別する。','app-39 TimeCalcData']
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows

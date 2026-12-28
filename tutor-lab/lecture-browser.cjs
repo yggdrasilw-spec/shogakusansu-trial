@@ -61,7 +61,7 @@ const shows=require('./lecture-data.js'),out=path.resolve(__dirname,'../../sansu
   await go(g.id)
   if(await p.locator('[data-movie=voice]').getAttribute('aria-pressed')==='true')await click('voice')
   assert.equal(await p.locator('#movie input').count(),0)
-  if(['together','packs','times','pour','litre','mean','milli','tenths','parts','point','farther','join','redivide','ribbon','boundary','unbundle','quotient','integers','reduce','common','order'].includes(g.id)){
+  if(['together','packs','times','pour','litre','mean','milli','tenths','parts','point','farther','join','redivide','ribbon','boundary','unbundle','quotient','integers','reduce','common','order','hands','hours','seconds','elapsed'].includes(g.id)){
    await p.setViewportSize({width:320,height:720})
    await click('change')
    await click('variant')
@@ -111,6 +111,25 @@ const shows=require('./lecture-data.js'),out=path.resolve(__dirname,'../../sansu
    if(g.id==='unbundle'){
     await p.locator('#g4next-trace').tap()
     await shot('marked-'+g.id)
+   }
+   if(g.id==='hands'){
+    if(await p.locator('#hc-preview').isVisible()){
+     await p.locator('#hc-preview').tap()
+     await p.locator('#hc-begin').press('Enter')
+    }
+    await p.locator('#hc-hint').tap()
+    assert.equal(await p.locator('#hc-hint').getAttribute('aria-expanded'),'true')
+    await shot('marked-hands')
+   }
+   if(['hours','seconds','elapsed'].includes(g.id)){
+    if(g.id==='hours'){
+     for(let j=0;j<4;j++)await p.locator('#time-trace-demo').tap()
+    }
+    await p.locator('#time-more').press('Enter')
+    assert(Number(await p.locator('#time-position').inputValue())>0)
+    await shot('marked-'+g.id)
+    await p.locator('#time-undo').tap()
+    assert.equal(await p.locator('#time-position').inputValue(),'0')
    }
    if(['quotient','integers','reduce','common','order'].includes(g.id)){
     await p.locator('#g5-hint').tap()
