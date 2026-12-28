@@ -1,4 +1,4 @@
-概念ID	内容または診断系列	講義状況	hard前提	support候補	直接所有topic	対応練習候補	診断練習入口候補	既存カード候補	講義ID	参照資産	練習先頭	何をどう見せるか	つまずき仮説と説明型	次の確認
+概念ID	内容または診断系列	講義状況	hard前提	support候補	直接所有topic	対応練習候補	診断練習入口候補	既存カード候補	講義ID	参照資産	練習先頭	何をどう見せるか	つまずき仮説と説明型	次の確認	変えるもの	そろえるもの	気づかせること
 d1-picture	絵を並べて個数を見る	未着手		m-correspondence	tb-d1-picture	group/2 sort/1 sort/2 sort/3 sort/4	sort/1							専用の説明部品を要探索
 d2-table-graph	表とグラフを行き来する	未着手		d1-picture	tb-d2-table-graph	graph/1 graph/2 graph/3 graph/4 graph/5 graph/6 graph/7 graph/8 review/6 graph-perspective/1 graph-perspective/2 graph-perspective/3	graph/4							専用の説明部品を要探索
 d3-bar	棒グラフの比較	未着手		d3-classify-table	tb-d3-bar	bar-table/5 bar-table/6 review-three/4 review-three/5	bar-table/5							専用の説明部品を要探索
@@ -157,7 +157,7 @@ me6-volume-prism	柱体の体積	未着手	g5-prism-cylinder me5-volume-box		s6-
 n1-compare	整数の大小を選ぶ / 絵の個数を比べる	講義あり		m-correspondence n1-count	s1-compare s1-compare-visual	numbers/4 numbers/5 group/5 sort/4 early-tens/4	numbers/5	app-24 app-68	compare	app-68	group/5	列の長さを変えてから一対一に結び、余りで多少と同数を説明する。	列の長さで迷う→果物を結ぶ。一対一に直接正答あり→同じ大きさの積み木で高さを対比	学習効果未検証
 n1-count	丸を数える（0を含む）	講義あり		m-correspondence	s1-count-visual	group/1 group/2 group/3 ordinal/5 combine/5 sort/3	group/3	app-15 app-68	count	app-15 app-68	group/3	指す位置と数詞を合わせ、最後の数で全体を示す。空の場合も見せる。	数詞だけを唱えるとき。指した実を囲い最後に全体を示す	学習効果未検証
 n1-equal-share	同じ数ずつ分ける	未着手			tb-n1-equal-share	share-equally/1 division/1	division/1							専用の説明部品を要探索
-n1-group-count	二つの種類の全体を数える	未着手		n1-count	s1-group-visual	share-equally/1 combine/1	combine/1	app-15						動作・誤概念との対応を要精査
+n1-group-count	二つの種類の全体を数える	講義あり		n1-count	s1-group-visual	share-equally/1 combine/1	combine/1	app-15	together	app-15	combine/1	2種類の果物を1列に集め、種類が変わっても数詞を続ける。最初の部分を隠しても全体は同じ。	種類の変わり目で数え直す→初めの数を札に残す。数詞から迷うときは「かぞえる」へ	学習効果未検証	3と2の順を逆にし、最後にりんごを1個追加	2種類を果物として1個ずつ続けて数える	順を逆にしても5個。増やした時だけ6個
 n1-number-as-sumdiff	XGSUMDIFF	直接接続不足		n1-tens-unit				app-68						固有の確認先を要照合
 n1-orderline	数の前後	未着手	n1-compare		s1-order	numbers/6 numbers/7 numbers/8 group/6 ordinal/1 ordinal/2 ordinal/3 ordinal/4 ordinal/5 early-tens/3 early-tens/4 sugoroku/1	numbers/6	app-68						動作・誤概念との対応を要精査
 n1-tens-unit	10のまとまりとばら	講義あり			s1-tens	numbers/1 numbers/2 early-tens/1 early-tens/2 carry/1 carry/2 borrow/1 borrow/2		app-30	bundle	app-30	early-tens/1	10本にひもをかけ、束を動かして十の位の1とばらの本数を対応させる。	14の1を1本と読むとき。ひもで束ねて十の位へ	学習効果未検証
@@ -166,7 +166,7 @@ n1-two-digit	二桁の数を作る	未着手	n1-tens-unit	n1-orderline	tb-n1-two
 n2-add-estimate	足す前に見当をつける	未着手		o2-addsub-column	tb-n2-add-estimate	g2-add-estimate/1	g2-add-estimate/1							専用の説明部品を要探索
 n2-classify-number	数を条件で分類	未着手			tb-n2-classify-number	g2-sort-groups/1 g2-number-range/1	g2-number-range/1							専用の説明部品を要探索
 n2-four-digit	千のまとまりと残り	未着手	n1-three-digit-simple		s2-four-digit	place4/1 place4/2 place4/3 place4/4 place4/5 place4/6 place4/7 place4/8 place4/9 place4/10 place4/11 place4/12 place4/13 place4/14 place4/15	place4/3							専用の説明部品を要探索
-n2-group-count-strategy	まとめて数える	未着手		n1-group-count	tb-n2-group-count-strategy	g2-sort-groups/1 g2-group-count/1	g2-group-count/1							専用の説明部品を要探索
+n2-group-count-strategy	まとめて数える	講義あり		n1-group-count	tb-n2-group-count-strategy	g2-sort-groups/1 g2-group-count/1	g2-group-count/1		packs	app-61	g2-group-count/1	散らばったボタンを同数ずつ囲った後、端数を1個として足す。同じ7個を別の束にする。	組の数と全部の個数の混同→同じ長さの跳びと端数の1歩を対比	学習効果未検証	6個から7個へ。7個のまま2個ずつから3個ずつへ	同じボタンを左から重ならない組にする	同数の組だけ進み、残り1個も数えるとどちらも7個
 n2-placevalue	百・十・一の位	未着手	n1-three-digit-simple		s2-place	place/4 place/5 place/6 place/7 place/8 place/10	place/5	app-21 app-22 app-30						動作・誤概念との対応を要精査
 n2-relative	100を単位に数える	未着手	n2-placevalue		tb-n2-relative	g2-hundreds-rest/1	g2-hundreds-rest/1	app-31						動作・誤概念との対応を要精査
 n2-unit-ten-hundred-thousand	十・百・千の交換	未着手	n2-placevalue		tb-n2-unit-ten-hundred-thousand	column/1 column/6 place/1 place/2 place/3 place/9 place/10 place4/1 place4/2 place4/7 place4/8 place4/9 place4/11 prep/2 review/1	place/2	app-21 app-30						動作・誤概念との対応を要精査
@@ -195,7 +195,7 @@ o2-addsub-properties	足し算と引き算の関係	未着手	o1-addsub-expressi
 o2-kuku	九九	未着手	o2-mul-meaning		s2-kuku	kuku/2 kuku/3 kuku/4 kuku/5 kuku/6 kuku/7 kuku/8 kuku/9 kuku/10 kuku/12	kuku/8	app-61						動作・誤概念との対応を要精査
 o2-mul-exchange	掛ける順序を交換	未着手		o2-mul-expression	tb-o2-mul-exchange	multiply/4 multiply/10	multiply/4							専用の説明部品を要探索
 o2-mul-expression	掛け算の式を作る	未着手	o2-mul-meaning		tb-o2-mul-expression	kuku/1 kuku/12 multiply/1 multiply/2 g2-factor-pairs/1 g2-factor-pairs/2	multiply/2							専用の説明部品を要探索
-o2-mul-meaning	一つ分といくつ分	未着手		o1-add-basic r2-product-view n1-group-count n2-group-count-strategy	tb-o2-mul-meaning	choose-operation/1 kuku/1 multiply/1 multiply/6 multiply/7	kuku/1	app-38 app-61						動作・誤概念との対応を要精査
+o2-mul-meaning	一つ分といくつ分	講義あり		o1-add-basic r2-product-view n1-group-count n2-group-count-strategy	tb-o2-mul-meaning	choose-operation/1 kuku/1 multiply/1 multiply/6 multiply/7	kuku/1	app-38 app-61	times	app-61	kuku/1	1皿の量を固定し、同じ量が何皿あるかを見る。2と3を逆にした皿、同じ3個で皿だけ増やした例を対照。	1皿分と皿の数の混同→テープの長さと本数を見分ける。まとめ方からならボタンへ	学習効果未検証	2個を3皿、3個を2皿、3個を4皿	どの皿も同数。テープの1マスはいつも1個	同じ6個でも一皿分と皿数は別。皿が増えれば一皿分ずつ増える
 o2-mul-properties	一つ分増えたとき	未着手	o2-mul-expression		tb-o2-mul-properties	kuku/2 kuku/3 kuku/4 kuku/5 kuku/6 kuku/7 kuku/8 kuku/9 kuku/10 kuku/11 multiply/3 multiply/5	multiply/3							専用の説明部品を要探索
 o2-tens-mul	十のまとまりの掛け算	未着手	o2-kuku		tb-o2-tens-mul	multiply/8 multiply/10	multiply/8							専用の説明部品を要探索
 o3-addsub-large	大きな数の加減	未着手	o2-addsub-3simple		tb-o3-addsub-large	written/1 written/3 written/4 written/5 written/6 written/7 written/8 written/9 written/10	written/9	app-29						動作・誤概念との対応を要精査

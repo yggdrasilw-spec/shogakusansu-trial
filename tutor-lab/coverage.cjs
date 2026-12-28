@@ -17,6 +17,9 @@ const ids=graph.nodes.filter(n=>n.active&&n.kind==='concept').map(n=>n.id)
 assert.deepEqual(ids.sort(),original.map(r=>r.概念ID).sort())
 assert.deepEqual([ids.length,exerciseSteps.length,worked.length,cards.length,units.length],[260,921,281,114,112])
 const plans={
+ together:'種類の変わり目で数え直す→初めの数を札に残す。数詞から迷うときは「かぞえる」へ',
+ packs:'組の数と全部の個数の混同→同じ長さの跳びと端数の1歩を対比',
+ times:'1皿分と皿の数の混同→テープの長さと本数を見分ける。まとめ方からならボタンへ',
  match:'同じりんごの１対１から大小へ。印の重複や抜けに注目',
  count:'数詞だけを唱えるとき。指した実を囲い最後に全体を示す',
  compare:'列の長さで迷う→果物を結ぶ。一対一に直接正答あり→同じ大きさの積み木で高さを対比',
@@ -25,6 +28,11 @@ const plans={
  carry:'分け方で迷う→十枠。補数は分かるが出発点も数える→数直線で移動を数える（手動）',
  division:'割る数の意味で迷うとき。配る先と１組の個数を入れ替えて対照',
  fraction:'分母も足す→帯。通分に直接正答あり→同じ大きさの紙をますに分けて面積を保つ'
+}
+const variations={
+ together:['3と2の順を逆にし、最後にりんごを1個追加','2種類を果物として1個ずつ続けて数える','順を逆にしても5個。増やした時だけ6個'],
+ packs:['6個から7個へ。7個のまま2個ずつから3個ずつへ','同じボタンを左から重ならない組にする','同数の組だけ進み、残り1個も数えるとどちらも7個'],
+ times:['2個を3皿、3個を2皿、3個を4皿','どの皿も同数。テープの1マスはいつも1個','同じ6個でも一皿分と皿数は別。皿が増えれば一皿分ずつ増える']
 }
 const hist={}
 const rows=original.map(r=>{
@@ -40,8 +48,8 @@ const rows=original.map(r=>{
   else assert(routes.includes(card.route),id+' '+routes)
  }
  const assets=(r.ポートフォリオ既存対応.match(/app-\d+/g)||[]).filter(k=>cards.some(c=>c.カードID===k))
- return [id,group.map(w=>w.label).join(' / ')||r.診断系列,status,edges('hard'),edges('support'),topics.join(' '),routes.join(' '),r.明記された診断練習入口,assets.join(' '),card?.id,card?.source,card?.route,card?.purpose,plans[card?.id],card?'学習効果未検証':!topics.length?'固有の確認先を要照合':!routes.length?'固有の練習先を要照合':!assets.length?'専用の説明部品を要探索':'動作・誤概念との対応を要精査']
+ return [id,group.map(w=>w.label).join(' / ')||r.診断系列,status,edges('hard'),edges('support'),topics.join(' '),routes.join(' '),r.明記された診断練習入口,assets.join(' '),card?.id,card?.source,card?.route,card?.purpose,plans[card?.id],card?'学習効果未検証':!topics.length?'固有の確認先を要照合':!routes.length?'固有の練習先を要照合':!assets.length?'専用の説明部品を要探索':'動作・誤概念との対応を要精査',...(variations[card?.id]||[])]
 })
 console.log(hist)
 assert.equal(hist['講義あり'],shows.length)
-fs.writeFileSync(resolve('LECTURE-COVERAGE.tsv'),[['概念ID','内容または診断系列','講義状況','hard前提','support候補','直接所有topic','対応練習候補','診断練習入口候補','既存カード候補','講義ID','参照資産','練習先頭','何をどう見せるか','つまずき仮説と説明型','次の確認'],...rows].map(row=>row.join('\t').trimEnd()).join('\n')+'\n')
+fs.writeFileSync(resolve('LECTURE-COVERAGE.tsv'),[['概念ID','内容または診断系列','講義状況','hard前提','support候補','直接所有topic','対応練習候補','診断練習入口候補','既存カード候補','講義ID','参照資産','練習先頭','何をどう見せるか','つまずき仮説と説明型','次の確認','変えるもの','そろえるもの','気づかせること'],...rows].map(row=>row.join('\t').trimEnd()).join('\n')+'\n')

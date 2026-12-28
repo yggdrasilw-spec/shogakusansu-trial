@@ -6,6 +6,9 @@ const shows=[
  ['compare','n1-compare','どちらが おおい？','はしを そろえる','s1-compare-visual','group/5',[[4,3],[3,4],[3,3]],'列の長さを変えてから一対一に結び、余りで多少と同数を説明する。','app-68'],
  ['bundle','n1-tens-unit','10の まとまり','たばと ばら','s1-tens','early-tens/1',[14,17],'10本にひもをかけ、束を動かして十の位の1とばらの本数を対応させる。','app-30'],
  ['ten','o1-compose10','10を つくる','あきの かず','a-complement','make-ten/1',[7,6],'十枠の空きだけに丸を重ね、埋める前後の数を式にする。','app-68'],
+ ['together','n1-group-count','あわせて いくつ','つづきから かぞえる','s1-group-visual','combine/1',[[3,2,false],[2,3,true],[2,4,true]],'2種類の果物を1列に集め、種類が変わっても数詞を続ける。最初の部分を隠しても全体は同じ。','app-15'],
+ ['packs','n2-group-count-strategy','まとめて かぞえる','ふたつずつ・みっつずつ','tb-n2-group-count-strategy','g2-group-count/1',[[2,3,0],[2,3,1],[3,2,1]],'散らばったボタンを同数ずつ囲った後、端数を1個として足す。同じ7個を別の束にする。','app-61'],
+ ['times','o2-mul-meaning','かけ算の いみ','ひとさらに いくつ','tb-o2-mul-meaning','kuku/1',[[2,3],[3,2],[3,4]],'1皿の量を固定し、同じ量が何皿あるかを見る。2と3を逆にした皿、同じ3個で皿だけ増やした例を対照。','app-61'],
  ['carry','o1-add-basic','くりあがり','10に うつす','as-add-transfer','carry/1',[[8,4],[6,5]],'後の数を空きと残りに分け、動かしても合計が変わらないことを見せる。','meaning-motion CarryData'],
  ['division','o3-div-meaning','わり算の いみ','わける・まとめる','b-share','division/1',[[3,4],[2,3]],'同じ式で人数を先に決める配布と1組分を先に決める組作りを実演。数える対象を照らす。','app-11 meaning-motion'],
  ['fraction','f5-frac-addsub-diffden','分数の たし算','ひと切れの はば','c-add','fraction-add-subtract/1',[[1,3,1,6],[1,2,1,5]],'帯の長さを変えずに線を増やし、同じ幅の小片だけを移して数える。','app-97 GradeFiveDivisionFraction']

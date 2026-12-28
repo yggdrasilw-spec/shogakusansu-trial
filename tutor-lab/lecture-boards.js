@@ -208,6 +208,9 @@ function fractions(row,grid){
 }
 
 const variants={
+ together:{name:'かくして みる',reason:'種類が変わると1から数え直す場合、最初の数を札で残す',base:'count'},
+ packs:{name:'せんで みる',reason:'組数と総数が混じるとき、同じ幅の移動と残り1歩を対照',base:'together'},
+ times:{name:'テープで みる',reason:'1皿の量と皿の数が混じるとき、1皿分を同じ長さのテープに置き換える',base:'packs'},
  compare:{name:'つみきで みる',reason:'一対一はできるが、列の長さと個数を取り違えるとき',base:'match'},
  carry:{name:'かずの せんで',reason:'10の補数を知っていて出発点を数えてしまうとき',base:'ten'},
  fraction:{name:'ますで みる',reason:'分数を1枚の全体と同じ大きさの単位に分けて見たいとき',base:'fraction'}
@@ -215,6 +218,9 @@ const variants={
 function sequence(show,index,alt){
  const value=show.examples[index]
  switch(show.id){
+  case 'together':return together(value,alt)
+  case 'packs':return packs(value,alt)
+  case 'times':return times(value,alt)
   case 'match':case 'count':return firstPictures(show.id,value,index)
   case 'compare':return comparison(value,alt)
   case 'bundle':return bundle(value)

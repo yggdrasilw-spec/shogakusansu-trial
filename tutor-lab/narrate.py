@@ -2,7 +2,7 @@
 pyopenjtalk-plus 0.4.1.post11 (Mei, CC BY 3.0) and lameenc 1.9.0.
 """
 from pathlib import Path
-import json,re
+import json,re,sys
 import numpy as np
 import pyopenjtalk as tts
 import lameenc
@@ -13,6 +13,7 @@ dest.mkdir(exist_ok=True)
 number='れい いち に さん よん ご ろく なな はち きゅう じゅう じゅういち じゅうに'.split()
 def read(text):
     for src,spoken in [
+        ('3さら','さんさら'),('4さら','よんさら'),('2さら','ふたさら'),
         ('14ほん','じゅうよんほん'),('17ほん','じゅうななほん'),('10ぽん','じゅっぽん'),
         ('1たば','ひとたば'),('1くみ','ひとくみ'),('1人','ひとり'),('2人','ふたり'),('3人','さんにん'),
         ('同じ','おなじ'),('帯1本','おびいっぽん'),('帯','おび'),('1つ','ひとつ'),('2つ','ふたつ'),('4つ','よっつ'),('5つ','いつつ'),
@@ -25,6 +26,7 @@ def read(text):
     return re.sub(r'\d+',lambda m:number[int(m[0])],text).replace(' ','')
 for text,stem in json.loads((here/'lecture-lines.json').read_text(encoding='utf8')).items():
     filename=dest/(stem+'.mp3')
+    if '--missing' in sys.argv and filename.exists(): continue
     audio,sr=tts.tts(read(text),speed=.92,half_tone=-1.5)
     peak=np.abs(audio).max()
     assert peak>100 and len(audio)>sr*.25

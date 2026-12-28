@@ -28,7 +28,7 @@ const shows=require('./lecture-data.js')
     parent.id='review'
     parent.style='background:white;display:grid;grid-template-columns:repeat(3,310px);font-size:15px;font-weight:600'
     document.body.prepend(parent)
-    for(const alt of ['compare','carry','fraction'].includes(id)?[false,true]:[false])
+    for(const alt of ['compare','carry','fraction','together','packs','times'].includes(id)?[false,true]:[false])
      g.examples.forEach((_,n)=>lecture.sequence(g,n,alt).forEach(f=>{
       const el=document.createElement('div')
       el.style='border:1px solid #ccc;padding:4px;line-height:1.35'
@@ -36,7 +36,7 @@ const shows=require('./lecture-data.js')
       parent.append(el)
      }))
   },id)
-  await p.locator('#review').screenshot({path:path.join(out,'sheet-'+id+'.png')})
+  await p.locator('#review').screenshot({path:path.join(out,'wave2-'+id+'.png')})
  }
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close())

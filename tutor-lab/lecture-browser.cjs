@@ -61,6 +61,25 @@ const shows=require('./lecture-data.js'),out=path.resolve(__dirname,'../../sansu
   await go(g.id)
   if(await p.locator('[data-movie=voice]').getAttribute('aria-pressed')==='true')await click('voice')
   assert.equal(await p.locator('#movie input').count(),0)
+  if(['together','packs','times'].includes(g.id)){
+   await p.setViewportSize({width:320,height:720})
+   await click('change')
+   await click('variant')
+   await click('next')
+   const mark=await current()
+   await p.reload();await wait()
+   assert.equal(await current(),mark)
+   assert.match(await p.locator('.filmline').innerText(),/れい 2/)
+   await shot('second-'+g.id)
+   await click('change')
+   assert.match(await p.locator('.filmline').innerText(),/れい 3/)
+   await click('next')
+   await click('next')
+   await p.waitForTimeout(850)
+   await shot('third-'+g.id)
+   await click('variant')
+   assert.match(await p.locator('.filmline').innerText(),/れい 3/)
+  }
   if(g.id==='carry'||g.id==='fraction'){
    await click('variant');await click('next');await click('variant')
   }
@@ -69,7 +88,7 @@ const shows=require('./lecture-data.js'),out=path.resolve(__dirname,'../../sansu
   assert.equal(await p.locator('#follow a[href*="topic="]').getAttribute('href'),'../?topic='+g.topic)
   assert.deepEqual(await events(),previous)
   await shot(g.id)
-  if(i<5&&(!live||i===0)){
+  if(i<8&&(!live||i===0)){
    await p.locator('#follow a[href*="lecture="]').tap()
    await p.waitForSelector('a[href*="return=practice"]')
    assert.equal(new URL(p.url()).hash,'#'+g.route)

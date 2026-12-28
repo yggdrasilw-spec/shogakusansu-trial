@@ -1,7 +1,12 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto')
 process.chdir(__dirname)
-const scripts=['components','lesson','lecture-data','teaching-parts','lecture-boards'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')
+const scripts=['components','lesson','lecture-data','teaching-parts','collections','lecture-boards'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')
 const {sequence,shows,variants}=vm.runInNewContext(scripts+';({sequence,shows,variants})',{structuredClone})
+const examples=id=>shows.find(s=>s.id===id).examples
+const amounts=examples('together').map(([a,b,swap])=>swap?[b,a]:[a,b])
+assert.equal(JSON.stringify(amounts),'[[3,2],[3,2],[4,2]]')
+assert.equal(JSON.stringify(examples('packs').map(([s,n,l])=>s*n+l)),'[6,7,7]')
+assert.equal(JSON.stringify(examples('times').map(([s,n])=>s*n)),'[6,6,12]')
 const spoken=new Map()
 let count=0,frames=0
 for(const g of shows)for(const alt of variants[g.id]?[false,true]:[false])g.examples.forEach((value,i)=>{
@@ -16,6 +21,27 @@ for(const g of shows)for(const alt of variants[g.id]?[false,true]:[false])g.exam
  }
  const end=stages.at(-1)
  const pieces=(f,id)=>f.art.split('data-piece="'+id).length-1
+ if(g.id==='together'){
+  const [a,b]=value
+  assert(stages.every(f=>pieces(f,'fruit')===a+b))
+  assert(end.caption.includes((a+b)+'こ。'))
+  assert(stages[2].caption.includes((a+1)+'こめ'))
+ }
+ if(g.id==='packs'){
+  const [size,groups,left]=value,total=size*groups+left
+  assert(stages.every(f=>pieces(f,'button')===total))
+  assert.equal(stages.length,1+groups+left)
+  assert(end.art.includes('ぜんぶで '+total+'こ'))
+ }
+ if(g.id==='times'){
+  const [each,n]=value
+  assert.equal(pieces(stages[0],'food'),each)
+  assert.equal(pieces(end,'food'),n*each)
+  assert.equal(pieces(end,'plate'),n)
+  const labels=[...end.art.matchAll(/<text [^>]*>([^<]+)<\/text>/g)].map(x=>x[1])
+  assert.deepEqual(labels.slice(-5),[String(each),'×',String(n),'＝',String(n*each)])
+  if(alt)assert.equal(pieces(stages[1],'cell'),each)
+ }
  if(g.id==='carry')assert(end.caption.includes(String(value[0]+value[1]))||end.art.includes('＝ '+(value[0]+value[1])))
  if(g.id==='division'){
   for(const f of stages)assert.equal(pieces(f,'seed'),value[0]*value[1])

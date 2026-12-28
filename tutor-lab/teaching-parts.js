@@ -27,3 +27,12 @@ function readTens(value){
 }
 function pairCounts(p){const na=p.a[1],nb=p.b[1],need=Math.min(na,nb),d=na-nb; return {na,nb,need,d}}
 const splitTen=a=>[a,10-a]
+// app-61 groupDots, groups, tape. Adapt rendering callbacks only.
+function equalRows(nGroups,nEach){
+  const groupDots=n=>Array.from({length:n},(_,i)=>i)
+  return Array.from({length:nGroups},()=>groupDots(nEach))
+}
+function tapeLayout(segments){
+  const w=180,x0=35,y=82,total=x0*2+w*segments;
+  return Array.from({length:segments},(_,i)=>({x:(x0+i*w+w/2)*400/total,width:w*400/total}))
+}
