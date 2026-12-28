@@ -6,7 +6,7 @@ const server=require('./preview.cjs')()
  try{
   await new Promise(r=>server.listen(0,'127.0.0.1',r))
   const base='http://127.0.0.1:'+server.address().port+'/shogakusansu-trial/'
-  for(const g of require('./lecture-data.js').filter(x=>['together','packs','times','pour','litre','mean','milli','tenths','parts','point'].includes(x.id))){
+  for(const g of require('./lecture-data.js').filter(x=>['together','packs','times','pour','litre','mean','milli','tenths','parts','point','farther','join','redivide'].includes(x.id))){
    const p=await browser.newPage({viewport:{width:390,height:800},hasTouch:true,reducedMotion:'reduce'})
    p.setDefaultTimeout(15000)
    await p.route('https://**',r=>r.abort())

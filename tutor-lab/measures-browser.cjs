@@ -30,7 +30,7 @@ const out=path.resolve(__dirname,'../../sansu-tutor-scenes-preview')
  const tap=a=>p.locator('[data-movie="'+a+'"]').tap()
  const shot=name=>p.screenshot({path:path.join(out,'motion-'+name+'.png')})
  const unit=process.argv[2]
- const cases={milli:[0,2],tenths:[0,1],parts:[0,2],point:[0,2]}
+ const cases={milli:[0,2],tenths:[0,1],parts:[0,2],point:[0,2],farther:[0,2],join:[0,2],redivide:[0,2]}
  if(unit)assert(Object.hasOwn(cases,unit))
  const samples=unit?cases[unit].map((index,i)=>[unit,index,i===1]):[['pour',0],['litre',0],['mean',2]]
  for(const [id,index,alt=false] of samples){

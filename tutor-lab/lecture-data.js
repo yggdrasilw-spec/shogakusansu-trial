@@ -18,6 +18,9 @@ const shows=[
  ['milli','me2-capacity-units','mLと dL','同じ 水を はかる','s2-capacity-ml','water/3',[1,5,10],'同じ水面でdLとmLを対応させる。100mLのコップ10杯を1Lとつなぐ。','app-8 app-36'],
  ['tenths','f3-dec-unit','0.1の 大きさ','1を 10こに 分ける','s3-dec-unit','decimal-meaning/1',[1,4,10],'1Lの目盛りを10等分。1dLを0.1Lと読み、集めて1に戻す。別例は1mの帯。','app-118 ReviewDecimalData'],
  ['parts','f3-unit-frac','分数の 一つ分','分けた 数と とった 数','c-unit','fraction-three/2',[[1,4],[3,4],[3,5]],'紙1枚を等分し、一つ分を重ねず並べる。取る数だけ、次に分ける数だけを変える。','DecimalFractionData app-87'],
- ['point','f3-dec-frac-tenth','小数と 分数','同じ ところに しるし','tb-f3-dec-frac-tenth','decimal-meaning/7',[2,5,8],'0と1の間を10等分し、進んだ点を動かさず二通りに読む。帯の端でも見比べる。','app-87 ReviewDecimalData']
+ ['point','f3-dec-frac-tenth','小数と 分数','同じ ところに しるし','tb-f3-dec-frac-tenth','decimal-meaning/7',[2,5,8],'0と1の間を10等分し、進んだ点を動かさず二通りに読む。帯の端でも見比べる。','app-87 ReviewDecimalData'],
+ ['farther','f3-frac-comparable','分数の 大きさ','同じ はばで くらべる','tb-f3-frac-comparable','fraction-three/5',[[1,3,5],[4,3,5],[3,3,5]],'下の3/5を残し、上の帯だけ変える。起点と一つ分をそろえて端を追う。','app-87 DecimalFractionData'],
+ ['join','f3-frac-addsub','分母が 同じ たし算','一つ分を つなげる','c-same','fraction-three/7',[[1,2,6],[2,1,6],[2,4,6]],'1/6の切れ端をつなぎ、動かした分だけ長くなる様子を数直線でもたどる。','DecimalFractionData app-97'],
+ ['redivide','f4-equivalent-frac','等しい 分数','線を ふやしても 同じ','tb-f4-equivalent-frac','g4-fraction-build/1',[[1,3,2],[1,3,3],[2,3,3]],'ぬった所の端を固定してすべての区画に同じ数の仕切りを足す。面積でも確かめる。','app-99 onaji_okisa_bunsuu.html g4-fraction-build']
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows

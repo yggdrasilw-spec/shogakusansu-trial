@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto')
 process.chdir(__dirname)
-const scripts=['components','lesson','lecture-data','teaching-parts','collections','measure-parts','measures','unit-scenes','lecture-boards'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')
+const scripts=['components','lesson','lecture-data','teaching-parts','collections','measure-parts','measures','unit-scenes','fraction-scenes','lecture-boards'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')
 const {sequence,shows,variants,mlDigits}=vm.runInNewContext(scripts+';({sequence,shows,variants,mlDigits})',{structuredClone})
 const examples=id=>shows.find(s=>s.id===id).examples
 const amounts=examples('together').map(([a,b,swap])=>swap?[b,a]:[a,b])
@@ -62,6 +62,49 @@ for(const g of shows)for(const alt of variants[g.id]?[false,true]:[false])g.exam
    assert.equal(alt?fills(end,'#7ed9c5'):end.art.split('q17 -37').length-1,value)
    const anchor=alt?'d="M'+mark+' 76 L'+mark+' 140"':'cx="'+mark+'" cy="113"'
    assert(stages.slice(-3).every(f=>f.art.includes(anchor)))
+  }
+ }
+ if(['farther','join','redivide'].includes(g.id)){
+  assert(!stages.some(f=>/[？?]|こたえよう|えらぼう/.test(f.caption)))
+  const numbers=f=>[...f.art.matchAll(/<text [^>]*>([0-9]+)<\/text>/g)].map(t=>+t[1])
+  const [a,b,d]=value
+  const countArt=(f,s)=>f.art.split(s).length-1
+  if(g.id==='farther'){
+   assert.deepEqual([a,b,d],[[1,3,5],[4,3,5],[3,3,5]][i])
+   assert(end.art.includes('>'+['＜','＞','＝'][i]+'<'))
+   assert.deepEqual(numbers(end).slice(-4),[a,d,b,d])
+   assert.equal(countArt(end,alt?'q30 -49':'fill="#ffd178"'),alt?a+b:a)
+   if(!alt)assert.equal(countArt(end,'fill="#7ed9c5"'),b)
+   for(const [j,n] of [a,b].entries()){
+    const x=76+n*300/d,y=49+77*j
+    assert(end.art.includes(alt?'translate('+x+' '+y+')':'M'+x+' '+(y-25)+' L'+x+' '+(y+25)))
+   }
+  }
+  if(g.id==='join'){
+   assert.deepEqual([a,b,d],[[1,2,6],[2,1,6],[2,4,6]][i])
+   const total=a+b
+   assert.deepEqual(numbers(end).slice(-6),[a,d,b,d,total,d])
+   assert.equal(end.art.includes('>＝ 1<'),total===d)
+   if(alt)assert.equal(countArt(end,'q28 -63'),total)
+   else{
+    const slices=f=>[...f.art.matchAll(/data-piece="slice\d+" transform="translate\((\d+) (\d+)\)"/g)].map(m=>[+m[1],+m[2]])
+    for(const [index,row] of [[-3,100],[-2,45],[-1,45]]){
+     assert.deepEqual(slices(stages.at(index)),Array.from({length:b},(_,j)=>[32+(j+(row===45?a:0))*336/d,row]))
+     assert.equal(countArt(stages.at(index),'fill="#7ed9c5"'),a)
+    }
+   }
+  }
+  if(g.id==='redivide'){
+   const [n,den,k]=value
+   assert.deepEqual([n,den,k],[[1,3,2],[1,3,3],[2,3,3]][i])
+   assert.deepEqual(numbers(end).slice(-4),[n,den,n*k,den*k])
+   const filled=f=>f.art.match(/<rect [^>]*fill="#ffd178"[^>]*>/)[0]
+   for(const f of stages){
+    assert.equal(filled(f),filled(end))
+    assert(filled(f).includes('width="'+324*n/den+'"'))
+   }
+   assert.equal(countArt(end,'stroke-dasharray="7 4"'),(k-1)*(alt?1:den))
+   assert.deepEqual(numbers(end).slice(0,-4),Array.from({length:n*k},(_,j)=>j+1))
   }
  }
  if(g.id==='pour'){

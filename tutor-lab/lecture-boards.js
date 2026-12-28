@@ -208,6 +208,9 @@ function fractions(row,grid){
 }
 
 const variants={
+ farther:{name:'数直線で みる',base:'parts',reason:'帯の端を比べにくい時は0から等しい歩幅で進む'},
+ join:{name:'数直線で みる',heading:'数直線',base:'parts',reason:'分母もたしてしまう時は一歩の幅を残して続きを進む'},
+ redivide:{name:'ますで みる',base:'farther',reason:'細かくした方が増えたと思う時はぬった面積を固定する'},
  milli:{name:'コップで みる',base:'litre',reason:'水面から量を読みづらい時は100 mLの杯数に置き換える'},
  tenths:{name:'テープで みる',base:'litre',reason:'水の単位に迷う時は1 mの等分で見る'},
  parts:{name:'丸い 紙で みる',base:'parts',reason:'一つ分を横幅だけで捉えている時は円を中心から等分する'},
@@ -225,6 +228,9 @@ const variants={
 function sequence(show,index,alt){
  const value=show.examples[index]
  switch(show.id){
+  case 'farther':return fartherStory(value,alt)
+  case 'join':return joinStory(value,alt)
+  case 'redivide':return redivideStory(value,alt)
   case 'milli':return milliStory(value,alt)
   case 'tenths':return decimalStory(value,alt)
   case 'parts':return shareStory(value,alt)

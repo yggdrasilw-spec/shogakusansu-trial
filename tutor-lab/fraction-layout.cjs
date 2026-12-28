@@ -1,0 +1,46 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict')
+process.chdir(__dirname)
+const srv=require('./preview.cjs')()
+;(async()=>{
+await new Promise(r=>srv.listen(0,'127.0.0.1',r))
+const b=await chromium.launch({channel:'chrome'})
+try{
+ const p=await b.newPage({viewport:{width:320,height:680},reducedMotion:'reduce'})
+ await p.route('https://**',r=>r.abort())
+ for(const g of require('./lecture-data.js').filter(g=>['farther','join','redivide'].includes(g.id))){
+  await p.goto('http://127.0.0.1:'+srv.address().port+'/shogakusansu-trial/tutor-lab/#watch/'+g.id)
+  await p.waitForSelector('#filmCaption')
+  const count=await p.evaluate(()=>{
+   let count=0
+   const hit=cmd=>document.querySelector('[data-movie="'+cmd+'"]').click()
+   hit('voice')
+   for(let n=0;n<2;n++){
+    for(let j=0;j<3;j++){
+     for(let k=0;k<8;k++){
+      const c=document.querySelector('#filmCaption')
+      if(c.scrollWidth>c.clientWidth+1||document.documentElement.scrollWidth>innerWidth)throw Error(c.innerText)
+      for(const m of c.textContent.matchAll(/\d分の\d/g)){
+       const s=new Range()
+       s.setStart(c.firstChild,m.index);s.setEnd(c.firstChild,m.index+4)
+       if(s.getClientRects().length>1)throw Error('split '+c.innerText)
+      }
+      for(const t of document.querySelectorAll('#filmBoard text')){
+       const b=t.getBBox()
+       if(b.x<0||b.y<0||b.x+b.width>400||b.y+b.height>228)throw Error(t.outerHTML)
+      }
+      count++
+      if(document.getElementById('filmNext').disabled)break
+      hit('next')
+     }
+     if(j<2||!n)hit('change')
+    }
+    if(!n)hit('variant')
+   }
+   return count
+  })
+  assert.equal(count,({farther:22,join:20,redivide:24})[g.id])
+  console.log(g.id,count)
+  await p.screenshot({path:'../../sansu-tutor-scenes-preview/five-final-'+g.id+'.png'})
+ }
+}finally{await b.close();srv.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

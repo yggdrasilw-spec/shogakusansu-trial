@@ -28,6 +28,9 @@ const lecture=(()=>{
    tenths:many(10,i=>box(4+11*i,12,11,26,i===0?sun:'white',ink,0))+word(59,66,'0.1',25),
    parts:many(4,i=>box(7+i*26,13,26,52,i<3?'#79d2ba':'white',ink,0)),
    point:line(5,46,113,46)+many(11,i=>line(5+i*10.8,39,5+i*10.8,53))+at('p',59,46,ball(7,sun))+word(59,27,'0.5',23),
+   farther:many(5,i=>box(4+i*22,8,22,24,i<1?sun:'white',ink,0)+box(4+i*22,42,22,24,i<3?'#7ed9c5':'white',ink,0)),
+   join:many(6,i=>box(5+i*18,40,18,25,i===0?'#7ed9c5':i<3?sun:'white',ink,0))+word(41,29,'＋',28),
+   redivide:many(3,i=>box(5+i*36,10,36,22,i?'white':sun,ink,0))+many(6,i=>box(5+i*18,43,18,22,i<2?sun:'white',ink,0)),
    carry:word(59,51,'8＋4',36),
    division:box(2,13,48,50,'#edf8f5',sea)+box(66,13,48,50,'#edf8f5',sea)+pieces(2,13,37,sea)+pieces(2,77,37,sea),
    fraction:many(3,i=>box(5+i*36,11,36,23,i?'white':'#68c9b4',ink,0))+many(6,i=>box(5+i*18,43,18,23,i?'white':sun,ink,0))
@@ -98,7 +101,10 @@ const lecture=(()=>{
   const f=frames[part]
   node('filmBoard').innerHTML=f.art
   node('filmBoard').setAttribute('aria-label',f.caption)
-  node('filmCaption').textContent=f.caption
+  const caption=node('filmCaption')
+  caption.textContent=f.caption
+  // Keep spoken fraction names together on a narrow display.
+  caption.style.wordBreak=show.id==='redivide'||show.id==='join'||show.id==='farther'?'keep-all':''
   node('voiceStatus').textContent=''
   if(from&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
    if(forward&&f.transfer)animateTransfer(film,animations)
@@ -108,6 +114,11 @@ const lecture=(()=>{
     if(!start||start.every((v,i)=>v===end[i]))continue
     const translate=([x,y])=>'translate('+x+'px,'+y+'px)'
     const path=[start,end]
+    // Slide along the lower row before lifting. A diagonal would briefly
+    // cover a piece that is already counted in the first addend.
+    if(show.id==='join'&&g.dataset.piece.startsWith('slice')){
+     path.splice(1,0,[end[0],start[1]])
+    }
     // Keep the page strips clear of the missing record between Mon and Wed.
     if(g.dataset.piece.startsWith('page')&&Math.abs(end[0]-start[0])>200){
      const y=Math.min(start[1],end[1])-21
@@ -182,7 +193,7 @@ const lecture=(()=>{
     :`<a href="/sansu-hitotsuzutsu/?lecture=${show.id}#${show.route}">手を うごかす 練習</a>`
   const linked=new URLSearchParams(location.search).get('from')==='checkup'
   film.innerHTML=`<div class="filmline"><small>見て わかる 算数　れい ${index+1}</small><small id="filmProgress"></small></div>
-   <h1 tabindex="-1">${show.title}${other?'　'+variant.name:''}</h1>
+   <h1 tabindex="-1">${show.title}${other?'　'+(variant.heading||variant.name):''}</h1>
    <div class="sheet"><div class="stepmarks" id="filmSteps" aria-hidden="true"></div>
    <svg id="filmBoard" viewBox="0 0 400 228" role="img"></svg>
    <p id="filmCaption" aria-live="polite"></p></div>
@@ -190,7 +201,7 @@ const lecture=(()=>{
    <button type="button" id="filmPlay" data-movie="play" class="primary"></button>
    <button type="button" id="filmNext" data-movie="next">つぎへ</button></div>
    <div class="secondary">${data('again','ここを もう一度')}${data('voice','声')}</div>
-   <small id="voiceStatus" role="status"></small><div id="filmMore">${data('change','べつの れい')}${variant?data('variant',other?({milli:'ますで みる',tenths:'水で みる',parts:'長い 紙で みる',point:'数直線で みる',pour:'うつして みる',litre:'ますで みる',mean:'ならして みる',together:'ぜんぶ みる',packs:'ボタンで みる',times:'おさらで みる',compare:'くだもので みる',carry:'たまで みる',fraction:'帯で みる'})[show.id]:variant.name):''}</div>
+   <small id="voiceStatus" role="status"></small><div id="filmMore">${data('change','べつの れい')}${variant?data('variant',other?({farther:'帯で みる',join:'帯で みる',redivide:'帯で みる',milli:'ますで みる',tenths:'水で みる',parts:'長い 紙で みる',point:'数直線で みる',pour:'うつして みる',litre:'ますで みる',mean:'ならして みる',together:'ぜんぶ みる',packs:'ボタンで みる',times:'おさらで みる',compare:'くだもので みる',carry:'たまで みる',fraction:'帯で みる'})[show.id]:variant.name):''}</div>
    ${bridge}
    <div id="follow" hidden><div class="guide">ここまで。つぎは えらべるよ。</div>
    ${practice}<a href="../?topic=${show.topic}">じぶんで たしかめる</a>

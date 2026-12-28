@@ -61,7 +61,7 @@ const shows=require('./lecture-data.js'),out=path.resolve(__dirname,'../../sansu
   await go(g.id)
   if(await p.locator('[data-movie=voice]').getAttribute('aria-pressed')==='true')await click('voice')
   assert.equal(await p.locator('#movie input').count(),0)
-  if(['together','packs','times','pour','litre','mean','milli','tenths','parts','point'].includes(g.id)){
+  if(['together','packs','times','pour','litre','mean','milli','tenths','parts','point','farther','join','redivide'].includes(g.id)){
    await p.setViewportSize({width:320,height:720})
    await click('change')
    await click('variant')
@@ -98,6 +98,26 @@ const shows=require('./lecture-data.js'),out=path.resolve(__dirname,'../../sansu
    assert.equal(new URL(p.url()).hash,'#'+g.route)
    await p.waitForSelector('#app .lesson-panel')
    await shot('return-'+g.id)
+   if(g.id==='farther'){
+    const less=p.locator('#app button[data-option]').filter({hasText:'＜'})
+    await less.press('Enter')
+    assert.equal(await less.getAttribute('aria-pressed'),'true')
+    await shot('marked-'+g.id)
+   }
+   if(g.id==='join'){
+    const piece=p.locator('#ns-mark-2')
+    await piece.tap()
+    assert.equal(await piece.getAttribute('aria-pressed'),'true')
+    await shot('marked-'+g.id)
+   }
+   if(g.id==='redivide'){
+    await p.locator('[data-action="cfden-1-4"]').tap()
+    const add=p.locator('[data-action="cfadd-1"]')
+    await add.press('Enter')
+    await add.tap()
+    assert.equal(await p.locator('#app fieldset:last-child .fo-fraction-strip .filled').count(),2)
+    await shot('marked-'+g.id)
+   }
    if(g.id==='milli'){
     await p.locator('#water-demo').tap()
     await p.reload()

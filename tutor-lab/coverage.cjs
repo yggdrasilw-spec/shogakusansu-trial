@@ -11,7 +11,7 @@ const read=n=>table(path.join(source,fs.readdirSync(source).find(f=>f.startsWith
 const original=read('01'),units=read('02'),cards=read('03')
 const shows=require('./lecture-data.js')
 const graph=require(path.resolve(db||resolve('../../sansu-title-sync-db'),'concept-map/index.json'))
-const {exerciseSteps}=require(path.resolve(practice||resolve('../../sansu-lecture-four-return'),'db-links.js'))
+const {exerciseSteps}=require(path.resolve(practice||resolve('../../sansu-lecture-five-return'),'db-links.js'))
 const worked=table(resolve('../WORKED-EXAMPLE-ASSETS.tsv'))
 const ids=graph.nodes.filter(n=>n.active&&n.kind==='concept').map(n=>n.id)
 assert.deepEqual(ids.sort(),original.map(r=>r.概念ID).sort())
@@ -20,6 +20,9 @@ const plans={
  milli:'単位を変えると量も変わると考える時は同じ水面へ。目盛りで迷えば100 mLの杯数へ',
  tenths:'0.1の1が何を表すか迷う時は1 Lの10等分へ。単位換算が負担なら1 mのテープに切替',
  parts:'取った数と等分数を混同したら1枚から一つ分へ。幅だけに着目するときは円に切替',
+ farther:'数える幅をそろえずに比べる時は0から等しい歩幅で進む',
+ join:'分母も足す時は一定の幅の切れ端から同じ歩幅のジャンプへ',
+ redivide:'個数が増えて量も増えたと思う時は面積を固定して横線を足す',
  point:'線を数える時は0からの間隔を足跡で示す。点が読みにくければ帯の端へ',
  pour:'水面の高さに引かれる→同じ容器に移す。差が読みづらければ同じ小さいコップで対にする',
  litre:'1Lと10dLを別の量と考える→同じ水面のまま式を切替。目盛りから迷えば10杯の枠へ',
@@ -40,6 +43,9 @@ const variations={
  milli:['1→5→10 dL','1杯100 mLと同じます。読み替え中は水面を固定','1 dLと100 mLは同じ量。10杯で1 Lと1000 mL'],
  tenths:['1→4→10こ','一つ分は1を10等分した0.1。ますまたはテープ','0.1が4こで0.4。10こ集めると1に戻る'],
  parts:['1/4→3/4→3/5','初めは4等分、次は取る数3。全体は同じ紙1枚','下は全体の等分数、上はその何個分か。3個でも一つ分が違えば量は変わる'],
+ farther:['上だけ1、4、3個分','同じ長さを5等分。下は3/5','同じ一つ分なら、端が遠いほど大きい。重なれば同じ'],
+ join:['1＋2、2＋1、2＋4個分','一つ分はいつも1/6。0から1の距離を固定','動かしても一つ分の幅はそのまま。6個で1に戻る'],
+ redivide:['1/3を二分、三分、次に2/3を三分','もとの1と、分け直す前後の色の端を固定','全部の区画を同じように分けると数え方が変わっても大きさは同じ'],
  point:['2→5→8区間。最後だけ分数から読む','0から1の間が10等分。ラベルが変わっても端点は固定','0.1と10分の1は同じ幅。重ねた両方の表示は同じ場所を示す'],
  pour:['左だけ1→2→3杯','細い左、太い右、右2杯、同じ受け容器','元の水面はいつも左が高い。右が多い、同量、左が多いと変わる'],
  litre:['9→10→12dL','1杯が1dL、10杯分の枠','10dLと1Lは同じ量。12dLは1Lと残り2dL'],
