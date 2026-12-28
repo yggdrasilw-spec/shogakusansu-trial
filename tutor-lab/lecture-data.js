@@ -90,5 +90,9 @@ const shows=[
  ["fanopen","g3-angle","角の 開きを くらべる","長い 棒と 短い 棒","tb-g3-angle","triangle/3",[[65,35],[50,50],[30,70]],"留め具でつないだ棒から同じ半径の扇を取り出して重ねる。別表示は閉じた棒を同じ長さで開く。","kakudo_gakushu.html showFans / flyFans / triangle-app.js"],
  ["zeroray","me4-angle-measure","分度器の どちらの 0°","中心と もとの 辺を 合わせる","s4-angle","angle-size/3",[[60,0],[120,1],[74,0]],"中心を頂点へ動かして0の側を示す。同じ斜線でも基準が変われば読む値が変わる。別表示は直角から増減。","kakudo_gakushu.html s4 / js/protractor-svg.js / protractor-practice.js"],
  ["straightcorners","g5-angle-sum-tri","三角形の 角を 集める","形が 変わっても 180°","s5-tri-angle","shape-angles/1",[[60,60],[45,45],[40,30]],"角の大きさを変えずに3つの角を一点に集める。別表示は上の頂点を通る平行線まで両端の角を半回転。","triangle_naikaku.html computeAllAngles / updatePhase2 / grade-five-data.js"],
+ ["slideguide","g4-parallel-perp","定規を すべらせて 平行に","同じ 向きの 線","tb-g4-parallel-perp","parallel-shapes/4",[[0,0],[-14,0],[0,18]],"三角定規を固定した辺に沿わせて滑らせる。傾けた例、ずれる反例も見る。","heikou_sakuzu.html slideProgress / grade-four-data.js draw"],
+ ["sidepairs","g4-quadrilaterals","向かい合う 辺を 調べる","平行な 組を 数える","tb-g4-quadrilaterals","parallel-shapes/6",[[37,-18,0],[37,37,0],[37,-18,22]],"辺を回さず重ねる。長さに惑わされる時は離して向きを比べる。","shikakukei_nakamawake.html renderRulers / renderCheckMarks"],
+ ["tilehalf","me5-area-polygons","三角形を 2まい 合わせる","高さと 半分の わけ","s5-triangle","polygon-area/4",[[6,4,3],[6,4,1],[6,3,4]],"同じ紙を重ね、斜辺の中点を軸に半回転。高さで分けると長方形にも戻せる。","grade-five-measure.js transform / triangle_naikaku.html updatePhase2"],
+ ["buildbox","me5-volume-box","積み木で 体積を みる","奥まで うめて 重ねる","s5-volume","box-volume/3",[[3,2,2],[3,3,2],[3,2,3]],"1cm³を並べて奥まで埋め、同じ段を積む。別表示は手前の壁を何列も置く。","taiseki_koushiki.html cameraPoint / addCubeFaces / grade-five-solid.js"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows
