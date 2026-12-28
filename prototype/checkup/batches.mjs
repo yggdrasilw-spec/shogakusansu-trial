@@ -133,6 +133,7 @@ const unitRequest=/(?:(秒速|分速|時速)\s*)?(?:何|なん)\s*(平方ミリ�
 
 export function responseUnit(q){
   if(q.choices||!['integer','decimal'].includes(q.format))return null;
+  if(q.splitAngle)return '°';
   if(q.benchmark)return null;
   if(q.fractionDecimal)return q.fractionDecimal.phase==='share'?'L':null;
   if(q.commonGrid)return q.component?'等分':null;

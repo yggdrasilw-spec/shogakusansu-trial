@@ -146,7 +146,7 @@ export function withRefutations(f){
 export function reviewLink(f,tip,registry,task){
   const r=f.review||f.quantityReview;
   const index=f.hypotheses.indexOf(tip);
-  const part=task?.oracle==='onCommonGrid'||task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor||task?.fractionProduct||task?.mixedNumber||task?.fractionDecimal||task?.benchmark)&&task.role==='transfer'?r.transfer:null;
+  const part=task?.oracle==='onCommonGrid'||task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor||task?.fractionProduct||task?.mixedNumber||task?.fractionDecimal||task?.benchmark||task?.splitAngle)&&task.role==='transfer'?r.transfer:null;
   const topic=part?.topic||r.topics?.[index]||r.topic||f.topic,stage=part?.stage||r.stages?.[index]||r.stage||f.stage;
   const step=r.local?null:registry?.steps.find(([id,,...topics])=>id===stage&&topics.includes(topic));
   return {topic,step,guide:part?.guide||r.guides[index]||f.practice};
@@ -1048,7 +1048,46 @@ function withFractionBenchmark(f){
       examples:[{a:1,b:5,c:3,d:15,phase:'strips'},{a:3,b:8,c:6,d:10,phase:'half'},{a:3,b:5,c:7,d:10,phase:'line'}]}};
 }
 
+function withSplitAngles(f){
+  // Parts follow the rays counterclockwise. Only the unknown is null.
+  // Straight-angle practice already covers every single given from 10 to 170.
+  const specs=[
+    [180,0,[32,null,38]], [180,-90,[null]], [90,0,[26,28,null]],
+    [180,0,[null,34,29]], [180,0,[68,47,null]], [90,90,[null,42]],
+    [180,0,[39,null,44]], [180,0,[54,null,38]], [90,0,[58,null]],
+  ];
+  const tasks=specs.map(([total,start,parts],i)=>{
+    const retry=i>=7,base=f.items[retry?i-3:i],known=parts.filter(n=>n!==null);
+    const sum=known.reduce((a,b)=>a+b,0),whole=i===1;
+    const frame=total===180?'一直線の角':'直角';
+    const context=whole?'一直線の角全体':frame+'（'+parts.map(n=>n===null?'？':n+'°').join('、')+'）';
+    const display=whole?'一直線の上に点があります。点の右側に色をぬった角は何度ですか。':
+      (i===2?'90° の直角':frame)+'を '+parts.length+' つに分けました。？ の角は何度ですか。';
+    const predictions=whole?{H1:'90'}:i===2?{H2:String(sum)}:
+      i<4?{H1:String(90-sum),H2:String(sum)}:{};
+    const q={...base,quantity:true,edition:23,context,display,prompt:display+'\n'+context,
+      splitAngle:{total,start,parts},format:'integer',oracle:'angleRemainder',args:[total,...known],
+      answer:String(total-sum),predictions,...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    if(i===0)q.contrast={[predictions.H1]:2,[predictions.H2]:3};
+    if(i===1||i===2)Object.assign(q,{component:true,purpose:whole?'分ける前の角を確かめます。':'全体の角度が分かる図で確かめます。'});
+    if(i===3)q.purpose='線の位置を変えて、もう一度確かめます。';
+    return q;
+  });
+  const title='直線や直角を分けた残りの角',practice='一直線の角です。？ と、分かっている角を全部合わせると、直角いくつ分になりますか。';
+  const hypotheses=['一直線の角を 90° として計算した場合','分かっている角の合計を答えた場合'];
+  return {...f,title,claim:title,practice,process:practice,items:tasks.slice(0,7),retryPair:tasks.slice(7),
+    hypotheses,models:hypotheses.join('／'),
+    observedScope:'図から残りの角を求めます。分度器で測る力は、別に確かめます。',
+    quantityReview:{stage:'angle-size/4',stages:['angle-size/4','angle-size/9'],
+      guides:['直角を 2 つつなぐと、一直線になります。合わせて何度になりますか。',
+        '直角の中で、30° と 35° を合わせたのはどの部分ですか。？ はその残りです。練習では、見本の次に角を重ねて残りを探します。'],
+      transfer:{stage:'angle-size/4',guide:'この角全体は直角です。？ と 40° を合わせると、何度になるでしょう。'},
+      examples:[{total:180,start:0,parts:[90,90]},{total:90,start:90,parts:[null,30,35]},
+        {total:180,start:0,parts:[35,null,45]},{total:90,start:0,parts:[null,40]}]}};
+}
+
 export function withQuantities(f){
+  if(f.code==='G4B3ANGLE')return withSplitAngles(f);
   if(f.code==='G5FEQ')return withFractionBenchmark(f);
   if(f.code==='G5B3FRACDEC')return withFractionDecimal(f);
   if(f.code==='G5COMMON')return withCommonDenominator(f);

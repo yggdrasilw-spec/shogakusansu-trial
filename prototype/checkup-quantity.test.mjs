@@ -94,7 +94,7 @@ test('invalid entries do not advance the diagnosis and a single correct quantity
   }
 });
 test('pre-update drafts keep the old arithmetic and cannot generate new tips or spurious choice warnings',()=>{
-  for(const f of [...families,...ratios,triangle,elapsed,...means,squares,division,product,exchange,decimals,quotients,fractionDivision,fractionProduct,mixedNumbers,reduction,commonGrid,fractionDecimal])for(const key of ['H1','H2']){
+  for(const f of [...families,...ratios,triangle,elapsed,...means,squares,division,product,exchange,decimals,quotients,fractionDivision,fractionProduct,mixedNumbers,reduction,commonGrid,fractionDecimal,angles])for(const key of ['H1','H2']){
     const r=run(f);r.answer(r.q.predictions[key]);
     delete r.s.activeEdition;
     const old=r.q;assert.equal(old,f.items.find(q=>q.id===old.id).legacy);
@@ -365,6 +365,80 @@ test('column exchange practice, external links, and hints never count as indepen
   }
 });
 const quotients=bank.families.find(f=>f.code==='G5DIVCALC');
+const angles=bank.families.find(f=>f.code==='G4B3ANGLE');
+test('degree keys complete the marked whole with exactly one unknown, including the alternate pair',()=>{
+  const tasks=[...angles.items,...angles.retryPair];
+  const expected=[110,180,36,117,65,48,97,88,32];
+  const seen=new Set();
+  for(const [i,q] of tasks.entries()){
+    const {total,start,parts}=q.splitAngle;
+    assert.equal(q.edition,23);assert.equal(q.answer,String(expected[i]));assert.equal(!!q.component,i===1||i===2);
+    assert.equal(M.responseUnit(q),'°');assert.equal(q.format,'integer');
+    assert.equal(parts.filter(x=>x===null).length,1);
+    assert.equal(total,[2,5,8].includes(i)?90:180);
+    assert.equal(start,i===1?-90:i===5?90:0);
+    const key=total+'-'+parts.filter(x=>x!==null).sort().join('/');
+    assert.ok(!seen.has(key));seen.add(key);
+    if(total===180)assert.notEqual(parts.length,2);
+    const [n,d]=E.oracle(q);assert.equal(n,BigInt(expected[i])*d);
+    const filled=parts.map(x=>x??expected[i]);
+    assert.ok(filled.every(v=>v>=25));assert.equal(filled.reduce((a,b)=>a+b),total);
+    for(const [h,v] of Object.entries(q.predictions)){
+      assert.notEqual(v,q.answer);assert.equal(+v,h==='H1'?90-(total-expected[i]):total-expected[i]);
+    }
+    for(const example of angles.quantityReview.examples)assert.notDeepEqual(example.parts,parts);
+  }
+  assert.equal(seen.size,9);
+});
+test('a straight turn differs from a subtotal, contradictory or assisted replies keep both explanations open',()=>{
+  const f=angles;
+  for(const values of [['20','180','27'],['70','36','63'],['70','54','117'],['20','90','63'],['70','28','63'],['32','90','27']]){
+    const r=run(f);for(const v of values)r.answer(v);assert.equal(r.tip,null);assert.equal(r.o.focusAttempts,2);
+  }
+  for(const [a,i,b,c] of [['２０',1,'90','27'],['70',2,'５４','63']]){
+    for(const mode of ['match','hint','reading','input','unsure','support','guess','skip']){
+      const r=run(f);r.answer(a);assert.equal(r.q,f.items[i]);assert.equal(r.tip,null);
+      for(const v of ['90°','54度','90.0','90/1'])assert.throws(()=>r.answer(v),/invalid_input/);
+      assert.equal(r.s.answers.length,1);
+      if(mode==='hint')r.act('hint');else r.answer(b,mode==='match'?null:mode);
+      assert.equal(r.tip,null);assert.equal(r.o.focusAttempts,1);
+      if(r.q){assert.equal(r.q,f.items[3]);r.answer(c);}
+      assert.equal(r.tip,mode==='match'?f.hypotheses[i-1]:null);
+      assert.equal(r.o.pendingDate,null);
+    }
+    const r=run(f),survey=E.transition(bank,E.create(),'start',{grade:4,revision:0},t);
+    Object.assign(r.s,{scope:survey.scope,queue:['G3B2ANG'],routing:{...survey.routing,frontier:4,
+      why:{kind:'breadth',to:f.code,item:r.q.id},tallies:{4:{anchors:1,correct:0}}}});
+    for(const v of [a,b,c])r.answer(v);
+    assert.equal(r.s.routing.practice.code,f.code);assert.equal(r.s.routing.detours,0);
+  }
+});
+test('a fresh split straight angle and a split right angle are required before the delayed check',()=>{
+  const f=angles,code=f.code;
+  for(const second of [false,true])for(const mode of ['wrong','hint','input','reading','support','guess','unsure']){
+    const r=run(f);r.answer('110');assert.equal(r.o.status,'more');
+    r.act('independent',{code});if(second)r.answer('65');
+    if(mode==='hint')r.act('hint');else if(mode==='wrong')r.answer(second?'42':'115');else r.answer(r.q.answer,mode);
+    assert.equal(r.o.pendingDate,null);
+    if(r.s.step==='summary')r.act('practice',{code});
+    const n=r.s.answers.length;r.act('external');assert.equal(r.s.answers.length,n);
+    r.act('independent',{code});
+    for(const q of f.retryPair){assert.equal(r.q,q);assert.equal(r.o.pendingDate,null);r.answer(q.answer);}
+    const due=t+2*E.DAY;
+    assert.equal(r.o.status,'independent');assert.equal(r.o.pendingDate,due);
+    const later=at=>E.transition(bank,r.s,'delayed',{revision:r.s.revision,code},at);
+    assert.throws(()=>later(due-1),/not_due/);
+    const d=later(due);assert.equal(E.current(bank,d),f.items[6]);
+    const done=E.transition(bank,d,'answer',{revision:d.revision,value:'97',reason:second?'support':null},due);
+    assert.equal(E.observation(bank,done,code,due).status,second?'independent':'delayed');
+  }
+  const r=run(f);r.answer('110');
+  for(const pair of [f.items.slice(4,6),f.retryPair]){
+    r.act('independent',{code});assert.equal(r.q,pair[0]);r.answer(pair[0].answer);r.act('hint');
+  }
+  assert.equal(E.nextCheck(f,r.s,bank),undefined);assert.equal(r.o.pendingDate,null);
+});
+
 const benchmark=bank.families.find(f=>f.code==='G5FEQ');
 test('each benchmark compares equal wholes or generates a numerator with an unchanged value',()=>{
   const f=benchmark,tasks=[...f.items,...f.retryPair];

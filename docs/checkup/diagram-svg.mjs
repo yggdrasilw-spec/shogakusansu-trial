@@ -707,6 +707,30 @@ function fractionDivisorDiagram({a,b,c,d,phase}){
   return svg;
 }
 
+function splitAngleDiagram({total,start,parts}){
+  const vertical=start===-90,right=total===90;
+  const x=vertical?99:right?(start===0?84:216):150,y=vertical?137:142;
+  const origin=vertical?'下':start===0?'右':'上';
+  const description=parts.map(n=>n===null?'はてな':n+' 度').join('、');
+  const {svg,line,dot}=canvas(vertical?274:160,(right?'直角':'一直線の角')+'。'+origin+'向きの辺から反時計回りに '+description);
+  const at=(deg,r)=>[x+r*Math.cos(deg*Math.PI/180),y-r*Math.sin(deg*Math.PI/180)];
+  const missing=total-parts.reduce((s,n)=>s+(n??0),0);
+  const rays=[start];
+  for(const n of parts){
+    const begin=rays.at(-1),end=begin+(n??missing),target=n===null;
+    rays.push(end);
+    svg.append(svgNode('path',{d:'M '+x+' '+y+' L '+at(begin,72).join(' ')+
+      ' A 72 72 0 0 0 '+at(end,72).join(' ')+' Z',
+      fill:target?'#9adce1':pale,stroke:target?accent:ink,'stroke-width':1.6}));
+    const [tx,ty]=at((begin+end)/2,104);
+    svg.append(svgNode('text',{x:tx,y:ty+6,'text-anchor':'middle','font-size':target?24:19,
+      'font-weight':target?700:500,fill:target?accent:ink},target?'？':n+'°'));
+  }
+  for(const a of rays)line(x,y,...at(a,126),ink,{'stroke-width':2.2});
+  dot(x,y,3.5,ink);
+  return svg;
+}
+
 function benchmarkDiagram({a,b,c,d,phase}){
   const pair='A は '+b+' 分の '+a+'、B は '+d+' 分の '+c;
   if(phase==='line'){
@@ -877,6 +901,7 @@ function mixedNumberDiagram({w,r,d,phase}){
 }
 
 export function renderQuestionDiagram(q){
+  if(q.splitAngle)return {prompt:q.display,svg:splitAngleDiagram(q.splitAngle)};
   if(q.benchmark)return {prompt:q.display,svg:benchmarkDiagram(q.benchmark)};
   if(q.fractionDecimal)return {prompt:q.display,svg:fractionDecimalDiagram(q.fractionDecimal)};
   if(q.commonGrid)return {prompt:q.display,svg:commonGridDiagram(q.commonGrid)};
