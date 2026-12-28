@@ -86,5 +86,9 @@ const shows=[
  ["sharefrac","f6-frac-div-int","分数を 整数で わる","その 長さを 等分する","tb-f6-frac-div-int","fraction-divide/2",[[4,5,2],[3,5,2],[2,3,3]],"塗った長さだけを等分。各切れを細く分けて一人分をつなぐ方法と比べる。","fraction-operations-app.js divideBoard / yakubun.html tape"],
  ["blendfrac","f6-frac-dec-mix","小数と 分数の かけ算","0.1を もとに そろえる","tb-f6-frac-dec-mix","fraction-multiply/6",[[2,3,6],[2,3,9],[2,3,12],[2,3,15]],"0.1のまとまりを3等分して2組取る。方眼では小数・帯分数を分数に直して重ねる。","bunsu_shosu_seisu.html / bunsuu_master5.html svgDots / fraction-operations-app.js"],
  ["splitprod","o6-frac-properties","分けても 同じ 積","両方に 同じ 分数を かける","tb-o6-frac-properties","fraction-distributive/1",[[2,3,1,2],[3,2,2,3],[1,3,3,4]],"同じ高さで面積を分ける。逆向きに同じ量のコップをまとめて数える。","kakezan_wakeyou.html renderLaw / lawReverse / grade6-distributive.js"],
+ ["sidestick","g3-isosceles-equilateral","辺の 長さで 見分ける","同じ 長さの 辺は 何本","tb-g3-isosceles-equilateral","triangle/2",[[6,5,5],[5,5,4],[3,3,3],[4,5,6]],"辺を写し取り、ものさしの0へ運んで長さを比較。別表示は同じ端から3本を並べる。","monosashi 02c328f buildPlasticRulerSvg / triangle-data.js apex"],
+ ["fanopen","g3-angle","角の 開きを くらべる","長い 棒と 短い 棒","tb-g3-angle","triangle/3",[[65,35],[50,50],[30,70]],"留め具でつないだ棒から同じ半径の扇を取り出して重ねる。別表示は閉じた棒を同じ長さで開く。","kakudo_gakushu.html showFans / flyFans / triangle-app.js"],
+ ["zeroray","me4-angle-measure","分度器の どちらの 0°","中心と もとの 辺を 合わせる","s4-angle","angle-size/3",[[60,0],[120,1],[74,0]],"中心を頂点へ動かして0の側を示す。同じ斜線でも基準が変われば読む値が変わる。別表示は直角から増減。","kakudo_gakushu.html s4 / js/protractor-svg.js / protractor-practice.js"],
+ ["straightcorners","g5-angle-sum-tri","三角形の 角を 集める","形が 変わっても 180°","s5-tri-angle","shape-angles/1",[[60,60],[45,45],[40,30]],"角の大きさを変えずに3つの角を一点に集める。別表示は上の頂点を通る平行線まで両端の角を半回転。","triangle_naikaku.html computeAllAngles / updatePhase2 / grade-five-data.js"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows

@@ -215,6 +215,10 @@ const variants={
  sharefrac:{"name":"ひと切れずつ わける","heading":"ひと切れずつ","base":"faircut","reason":"1全体を人数で割る→色がついた長さの端を先に示す"},
  blendfrac:{"name":"方眼で みる","heading":"方眼","base":"decimalmark","reason":"小数点を消すだけ→0.1が何個かを10分のいくつと結ぶ"},
  splitprod:{"name":"コップを まとめる","heading":"コップ","base":"repeatfrac","reason":"片方だけにかける→切っても両方の高さが同じことを示す"},
+ sidestick:{"name":"3本を ならべる","heading":"3本の 棒","base":"centimetre","reason":"下の辺以外を比べ忘れる→3本を順に取り出す"},
+ fanopen:{"name":"棒を 開く","heading":"棒を 開く","base":"align","reason":"長い辺の角が大きく見える→同じ長さで開きを再現"},
+ zeroray:{"name":"直角から みる","heading":"直角から","base":"fanopen","reason":"反対側の数を読む→出発する0と直角との大小を確認"},
+ straightcorners:{"name":"上の 頂点へ 回す","heading":"平行な 線","base":"zeroray","reason":"角の和を暗記→両端と頂点の角で半回転を埋める"},
  faircut:{"name":"チョコで みる","heading":"チョコ","base":"match","reason":"切れの数だけで判断→端を合わせるか一対一に配る"},
  halfmark:{"name":"数直線で みる","heading":"数直線","base":"redivide","reason":"分子だけで判断→1/2と一致する目盛りを探す"},
  decimalmark:{"name":"分けて みる","heading":"わり算","base":"quotient","reason":"分母を先にわる→分子の本数を分母の人数に配る"},
@@ -305,6 +309,10 @@ function sequence(show,index,alt){
   case 'sharefrac':return sharefracStory(value,alt)
   case 'blendfrac':return blendfracStory(value,alt)
   case 'splitprod':return splitprodStory(value,alt)
+  case 'sidestick':return sidestickStory(value,alt)
+  case 'fanopen':return fanopenStory(value,alt)
+  case 'zeroray':return zerorayStory(value,alt)
+  case 'straightcorners':return straightcornersStory(value,alt)
   case 'faircut':return faircutStory(value,alt)
   case 'halfmark':return halfmarkStory(value,alt)
   case 'decimalmark':return decimalmarkStory(value,alt)

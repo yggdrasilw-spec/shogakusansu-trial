@@ -758,6 +758,10 @@ function practice(){
   }
   // Only inside practice, after the item is closed. Never pass learner state.
   const story=new Map([
+    ["g3-isosceles-equilateral",["sidestick","辺の長さで見分ける"]],
+    ["g3-angle",["fanopen","角の開きをくらべる"]],
+    ["me4-angle-measure",["zeroray","分度器のどちらの0°"]],
+    ["g5-angle-sum-tri",["straightcorners","三角形の角を集める"]],
     ["f6-frac-mul-int",["repeatfrac","分数に整数をかける"]],
     ["f6-frac-div-int",["sharefrac","分数を整数でわる"]],
     ["f6-frac-dec-mix",["blendfrac","小数と分数のかけ算"]],
