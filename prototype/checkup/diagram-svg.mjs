@@ -600,6 +600,69 @@ function decimalQuotientDiagram({left,right,phase}){
   return svg;
 }
 
+function fractionMarks(svg,line){
+  const mark=(x,y,label,size=22)=>svg.append(svgNode('text',{x,y:y+size*.34,'text-anchor':'middle','font-size':size,fill:ink},label));
+  const frac=(x,y,n,m)=>{
+    mark(x,y-16,n);line(x-19,y,x+19,y,ink,{'stroke-width':2});mark(x,y+16,m);
+  };
+  return {mark,frac};
+}
+
+function fractionProductDiagram({a,b,c,d,phase}){
+  const say=(n,m)=>m+' 分の '+n;
+  const l=say(a,b),r=say(c,d),eq=l+' かける '+r;
+  const mass=phase==='mass'||phase==='wire';
+  const alt=mass?'上 1 メートルで '+l+' キログラム。下 '+r+' メートルで重さは空らん。'+(phase==='wire'?'上を3等分したうちの2つ分。':''):
+    eq+({bottom:' は、分子が '+(a*c)+' で分母が空らんの分数。',change:'。下 '+say(a,b/2)+' かける '+say(c,d/2),
+      grid:'。横11列、縦3行。左の2列と上の2行が重なる部分に色。',cancel:'。分母の14と分子の7を7でわると、2分の3 かける 10分の1。'}[phase]||'');
+  const {svg,line,rect}=canvas(mass?194:phase==='grid'?200:phase==='change'||phase==='cancel'?162:82,alt);
+  const {mark,frac}=fractionMarks(svg,line);
+  if(mass){
+    const scale=144/Math.max(1,c/d);
+    for(const [y,w,label] of [[37,scale,'上'],[120,scale*c/d,'下']]){
+      mark(12,y,label,17);rect(32,y-6,w,12);
+      if(label==='上'){
+        mark(32+w,y+26,'1 m',16);
+        frac(239,y,a,b);mark(280,y,'kg',17);
+      }else{
+        frac(32+w,y+41,c,d);mark(62+w,y+41,'m',17);
+        mark(239,y,'□');mark(280,y,'kg',17);
+      }
+    }
+    if(phase==='wire')for(const k of [1,2]){
+      const x=32+k*scale/d;
+      line(x,26,x,48);line(x,48,x,114,ink,{'stroke-dasharray':'4 3'});
+    }
+    return svg;
+  }
+  const pair=(x,y,u,v,w,z)=>{
+    frac(x,y,u,v);mark(x+60,y,'×');frac(x+120,y,w,z);
+  };
+  if(phase==='bottom'){
+    pair(37,39,a,b,c,d);mark(210,39,'＝');
+    frac(261,39,a*c,'□');return svg;
+  }
+  pair(90,37,a,b,c,d);
+  if(phase==='change'){
+    mark(25,37,'上',18);mark(25,124,'下',18);line(8,80,292,80,grid);
+    pair(90,124,a,b/2,c,d/2);
+  }else if(phase==='cancel'){
+    mark(150,82,'↓',24);
+    mark(39,53,'÷ 7',16);mark(261,21,'÷ 7',16);
+    pair(90,127,a,b/7,c/7,d);
+    for(const [x,y] of [[90,53],[210,21],[90,143],[210,111]]){
+      svg.append(svgNode('rect',{x:x-20,y:y-14,width:40,height:28,fill:'none',stroke:accent,'stroke-width':2}));
+    }
+  }else if(phase==='grid'){
+    for(let i=0;i<b;i++)for(let j=0;j<d;j++){
+      rect(29+22*i,94+32*j,22,32,i<a&&j<c?'#81d2d3':'#fff');
+    }
+    line(29,87,29+22*a,87,accent,{'stroke-width':4});
+    line(22,94,22,94+32*c,accent,{'stroke-width':4});
+  }
+  return svg;
+}
+
 function fractionDivisorDiagram({a,b,c,d,phase}){
   const say=(n,m)=>m+' 分の '+n;
   const l=say(a,b),r=say(c,d),inv=say(d,c),eq=l+' わる '+r;
@@ -609,10 +672,7 @@ function fractionDivisorDiagram({a,b,c,d,phase}){
       scale:'。'+r+' かける '+inv+' は 1。両方に '+inv+' をかけると、'+l+' かける '+inv+' を 1 でわる式。',
       inverse:' は 2 分の 1。2 分の 1 かける '+r+' は '+l}[phase]||'');
   const {svg,line,rect}=canvas(phase==='whole'?74:strips?140:phase==='scale'?238:158,alt);
-  const mark=(x,y,label,size=22)=>svg.append(svgNode('text',{x,y:y+size*.34,'text-anchor':'middle','font-size':size,fill:ink},label));
-  const frac=(x,y,n,m)=>{
-    mark(x,y-16,n);line(x-19,y,x+19,y,ink,{'stroke-width':2});mark(x,y+16,m);
-  };
+  const {mark,frac}=fractionMarks(svg,line);
   const blank=(x,y)=>{rect(x-20,y-20,40,40,'#ffe9b8');mark(x,y,'□');};
   if(strips){
     const scale=172/Math.max(a/b,c/d);
@@ -648,6 +708,7 @@ function fractionDivisorDiagram({a,b,c,d,phase}){
 }
 
 export function renderQuestionDiagram(q){
+  if(q.fractionProduct)return {prompt:q.display,svg:fractionProductDiagram(q.fractionProduct)};
   if(q.fractionDivisor)return {prompt:q.display,svg:fractionDivisorDiagram(q.fractionDivisor)};
   if(q.decimalQuotient)return {prompt:q.display,svg:q.decimalQuotient.phase==='pieces'?null:decimalQuotientDiagram(q.decimalQuotient)};
   if(q.decimalProduct)return {prompt:q.display,svg:q.decimalProduct.phase==='mass'?null:decimalProductDiagram(q.decimalProduct)};

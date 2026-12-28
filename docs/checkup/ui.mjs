@@ -41,7 +41,7 @@ function keepDraft() {
 }
 function prepareDraft(q) {
   if(draft.item===q.id)return;
-  draft={item:q.id,edition:q.edition,format:q.quantity&&!q.elapsed&&!q.squareUnits&&!q.divisionWork&&!q.columnProduct&&!q.exchange&&!q.decimalProduct&&!q.decimalQuotient&&!q.fractionDivisor?'decimal':q.format,values:{},guess:false};
+  draft={item:q.id,edition:q.edition,format:q.quantity&&!q.elapsed&&!q.squareUnits&&!q.divisionWork&&!q.columnProduct&&!q.exchange&&!q.decimalProduct&&!q.decimalQuotient&&!q.fractionDivisor&&(!q.fractionProduct||q.fractionProduct.phase==='change')?'decimal':q.format,values:{},guess:false};
   if(!saved)return;
   try {
     const d=JSON.parse(sessionStorage.getItem(draftKey));
@@ -90,7 +90,8 @@ async function dispatch(action,args={},after) {
         current(bank,s).divisionWork?.phase==='tens'?'商の全部ではなく、□ の数字を 1 つだけ入れてください。':
         current(bank,s).divisionWork?.phase==='drop'?'？ に入る数だけを、1 けたか 2 けたで入れてください。':
         current(bank,s).divisionWork?'数字だけで入れてください。式や「あまり」は書きません。':
-        current(bank,s).fractionDivisor&&!fraction?'整数か小数を入れてください。分数は「分数で入力する」で書けます。':
+        current(bank,s).fractionProduct?.phase==='bottom'?'分母を数字だけで入れてください。':
+        (current(bank,s).fractionDivisor||current(bank,s).fractionProduct)&&!fraction?'整数か小数を入れてください。分数は「分数で入力する」で書けます。':
         fraction?(id==='numerator'?'上の欄に分子を整数で入れてください。':'下の欄に分母を 1 以上の整数で入れてください。'):
         '単位は欄の右にあります。整数か小数を、数だけ入れてください。';
       report(msg+' まだ採点していません。');
@@ -227,7 +228,7 @@ function fields(form,q) {
     if(fraction){
       label.htmlFor=id;
       label.className='fraction-field-name';
-      if(q.fractionDivisor)input.placeholder=text;
+      if(q.fractionDivisor||q.fractionProduct)input.placeholder=text;
       out.append(label,input);
     }else if(suffix){
       const row=el('span',undefined,'unit-field');
@@ -246,6 +247,8 @@ function fields(form,q) {
     bar.setAttribute('aria-hidden','true');
     out.append(bar);
     add('denominator','分母');
+  }else if(q.fractionProduct?.phase==='bottom'){
+    add('value','□ に入る分母');
   }else if(q.decimalQuotient){
     add('value',{divisor:'□ に入るわる数',dividend:'□ に入るわられる数',whole:'答え（整数か小数）',pieces:'本数（数だけ）'}[q.decimalQuotient.phase]);
   }else if(q.decimalProduct){
@@ -436,7 +439,7 @@ function question(){
   const ruler=rulerFigure(q);
   if(ruler)body.append(rulerSvg(ruler));
   if(q.oracle==='clockPart')body.append(clockFace(q.args));
-  if(q.fractionDivisor)form.append(el('p',draft.format!=='fraction'?'わり切れないときは、分数で入れてください。':
+  if(q.fractionDivisor||(q.fractionProduct&&!q.component))form.append(el('p',draft.format!=='fraction'?'わり切れないときは、分数で入れてください。':
     q.component?'□ に入る数だけを書きます。':'約分する前の分数でもかまいません。','note'));
   fields(form,q);
   if(q.format==='fraction'&&!q.choices) form.append(button(draft.format==='fraction'?(q.quantity?'整数・小数で入力する':'小数で入力する'):'分数で入力する',()=>{
@@ -559,6 +562,7 @@ function summary(){
       item.append(el('p',again?'前の記録は残ります。練習で見直してから、新しい 2 問で自分で確かめられます。':
         f.items[0].squareUnits?'「練習を選ぶ」で 1 m² の中を見られます。「別の問題を試す」では、単位を直す向きも変わります。':
         f.items[0].exchange?'「練習を選ぶ」で別の例を見られます。自分で確かめるときは、新しいひき算と文章題を出します。':
+        f.items[0].fractionProduct?'「練習を選ぶ」で別の例を見られます。自分で確かめるときは、新しいかけ算と重さの問題を出します。':
         (f.items[0].decimalQuotient||f.items[0].fractionDivisor)?'「練習を選ぶ」で別の式を見られます。自分で確かめるときは、新しいわり算と長さの問題を出します。':
         f.items[0].decimalProduct?'「練習を選ぶ」で別の例を見られます。自分で確かめるときは、新しいかけ算と重さの問題を出します。':
         f.items[0].columnProduct?'「練習を選ぶ」で別の筆算を見直せます。自分で確かめるときは、新しい計算と文章題を出します。':
@@ -592,14 +596,14 @@ function practice(){
   if(!f){summary();return;}
   const focus=f.code==='R'?percentPractice(s):null;
   const registry=typeof SansuDbLinks!=='undefined' ? SansuDbLinks : null;
-  const last=(f.items[0].ratioTask||f.items[0].triangle||f.items[0].elapsed||f.items[0].mean||f.items[0].exchange||f.items[0].decimalProduct||f.items[0].decimalQuotient||f.items[0].fractionDivisor)&&s.answers.findLast(r=>r.code===f.code);
+  const last=(f.items[0].ratioTask||f.items[0].triangle||f.items[0].elapsed||f.items[0].mean||f.items[0].exchange||f.items[0].decimalProduct||f.items[0].decimalQuotient||f.items[0].fractionDivisor||f.items[0].fractionProduct)&&s.answers.findLast(r=>r.code===f.code);
   const partial=last&&last.result!=='correct'&&[...f.items,...f.retryPair].find(q=>
-    q.id===last.item&&q.edition===last.edition&&(q.practiceFigure?.partial||q.triangle?.run<0||(q.elapsed||q.mean||q.exchange||q.decimalProduct||q.decimalQuotient||q.fractionDivisor)&&q.role==='transfer'));
+    q.id===last.item&&q.edition===last.edition&&(q.practiceFigure?.partial||q.triangle?.run<0||(q.elapsed||q.mean||q.exchange||q.decimalProduct||q.decimalQuotient||q.fractionDivisor||q.fractionProduct)&&q.role==='transfer'));
   const tip=contrastTip(f,s);
   // A requested hint follows that step even when there is no repeated pattern.
-  const lastWritten=(f.items[0].divisionWork||f.items[0].columnProduct||f.items[0].exchange||f.items[0].decimalProduct||f.items[0].decimalQuotient||f.items[0].fractionDivisor)&&s.answers.findLast(row=>row.code===f.code);
+  const lastWritten=(f.items[0].divisionWork||f.items[0].columnProduct||f.items[0].exchange||f.items[0].decimalProduct||f.items[0].decimalQuotient||f.items[0].fractionDivisor||f.items[0].fractionProduct)&&s.answers.findLast(row=>row.code===f.code);
   const hintStep=lastWritten?.reason==='hint'&&f.items.find(q=>q.id===lastWritten.item&&q.edition===lastWritten.edition&&q.component);
-  const guideKey=hintStep?f.hypotheses[(hintStep.divisionWork?.phase==='drop'||hintStep.columnProduct?.phase==='sum'||hintStep.exchange?.phase==='tens'||hintStep.decimalProduct?.phase==='restore'||hintStep.decimalQuotient?.phase==='dividend'||hintStep.fractionDivisor?.phase==='check')?1:0]:tip;
+  const guideKey=hintStep?f.hypotheses[(hintStep.divisionWork?.phase==='drop'||hintStep.columnProduct?.phase==='sum'||hintStep.exchange?.phase==='tens'||hintStep.decimalProduct?.phase==='restore'||hintStep.decimalQuotient?.phase==='dividend'||hintStep.fractionDivisor?.phase==='check'||hintStep.fractionProduct?.phase==='change')?1:0]:tip;
   const reviewed=(f.review||f.quantityReview)&&reviewLink(f,guideKey,registry,partial);
   if(f.items[0].exchange&&!partial){
     const example={...f.quantityReview.example};
@@ -607,6 +611,11 @@ function practice(){
     body.append(el('p','練習用の別の式　305 − 148','note'),
       el('p',example.phase==='tens'?'百を 1 こくずした後で、十を 1 こくずします。':'まず、百を 1 こくずします。','note'),
       renderQuestionDiagram({exchange:example}).svg);
+  }
+  if(f.items[0].fractionProduct){
+    const example=f.quantityReview.examples[partial?2:guideKey===f.hypotheses[1]?1:0];
+    body.append(el('p',partial?'練習用の別の針金':'練習用の別の式','note'),
+      renderQuestionDiagram({fractionProduct:example}).svg);
   }
   if(f.items[0].fractionDivisor){
     const example=f.quantityReview.examples[partial?2:guideKey===f.hypotheses[1]?1:0];

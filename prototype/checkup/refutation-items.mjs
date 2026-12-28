@@ -146,7 +146,7 @@ export function withRefutations(f){
 export function reviewLink(f,tip,registry,task){
   const r=f.review||f.quantityReview;
   const index=f.hypotheses.indexOf(tip);
-  const part=task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor)&&task.role==='transfer'?r.transfer:null;
+  const part=task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor||task?.fractionProduct)&&task.role==='transfer'?r.transfer:null;
   const topic=part?.topic||r.topics?.[index]||r.topic||f.topic,stage=part?.stage||r.stages?.[index]||r.stage||f.stage;
   const step=r.local?null:registry?.steps.find(([id,,...topics])=>id===stage&&topics.includes(topic));
   return {topic,step,guide:part?.guide||r.guides[index]||f.practice};
@@ -811,7 +811,48 @@ function withFractionDivisor(f){
         {a:4,b:15,c:2,d:5,phase:'strips'}]}};
 }
 
+// Both shortcuts change the value. The second probe changes two factors,
+// so a guessed common denominator alone cannot explain all three responses.
+function withFractionProduct(f){
+  const rows=[[3,10,7,16],[2,11,3,5],[1,10,3,8],[2,15,8,21],
+    [4,15,9,10],[5,12,3,4],[9,14,5,12],[5,12,8,15],[7,10,4,3]];
+  const tasks=rows.map(([a,b,c,d],i)=>{
+    const retry=i>=7,base=f.items[retry?i-3:i];
+    const phase=i===1?'bottom':i===2?'change':base.role==='transfer'?'mass':'whole';
+    const left=a+'/'+b,right=c+'/'+d,formula=left+' × '+right;
+    const context=i===1?'分母の作り方':i===2?'分母を両方変えたとき':phase==='mass'?'長さと重さ':formula;
+    const display=i===1?'等しい式になるように、□ に入る分母を書きましょう。':
+      i===2?'下の式の答えは、上の式の答えの何倍ですか。':
+      phase==='mass'?'同じ太さの鉄の針金です。下の針金の重さは何 kg ですか。':'このかけ算の答えはいくつですか。';
+    const prompt=display+'\n'+(phase==='mass'?'上 1 m で '+left+' kg、下 '+right+' m':formula+
+      (i===1?' ＝ '+(a*c)+'/□':i===2?'。下 '+a+'/'+(b/2)+' × '+c+'/'+(d/2):''));
+    const args=i===1?[b*d,1]:i===2?[b*d,(b/2)*(d/2)]:[a*c,b*d];
+    const common=i===0?2:3;
+    const predictions=i===1?{H1:String(b+d)}:i===2?{H2:'1'}:i<4?
+      {H1:(a*c)+'/'+(b+d),H2:(a*c)+'/'+((b/common)*(d/common))}:{};
+    const q={...base,quantity:true,edition:17,context,display,prompt,format:i===1?'integer':'fraction',
+      fractionProduct:{a,b,c,d,phase},oracle:'ratio',args,answer:i===1?String(b*d):args.join('/'),predictions,
+      ...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    if(i===0)q.contrast={[predictions.H1]:2,[predictions.H2]:3};
+    if(i===1||i===2)Object.assign(q,{component:true,purpose:i===1?'今回は分母だけを確かめます。':'二つの式の答えの大きさを比べます。'});
+    if(i===3)q.purpose='別のかけ算で、答え全体を確かめます。';
+    return q;
+  });
+  const title='分数どうしのかけ算';
+  const hypotheses=['分子をかけて分母を足した場合','分母どうしを同じ数でわってからかけた場合'];
+  const practice='長方形を横に 11 等分、縦に 3 等分しました。全部で何ますですか。色のついた部分は何ますですか。';
+  return {...f,title,claim:title,practice,process:practice,items:tasks.slice(0,7),retryPair:tasks.slice(7),
+    observedScope:'分数どうしのかけ算です。答えからは、途中の式や約分のしかたまでは分かりません。',
+    hypotheses,models:hypotheses.join('／'),
+    quantityReview:{stage:'fraction-multiply/4',stages:['fraction-multiply/4','fraction-multiply/5'],
+      guides:[practice,'分母の 14 と分子の 7 を 7 でわると、左は 7 倍、右は 7 分の 1 倍です。もし分母の 14 と 10 を両方 2 でわると、左右の数はどうなりますか。'],
+      transfer:{stage:'fraction-multiply/7',guide:'1 m の針金を 3 等分しました。下の長さはその 2 つ分です。重さは 1 m のときの何倍でしょう。'},
+      examples:[{a:2,b:11,c:2,d:3,phase:'grid'},{a:3,b:14,c:7,d:10,phase:'cancel'},
+        {a:3,b:11,c:2,d:3,phase:'wire'}]}};
+}
+
 export function withQuantities(f){
+  if(f.code==='G6FMUL')return withFractionProduct(f);
   if(f.code==='G6FDIV')return withFractionDivisor(f);
   if(f.code==='G5DIVCALC')return withDecimalQuotient(f);
   if(f.code==='G5B2MUL')return withDecimalProduct(f);

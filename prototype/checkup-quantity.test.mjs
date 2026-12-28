@@ -94,7 +94,7 @@ test('invalid entries do not advance the diagnosis and a single correct quantity
   }
 });
 test('pre-update drafts keep the old arithmetic and cannot generate new tips or spurious choice warnings',()=>{
-  for(const f of [...families,...ratios,triangle,elapsed,...means,squares,division,product,exchange,decimals,quotients,fractionDivision])for(const key of ['H1','H2']){
+  for(const f of [...families,...ratios,triangle,elapsed,...means,squares,division,product,exchange,decimals,quotients,fractionDivision,fractionProduct])for(const key of ['H1','H2']){
     const r=run(f);r.answer(r.q.predictions[key]);
     delete r.s.activeEdition;
     const old=r.q;assert.equal(old,f.items.find(q=>q.id===old.id).legacy);
@@ -365,6 +365,93 @@ test('column exchange practice, external links, and hints never count as indepen
   }
 });
 const quotients=bank.families.find(f=>f.code==='G5DIVCALC');
+const fractionProduct=bank.families.find(f=>f.code==='G6FMUL');
+test('fraction products have exact keys and no interchangeable shortcuts even after switching order',()=>{
+  const tasks=[...fractionProduct.items,...fractionProduct.retryPair];
+  const files=fs.readdirSync(new URL('../docs/topics/',import.meta.url)).filter(n=>n.startsWith('s6-frac-mul.'));
+  assert.equal(files.length,1);
+  const key=({a,b,c,d})=>[a/b,c/d].sort((x,y)=>x-y).join(':');
+  const ordinary=new Set(read('../topics/'+files[0]).rows.map(row=>key(row.parameters)));
+  const pairs=[...tasks.map(q=>q.fractionProduct),...fractionProduct.quantityReview.examples];
+  assert.equal(new Set(pairs.map(key)).size,12);
+  for(const pair of pairs)assert.ok(!ordinary.has(key(pair)));
+  const expected=['21/160','55','4','16/315','6/25','5/16','15/56','2/9','14/15'];
+  for(const [i,q] of tasks.entries()){
+    const {a,b,c,d,phase}=q.fractionProduct;
+    const [n,m]=E.oracle(q);
+    assert.equal(q.edition,17);assert.ok(E.equalValue(q.answer,expected[i]));
+    assert.ok(E.equalValue(n+'/'+m,expected[i]));
+    assert.equal(M.responseUnit({...q,format:'decimal'}),({mass:'kg',change:'倍'})[phase]||null);
+    assert.equal(!!q.component,i===1||i===2);
+    if(i===1)assert.equal(n,m*BigInt(b*d));
+    else if(i===2)assert.equal(n*BigInt(b*d/4),m*BigInt(b*d));
+    else assert.equal(n*BigInt(b*d),m*BigInt(a*c));
+    if(i===0||i===3){
+      const {H1,H2}=q.predictions;
+      const gcd=(x,y)=>y?gcd(y,x%y):x,common=gcd(b,d);
+      assert.equal(common,i===0?2:3);
+      assert.equal(gcd(a*c,b*d),1);
+      assert.ok(E.equalValue(H1,(a*c)+'/'+(b+d)));
+      assert.ok(E.equalValue(H2,(a*c*common*common)+'/'+(b*d)));
+      const distinct=[q.answer,H1,H2,(a*c)+'/'+b,(a*c)+'/'+d,(a*d+b*c)+'/'+(b*d),(a*d)+'/'+(b*c)];
+      for(const [k,x] of distinct.entries())for(const y of distinct.slice(k+1))assert.ok(!E.equalValue(x,y));
+    }
+  }
+  const [grid,cancel,wire]=fractionProduct.quantityReview.examples;
+  assert.equal(grid.a*grid.c,4);assert.equal(grid.b*grid.d,33);
+  assert.equal(cancel.b/7,2);assert.equal(cancel.c/7,1);
+  assert.equal(wire.c,2);assert.equal(wire.d,3);
+});
+test('a denominator sum or bottom-only cancellation must survive a different probe and a new factor pair',()=>{
+  const f=fractionProduct;
+  for(const [a,b,c] of [['21/26','55','4/9'],['21/40','4','16/35'],['21/40','1/4','16/35'],
+    ['21/40','2','16/35'],['21/26','16','16/35'],['21/26','16','16/315'],['21/40','1','16/15'],['1/2','16','4/9']]){
+    const r=run(f);r.answer(a);r.answer(b);r.answer(c);assert.equal(r.tip,null);assert.equal(r.o.focusAttempts,2);
+  }
+  for(const [a,i,b,c] of [['２１／２６',1,'１６','4/9'],['42/80',2,'1','16/35']]){
+    for(const mode of ['match','hint','reading','input','unsure','support','guess','skip']){
+      const r=run(f);r.answer(a);assert.equal(r.q,f.items[i]);assert.equal(r.tip,null);
+      for(const v of (i===1?['16.2','16/1','□','3/0']:['1倍','1/0','1..1']))assert.throws(()=>r.answer(v),/invalid_input/);
+      assert.equal(r.s.answers.length,1);
+      if(mode==='hint')r.act('hint');else r.answer(b,mode==='match'?null:mode);
+      assert.equal(r.tip,null);assert.equal(r.o.focusAttempts,1);
+      if(r.q){assert.equal(r.q,f.items[3]);r.answer(c);}
+      assert.equal(r.tip,mode==='match'?f.hypotheses[i-1]:null);
+      assert.equal(r.o.pendingDate,null);
+    }
+    const r=run(f),survey=E.transition(bank,E.create(),'start',{grade:6,revision:0},t);
+    Object.assign(r.s,{scope:survey.scope,queue:['G6FMULMEAN'],routing:{...survey.routing,frontier:6,
+      why:{kind:'breadth',to:f.code,item:r.q.id},tallies:{6:{anchors:1,correct:0}}}});
+    for(const n of [a,b,c])r.answer(n);
+    assert.equal(r.s.routing.practice.code,f.code);assert.equal(r.s.routing.detours,0);
+  }
+});
+test('fraction product checks need a fresh pair with both unsupported calculation and weight transfer',()=>{
+  const f=fractionProduct,code=f.code;
+  for(const second of [false,true])for(const mode of ['wrong','hint','input','reading','support','guess','unsure']){
+    const r=run(f);r.answer('21/160');assert.equal(r.o.status,'more');
+    r.act('independent',{code});if(second)r.answer('0.24');
+    if(mode==='hint')r.act('hint');else if(mode==='wrong')r.answer('1/1');else r.answer(r.q.answer,mode);
+    assert.equal(r.o.pendingDate,null);
+    if(r.s.step==='summary')r.act('practice',{code});
+    const n=r.s.answers.length;r.act('external');assert.equal(r.s.answers.length,n);
+    r.act('independent',{code});
+    for(const q of f.retryPair){assert.equal(r.q,q);assert.equal(r.o.pendingDate,null);r.answer(q.answer);}
+    const due=t+2*E.DAY;
+    assert.equal(r.o.status,'independent');assert.equal(r.o.pendingDate,due);
+    const later=at=>E.transition(bank,r.s,'delayed',{revision:r.s.revision,code},at);
+    assert.throws(()=>later(due-1),/not_due/);
+    const d=later(due);assert.equal(E.current(bank,d),f.items[6]);
+    const done=E.transition(bank,d,'answer',{revision:d.revision,value:'15/56',reason:second?'support':null},due);
+    assert.equal(E.observation(bank,done,code,due).status,second?'independent':'delayed');
+  }
+  const r=run(f);r.answer('21/160');
+  for(const pair of [f.items.slice(4,6),f.retryPair]){
+    r.act('independent',{code});assert.equal(r.q,pair[0]);r.answer(pair[0].answer);r.act('hint');
+  }
+  assert.equal(E.nextCheck(f,r.s,bank),undefined);assert.equal(r.o.pendingDate,null);
+});
+
 const fractionDivision=bank.families.find(f=>f.code==='G6FDIV');
 test('fraction division uses exact equalities, different operand pairs and two genuinely separate contrasts',()=>{
   const f=fractionDivision,tasks=[...f.items,...f.retryPair];
