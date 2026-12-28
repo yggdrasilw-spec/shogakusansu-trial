@@ -842,6 +842,14 @@ function practice(){
     ["g5-regular-polygon",["equalturn","円から正多角形を作る"]],
     ["g5-pi",["rollrim","車輪をひと回り"]],
     ["me5-volume-prop",["morelayers","箱の体積は何倍"]],
+    ["g4-net-view",["foldpair","折ると向かい合う面"]],
+    ["me5-volume-unit",["cubicstep","1m³の中の1cm³"]],
+    ["me6-area-circle",["fanstrip","円を切ってならべる"]],
+    ["me6-volume-prism",["tripile","三角柱を重ねてみる"]],
+    ["g4-cube-cuboid",["strawbox","箱の辺を取り出す"]],
+    ["g4-lines-planes",["edgegap","辺と面のあいだ"]],
+    ["g5-prism-cylinder",["twocaps","底面を見つける"]],
+    ["g5-prism-net",["wrapwalls","角柱をひらく"]],
     ["g5-angle-sum-tri",["straightcorners","三角形の角を集める"]],
     ["f6-frac-mul-int",["repeatfrac","分数に整数をかける"]],
     ["f6-frac-div-int",["sharefrac","分数を整数でわる"]],
@@ -853,7 +861,7 @@ function practice(){
     ['f5-frac-meaning-integrate',['threeways','長さ・商・割合を見比べる']]
   ]).get(f.items[0].diameterTask?(!partial&&guideKey===f.hypotheses[0]?'g3-circle-elements':'g5-pi'):f.target);
   // Keep the targeted prerequisite first. The conversion story uses other examples.
-  if(story&&(!lesson||((f.code==='G5B3FRACDEC'||f.code==='G5FEQ')&&lesson[0]!==story[0]))){
+  if(story&&(!lesson||((f.code==='G5B3FRACDEC'||f.code==='G5FEQ'||f.code==='G5CUBUNIT')&&lesson[0]!==story[0]))){
     links.push(link((lesson?'別の見方　':'')+story[1]+'説明を見る（別タブ）','../tutor-lab/#watch/'+story[0]));
   }
   if(f.code==='F')links.push(link('分数のたし算の動く説明を見る（別タブ）','../tutor-lab/#watch/fraction'));

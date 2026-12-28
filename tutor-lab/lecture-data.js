@@ -98,5 +98,13 @@ const shows=[
  ["equalturn","g5-regular-polygon","円から 正多角形を 作る","中心の 角を そろえる","tb-g5-regular-polygon","circle-perimeter/2",[[4],[6],[3]],"同じ扇形を回して頂点を打つ。もう一つは時計のように12の間を数えて印を打つ。","compass-model.js flower/rosette、grade-five-geometry.js orbit"],
  ["rollrim","g5-pi","車輪を ひと回り","円周は 直径の 何倍","tb-g5-pi","circle-perimeter/4",[[5],[8],[6]],"印が床に戻るまで転がす。もう一つは円周の糸に直径を3回移す。","grade-five-geometry.js roll、circle-perimeter/4"],
  ["morelayers","me5-volume-prop","箱の 体積は 何倍","高さだけを 変える","tb-me5-volume-prop","box-volume/5",[[1,2,2,2],[1,2,2,3],[2,2,1,3]],"もとの箱を残し同じ箱を上に積む。別視点では高さを保ち底面を横に広げる。","taiseki_koushiki.html Takasa/Yoko、grade-five-solid.js volume-proportion"],
+ ["foldpair","g4-net-view","折ると 向かい合う 面","印を つけて 折る","tb-g4-net-view","solid-space/7",[[0],[1],[2]],"底を残して6面を折り、印の2面を追う。別の見方は面を横から見てすき間を確かめる。","hako-net.js polygon3d / grade-four-solids.js netsA"],
+ ["cubicstep","me5-volume-unit","1m³の 中の 1cm³","列、段、箱の 順に 数える","tb-me5-volume-unit","box-volume/6",[[1],[2],[3]],"1辺の100を横・奥・高さの3方向に使う。別表示は10cmの小箱を仲立ちにする。","taiseki_koushiki.html / grade-five-solid.js / block23"],
+ ["fanstrip","me6-area-circle","円を 切って ならべる","半径と 円周の 半分","s6-circle","circle-area/2",[[3,8],[8,12],[10,16]],"切った紙を交互に並べて弧と半径を追う。別表示は半径の正方形何枚分かを帯の上で見る。","grade6-geometry-app.js sectorFigure / compass-model.js / sector22"],
+ ["tripile","me6-volume-prism","三角柱を 重ねて みる","底面積と 高さ","s6-prism","prism-volume/3",[[4,3,2],[4,3,4],[4,2,4]],"直角三角形の1cm厚の層を重ねる。もう一つは合同な三角柱を合わせ、直方体の半分と見る。","grade6-volume-ratio-visuals.js / taiseki_koushiki.html / tilehalf"],
+ ["strawbox","g4-cube-cuboid","箱の 辺を 取り出す","同じ 長さは 何本ずつ","tb-g4-cube-cuboid","solid-space/3",[[114,82,54],[92,92,54],[78,78,78]],"箱から向きごとにストローを抜き、長さをそろえて並べる。別の方法では上下の枠と柱に分ける。","hako_shape_review_app.html BoxViewer.draw / grade-four-solids.js"],
+ ["edgegap","g4-lines-planes","辺と 面の あいだ","どこで ふれるかな","tb-g4-lines-planes","solid-space/5",[[0],[1],[2]],"机に置いた箱で底の面と1本の辺を見る。別の見方では正面から両端の高さを比べる。","BoxViewer.draw / grade-four-solids.js edgesTask"],
+ ["twocaps","g5-prism-cylinder","底面を 見つける","ねかせても 両はしに ある","tb-g5-prism-cylinder","prisms-cylinders/2",[[3],[5],[0]],"両端の合同な形と間の面を見せ、向きを変えても底面を追う。もう一つは片端がとがる立体との対比。","grade-five-solid.js prismView / BoxViewer"],
+ ["wrapwalls","g5-prism-net","角柱を ひらく","底面の 辺と 側面","tb-g5-prism-net","prisms-cylinders/4",[[3],[4],[5]],"底面の辺を1本ずつ帯に伸ばして側面を対応させる。別の見方では開いた帯にふたと底を付ける。","grade-five-solid.js netView / hako-net.js"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows

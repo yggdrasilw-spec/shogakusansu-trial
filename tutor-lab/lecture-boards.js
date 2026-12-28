@@ -226,6 +226,14 @@ const variants={
  equalturn:{"name":"目もりで みる","heading":"12の 間","base":"needleturn","reason":"内角と混同→中心と円周上の印を対応づける"},
  rollrim:{"name":"糸と くらべる","heading":"糸の 長さ","base":"needleturn","reason":"3倍と見なす→直径3本を並べて残る部分を拡大せず示す"},
  morelayers:{"name":"横に ならべる","heading":"底面を 広げる","base":"buildbox","reason":"全部の辺を変える→高さ固定と底面固定を見比べる"},
+ foldpair:{"name":"横から 見る","heading":"横から","base":"slideguide","reason":"となりの面と混同→平行な2面の間にある空間を示す"},
+ cubicstep:{"name":"10cmの 箱で","heading":"小箱で","base":"buildbox","reason":"長さ・面積の倍率で止まる→1段を指して上にも重ねる"},
+ fanstrip:{"name":"正方形で みる","heading":"何まい分","base":"rollrim","reason":"円周の式との混同→半径の正方形を面積の単位にする"},
+ tripile:{"name":"2つ 合わせる","heading":"箱の 半分","base":"tilehalf","reason":"三角形の高さを柱の高さと混同→底面と底面の間を追う"},
+ strawbox:{"name":"上下の わくで","heading":"わくで","base":"foldpair","reason":"向きの数と長さの種類を混同→実寸のまま重ねずに並べる"},
+ edgegap:{"name":"前から 見る","heading":"前から","base":"slideguide","reason":"面の上の辺も平行と捉える→机とのすき間を見る"},
+ twocaps:{"name":"先が とがると","heading":"見くらべ","base":"foldpair","reason":"見えた面1枚で柱と判断→反対側と側面を見比べる"},
+ wrapwalls:{"name":"帯から 作る","heading":"帯から","base":"twocaps","reason":"底面が1枚だけ、側面の数に迷う→上下の開口部を一つずつふさぐ"},
  straightcorners:{"name":"上の 頂点へ 回す","heading":"平行な 線","base":"zeroray","reason":"角の和を暗記→両端と頂点の角で半回転を埋める"},
  faircut:{"name":"チョコで みる","heading":"チョコ","base":"match","reason":"切れの数だけで判断→端を合わせるか一対一に配る"},
  halfmark:{"name":"数直線で みる","heading":"数直線","base":"redivide","reason":"分子だけで判断→1/2と一致する目盛りを探す"},
@@ -328,6 +336,14 @@ function sequence(show,index,alt){
   case 'equalturn':return equalturnStory(value,alt)
   case 'rollrim':return rollrimStory(value,alt)
   case 'morelayers':return morelayersStory(value,alt)
+  case 'foldpair':return foldpairStory(value,alt)
+  case 'cubicstep':return cubicstepStory(value,alt)
+  case 'fanstrip':return fanstripStory(value,alt)
+  case 'tripile':return tripileStory(value,alt)
+  case 'strawbox':return strawboxStory(value,alt)
+  case 'edgegap':return edgegapStory(value,alt)
+  case 'twocaps':return twocapsStory(value,alt)
+  case 'wrapwalls':return wrapwallsStory(value,alt)
   case 'straightcorners':return straightcornersStory(value,alt)
   case 'faircut':return faircutStory(value,alt)
   case 'halfmark':return halfmarkStory(value,alt)
