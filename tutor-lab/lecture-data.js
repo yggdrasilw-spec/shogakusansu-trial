@@ -33,6 +33,10 @@ const shows=[
  ['hands','me1-clock','とけいの はり','なんじと はん','tb-me1-clock','half/4',[[2,0],[2,30],[11,30]],'長短2本の針を同時に動かし、半の時の短針が数字の間にあることを示す。','app-39 HalfClockData'],
  ['hours','me2-time-units','時間と 分','長い 針の ひと回り','s2-time','time/5',[60,75,135],'長針1周を60分に対応させ、周回と残りを分ける。15分の帯を4本つないで確かめる。','app-39 TimeData'],
  ['seconds','me3-second','分と 秒','秒針の ひと回り','s3-seconds','time-calc/8',[60,68,128],'秒針の回数と余った秒を読んでから、まとまりをほどいて秒で数え直す。','app-39 TimeCalcData'],
- ['elapsed','me3-timecalc','何分 たったかな','ちょうどで 分ける','s3-elapsed','time-calc/3',[[50,10],[45,10],[47,10]],'10時を境にして前後の長さを別に示す。出発だけを変え、時刻と経過時間を区別する。','app-39 TimeCalcData']
+ ['elapsed','me3-timecalc','何分 たったかな','ちょうどで 分ける','s3-elapsed','time-calc/3',[[50,10],[45,10],[47,10]],'10時を境にして前後の長さを別に示す。出発だけを変え、時刻と経過時間を区別する。','app-39 TimeCalcData'],
+ ['align','me1-direct-compare','はしを そろえる','ふとさと ながさ','tb-me1-direct-compare','length/1',[[5,4],[4,5],[5,5]],'ずれた2本の帯を、伸ばさずに滑らせる。そろえた側と反対の端を比べる。','LengthData.alignment'],
+ ['copy','me1-indirect-compare','ながさを うつす','うごかせない たな','tb-me1-indirect-compare','length/2',[[4,5],[5,4],[4,4]],'棚を動かさず、紙に付けた2本の印の間を運ぶ。別の見方では同じ長さに切ったひもを運ぶ。','LengthData.copy'],
+ ['centimetre','me2-length-unit','ものさしの 0','1cmの あいだ','tb-me2-length-unit','ruler/1',[[2,-38],[3,24],[4,-34]],'定規の端と0の違いを見せ、テープに0を合わせて1cmの区間を順に示す。','app-5 RulerData.align'],
+ ['millimetre','me2-length-cm-mm-m','cmと mm','のこりを はかる','s2-length','ruler/3',[10,13,23],'10個の小区間を1cmにまとめ、最後の長い目盛りから先だけを1mmずつ進む。','app-5 app-9 RulerData.trace']
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows

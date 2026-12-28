@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto')
 process.chdir(__dirname)
-const scripts=['components','lesson','lecture-data','teaching-parts','collections','measure-parts','measures','unit-scenes','fraction-scenes','whole-scenes','group-scenes','clock-scenes','lecture-boards'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')
+const scripts=['components','lesson','lecture-data','teaching-parts','collections','measure-parts','measures','unit-scenes','fraction-scenes','whole-scenes','group-scenes','clock-scenes','length-scenes','lecture-boards'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')
 const {sequence,shows,variants,mlDigits}=vm.runInNewContext(scripts+';({sequence,shows,variants,mlDigits})',{structuredClone})
 const examples=id=>shows.find(s=>s.id===id).examples
 const amounts=examples('together').map(([a,b,swap])=>swap?[b,a]:[a,b])
@@ -21,6 +21,67 @@ for(const g of shows)for(const alt of variants[g.id]?[false,true]:[false])g.exam
  }
  const end=stages.at(-1)
  const pieces=(f,id)=>f.art.split('data-piece="'+id).length-1
+ if(['align','copy','centimetre','millimetre'].includes(g.id)){
+  const group=(f,id)=>f.art.split('data-piece="'+id+'"')[1].split('</g>')[0]
+  const x=(f,id)=>Number(group(f,id).match(/translate\((\d+)/)[1])
+  const width=s=>Number(s.match(/width="(\d+)"/)[1])
+  for(const f of stages)assert(!/[?？]|こたえよう/.test(f.caption)&&!/[a-z]/i.test(f.spoken))
+  if(g.id==='align'||g.id==='copy'){
+   const [a,b]=value
+   assert(end.caption.includes(a===b?'おなじ':a>b?'うえが ながい':'したが ながい'))
+   if(g.id==='align'){
+    const unit=width(group(end,'upper'))/a
+    for(const f of stages){
+     assert.equal(width(group(f,'upper')),a*unit)
+     assert.equal(width(group(f,'lower')),b*unit)
+    }
+    assert.equal(x(end,'upper')+(alt?a*unit:0),x(end,'lower')+(alt?b*unit:0))
+    if(!alt&&i===0)assert(x(stages[0],'lower')+b*unit>x(stages[0],'upper')+a*unit)
+   }else{
+    for(const f of stages)for(const key of ['shelfA','shelfB'])assert.equal(group(f,key),group(end,key))
+    const dist=width(group(end,'shelfA'))
+    assert.equal(width(group(end,'shelfB'))*a,dist*b)
+    assert.equal(x(stages[2],'carrier'),x(end,'shelfA'))
+    assert.equal(x(end,'carrier'),x(end,'shelfB'))
+    for(const f of stages.slice(2)){
+     const proxy=group(f,'carrier')
+     if(alt)assert.equal(width(proxy),dist)
+     else{
+      assert(width(proxy)>dist)
+      assert(proxy.includes('M0 -15 L0 15')&&proxy.includes('M'+dist+' -15 L'+dist+' 15'))
+     }
+    }
+   }
+  }else if(g.id==='centimetre'){
+   const [n,delta]=value
+   const start=+end.art.match(/<rect x="(\d+)"/)[1],unit=width(end.art)/n
+   assert(end.caption.includes(n+'cm'))
+   if(alt){
+    assert.equal(pieces(end,'pieceCm'),n)
+    for(let k=0;k<n;k++)assert.equal(x(end,'pieceCm'+k),start+unit*k)
+   }else{
+    assert.equal(x(stages[0],'scale'),start+delta)
+    assert.equal(x(end,'scale'),start)
+    assert.equal(x(end,'lowerTip'),start+width(end.art))
+    assert.equal((group(end,'scale').match(/<text /g)||[]).length,5)
+   }
+  }else{
+   const [cm,extra]=[Math.floor(value/10),value%10]
+   assert(end.caption.includes(cm+'cm'+(extra?' '+extra+'mm':'')))
+   if(alt){
+    assert.equal((end.art.match(/<rect /g)||[]).length,value)
+    assert.equal((end.art.match(/>10mm</g)||[]).length,cm)
+   }else{
+    const ticks=Array.from(group(end,'scale').matchAll(/M(\d+) 0 L\d+ (\d+)/g),m=>[+m[1],+m[2]])
+    assert.equal(ticks.length,31)
+    ticks.forEach(([p,h],j)=>{
+     assert.equal(p*value,width(end.art)*j)
+     assert.equal(h,j%10===0?32:j%5===0?23:13)
+    })
+    assert.equal((end.art.match(/fill="#ffda92"/g)||[]).length,extra)
+   }
+  }
+ }
  if(['hands','hours','seconds','elapsed'].includes(g.id)){
   assert(!stages.some(f=>/[？?]|こたえよう|えらぼう/.test(f.caption)))
   const check=(f,h,m)=>{

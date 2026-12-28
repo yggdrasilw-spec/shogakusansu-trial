@@ -1,5 +1,5 @@
 const http=require('node:http'), fs=require('node:fs'),path=require('node:path')
-const practice=process.env.LECTURE_PRACTICE_ROOT||path.resolve(__dirname,'../../sansu-lecture-eight-return')
+const practice=process.env.LECTURE_PRACTICE_ROOT||path.resolve(__dirname,'../../sansu-lecture-nine-return')
 const docs=path.resolve(__dirname,'../docs')
 function server(){
  return http.createServer((req,res)=>{

@@ -11,12 +11,16 @@ const read=n=>table(path.join(source,fs.readdirSync(source).find(f=>f.startsWith
 const original=read('01'),units=read('02'),cards=read('03')
 const shows=require('./lecture-data.js')
 const graph=require(path.resolve(db||resolve('../../sansu-title-sync-db'),'concept-map/index.json'))
-const {exerciseSteps}=require(path.resolve(practice||resolve('../../sansu-lecture-eight-return'),'db-links.js'))
+const {exerciseSteps}=require(path.resolve(practice||resolve('../../sansu-lecture-nine-return'),'db-links.js'))
 const worked=table(resolve('../WORKED-EXAMPLE-ASSETS.tsv'))
 const ids=graph.nodes.filter(n=>n.active&&n.kind==='concept').map(n=>n.id)
 assert.deepEqual(ids.sort(),original.map(r=>r.概念ID).sort())
 assert.deepEqual([ids.length,exerciseSteps.length,worked.length,cards.length,units.length],[260,921,281,114,112])
 const plans={
+ align:'右に出た帯を長いと思う時は左をそろえる。壁に順番に当てて左端でも確認',
+ copy:'紙そのものと印の間の長さを混同した時は棚と等長のひもに切り替える',
+ centimetre:'線の本数を数える時は1cmのこまを隙間なく並べる',
+ millimetre:'余りもcmと読む時は1mm幅を10個ずつまとめて残った個数を見る',
  hands:'長い針の6を時と読む時は針を一本ずつに分け、何時と何分を別々に示す',
  hours:'分針が12に戻ると0分と考える時は、15分ずつ帯をつなぎ経過した分を残す',
  seconds:'長針と秒針の1周を混同したら、1秒1個の点を10個ずつ数え、60秒分を枠でまとめる',
@@ -52,6 +56,10 @@ const plans={
  fraction:'分母も足す→帯。通分に直接正答あり→同じ大きさの紙をますに分けて面積を保つ'
 }
 const variations={
+ align:['上が長い、下が長い、同じ長さ','太さと初期位置。滑らせても長さは変わらない','片端をそろえて初めて反対側の出方で比べられる'],
+ copy:['上が短い、長い、同じ','棚の位置を固定。上の棚の両端の間隔を保つ','離れていても写し取った長さを比べられる'],
+ centimetre:['2、3、4cm。0のずれを左右に変える','1cmの区間の幅とテープの左端','0は道具の端より内側。線の間を数える'],
+ millimetre:['10、13、23mm','1cmは10mm。後の2例は余りが3mm','1cmの個数とその先の1mmの個数を分ける'],
  hands:['2時、2時半、11時半','時計の向きと針の長さ。後の2例は30分','半の短針は次の数字との間。まだ次の時ではない'],
  hours:['60分、75分、135分','1周は60分。後の2例は残り15分','長針が同じ位置でも周回数で時間が異なる'],
  seconds:['60秒、68秒、2分8秒','1周は60秒。後の2例は残り8秒','1分を60秒に戻して残りを加える'],

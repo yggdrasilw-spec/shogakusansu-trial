@@ -61,7 +61,7 @@ const shows=require('./lecture-data.js'),out=path.resolve(__dirname,'../../sansu
   await go(g.id)
   if(await p.locator('[data-movie=voice]').getAttribute('aria-pressed')==='true')await click('voice')
   assert.equal(await p.locator('#movie input').count(),0)
-  if(['together','packs','times','pour','litre','mean','milli','tenths','parts','point','farther','join','redivide','ribbon','boundary','unbundle','quotient','integers','reduce','common','order','hands','hours','seconds','elapsed'].includes(g.id)){
+  if(['together','packs','times','pour','litre','mean','milli','tenths','parts','point','farther','join','redivide','ribbon','boundary','unbundle','quotient','integers','reduce','common','order','hands','hours','seconds','elapsed','align','copy','centimetre','millimetre'].includes(g.id)){
    await p.setViewportSize({width:320,height:720})
    await click('change')
    await click('variant')
@@ -111,6 +111,26 @@ const shows=require('./lecture-data.js'),out=path.resolve(__dirname,'../../sansu
    if(g.id==='unbundle'){
     await p.locator('#g4next-trace').tap()
     await shot('marked-'+g.id)
+   }
+   if(g.id==='align'||g.id==='copy'){
+    for(let j=0;j<6&&await p.locator('#length-model').isVisible();j++)await p.locator('#length-model').tap()
+    if(await p.locator('#length-begin').isVisible())await p.locator('#length-begin').press('Enter')
+    if(g.id==='copy')await p.locator('#length-copy').tap()
+    const band=p.locator('#length-grab')
+    const start=Number(await band.getAttribute('aria-valuenow'))
+    await band.press('ArrowLeft')
+    assert.equal(Number(await band.getAttribute('aria-valuenow')),start-1)
+    await p.locator('#length-right').tap()
+    assert.equal(Number(await band.getAttribute('aria-valuenow')),start)
+    await shot('marked-'+g.id)
+   }
+   if(g.id==='centimetre'||g.id==='millimetre'){
+    for(let j=0;j<9&&await p.locator('#ruler-demo').isVisible();j++)await p.locator('#ruler-demo').tap()
+    await p.locator('#ruler-more').press('Enter')
+    await shot('marked-'+g.id)
+    await p.locator('#ruler-less').tap()
+    await p.locator('#ruler-hint').tap()
+    assert.equal(await p.locator('#ruler-hint').getAttribute('aria-expanded'),'true')
    }
    if(g.id==='hands'){
     if(await p.locator('#hc-preview').isVisible()){

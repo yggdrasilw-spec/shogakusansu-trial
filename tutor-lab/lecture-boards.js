@@ -208,6 +208,10 @@ function fractions(row,grid){
 }
 
 const variants={
+ align:{name:'かべで みる',heading:'かべ',base:'align',reason:'左だけが基準だと思う時は右端を合わせる'},
+ copy:{name:'ひもで みる',heading:'ひも',base:'align',reason:'紙全体と印の間を混同する時は等長のひもへ'},
+ centimetre:{name:'こまで みる',heading:'こま',base:'align',reason:'目盛り線を数える時は1cm幅を並べる'},
+ millimetre:{name:'まとめて みる',heading:'まとまり',base:'centimetre',reason:'10mmを超えて数え続ける時は10個ずつ区切る'},
  hands:{name:'1ぽんずつ',heading:'1ぽんずつ',base:'hands',reason:'長針を時と読む時は分けて見る'},
  hours:{name:'帯で みる',heading:'帯',base:'hands',reason:'1周すると消えたと思う時は帯をつなぐ'},
  seconds:{name:'点で みる',heading:'点',base:'hours',reason:'1周の単位を混同した時は秒を10個ずつまとめる'},
@@ -240,6 +244,10 @@ const variants={
 function sequence(show,index,alt){
  const value=show.examples[index]
  switch(show.id){
+  case 'align':return alignEnds(value,alt)
+  case 'copy':return copySpan(value,alt)
+  case 'centimetre':return measureCentimetres(value,alt)
+  case 'millimetre':return shortTicks(value,alt)
   case 'hands':return readHands(value,alt)
   case 'hours':return timeBundles(value,false,alt)
   case 'seconds':return timeBundles(value,true,alt)
