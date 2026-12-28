@@ -707,6 +707,67 @@ function fractionDivisorDiagram({a,b,c,d,phase}){
   return svg;
 }
 
+function prismNetDiagram({view,n,ready}){
+  const regular=(x,y,r,angle=-Math.PI/2,scale=1)=>Array.from({length:n},(_,i)=>{
+    const a=angle+2*Math.PI*i/n;
+    return [x+r*Math.cos(a),y+scale*r*Math.sin(a)];
+  });
+  const cap='#ffe4a3',side='#cbe4f4';
+  const draw=(svg,points,fill)=>svg.append(svgNode('polygon',{
+    points:points.map(p=>p.join(',')).join(' '),fill,stroke:ink,'stroke-width':2,'stroke-linejoin':'round'}));
+  if(view==='shape'||view==='rim'||view==='trace'){
+    const trace=view==='trace';
+    const {svg,line,text,dot}=canvas(156,'底面の形。正'+n+'角形。'+(trace?'印をつけた辺から一周たどります。':''));
+    const points=regular(150,66,60,-Math.PI/2+Math.PI/n);
+    draw(svg,points,cap);
+    if(trace){
+      const [a,b]=[points.at(-1),points[0]];
+      line(...a,...b,accent,{'stroke-width':5});
+      dot((a[0]+b[0])/2,a[1],5,'#fff');
+    }
+    text(150,147,trace?'印のある辺から一周':'底面の形');
+    return svg;
+  }
+  if(view==='solid'){
+    const {svg,line,text}=canvas(189,n+'角柱の箱。上の底面をぬり、かくれた辺を点線で示しています。');
+    const top=regular(150,43,85,n===3?-Math.PI/6:-Math.PI/2,.4);
+    const lower=top.map(([x,y])=>[x,y+85]);
+    const ends=new Set();
+    for(let i=0;i<n;i++){
+      const j=(i+1)%n;
+      if(top[i][0]>top[j][0]){
+        draw(svg,[top[i],top[j],lower[j],lower[i]],side);ends.add(i);ends.add(j);
+      }
+    }
+    const hidden=(a,b)=>line(...a,...b,ink,{'stroke-dasharray':'4 4','stroke-width':1.4});
+    for(let i=0;i<n;i++){
+      const j=(i+1)%n;
+      if(top[i][0]<top[j][0])hidden(lower[i],lower[j]);
+      if(!ends.has(i))hidden(top[i],lower[i]);
+    }
+    draw(svg,top,cap);
+    text(150,180,'点線はかくれた辺');
+    return svg;
+  }
+  // The bottom edge of the polygon coincides with one full panel edge.
+  const stock=view==='stock',both=view==='closed',w=n===6?41:46;
+  const r=w/(2*Math.sin(Math.PI/n)),apothem=r*Math.cos(Math.PI/n);
+  const y=9+apothem+r,h=53,x=150-ready*w/2;
+  const total=Math.ceil(y+h+(both?apothem+r:0)+34);
+  const {svg,rect,text,line}=canvas(total,'底面の '+n+'角形が '+(both?2:1)+' 枚、側面の長方形が '+ready+' 枚つながっています。');
+  for(let i=0;i<ready;i++)rect(x+i*w,y,w,h,side);
+  const center=x+(Math.floor((ready-1)/2)+.5)*w;
+  const attach=sign=>{
+    const base=sign===1?y:y+h;
+    draw(svg,regular(center,base-sign*apothem,r,sign*Math.PI/2-Math.PI/n),cap);
+    line(center-w/2,base,center+w/2,base,'#fff',{'stroke-width':2});
+    line(center-w/2,base,center+w/2,base,ink,{'stroke-width':2,'stroke-dasharray':'5 3'});
+  };
+  attach(1);if(both)attach(-1);
+  text(150,total-9,stock?'もうある面':both?'閉じた箱にする展開図':'底面を 1 枚つけたところ');
+  return svg;
+}
+
 function prismDiagram({view,edge,depth,h,area}){
   const layers=view==='layers'||view==='stackGuide',guide=view==='stackGuide'||view==='axisGuide';
   const upright=layers||view==='upright';
@@ -1080,6 +1141,7 @@ function mixedNumberDiagram({w,r,d,phase}){
 }
 
 export function renderQuestionDiagram(q){
+  if(q.netTask)return {prompt:q.display,svg:prismNetDiagram(q.netTask)};
   if(q.prismTask)return {prompt:q.display,svg:prismDiagram(q.prismTask)};
   if(q.diameterTask)return {prompt:q.display,svg:diameterDiagram(q.diameterTask)};
   if(q.cubicUnits)return {prompt:q.display,svg:cubicUnitsDiagram(q.cubicUnits)};

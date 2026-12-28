@@ -117,6 +117,8 @@ export function registeredGrade3Step(family,registry){
 const preferred={T:'early-tens/1',L:'measure-length/7',F:'frac-addsub/1'};
 
 export function resolvedPracticeStep(family,registry){
+  // Preserve the original stage on stored families, but practise folding instead of cylinder width.
+  if(family.items?.[0]?.netTask)return registeredGrade3Step({...family,stage:family.quantityReview.stage},registry);
   if(family.code.startsWith('G3')||family.stagePolicy==='verified')return registeredGrade3Step(family,registry);
   const candidates=registry?.steps.filter(([, ,...topics])=>topics.includes(family.topic))||[];
   return candidates.find(([id])=>id===(family.stage||preferred[family.code]))||candidates[0];
@@ -133,6 +135,7 @@ const unitRequest=/(?:(秒速|分速|時速)\s*)?(?:何|なん)\s*(平方ミリ�
 
 export function responseUnit(q){
   if(q.choices||!['integer','decimal'].includes(q.format))return null;
+  if(q.netTask)return '枚';
   if(q.prismTask)return q.prismTask.view==='height'?'cm':'cm³';
   if(q.diameterTask)return 'cm';
   if(q.cubicUnits)return q.cubicUnits.unit;

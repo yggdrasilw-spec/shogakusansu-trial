@@ -8,7 +8,7 @@ import {diagramFor} from '../docs/checkup/diagram-data.mjs';
 const read=f=>JSON.parse(fs.readFileSync(new URL('../docs/checkup/'+f,import.meta.url)));
 const bank=M.withPublishedBank(read('bank.json'),M.grade3BatchFiles.map(read),M.upperBatchFiles.map(read));
 const family=code=>bank.families.find(f=>f.code===code);
-const revised=bank.families.filter(f=>f.items[4].legend);
+const revised=bank.families.filter(f=>f.items[4].edition===2&&f.items[4].legend);
 const t=Date.UTC(2026,11,28);
 function start(code){
   let s=E.create();

@@ -146,7 +146,7 @@ export function withRefutations(f){
 export function reviewLink(f,tip,registry,task){
   const r=f.review||f.quantityReview;
   const index=f.hypotheses.indexOf(tip);
-  const part=task?.oracle==='onCommonGrid'||task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor||task?.fractionProduct||task?.mixedNumber||task?.fractionDecimal||task?.benchmark||task?.prismTask||task?.diameterTask||task?.cubicUnits||task?.volumeBox||task?.splitAngle)&&task.role==='transfer'?r.transfer:null;
+  const part=task?.oracle==='onCommonGrid'||task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor||task?.fractionProduct||task?.mixedNumber||task?.fractionDecimal||task?.benchmark||task?.netTask||task?.prismTask||task?.diameterTask||task?.cubicUnits||task?.volumeBox||task?.splitAngle)&&task.role==='transfer'?r.transfer:null;
   const topic=part?.topic||r.topics?.[index]||r.topic||f.topic,stage=part?.stage||r.stages?.[index]||r.stage||f.stage;
   const step=r.local?null:registry?.steps.find(([id,,...topics])=>id===stage&&topics.includes(topic));
   return {topic,step,guide:part?.guide||r.guides[index]||f.practice};
@@ -1162,6 +1162,54 @@ function withCubicUnits(f){
       transfer:{stage:'box-volume/6',guide:'1 m³ に 1 cm³ が何こ入るか考えましょう。その数で何組できるかを調べると、m³ に戻せます。'}}};
 }
 
+function withPrismNet(f){
+  // The four cards cross two independent decisions. A combined miss is ambiguous.
+  // The permutations refer to correct, one base, extra side, both, in that order.
+  const rows=[
+    ['shape',5,0,[1,3,0,2]],['cap',6,6],['rim',8,0],['solid',3,0,[0,2,3,1]],
+    ['solid',8,0,[2,0,1,3]],['stock',6,2,[3,1,2,0]],['shape',9,0,[2,1,0,3]],
+    ['shape',10,0,[1,2,3,0]],['stock',5,2,[0,3,2,1]],
+  ];
+  const tasks=rows.map(([view,n,ready,order],i)=>{
+    const retry=i>=7,base=f.items[retry?i-3:i],cap=view==='cap',rim=view==='rim',stock=view==='stock';
+    const name='〇一二三四五六七八九十'[n]+'角柱',context=name+({cap:'の開いた方',rim:'の側面',solid:'の見取り図',shape:'の底面',stock:'の残りの面'})[view];
+    const prompt=cap?'六角柱の展開図を作る途中です。側面の帯に底面を 1 枚つけました。箱を閉じるには底面があと何枚いりますか。':
+      rim?'この八角形を底面にした箱です。周りを囲む長方形の側面は、全部で何枚ですか。':
+      stock?name+'の箱を作ります。底面 1 枚と側面 '+ready+' 枚があります。閉じた箱にするには、あと何枚ずついりますか。':
+      name+'の閉じた箱を作ります。展開図に底面と側面は、それぞれ何枚いりますか。';
+    const q={...base,edition:28,context,prompt,display:prompt,netTask:{view,n,ready},
+      ...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    if(cap||rim){
+      delete q.choices;
+      Object.assign(q,{component:true,quantity:true,oracle:'stated',args:[cap?1:n],answer:String(cap?1:n),
+        predictions:cap?{H1:'0'}:{H2:String(n+1)},
+        purpose:cap?'底面だけを確かめます。':'側面だけを確かめます。'});
+    }else{
+      const index=k=>order.indexOf(k)+1;
+      const counts=order.map(k=>[2-Number(stock)-(k%2),n-ready+Number(k>=2)]);
+      Object.assign(q,{counts,labels:counts.map(([a,b])=>'底面 '+a+' 枚　側面 '+b+' 枚'),
+        legend:stock?'あと必要な枚数を選ぶ':'必要な枚数を選ぶ',choices:['1','2','3','4'],
+        oracle:'stated',args:[index(0)],answer:String(index(0)),
+        predictions:i<4?{H1:String(index(1)),H2:String(index(2))}:{}});
+      if(i===0)q.contrast={[index(1)]:2,[index(2)]:3};
+      if(i===3)q.purpose='今度は箱の図で確かめます。';
+    }
+    return q;
+  });
+  const title='角柱の展開図で底面と側面を数える';
+  const hypotheses=['底面を 1 枚だけと数えた場合','側面を底面の辺より 1 枚多く数えた場合'];
+  const practice='側面の帯を折って、ぐるっと一周させます。どこから箱の中が見えますか。そこをふさぐ面を考えましょう。';
+  const stage='prisms-cylinders/5';
+  return {...f,title,claim:title,practice,hypotheses,models:hypotheses.join('／'),
+    items:tasks.slice(0,7),retryPair:tasks.slice(7),
+    observedScope:'閉じた角柱の箱に必要な面を数えます。実際に折って組み立てられるかは、練習で確かめます。',
+    quantityReview:{stage,stages:['prisms-cylinders/4','prisms-cylinders/3'],
+      topics:[f.topic,'tb-g5-prism-cylinder'],
+      guides:['帯を折って筒にしたとき、底面をつけた方と反対の端はどうなりますか。',
+        '底面の辺を、印から一周たどります。辺ごとに側面を 1 枚ずつ合わせ、最初の辺に戻ったら止めましょう。'],
+      transfer:{stage:'prisms-cylinders/4',guide:'まず閉じた箱に必要な面を数えます。もうある面を、底面と側面に分けて取りのぞきましょう。'}}};
+}
+
 function withPrismVolume(f){
   // Two perpendicular legs of the triangular base and the distance between bases.
   // Only one of the legs is labelled. The other is used to project a possible solid.
@@ -1241,6 +1289,7 @@ function withDiameter(f){
 }
 
 export function withQuantities(f){
+  if(f.code==='G5B3NET')return withPrismNet(f);
   if(f.code==='G6PRISM')return withPrismVolume(f);
   if(f.code==='G5B3DIAM')return withDiameter(f);
   if(f.code==='G5CUBUNIT')return withCubicUnits(f);
