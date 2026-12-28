@@ -707,6 +707,59 @@ function fractionDivisorDiagram({a,b,c,d,phase}){
   return svg;
 }
 
+function diameterDiagram({view,length}){
+  const round=(x,y,r,attrs={})=>svgNode('circle',{cx:x,cy:y,r,fill:'none',stroke:ink,'stroke-width':2,...attrs});
+  if(view==='tapes'){
+    const {svg,rect,text,line}=canvas(126,'同じ長さのテープが 4 本。全体で '+length+' cm。最初の 1 本がはてな。');
+    svg.style.fontSize='18px';
+    text(150,22,length+' cm');
+    line(18,34,282,34);for(const x of [18,282])line(x,28,x,40);
+    for(let n=0;n<4;n++)rect(18+n*66,47,66,29,n%2?'#edf7f8':pale);
+    line(18,88,84,88);for(const x of [18,84])line(x,82,x,94);
+    text(51,112,'？ cm');
+    return svg;
+  }
+  if(view==='wheel'||view==='compare'){
+    const guide=view==='compare',diameter=72,left=37,right=left+diameter*3.14;
+    const {svg,text,line,dot,rect}=canvas(guide?191:148,guide?
+      '車輪 1 回転で進む長さを、直径 1 本分と比べた図。':
+      '車輪の印が地面に着き、右へ 1 回転してまた地面に着きます。進んだ長さは '+length+' cm。');
+    svg.style.fontSize='18px';
+    svg.append(round(left,46,36),round(right,46,36,{'stroke-dasharray':'5 3'}));
+    for(const x of [left,right]){line(x,10,x,82,accent,{'stroke-width':2});dot(x,46,3);}
+    line(88,46,212,46);line(201,40,212,46);line(201,52,212,46);text(150,35,'1 回転');
+    line(2,82,298,82,grid);line(left,82,right,82,accent,{'stroke-width':3});
+    for(const x of [left,right])dot(x,82,5,'#f0a949');
+    if(guide){
+      rect(left,101,right-left,12,pale);text(150,136,'円周');
+      rect(left,148,diameter,12,'#98cdd3');text(left+diameter/2,182,'直径');
+    }else{
+      for(const x of [left,right])line(x,95,x,109);
+      line(left,102,right,102);text(150,132,length+' cm');
+    }
+    return svg;
+  }
+  const radius=view==='radius',guide=view==='halves';
+  const label=guide?'直径は中心を通って円のふちからふちまで。中心がちょうどまん中です。':
+    radius?'中心から右のふちまで '+length+' cm。左右のふちを結ぶ直径を求めます。':
+    '円周は '+length+' cm。中心を通って左右のふちを結ぶ直径を求めます。';
+  const {svg,line,text,dot}=canvas(231,label);
+  svg.setAttribute('viewBox','0 -10 300 231');
+  svg.style.fontSize='18px';
+  svg.append(round(150,96,73,{stroke:radius||guide?ink:accent,'stroke-width':3}));
+  if(!radius&&!guide){text(150,16,'円周 '+length+' cm');}
+  line(77,96,223,96,ink,{'stroke-width':2,'stroke-dasharray':radius||guide?'none':'6 3'});
+  if(radius||guide){
+    line(150,96,223,96,accent,{'stroke-width':4});
+    text(186.5,84,radius?length+' cm':'半径');if(guide)text(113.5,84,'半径');
+  }
+  dot(150,96,4);text(150,122,'中心');
+  for(const x of [77,223]){line(x,100,x,184,grid,{'stroke-dasharray':'3 4'});line(x,173,x,187);}
+  line(77,180,223,180);
+  text(150,204,guide?'直径':'直径 ？ cm');
+  return svg;
+}
+
 function cubicUnitsDiagram({view,n}){
   if(view==='edge')return volumeDiagram({view:'solid',w:n,d:n,h:n,metre:true});
   if(view==='face')return volumeDiagram({view:'top',w:n,d:n,h:1});
@@ -978,6 +1031,7 @@ function mixedNumberDiagram({w,r,d,phase}){
 }
 
 export function renderQuestionDiagram(q){
+  if(q.diameterTask)return {prompt:q.display,svg:diameterDiagram(q.diameterTask)};
   if(q.cubicUnits)return {prompt:q.display,svg:cubicUnitsDiagram(q.cubicUnits)};
   if(q.volumeBox)return {prompt:q.display,svg:volumeDiagram(q.volumeBox)};
   if(q.splitAngle)return {prompt:q.display,svg:splitAngleDiagram(q.splitAngle)};

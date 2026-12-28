@@ -83,6 +83,7 @@ async function dispatch(action,args={},after) {
       const field=document.getElementById(id);
       const msg=current(bank,s).elapsed?'何分かを、整数で入れてください。「分」や「:」は入れません。':
         current(bank,s).squareUnits?'単位は右にあります。整数を、数字だけで入れてください。':
+        current(bank,s).diameterTask?'整数か小数で入れてください。cm は欄の右にあります。':
         current(bank,s).cubicUnits?'整数を入れてください。単位は入れません。コンマは右から 3 桁ごとに使えます。':
         current(bank,s).volumeBox?'数字だけで入れてください。単位は欄の右にあります。':
         current(bank,s).splitAngle?'角度は数字だけで入れてください。° は欄の右にあります。':
@@ -255,6 +256,8 @@ function fields(form,q) {
     bar.setAttribute('aria-hidden','true');
     out.append(bar);
     add('denominator','分母');
+  }else if(q.diameterTask){
+    add('value',q.diameterTask.view==='tapes'?'テープ 1 本の長さ（数だけ）':'直径（数だけ）');
   }else if(q.cubicUnits){
     add('value',q.component?'小さな立方体の数（数字だけ）':'体積（コンマも使えます）');
     if(!q.component){
@@ -608,6 +611,7 @@ function summary(){
       item.append(el('p',again?'前の記録は残ります。練習で見直してから、新しい 2 問で自分で確かめられます。':
         f.items[0].squareUnits?'「練習を選ぶ」で 1 m² の中を見られます。「別の問題を試す」では、単位を直す向きも変わります。':
         f.items[0].exchange?'「練習を選ぶ」で別の例を見られます。自分で確かめるときは、新しいひき算と文章題を出します。':
+        f.items[0].diameterTask?'次は円の図と車輪の図で、別の長さから直径を求めます。':
         f.items[0].cubicUnits?'次は立方体を合わせた体積と、逆向きの換算を別の数で確かめます。':
         f.items[0].volumeBox?'「練習を選ぶ」で別の図を見られます。次は直方体の図と、段ごとの数で確かめます。':
         f.items[0].splitAngle?'「練習を選ぶ」で別の図を見られます。次は一直線の角と直角で、残りの角を確かめます。':
@@ -650,16 +654,16 @@ function practice(){
   if(!f){summary();return;}
   const focus=f.code==='R'?percentPractice(s):null;
   const registry=typeof SansuDbLinks!=='undefined' ? SansuDbLinks : null;
-  const last=(f.items[0].cubicUnits||f.items[0].volumeBox||f.items[0].splitAngle||f.items[0].benchmark||f.items[0].fractionDecimal||f.items[0].commonGrid||f.items[0].ratioTask||f.items[0].triangle||f.items[0].elapsed||f.items[0].mean||f.items[0].exchange||f.items[0].decimalProduct||f.items[0].decimalQuotient||f.items[0].fractionDivisor||f.items[0].fractionProduct||f.items[0].mixedNumber)&&s.answers.findLast(r=>r.code===f.code);
+  const last=(f.items[0].diameterTask||f.items[0].cubicUnits||f.items[0].volumeBox||f.items[0].splitAngle||f.items[0].benchmark||f.items[0].fractionDecimal||f.items[0].commonGrid||f.items[0].ratioTask||f.items[0].triangle||f.items[0].elapsed||f.items[0].mean||f.items[0].exchange||f.items[0].decimalProduct||f.items[0].decimalQuotient||f.items[0].fractionDivisor||f.items[0].fractionProduct||f.items[0].mixedNumber)&&s.answers.findLast(r=>r.code===f.code);
   const partial=last&&last.result!=='correct'&&[...f.items,...f.retryPair].find(q=>
-    q.id===last.item&&q.edition===last.edition&&(q.oracle==='onCommonGrid'||q.practiceFigure?.partial||q.triangle?.run<0||(q.elapsed||q.mean||q.exchange||q.decimalProduct||q.decimalQuotient||q.fractionDivisor||q.fractionProduct||q.mixedNumber||q.fractionDecimal||q.benchmark||q.cubicUnits||q.volumeBox||q.splitAngle)&&q.role==='transfer'));
+    q.id===last.item&&q.edition===last.edition&&(q.oracle==='onCommonGrid'||q.practiceFigure?.partial||q.triangle?.run<0||(q.elapsed||q.mean||q.exchange||q.decimalProduct||q.decimalQuotient||q.fractionDivisor||q.fractionProduct||q.mixedNumber||q.fractionDecimal||q.benchmark||q.diameterTask||q.cubicUnits||q.volumeBox||q.splitAngle)&&q.role==='transfer'));
   const tip=contrastTip(f,s);
   // A requested hint follows that step even when there is no repeated pattern.
-  const lastWritten=(f.items[0].cubicUnits||f.items[0].volumeBox||f.items[0].splitAngle||f.items[0].benchmark||f.items[0].fractionDecimal||f.items[0].commonGrid||f.items[0].reduction||f.items[0].divisionWork||f.items[0].columnProduct||f.items[0].exchange||f.items[0].decimalProduct||f.items[0].decimalQuotient||f.items[0].fractionDivisor||f.items[0].fractionProduct||f.items[0].mixedNumber)&&s.answers.findLast(row=>row.code===f.code);
+  const lastWritten=(f.items[0].diameterTask||f.items[0].cubicUnits||f.items[0].volumeBox||f.items[0].splitAngle||f.items[0].benchmark||f.items[0].fractionDecimal||f.items[0].commonGrid||f.items[0].reduction||f.items[0].divisionWork||f.items[0].columnProduct||f.items[0].exchange||f.items[0].decimalProduct||f.items[0].decimalQuotient||f.items[0].fractionDivisor||f.items[0].fractionProduct||f.items[0].mixedNumber)&&s.answers.findLast(row=>row.code===f.code);
   const hintStep=lastWritten?.reason==='hint'&&f.items.find(q=>q.id===lastWritten.item&&q.edition===lastWritten.edition&&q.component);
   const missing=f.items[0].benchmark&&lastWritten&&lastWritten.result!=='correct'&&
     [...f.items,...f.retryPair].some(q=>q.id===lastWritten.item&&q.edition===lastWritten.edition&&q.benchmark.phase==='missing');
-  const guideKey=missing?f.hypotheses[0]:f.items[0].reduction&&(hintStep?.reduction?.phase==='continue'||lastWritten?.sameValue)?f.hypotheses[1]:hintStep?f.hypotheses[(hintStep.divisionWork?.phase==='drop'||hintStep.columnProduct?.phase==='sum'||hintStep.exchange?.phase==='tens'||hintStep.decimalProduct?.phase==='restore'||hintStep.decimalQuotient?.phase==='dividend'||hintStep.fractionDivisor?.phase==='check'||hintStep.fractionProduct?.phase==='change'||hintStep.mixedNumber?.phase==='end'||hintStep.commonGrid?.phase==='offset'||hintStep.fractionDecimal?.phase==='grid'||hintStep.benchmark?.phase==='strips'||hintStep.cubicUnits?.view==='face'||hintStep.volumeBox?.view==='top'||hintStep.splitAngle?.total===90)?1:0]:tip;
+  const guideKey=missing?f.hypotheses[0]:f.items[0].reduction&&(hintStep?.reduction?.phase==='continue'||lastWritten?.sameValue)?f.hypotheses[1]:hintStep?f.hypotheses[(hintStep.divisionWork?.phase==='drop'||hintStep.columnProduct?.phase==='sum'||hintStep.exchange?.phase==='tens'||hintStep.decimalProduct?.phase==='restore'||hintStep.decimalQuotient?.phase==='dividend'||hintStep.fractionDivisor?.phase==='check'||hintStep.fractionProduct?.phase==='change'||hintStep.mixedNumber?.phase==='end'||hintStep.commonGrid?.phase==='offset'||hintStep.fractionDecimal?.phase==='grid'||hintStep.benchmark?.phase==='strips'||hintStep.diameterTask?.view==='tapes'||hintStep.cubicUnits?.view==='face'||hintStep.volumeBox?.view==='top'||hintStep.splitAngle?.total===90)?1:0]:tip;
   const reviewed=(f.review||f.quantityReview)&&reviewLink(f,guideKey,registry,partial);
   if(f.items[0].exchange&&!partial){
     const example={...f.quantityReview.example};
@@ -667,6 +671,10 @@ function practice(){
     body.append(el('p','練習用の別の式　305 − 148','note'),
       el('p',example.phase==='tens'?'百を 1 こくずした後で、十を 1 こくずします。':'まず、百を 1 こくずします。','note'),
       renderQuestionDiagram({exchange:example}).svg);
+  }
+  if(f.items[0].diameterTask){
+    const view=!partial&&guideKey===f.hypotheses[0]?'halves':'compare';
+    body.append(el('p','練習用の図','note'),renderQuestionDiagram({diameterTask:{view}}).svg);
   }
   if(f.items[0].cubicUnits){
     body.append(el('p','1 m³ の中に 1 cm³ の立方体を詰めます。','note'),renderQuestionDiagram({cubicUnits:{view:'guide'}}).svg);
@@ -781,6 +789,10 @@ function practice(){
     ? '関連する練習：'+pack.topics[f.topic].label+'（別タブ）'
     : step?'さんすうひとつずつで練習（別タブ）':'算数ステップで練習（別タブ）',href);
   const links=[out];
+  if(f.items[0].diameterTask&&step&&step[0]!==f.stage&&registry.steps.some(([id,,...topics])=>id===f.stage&&topics.includes(f.topic))){
+    const calc=new URL(registry.appUrl(f.stage,f.topic));calc.searchParams.set('via','checkup');
+    links.push(link('円周と直径の計算を練習する（直径は 3 問目・別タブ）',calc));
+  }
   if(f.items[0].cubicUnits&&step?.[0]==='box-volume/3'&&registry.steps.some(([id,,...topics])=>id===f.stage&&topics.includes(f.topic))){
     const back=new URL(registry.appUrl(f.stage,f.topic));back.searchParams.set('via','checkup');
     links.push(link('段を重ねたあと、cm³ と m³ の換算を練習する（別タブ）',back));
@@ -823,7 +835,7 @@ function practice(){
     ['f5-frac-equivalence-order',['halfmark','半分を目じるしに比べる']],
     ['f5-frac-to-dec',['decimalmark','分数を小数で読む']],
     ['f5-frac-meaning-integrate',['threeways','長さ・商・割合を見比べる']]
-  ]).get(f.target);
+  ]).get(f.items[0].diameterTask?(!partial&&guideKey===f.hypotheses[0]?'g3-circle-elements':'g5-pi'):f.target);
   // Keep the targeted prerequisite first. The conversion story uses other examples.
   if(story&&(!lesson||((f.code==='G5B3FRACDEC'||f.code==='G5FEQ')&&lesson[0]!==story[0]))){
     links.push(link((lesson?'別の見方　':'')+story[1]+'説明を見る（別タブ）','../tutor-lab/#watch/'+story[0]));

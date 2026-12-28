@@ -146,7 +146,7 @@ export function withRefutations(f){
 export function reviewLink(f,tip,registry,task){
   const r=f.review||f.quantityReview;
   const index=f.hypotheses.indexOf(tip);
-  const part=task?.oracle==='onCommonGrid'||task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor||task?.fractionProduct||task?.mixedNumber||task?.fractionDecimal||task?.benchmark||task?.cubicUnits||task?.volumeBox||task?.splitAngle)&&task.role==='transfer'?r.transfer:null;
+  const part=task?.oracle==='onCommonGrid'||task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct||task?.decimalQuotient||task?.fractionDivisor||task?.fractionProduct||task?.mixedNumber||task?.fractionDecimal||task?.benchmark||task?.diameterTask||task?.cubicUnits||task?.volumeBox||task?.splitAngle)&&task.role==='transfer'?r.transfer:null;
   const topic=part?.topic||r.topics?.[index]||r.topic||f.topic,stage=part?.stage||r.stages?.[index]||r.stage||f.stage;
   const step=r.local?null:registry?.steps.find(([id,,...topics])=>id===stage&&topics.includes(topic));
   return {topic,step,guide:part?.guide||r.guides[index]||f.practice};
@@ -1162,7 +1162,46 @@ function withCubicUnits(f){
       transfer:{stage:'box-volume/6',guide:'1 m³ に 1 cm³ が何こ入るか考えましょう。その数で何組できるかを調べると、m³ に戻せます。'}}};
 }
 
+function withDiameter(f){
+  // All circumferences are hundredths of a cm, so the scoring oracle never rounds.
+  const specs=[
+    ['rim',15700],['radius',13],['tapes',72],['wheel',23550],
+    ['rim',12560],['wheel',5495],['rim',9420],['rim',10990],['wheel',7065],
+  ];
+  const tasks=specs.map(([view,n],i)=>{
+    const retry=i>=7,base=f.items[retry?i-3:i],component=i===1||i===2;
+    const length=component?n:n/100;
+    const display=view==='radius'?'円の中心からふちまでの長さは '+n+'\u00a0cm です。直径は何 cm ですか。':
+      view==='tapes'?'同じ長さのテープ 4 本を、すき間なく横につなぐと '+n+' cm です。1 本は何 cm ですか。':
+      (view==='wheel'?'車輪がすべらずに 1 回転して '+length+' cm 進みました。車輪の直径は何 cm ですか。':
+       '円周が '+length+' cm の円です。直径は何 cm ですか。')+'\n円周率は 3.14 とします。';
+    const context=view==='radius'?'中心からふちまでの長さと直径':view==='tapes'?'同じ長さのテープ 1 本分':
+      view==='wheel'?'1 回転で '+length+' cm 進む車輪':'円周 '+length+' cm の円';
+    const predictions=view==='radius'?{H1:String(n)}:view==='tapes'?{H2:String(n*4)}:
+      i<4?{H1:String(n/628),H2:String(n*314/10000)}:{};
+    const q={...base,quantity:true,edition:26,context,display,prompt:display,diameterTask:{view,length},
+      format:'decimal',oracle:view==='radius'?'mul':'quot',args:[n,view==='radius'?2:view==='tapes'?4:314],
+      answer:String(view==='radius'?n*2:view==='tapes'?n/4:n/314),predictions,
+      ...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    if(!i)q.contrast={[predictions.H1]:2,[predictions.H2]:3};
+    if(component)Object.assign(q,{component:true,purpose:view==='radius'?'中心からふちまでの線と、直径を見比べます。':'いくつか分から 1 つ分を求めるところを確かめます。'});
+    if(i===3)q.purpose='車輪が 1 回転する場面で確かめます。';
+    return q;
+  });
+  const hypotheses=['直径の半分を答えた場合','1 つ分を求めるときに、何倍かをかけた場合'];
+  const title='円周から直径を求める',practice='円のふちを 1 周した長さは、直径の約 3.14 倍です。直径と円周ではどちらが短くなりますか。';
+  return {...f,title,claim:title,practice,process:practice,hypotheses,models:hypotheses.join('／'),
+    items:tasks.slice(0,7),retryPair:tasks.slice(7),
+    observedScope:'円周や車輪が 1 回転で進む長さから直径を求めます。式の選び方と小数の計算は、答えだけでは分けられません。',
+    quantityReview:{stage:'circle-perimeter/6',stages:['circle-perimeter/3','circle-perimeter/4'],
+      topics:[f.topic,'tb-g5-pi'],
+      guides:['中心からふちまでが半径です。中心を通ってふちから反対のふちまで進むと、半径いくつ分になりますか。',
+        '円周をまっすぐにのばすと、直径の約 3.14 倍です。長い方から短い方へ戻す計算を考えましょう。'],
+      transfer:{stage:'circle-perimeter/4',topic:'tb-g5-pi',guide:'車輪の印がもう一度地面に着くまでに、円のふちがちょうど 1 周します。この長さと直径を比べましょう。'}}};
+}
+
 export function withQuantities(f){
+  if(f.code==='G5B3DIAM')return withDiameter(f);
   if(f.code==='G5CUBUNIT')return withCubicUnits(f);
   if(f.code==='G5BOX')return withBoxVolume(f);
   if(f.code==='G4B3ANGLE')return withSplitAngles(f);

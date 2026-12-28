@@ -530,6 +530,8 @@ function considerPractice(bank,s,f) {
   if(f.items[0].splitAngle)return false;
   // A single layer or a front slice says nothing about m³ ↔ cm³ conversion.
   if(f.items[0].volumeBox)return false;
+  // Neither a half-length nor multiplying to recover one share proves a forward pi gap.
+  if(f.items[0].diameterTask)return false;
   // A usable nonminimal denominator does not establish a comparison gap.
   if(f.items[0].commonGrid)return false;
   const allowed=hardPrerequisites[f.target]||[];
@@ -795,6 +797,7 @@ export function transition(bank,input,action,args={},now=Date.now()) {
       }
       const value=rational(args.value);
       const scored=!reason||reason==='support';
+      if(old.diameterTask&&(scored||reason==='guess')&&typeof args.value==='string'&&args.value.normalize('NFKC').includes('/'))throw Error('invalid_input');
       if(wholeNumber&&(scored||reason==='guess')&&value&&!/^\d+$/.test(args.value.normalize('NFKC').trim()))throw Error('invalid_input');
       if((old.elapsed||old.squareUnits)&&(scored||reason==='guess')&&value&&value[0]%value[1]!==0n)throw Error('invalid_input');
       if(old.divisionWork&&(scored||reason==='guess')&&value){
