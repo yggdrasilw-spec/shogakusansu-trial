@@ -30,18 +30,18 @@ function ribbonMeasure([start,n],walk){
 
 // Same partition for the whole and the partial piece. Adapted from the
 // rows and line of GradeFourFractionModel. No auto-rescaling at 1.
-function unitTrack(n,d,limit,axis,cut,count,whole=0){
+function unitTrack(n,d,limit,axis,cut,count,whole=0,shown=limit){
  const unit=336/limit,w=unit/d,x=32,y=94
  let s=''
  if(axis){
   s+=line(x,y,368,y)
   for(let i=0;i<=limit*d;i++){
    const p=x+i*w,major=i%d===0
-   if(major||cut||i>whole*d)s+=line(p,major?y-17:y-8,p,y+8,ink,major?3:2)
+   if(major||i<=shown*d&&(cut||i>whole*d))s+=line(p,major?y-17:y-8,p,y+8,ink,major?3:2)
    if(major)s+=word(p,y+35,i/d,23)
   }
  }else{
-  for(let j=0;j<limit;j++){
+  for(let j=0;j<shown;j++){
    const p=x+j*unit
    s+=box(p,52,unit,59,j<whole&&!cut?mint:'white',ink,0)
    if(cut||j>=whole)s+=many(d-1,i=>line(p+w*(i+1),52,p+w*(i+1),111,ink,2))
@@ -57,7 +57,7 @@ function unitTrack(n,d,limit,axis,cut,count,whole=0){
   const label=count?word(p+w/2,axis?54:89,i+1,22):''
   s+=count==='animate'?(whole?cell+revealAt(i*205,label):revealAt(i*205,cell+label)):cell+label
  }
- if(!axis)s+=many(limit-1,i=>line(x+unit*(i+1),46,x+unit*(i+1),118,ink,4))
+ if(!axis)s+=many(shown-1,i=>line(x+unit*(i+1),46,x+unit*(i+1),118,ink,4))
  if(axis){const dot=at('tip'+n,x+n*w,y,ball(7,sea));s+=count==='animate'&&!whole?revealAt(n*205,dot):dot}
  return s
 }

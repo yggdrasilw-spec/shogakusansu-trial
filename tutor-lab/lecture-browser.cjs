@@ -61,7 +61,7 @@ const shows=require('./lecture-data.js'),out=path.resolve(__dirname,'../../sansu
   await go(g.id)
   if(await p.locator('[data-movie=voice]').getAttribute('aria-pressed')==='true')await click('voice')
   assert.equal(await p.locator('#movie input').count(),0)
-  if(['together','packs','times','pour','litre','mean','milli','tenths','parts','point','farther','join','redivide','ribbon','boundary','unbundle','quotient'].includes(g.id)){
+  if(['together','packs','times','pour','litre','mean','milli','tenths','parts','point','farther','join','redivide','ribbon','boundary','unbundle','quotient','integers','reduce','common','order'].includes(g.id)){
    await p.setViewportSize({width:320,height:720})
    await click('change')
    await click('variant')
@@ -112,8 +112,9 @@ const shows=require('./lecture-data.js'),out=path.resolve(__dirname,'../../sansu
     await p.locator('#g4next-trace').tap()
     await shot('marked-'+g.id)
    }
-   if(g.id==='quotient'){
+   if(['quotient','integers','reduce','common','order'].includes(g.id)){
     await p.locator('#g5-hint').tap()
+    assert.equal(await p.locator('#g5-hint').getAttribute('aria-expanded'),'true')
     await shot('marked-'+g.id)
    }
    if(g.id==='farther'){

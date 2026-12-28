@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto')
 process.chdir(__dirname)
-const scripts=['components','lesson','lecture-data','teaching-parts','collections','measure-parts','measures','unit-scenes','fraction-scenes','whole-scenes','lecture-boards'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')
+const scripts=['components','lesson','lecture-data','teaching-parts','collections','measure-parts','measures','unit-scenes','fraction-scenes','whole-scenes','group-scenes','lecture-boards'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')
 const {sequence,shows,variants,mlDigits}=vm.runInNewContext(scripts+';({sequence,shows,variants,mlDigits})',{structuredClone})
 const examples=id=>shows.find(s=>s.id===id).examples
 const amounts=examples('together').map(([a,b,swap])=>swap?[b,a]:[a,b])
@@ -21,6 +21,44 @@ for(const g of shows)for(const alt of variants[g.id]?[false,true]:[false])g.exam
  }
  const end=stages.at(-1)
  const pieces=(f,id)=>f.art.split('data-piece="'+id).length-1
+ if(['integers','reduce','common','order'].includes(g.id)){
+  assert(!stages.some(f=>/[？?]|こたえよう|えらぼう/.test(f.caption)))
+  assert(stages.some(f=>f.transfer&&f.art.includes('data-end-label')))
+  const words=({art})=>Array.from(art.matchAll(/<text [^>]*>([^<]+)<\/text>/g),m=>m[1])
+  const [n,d,p,e]=value
+  const widths=(f,color)=>Array.from(f.art.matchAll(/<rect [^>]*width="([0-9.]+)" height="[0-9.]+" fill="(#[0-9a-f]+)"/g)).filter(m=>m[2]===color).map(m=>+m[1])
+  if(g.id==='integers'){
+   assert.deepEqual(words(end).slice(-4),[n,'＝',n*d,d].map(String))
+   if(alt)assert.equal(end.art.split('q'+(168/d/2)+' -56').length-1,n*d)
+   else assert.equal([...widths(end,'#7ed9c5'),...widths(end,'#ffd178')].reduce((a,b)=>a+b),168*n)
+  }
+  if(g.id==='reduce'){
+   const divisor=Math.max(...Array.from({length:n},(_,i)=>i+1).filter(x=>!(n%x||d%x)))
+   for(const f of stages)assert.deepEqual(widths(f,'#7ed9c5'),[320*n/d])
+   assert.deepEqual(words(end).slice(-5),[n,d,'＝',n/divisor,d/divisor].map(String))
+   assert.equal(stages.filter(f=>f.transfer).length,d===8?2:1)
+   if(n===3)assert(words(stages[2]).includes('6 ÷ 3 ＝ 2'))
+  }
+  if(g.id==='common'){
+   const lcm=Array.from({length:d*e},(_,i)=>i+1).find(v=>!(v%d||v%e))
+   const fraction=(x,y)=>end.art.includes('x="'+x+'" y="'+y+'"')
+   assert(fraction(38,38)&&fraction(38,119))
+   const labels=words(end)
+   assert.deepEqual(labels.slice(-3,-1),[String(p*lcm/e),String(lcm)])
+   assert.deepEqual(labels.slice(n*lcm/d,n*lcm/d+2),[String(n*lcm/d),String(lcm)])
+   if(alt)assert.equal(words(stages[2]).filter(t=>t===String(lcm)).length,2)
+   else for(const f of stages){
+    assert.deepEqual(widths(f,'#7ed9c5'),[288*n/d])
+    assert.deepEqual(widths(f,'#ffd178'),[288*p/e])
+   }
+  }
+  if(g.id==='order'){
+   const delta=n*e-p*d
+   assert.deepEqual(words(end).slice(-5),[n,d,delta===0?'＝':delta>0?'＞':'＜',p,e].map(String))
+   if(alt)assert.equal(end.art.split('q25 50').length-1,p)
+   else assert.deepEqual(widths(end,'#ffd178'),[288*p/e])
+  }
+ }
  if(['milli','tenths','parts','point'].includes(g.id)){
   assert(!stages.some(f=>/[？?]|こたえよう|えらぼう/.test(f.caption)))
   assert(stages.some(f=>f.transfer))

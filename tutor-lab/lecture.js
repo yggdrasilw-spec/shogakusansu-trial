@@ -28,6 +28,10 @@ const lecture=(()=>{
    tenths:many(10,i=>box(4+11*i,12,11,26,i===0?sun:'white',ink,0))+word(59,66,'0.1',25),
    parts:many(4,i=>box(7+i*26,13,26,52,i<3?'#79d2ba':'white',ink,0)),
    point:line(5,46,113,46)+many(11,i=>line(5+i*10.8,39,5+i*10.8,53))+at('p',59,46,ball(7,sun))+word(59,27,'0.5',23),
+   integers:many(2,j=>many(3,i=>box(3+j*58+i*18,24,18,36,mint,ink,0)))+word(30,20,1,20)+word(88,20,1,20),
+   reduce:many(6,i=>box(5+i*18,10,18,20,i<4?mint:'white',ink,0))+many(3,i=>box(5+i*36,43,36,23,i<2?mint:'white',ink,0)),
+   common:many(2,i=>box(5+i*54,9,54,24,i?'white':mint,ink,0))+many(3,i=>box(5+i*36,42,36,24,i?'white':lemon,ink,0))+many(5,i=>line(23+18*i,5,23+18*i,70,ink,2,'stroke-dasharray="4 4"')),
+   order:box(5,9,54,22,mint,ink,0)+box(5,42,81,22,lemon,ink,0)+line(59,5,59,72,callout,3,'stroke-dasharray="4 4"'),
    ribbon:many(5,i=>box(4+i*22,38,22,23,'white',ink,0))+box(48,10,44,24,lemon,ink,1),
    boundary:many(2,j=>many(4,i=>box(4+56*j+13*i,20,13,34,!j||i===0?mint:'white',ink,0)))+line(58,8,58,68,callout,3),
    unbundle:box(4,8,63,22,mint,ink,0)+box(71,8,21,22,lemon,ink,0)+many(4,i=>box(4+i*21,43,21,22,i===3?lemon:mint,ink,0)),
@@ -56,7 +60,8 @@ const lecture=(()=>{
     <h2>けいさんの しくみ</h2><div class="showgrid">${shows.slice(8,11).map(card).join('')}</div>
     <h2>かさと 平均</h2><div class="showgrid">${shows.slice(11,15).map(card).join('')}</div>
     <h2>小数と 分数</h2><div class="showgrid">${shows.slice(15,21).map(card).join('')}</div>
-    <h2>分数で はかる・分ける</h2><div class="showgrid">${shows.slice(21).map(card).join('')}</div>
+    <h2>分数で はかる・分ける</h2><div class="showgrid">${shows.slice(21,25).map(card).join('')}</div>
+    <h2>分数を そろえて くらべる</h2><div class="showgrid">${shows.slice(25).map(card).join('')}</div>
     <details class="former"><summary>手を うごかす 練習から はじめる</summary>${legacy}</details>
     <a href="../">算数ステップに もどる</a></section>`
  }
@@ -109,7 +114,7 @@ const lecture=(()=>{
   const caption=node('filmCaption')
   caption.textContent=f.caption
   // Keep spoken fraction names together on a narrow display.
-  caption.style.wordBreak=['farther','join','redivide','ribbon','boundary','unbundle','quotient'].includes(show.id)?'keep-all':''
+  caption.style.wordBreak=['farther','join','redivide','ribbon','boundary','unbundle','quotient','integers','reduce','common','order'].includes(show.id)?'keep-all':''
   node('voiceStatus').textContent=''
   if(from&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
    if(forward&&f.transfer)animateTransfer(film,animations)
@@ -208,7 +213,7 @@ const lecture=(()=>{
    <button type="button" id="filmPlay" data-movie="play" class="primary"></button>
    <button type="button" id="filmNext" data-movie="next">つぎへ</button></div>
    <div class="secondary">${data('again','ここを もう一度')}${data('voice','声')}</div>
-   <small id="voiceStatus" role="status"></small><div id="filmMore">${data('change','べつの れい')}${variant?data('variant',other?({ribbon:'リボンで みる',boundary:'板で みる',unbundle:'板で みる',quotient:'板で みる',farther:'帯で みる',join:'帯で みる',redivide:'帯で みる',milli:'ますで みる',tenths:'水で みる',parts:'長い 紙で みる',point:'数直線で みる',pour:'うつして みる',litre:'ますで みる',mean:'ならして みる',together:'ぜんぶ みる',packs:'ボタンで みる',times:'おさらで みる',compare:'くだもので みる',carry:'たまで みる',fraction:'帯で みる'})[show.id]:variant.name):''}</div>
+   <small id="voiceStatus" role="status"></small><div id="filmMore">${data('change','べつの れい')}${variant?data('variant',other?({integers:'板で みる',reduce:'帯で みる',common:'帯で みる',order:'帯で みる',ribbon:'リボンで みる',boundary:'板で みる',unbundle:'板で みる',quotient:'板で みる',farther:'帯で みる',join:'帯で みる',redivide:'帯で みる',milli:'ますで みる',tenths:'水で みる',parts:'長い 紙で みる',point:'数直線で みる',pour:'うつして みる',litre:'ますで みる',mean:'ならして みる',together:'ぜんぶ みる',packs:'ボタンで みる',times:'おさらで みる',compare:'くだもので みる',carry:'たまで みる',fraction:'帯で みる'})[show.id]:variant.name):''}</div>
    ${bridge}
    <div id="follow" hidden><div class="guide">ここまで。つぎは えらべるよ。</div>
    ${practice}<a href="../?topic=${show.topic}">じぶんで たしかめる</a>

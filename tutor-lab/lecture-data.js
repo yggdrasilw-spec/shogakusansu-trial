@@ -25,6 +25,10 @@ const shows=[
  ['ribbon','f3-frac-meaning','分数で 表す 長さ','はしを 0に そろえる','tb-f3-frac-meaning','fraction-three/3',[[0,2],[2,2],[2,3]],'1 mの5等分を固定し、途中から置いたリボンを0に戻す。点の位置と区間の長さを分ける。','app-87 DecimalFractionData'],
  ['boundary','f4-fraction-types','真分数と 仮分数','1に とどく ところ','tb-f4-fraction-types','fraction-meaning/10',[3,4,5],'同じ大きさの板を4等分。1枚に足りない、ぴったり、こえる場面と分子・分母を結ぶ。','GradeFourFractionModel app-87'],
  ['unbundle','f4-frac-mixed','帯分数を 仮分数へ','1を 同じ 小片に','tb-f4-frac-mixed','fraction-meaning/7',[[1,1],[1,2],[2,2]],'端の1/3を基準に、まるごとの1も同じ幅に分け、残りまで通して数える。','GradeFourFractions GradeFourFractionModel'],
- ['quotient','f5-div-as-frac','わり算と 分数','一人分を 集める','tb-f5-div-as-frac','number-representations/2',[[1,2],[3,2],[3,4]],'一枚ずつ人数で等分し、同じ人の分を一列へ。水も同じ量ずつ分け、一人分を読む。','app-87 GradeFiveRatioData']
+ ['quotient','f5-div-as-frac','わり算と 分数','一人分を 集める','tb-f5-div-as-frac','number-representations/2',[[1,2],[3,2],[3,4]],'一枚ずつ人数で等分し、同じ人の分を一列へ。水も同じ量ずつ分け、一人分を読む。','app-87 GradeFiveRatioData'],
+ ['integers','f5-frac-number-rel','整数を 分数で','1の 中に 何こ','tb-f5-frac-number-rel','number-representations/3',[[1,2],[2,2],[2,3]],'1枚を等分し、2枚に増やしても一切れずつ数える。次は同じ2枚を別の幅で測る。','app-87 GradeFiveRatioData unitTrack'],
+ ['reduce','f5-reduce','約分','まとめても 同じ 広さ','c-reduce','fraction-add-subtract/2',[[2,6],[3,6],[4,8]],'塗った部分と全体を同じ数ずつ組にする。4/8は二度まとめて既約にする。','app-100 app-99'],
+ ['common','f5-common-denom','通分','切れ目を そろえる','c-common','fraction-add-subtract/3',[[1,2,1,3],[1,2,1,4],[1,4,1,6]],'元の切れ目を残して等分。別の見方では正の倍数を順に追い、初めに重なる数を選ぶ。','app-101'],
+ ['order','f5-frac-order-diffden','分母の ちがう 分数','長い・同じ・短い','tb-f5-frac-order-diffden','fraction-add-subtract/8',[[1,3,1,6],[1,3,2,6],[1,3,3,6]],'1/3の端を固定。6等分した帯と長さを直接比べ、同じ幅での個数や数直線で確かめる。','app-99 app-101 GradeFivePracticeFourData']
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows

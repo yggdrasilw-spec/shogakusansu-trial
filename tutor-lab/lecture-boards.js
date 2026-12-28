@@ -208,6 +208,10 @@ function fractions(row,grid){
 }
 
 const variants={
+ integers:{name:'歩いて みる',heading:'歩数',base:'boundary',reason:'整数を分子に写す時は1までの歩数を見る'},
+ reduce:{name:'列で みる',heading:'列',base:'redivide',reason:'同じ数ずつまとめられない時は縦の列を数える'},
+ common:{name:'倍数で みる',heading:'倍数',base:'redivide',reason:'そろう切り方のうち一番少ない数を見る'},
+ order:{name:'数直線で みる',heading:'数直線',base:'common',reason:'端の長さが見えにくい時は1/3の位置と比べる'},
  ribbon:{name:'歩いて みる',heading:'歩数',base:'parts',reason:'終点の数字を長さにした時は区間を歩幅で測る'},
  boundary:{name:'数直線で みる',heading:'数直線',base:'parts',reason:'分子と分母が同数の時は1の目盛りとの一致を見る'},
  unbundle:{name:'数直線で みる',heading:'数直線',base:'boundary',reason:'整数をそのまま足す時は0から一歩ずつ数え直す'},
@@ -232,6 +236,10 @@ const variants={
 function sequence(show,index,alt){
  const value=show.examples[index]
  switch(show.id){
+  case 'integers':return integerStory(value,alt)
+  case 'reduce':return reductionStory(value,alt)
+  case 'common':return commonStory(value,alt)
+  case 'order':return orderStory(value,alt)
   case 'ribbon':return ribbonMeasure(value,alt)
   case 'boundary':return fractionBoundary(value,alt)
   case 'unbundle':return unpackThirds(value,alt)

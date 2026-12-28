@@ -11,12 +11,16 @@ const read=n=>table(path.join(source,fs.readdirSync(source).find(f=>f.startsWith
 const original=read('01'),units=read('02'),cards=read('03')
 const shows=require('./lecture-data.js')
 const graph=require(path.resolve(db||resolve('../../sansu-title-sync-db'),'concept-map/index.json'))
-const {exerciseSteps}=require(path.resolve(practice||resolve('../../sansu-lecture-six-return'),'db-links.js'))
+const {exerciseSteps}=require(path.resolve(practice||resolve('../../sansu-lecture-seven-return'),'db-links.js'))
 const worked=table(resolve('../WORKED-EXAMPLE-ASSETS.tsv'))
 const ids=graph.nodes.filter(n=>n.active&&n.kind==='concept').map(n=>n.id)
 assert.deepEqual(ids.sort(),original.map(r=>r.概念ID).sort())
 assert.deepEqual([ids.length,exerciseSteps.length,worked.length,cards.length,units.length],[260,921,281,114,112])
 const plans={
+ integers:'分母だけ変えた時は1枚分の小片を数えてから2枚へ。枚数と個数を混同したら歩幅へ',
+ reduce:'分子だけを割る時は白い部分も含めて組にする。端数が見えづらければ縦の列でまとめる',
+ common:'分母をかければ最小と思う時は両方の正の倍数の最初の一致を見る',
+ order:'分母の大きさや分子だけで比べる時は、目印と同じ位置まで何歩か比べる',
  milli:'単位を変えると量も変わると考える時は同じ水面へ。目盛りで迷えば100 mLの杯数へ',
  tenths:'0.1の1が何を表すか迷う時は1 Lの10等分へ。単位換算が負担なら1 mのテープに切替',
  parts:'取った数と等分数を混同したら1枚から一つ分へ。幅だけに着目するときは円に切替',
@@ -44,6 +48,10 @@ const plans={
  fraction:'分母も足す→帯。通分に直接正答あり→同じ大きさの紙をますに分けて面積を保つ'
 }
 const variations={
+ integers:['1枚から2枚、半分から3等分へ','1枚の幅を固定し、全ての枚を同じ幅に切る','1に分母と同じ数の小片。整数×分母が分子'],
+ reduce:['2/6、3/6、4/8','全体と色の広さを保ち、2個ずつ、または3個ずつ組にする','分子も分母も同じ数で割る。もう一度まとめられる場合もある'],
+ common:['分母2と3、2と4、4と6','同じ1と元の切れ目を保つ。正の倍数を小さい順に見る','分母の積より小さくてもそろう。分子と分母はそれぞれ同じ倍数にする'],
+ order:['下の帯だけ1/6、2/6、3/6','同じ長さの1、上は1/3。0から測る','同じ幅で数えると長短も等しさも見える'],
  milli:['1→5→10 dL','1杯100 mLと同じます。読み替え中は水面を固定','1 dLと100 mLは同じ量。10杯で1 Lと1000 mL'],
  tenths:['1→4→10こ','一つ分は1を10等分した0.1。ますまたはテープ','0.1が4こで0.4。10こ集めると1に戻る'],
  parts:['1/4→3/4→3/5','初めは4等分、次は取る数3。全体は同じ紙1枚','下は全体の等分数、上はその何個分か。3個でも一つ分が違えば量は変わる'],
