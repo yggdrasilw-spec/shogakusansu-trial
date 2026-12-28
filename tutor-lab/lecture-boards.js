@@ -281,6 +281,10 @@ const variants={
  addrow:{"name":"せんで みる","heading":"ジャンプ","base":"roweq","reason":"答えも1だけ増える→追加した1段の玉を数える"},
  emptyplate:{"name":"わくで みる","heading":"わく","base":"division","reason":"0個を分けるときや1皿のときの混同→皿を消さずに見る"},
  lastbox:{"name":"くぎりで みる","heading":"くぎり","base":"division","reason":"無条件に1を足す→満杯だけか、全部か、余りがあるかを順に確認"},
+ retie:{"name":"ならべなおす","heading":"タイル","base":"roweq","reason":"かける順を入れ替えるだけ→組の中にも外にも同じ玉を残して囲みを替える"},
+ stride:{"name":"ぼうで みる","heading":"ぼう","base":"stepmark","reason":"出発点を1回に数える→出発点に0回と示し1本足すごとに1回進める"},
+ fitband:{"name":"目もりで みる","heading":"目もり","base":"stride","reason":"長さの差を求める→もとの長さ1本ずつ区切り回数を数える"},
+ gaprate:{"name":"玉で みる","heading":"玉","base":"fitband","reason":"差の長さを倍として読む→余分だけと全体とで囲みを切り替える"},
  fixedshare:{"name":"ますで 見る","heading":"ます","base":"tblgrow","reason":"減れば反比例→人数と1人分をかけていつも全部の数か確かめる"},
  perbox:{"name":"帯で 見る","heading":"帯で","base":"division","reason":"箱数を総数で割る→分けるものと箱の数を色と単位で追う"},
  yardrate:{"name":"広さを 倍に","heading":"4ますで","base":"perbox","reason":"合計だけで判断→全体の数と1ますの数を隣に並べて比べる"},
@@ -443,6 +447,10 @@ function sequence(show,index,alt){
   case 'addrow':return addrowStory(value,alt)
   case 'emptyplate':return emptyplateStory(value,alt)
   case 'lastbox':return lastboxStory(value,alt)
+  case 'retie':return retieStory(value,alt)
+  case 'stride':return strideStory(value,alt)
+  case 'fitband':return fitbandStory(value,alt)
+  case 'gaprate':return gaprateStory(value,alt)
   case 'fixedshare':return fixedshareStory(value,alt)
   case 'perbox':return perboxStory(value,alt)
   case 'yardrate':return yardrateStory(value,alt)

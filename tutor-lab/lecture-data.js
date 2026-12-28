@@ -158,5 +158,9 @@ const shows=[
  ["addrow","o2-mul-properties","ひと組 ふえると","ふえるのは 何こぶん","tb-o2-mul-properties","multiply/3",[[2,2],[2,3],[4,2]],"あとから来た1段の玉だけを取り出して見る。別表示は等しい長さのジャンプを一つ延ばす。","kakezan_fueru.step / multiply.grow"],
  ["emptyplate","o3-div-basic","0や 1の わり算","おさら 1まいぶん","b-basic","division/7",[[6,3],[3,3],[0,3],[3,1]],"同じ数ずつ配った後の1皿を見る。タイルでは一段分と段数を区別。空でも皿は残す。","warizan-imi-anime.equalShareResultText / division.share"],
  ["lastbox","o3-div-rem","あまりと はこの 数","いっぱい と ぜんぶ","b-ceiling","division-remainder/5",[[8,3,0],[8,3,1],[9,3,1]],"満杯の箱を先に詰め、全部を収めるときだけ残りのためにもう1箱を開く。別表示は定員の区切り。","warizan-imi-anime.groupingResultText / remainder.scene"],
+ ["retie","m-equalgroups","くみを 作りなおす","ぜんぶの 数は そのまま","tb-m-equalgroups","g2-factor-pairs/1",[[8,1,2],[9,1,3],[16,2,4]],"同じ玉の囲みを変える。別表示は同数のタイルを1列の長さを変えて積み直す。","kakezan_ohajiki.groups / demoAdvance / G2ActivitiesData"],
+ ["stride","m-iteration","同じ はばで 進む","はじめの 場所と 進んだ 分","tb-m-iteration","g2-equal-jumps/1",[[0,2,3],[2,2,3],[2,3,2]],"駒が数直線を跳ぶ。別表示は出発点から同じ長さの棒をつないで到着点を読む。","kakezan_textbook_interactive.twoJumpSvg / G2ActivitiesData.jumps"],
+ ["fitband","r3-relative-number","何倍かを 見つける","もとの 長さが いくつ分","tb-r3-relative-number","times-comparison/3",[[2,3],[3,2],[3,1]],"見本の帯を左から1本ずつ重ねる。別表示では長さと倍の目盛りを対にする。","bai.drawSegment / showMultipleText / ComparisonData.times"],
+ ["gaprate","r4-difference-or-ratio","差と 倍の ちがい","出た 分と 全体","tb-r4-difference-or-ratio","multiples/5",[[2,6],[4,8],[3,9]],"伸びた帯の元の端を残して増分を示し、伸びた後の全体を元の幅で区切る。別表示は玉の組で比較。","bai_hikaku_houtai.renderTransfer / GradeFourMultiples.difference"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows
