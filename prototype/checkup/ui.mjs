@@ -41,7 +41,7 @@ function keepDraft() {
 }
 function prepareDraft(q) {
   if(draft.item===q.id)return;
-  draft={item:q.id,edition:q.edition,format:q.quantity&&!q.bandTask&&!q.barTask&&!q.lineRead&&!q.spreadTask&&!q.modeTask&&!q.frequency&&!q.plotTask&&!q.equalRatio&&!q.inverseTask&&!q.netTask&&!q.prismTask&&!q.cubicUnits&&!q.volumeBox&&!q.splitAngle&&!q.benchmark&&!q.commonGrid&&!q.reduction&&!q.mixedNumber&&!q.elapsed&&!q.squareUnits&&!q.divisionWork&&!q.columnProduct&&!q.exchange&&!q.decimalProduct&&!q.decimalQuotient&&!q.fractionDivisor&&(!q.fractionProduct||q.fractionProduct.phase==='change')?'decimal':q.format,values:{},guess:false};
+  draft={item:q.id,edition:q.edition,format:q.quantity&&!q.boxTask&&!q.undoTask&&!q.bandTask&&!q.barTask&&!q.lineRead&&!q.spreadTask&&!q.modeTask&&!q.frequency&&!q.plotTask&&!q.equalRatio&&!q.inverseTask&&!q.netTask&&!q.prismTask&&!q.cubicUnits&&!q.volumeBox&&!q.splitAngle&&!q.benchmark&&!q.commonGrid&&!q.reduction&&!q.mixedNumber&&!q.elapsed&&!q.squareUnits&&!q.divisionWork&&!q.columnProduct&&!q.exchange&&!q.decimalProduct&&!q.decimalQuotient&&!q.fractionDivisor&&(!q.fractionProduct||q.fractionProduct.phase==='change')?'decimal':q.format,values:{},guess:false};
   if(!saved)return;
   try {
     const d=JSON.parse(sessionStorage.getItem(draftKey));
@@ -81,7 +81,9 @@ async function dispatch(action,args={},after) {
       const fraction=draft.format==='fraction';
       const id=fraction?(/^\d{1,12}$/.test((draft.values.numerator||'').normalize('NFKC').trim())?'denominator':'numerator'):'value';
       const field=document.getElementById(id);
-      const msg=current(bank,s).elapsed?'何分かを、整数で入れてください。「分」や「:」は入れません。':
+      const msg=current(bank,s).boxTask?'数字だけ 入れましょう。「まい」は右にあります。':
+        current(bank,s).undoTask?'すうじだけ 入れましょう。「こ」は 右に あります。':
+        current(bank,s).elapsed?'何分かを、整数で入れてください。「分」や「:」は入れません。':
         current(bank,s).squareUnits?'単位は右にあります。整数を、数字だけで入れてください。':
         (current(bank,s).percentBase||current(bank,s).densityTask||current(bank,s).tripTask)?'整数か小数を、数だけ入れてください。単位は右にあります。':
         current(bank,s).diameterTask?'整数か小数で入れてください。cm は欄の右にあります。':
@@ -259,6 +261,10 @@ function fields(form,q) {
     bar.setAttribute('aria-hidden','true');
     out.append(bar);
     add('denominator','分母');
+  }else if(q.boxTask){
+    add('value',q.boxTask.view==='gain'?'もらった 数（数字だけ）':'はじめの 数（数字だけ）');
+  }else if(q.undoTask){
+    add('value','はじめの かず（すうじだけ）');
   }else if(q.bandTask){
     add('value',q.bandTask.total===null?'割合（数字だけ）':'人数（数字だけ）');
   }else if(q.pairTask){
@@ -405,6 +411,8 @@ const reasonLabels={
   'coverage-restart':'まだ出ていない、手前の内容を確かめます。',
 };
 function nextReasonText(route,q){
+  if(q?.boxTask&&route?.kind==='accessible'&&route.heldReason==='input')
+    return '数を入力せずに、□ が何を表すかだけを選びます。';
   if(q?.purpose&&route?.kind!=='accessible')return q.purpose;
   if(!route)return '次の問題で、続けて確かめます。';
   if(route.kind==='contrast'&&family(route.from)?.target!==q?.target)
@@ -647,6 +655,9 @@ function summary(){
         f.items[0].exchange?'「練習を選ぶ」で別の例を見られます。自分で確かめるときは、新しいひき算と文章題を出します。':
         f.items[0].bandTask?'次は、3 色の帯と 4 色の帯で人数を確かめます。':
         f.items[0].pairTask?'次は、カードと点の図で中央値を 1 問ずつ確かめます。':
+        f.items[0].boxTask?'次は、□ のいみを選んでから、別のお話で 数を求めます。':
+        f.items[0].undoTask?'つぎは、もどす しきを えらんでから、べつの お話で はじめの かずを もとめます。':
+        f.items[0].pollTask?'次は、点の図と表で別の二つの調査を確かめます。':
         f.items[0].barTask?'次は、ちがいと合計を別の棒グラフで確かめます。':
         f.items[0].lineRead?.change?'次は、曜日と時刻のグラフで、変わった分を確かめます。':
         f.items[0].lineRead?'次は、曜日と時刻のグラフで点を 1 問ずつ読みます。':
@@ -726,6 +737,19 @@ function practice(){
     const pairTask=partial?{view:'dotExample',values:[4,4,5,8,9,10]}:{view:'example',values:[5,10,12,4,8,4]};
     body.append(el('p',partial?'別の例　点を左から札に写します。':'別の例　同じ 6 枚の札を並べ替えます。','note'),
       renderQuestionDiagram({pairTask}).svg);
+  }
+  if(f.items[0].boxTask){
+    body.append(el('p','別の例　カードを 4まい\nわたして、8まい のこりました。\n□ − 4 ＝ 8','prompt'),
+      renderQuestionDiagram({boxTask:{view:'example',n:4,end:8}}).svg);
+  }
+  if(f.items[0].undoTask){
+    body.append(el('p','べつの れい　たまを 4こ 入れて 9こに なりました。はじめは なんこ？','note'),
+      renderQuestionDiagram({undoTask:{view:'example',now:9,added:4}}).svg);
+  }
+  if(f.items[0].pollTask){
+    const pollTask={view:'example',groups:[[5,10],[6,20]]};
+    body.append(el('p','別の例　色の部分が希望した人の割合です。どちらも帯の全体が 100％。1ますは 10％ で、A班は 1 人、B班は 2 人です。','note'),
+      renderQuestionDiagram({pollTask}).svg);
   }
   if(f.items[0].barTask){
     const sum=!!partial,horizontal=sum||guideKey===f.hypotheses[1];
@@ -934,6 +958,13 @@ function practice(){
     ? '関連する練習：'+pack.topics[f.topic].label+'（別タブ）'
     : step?'さんすうひとつずつで練習（別タブ）':'算数ステップで練習（別タブ）',href);
   const links=[out];
+  if(f.items[0].boxTask){
+    const stage='diagram/6',topic='tb-o2-addsub-properties';
+    if(registry?.steps.some(([id,,...topics])=>id===stage&&topics.includes(topic))){
+      const before=new URL(registry.appUrl(stage,topic));before.searchParams.set('via','checkup');
+      links.unshift(link('ひとつずつで、へる前の数を図で考える（別タブ）',before));
+    }
+  }
   if(f.items[0].netTask){
     if(step&&step[0]!=='prisms-cylinders/5'&&registry.steps.some(([id,,...topics])=>id==='prisms-cylinders/5'&&topics.includes(f.topic))){
       const fold=new URL(registry.appUrl('prisms-cylinders/5',f.topic));fold.searchParams.set('via','checkup');
@@ -1075,7 +1106,10 @@ function practice(){
   ]).get(f.items[0].diameterTask?(!partial&&guideKey===f.hypotheses[0]?'g3-circle-elements':'g5-pi'):f.target);
   // Keep the targeted prerequisite first. The conversion story uses other examples.
   if(story&&(!lesson||((f.code==='G5B3FRACDEC'||f.code==='G5FEQ'||f.code==='G5CUBUNIT')&&lesson[0]!==story[0]))){
-    const caption=story[0]==='dayrise'?'「折れ線の変化」で月曜から火曜の箱の数を比べる（別タブ）':
+    const caption=story[0]==='boxstory'?'「□はどこの数？」で、□ の場所を見くらべる（別タブ）':
+      story[0]==='backpart'?'「ふえる前にもどす」で 入れた たまを 出してみる（別タブ）':
+      story[0]==='pollpair'?'「人数と割合」で図書係の希望を比べる（別タブ）':
+      story[0]==='dayrise'?'「折れ線の変化」で月曜から火曜の箱の数を比べる（別タブ）':
       story[0]==='bargap'?'「棒のちがいと合計」で本の数を比べる（別タブ）':
       story[0]==='dotspan'?'「記録の広がり」で両はしの点を見比べる（別タブ）':
       (lesson?'別の見方　':'')+story[1]+'説明を見る（別タブ）';
@@ -1089,7 +1123,13 @@ function practice(){
   }
   // Open in the click gesture. Logging never copies the other app's results.
   links.forEach(a=>a.onclick=()=>{void dispatch('external');});
-  const returnNote=story?.[0]==='dayrise'?
+  const returnNote=story?.[0]==='boxstory'?
+    '説明の れい3では、とる前の数が □ です。説明や練習のあと、この総チェックのタブに戻ってください。':
+    story?.[0]==='backpart'?
+    'あとから 入れた たまは どれかな。せつめいや れんしゅうの あと、この 総チェックの タブに もどってください。':
+    story?.[0]==='pollpair'?
+    'それぞれの班で何人が 100％ になるかな。説明や練習のあと、この総チェックのタブに戻ってください。':
+    story?.[0]==='dayrise'?
     '箱の数は、月曜から火曜にいくつ変わるかな。説明や練習のあと、この総チェックのタブに戻ってください。':
     story?.[0]==='bargap'?
     '本の数のちがいと合計では、棒のどこを見るかな。説明や練習のあと、この総チェックのタブに戻ってください。':

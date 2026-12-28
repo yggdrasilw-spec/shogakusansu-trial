@@ -138,8 +138,9 @@ test('positive candidates agree with independently derived answers and nontrivia
   for(const [id,[a,b]] of numeric){
     assert(engine.equalValue(bankItems.get(id).q.answer,a+'/'+b),id);
   }
-  for(const [id,a,b,c,d] of [['G5B3CONCLUDE-1',12,20,16,40],['G5B3CONCLUDE-7',15,20,24,32]]){
+  for(const [id,a,b,c,d] of [['G5B3CONCLUDE-1',8,10,8,20],['G5B3CONCLUDE-7',14,20,18,30]]){
     const q=bankItems.get(id).q;
+    assert.deepEqual(q.pollTask.groups,[[a,b],[c,d]]);
     const comparison=Math.sign(a*d-c*b);
     assert.notEqual(comparison,Math.sign(a-c));
     const selected=q.prompt.split('\n').find(line=>line.startsWith(q.answer+'：'));

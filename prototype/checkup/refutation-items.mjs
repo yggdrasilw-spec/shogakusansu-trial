@@ -1940,7 +1940,167 @@ function withBarCompare(f){
       transfer:{stage:f.stage,guide:'1組は 10 人、2組は 4 人。あわせるときは、両方の棒をぜんぶ使います。10 ＋ 4 で 14 人です。'}}};
 }
 
+function withPollComparison(f){
+  // A selected / A surveyed, B selected / B surveyed. Keep the response
+  // meanings fixed. Neither always choosing the smaller group nor always
+  // choosing the larger count can pass an independent pair.
+  const rows=[
+    [8,10,8,20,'読書','dots'],[5,10,10,20,'工作','table'],[3,15,6,10,'合唱','table'],
+    [9,30,9,15,'手芸','table'],[12,30,10,20,'料理','dots'],[6,15,10,25,'読書','table'],
+    [14,20,18,30,'工作','table'],[6,10,12,20,'合唱','table'],[15,20,5,10,'手芸','dots']
+  ];
+  const labels=['A班の割合が高い','同じ割合','B班の割合が高い'];
+  const compare=(a,b)=>a>b?'1':a===b?'2':'3';
+  const tasks=rows.map(([a,b,c,d,activity,view],i)=>{
+    const retry=i>=7,base=f.items[retry?i-3:i],answer=compare(a*d,c*b);
+    const selected=compare(a,c),whole=compare(b,d);
+    // In the equal-rate probe, both shortcuts lead to B. Count it only
+    // on the selected-count path, between two distinct equal-count checks.
+    const predictions=i===0||i===3?{H1:selected,H2:whole}:i===1?{H1:selected}:i===2?{H2:whole}:{};
+    if([a,b,c,d].some(x=>!Number.isInteger(x)||x<1||x>30)||a>=b||c>=d||b===d||
+      Object.values(predictions).includes(answer)||(i===0||i===3)&&selected===whole)throw Error('ambiguous_poll');
+    const pollTask={view,groups:[[a,b],[c,d]]};
+    const display=activity+'を 希望した人の割合を\nこの2つの班で 比べます。';
+    const context=activity+'の希望を'+(view==='dots'?'点の図':'表')+'で比べる';
+    const prompt=display+'\nA班 '+b+' 人中 '+a+' 人、B班 '+d+' 人中 '+c+' 人。\n'+labels.map((s,i)=>(i+1)+'：'+s).join('\n');
+    const q={...base,edition:44,context,prompt,display,pollTask,labels,legend:'どれが 言えますか。',
+      oracle:'compareParts',args:[a,d,c,b],answer,predictions,
+      ...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    if(!i)q.contrast={[selected]:2,[whole]:3};
+    if(i===1||i===2)Object.assign(q,{component:true,purpose:'今度は、表の人数から比べます。'});
+    if(i===3)q.purpose='別の調査でも確かめます。';
+    return q;
+  });
+  const title='人数のちがう二つの班で、割合を比べる';
+  const hypotheses=['希望した人数だけで比べた場合','班全体の人数が多い方を選んだ場合'];
+  const practice='A班は 5 ÷ 10 で 50％、B班は 6 ÷ 20 で 30％。班全体を同じ長さにすると、希望した人の割合は A班の方が高いです。';
+  return {...f,title,claim:title,hypotheses,practice,models:hypotheses.join('／'),
+    process:'各班で何人を100％としたかを聞く。人数の読み、計算、希望した割合と希望しなかった割合の取り違えを分ける。',
+    observedScope:'調べた二つの班で、希望した人の割合を比べる問題です。割合の計算方法や、ほかの班でも言えるかを説明する力は別に確かめます。',
+    items:tasks.slice(0,7),retryPair:tasks.slice(7),
+    quantityReview:{stage:f.stage,guides:[
+      '希望したのは A班が 5 人、B班が 6 人。班全体のうち、A班は 5 ÷ 10 で 50％、B班は 6 ÷ 20 で 30％。人数が少ない A班の方が、割合は高いです。',
+      'A班の 10 人も、B班の 20 人も、その班の 100％ です。希望したのは、A班は半分の 50％、B班は半分より少ない 30％ です。']}};
+}
+
+function withUndoStory(f){
+  // Keep a change, the resulting whole and the starting part distinct.
+  // Only the two equation-selection checks show the starting amount.
+  const rows=[
+    [11,3,'flow','はこに たまを 3こ 入れたら、\nぜんぶで 11こに なりました。\n入れる まえは なんこ？'],
+    [8,2,'flow','はじめの □ は なんこ？'],
+    [8,5,'pick','いま たまが 8こ。\nこのうち 5こは あとから 入れました。\nはじめは なんこ？'],
+    [10,6,'story','はこに たまが 10こ あります。\nそのうち 6こは あとから 入れました。\n入れる まえは なんこ？'],
+    [14,5,'undo','たまが 9こ。5こ 入れて 14こ。\nはじめの 9こに もどす しきは？'],
+    [13,7,'story','ふくろに あめを 7こ 入れたら、\nぜんぶで 13こに なりました。\n入れる まえは なんこ？'],
+    [15,8,'story','かごに みかんが 15こ あります。\nあとから 入れた 8こも 入っています。\nはじめは なんこ？'],
+    [11,7,'undo','たまが 4こ。7こ 入れて 11こ。\nはじめの 4こに もどす しきは？'],
+    [16,4,'story','はこに つみきを 4こ 入れたら、\nぜんぶで 16こに なりました。\n入れる まえは なんこ？']
+  ];
+  const tasks=rows.map(([now,added,view,display],i)=>{
+    const retry=i>=7,base=f.items[retry?i-3:i],first=now-added;
+    if(first<=0||first===added)throw Error('ambiguous_start');
+    const undoTask={now,added,view};
+    const context=['たまを入れる前','絵ではじめを読む','入れた分と前の数','今の数から読む','たまを元にもどす式','ふくろのあめ','かごのみかん','入れた方が多いときの式','はこのつみき'][i];
+    const q={...base,edition:45,context,undoTask,display,prompt:display,format:'integer',
+      oracle:'sub',args:[now,added],answer:String(first),predictions:{},
+      ...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    if(view==='undo'||view==='pick'){
+      const pick=view==='pick';
+      q.labels=pick?[now+added,first,added].map(n=>n+'こ'):
+        [now+' − '+first,now+' ＋ '+added,now+' − '+added];
+      if(retry)q.labels.reverse();
+      q.legend=pick?'はじめの かずを えらぼう':'しきを ひとつ えらぼう';
+      q.choices=['1','2','3'];
+      q.prompt+='\n'+q.labels.map((label,k)=>(k+1)+'：'+label).join('\n');
+      q.oracle='stated';
+      q.answer=String(q.labels.indexOf(pick?first+'こ':now+' − '+added)+1);
+      q.args=[Number(q.answer)];
+    }else{
+      delete q.choices;
+      q.quantity=true;
+      if(i===1)q.prompt+='\nはじめ □こ、'+added+'こ 入れた、いま '+now+'こ。';
+    }
+    if(i===0||i===3)q.predictions={H1:String(now+added),H2:String(added)};
+    if(!i)q.contrast={[now+added]:2,[added]:3};
+    if(i===1||i===2)Object.assign(q,{component:true,
+      predictions:i===1?{H1:String(now+added)}:{H2:String(q.labels.indexOf(added+'こ')+1)},
+      purpose:i===1?'みじかい 文と 絵で たしかめます。':'今度は かずを えらびます。'});
+    if(i===3)q.purpose='べつの お話で たしかめます。';
+    return q;
+  });
+  const title='ふえる まえの かずに もどす';
+  const hypotheses=['今の数に、入れた分をもう一度たした場合','入れた分を、はじめの数として答えた場合'];
+  const practice='いまの 9こから、あとで 入れた 4こを 出します。9 − 4 ＝ 5。はじめは 5こ。5 ＋ 4 ＝ 9 で たしかめられます。';
+  return {...f,title,claim:title,practice,hypotheses,models:hypotheses.join('／'),
+    observedScope:'ふえる前の数を求める問題です。式を選ぶことと、自分で式を書けることは分けて確かめます。',
+    process:'今、入れた分、はじめを指してもらう。ことばの理解、入力、計算、どの数を求めるかを別々に確かめる。',
+    items:tasks.slice(0,7),retryPair:tasks.slice(7),
+    quantityReview:{stage:f.stage,guides:[
+      'いまの 9この 中に、あとで 入れた 4こも 入っています。その 4こを 出すと、9 − 4 ＝ 5。はじめは 5こです。',
+      'あとで 入れたのは 4こ。はじめから あったのは、のこった 5こです。5 ＋ 4 ＝ 9 で たしかめましょう。']}};
+}
+
+function withBoxStory(f){
+  // A role choice never counts as having computed the missing quantity.
+  // Rows give the two numbers the learner sees, not the hidden value.
+  const rows=[
+    [6,14,'map','カードを 6まい わたすと、\n14まい のこりました。'],
+    [4,9,'map','□ に 入る 数は いくつですか。'],
+    [5,11,'role','カードを わたした お話です。'],
+    [9,15,'line','シールが 15まい のこりました。9まい 使った あとの数です。'],
+    [13,22,'gainRole','カードを もらった お話です。'],
+    [7,16,'story','色紙を 7まい 使うと、\n16まい のこりました。'],
+    [8,19,'line','はがきを 8まい くばると、\n19まい のこりました。'],
+    [3,13,'role','シールを わたした お話です。'],
+    [18,25,'gain','カードが 18まい ありました。\n何まいか もらって、\n25まいに なりました。']
+  ];
+  const tasks=rows.map(([n,end,view,story],i)=>{
+    const retry=i>=7,base=f.items[retry?i-3:i];
+    const gain=view.startsWith('gain'),select=view==='role'||view==='gainRole';
+    const equation=gain?n+' ＋ □ ＝ '+end:'□ − '+n+' ＝ '+end;
+    const ask=select?'□ は どの数ですか。':gain?'もらったのは 何まいですか。':'はじめは 何まいですか。';
+    const context=['わたす前のカード','図で読むはじめの数','カードをわたす式の□','のこりから読むシール','もらった分と□','使う前の色紙','くばる前のはがき','シールをわたす式の□','カードがふえた分'][i];
+    const display=[story,...(view==='map'||view==='story'?[]:[equation]),...(i===1?[]:[ask])].join('\n');
+    const prompt=view==='map'?display+'\n'+equation:display;
+    const boxTask={n,end,view};
+    const q={...base,context,edition:46,boxTask,prompt,display,format:'integer',predictions:{},
+      ...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    if(select){
+      const start='はじめの 数',after=gain?'もらった あとの 数':'のこった 数',change=gain?'もらった 数':'わたした 数';
+      q.labels=gain?[start,change,after]:retry?[start,change,after]:[change,after,start];
+      q.choices=['1','2','3'];q.legend='数の いみを 選びましょう';
+      q.answer=String(q.labels.indexOf(gain?change:start)+1);
+      q.oracle='stated';q.args=[Number(q.answer)];
+      q.prompt+='\n'+q.labels.map((s,k)=>(k+1)+'：'+s).join('\n');
+      if(i===2)q.predictions={H2:String(q.labels.indexOf(after)+1)};
+    }else{
+      delete q.choices;
+      q.quantity=true;q.oracle=gain?'sub':'add';q.args=[end,n];q.answer=String(gain?end-n:end+n);
+      if(i===0||i===3)q.predictions={H1:String(end-n),H2:String(end)};
+      if(i===1)q.predictions={H1:String(end-n)};
+    }
+    if(!i)q.contrast={[end-n]:2,[end]:3};
+    if(i===1||i===2)Object.assign(q,{component:true,purpose:i===1?'文を短くして、図と式で確かめます。':'計算せず、□ が何を表すかだけを確かめます。'});
+    if(i===3)q.purpose='今度は、のこりの数から始まるお話です。';
+    return q;
+  });
+  const title='お話の式で、□ が表す数を考える';
+  const hypotheses=['のこりから、わたした分をもう一度ひいた場合','□ を、のこりの数と考えた場合'];
+  const practice='はじめの数は、のこった 8まいと わたした 4まいを 合わせた 12まい。□ に 12 を入れると、12 − 4 ＝ 8 です。';
+  return {...f,title,claim:title,hypotheses,practice,models:hypotheses.join('／'),
+    observedScope:'□ がどの数かを選ぶことと、わからない数を求めることを確かめます。自分で式をかく力は別に見ます。',
+    process:'はじめ、わたした分、のこりを指してもらう。引き算の記号につられたか、等号の右を写したか、計算で迷ったかを一つの答えから決めない。',
+    items:tasks.slice(0,7),retryPair:tasks.slice(7),
+    quantityReview:{stage:f.stage,guides:[
+      '8まいは、もう 4まい わたした あとの数です。4まいを もどすと、8 ＋ 4 ＝ 12。はじめは 12まいです。',
+      '＝ の右の 8 は、のこりの数です。□ は わたす前の数。12 を入れると、12 − 4 ＝ 8 になります。']}};
+}
+
 export function withQuantities(f){
+  if(f.code==='G3B2BOX')return withBoxStory(f);
+  if(f.code==='ADDUNDO')return withUndoStory(f);
+  if(f.code==='G5B3CONCLUDE')return withPollComparison(f);
   if(f.code==='G3BAR')return withBarCompare(f);
   if(f.code==='G4LINE')return withLineChange(f);
   if(f.code==='G4B2READ')return withLineReading(f);

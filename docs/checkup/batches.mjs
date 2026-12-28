@@ -139,6 +139,8 @@ export function responseUnit(q){
   if(q.choices||!['integer','decimal'].includes(q.format))return null;
   if(q.bandTask)return q.bandTask.total===null?'％':'人';
   if(q.pairTask)return '分';
+  if(q.boxTask)return 'まい';
+  if(q.undoTask)return 'こ';
   if(q.barTask)return '人';
   if(q.lineRead)return 'cm';
   if(q.spreadTask)return '分';

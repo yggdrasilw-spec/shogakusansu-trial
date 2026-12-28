@@ -733,6 +733,100 @@ function fractionDivisorDiagram({a,b,c,d,phase}){
   return svg;
 }
 
+function missingStart({n,end,view}){
+  const example=view==='example';
+  const desc='はじめの枚数から '+n+' 枚わたすと、のこりは '+end+' 枚。はじめの枚数が四角。';
+  const {svg,text,line,rect}=canvas(example?158:103,desc+(example?'のこりと、わたした分を合わせてはじめに戻す。':''));
+  svg.style.fontSize='19px';
+  if(example){
+    const w=264/(n+end),split=18+w*end;
+    text(150,23,'はじめ　□まい');
+    line(18,37,282,37);line(18,32,18,43);line(282,32,282,43);
+    for(let i=0;i<n+end;i++)rect(18+w*i,50,w,33,i<end?'#bce6ef':'#ffd77b');
+    line(split,44,split,89,ink,{'stroke-width':2});
+    text((18+split)/2,108,'のこり');text((282+split)/2,108,'わたした');
+    text((18+split)/2,134,end+'まい');text((282+split)/2,134,n+'まい');
+  }else{
+    // The cards indicate roles, not lengths. No picture of the unknown total.
+    ['はじめ','わたした','のこり'].forEach((label,i)=>{
+      const x=45+i*105;
+      text(x,25,label);rect(x-38,37,76,53,'#eff8fc');
+      text(x,71,['□',n,end][i]+'まい');
+    });
+    text(97,71,'−');text(203,71,'＝');
+  }
+  return svg;
+}
+
+function undoStory({now,added,view}){
+  const known=view==='undo',example=view==='example';
+  const before=known?now-added:'□';
+  const desc=example?'今の '+now+' このうち、あとで入れた '+added+' こを外すと、はじめの '+(now-added)+' こ。':
+    'はじめ '+(known?before+' こ':'の数はまだ分かりません')+'。'+added+' こ入れて、今は '+now+' こ。';
+  const {svg,text,rect,dot,line}=canvas(example?169:114,desc);
+  svg.style.fontSize='18px';
+  const arrow=(x,y,to)=>{
+    line(x,y,to,y,ink,{'stroke-width':2});
+    line(to-8,y-6,to,y,ink,{'stroke-width':2});
+    line(to-8,y+6,to,y,ink,{'stroke-width':2});
+  };
+  if(example){
+    text(150,20,'いまの '+now+'こ');
+    for(let i=0;i<now;i++)dot(38+28*i,41,10,i<now-added?'#afe2ef':'#ffce70');
+    line(166,27,166,59,ink,{'stroke-dasharray':'3 2'});
+    text(91,80,'はじめ');text(222,80,'あとから');
+    for(let i=0;i<now-added;i++)dot(33+26*i,108,10,'#afe2ef');
+    line(168,93,168,123,ink,{'stroke-dasharray':'3 2'});
+    for(let i=0;i<added;i++)dot(200+24*i,108,10,'#ffce70');
+    text(85,147,'のこる '+(now-added)+'こ');text(235,147,added+'こ 出す');
+  }else{
+    text(55,22,'はじめ');text(245,22,'いま');
+    // A single box at two times. The lid hides the unknown number.
+    rect(3,33,104,74,known?'#f2fafb':'#d9e2ed');rect(193,33,104,74,'#f2fafb');
+    text(55,known?55:77,before+'こ');text(150,50,added+'こ');text(150,71,'入れた');
+    arrow(116,84,184);
+    text(245,55,now+'こ');
+    const beads=(x,n)=>{for(let i=0;i<n;i++)dot(x+19*(i%5),68+15*Math.floor(i/5),6,'#afe2ef');};
+    if(known)beads(17,before);
+    beads(207,now);
+  }
+  return svg;
+}
+
+function pollDiagram({groups,view}){
+  const example=view==='example',table=view==='table';
+  const desc=groups.map(([n,t],i)=>'AB'[i]+'班は全体 '+t+' 人のうち '+n+' 人が希望'+(example?'、'+(100*n/t)+'％':'')).join('。');
+  const {svg,line,rect,text,dot}=canvas(table?124:example?176:184,desc);
+  svg.style.fontSize='18px';
+  if(table){
+    rect(6,4,288,36,'#e1f2f4');
+    text(40,29,'班');text(123,29,'全体');text(233,29,'希望した人');
+    for(const x of [75,171])line(x,4,x,116);
+    for(const y of [78,116])line(6,y,294,y);
+    groups.forEach(([n,t],i)=>{
+      const y=65+i*38;
+      text(40,y,'AB'[i]);text(123,y,t+'人');text(233,y,n+'人');
+    });
+  }else if(example){
+    groups.forEach(([n,t],i)=>{
+      const y=30+i*84;
+      text(150,y-7,'AB'[i]+'班　'+t+'人中 '+n+'人　'+(100*n/t)+'％');
+      rect(20,y+4,260,36,'white');
+      rect(20,y+4,260*n/t,36,'#79ceca');
+      for(let j=1;j<10;j++)line(20+26*j,y+4,20+26*j,y+40);
+    });
+  }else{
+    dot(40,15,5,ink);text(163,21,'は 希望した人（1点1人）');
+    groups.forEach(([n,t],i)=>{
+      const y=53+i*78;
+      text(150,y,'AB'[i]+'班　全体 '+t+'人　希望 '+n+'人');
+      // Ten people per row, with the same spacing in both groups.
+      for(let k=0;k<t;k++)dot(42+24*(k%10),y+13+14*Math.floor(k/10),5,k<n?ink:'white');
+    });
+  }
+  return svg;
+}
+
 function compareBars({unit,levels,top,horizontal,allTicks,example,sum}){
   const label='図書室に来た人数の'+(horizontal?'横':'たて')+'の棒グラフ。0 から '+top*unit+' 人まで '+top+' ます。'+
     levels.map((n,i)=>(i+1)+'組は '+n+' ます').join('、')+'。'+
@@ -1681,6 +1775,9 @@ function mixedNumberDiagram({w,r,d,phase}){
 }
 
 export function renderQuestionDiagram(q){
+  if(q.boxTask)return {prompt:q.display,svg:['map','example'].includes(q.boxTask.view)?missingStart(q.boxTask):null};
+  if(q.undoTask)return {prompt:q.display,svg:['flow','undo','example'].includes(q.undoTask.view)?undoStory(q.undoTask):null};
+  if(q.pollTask)return {prompt:q.display,svg:pollDiagram(q.pollTask)};
   if(q.barTask)return {prompt:q.display,svg:compareBars(q.barTask)};
   if(q.bandTask)return {prompt:q.display,svg:bandDiagram(q.bandTask)};
   if(q.pairTask)return {prompt:q.display,svg:medianDiagram(q.pairTask)};
