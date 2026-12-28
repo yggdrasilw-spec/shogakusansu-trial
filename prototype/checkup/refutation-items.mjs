@@ -146,7 +146,7 @@ export function withRefutations(f){
 export function reviewLink(f,tip,registry,task){
   const r=f.review||f.quantityReview;
   const index=f.hypotheses.indexOf(tip);
-  const part=task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange)&&task.role==='transfer'?r.transfer:null;
+  const part=task?.practiceFigure?.partial||task?.triangle?.run<0||(task?.elapsed||task?.mean||task?.exchange||task?.decimalProduct)&&task.role==='transfer'?r.transfer:null;
   const topic=part?.topic||r.topics?.[index]||r.topic||f.topic,stage=part?.stage||r.stages?.[index]||r.stage||f.stage;
   const step=r.local?null:registry?.steps.find(([id,,...topics])=>id===stage&&topics.includes(topic));
   return {topic,step,guide:part?.guide||r.guides[index]||f.practice};
@@ -689,7 +689,50 @@ function withZeroExchange(f){
       example:{a:305,b:148,phase:'hundreds'}}};
 }
 
+// Keep the operands as written. The number of places on EACH side
+// changes across items. Only the integer coefficients are multiplied.
+function withDecimalProduct(f){
+  const pairs=[['0.34','0.6'],['0.7','0.23'],['0.8','0.47'],['1.6','0.32'],
+    ['5.7','0.4'],['0.8','1.35'],['0.9','0.06'],['0.7','5.4'],['1.6','0.75']];
+  const items=pairs.map(([left,right],i)=>{
+    const retry=i>=7,base=f.items[retry?i-3:i],probe=i===1||i===2;
+    const phase=i===1?'scale':i===2?'restore':base.role==='transfer'?'mass':'whole';
+    const [a,b]=[left,right].map(s=>Number(s.replace('.','')));
+    const [x,y]=[left,right].map(s=>10**s.split('.')[1].length);
+    const product=a*b,factor=x*y;
+    const formula=left+' × '+right;
+    const prompt=i===1?formula+' を\n'+a+' × '+b+' に変えました。\n答えはもとの何倍ですか。':
+      i===2?a+' × '+b+' ＝ '+product+' です。\n'+formula+' の答えは、\n'+product+' を何でわると求められますか。':
+      phase==='mass'?'1 m あたり '+left+' kg の\n'+(retry?'棒':'ロープ')+'があります。\n'+right+' m は何 kg ですか。':
+      formula+' はいくつ？';
+    const predictions=i===1?{H1:String(x)}:i===2?{H2:String(y)}:i<4?
+      {H1:String(product/x),H2:String(product/y)}:{};
+    const context=i===1?'整数に変えたときの積の倍率':i===2?'もとの積に戻すときのわる数':phase==='mass'?'長さと重さ':formula;
+    const q={...base,edition:14,quantity:true,decimalProduct:{left,right,phase},context,prompt,
+      display:prompt.replace(/(\d) (m|kg)\b/gu,'$1\u00a0$2'),format:probe?'integer':'decimal',
+      oracle:probe?'mul':'ratio',args:probe?[x,y]:[product,factor],answer:String(probe?factor:product/factor),
+      predictions,...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    if(!i)q.contrast={[predictions.H1]:2,[predictions.H2]:3};
+    if(probe)Object.assign(q,{component:true,purpose:i===1?'今回は、答えの大きさがどう変わるかを見ます。':'今回は、整数で計算した答えをもとに戻します。'});
+    if(i===3)q.purpose='別のかけ算で、全体の答えを確かめます。';
+    return q;
+  });
+  const hypotheses=['左の数を何倍にしたかだけで積を戻した場合','右の数を何倍にしたかだけで積を戻した場合'];
+  const title='小数どうしのかけ算';
+  const practice='整数にするために、左の数と右の数をそれぞれ何倍にしましたか。答えをもとに戻すにはどうしますか。';
+  return {...f,title,claim:title,items:items.slice(0,7),retryPair:items.slice(7),hypotheses,models:hypotheses.join('／'),
+    observedScope:'小数どうしのかけ算です。答えだけでは、小数点をどう決めたかは分かりません。',
+    practice,process:practice,
+    quantityReview:{stage:'decimal-multiplication/1',stages:['decimal-multiplication/1','decimal-multiplication/4'],
+      guides:['左を整数にしたあと、右の 0.3 も 3 に変えました。右を変えた分だけ、積はさらに何倍になりますか。',
+        '右の数を整数にした分を戻すとき、左の 0.24 を 24 にした分はどうしますか。'],
+      transfer:{stage:'decimal-multiplication/5',guide:'1 m で 0.24 kg のひもです。0.3 m は 1 m より短いですね。重さは 0.24 kg より重くなりますか、軽くなりますか。'},
+      lesson:['mulpen','整数のくり上がりを見直す'],
+      example:{left:'0.24',right:'0.3',phase:'guide'}}};
+}
+
 export function withQuantities(f){
+  if(f.code==='G5B2MUL')return withDecimalProduct(f);
   if(f.code==='G3B3BIGCALC')return withZeroExchange(f);
   if(f.code==='G3MCOL')return withColumnProduct(f);
   if(f.code==='G4B2DIV')return withDivisionWork(f);

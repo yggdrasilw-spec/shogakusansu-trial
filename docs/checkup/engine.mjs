@@ -471,6 +471,8 @@ function considerPractice(bank,s,f) {
   // Supplied products do not test fact recall. Exchanging a unit across
   // zero does not establish a gap in simpler three-digit calculations.
   if(f.items[0].columnProduct||f.items[0].exchange)return false;
+  // A scale error alone is not evidence of difficulty with integer products.
+  if(f.items[0].decimalProduct)return false;
   const allowed=hardPrerequisites[f.target]||[];
   const candidates=bank.families.filter(p=>allowed.includes(p.target)&&s.queue.includes(p.code)&&
     !s.seen.includes(p.items[0].id)&&p.grade<=f.grade&&p.grade>=f.grade-2);
@@ -720,13 +722,19 @@ export function transition(bank,input,action,args={},now=Date.now()) {
     case 'answer': {
       if(input.step!=='question'||!old) throw Error('wrong_screen');
       const reason=['reading','input','skip','guess','unsure','support'].includes(args.reason)?args.reason:null;
-      if((old.columnProduct||old.exchange)&&typeof args.value==='string'){
+      const wholeNumber=old.columnProduct||old.exchange||(old.decimalProduct&&old.component);
+      if(wholeNumber&&typeof args.value==='string'){
         const digits=args.value.normalize('NFKC').trim();
         if(/^\d{1,3}(,\d{3})+$/.test(digits))args={...args,value:digits.replaceAll(',','')};
       }
+      if(old.decimalProduct&&!old.component&&typeof args.value==='string'){
+        const digits=args.value.normalize('NFKC').trim();
+        if(/^\.\d+$/.test(digits))args={...args,value:'0'+digits};
+        if(digits.includes('/'))throw Error('invalid_input');
+      }
       const value=rational(args.value);
       const scored=!reason||reason==='support';
-      if((old.columnProduct||old.exchange)&&(scored||reason==='guess')&&value&&!/^\d+$/.test(args.value.normalize('NFKC').trim()))throw Error('invalid_input');
+      if(wholeNumber&&(scored||reason==='guess')&&value&&!/^\d+$/.test(args.value.normalize('NFKC').trim()))throw Error('invalid_input');
       if((old.elapsed||old.squareUnits)&&(scored||reason==='guess')&&value&&value[0]%value[1]!==0n)throw Error('invalid_input');
       if(old.divisionWork&&(scored||reason==='guess')&&value){
         const digits=args.value.normalize('NFKC').trim();

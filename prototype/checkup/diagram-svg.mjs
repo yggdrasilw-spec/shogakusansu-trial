@@ -522,7 +522,47 @@ function exchangeDiagram({a,b,phase}){
   return svg;
 }
 
+function decimalProductDiagram({left,right,phase}){
+  const whole=phase==='whole',restore=phase==='restore',guide=phase==='guide';
+  const [a,b]=[left,right].map(s=>Number(s.replace('.','')));
+  const problem=left+' かける '+right;
+  const integer=a+' かける '+b;
+  const [xScale,yScale]=[left,right].map(s=>10**s.split('.')[1].length);
+  const label=whole?problem+' の筆算':restore?integer+' は '+a*b+'。'+problem+' は '+a*b+' わる 空らん':
+    problem+' から '+integer+' へ。'+(guide?'左を'+xScale+'倍、右を'+yScale+'倍。':'答えは何倍になるか。');
+  const {svg,line,rect,text}=canvas(whole?105:172,label);
+  const number=(x,y,value)=>svg.append(svgNode('text',{x,y,'text-anchor':'middle','font-size':22,fill:ink},value));
+  if(whole){
+    for(const [s,y] of [[left,34],[right,76]]){
+      const digits=s.replace('.',''),places=s.split('.')[1].length;
+      [...digits].reverse().forEach((digit,i)=>number(212-42*i,y,digit));
+      svg.append(svgNode('circle',{cx:233-42*places,cy:y-2,r:3,fill:ink}));
+    }
+    number(86,76,'×');line(66,88,231,88,ink,{'stroke-width':2});
+    return svg;
+  }
+  const row=(y,l,r)=>{
+    rect(5,y-30,82,43,pale);rect(114,y-30,82,43,'#fff1cc');
+    number(46,y,l);number(101,y,'×');number(155,y,r);
+  };
+  if(restore){
+    row(38,a,b);row(143,left,right);
+    number(216,38,'＝');number(264,38,a*b);
+    number(216,143,'＝');text(263,140,a*b+' ÷ □');
+    text(150,87,'上の答えをもとに戻す');
+  }else{
+    row(38,left,right);row(143,a,b);
+    for(const [x,factor] of [[46,xScale],[155,yScale]]){
+      line(x,54,x,106);line(x-5,99,x,106);line(x+5,99,x,106);
+      if(guide)text(x+30,85,factor+'倍');
+    }
+    text(248,34,'もとの式');text(248,140,'整数の式');
+  }
+  return svg;
+}
+
 export function renderQuestionDiagram(q){
+  if(q.decimalProduct)return {prompt:q.display,svg:q.decimalProduct.phase==='mass'?null:decimalProductDiagram(q.decimalProduct)};
   if(q.exchange)return {prompt:q.display,svg:q.exchange.phase==='story'?null:exchangeDiagram(q.exchange)};
   if(q.columnProduct)return {prompt:q.display,svg:q.columnProduct.phase==='story'?null:productDiagram(q.columnProduct)};
   if(q.divisionWork)return {prompt:q.display,svg:divisionPrefix(q.divisionWork)};

@@ -41,7 +41,7 @@ function keepDraft() {
 }
 function prepareDraft(q) {
   if(draft.item===q.id)return;
-  draft={item:q.id,edition:q.edition,format:q.quantity&&!q.elapsed&&!q.squareUnits&&!q.divisionWork&&!q.columnProduct&&!q.exchange?'decimal':q.format,values:{},guess:false};
+  draft={item:q.id,edition:q.edition,format:q.quantity&&!q.elapsed&&!q.squareUnits&&!q.divisionWork&&!q.columnProduct&&!q.exchange&&!q.decimalProduct?'decimal':q.format,values:{},guess:false};
   if(!saved)return;
   try {
     const d=JSON.parse(sessionStorage.getItem(draftKey));
@@ -83,6 +83,7 @@ async function dispatch(action,args={},after) {
       const field=document.getElementById(id);
       const msg=current(bank,s).elapsed?'何分かを、整数で入れてください。「分」や「:」は入れません。':
         current(bank,s).squareUnits?'単位は右にあります。整数を、数字だけで入れてください。':
+        current(bank,s).decimalProduct?(current(bank,s).component?'整数を数字だけで入れてください。':'整数か小数を入れてください。式や単位は書きません。'):
         current(bank,s).exchange?'数字だけを入れてください。式や「こ」「まい」は書きません。':
         current(bank,s).columnProduct?'数字だけを入れてください。式や「まい」は書きません。':
         current(bank,s).divisionWork?.phase==='tens'?'商の全部ではなく、□ の数字を 1 つだけ入れてください。':
@@ -242,6 +243,8 @@ function fields(form,q) {
     bar.setAttribute('aria-hidden','true');
     out.append(bar);
     add('denominator','分母');
+  }else if(q.decimalProduct){
+    add('value',{scale:'もとの何倍',restore:'□ に入るわる数',whole:'答え（整数か小数）',mass:'重さ（数だけ）'}[q.decimalProduct.phase]);
   }else if(q.exchange){
     add('value',q.component?'□ に入る数（'+q.context+'）':'答え（数だけ）');
   }else if(q.columnProduct&&!suffix){
@@ -549,6 +552,7 @@ function summary(){
       item.append(el('p',again?'前の記録は残ります。練習で見直してから、新しい 2 問で自分で確かめられます。':
         f.items[0].squareUnits?'「練習を選ぶ」で 1 m² の中を見られます。「別の問題を試す」では、単位を直す向きも変わります。':
         f.items[0].exchange?'「練習を選ぶ」で別の例を見られます。自分で確かめるときは、新しいひき算と文章題を出します。':
+        f.items[0].decimalProduct?'「練習を選ぶ」で別の例を見られます。自分で確かめるときは、新しいかけ算と重さの問題を出します。':
         f.items[0].columnProduct?'「練習を選ぶ」で別の筆算を見直せます。自分で確かめるときは、新しい計算と文章題を出します。':
         f.items[0].divisionWork?'「練習を選ぶ」で別の筆算を見直せます。自分で確かめるときは、新しい 2 問で商を求めます。':
         f.items[0].triangle?'「練習を選ぶ」で図を見直せます。「別の問題を試す」では、新しい三角形を 2 問出します。':
@@ -580,14 +584,14 @@ function practice(){
   if(!f){summary();return;}
   const focus=f.code==='R'?percentPractice(s):null;
   const registry=typeof SansuDbLinks!=='undefined' ? SansuDbLinks : null;
-  const last=(f.items[0].ratioTask||f.items[0].triangle||f.items[0].elapsed||f.items[0].mean||f.items[0].exchange)&&s.answers.findLast(r=>r.code===f.code);
+  const last=(f.items[0].ratioTask||f.items[0].triangle||f.items[0].elapsed||f.items[0].mean||f.items[0].exchange||f.items[0].decimalProduct)&&s.answers.findLast(r=>r.code===f.code);
   const partial=last&&last.result!=='correct'&&[...f.items,...f.retryPair].find(q=>
-    q.id===last.item&&q.edition===last.edition&&(q.practiceFigure?.partial||q.triangle?.run<0||(q.elapsed||q.mean||q.exchange)&&q.role==='transfer'));
+    q.id===last.item&&q.edition===last.edition&&(q.practiceFigure?.partial||q.triangle?.run<0||(q.elapsed||q.mean||q.exchange||q.decimalProduct)&&q.role==='transfer'));
   const tip=contrastTip(f,s);
   // A requested hint follows that step even when there is no repeated pattern.
-  const lastWritten=(f.items[0].divisionWork||f.items[0].columnProduct||f.items[0].exchange)&&s.answers.findLast(row=>row.code===f.code);
+  const lastWritten=(f.items[0].divisionWork||f.items[0].columnProduct||f.items[0].exchange||f.items[0].decimalProduct)&&s.answers.findLast(row=>row.code===f.code);
   const hintStep=lastWritten?.reason==='hint'&&f.items.find(q=>q.id===lastWritten.item&&q.edition===lastWritten.edition&&q.component);
-  const guideKey=hintStep?f.hypotheses[(hintStep.divisionWork?.phase==='drop'||hintStep.columnProduct?.phase==='sum'||hintStep.exchange?.phase==='tens')?1:0]:tip;
+  const guideKey=hintStep?f.hypotheses[(hintStep.divisionWork?.phase==='drop'||hintStep.columnProduct?.phase==='sum'||hintStep.exchange?.phase==='tens'||hintStep.decimalProduct?.phase==='restore')?1:0]:tip;
   const reviewed=(f.review||f.quantityReview)&&reviewLink(f,guideKey,registry,partial);
   if(f.items[0].exchange&&!partial){
     const example={...f.quantityReview.example};
@@ -595,6 +599,12 @@ function practice(){
     body.append(el('p','練習用の別の式　305 − 148','note'),
       el('p',example.phase==='tens'?'百を 1 こくずした後で、十を 1 こくずします。':'まず、百を 1 こくずします。','note'),
       renderQuestionDiagram({exchange:example}).svg);
+  }
+  if(f.items[0].decimalProduct){
+    const example=f.quantityReview.example;
+    if(partial)body.append(el('p','練習用の別の問題　ひもの長さと重さ','note'));
+    else body.append(el('p','練習用の別の式　'+example.left+' × '+example.right,'note'),
+      renderQuestionDiagram({decimalProduct:example}).svg);
   }
   if(f.items[0].columnProduct){
     const example={...f.quantityReview.example};
@@ -657,6 +667,7 @@ function practice(){
     ? '関連する練習：'+pack.topics[f.topic].label+'（別タブ）'
     : step?'さんすうひとつずつで練習（別タブ）':'算数ステップで練習（別タブ）',href);
   const links=[out];
+  if(f.items[0].decimalProduct)links.push(link('筆算トレーニングの「自由練習」で 0.24 × 0.3 を入れる','https://yggdrasilw-spec.github.io/suji-ninshiki/kakezan.html'));
   if(f.items[0].exchange&&!partial)links.push(link('ひき算の筆算で「305－148」を選ぶ（横向きがおすすめ）','https://yggdrasilw-spec.github.io/suji-ninshiki/hikizan_hissan.html'));
   if(f.items[0].columnProduct)links.push(link('筆算トレーニングの「自由練習」で 51 × 12 を入れる','https://yggdrasilw-spec.github.io/suji-ninshiki/kakezan.html'));
   if(f.items[0].divisionWork){
