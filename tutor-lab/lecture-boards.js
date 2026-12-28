@@ -261,6 +261,14 @@ const variants={
  turntray:{"name":"回して 見る","heading":"回す","base":"readtray","reason":"入れ替えると数が変わる→目印付きの板を回して同じ玉を追う"},
  cuttray:{"name":"紙で かくす","heading":"紙","base":"readtray","reason":"片側だけ列数を掛ける→紙をずらし左右それぞれの全列を見る"},
  tenpacks:{"name":"10の 札で 見る","heading":"札","base":"bundle","reason":"束数で答えてしまう→10の札を数え、単位を個に戻す"},
+ storysign:{"name":"せんで みる","heading":"せん","base":"together","reason":"＋と−を取り違える→数の線で始点、向き、2回の移動を別々に追う"},
+ storyop:{"name":"テープで 見る","heading":"テープ","base":"storysign","reason":"数だけで記号を選ぶ→テープをつなぐ、外す、同じ長さを繰り返す"},
+ backpart:{"name":"テープで 見る","heading":"テープ","base":"storysign","reason":"増えたと聞いてさらに足す→今の全体に増えた部分が含まれていることを弧で示す"},
+ boxstory:{"name":"カードで 見る","heading":"カード","base":"backpart","reason":"□はいつも答えと思う→どこを隠すかで式の空所が移る。取り出す前なら足して戻す"},
+ tilepair:{"name":"テープで みる","heading":"テープ","base":"together","reason":"絵を全部数える→指定された二つの形だけテープにつなぐ"},
+ twoarrivals:{"name":"せんで みる","heading":"せん","base":"storysign","reason":"途中で計算を終える→数直線で1回目の終点を2回目の始点にする"},
+ swapadd:{"name":"テープで 見る","heading":"テープ","base":"tilepair","reason":"＋まで変える→二つの部分が逆になっても長さが同じことを示す"},
+ pairfirst:{"name":"テープで 見る","heading":"テープ","base":"twoarrivals","reason":"足し忘れ→先に囲む2群と残りの1群を同じ長さのテープで確認"},
  fixedshare:{"name":"ますで 見る","heading":"ます","base":"tblgrow","reason":"減れば反比例→人数と1人分をかけていつも全部の数か確かめる"},
  perbox:{"name":"帯で 見る","heading":"帯で","base":"division","reason":"箱数を総数で割る→分けるものと箱の数を色と単位で追う"},
  yardrate:{"name":"広さを 倍に","heading":"4ますで","base":"perbox","reason":"合計だけで判断→全体の数と1ますの数を隣に並べて比べる"},
@@ -403,6 +411,14 @@ function sequence(show,index,alt){
   case 'turntray':return turntrayStory(value,alt)
   case 'cuttray':return cuttrayStory(value,alt)
   case 'tenpacks':return tenpacksStory(value,alt)
+  case 'storysign':return storysignStory(value,alt)
+  case 'storyop':return storyopStory(value,alt)
+  case 'backpart':return backpartStory(value,alt)
+  case 'boxstory':return boxstoryStory(value,alt)
+  case 'tilepair':return tilepairStory(value,alt)
+  case 'twoarrivals':return twoarrivalsStory(value,alt)
+  case 'swapadd':return swapaddStory(value,alt)
+  case 'pairfirst':return pairfirstStory(value,alt)
   case 'fixedshare':return fixedshareStory(value,alt)
   case 'perbox':return perboxStory(value,alt)
   case 'yardrate':return yardrateStory(value,alt)

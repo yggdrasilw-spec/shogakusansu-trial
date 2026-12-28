@@ -138,5 +138,13 @@ const shows=[
  ["turntray","o2-mul-exchange","たてと 横を 入れかえる","むきを かえても 同じ 数","tb-o2-mul-exchange","multiply/4",[[3,2],[2,3],[3,3]],"同じ配列のまま囲む向きを変える。別の方法では敷板ごと90度回す。","multiply swap / pose22 / kakezan_wakeyou axes"],
  ["cuttray","o3-distributive","一つ分を 分ける","右も 左も 同じ 列の 数","tb-o3-distributive","multiply/6",[[6,3,4],[6,3,3],[6,4,3]],"どの列も同じ位置で切る。両側の列の数を保って部分ごとの数を合わせる。","kakezan_wakeyou showCutView drawTotals / multiply cols"],
  ["tenpacks","o2-tens-mul","十の 束で かける","束の 数から 全部の 数へ","tb-o2-tens-mul","multiply/8",[[2,3],[2,4],[4,4]],"10個の棒を1本と数え、箱の数を掛けてから個数に戻す。","kuraidorihyo drawJuuSingle / tradeTens / multiply tens"],
+ ["storysign","x1-read-expression","しきから おはなしへ","いれる と とりだす","tb-x1-read-expression","equation-scene/1",[[4,2],[4,-2],[6,-2]],"箱にある玉の数を決め、記号に合わせて2個を動かす。数直線では1ずつ進むか戻る。","foundation scene / tape-diagram intro.groups / bead29"],
+ ["storyop","x2-word-op-choice","お話から 式へ","合わせる・のこる・何組分","tb-x2-word-op-choice","choose-operation/1",[[4,3,0],[4,3,1],[4,3,2]],"4と3で、2群を合わせる、3個を取る、4個ずつ3組を並べる。個と組の違いを追う。","tape-diagram intro.tape / kakezan_ohajiki demoAdvance / foundation operation"],
+ ["backpart","o2-addsub-properties","ふえる 前に もどす","入れた 分だけ 出す","tb-o2-addsub-properties","diagram/3",[[7,2],[7,3],[9,3]],"今の玉から後で入れた分だけを戻し、残った数に同じ分を足して確かめる。","tape-diagram introJoin / DiagramData.problem whole steady / rangeArc"],
+ ["boxstory","x3-box-expression","□は どこの 数？","はじめ・動いた分・あと","tb-x3-box-expression","unknown-equation/2",[[5,3,0],[5,3,1],[5,3,2]],"5枚と3枚の同じ図で□を移し、増加と減少の場面で□を求める式とお話の式を分ける。","tape-diagram engine.rangeArc / RelationData.expression roles / DiagramData.slots"],
+ ["tilepair","x1-picture-to-expression","えから たしざんへ","まると しかくの タイル","tb-x1-picture-to-expression","combine/2",[[2,3,0],[2,4,0],[2,4,1]],"丸と四角を選び、まとまりごと動かして数を式に置く。最後は三角を残す。","CombineData targets / tape-diagram intro.groups / arc35"],
+ ["twoarrivals","o1-three-num","2かい もらう","とちゅうと さいご","s1-three-add","three/1",[[3,2,1],[3,2,3],[3,2,0]],"カードを2回受け取る。途中の5枚を次の出発点にし、最後が0枚なら動かない。","ThreeData.middle / app-56 runChain / storysign axis"],
+ ["swapadd","o2-add-exchange","足す 順番を かえる","同じ 二つの 部分","tb-o2-add-exchange","g2-inverse-parts/1",[[2,5],[5,2],[4,4]],"二つのまとまりを上下別の道で入れ替える。合計を保ち、最後に左の元の部分を取って残りを確かめる。","app-56 commitSwap / g2-number-operations inverseActivity / tape-diagram introJoin"],
+ ["pairfirst","o2-add-assoc","どの 二つを 先に？","順番は そのまま","tb-o2-add-assoc","strategy/1",[[6,4,3],[3,6,4],[13,7,2]],"カードの順は固定。隣り合う二つを枠で示し、どちらを先に足しても合計が同じことを見せる。","app-56 renderQuantityGrouping / StrategyData.work / arc35"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows
