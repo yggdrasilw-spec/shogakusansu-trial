@@ -106,5 +106,13 @@ const shows=[
  ["edgegap","g4-lines-planes","辺と 面の あいだ","どこで ふれるかな","tb-g4-lines-planes","solid-space/5",[[0],[1],[2]],"机に置いた箱で底の面と1本の辺を見る。別の見方では正面から両端の高さを比べる。","BoxViewer.draw / grade-four-solids.js edgesTask"],
  ["twocaps","g5-prism-cylinder","底面を 見つける","ねかせても 両はしに ある","tb-g5-prism-cylinder","prisms-cylinders/2",[[3],[5],[0]],"両端の合同な形と間の面を見せ、向きを変えても底面を追う。もう一つは片端がとがる立体との対比。","grade-five-solid.js prismView / BoxViewer"],
  ["wrapwalls","g5-prism-net","角柱を ひらく","底面の 辺と 側面","tb-g5-prism-net","prisms-cylinders/4",[[3],[4],[5]],"底面の辺を1本ずつ帯に伸ばして側面を対応させる。別の見方では開いた帯にふたと底を付ける。","grade-five-solid.js netView / hako-net.js"],
+ ["perbox","r5-unitize-per1","1箱あたりの 数","同じ数ずつ わける","tb-r5-unitize-per1","unit-speed/2",[[6,2],[12,4],[8,4]],"りんごを1周ずつ配り、1箱に印を付ける。別の見方は全体の帯を箱の数に等分して1区切りを取り出す。","kuraberareru-unit-concept.js equalize / lecture-boards.js fruit"],
+ ["yardrate","r5-per-unit","広さを そろえる","1ますの こみぐあい","s5-unit","unit-speed/1",[[4,3,2,4],[4,3,2,3],[4,3,2,2]],"各小屋でうさぎをならし、同じ面積のますを抜き出す。別の見方は小さい小屋をもう一つ写して同じ広さで比べる。","kuraberareru.html visualPen / commonAreaPen"],
+ ["pacecar","r5-speed","1秒で くらべる","道のりと 時間を 見る","s5-speed","unit-speed/5",[[6,2,8,4],[4,2,8,4],[4,2,12,4]],"道のりを秒数で区切り、1秒分だけ車を走らせる。別の見方は2秒間の並走で止める。","kuraberareru-unit-finish.js raceTrack / grade-five-measure.js motion"],
+ ["triptime","r5-speed-three","何秒で つくのかな","1秒の 道のりを 数える","tb-r5-speed-three","unit-speed/8",[[9,3],[12,3],[12,4]],"等速の車を1秒ずつ動かし距離を刻む。別の見方は距離と時間の二重数直線でかけ算に戻す。","kuraberareru-unit-finish.js travelScene / drawNumberLines"],
+ ["switchref","r4-base-comparison","もとを 入れかえる","どちらを 1倍に するか","tb-r4-base-comparison","multiples/6",[[4,8],[8,4],[6,6]],"2本のリボンの端をそろえ、1倍の印を動かす。二重数直線では同じ長さがどの倍に対応するかを追う。","wariai-lab swapButton / tape-diagram percentView"],
+ ["goalpct","r5-percent","100％の 目じるし","目標と くらべる","s5-percent","percentage-ratio/3",[[20,5],[20,20],[20,30]],"目標の20mに旗を立て、走った距離を重ねる。別の見方は1％のます100個と追加の50個で表す。","wariai-tokikata-lab diagramHTML tape / one"],
+ ["warimark","r5-percent-expression","小数・％・歩合","同じ 大きさの 別の よび方","tb-r5-percent-expression","percentage-ratio/4",[[30],[35],[125]],"100ますで10個の束とばらを示す。別の見方では1本の帯の同じ端に小数、％、割・分の読みを付ける。","wariai-lab notation / wariai-tokikata-lab cycleFormat"],
+ ["findbase","r5-ratio-meaning","100％に もどす","もとの 長さを 見つける","s5-base","percentage-ratio/6",[[10,50],[18,75],[36,150]],"既知の長さを25％ずつに等分し4区間分を構成する。別の見方は量と割合の2本の線から1倍に戻し、逆向きに確かめる。","wariai-tokikata-lab setUnknown / tape-diagram percentView"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows

@@ -234,6 +234,14 @@ const variants={
  edgegap:{"name":"前から 見る","heading":"前から","base":"slideguide","reason":"面の上の辺も平行と捉える→机とのすき間を見る"},
  twocaps:{"name":"先が とがると","heading":"見くらべ","base":"foldpair","reason":"見えた面1枚で柱と判断→反対側と側面を見比べる"},
  wrapwalls:{"name":"帯から 作る","heading":"帯から","base":"twocaps","reason":"底面が1枚だけ、側面の数に迷う→上下の開口部を一つずつふさぐ"},
+ switchref:{"name":"数直線で 見る","heading":"数直線","base":"times","reason":"長い方がいつも基準→AとBの長さを保ったまま1倍の印だけを移す"},
+ goalpct:{"name":"ますで 見る","heading":"ます","base":"switchref","reason":"100％を上限と考える→同じ目標を通過した先にも同じ大きさの区切りを置く"},
+ warimark:{"name":"帯で 見る","heading":"帯","base":"goalpct","reason":"35％を3.5と読む→10ますで1割、1ますで1分を分けて示す"},
+ findbase:{"name":"2本の 線で","heading":"線","base":"goalpct","reason":"既知の長さに割合をかける→既知は何区間か、100％は何区間かを分けて追う"},
+ perbox:{"name":"帯で 見る","heading":"帯で","base":"division","reason":"箱数を総数で割る→分けるものと箱の数を色と単位で追う"},
+ yardrate:{"name":"広さを 倍に","heading":"4ますで","base":"perbox","reason":"合計だけで判断→全体の数と1ますの数を隣に並べて比べる"},
+ pacecar:{"name":"2秒で みる","heading":"並走","base":"perbox","reason":"遠くまで行った車を選ぶ→同じ時刻にそろえて位置を比べる"},
+ triptime:{"name":"数直線で 見る","heading":"数直線","base":"pacecar","reason":"時間を求めるときにかける→何区間で届くかと区間数×速さの往復"},
  straightcorners:{"name":"上の 頂点へ 回す","heading":"平行な 線","base":"zeroray","reason":"角の和を暗記→両端と頂点の角で半回転を埋める"},
  faircut:{"name":"チョコで みる","heading":"チョコ","base":"match","reason":"切れの数だけで判断→端を合わせるか一対一に配る"},
  halfmark:{"name":"数直線で みる","heading":"数直線","base":"redivide","reason":"分子だけで判断→1/2と一致する目盛りを探す"},
@@ -344,6 +352,14 @@ function sequence(show,index,alt){
   case 'edgegap':return edgegapStory(value,alt)
   case 'twocaps':return twocapsStory(value,alt)
   case 'wrapwalls':return wrapwallsStory(value,alt)
+  case 'switchref':return switchrefStory(value,alt)
+  case 'goalpct':return goalpctStory(value,alt)
+  case 'warimark':return warimarkStory(value,alt)
+  case 'findbase':return findbaseStory(value,alt)
+  case 'perbox':return perboxStory(value,alt)
+  case 'yardrate':return yardrateStory(value,alt)
+  case 'pacecar':return pacecarStory(value,alt)
+  case 'triptime':return triptimeStory(value,alt)
   case 'straightcorners':return straightcornersStory(value,alt)
   case 'faircut':return faircutStory(value,alt)
   case 'halfmark':return halfmarkStory(value,alt)
