@@ -10,6 +10,12 @@ export function rational(raw) {
 }
 const equal = (a,b) => a && b && a[0]*b[1] === b[0]*a[1];
 export const equalValue = (a,b) => !!equal(rational(a),rational(b));
+// Only lowest-terms tasks ask for a particular written fraction.
+function matchesForm(q,expected,actual){
+  if(q.oracle!=='lowestTerms')return equalValue(expected,actual);
+  const a=rational(expected),b=rational(actual);
+  return !!a&&!!b&&a[0]===b[0]&&a[1]===b[1];
+}
 export function oracle({oracle:op,args}) {
   const values = args.map(BigInt);
   const [a,b,c,d] = values;
@@ -59,6 +65,12 @@ export function oracle({oracle:op,args}) {
       const index=[0,1,2].find(i=>values[2+i*3]===1n&&values[3+i*3]===a&&values[4+i*3]===b);
       return [BigInt(index+1),1n];
     }
+    case 'groupsOf': return [a/b,1n];
+    case 'lowestTerms': {
+      let x=a,y=b;
+      while(y)[x,y]=[y,x%y];
+      return [a/x,b/x];
+    }
     case 'mixedRemainder': return [a%b,1n];
     case 'units': return [a*b+c,1n];
     case 'balance': return [a+b-c,1n];
@@ -100,14 +112,18 @@ export function oracle({oracle:op,args}) {
 const split = (q,hypotheses) => {
   const values={ordinary:q.answer,...q.predictions};
   const known=hypotheses.filter(h=>rational(values[h]));
-  return known.flatMap((a,i)=>known.slice(i+1).filter(b=>!equalValue(values[a],values[b]))).length;
+  return known.flatMap((a,i)=>known.slice(i+1).filter(b=>!matchesForm(q,values[a],values[b]))).length;
 };
 export function chooseProbe(family, answer) {
   // A reviewed contrast varies just the part implicated by this response.
   const plan=family.items[0].contrast;
-  const contrast=plan&&Object.entries(plan).find(([v])=>equalValue(v,answer));
+  // Any unfinished equivalent answer warrants a check of when to stop.
+  // The halving hypothesis still requires the specific written pair.
+  const anchor=family.items[0];
+  if(anchor.reduction&&equalValue(anchor.answer,answer)&&!matchesForm(anchor,anchor.answer,answer))return family.items[2];
+  const contrast=plan&&Object.entries(plan).find(([v])=>matchesForm(family.items[0],v,answer));
   if(contrast&&family.items[contrast[1]-1]?.role==='probe')return family.items[contrast[1]-1];
-  const matching=Object.keys(family.items[0].predictions).filter(h=>equalValue(family.items[0].predictions[h],answer));
+  const matching=Object.keys(family.items[0].predictions).filter(h=>matchesForm(family.items[0],family.items[0].predictions[h],answer));
   const priority=['ordinary',...matching];
   const all=['ordinary','H1','H2'];
   return family.items.filter(q=>q.role==='probe').sort((a,b)=>split(b,priority)-split(a,priority)||split(b,all)-split(a,all))[0];
@@ -480,6 +496,8 @@ function considerPractice(bank,s,f) {
   if(f.items[0].fractionProduct)return false;
   // Counting the fractional pieces does not test addition or classification.
   if(f.items[0].mixedNumber)return false;
+  // Unfinished simplification is not evidence of a fraction comparison error.
+  if(f.items[0].reduction)return false;
   const allowed=hardPrerequisites[f.target]||[];
   const candidates=bank.families.filter(p=>allowed.includes(p.target)&&s.queue.includes(p.code)&&
     !s.seen.includes(p.items[0].id)&&p.grade<=f.grade&&p.grade>=f.grade-2);
@@ -610,7 +628,7 @@ export function contrastTip(f,s){
   if((f.review||f.quantityReview)&&(rows.some(r=>r.result!=='wrong'||r.matches?.length!==1)||
     chooseProbe(f,qs[0].predictions[rows[0].matches[0]])!==qs[1]))return null;
   const fits=['H1','H2'].filter(key=>rows.every((r,i)=>r.result==='wrong'?r.matches?.includes(key):
-    equalValue(qs[i].predictions[key],qs[i].answer)));
+    matchesForm(qs[i],qs[i].predictions[key],qs[i].answer)));
   return fits.length===1&&new Set(rows.filter(r=>r.result==='wrong').map(r=>r.context)).size>=2?
     f.hypotheses[fits[0]==='H1'?0:1]:null;
 }
@@ -645,6 +663,7 @@ export function observation(bank,s,code,now) {
   const status=delayed ? 'delayed' : pair ? 'independent' : supported.length||practice.length ? 'supported' : observed.length ? 'more' : 'unseen';
   return {status,attempts:observed.length,correct:observed.filter(e=>e.result==='correct').length,
     focusAttempts:own.length,focusCorrect:own.filter(e=>e.result==='correct').length,
+    ...(f.items[0].reduction?{unfinished:own.filter(e=>e.sameValue).length}:{}),
     component:rows.find(e=>e.component),
     focusWrong:own.filter(e=>e.result==='wrong').length,
     focusSupported:focusSupport.length,focusSupportedCorrect:focusSupport.filter(e=>e.result==='supported_correct').length,
@@ -729,7 +748,7 @@ export function transition(bank,input,action,args={},now=Date.now()) {
     case 'answer': {
       if(input.step!=='question'||!old) throw Error('wrong_screen');
       const reason=['reading','input','skip','guess','unsure','support'].includes(args.reason)?args.reason:null;
-      const wholeNumber=!!old.mixedNumber||old.columnProduct||old.exchange||(old.decimalProduct&&old.component)||old.decimalQuotient?.phase==='pieces'||old.fractionProduct?.phase==='bottom';
+      const wholeNumber=old.reduction?.phase==='groups'||!!old.mixedNumber||old.columnProduct||old.exchange||(old.decimalProduct&&old.component)||old.decimalQuotient?.phase==='pieces'||old.fractionProduct?.phase==='bottom';
       if(wholeNumber&&typeof args.value==='string'){
         const digits=args.value.normalize('NFKC').trim();
         if(/^\d{1,3}(,\d{3})+$/.test(digits))args={...args,value:digits.replaceAll(',','')};
@@ -749,12 +768,16 @@ export function transition(bank,input,action,args={},now=Date.now()) {
         if(!/^\d+$/.test(digits)||digits.length>limit)throw Error('invalid_input');
       }
       if((scored||reason==='guess')&&(!value||old.choices&&!old.choices.some(choice=>equalValue(choice,args.value)))) throw Error('invalid_input');
-      const correct=equal(value,oracle(old));
+      const simplify=old.oracle==='lowestTerms';
+      if(simplify&&(scored||reason==='guess')&&!args.value.normalize('NFKC').includes('/'))throw Error('invalid_input');
+      const expected=oracle(old),same=equal(value,expected);
+      const correct=same&&(!simplify||value[1]===expected[1]);
       const result=scored ? (reason==='support'?'supported_':'')+(correct?'correct':'wrong') : 'held';
       const phase=phaseFor(old);
-      const matches=result==='wrong'?Object.keys(old.predictions||{}).filter(key=>equalValue(old.predictions[key],args.value)):[];
+      const matches=result==='wrong'?Object.keys(old.predictions||{}).filter(key=>matchesForm(old,old.predictions[key],args.value)):[];
       s.answers.push({code:s.focus,item:old.id,context:old.context,phase,result,reason,revision:s.revision,at:now,
         ...(old.edition?{edition:old.edition}:{}),
+        ...(scored&&same&&!correct?{sameValue:true}:{}),
         ...(old.component?{component:true}:{}),
         ...(matches.length?{matches}:{})});
       if(phase==='diagnostic') {

@@ -94,7 +94,7 @@ test('invalid entries do not advance the diagnosis and a single correct quantity
   }
 });
 test('pre-update drafts keep the old arithmetic and cannot generate new tips or spurious choice warnings',()=>{
-  for(const f of [...families,...ratios,triangle,elapsed,...means,squares,division,product,exchange,decimals,quotients,fractionDivision,fractionProduct,mixedNumbers])for(const key of ['H1','H2']){
+  for(const f of [...families,...ratios,triangle,elapsed,...means,squares,division,product,exchange,decimals,quotients,fractionDivision,fractionProduct,mixedNumbers,reduction])for(const key of ['H1','H2']){
     const r=run(f);r.answer(r.q.predictions[key]);
     delete r.s.activeEdition;
     const old=r.q;assert.equal(old,f.items.find(q=>q.id===old.id).legacy);
@@ -365,6 +365,98 @@ test('column exchange practice, external links, and hints never count as indepen
   }
 });
 const quotients=bank.families.find(f=>f.code==='G5DIVCALC');
+const reduction=bank.families.find(f=>f.code==='G5REDUCE');
+test('simplification checks lowest terms independently, and only the grouping probe requests an integer',()=>{
+  const tasks=[...reduction.items,...reduction.retryPair];
+  const files=fs.readdirSync(new URL('../docs/topics/',import.meta.url)).filter(n=>n.startsWith('c-reduce.'));
+  assert.equal(files.length,1);
+  const excluded=new Set(read('../topics/'+files[0]).rows.map(({parameters:{n,d,k}})=>n*k+'/'+d*k));
+  for(const q of reduction.items)excluded.add(q.legacy.prompt.match(/\d+\/\d+/)[0]);
+  for(const key of ['2/6','3/6','4/8','8/12','6/14','12/18'])excluded.add(key);
+  for(const d of [5,7,11,13])for(const k of [2,3,4])for(const n of [1,2,3,4])excluded.add(n*k+'/'+d*k);
+  const keys=['5/12','3','4/9','3/5','5/8','2/5','4/11','5/7','3/4'];
+  for(const [i,q] of tasks.entries()){
+    const {n,d,phase}=q.reduction,key=n+'/'+d;
+    assert.ok(!excluded.has(key),key);excluded.add(key);
+    assert.equal(q.edition,19);assert.equal(q.answer,keys[i]);
+    const [a,b]=E.oracle(q).map(Number);
+    assert.equal(b===1?String(a):a+'/'+b,keys[i]);
+    assert.equal(!!q.component,i===1||i===2);
+    assert.equal(M.responseUnit({...q,format:'decimal'}),i===1?'組':null);
+    assert.equal(phase==='strip',i===5||i===8);
+    if(i===1){assert.equal(a*5,d);assert.equal(n,10);continue;}
+    assert.equal(q.format,'fraction');assert.equal(n*b,d*a);
+    for(let j=2;j<=a;j++)assert.ok(a%j||b%j);
+    if(i===0||i===3){
+      assert.ok(!E.equalValue(q.predictions.H1,key));
+      assert.ok(E.equalValue(q.predictions.H2,key));
+      assert.notEqual(q.predictions.H2,q.answer);
+      if(i===0)assert.equal(E.chooseProbe(reduction,q.predictions.H2),tasks[2]);
+    }
+  }
+});
+test('only written halves across a full three-item contrast support a tip, not equal ratios or held answers',()=>{
+  const f=reduction;
+  for(const [a,b,c] of [['15/72','3','21/70'],['15/36','4/9','21/35'],['15/36','8/18','21/35'],
+    ['15/36','12/27','3/5'],['15/72','15','21/35'],['5/24','15','21/70'],['15/36','12/27','9/15']]){
+    const r=run(f);r.answer(a);r.answer(b);r.answer(c);assert.equal(r.tip,null);assert.equal(r.o.focusAttempts,2);
+  }
+  for(const [a,i,b,c] of [['１５／７２',1,'１５','21/70'],['１５／３６',2,'12/27','21/35']]){
+    for(const mode of ['match','hint','reading','input','unsure','support','guess','skip']){
+      const r=run(f);r.answer(a);assert.equal(r.q,f.items[i]);assert.equal(r.tip,null);
+      assert.equal(!!r.s.answers[0].sameValue,i===2);
+      for(const v of (i===1?['15/1','15組','3.0']:['0.4','4','4/0','3/']))assert.throws(()=>r.answer(v),/invalid_input/);
+      assert.equal(r.s.answers.length,1);
+      if(mode==='hint')r.act('hint');else r.answer(b,mode==='match'?null:mode);
+      assert.equal(r.tip,null);assert.equal(r.o.focusAttempts,1);
+      if(r.q){assert.equal(r.q,f.items[3]);r.answer(c);}
+      assert.equal(r.tip,mode==='match'?f.hypotheses[i-1]:null);
+      assert.equal(r.o.pendingDate,null);
+    }
+    const r=run(f),survey=E.transition(bank,E.create(),'start',{grade:5,revision:0},t);
+    Object.assign(r.s,{scope:survey.scope,queue:['G5FEQ'],routing:{...survey.routing,frontier:5,
+      why:{kind:'breadth',to:f.code,item:r.q.id},tallies:{5:{anchors:1,correct:0}}}});
+    for(const n of [a,b,c])r.answer(n);
+    assert.equal(r.s.routing.practice.code,f.code);assert.equal(r.s.routing.detours,0);
+  }
+});
+test('a different equivalent response has partial evidence without a halving diagnosis',()=>{
+  for(const v of ['10/24','30/72','50/120']){
+    const r=run(reduction);r.answer(v);
+    assert.equal(r.q,reduction.items[2]);
+    assert.equal(r.o.unfinished,1);
+    const row=r.s.answers[0];assert.equal(row.result,'wrong');assert.equal(row.sameValue,true);
+    assert.equal(row.matches,undefined);assert.equal(r.tip,null);assert.equal(r.o.focusCorrect,0);
+  }
+  const r=run(reduction);r.answer('０５／０１２');assert.equal(r.o.focusCorrect,1);
+  const other=run(fractionProduct);other.answer('42/320');assert.equal(other.o.focusCorrect,1);
+});
+test('a simplified fraction and a fresh shaded strip are required before the delayed check',()=>{
+  const f=reduction,code=f.code;
+  for(const second of [false,true])for(const mode of ['wrong','hint','input','reading','support','guess','unsure']){
+    const r=run(f);r.answer('5/12');assert.equal(r.o.status,'more');
+    r.act('independent',{code});if(second)r.answer('5/8');
+    if(mode==='hint')r.act('hint');else if(mode==='wrong')r.answer(second?'4/10':'10/16');else r.answer(r.q.answer,mode);
+    assert.equal(r.o.pendingDate,null);
+    if(r.s.step==='summary')r.act('practice',{code});
+    const n=r.s.answers.length;r.act('external');assert.equal(r.s.answers.length,n);
+    r.act('independent',{code});
+    for(const q of f.retryPair){assert.equal(r.q,q);assert.equal(r.o.pendingDate,null);r.answer(q.answer);}
+    const due=t+2*E.DAY;
+    assert.equal(r.o.status,'independent');assert.equal(r.o.pendingDate,due);
+    const later=at=>E.transition(bank,r.s,'delayed',{revision:r.s.revision,code},at);
+    assert.throws(()=>later(due-1),/not_due/);
+    const d=later(due);assert.equal(E.current(bank,d),f.items[6]);
+    const done=E.transition(bank,d,'answer',{revision:d.revision,value:'4/11',reason:second?'support':null},due);
+    assert.equal(E.observation(bank,done,code,due).status,second?'independent':'delayed');
+  }
+  const r=run(f);r.answer('5/12');
+  for(const pair of [f.items.slice(4,6),f.retryPair]){
+    r.act('independent',{code});assert.equal(r.q,pair[0]);r.answer(pair[0].answer);r.act('hint');
+  }
+  assert.equal(E.nextCheck(f,r.s,bank),undefined);assert.equal(r.o.pendingDate,null);
+});
+
 const mixedNumbers=bank.families.find(f=>f.code==='G4B3MIX');
 test('mixed numbers preserve the same unit in both directions and separate tests from worked examples',()=>{
   const tasks=[...mixedNumbers.items,...mixedNumbers.retryPair];

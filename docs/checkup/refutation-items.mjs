@@ -889,7 +889,48 @@ function withMixedNumber(f){
       examples:[{w:1,r:2,d:7,phase:'split'},{w:1,r:5,d:6,phase:'steps'},{w:1,r:4,d:9,phase:'group'}]}};
 }
 
+// Equivalent values and finished reductions are separate observations.
+// The two branches compare written numerators and denominators, not ratios.
+function withReduction(f){
+  const specs=[
+    [30,72,6],[10,15,5],[24,54,6],[42,70,14],[25,40,5],
+    [10,25,5],[24,66,6],[30,42,6],[15,20,5],
+  ];
+  const tasks=specs.map(([n,d,g],i)=>{
+    const retry=i>=7,base=f.items[retry?i-3:i],probe=i===1||i===2;
+    const phase=i===1?'groups':i===2?'continue':base.role==='transfer'?'strip':'reduce';
+    const display=i===1?'色の部分を 5 こずつ まとめると 2 組です。帯全体を 同じように まとめると 何組ですか。':
+      i===2?'一度、2 で わりました。最後の答えを 分数で 書きましょう。まだ約分できれば 続けます。':
+      phase==='strip'?'色の部分は 帯全体の どれだけですか。これ以上 約分できない 分数で 書きましょう。':
+      '大きさを 変えずに、これ以上 約分できない 分数に しましょう。';
+    const context=i===1?'帯全体の組の数':i===2?'一度わった後の分数':(phase==='strip'?'帯の色の部分 ':'')+n+'/'+d;
+    const prompt=display+'\n'+(phase==='strip'||i===1?d+' 等分したうち '+n+' こに色がついています。':
+      n+'/'+d+(i===2?' ＝ '+n/2+'/'+d/2:''));
+    const predictions=i===1?{H1:String(d)}:i===2?{H2:n/2+'/'+d/2}:
+      i<4?{H1:n/2+'/'+d,H2:n/2+'/'+d/2}:{};
+    const q={...base,quantity:true,edition:19,context,display,prompt,predictions,
+      reduction:{n,d,phase},format:i===1?'integer':'fraction',
+      oracle:i===1?'groupsOf':'lowestTerms',args:i===1?[d,g]:[n,d],answer:i===1?String(d/g):n/g+'/'+d/g,
+      ...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    if(i===0)q.contrast={[predictions.H1]:2,[predictions.H2]:3};
+    if(probe)Object.assign(q,{component:true,purpose:i===1?'色のない部分も ふくめて 数えます。':'途中の式から 考えます。'});
+    if(i===3)q.purpose='別の分数でも 確かめます。';
+    return q;
+  });
+  const title='分数の約分';
+  const hypotheses=['分子を半分にして、分母をもとのまま残した場合','一度 2 でわったところで止めた場合'];
+  const practice='上と下の帯は 同じ長さです。2 こずつ まとめると、色の部分は 何組、帯全体は 何組ですか。';
+  return {...f,title,claim:title,practice,process:practice,items:tasks.slice(0,7),retryPair:tasks.slice(7),
+    hypotheses,models:hypotheses.join('／'),
+    observedScope:'同じ大きさを保つことと、最後まで約分することを確かめます。答えだけで理由は決まりません。',
+    quantityReview:{stage:'fraction-add-subtract/2',
+      guides:[practice,'2 こずつ まとめた下の帯を見ます。色の部分も 帯全体も、もう一度 同じ数ずつ まとめられますか。'],
+      lesson:['reduce','「約分」の説明を見る'],
+      examples:[{n:6,d:16,phase:'pair'},{n:16,d:20,phase:'again'}]}};
+}
+
 export function withQuantities(f){
+  if(f.code==='G5REDUCE')return withReduction(f);
   if(f.code==='G4B3MIX')return withMixedNumber(f);
   if(f.code==='G6FMUL')return withFractionProduct(f);
   if(f.code==='G6FDIV')return withFractionDivisor(f);

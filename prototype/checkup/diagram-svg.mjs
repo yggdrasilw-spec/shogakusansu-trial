@@ -707,6 +707,32 @@ function fractionDivisorDiagram({a,b,c,d,phase}){
   return svg;
 }
 
+function reductionDiagram({n,d,phase}){
+  if(phase==='reduce'||phase==='continue'){
+    const more=phase==='continue';
+    const {svg,line}=canvas(80,d+' 分の '+n+(more?' は '+d/2+' 分の '+n/2:''));
+    const {mark,frac}=fractionMarks(svg,line);
+    frac(more?86:150,40,n,d);
+    if(more){mark(150,40,'＝');frac(214,40,n/2,d/2);}
+    return svg;
+  }
+  const guide=phase==='pair'||phase==='again';
+  const {svg,text,line,rect}=canvas(guide?164:88,'帯を '+d+' 等分。左から '+n+' こに色。'+
+    (guide?'下は同じ長さの帯を 2 こずつまとめたもの。':''));
+  const band=(y,k)=>{
+    const width=270/d*k;
+    for(let i=0;i<d/k;i++)rect(15+i*width,y,width,32,i<n/k?'#65b9cb':'#fff');
+  };
+  text(150,20,d+' 等分したうち 色は '+n+' こ');
+  band(32,1);
+  if(guide){
+    line(15+270*n/d,64,15+270*n/d,119,ink,{'stroke-dasharray':'3 3'});
+    text(n*2>d?97:204,96,'2 こずつ ↓');
+    band(119,2);
+  }
+  return svg;
+}
+
 function mixedNumberDiagram({w,r,d,phase}){
   const n=w*d+r,spoken=w+' と '+d+' 分の '+r;
   if(phase==='whole'||phase==='reverse'){
@@ -760,6 +786,7 @@ function mixedNumberDiagram({w,r,d,phase}){
 }
 
 export function renderQuestionDiagram(q){
+  if(q.reduction)return {prompt:q.display,svg:reductionDiagram(q.reduction)};
   if(q.mixedNumber)return {prompt:q.display,svg:mixedNumberDiagram(q.mixedNumber)};
   if(q.fractionProduct)return {prompt:q.display,svg:fractionProductDiagram(q.fractionProduct)};
   if(q.fractionDivisor)return {prompt:q.display,svg:fractionDivisorDiagram(q.fractionDivisor)};

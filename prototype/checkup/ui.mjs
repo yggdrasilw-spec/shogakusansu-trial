@@ -41,7 +41,7 @@ function keepDraft() {
 }
 function prepareDraft(q) {
   if(draft.item===q.id)return;
-  draft={item:q.id,edition:q.edition,format:q.quantity&&!q.mixedNumber&&!q.elapsed&&!q.squareUnits&&!q.divisionWork&&!q.columnProduct&&!q.exchange&&!q.decimalProduct&&!q.decimalQuotient&&!q.fractionDivisor&&(!q.fractionProduct||q.fractionProduct.phase==='change')?'decimal':q.format,values:{},guess:false};
+  draft={item:q.id,edition:q.edition,format:q.quantity&&!q.reduction&&!q.mixedNumber&&!q.elapsed&&!q.squareUnits&&!q.divisionWork&&!q.columnProduct&&!q.exchange&&!q.decimalProduct&&!q.decimalQuotient&&!q.fractionDivisor&&(!q.fractionProduct||q.fractionProduct.phase==='change')?'decimal':q.format,values:{},guess:false};
   if(!saved)return;
   try {
     const d=JSON.parse(sessionStorage.getItem(draftKey));
@@ -90,6 +90,7 @@ async function dispatch(action,args={},after) {
         current(bank,s).divisionWork?.phase==='tens'?'商の全部ではなく、□ の数字を 1 つだけ入れてください。':
         current(bank,s).divisionWork?.phase==='drop'?'？ に入る数だけを、1 けたか 2 けたで入れてください。':
         current(bank,s).divisionWork?'数字だけで入れてください。式や「あまり」は書きません。':
+        current(bank,s).reduction?.phase==='groups'?'組の数だけを 数字で入れてください。':
         current(bank,s).mixedNumber?'数字だけを 入れましょう。分数の形や「こ」は 書きません。':
         current(bank,s).fractionProduct?.phase==='bottom'?'分母を数字だけで入れてください。':
         (current(bank,s).fractionDivisor||current(bank,s).fractionProduct)&&!fraction?'整数か小数を入れてください。分数は「分数で入力する」で書けます。':
@@ -229,7 +230,7 @@ function fields(form,q) {
     if(fraction){
       label.htmlFor=id;
       label.className='fraction-field-name';
-      if(q.fractionDivisor||q.fractionProduct)input.placeholder=text;
+      if(q.fractionDivisor||q.fractionProduct||q.reduction)input.placeholder=text;
       out.append(label,input);
     }else if(suffix){
       const row=el('span',undefined,'unit-field');
@@ -248,6 +249,8 @@ function fields(form,q) {
     bar.setAttribute('aria-hidden','true');
     out.append(bar);
     add('denominator','分母');
+  }else if(q.reduction){
+    add('value','帯全体の組の数');
   }else if(q.mixedNumber){
     add('value',q.component?'何こ分（数だけ）':'□ に 入る数だけ');
   }else if(q.fractionProduct?.phase==='bottom'){
@@ -396,7 +399,7 @@ function liveProgress(progress,activeTarget,nextReason,feedback=false){
       concept.code==='G3B3BARMAKE'&&directEvidenceStates.includes(concept.state)?'partial-scale':concept.state)),
   }));
   const latest=s.scanCount?s.answers.findLast(row=>s.scope.includes(row.code)):null;
-  const status=el('p',latest?'前の問題：'+latestLabels[latest.result]:'回答すると、ここに確認状況が出ます。','note latest-observation');
+  const status=el('p',latest?'前の問題：'+(latest.sameValue?'大きさは同じです。まだ約分できます。':latestLabels[latest.result]):'回答すると、ここに確認状況が出ます。','note latest-observation');
   if(s.feedbackRevision!==s.revision)panel.append(status);
   panel.append(el('p',buckets.filter((group,index)=>index<4||group.concepts.length)
     .map(group=>group.label+' '+group.concepts.length+'件').join(' ｜ '),'note survey-evidence'));
@@ -445,7 +448,7 @@ function question(){
   if(q.fractionDivisor||(q.fractionProduct&&!q.component))form.append(el('p',draft.format!=='fraction'?'わり切れないときは、分数で入れてください。':
     q.component?'□ に入る数だけを書きます。':'約分する前の分数でもかまいません。','note'));
   fields(form,q);
-  if(q.format==='fraction'&&!q.choices) form.append(button(draft.format==='fraction'?(q.quantity?'整数・小数で入力する':'小数で入力する'):'分数で入力する',()=>{
+  if(q.format==='fraction'&&!q.choices&&!q.reduction) form.append(button(draft.format==='fraction'?(q.quantity?'整数・小数で入力する':'小数で入力する'):'分数で入力する',()=>{
     draft.format=draft.format==='fraction'?'decimal':'fraction';keepDraft();question();document.querySelector('.fields input').focus();
   }));
   const mode=el('select');mode.id='answer-mode';
@@ -544,9 +547,10 @@ function summary(){
     if(f.quantityReview&&o.component){
       const result={correct:'自力で正答',wrong:'正答とちがいました',supported_correct:'支援ありで正答',
         supported_wrong:'支援ありで正答とちがいました',held:'保留（誤答に含めません）'};
-      item.append(el('p','途中の確認「'+o.component.context+'」は'+result[o.component.result]+'。見るところを絞った問題なので、下の集計と分けています。','note'));
+      item.append(el('p','途中の確認「'+o.component.context+'」は'+(o.component.sameValue?'大きさが同じで、約分は途中です':result[o.component.result])+'。見るところを絞った問題なので、下の集計と分けています。','note'));
     }
     if(o.focusAttempts)item.append(el('p','自力：'+o.focusAttempts+'問中 '+o.focusCorrect+'問正答','note'));
+    if(o.unfinished)item.append(el('p','このうち '+o.unfinished+' 問は、大きさが合っています。約分は途中です。','note'));
     if(o.component&&!f.quantityReview)item.append(el('p','一部分だけの確認「'+o.component.context+'」は別に記録しました。'+latestLabels[o.component.result],'note'));
     if(o.relatedItems)item.append(el('p','関連する内容の問題 '+o.relatedItems+'問は、この項目の正答数に含めていません。','note'));
     if(o.legacyChoices)item.append(el('p','以前の選択式の記録を含みます。答えの番号が続く問題があったため、考え方は別に確かめてください。','note'));
@@ -565,6 +569,7 @@ function summary(){
       item.append(el('p',again?'前の記録は残ります。練習で見直してから、新しい 2 問で自分で確かめられます。':
         f.items[0].squareUnits?'「練習を選ぶ」で 1 m² の中を見られます。「別の問題を試す」では、単位を直す向きも変わります。':
         f.items[0].exchange?'「練習を選ぶ」で別の例を見られます。自分で確かめるときは、新しいひき算と文章題を出します。':
+        f.items[0].reduction?'「練習を選ぶ」で 帯の図を見られます。次は、別の分数と 色をぬった帯で 確かめます。':
         f.items[0].mixedNumber?'「練習を選ぶ」で 別の図を見られます。自分で確かめるときは、数をかえて 逆向きにも 直します。':
         f.items[0].fractionProduct?'「練習を選ぶ」で別の例を見られます。自分で確かめるときは、新しいかけ算と重さの問題を出します。':
         (f.items[0].decimalQuotient||f.items[0].fractionDivisor)?'「練習を選ぶ」で別の式を見られます。自分で確かめるときは、新しいわり算と長さの問題を出します。':
@@ -605,9 +610,9 @@ function practice(){
     q.id===last.item&&q.edition===last.edition&&(q.practiceFigure?.partial||q.triangle?.run<0||(q.elapsed||q.mean||q.exchange||q.decimalProduct||q.decimalQuotient||q.fractionDivisor||q.fractionProduct||q.mixedNumber)&&q.role==='transfer'));
   const tip=contrastTip(f,s);
   // A requested hint follows that step even when there is no repeated pattern.
-  const lastWritten=(f.items[0].divisionWork||f.items[0].columnProduct||f.items[0].exchange||f.items[0].decimalProduct||f.items[0].decimalQuotient||f.items[0].fractionDivisor||f.items[0].fractionProduct||f.items[0].mixedNumber)&&s.answers.findLast(row=>row.code===f.code);
+  const lastWritten=(f.items[0].reduction||f.items[0].divisionWork||f.items[0].columnProduct||f.items[0].exchange||f.items[0].decimalProduct||f.items[0].decimalQuotient||f.items[0].fractionDivisor||f.items[0].fractionProduct||f.items[0].mixedNumber)&&s.answers.findLast(row=>row.code===f.code);
   const hintStep=lastWritten?.reason==='hint'&&f.items.find(q=>q.id===lastWritten.item&&q.edition===lastWritten.edition&&q.component);
-  const guideKey=hintStep?f.hypotheses[(hintStep.divisionWork?.phase==='drop'||hintStep.columnProduct?.phase==='sum'||hintStep.exchange?.phase==='tens'||hintStep.decimalProduct?.phase==='restore'||hintStep.decimalQuotient?.phase==='dividend'||hintStep.fractionDivisor?.phase==='check'||hintStep.fractionProduct?.phase==='change'||hintStep.mixedNumber?.phase==='end')?1:0]:tip;
+  const guideKey=f.items[0].reduction&&(hintStep?.reduction?.phase==='continue'||lastWritten?.sameValue)?f.hypotheses[1]:hintStep?f.hypotheses[(hintStep.divisionWork?.phase==='drop'||hintStep.columnProduct?.phase==='sum'||hintStep.exchange?.phase==='tens'||hintStep.decimalProduct?.phase==='restore'||hintStep.decimalQuotient?.phase==='dividend'||hintStep.fractionDivisor?.phase==='check'||hintStep.fractionProduct?.phase==='change'||hintStep.mixedNumber?.phase==='end')?1:0]:tip;
   const reviewed=(f.review||f.quantityReview)&&reviewLink(f,guideKey,registry,partial);
   if(f.items[0].exchange&&!partial){
     const example={...f.quantityReview.example};
@@ -615,6 +620,10 @@ function practice(){
     body.append(el('p','練習用の別の式　305 − 148','note'),
       el('p',example.phase==='tens'?'百を 1 こくずした後で、十を 1 こくずします。':'まず、百を 1 こくずします。','note'),
       renderQuestionDiagram({exchange:example}).svg);
+  }
+  if(f.items[0].reduction){
+    const example=f.quantityReview.examples[guideKey===f.hypotheses[1]?1:0];
+    body.append(el('p','練習用の 別の数','note'),renderQuestionDiagram({reduction:example}).svg);
   }
   if(f.items[0].mixedNumber){
     const example=f.quantityReview.examples[partial?2:guideKey===f.hypotheses[1]?1:0];
@@ -740,7 +749,8 @@ function answerFeedback(){
   if(row.item==='R3')body.append(el('p','ここでは何倍かを確かめました。百分率の問題とは分けて記録します。','note'));
   if(row.item==='R2')body.append(el('p','ここでは小数を％で表すところを確かめました。','note'));
   if(row.code==='G3B3BARMAKE')body.append(el('p','確かめたのは、棒の高さに必要な目盛りの計算です。','note'));
-  if(row.result!=='wrong')body.append(el('p',latestLabels[row.result],'note'));
+  if(row.sameValue)body.append(el('p',row.reason==='support'?'手がかりを使った答えです。まだ約分できます。':'まだ約分できます。最後までできたときに正答になります。','note'));
+  else if(row.result!=='wrong')body.append(el('p',latestLabels[row.result],'note'));
   const progress=surveyProgress(bank,s);
   const next=s.step==='summary'?'ここまでの確認を見られます。':
     family(row.code)?.retryPair&&current(bank,s)?.role==='transfer'?'次は別の場面で、もう 1 問確かめます。':nextReasonText(progress.nextReason,current(bank,s));
@@ -748,7 +758,7 @@ function answerFeedback(){
   const nextButton=button(s.step==='summary'?'結果を見る':'つぎへ',()=>dispatch('continue-feedback'),true);
   nextButton.classList.add('feedback-next');
   body.append(actionRow(nextButton));
-  frame(headings[row.result],body);
+  frame(row.sameValue?'大きさは 同じです':headings[row.result],body);
 }
 function render(){
   if(Number.isInteger(s.feedbackRevision)&&s.feedbackRevision===s.revision&&s.answers.length)answerFeedback();
