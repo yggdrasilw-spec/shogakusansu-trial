@@ -1,0 +1,62 @@
+系列	概念ID	topic	採用講義	採用練習	252d9abで追加	引継先	整備目標・確認例	個別教材の関連例	入口	仮説別推薦の扱い
+ADD	o1-add-basic	a-basic		combine/3		講義	玉6個に3個が来る。増えた3個を色分けし、繰り上がりのない別例で全部を数える。			二つの想定応答は異なる・内容審査待ち
+KUKU	o2-kuku	s2-kuku		kuku/8		講義	7本の束を3束から4束へ。1束の本数と束の数を図と式で結び、段を伏せた別問も試す。	https://yggdrasilw-spec.github.io/sonohoka/kuku_1to9.html	はじめる → 7のだん → 7ほんずつ ふやす	既存の回答別
+DFACT	o3-div-basic	b-basic		division/6		講義	32個から8個の組を作り、8×□で確かめる。組数を同じ数ずつ分ける場面の一人分と区別する。			二つの想定応答は異なる・内容審査待ち
+SHIFT	n3-times10	s3-times10		multiply/9		講義	同じ金額を10組集め、交換で一つ左の位へ。10円増やす場合と100倍の位の移動を並べる。	https://yggdrasilw-spec.github.io/sonohoka/10bai.html	お金の まま「つぎへ」	例と回答別の見直しを追加
+SHAREEQ	n1-equal-share	tb-n1-equal-share		division/1		講義	合計は同じで偏りのある皿と一人ずつ配った皿を対比。除号を使わず全員同数か確かめる。			同答のため中立に確認
+PARTS	m-partwhole	tb-m-partwhole		group/4		講義	白と黒の玉を枠に入れ全体と分かっている部分を重ねる。隠した部分を色を替えて求める。			二つの想定応答は異なる・内容審査待ち
+KEEP	m-conservation	tb-m-conservation				優先・講義と練習	同じ7個の石を一対一のまま広げ、追加・取り去りと並べる。再配置と増減を別に答える。			正答と重なるため別形式を先に
+EDGES	g2-elements	tb-g2-elements		review/3		講義	直線を指でなぞり、辺と辺が出会う点を丸で囲む。向きを変えた図でも辺と頂点を区別する。			同答のため中立に確認
+FEATURE	g1-shape-features	tb-g1-shape-features		solid/2		講義	箱・玉・円柱の底面にスタンプを当て、置き方を変えた円柱と球の接し方を比較する。			同答のため中立に確認
+UNITPACK	m-unitize	tb-m-unitize		make-units/1		講義	束を開き4本を3回とばら2本を数える。束の個数と中身、ばらの有無を変える。			二つの想定応答は異なる・内容審査待ち
+G3CLASS	d3-classify-table	tb-d3-classify-table		bar-table/1		講義	札を一枚ずつ色の列に移して正の字を付ける。指定の色だけ読み、全体と取り違えない。			二つの想定応答は異なる・内容審査待ち
+G3B2REL	m-relative	tb-m-relative		times-comparison/3		講義	4cmの帯を12cmに重ねて3本分を見せる。差の8cmと単位なしの3倍を言い分ける。	https://yggdrasilw-spec.github.io/sonohoka/wariai-lab/index.html	じぶんで 考える → 問題で「2 ・ 割合（何倍か）」	既存の回答別
+G3B3UNDO	m-inverse-operation	tb-m-inverse-operation		grade-three-operations/1		講義	増減を矢印で示し、最後から逆順に二つ戻す。元の順で検算し一段だけ戻した数と区別する。			二つの想定応答は異なる・内容審査待ち
+G3B3EXPR	m-represent	tb-m-represent		grade-three-operations/2		講義	数が増える同じ絵で初め・増分・後をラベル付け。未知の位置と増減の向きを別々に変える。			同答のため中立に確認
+G3B3MODEL	m-model	tb-m-model		multiply/2		講義	合計12でも3・5・4と4ずつ3組を区別。組数を足す式と一組分を繰り返す式を対照する。	https://yggdrasilw-spec.github.io/sonohoka/tape-diagram/index.html	同じ一つ分 → はじめの まとまりを 見る	例と回答別の見直しを追加
+G3B3BARREAD	d3-bar-read	tb-d3-bar-read		bar-table/3	bartop	新講義の接続確認	棒の上端と目盛の間隔を別に読む。区間数に1目盛分を掛け、線の本数とは区別する。			二つの想定応答は異なる・内容審査待ち
+G3B3SPHERE	g3-sphere	tb-g3-sphere				優先・講義と練習	円柱と球を上・横・斜めから見た輪郭を並べ、切断面を見せず横からの違いで判別する。			同答のため中立に確認
+G3B3EST	o3-estimate	tb-o3-estimate		grade-three-operations/4		講義	18を先に近い十へ丸めて4組分。正確な積と概算を並べ、一組だけ丸める理由を示す。			二つの想定応答は異なる・内容審査待ち
+ATTRIBUTE	me1-quantity-attribute	tb-me1-quantity-attribute				優先・講義と練習	背の高い細い容器と背の低い太い容器に同じカップで満杯まで注ぎ、高さ・重さと容量を区別する。			案内先の制作を先に
+ADDEST	n2-add-estimate	tb-n2-add-estimate		g2-add-estimate/1		講義	加える前に二つとも最寄りの十へ。繰り上がる例と下がる例でそのまま足す場合を比較する。			二つの想定応答は異なる・内容審査待ち
+RANGESEL	n2-classify-number	tb-n2-classify-number		g2-number-range/1		講義	両端に白丸を置き、端を含む条件との違いを数カード移動で確かめる。			同答のため中立に確認
+BOXPAREN	x2-parens-box	tb-x2-parens-box				優先・講義と練習	15枚から残り7枚を隠し、取った全体8枚から既知3枚を分ける。括弧内の□と取った計を区別する。			案内先の制作を先に
+G4PART	r4-simple-ratio	tb-r4-simple-ratio		multiples/2		講義	全体の帯を1とし青い区間を分数で表す。もとの数を入れ替えた問いと個数の答えを対比する。			二つの想定応答は異なる・内容審査待ち
+G6REP	d6-stat-choice	tb-d6-stat-choice		data-investigation/6		講義	外れ値入りの札で中央・最多・平均がすべて異なる別例を用意し、調べる目的から指標を選ぶ。			二つの想定応答は異なる・内容審査待ち
+G6DIVMEAN	f6-frac-div-meaning	tb-f6-frac-div-meaning		fraction-multiples/5		講義	3/4倍が既知の帯を3等分し4つ分へ。全長が分かる問題と並べ、逆の操作を選ぶ。			既存の回答別
+G6SYM	g6-symmetry	tb-g6-symmetry		shape-symmetry/7		講義	縦線で折った像と半回転した像を重ねる。片方だけ成立する配置と両方の配置を比較する。			二つの想定応答は異なる・内容審査待ち
+G6MEAN	d6-center	tb-d6-center		data-investigation/4		講義	玉を移して合計を保ったまま全てを同数にする。中央の値や両端の平均と一致しない資料で比べる。	https://yggdrasilw-spec.github.io/sonohoka/heikin_narasu.html	「おてほんを ひとつ」で 玉を 移す	例と回答別の見直しを追加
+G4B2DIVPROP	o4-div-properties	tb-o4-div-properties		division-column/11		講義	両方を半分にしたまとまりと片方だけ半分にした例を並べる。共通因数が10以外でも商を確かめる。	https://yggdrasilw-spec.github.io/sonohoka/waru_zero_keshi.html	「つぎへ」で 100の まとまりを 見る	例と回答別の見直しを追加
+G4B2RELATED	r4-find-related-quantity	tb-r4-find-related-quantity		multiples/1		講義	3本の中で中間の長さを基準1に固定。大小を入れ替えても文で指定した帯を選ぶ。	https://yggdrasilw-spec.github.io/sonohoka/wariai-lab/index.html	じぶんで 考える → 文・基準	例と回答別の見直しを追加
+G4B2REASON	m-reasonableness	tb-m-reasonableness				優先・講義と練習	20以上30未満を3組積んで下端と上端をそれぞれ3倍。上端を含めないことを数直線で確かめる。			案内先の制作を先に
+G4B2CROSS	d4-two-criteria	tb-d4-two-criteria		line-graph/10		講義	表の行・列を順に強調して交点だけを指す。行合計と列合計を別の問いにする。			二つの想定応答は異なる・内容審査待ち
+G4B3POS	g4-position-coordinate	tb-g4-position-coordinate		solid-space/8		講義	上面図の同じ点で高さだけ変える。横・縦を逆にした候補と高さが違う候補を見比べる。			二つの想定応答は異なる・内容審査待ち
+G4B4DIST	o4-four-properties	tb-o4-four-properties		calculation-rules/11		講義	配列を分けても列数は両方に共通。片側だけ掛けた式で抜け落ちる点を表示する。	https://yggdrasilw-spec.github.io/sonohoka/kakezan_wakeyou.html	「ヒント」で 青い わくを 見る	例と回答別の見直しを追加
+G4B4EXPLAIN	x-all-communicate	tb-x-all-communicate		concept-bridges/1		講義	形の異なる長方形を同じ単位正方形に分け、辺や周の長さに依存せず面積を比べる。			二つの想定応答は異なる・内容審査待ち
+G4B4MODEL	x-all-model	tb-x-all-model				優先・講義と練習	最初の箱だけ6個、同じ大きさの箱、全箱6個を開いて対照。6×4を保証できる条件を選ぶ。	https://yggdrasilw-spec.github.io/sonohoka/kakezan_bunshodai_zukai.html	画面を 横にして「くらべてみる」で みかんの 皿を 見る	例と回答別の見直しを追加
+G4B4REFLECT	x-all-reflect	tb-x-all-reflect				優先・講義と練習	引いた分を残りに戻す図と加法の式を並べ、元の数に戻るか正誤二例で検算する。			案内先の制作を先に
+G4B4FORM	x4-formula	tb-x4-formula				優先・講義と練習	値札と買い物かごだけを代金の式に対応させる。手持ち個数だけ変え、代金が変わらないことを示す。	https://yggdrasilw-spec.github.io/sonohoka/kakezan_bunshodai.html	画面を 横にして「7 ねだん」→「ヒント」で、買う 分の 代金を 見る	例と回答別の見直しを追加
+G4B4GENERAL	x4-formula-generalize	tb-x4-formula-generalize		concept-bridges/1		講義	長方形の二辺を別々に伸縮し、固定の5を含む式が使えなくなる例で一般式を選ぶ。			二つの想定応答は異なる・内容審査待ち
+G4B4ORDER	x4-mixed-expression	s4-order		calculation-rules/1		講義	括弧内、乗算、加算の順に式を縮める。左から計算した場合と括弧を外した場合も比較する。			二つの想定応答は異なる・内容審査待ち
+G4B4SYM	x4-symbol-expression	tb-x4-symbol-expression		concept-bridges/2		講義	3倍して2を加える機械を逆向きに通す。まず2を引き、その後3で割り元の式に戻す。			二つの想定応答は異なる・内容審査待ち
+G5CHART	d5-pie-band-read	tb-d5-pie-band-read		part-graphs/3	bandpart	新講義の接続確認	開始目盛が0でない帯の両端を示し、終わりの値と差を区別する。色の位置を入れ替える。			二つの想定応答は異なる・内容審査待ち
+G5B2GRAPHTOTAL	d5-pie-band	tb-d5-pie-band		part-graphs/1	bandall（同率比較）	練習・逆転比較の確認	母数の異なる二本の帯を人数に戻す。人数の逆転例と同人数例で割合だけの推測を防ぐ。			正答と重なるため別形式を先に
+G5B2POLY	g5-polygons	tb-g5-polygons	walkrim			練習	一周の各辺を一度ずつなぞる。最終辺の入れ忘れと始点の二重カウントを線の印で確認する。			二つの想定応答は異なる・内容審査待ち
+G5B2PERONE	r5-unitize-per1	tb-r5-unitize-per1	perbox			練習	同じ枚数ずつ人に配り、一人の枠を囲む。全体÷人数を示し、何人分かを求める別例と並べる。	https://yggdrasilw-spec.github.io/sonohoka/tape-diagram/index.html	同じ一つ分 → 聞きたい量で「一皿分」→ はじめの まとまりを 見る	例と回答別の見直しを追加
+G5B2EXPR	x5-quantity-expression	tb-x5-quantity-expression		simple-proportion/8		講義	一袋分の部品を袋数だけ描き、数と単位を式に対応。合計・一袋あたりの問いを入れ替える。	https://yggdrasilw-spec.github.io/sonohoka/tape-diagram/index.html	同じ一つ分 → はじめの まとまりを 見る	例と回答別の見直しを追加
+G5B2MEASURE	m-equivalence	tb-m-equivalence		unit-speed/10		講義	mの帯を100cmごとに分け、単位を統一。数字だけだと大小が逆になる例で比べる。	https://yggdrasilw-spec.github.io/sonohoka/tan_i_master.html	「2年 長い長さ (m, cm)」を 選ぶ	同答のため中立に確認
+G6CRIT	d6-critical	tb-d6-critical		data-investigation/7		講義	今日の調査対象だけに枠を付け、対象者の拡大と日付の拡大を別々に判定する。			二つの想定応答は異なる・内容審査待ち
+G6AXIS	g6-symmetry-properties	tb-g6-symmetry-properties		shape-symmetry/2		講義	座標の原点・軸・点を明示し、点から軸までと鏡像までを異なる線分で測る。			二つの想定応答は異なる・内容審査待ち
+G6PROP	r6-prop-apply	tb-r6-prop-apply		proportional-change/3		講義	時間と道のりの表を1分に戻してから7分へ。足し算と逆比で得た値を速さで検算する。			二つの想定応答は異なる・内容審査待ち
+G5B3BAND	d5-pie-band-create	tb-d5-pie-band-create		part-graphs/2	bandjoin（区切りのみ）	講義・人数から割合への補足	人数から対象人数÷全員で割合を求め100目盛に移す。残りの割合と最初の人数も並べる。			二つの想定応答は異なる・内容審査待ち
+G5B3ANALYZE	d5-stat-analyze	tb-d5-stat-analyze				優先・講義と練習	三日間の表に前日との差を入れ、減った日には前日との比較が必要なことを平均・構成比と対照する。			案内先の制作を先に
+G5B3CYCLE	d5-stat-cycle	tb-d5-stat-cycle				優先・講義と練習	問い→計画→収集→分析→結論を教室の例で実演。今の段階から次の行動を選ぶ。			案内先の制作を先に
+G5B3PLAN	d5-stat-plan	tb-d5-stat-plan				優先・講義と練習	二学級の通学時間で抽出の偏りと計測基準のずれを別々に変え、比較できる計画を選ぶ。			案内先の制作を先に
+G5B3PROBLEM	d5-stat-problem	tb-d5-stat-problem				優先・講義と練習	今週の一学級の読書記録だけで答えられる問いと、全国の値・理由のように追加調査が要る問いを区別する。			案内先の制作を先に
+G5B3DIAM	g5-circumference-diameter	tb-g5-circumference-diameter		circle-perimeter/6		講義	円周をほどき直径を並べて約3.14本と示す。円周÷3.14とさらに半分にした半径を比べる。			二つの想定応答は異なる・内容審査待ち
+G5B4VOL	me5-volume-prop	tb-me5-volume-prop	morelayers			練習	高さを固定し底の横だけ変えて各段の増加を並べる。底面積の倍率を二重に掛けず、単位を区別する。	https://yggdrasilw-spec.github.io/sonohoka/taiseki_koushiki.html	横だけ ＋ で 変え、「次へ進む」で 段を 見る	例と回答別の見直しを追加
+G5B4EXPRREAD	x5-expression-read-general	tb-x5-expression-read-general		simple-proportion/9		講義	袋の中の個数・袋の数・ばらを別々に式の3か所と結ぶ。因数を交換しても対応を説明する。			正答と重なるため別形式を先に
+XGADD	o1-add-meaning	tb-m-partwhole				横断設計・学年別には出さない	合わせる前の二色を別の枠、合わせた後を一つの枠で示す。和が表す量を指す。			学年外
+XGSUB	o1-sub-meaning	tb-m-partwhole				横断設計・学年別には出さない	二色の札を一対一に結ぶ。余った札の数と取り去った残りという場面の違いを説明する。			学年外
+XGSUMDIFF	n1-number-as-sumdiff	a-complement				横断設計・学年別には出さない	同じ6個を合成と取り去りの両方で作る。一つの数に複数の加減の式があることを確かめる。			学年外
+XGEXPR	o1-addsub-expression	tb-x1-picture-to-expression				横断設計・学年別には出さない	増える場面の初めを隠す。変化を表す式と答えを求める式の役割を並べ、□の位置を変える。			学年外

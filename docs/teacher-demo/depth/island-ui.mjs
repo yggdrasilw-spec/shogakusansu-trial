@@ -1,4 +1,4 @@
-import {evidenceAxes,scopeNote,areas,area,badge,recommendation,guide,beginCheck} from './island-model.mjs';
+import {evidenceAxes,scopeNote,areas,area,badge,recommendation,portfolioGuide,beginCheck} from './island-model.mjs';
 
 const early={NCOUNT:'ものを かぞえる',TEN:'10に なる くみ',ADD:'たしざん',SUB:'ひきざん',MATCH:'ひとつずつ くみにする',
  T:'10の まとまり',REPEAT:'おなじ もの いくつぶん',SHAREEQ:'おなじ かずずつ わける',CAPMATCH:'かさ くらべ',NEARH:'100の まえと あと',PARTS:'ぜんぶと いちぶ',KEEP:'ならべかたと かず',AREAG:'ますで ひろさ くらべ',
@@ -53,7 +53,7 @@ export function showMap({s,p,net,links,save,page,render,el,add,b,line,title,acti
  const open=(c,via)=>{
    a.events.push({type:'visit',source:'map-open',via,c,at:Date.now(),offset:a.log.length});save();render()
  };
- const plan=n=>guide(p,a,n.code,links[n.code],state(n.code).key);
+ const plan=n=>portfolioGuide(p,a,n.code,links[n.code],state(n.code).key);
  function resources(n){
    const c=n.code,bar=el('div','','tools'),g=plan(n);
    const primary=el('div','','next-step');
@@ -69,6 +69,11 @@ export function showMap({s,p,net,links,save,page,render,el,add,b,line,title,acti
    }));
    if(g.watch)put('watch',link(home+'tutor-lab/#watch/'+g.watch[0],'説明を みる ↗　'+g.watch[1],()=>open(c,'watch')));
    if(g.practice)put('practice',link(g.practice[0],'ひとつずつ ↗　'+g.practice[1],()=>open(c,'practice')));
+   if(g.app){
+     const [url,title,steps]=g.app;
+     if(g.action==='app')primary.append(line(steps));
+     put('app',link(url,'図で みる ↗　'+title+(g.action==='app'?'':'　'+steps),()=>open(c,'portfolio')))
+   }
    if(g.action==='back')put('back',b('きろくに もどる',()=>page('result')));
    bar.append(primary);
    if(options.length){
@@ -104,7 +109,7 @@ export function showMap({s,p,net,links,save,page,render,el,add,b,line,title,acti
    const g=plan(n);
    if(z.key==='inferred')root.append(line('ほかの 問題からの 予想だよ。ここは まだ ためしていないよ。','hint'));
    if(z.key==='prior')root.append(line('前の きろくだよ。今回は まだ ためしていないよ。','hint'));
-   const read=audio(name(n)+'。'+z.label+'。'+g.why+'。'+(g.action==='watch'?g.watch[1]:g.action==='practice'?g.practice[1]:''));
+   const read=audio(name(n)+'。'+z.label+'。'+g.why+'。'+(g.action==='app'?g.app[1]+'。'+g.app[2]:g.action==='watch'?g.watch[1]:g.action==='practice'?g.practice[1]:''));
    root.append(resources(n));if(read)root.append(read);
    return root
  }

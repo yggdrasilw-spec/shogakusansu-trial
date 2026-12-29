@@ -332,3 +332,45 @@ export function guide(p,a,c,entry,key,now=Date.now()){
  if(practice)return choice('practice','ひとつずつで 練習できるよ。');
  return choice('back','今は ここまで。きろくから つづけよう。')
 }
+
+// Reviewed examples only. No child/session/answer data in the outgoing URL.
+// Exact menu labels are part of the route. These apps have no scene URLs.
+export const portfolio={
+ KUKU: {"id":"KUKU1","edition":0,"topic":"s2-kuku","expected":["21","11"],"file":"kuku_1to9.html","title":"7のだん","how":"はじめる → 7のだん → 7ほんずつ ふやす","advice":["3組から もう 1組 ふやすと、7本 ふえるよ。","7本ずつを 4組 作るよ。4本 つけたすのとは ちがうね。"]},
+ SHIFT: {"id":"SHIFT1","edition":0,"topic":"s3-times10","expected":["33","2300"],"file":"10bai.html","title":"お金で 10倍","how":"お金の まま「つぎへ」","advice":["同じ お金を 10組に するよ。10円を たす時と くらべよう。","10組に すると、位は 一つだけ 左に 動くよ。"]},
+ G3B2REL: {"id":"G3B2REL-1","edition":0,"topic":"tb-m-relative","expected":["8","12"],"file":"wariai-lab/index.html","title":"何倍の 図","how":"じぶんで 考える → 問題で「2 ・ 割合（何倍か）」","advice":["長さの ちがいは cm。何倍かは、もとの 長さが いくつ分かだよ。","長い方の cmの 数を、もとの 長さの 何こ分かに 直そう。"]},
+ G3B3MODEL: {"id":"G3B3MODEL-1","edition":0,"topic":"tb-m-model","expected":["1","3"],"file":"tape-diagram/index.html","title":"一皿分と 皿の数","how":"同じ一つ分 → はじめの まとまりを 見る","advice":["合計が 同じでも、どの 皿も 同じ 数ずつか 見てね。","皿の 数だけ 一皿分を くり返すよ。皿は あめに 数えないよ。"]},
+ G4B2DIVPROP: {"id":"G4B2DIVPROP-1","edition":0,"topic":"tb-o4-div-properties","expected":["1","3"],"file":"waru_zero_keshi.html","title":"商が 変わらない 例","how":"「つぎへ」で 100の まとまりを 見る","advice":["わる数を 小さくしたら、わられる数も 同じ数で わるよ。","わられる数だけでなく、わる数も 同じ数で わるよ。"]},
+ G4B2RELATED: {"id":"G4B2RELATED-1","edition":0,"topic":"tb-r4-find-related-quantity","expected":["3","1"],"file":"wariai-lab/index.html","title":"1倍の 長さ","how":"じぶんで 考える → 文・基準","advice":["一番 長いものが いつも 1倍とは かぎらないよ。文の「もと」を 見よう。","一番 短いものが いつも 1倍とは かぎらないよ。文の「もと」を 見よう。"]},
+ G4B4DIST: {"id":"G4B4DIST-1","edition":3,"topic":"tb-o4-four-properties","expected":["3","2"],"file":"kakezan_wakeyou.html","title":"分けた あとの 列","how":"「ヒント」で 青い わくを 見る","advice":["分けた あとの 小さい 方にも、同じ 列数を かけるよ。","分けた あとの 大きい 方にも、同じ 列数を かけるよ。"]},
+ G4B4MODEL: {"id":"G4B4MODEL-1","edition":3,"topic":"tb-x-all-model","expected":["1","3"],"file":"kakezan_bunshodai_zukai.html","title":"同じ 数ずつの 図","how":"画面を 横にして「くらべてみる」で みかんの 皿を 見る","advice":["1箱だけで 決めずに、どの 箱にも 同じ 数ずつ 入っているか 見よう。","箱の 大きさが 同じでも、中の 数は ちがうかも。1箱分の 数を そろえるよ。"]},
+ G5B2PERONE: {"id":"G5B2PERONE-1","edition":0,"topic":"tb-r5-unitize-per1","expected":["4/36","36"],"file":"tape-diagram/index.html","title":"全体と 一つ分","how":"同じ一つ分 → 聞きたい量で「一皿分」→ はじめの まとまりを 見る","advice":["全部の 枚数を 人数で わるよ。皿の 図でも、全部を 皿の 数で わるよ。","全部を 同じ 数ずつに 分けた 一つ分を 見よう。"]},
+ G5B2EXPR: {"id":"G5B2EXPR-1","edition":0,"topic":"tb-x5-quantity-expression","expected":["2","3"],"file":"tape-diagram/index.html","title":"一つ分から 全部へ","how":"同じ一つ分 → はじめの まとまりを 見る","advice":["一つ分を 組の 数だけ 並べるよ。組の 数は 中身に 足さないよ。","一つ分を 組の 数だけ くり返すと、全部の 数になるよ。"]},
+ G5B2MEASURE: {"id":"G5B2MEASURE-1","edition":0,"topic":"tb-m-equivalence","expected":["3","3"],"file":"tan_i_master.html","title":"長さの 単位","how":"「2年 長い長さ (m, cm)」を 選ぶ","advice":["1 m は 100 cm。どちらも cm に そろえてから 比べよう。"]},
+ G5B4VOL: {"id":"G5B4VOL-1","edition":0,"topic":"tb-me5-volume-prop","expected":["72","432"],"file":"taiseki_koushiki.html","title":"高さを 変えずに 比べる","how":"横だけ ＋ で 変え、「次へ進む」で 段を 見る","advice":["底の 1段で 増えた分は、上の どの段でも 増えるよ。","底面積は もう 1段分だよ。そこに 段の 数だけを かけよう。"]},
+ G6MEAN: {"id":"G6MEAN-1","edition":9,"topic":"tb-d6-center","expected":["7","19/2"],"file":"heikin_narasu.html","title":"玉を ならす","how":"「おてほんを ひとつ」で 玉を 移す","advice":["真ん中の 値は 中央値。平均は 全部の 玉を 同じ 高さに ならすよ。","一番 高い 棒と 低い 棒だけでなく、全部の 玉を ならすよ。"]},
+ G4B4FORM: {"id":"G4B4FORM-1","edition":0,"topic":"tb-x4-formula","expected":["49","90"],"file":"kakezan_bunshodai.html","title":"買う 分の 代金","how":"画面を 横にして「7 ねだん」→「ヒント」で、買う 分の 代金を 見る","advice":["1この ねだんを 買う 数だけ くり返すよ。円と 個数は 足さないよ。","もう 持っている 分は 代金に 入れないよ。今 買う 数を 使おう。"]}
+};
+export function portfolioGuide(p,a,c,entry,key,now=Date.now()){
+ const g=guide(p,a,c,entry,key,now),s=portfolio[c];
+ if(!s||g.action==='back'||!['wrong','help','mixed'].includes(key))return g;
+ const i=a.log.findLastIndex(x=>x.c===c),r=a.log[i];
+ if(!r||r.part||r.reason||!['wrong','help'].includes(r.kind)||
+   r.id!==s.id||r.edition!==s.edition||!validated(s,p.family(c)))return g;
+ // Do not displace a pending confirmation or offer the teaching example
+ // again following an explicit return. A visit alone changes nothing.
+ if(a.due[c]||a.queue.some(t=>p.of.get(t.id)===c&&['fresh','repair','later'].includes(t.stage))||
+   a.events.some(e=>e.c===c&&isSupport(e)&&e.source==='map-support'&&
+     (e.offset!=null?e.offset>i:e.at>r.at)))return g;
+ // A manually chosen topic is cued. It may guide practice but never awards credit.
+ const single=r.kind==='wrong'&&r.matches?.length===1&&s.expected[0]!==s.expected[1];
+ const hint=single?s.advice[['H1','H2'].indexOf(r.matches[0])]:null;
+ const why=hint||(s.advice.length===1?s.advice[0]:'別の 例で やり方を 見よう。');
+ const app=['https://yggdrasilw-spec.github.io/sonohoka/'+s.file,s.title,s.how];
+ // Same-topic direct practice is preferable to a detour through menus.
+ // For the volume comparison the linked film varies the OTHER dimension.
+ if(g.practice||g.watch&&c!=='G5B4VOL')return {...g,app,why:g.specific?g.why:why,specific:g.specific||!!hint};
+ if(c==='G5B4VOL')return {...g,app,action:'app',why,specific:!!hint,watch:null,
+   relatedFilms:g.relatedFilms.filter(id=>id!=='morelayers')};
+ return {...g,app,action:'app',why,specific:!!hint}
+}
