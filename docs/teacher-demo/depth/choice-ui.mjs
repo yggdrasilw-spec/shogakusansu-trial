@@ -5,6 +5,7 @@ import {showMap} from './island-ui.mjs';
 let net,links;
 import {choiceBankFiles,loadChoiceBank} from './choice-bank.mjs';
 import {childPilot} from './choice-flow.mjs';
+import {evidencePilot} from './evidence-pilot.mjs';
 import {beginWords,wordQuestion,markWord,followWord} from './choice-words.mjs';
 import {diagram,labelsFor,aid} from './upper-visual.mjs';
 import {answerUnit,displayAnswer,questionReason,examples} from './upper-guides.mjs';
@@ -61,9 +62,10 @@ async function openGrade(request){
  loading=request;unavailable=null;render();
  try{
    const bank=await loadChoiceBank(readJSON,graph,g);
-   const pilot=childPilot(bank,g,graph);
+   const pilot=(teacherDemo?evidencePilot:childPilot)(bank,g,graph);
    const a=restore?.a??pilot.start(until,'wide',Date.now(),{history,sameLearner:!!history});
    if(request.browse)a.events.push(...request.browse.a.events);
+   if(teacherDemo)pilot.refresh(a);
    p=pilot;
    s=restore??{g,a,screen:fromMap?'map':request.showHistory?'history':'run',words:null};
    recoverable=null
@@ -186,7 +188,29 @@ const why={
  'G5B2EXPR-1':'7個ずつ4袋。7＋7＋7＋7を短く書くと7×4です。',
  'G5B2MUL-1':'34×6＝204。もとの数は100倍と10倍にしたので、積を1000でわります。'
 };
+function recordTable(rows){
+ const t=el('table');t.style.cssText='width:100%;max-width:28rem;border-collapse:collapse;margin:.6rem 0';
+ const describe=rows.map(r=>r.join('、')).join('。');t.setAttribute('aria-label',describe);
+ for(const [i,row] of rows.entries()){
+   const tr=t.insertRow();
+   for(const [j,value] of row.entries()){
+     const cell=el(!i||!j?'th':'td',value);
+     if(!i||!j)cell.scope=i?'row':'col';
+     cell.style.cssText='border:1px solid #688599;padding:5px;text-align:center;overflow-wrap:anywhere';
+     if(!i||!j)cell.style.backgroundColor='#e8f4fa';
+     if(value==='円'||value==='四角'){
+       const shape=el('span');shape.setAttribute('aria-hidden','true');
+       shape.style.cssText='display:inline-block;vertical-align:middle;width:22px;height:22px;border:2px solid currentColor;margin:0 4px 3px 0;border-radius:'+(value==='円'?'50%':'0');
+       cell.prepend(shape)
+     }
+     tr.append(cell)
+   }
+ }
+ return t
+}
 function presentation(q){
+ if(q.table||q.why)return {prompt:q.prompt,fig:q.table&&recordTable(q.table),unit:q.choices?'':q.unit||'こ',
+   options:q.labels?.map((text,i)=>({value:q.choices[i],text}))};
  const code=p.of.get(q.id),early=p.family(code).grade<=2;
  const v=early?view(code,q):{};
  if(!v.fig&&(!v.prompt||v.prompt===q.prompt)){
@@ -217,13 +241,17 @@ function problem(){
  },{unit:v.unit,fraction:q.format==='fraction'&&!v.unit,decimal:q.format==='decimal'})
 }
 function feedback(){
- const r=s.a.log.at(-1),q=p.q(r.id),v=presentation(q);
+ const r=s.a.log.at(-1),q=p.feedbackForm?p.feedbackForm(r):p.q(r.id),v=presentation(q);
  const heading=title(names[r.kind]);if(r.kind==='correct')markCorrectHeading(heading);add(heading);
  if(r.kind==='held')add(line((reasonText[r.reason]||'あとで')+'。まちがいには かぞえません。','tone'));
  else{
    if(r.kind==='help')add(line('お手本です。自分で とけた数には 入りません。'));
    else if(s.feedback.value) add(line('あなたの 答え　'+display(v,q,s.feedback.value)));
-   const whyHere=questionReason(q)||why[q.id];
+   const whyHere=q.why||questionReason(q)||why[q.id];
+   if(r.evidenceHold==='different-edition')add(line('まえの もんだいの 記録だよ。いまの もんだいは まだ ためしていないよ。','tone'));
+   else if(r.evidenceHold)add(line('れんしゅうの 記録だよ。自分で たしかめた数には 入れないよ。','tone'));
+   if(r.limited)add(line('この こたえは あっているよ。ちがう ときは まだ たしかめていないよ。','tone'));
+   if(r.interrupted&&!r.evidenceHold)add(line('お手本や 問題の 変更が あったので、続けて できた数には 入れません。','tone'));
    add(line('答え　'+display(v,q,q.choices?q.answer:displayAnswer(q)),'feedback'));
    const fig=v.options?.find(x=>x.value===q.answer)?.fig||v.fig;
    if(fig)add(fig);
@@ -254,6 +282,7 @@ function feedback(){
  },'go'),b('ここで やすむ',pause))
 }
 function example(c){
+ if(p.family(c)?.items[0].why&&c.startsWith('G5B3'))return p.family(c).practice;
  return guides[c]?.slice(0,3).join(' ')||worked[c]?.join(' ')||examples[c]||p.family(c).practice
 }
 function lesson(){
@@ -264,9 +293,9 @@ function lesson(){
 function offer(){
  const o=s.a.offer;
  const choose=k=>{p.decide(s.a,k);render()};
- add(title('つぎは どうする？'),line(o.kind==='held'?'あとに まわせます。':'ここで やりかたを 見ても いいよ。'),
+ add(title('つぎは どうする？'),line(o.kind==='contrast'?'もう 1もん ためす？ いまは とばしても いいよ。':o.kind==='held'?'あとに まわせます。':'ここで やりかたを 見ても いいよ。'),
    action(p.reserve(s.a,o.c,'repair').length&&b('やりかたを 見る',()=>choose('learn'),'teach'),
-   o.branch&&b(o.branch.why,()=>choose('check')),b('あとで 見る',()=>choose('later'),'go'),b('ここで やすむ',pause)))
+   o.branch&&b(o.branch.why,()=>choose('check')),b(o.kind==='contrast'?'いまは とばす':'あとで 見る',()=>choose('later'),'go'),b('ここで やすむ',pause)))
 }
 function rowLabel(r){
  const parts=[];

@@ -129,6 +129,10 @@
     }
   },
   "depth": {
+    "anchor-acceptance.mjs": {
+      "bytes": 3378,
+      "sha256": "03bca7b3d79b00f95f65c6a6249aa533ec4dbc4d24025049aa5f43881821a1da"
+    },
     "catalog.json": {
       "bytes": 144907,
       "sha256": "17c293185eedd807356b65781a30c7e406baea268aeb118b1537eddd146e7850"
@@ -138,12 +142,12 @@
       "sha256": "5352efb364ace44321c34447a5871a32807ddf352cdb6b60c90d3f4d0458d1f7"
     },
     "choice-flow.mjs": {
-      "bytes": 6258,
-      "sha256": "073a67fc1405eb91471411d870d0f9cf90d07b91874cde51713ad50bfb983048"
+      "bytes": 6525,
+      "sha256": "29ea50b337e23d5c428c9fef30f677138f02dda7ffe957cfb6ba9e414fc40598"
     },
     "choice-ui.mjs": {
-      "bytes": 27653,
-      "sha256": "53a1c7934b6471e2ba272a5ce68d7d0b8190012f1514031da94c4d01ecce0f6f"
+      "bytes": 29746,
+      "sha256": "19e589dff45990cc80eecc720b07d8cc05c8d06dd7fc99e415fd65979cd4046a"
     },
     "choice-words.mjs": {
       "bytes": 5289,
@@ -178,8 +182,12 @@
       "sha256": "87c21854d04eda24925888742f0d21fe66700f78b8e628dab757b80a0cc8d2f6"
     },
     "engine.mjs": {
-      "bytes": 14314,
-      "sha256": "4a01f83a000df8cc752145b51a6f4738e363d575bca964e48a4547b4953f33d1"
+      "bytes": 16157,
+      "sha256": "4c8c25704f9c4689cebe8f659d2901214ad9014bdfea817ae3db061b89084857"
+    },
+    "evidence-pilot.mjs": {
+      "bytes": 8627,
+      "sha256": "215196a2772f86f2c8a2349388bd97e777e08737e46ed62a6a83f58eb05d76f6"
     },
     "examples.mjs": {
       "bytes": 4992,
@@ -194,12 +202,12 @@
       "sha256": "f1e4a4bde4f9d25a23bbb353c72f8fd2e642bfb006a9726ae399ff0ee7e11f04"
     },
     "island-model.mjs": {
-      "bytes": 39947,
-      "sha256": "c01c90f17e95251462fd28ac6b1adc38b660254f56f1ae167113d2f5001d2f3a"
+      "bytes": 40070,
+      "sha256": "9806a99e090b89e5056fd1f178022f5d0ad771d84c8512e96085996a3540aa83"
     },
     "island-ui.mjs": {
-      "bytes": 12282,
-      "sha256": "53c373c58d1da96999f37e95cdc4c4cc32bc9feb73b6cb94763f8d40c6bf9657"
+      "bytes": 12295,
+      "sha256": "cfc768570fad68712cad87302fb19ebe99af69be110fa389c89581ac3abee11f"
     },
     "mixed.mjs": {
       "bytes": 9723,
@@ -240,6 +248,10 @@
     "scenario-policy.mjs": {
       "bytes": 1387,
       "sha256": "e048656d96ec62fa78c291e92d32ba7918e05fcbaa847086a220013f4466494b"
+    },
+    "stat-contrasts.mjs": {
+      "bytes": 11233,
+      "sha256": "a2f55854fc4c87820498ee86d70a02f207cb8a27807670ce9fa6e208bfadd39d"
     },
     "stories.html": {
       "bytes": 3031,

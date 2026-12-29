@@ -29,6 +29,8 @@ module.exports = {
       paths: { math: ['prototype/depth/', 'docs/teacher-demo/', 'scripts/teacher-demo.mjs'] } },
     { id: 'checkup-correct-feedback', app: 'math', script: 'prototype/depth/correct-feedback-browser.mjs',
       paths: { math: ['prototype/checkup/correct-feedback.mjs', 'prototype/checkup/ui.mjs', 'prototype/depth/correct-feedback-browser.mjs', 'docs/checkup/', 'docs/teacher-demo/'] } },
+    { id: 'teacher-demo-evidence', app: 'math', script: 'prototype/depth/evidence-browser.mjs',
+      paths: { math: ['prototype/depth/evidence-', 'prototype/depth/stat-contrasts', 'prototype/depth/choice-ui', 'prototype/depth/choice-bank', 'docs/teacher-demo/depth/evidence-'] } },
     { id: 'teacher-demo-choice-bank', app: 'math', script: 'prototype/depth/choice-bank-browser.mjs',
       paths: { math: ['prototype/depth/choice', 'docs/teacher-demo/depth/choice', 'docs/teacher-demo/checkup/', 'scripts/teacher-demo.mjs'] } },
     { id: 'teacher-demo-choice', app: 'math', script: 'prototype/depth/choice-release-browser.mjs',

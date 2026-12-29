@@ -105,7 +105,7 @@ export function showMap({s,p,net,links,save,page,render,el,add,b,line,title,acti
      const note=el('div','','other-ways');
      note.append(el('small','ひらいただけなら、そのままで いいよ。'),b('お手本で 練習した',()=>{
        a.events.push({type:'practice',source:'map-support',via:event.via,c,at:Date.now(),offset:a.log.length});
-       save();render()
+       p.refresh(a);save();render()
      }));
      primary.append(note)
    }

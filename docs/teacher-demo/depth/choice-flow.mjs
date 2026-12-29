@@ -24,6 +24,13 @@ export function childPilot(bank,grade,graph){
      // never a concept. Keep unanswered concepts in the visible ledger.
      for(const id of s.broad.slice(5))if(seen.includes(id)&&!s.pending.includes(base.of.get(id)))s.pending.push(base.of.get(id));
    }
+   if(prior&&bank.exclusions){
+     for(const e of history.practice){
+       if(e&&['guidance','hint'].includes(e.kind)&&base.family(e.code))
+         s.events.push({type:'practice',source:'prior-support',c:e.code,at:e.at,offset:0})
+     }
+     base.refresh(s);
+   }
    s.broad=[...s.survey,...s.broad.slice(5)];
    if(mode==='wide')s.limit=s.survey.length;
    if(!s.limit)s.stopped=true;

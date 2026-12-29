@@ -39,6 +39,7 @@ try{
  };
  const start=async(g,history=null)=>{
    await p.goto(new URL('choice.html',base).href);
+   await p.locator('#view h1').waitFor();
    await p.evaluate(h=>{sessionStorage.clear();localStorage.clear();if(h)localStorage.setItem('sansu-step:checkup:1',JSON.stringify(h))},history);
    await p.reload();await btn(g+'年').waitFor();
    if(history)await p.locator('input').nth(1).check();

@@ -18,7 +18,18 @@ export function pilot(bank,gradeLevel=5){
  const q=id=>items.get(id),family=c=>families.get(c),anchor=c=>family(c).items[0].id;
  const ruleFor=id=>rules.find(r=>r.omit===id);
  const allowed=(s,c)=>Number.isInteger(family(c)?.grade)&&(s.until?family(c).grade<=gradeLevel:family(c).grade===gradeLevel);
- const seen=(s,id)=>s.history?.used.includes(id)||s.log.some(x=>x.id===id);
+ const excluded=(s,id)=>!!bank.exclusions?.(s,of.get(id),q(id));
+ const seen=(s,id)=>s.history?.used.includes(id)||s.log.some(x=>x.id===id)||excluded(s,id);
+ // A supported example can be in a deferred branch, not just the broad route.
+ function refresh(s){
+   if(!bank.exclusions)return;
+   const fresh=t=>!excluded(s,t.id);
+   s.focus=s.focus.filter(fresh);
+   s.queue=s.queue.filter(fresh);
+   if(s.offer?.branch&&!fresh(s.offer.branch))s.offer.branch=null;
+   if(s.survey)s.survey=s.survey.filter(id=>!excluded(s,id));
+   for(const c of Object.keys(s.due))if(excluded(s,family(c).items[6].id))delete s.due[c];
+ }
  const trail=(s,c)=>s.log.filter(x=>x.c===c);
  const weak=x=>x.kind!=='correct';
  function grade(id,value,reason){
@@ -127,6 +138,7 @@ export function pilot(bank,gradeLevel=5){
  function resume(s,mode='fine'){
    if(s.offer||s.lesson)throw Error('resolve_offer');
    if(!['wide','fine'].includes(mode))throw Error('mode');
+   refresh(s);
    s.mode=mode;s.stopped=false;s.used=0;s.spent=0;s.limit=mode==='wide'?Math.min(s.broad.length,wideCap):fineCap;s.extended=true;
    // A child can defer a suggested detour, but never loses its reason.
    if(mode==='fine'&&s.focus.length){
@@ -155,13 +167,29 @@ export function pilot(bank,gradeLevel=5){
    const graded=grade(id,value,reason);
    const row={...graded,id,c,cued:task.stage==='manual',at:now,stage:task.stage,edition:item.edition||0,
      part:item===combined||!!item.component||item.scope==='component'||item.role==='probe'||task.stage==='access'};
+   const barrier=bank.evidenceGate?.(s,f,item);
+   if(barrier&&['correct','wrong'].includes(row.kind)){
+     row.part=true;row.evidenceHold=barrier;row.matches=[];
+   }
+   if(item.limited&&row.kind==='correct'){
+     row.limited=true;row.part=true
+   }
+   if(bank.evidenceGate&&['fresh','repair','later'].includes(task.stage)){
+     const priorIndex=s.log.findLastIndex(r=>r.c===c),prev=s.log[priorIndex];
+     const interrupted=!!prev&&s.events.some(e=>isSupport(e)&&e.c===c&&
+       (Number.isInteger(e.offset)?e.offset>priorIndex:e.at>=prev.at));
+     const changed=prev?.c===c&&prev.edition!==(q(prev.id)?.edition||0);
+     if((interrupted||changed)&&(item.role==='transfer'||task.stage==='later')){
+       row.part=true;row.interrupted=true;delete s.due[c]
+     }
+   }
    s.log.push(row);s.queue=s.queue.filter(x=>x.id!==id);
    s.used++;s.spent+=Number.isFinite(seconds)?Math.max(0,seconds):0;
    if(task.stage==='later'||weak(row))delete s.due[c];
    const ok=row.kind==='correct';
    if(['fresh','repair'].includes(task.stage)){
      const prev=s.log.at(-2);
-     if(ok&&prev?.c===c&&prev.stage===task.stage&&!weak(prev)&&
+     if(ok&&(!bank.evidenceGate||(!row.part&&!prev?.part))&&prev?.c===c&&prev.stage===task.stage&&!weak(prev)&&
        item.role==='transfer'&&q(prev.id).role==='independent'&&!seen(s,f.items[6].id))
        s.due[c]=now+days;
      if(!ok)s.queue=s.queue.filter(t=>t.origin!==c);
@@ -174,11 +202,14 @@ export function pilot(bank,gradeLevel=5){
      const origin=task.origin;
      enqueue(s,reserve(s,origin,'fresh'));
    }
-   if(!ok&&task.stage!=='back'){
-     const follow=nextBranch(c,item,value,row);
+   if(row.limited&&!row.evidenceHold&&item.role==='anchor'){
+     const contrast=f.items.find(x=>x.role==='probe'&&!x.limited&&!seen(s,x.id));
+     if(contrast)s.offer={c,id,kind:'contrast',branch:node(contrast.id,'probe','ちがう ときも ためす',c)}
+   }else if(!ok&&task.stage!=='back'){
+     const follow=row.evidenceHold?null:nextBranch(c,item,value,row);
      const repeated=trail(s,c).filter(x=>x.kind==='wrong'&&!x.part).length>=2;
      const earlier=back[c];
-     const branch=follow?node(follow.id,item===combined?'isolate':row.kind==='held'?'access':'probe',row.kind==='held'?'読みやすい別の形で':'考え方を一つずつ確認',c):
+     const branch=follow&&(!bank.exclusions||!seen(s,follow.id))?node(follow.id,item===combined?'isolate':row.kind==='held'?'access':'probe',row.kind==='held'?'読みやすい別の形で':'考え方を一つずつ確認',c):
        repeated&&earlier&&allowed(s,earlier)&&!seen(s,anchor(earlier))?
        node(anchor(earlier),'back','関係する前の内容を一つだけ',c):null;
      s.offer={c,id,branch,kind:row.kind,at:now};
@@ -195,13 +226,14 @@ export function pilot(bank,gradeLevel=5){
    else if(action==='learn'){
      const fresh=reserve(s,c,'repair');
      if(!fresh.length)throw Error('no_fresh_items');
-     s.events.push({type:'practice',c,at:now});s.lesson=c;s.queue=s.queue.filter(t=>t.origin!==c||t.stage==='back');
+     s.events.push({type:'practice',c,at:now, ...(bank.evidenceGate?{source:'pilot-example',review:3}:{})});s.lesson=c;s.queue=s.queue.filter(t=>t.origin!==c||t.stage==='back');
      enqueue(s,fresh);
    }else if(action==='later'){
+     if(o.kind==='contrast'){s.offer=null;return}
      if(branch)s.focus.push(branch);
      else if(!(gradeLevel!==5&&['held','help'].includes(o.kind))&&!['probe','access'].includes(s.log.at(-1)?.stage))s.focus.push(...reserve(s,c,'fresh'));
    }else throw Error('action');
-   s.offer=null;
+   s.offer=null;refresh(s);
  }
  function leaveLesson(s,now=Date.now()){
    if(!s.lesson)throw Error('no_lesson');
@@ -256,5 +288,5 @@ export function pilot(bank,gradeLevel=5){
    });
    return h;
  }
- return {config,inspect,available,q,of,family,anchor,start,grade,plan,answer,decide,resume,status,decision,deferred,request,reserve,importHistory,leaveLesson};
+ return {config,refresh,excluded,inspect,available,q,of,family,anchor,start,grade,plan,answer,decide,resume,status,decision,deferred,request,reserve,importHistory,leaveLesson};
 }
