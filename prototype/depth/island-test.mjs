@@ -5,6 +5,7 @@ import {bank} from './catalog.mjs';
 import {childPilot} from './choice-flow.mjs';
 import {days} from './engine.mjs';
 import {network,badge,areas,area,checkRoute,beginCheck,recommendation} from './island-model.mjs';
+import lectures from '../../tutor-lab/lecture-data.js';
 import {serialize,register} from './island-build.mjs';
 const read=f=>readFileSync(new URL(f,import.meta.url),'utf8').replaceAll('\r','');
 const {graph}=JSON.parse(read('catalog.json')),net=network(graph),t=1800000000000;
@@ -31,8 +32,13 @@ test('map edges are real and the neighbourhood uses only tested grades; no inven
 test('resources match the existing registered topic, lecture inventory and deployed player',()=>{
  const links=register();assert.equal(read('island-links.json'),serialize(links));
  assert.equal(Object.values(links).filter(x=>x.practice).length,248);
- assert.equal(Object.values(links).filter(x=>x.films).length,198);
- assert.equal(Object.values(links).reduce((total,x)=>total+(x.films?.length??0),0),204);
+ const expectedFilms = {};
+ for (const lecture of lectures) (expectedFilms[lecture.concept] ??= []).push(lecture.id);
+ const actualFilms = {};
+ for (const family of bank.families) {
+   if (links[family.code].films) actualFilms[family.target] = links[family.code].films;
+ }
+ assert.deepEqual(actualFilms, expectedFilms);
  for(const n of graph){
    const entry=links[n.code];
    if(entry.practice){
