@@ -187,5 +187,9 @@ const shows=[
  ["tinysquare","f5-dec-mul","小数 かける 小数","積を もどす わけ","s5-dec-mul","decimal-multiplication/1",[[3,4],[6,4],[6,5]],"1を100ますに区切って小数の積を数え、2方向の10倍で100倍になる理由を示す。","crossgrid / GradeFiveDecimalStructure.mul-build・mul-restore"],
  ["bothmove","f5-dec-div","小数 わる 小数","両方を 同じ 倍に","s5-dec-div","decimal-division/1",[[12,3,10],[12,4,10],[12,4,100]],"1本と全体を同じ単位で読み替え、何本分かは変わらないことを示す。","warizan-hissan.drawMovedDot / GradeFiveDivisionFraction.div-scale"],
  ["bothparts","o5-dec-properties","小数を 分けて かける","両方に かける","tb-o5-dec-properties","decimal-multiplication/6",[[2,5],[2,3],[3,3]],"同じ高さの長方形を切り分ける。縦の数を両方の式に残してから合わせる。","splitprod / GradeFiveDecimalStructure.mul-property"],
+ ["patchwork","g1-compose-decompose","すきまを うめる","さんかくを まわす","tb-g1-compose-decompose","shape/3",[[1,0],[2,1],[3,2]],"三角の板の向きをそろえて空いた半分に置く。四角の板ならへこみと穴の両方を確かめる。","しきつめ #55 checkAndApplySnap / ShapeData.build / pose22"],
+ ["loopside","g2-tri-quad","へんを ひとまわり","三角形と 四角形","tb-g2-tri-quad","review/3",[[0],[1],[2]],"まっすぐな辺を角から角までたどって出発点に戻る。開いた線を閉じる別表示。","ReviewData.shape / trace23 / しきつめ #55 drawPolygonShape"],
+ ["papercorner","g2-rect-square-righttri","かみの かどを あてる","直角の ある 形","tb-g2-rect-square-righttri","rectangle/1",[[0],[1],[2],[3]],"紙の角を合わせて片辺をそろえ、もう一方が重なるか見る。別表示では辺の本数と長さも比べる。","RectangleData.gauge / pose22 / しきつめ #55 TRIANGLE"],
+ ["turnbox","g2-box-shape","はこの めんを さがす","うらと そこも 見る","tb-g2-box-shape","box/1",[[122,70,56],[66,114,56],[82,82,82]],"印を残して箱を回し新しい面だけ数える。向かい合う面を同じ寸法で並べ直す。","はこの形 #76 explore / BoxData.faces / rods26"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows

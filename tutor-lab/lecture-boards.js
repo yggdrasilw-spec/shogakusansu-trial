@@ -305,6 +305,10 @@ const variants={
  tinysquare:{"name":"式で 見る","heading":"10倍が 2回","base":"hundredths","reason":"小数点を1桁しか戻さない時は二つの倍率を並べる。"},
  bothmove:{"name":"式で 見る","heading":"商は 同じ","base":"piecesize","reason":"片方だけ10倍する時は全体と1本の単位をそろえる。"},
  bothparts:{"name":"式で 見る","heading":"2つの 積","base":"baseband","reason":"片側にしかかけない時は同じ数を両方に書く。"},
+ patchwork:{"name":"しかくで みる","heading":"あいた ところ","base":"patchwork","reason":"ななめの辺の向きが難しい時は四角でへこみや穴を埋める。"},
+ loopside:{"name":"ひらいた 線で 見る","heading":"はしと はし","base":"patchwork","reason":"線の本数だけで決める時は最後の辺をつないで閉じる。"},
+ papercorner:{"name":"へんで 見る","heading":"本数と 長さ","base":"loopside","reason":"直角だけで決めてしまう時は辺の数と長さを見比べる。"},
+ turnbox:{"name":"2まいずつ 見る","heading":"むかいの めん","base":"turnbox","reason":"見える面だけで止まる時は前後・左右・上下を対にする。"},
  nearstep:{"name":"位の 表で 見る","heading":"すぐ 右の 位","base":"twoplaces","reason":"残す位自身を見てしまう時は、枠のすぐ右だけを指す。"},
  roundspan:{"name":"はしを 大きく","heading":"１ちがうと どうなる","base":"nearstep","reason":"どちらの端も含めた時は、端の整数を前後の数と一緒に丸める。"},
  enoughyen:{"name":"使える お金","heading":"100円ずつ 使う","base":"hundred","reason":"どんな時も四捨五入する時は、足りるように持つ場合と手持ちの中で使う場合を対比する。"},
@@ -496,6 +500,10 @@ function sequence(show,index,alt){
   case 'tinysquare':return tinysquareStory(value,alt)
   case 'bothmove':return bothmoveStory(value,alt)
   case 'bothparts':return bothpartsStory(value,alt)
+  case 'patchwork':return patchworkStory(value,alt)
+  case 'loopside':return loopsideStory(value,alt)
+  case 'papercorner':return papercornerStory(value,alt)
+  case 'turnbox':return turnboxStory(value,alt)
   case 'nearstep':return nearstepStory(value,alt)
   case 'roundspan':return roundspanStory(value,alt)
   case 'enoughyen':return enoughyenStory(value,alt)
