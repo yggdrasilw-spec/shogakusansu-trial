@@ -127,8 +127,11 @@ test('26 probe decisions cite actual distinct bank items and explicitly flag obs
 });
 
 test('positive candidates agree with independently derived answers and nontrivial unit conditions',()=>{
+  for(const [id,n] of [['CAPCAL1',1*10+2+3],['CAPCAL6',3*10+4-8]]){
+    assert.equal(bankItems.get(id).q.legacy.answer,String(n));
+  }
   const numeric=new Map([
-    ['CAPCAL1',[1*10+2+3,1]],['CAPCAL6',[3*10+4-8,1]],
+    ['CAPCAL1',[2*10+4+3,1]],['CAPCAL6',[3*10+4-6,1]],
     ['R1',[20*100,80]],['R6',[60*100,150]],
     ['G5B3BAND-1',[9*100,30]],['G5B3BAND-6',[32*100,80]],
     ['G6RUNIT-1',[5200,2*1000]],['G6RUNIT-7',[2*1000,3200]],
@@ -178,6 +181,9 @@ test('all-correct and mixed routes with ordinary skips preserve item order and s
         const q=bankItems.get(row.item).q;
         if(q.edition)row.edition=q.edition;
       }
+      // The last presented edition stays on the state after the round ends.
+      const last=expected.state.answers.at(-1);
+      if(last?.edition)expected.state.activeEdition=last.edition;
       assert.deepEqual(trace(engine,grade,mode),expected,grade+' '+mode);
     }
   }

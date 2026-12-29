@@ -2303,7 +2303,53 @@ function withScaleSpan(f){
         '線は 6本。線と線の 間は 5つ。ひと目もりは 25 ÷ 5 ＝ 5cm。\nテープは 2つ分で、5 × 2 ＝ 10cm。']}};
 }
 
+function withWaterChange(f){
+  // Litres, remaining decilitres, signed change in decilitres and optional responses.
+  // Probe 2 removes the change. Probe 3 removes the need to convert.
+  const rows=[
+    [2,4,3], [3,2,0], [0,7,4,[3,11,7]], [3,5,-2],
+    [1,8,6,[15,12,24]], [3,4,-6], [4,3,-5],
+    [2,6,5,[31,13,21]], [2,5,-6]
+  ];
+  const tasks=rows.map(([l,d,change,options],i)=>{
+    const retry=i>=7,base=f.items[retry?i-3:i];
+    const amount=l*10+d,answer=amount+change;
+    const flat=l+d+change,reverse=amount-change;
+    if(l&&change&&new Set([flat,reverse,answer]).size!==3)throw Error('ambiguous_water_change');
+    const initial=(l?l+'L ':'')+d+'dL',size=Math.abs(change);
+    const context=['水を入れる','同じ水をdLで','水を合わせる','水を使う','水を足す','花に水をやる','水をくみ出す','水をつぎ足す','水を分ける'][i];
+    const act=['入れます','','合わせます','使います','足します','花に あげます','くみ出します','つぎ足します','人に あげます'][i];
+    const display=!change?'水は ぜんぶで 何dL？':
+      size+'dL '+act+'。\n'+(change>0?'ぜんぶで':'のこりは')+' 何dL？';
+    const q={...base,edition:51,context,waterChange:{l,d,change},display,
+      prompt:'はじめに '+initial+'の 水が あります。\n'+display,
+      oracle:'units',args:[l,10,d+change],answer:String(answer),predictions:{},
+      ...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    if(options){
+      q.choices=options.map(String);q.legend='水の かさを えらぼう（dL）';
+    }else q.quantity=true;
+    if(i===0||i===3)q.predictions={H1:String(flat),H2:String(reverse)};
+    if(!i)q.contrast={[flat]:2,[reverse]:3};
+    if(i===1||i===2)Object.assign(q,{component:true,
+      predictions:i===1?{H1:String(flat)}:{H2:String(reverse)},
+      purpose:i===1?'水の かさだけを 見ます。':'どちらも dLです。'});
+    if(i===3)q.purpose='今度は 水を 使います。';
+    return q;
+  });
+  const title='かさの たし算と ひき算';
+  const hypotheses=['LとdLを同じ大きさで数えた場合','入れるときに引き、使うときに足した場合'];
+  const practice='1Lは 10dL。1L 6dLは 16dLです。\n2dL 入れると 水が ふえます。16 ＋ 2 ＝ 18dL。';
+  return {...f,title,claim:title,practice,hypotheses,models:hypotheses.join('／'),
+    observedScope:'L と dL で表した水を、増やしたり減らしたりした後のかさを dL で答えます。',
+    process:'初めの水をdLで言い直し、次に水が増えるか減るか説明してもらう。容器の読み、大小文字、足し引きの計算も別に確かめる。',
+    items:tasks.slice(0,7),retryPair:tasks.slice(7),quantityReview:{
+      stage:'water/5',stages:['water/3','water/4'],topics:['s2-capacity-dl',f.topic],
+      guides:['1Lを 10dLに かえます。\n10 ＋ 6 ＝ 16dL。\n2dL 入れると 18dLです。',
+        '1L 6dLは 16dL。3dL 使うと 水が へります。\nのこりは 16 − 3 ＝ 13dL。']}};
+}
+
 export function withQuantities(f){
+  if(f.code==='CAPCAL')return withWaterChange(f);
   if(f.code==='G3B3TICKS')return withScaleSpan(f);
   if(f.code==='LENDIFF')return withLengthGap(f);
   if(f.code==='ADDTRIO')return withTrio(f);

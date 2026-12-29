@@ -41,7 +41,7 @@ function keepDraft() {
 }
 function prepareDraft(q) {
   if(draft.item===q.id)return;
-  draft={item:q.id,edition:q.edition,format:q.quantity&&!q.boxTask&&!q.scaleSpan&&!q.lengthGap&&!q.trioTask&&!q.undoTask&&!q.swapTask&&!q.bandTask&&!q.barTask&&!q.lineRead&&!q.spreadTask&&!q.modeTask&&!q.frequency&&!q.plotTask&&!q.equalRatio&&!q.inverseTask&&!q.netTask&&!q.prismTask&&!q.cubicUnits&&!q.volumeBox&&!q.splitAngle&&!q.benchmark&&!q.commonGrid&&!q.reduction&&!q.mixedNumber&&!q.elapsed&&!q.squareUnits&&!q.divisionWork&&!q.columnProduct&&!q.exchange&&!q.decimalProduct&&!q.decimalQuotient&&!q.fractionDivisor&&(!q.fractionProduct||q.fractionProduct.phase==='change')?'decimal':q.format,values:{},guess:false};
+  draft={item:q.id,edition:q.edition,format:q.quantity&&!q.boxTask&&!q.waterChange&&!q.scaleSpan&&!q.lengthGap&&!q.trioTask&&!q.undoTask&&!q.swapTask&&!q.bandTask&&!q.barTask&&!q.lineRead&&!q.spreadTask&&!q.modeTask&&!q.frequency&&!q.plotTask&&!q.equalRatio&&!q.inverseTask&&!q.netTask&&!q.prismTask&&!q.cubicUnits&&!q.volumeBox&&!q.splitAngle&&!q.benchmark&&!q.commonGrid&&!q.reduction&&!q.mixedNumber&&!q.elapsed&&!q.squareUnits&&!q.divisionWork&&!q.columnProduct&&!q.exchange&&!q.decimalProduct&&!q.decimalQuotient&&!q.fractionDivisor&&(!q.fractionProduct||q.fractionProduct.phase==='change')?'decimal':q.format,values:{},guess:false};
   if(!saved)return;
   try {
     const d=JSON.parse(sessionStorage.getItem(draftKey));
@@ -82,6 +82,7 @@ async function dispatch(action,args={},after) {
       const id=fraction?(/^\d{1,12}$/.test((draft.values.numerator||'').normalize('NFKC').trim())?'denominator':'numerator'):'value';
       const field=document.getElementById(id);
       const msg=current(bank,s).boxTask?'数字だけ 入れましょう。「まい」は右にあります。':
+        current(bank,s).waterChange?'dLは 右に あります。数字だけ 入れましょう。':
         current(bank,s).scaleSpan?'cmを つけずに 数字だけ 入れましょう。':
         current(bank,s).lengthGap?'すうじだけ いれましょう。':
         current(bank,s).trioTask?'すうじだけ いれましょう。':
@@ -267,6 +268,8 @@ function fields(form,q) {
     add('denominator','分母');
   }else if(q.boxTask){
     add('value',q.boxTask.view==='gain'?'もらった 数（数字だけ）':'はじめの 数（数字だけ）');
+  }else if(q.waterChange){
+    add('value','水の かさ（数字だけ）');
   }else if(q.scaleSpan){
     add('value','テープの長さ（数字だけ）');
   }else if(q.lengthGap){
@@ -668,6 +671,7 @@ function summary(){
         f.items[0].bandTask?'次は、3 色の帯と 4 色の帯で人数を確かめます。':
         f.items[0].pairTask?'次は、カードと点の図で中央値を 1 問ずつ確かめます。':
         f.items[0].boxTask?'次は、□ のいみを選んでから、別のお話で 数を求めます。':
+        f.items[0].waterChange?'次は 水を 入れる問題と、使う問題で 確かめます。':
         f.items[0].scaleSpan?'次は 横の図で 長さを選び、たての図で 数字を書きます。':
         f.items[0].lengthGap?'つぎは、よこの テープで えらんで、たての テープで すうじを かきます。':
         f.items[0].trioTask?'つぎは、しきを えらんでから、べつの おはなしで さいごの かずを もとめます。':
@@ -741,7 +745,7 @@ function practice(){
   const hintStep=lastWritten?.reason==='hint'&&f.items.find(q=>q.id===lastWritten.item&&q.edition===lastWritten.edition&&q.component);
   const missing=f.items[0].benchmark&&lastWritten&&lastWritten.result!=='correct'&&
     [...f.items,...f.retryPair].some(q=>q.id===lastWritten.item&&q.edition===lastWritten.edition&&q.benchmark.phase==='missing');
-  const guideKey=hintStep?.scaleSpan?null:missing?f.hypotheses[0]:f.items[0].reduction&&(hintStep?.reduction?.phase==='continue'||lastWritten?.sameValue)?f.hypotheses[1]:hintStep?f.hypotheses[(hintStep.divisionWork?.phase==='drop'||hintStep.columnProduct?.phase==='sum'||hintStep.exchange?.phase==='tens'||hintStep.decimalProduct?.phase==='restore'||hintStep.decimalQuotient?.phase==='dividend'||hintStep.fractionDivisor?.phase==='check'||hintStep.fractionProduct?.phase==='change'||hintStep.mixedNumber?.phase==='end'||hintStep.commonGrid?.phase==='offset'||hintStep.fractionDecimal?.phase==='grid'||hintStep.benchmark?.phase==='strips'||hintStep.bandTask?.cuts.length===1||hintStep.pairTask?.view==='cards'||hintStep.barTask?.horizontal||(hintStep.lineRead?.change?hintStep.lineRead.column===0:hintStep.lineRead?.column===2)||hintStep.spreadTask?.view==='dots'||hintStep.modeTask?.view==='dots'||hintStep.frequency?.view==='lower'||hintStep.plotTask?.view==='scale'||hintStep.equalRatio?.view==='groups'||hintStep.inverseTask?.view==='table'||hintStep.percentBase?.view==='left'||hintStep.densityTask?.sameArea||hintStep.tripTask?.view==='rate'||hintStep.speedTask?.sameTime||hintStep.netTask?.view==='rim'||hintStep.prismTask?.view==='height'||hintStep.diameterTask?.view==='tapes'||hintStep.cubicUnits?.view==='face'||hintStep.volumeBox?.view==='top'||hintStep.splitAngle?.total===90)?1:0]:tip;
+  const guideKey=hintStep?.waterChange||hintStep?.scaleSpan?null:missing?f.hypotheses[0]:f.items[0].reduction&&(hintStep?.reduction?.phase==='continue'||lastWritten?.sameValue)?f.hypotheses[1]:hintStep?f.hypotheses[(hintStep.divisionWork?.phase==='drop'||hintStep.columnProduct?.phase==='sum'||hintStep.exchange?.phase==='tens'||hintStep.decimalProduct?.phase==='restore'||hintStep.decimalQuotient?.phase==='dividend'||hintStep.fractionDivisor?.phase==='check'||hintStep.fractionProduct?.phase==='change'||hintStep.mixedNumber?.phase==='end'||hintStep.commonGrid?.phase==='offset'||hintStep.fractionDecimal?.phase==='grid'||hintStep.benchmark?.phase==='strips'||hintStep.bandTask?.cuts.length===1||hintStep.pairTask?.view==='cards'||hintStep.barTask?.horizontal||(hintStep.lineRead?.change?hintStep.lineRead.column===0:hintStep.lineRead?.column===2)||hintStep.spreadTask?.view==='dots'||hintStep.modeTask?.view==='dots'||hintStep.frequency?.view==='lower'||hintStep.plotTask?.view==='scale'||hintStep.equalRatio?.view==='groups'||hintStep.inverseTask?.view==='table'||hintStep.percentBase?.view==='left'||hintStep.densityTask?.sameArea||hintStep.tripTask?.view==='rate'||hintStep.speedTask?.sameTime||hintStep.netTask?.view==='rim'||hintStep.prismTask?.view==='height'||hintStep.diameterTask?.view==='tapes'||hintStep.cubicUnits?.view==='face'||hintStep.volumeBox?.view==='top'||hintStep.splitAngle?.total===90)?1:0]:tip;
   const reviewed=(f.review||f.quantityReview)&&reviewLink(f,guideKey,registry,partial);
   if(f.items[0].bandTask){
     const bandTask=partial?{total:40,cuts:[20,40,70],colors:'黄赤緑青',chosen:'緑'}:
@@ -757,6 +761,11 @@ function practice(){
   if(f.items[0].boxTask){
     body.append(el('p','別の例　カードを 4まい\nわたして、8まい のこりました。\n□ − 4 ＝ 8','prompt'),
       renderQuestionDiagram({boxTask:{view:'example',n:4,end:8}}).svg);
+  }
+  if(f.items[0].waterChange){
+    const change=guideKey===f.hypotheses[1]?-3:2;
+    body.append(el('p','べつの れい','note'),
+      renderQuestionDiagram({waterChange:{l:1,d:6,change,worked:true}}).svg);
   }
   if(f.items[0].scaleSpan){
     body.append(el('p','別の例　左はしが 0、右はしが 25の 図','note'),
@@ -1170,7 +1179,8 @@ function practice(){
   ]).get(f.items[0].diameterTask?(!partial&&guideKey===f.hypotheses[0]?'g3-circle-elements':'g5-pi'):f.target);
   // Keep the targeted prerequisite first. The conversion story uses other examples.
   if(story&&(!lesson||((f.code==='G5B3FRACDEC'||f.code==='G5FEQ'||f.code==='G5CUBUNIT')&&lesson[0]!==story[0]))){
-    const caption=story[0]==='boxstory'?'「□はどこの数？」で、□ の場所を見くらべる（別タブ）':
+    const caption=story[0]==='watertrade'?'「1Lと10dLの交換」で 水の ふえ方と へり方を 見る（別タブ）':
+      story[0]==='boxstory'?'「□はどこの数？」で、□ の場所を見くらべる（別タブ）':
       story[0]==='lengthgap'?'「ながさの ちがい」で はしを そろえて みる（別タブ）':
       story[0]==='twoarrivals'?'「2かい もらう」で とちゅうと さいごを みる（別タブ）':
       story[0]==='swapadd'?'「足す 順番を かえる」で 二つの まとまりを 見る（別タブ）':
@@ -1192,7 +1202,9 @@ function practice(){
   }
   // Open in the click gesture. Logging never copies the other app's results.
   links.forEach(a=>a.onclick=()=>{void dispatch('external');});
-  const returnNote=f.items[0].scaleSpan?
+  const returnNote=f.items[0].waterChange?
+    'せつめいの れい3では、水を 使います。れんしゅうの あとは この 総チェックの タブに 戻ってください。':
+    f.items[0].scaleSpan?
     'まずは ものさしで 目もりを なぞれます。説明や練習のあと、この総チェックのタブに戻ってください。':
     story?.[0]==='boxstory'?
     '説明の れい3では、とる前の数が □ です。説明や練習のあと、この総チェックのタブに戻ってください。':

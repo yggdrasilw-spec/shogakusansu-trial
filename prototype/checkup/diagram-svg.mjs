@@ -758,6 +758,40 @@ function missingStart({n,end,view}){
   return svg;
 }
 
+function waterChangeFigure({l,d,change,worked=false}){
+  const action=change>0?'入れる':'使う';
+  const label=(l?l+'L ':'')+d+'dL';
+  const desc='はじめの 水は '+label+'。'+(change?Math.abs(change)+'dLを '+action+'。':'')+
+    (worked?'1Lを 10こに 分けると 1こが 1dL。':'');
+  const {svg,line,rect,text}=canvas(worked?176:142,desc);
+  svg.style.fontSize='19px';
+  const tank=(x,amount)=>{
+    rect(x,36,34,60,'#f8fcff');
+    rect(x,96-6*amount,34,6*amount,'#93dafa');
+  };
+  const center=change?100:150,x=center-(l*40+34)/2;
+  text(center,23,'はじめ');
+  for(let i=0;i<l;i++)tank(x+40*i,10);
+  tank(x+40*l,d);
+  if(l>1){
+    const right=x+40*l-6;
+    line(x,99,x,105);line(x,105,right,105);line(right,105,right,99);
+  }
+  if(l)text(x+20*l-3,127,l+'L');
+  text(x+40*l+17,127,d+'dL');
+  if(change){
+    line(200,8,200,132,grid,{'stroke-dasharray':'4 3'});
+    text(251,23,action);
+    tank(234,Math.abs(change));
+    text(251,127,Math.abs(change)+'dL');
+  }
+  if(worked){
+    for(let i=1;i<10;i++)line(x,36+i*6,x+34,36+i*6,accent);
+    text(150,161,'1L は 1dL の 10こ分');
+  }
+  return svg;
+}
+
 function scaleSpanFigure({lo,step,n,a,b,view}){
   const up=view==='up',worked=view==='example',labels=view==='labels'||worked;
   const ends=up?'下から上':'左から右';
@@ -1887,6 +1921,7 @@ function mixedNumberDiagram({w,r,d,phase}){
 
 export function renderQuestionDiagram(q){
   if(q.boxTask)return {prompt:q.display,svg:['map','example'].includes(q.boxTask.view)?missingStart(q.boxTask):null};
+  if(q.waterChange)return {prompt:q.display,svg:waterChangeFigure(q.waterChange)};
   if(q.scaleSpan)return {prompt:q.display,svg:scaleSpanFigure(q.scaleSpan)};
   if(q.lengthGap)return {prompt:q.display,svg:lengthGapFigure(q.lengthGap)};
   if(q.trioTask)return {prompt:q.display,svg:['cards','example'].includes(q.trioTask.view)?trioCards(q.trioTask):null};
