@@ -16,6 +16,8 @@ const runtimeFiles = [
   'mixed.mjs', 'order.mjs', 'practice.mjs', 'q.mjs', 'response-feedback.mjs', 'stories.html', 'stories.mjs',
   'three.html', 'ui.mjs', 'upper-guides.mjs', 'upper-stories.mjs', 'upper-visual.mjs', 'upper.html', 'upper.mjs',
 ];
+const presentationFiles = ['correct-feedback.mjs'];
+const checkupSource = new URL('prototype/checkup/', root);
 const bankFiles = [
   'bank.json', 'batches.mjs', 'contrast-items.mjs', 'cross-grade.mjs', 'diagram-data.mjs',
   'diagram-svg.mjs', 'engine.mjs', 'foundations.mjs', 'g3-families-02.json',
@@ -44,18 +46,21 @@ if (!values.check) {
   } else {
     assert.deepEqual(inspect(bankDirectory, bankFiles), previous.bank, 'Demo question snapshot changed');
   }
+  for (const file of presentationFiles) writeFileSync(new URL(file, bankDirectory), readFileSync(new URL(file, checkupSource)));
   for (const file of runtimeFiles) writeFileSync(new URL(file, runtimeDirectory), readFileSync(new URL(file, source)));
   writeFileSync(new URL('index.html', destination), readFileSync(new URL('teacher.html', source)));
-  const manifest = {version: 1, bank: inspect(bankDirectory, bankFiles), depth: inspect(runtimeDirectory, runtimeFiles)};
+  const manifest = {version: 1, bank: inspect(bankDirectory, bankFiles), presentation: inspect(bankDirectory, presentationFiles), depth: inspect(runtimeDirectory, runtimeFiles)};
   writeFileSync(snapshotFile, JSON.stringify(manifest, null, 2) + '\n');
 }
 
 const manifest = JSON.parse(readFileSync(snapshotFile, 'utf8'));
 assert.equal(manifest.version, 1);
 assert.deepEqual(readdirSync(destination).sort(), ['checkup', 'depth', 'index.html', 'manifest.json']);
-assert.deepEqual(readdirSync(bankDirectory).sort(), [...bankFiles].sort());
+assert.deepEqual(readdirSync(bankDirectory).sort(), [...bankFiles, ...presentationFiles].sort());
 assert.deepEqual(readdirSync(runtimeDirectory).sort(), [...runtimeFiles].sort());
 assert.deepEqual(inspect(bankDirectory, bankFiles), manifest.bank);
+assert.deepEqual(inspect(bankDirectory, presentationFiles), manifest.presentation);
+assert.deepEqual(inspect(checkupSource, presentationFiles), manifest.presentation);
 assert.deepEqual(inspect(runtimeDirectory, runtimeFiles), manifest.depth);
 assert.deepEqual(inspect(source, runtimeFiles), manifest.depth);
 assert.ok(readFileSync(new URL('index.html', destination)).equals(readFileSync(new URL('teacher.html', source))));

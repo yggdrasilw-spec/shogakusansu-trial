@@ -1,3 +1,4 @@
+import {markCorrectHeading,stopCorrectSound} from '../checkup/correct-feedback.mjs';
 const isScored = value => value === 'correct' || value === 'wrong';
 
 function numberAnswer(q) {
@@ -102,7 +103,9 @@ export function showFeedback(box,feedback,proceed,young=false,figure=null,read=n
    review:'別の書き方かもしれません',
    held:young?'あとで いいよ':'保留にしました',
  };
- box.append(el('h1',heading[feedback.kind]));
+ const title=el('h1',heading[feedback.kind]);
+ if(feedback.kind==='correct')markCorrectHeading(title);
+ box.append(title);
  if(feedback.prompt)box.append(el('p',feedback.prompt));
  if(figure)box.append(figure);
  const note=feedback.kind==='held'?(young?'まちがいの きろくには しません。':'誤答には数えません。'):(young?'こたえ　':'正しい答えの例　')+feedback.answer;
@@ -110,5 +113,5 @@ export function showFeedback(box,feedback,proceed,young=false,figure=null,read=n
  if(feedback.reason)box.append(el('p',feedback.reason));
  if(read)read(box,[heading[feedback.kind],note,feedback.reason].filter(Boolean).join('。'));
  const next=el('button','つぎへ');next.type='button';next.className='primary';next.dataset.feedbackNext='';
- next.addEventListener('click',proceed,{once:true});box.append(next);
+ next.addEventListener('click',()=>{stopCorrectSound();proceed()},{once:true});box.append(next);
 }

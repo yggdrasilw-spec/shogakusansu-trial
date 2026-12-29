@@ -32,12 +32,14 @@ for (const key of ['tutor-lab/index.html','checkup/ui.mjs','index.html','relearn
 const checkup=spawnSync(process.execPath,['--test','prototype/checkup-quality.test.mjs','prototype/checkup-contrast.test.mjs','prototype/checkup-refutation.test.mjs','prototype/checkup-quantity.test.mjs','prototype/checkup-line-read.test.mjs'],{cwd:root,encoding:'utf8'});
 assert.equal(checkup.status,0,checkup.stdout+checkup.stderr);
 console.log(checkup.stdout.trim().split('\n').slice(-8).join('\n'));
-for (const file of ['engine.mjs','batches.mjs','ui.mjs','style.css','reviewed-choices.mjs','contrast-items.mjs','refutation-items.mjs','diagram-data.mjs','diagram-svg.mjs']){
+for (const file of ['engine.mjs','batches.mjs','ui.mjs','correct-feedback.mjs','style.css','reviewed-choices.mjs','contrast-items.mjs','refutation-items.mjs','diagram-data.mjs','diagram-svg.mjs']){
   const name='checkup/'+file;
   const bytes=fs.readFileSync(path.join(root,'docs',name));
   assert.deepEqual(manifest.files[name],{bytes:bytes.length,sha256:digest(bytes)});
   assert.ok(bytes.equals(fs.readFileSync(path.join(root,'prototype',name))),name);
 }
+// The current sound module has its own browser journey and postdates the archived reports.
+delete reportFiles['checkup/correct-feedback.mjs'];
 delete reportFiles['checkup/reviewed-choices.mjs'];
 delete reportFiles['checkup/contrast-items.mjs'];
 delete reportFiles['checkup/refutation-items.mjs'];

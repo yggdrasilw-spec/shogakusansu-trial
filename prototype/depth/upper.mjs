@@ -1,3 +1,4 @@
+import {acceptCorrect,markCorrectHeading,soundSetting,stopCorrectSound} from '../checkup/correct-feedback.mjs';
 import {withPublishedBank,grade3BatchFiles,upperBatchFiles} from '../checkup/batches.mjs';
 import {diagram,labelsFor,aid} from './upper-visual.mjs';
 import {pilot,labels} from './engine.mjs';
@@ -28,7 +29,7 @@ function speak(t,id){
    const v=window.speechSynthesis?.getVoices().find(v=>v.lang.startsWith('ja')&&v.localService);
    if(!v){error.textContent='この端末で声が出ません。あとに回せます。';return}
    const u=new SpeechSynthesisUtterance(t.normalize('NFKC').replace(/(\d+)\/(\d+)/g,'$2 分の $1').replaceAll('×',' かける ').replaceAll('÷',' わる ').replace(/[−-]/g,' ひく ').replaceAll('+',' たす ').replaceAll('□',' しかく ').replaceAll('cm2',' 平方センチメートル ').replaceAll('cm3',' 立方センチメートル ').replaceAll('cm',' センチメートル '));
-   u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);
+   stopCorrectSound();u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);
    if(id&&!s.heard.includes(id)){s.heard.push(id);save()}
  })
 }
@@ -141,6 +142,7 @@ function run(box){
    if(reason==='support'&&a.offer&&api.reserve(a,row.c,'repair').length)api.decide(a,'learn');
    row.afterFeedback=!!s.exposed;row.given=v;
    s.feedback={question:q.id};
+   if(fullCorrect(row))acceptCorrect();
    finish()
  },{choices,unit:answerUnit(q),fraction:q.format==='fraction'&&!answerUnit(q),integer:q.format==='integer'})
 }
@@ -218,16 +220,21 @@ function story(box){
  save();
  field(box,(v,why='')=>{
    const r=observe(w,v,why,!!s.exposed||!!s.a?.events.some(e=>e.type==='practice'));
-   r.given=v;s.feedback={word:true};finish()
+   r.given=v;s.feedback={word:true};
+   if(fullCorrect(r))acceptCorrect();
+   finish()
  },{choices,formula:!j,integer:!!j})
 }
+const fullCorrect=r=>!r.hold&&!r.reason&&r.kind==='correct'&&r.written!=='contrast';
 function feedback(box){
  const w=s.forms[s.active],storyRow=s.feedback.word;
  const r=storyRow?w.rows.at(-1):s.a.log.at(-1);
  const c=storyRow?cards[r.id]:null,q=storyRow?null:api.q(r.id);
  const hold=r.hold||r.reason;
  const heading=hold?'保留にしました':r.kind==='review'?'書き方を確かめよう':r.kind==='correct'?r.written==='contrast'?'式は正解。計算を見直そう':'○ 正解です':'答えが違いました。見直そう';
- box.append(el('h1',heading));
+ const title=el('h1',heading);
+ if(fullCorrect(r))markCorrectHeading(title);
+ box.append(title);
  if(hold){
    box.append(el('p',reasons[hold]+'。まちがいには数えません。'));
    if(hold==='support')box.append(el('p','説明を希望した記録を残します。'))
@@ -254,7 +261,7 @@ function feedback(box){
    box.append(speak(heading+'。'+label+'は'+correct+unit+'。'+detail));
    s.exposed=true;save();
  }
- box.append(button('つぎへ',()=>{delete s.feedback;finish()},'primary'),button('休む',pause))
+ box.append(button('つぎへ',()=>{stopCorrectSound();delete s.feedback;finish()},'primary'),button('休む',pause))
 }
 function draw(){
  window.speechSynthesis?.cancel();root.replaceChildren();
@@ -268,7 +275,7 @@ function draw(){
    if(!s.feedback)box.append(button('はじめに戻る',()=>go('home')))
  }else if(s.feedback)feedback(box);
  else ({home,run,story})[s.screen](box);
- box.append(error);box.querySelector('h1').tabIndex=-1;box.querySelector('h1').focus({preventScroll:true});scrollTo(0,0);since=performance.now()
+ box.append(error);root.append(soundSetting());box.querySelector('h1').tabIndex=-1;box.querySelector('h1').focus({preventScroll:true});scrollTo(0,0);since=performance.now()
 }
 async function init(){
  const files=await Promise.all(['bank.json',...grade3BatchFiles,...upperBatchFiles].map(async path=>{const r=await fetch('../checkup/'+path);if(!r.ok)throw Error(path);return r.json()}));

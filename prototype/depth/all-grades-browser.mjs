@@ -25,6 +25,13 @@ try{
     if(message.text().startsWith('Unexpected demo storage:'))storageViolations.push(message.text());
   });
   await page.addInitScript(({grades,protectedKeys})=>{
+    window.qaToneStarts=0;
+    const create=AudioContext.prototype.createOscillator;
+    AudioContext.prototype.createOscillator=function(){
+      const node=create.call(this),start=node.start.bind(node);
+      node.start=(...args)=>{window.qaToneStarts++;return start(...args)};
+      return node
+    };
     const get=Storage.prototype.getItem,set=Storage.prototype.setItem,remove=Storage.prototype.removeItem,clear=Storage.prototype.clear;
     protectedKeys.forEach(key=>{
       if(get.call(localStorage,key)===null)set.call(localStorage,key,'{"fixture":"keep"}');
@@ -61,17 +68,23 @@ try{
     await field.press('Enter');
     await button('つぎへ').waitFor();
     assert.match(await page.locator('h1').innerText(),/正解|あって/);
+    await page.locator('.checkup-correct-ring').waitFor();
+    await page.waitForFunction(()=>window.qaToneStarts===1);
     assert.equal(await page.locator('form').count(),0);
     assert.deepEqual((await log(route.key)).map(row=>row.kind),['correct']);
     await page.reload();
     if(route.grade===3||route.grade===5)await button('つづきから').tap();
     await button('つぎへ').waitFor();
+    assert.equal(await page.locator('.checkup-correct-fresh').count(),0);
+    assert.equal(await page.evaluate(()=>window.qaToneStarts),0);
     assert.deepEqual((await log(route.key)).map(row=>row.kind),['correct']);
     await button('つぎへ').tap();
     if(route.fold)await page.getByText(route.fold,{exact:true}).tap();
     await button(route.hold).tap();
     await button('つぎへ').waitFor();
     assert.match(await page.locator('h1').innerText(),/保留|あとで/);
+    assert.equal(await page.locator('.checkup-correct-ring').count(),0);
+    assert.equal(await page.evaluate(()=>window.qaToneStarts),0);
     assert.deepEqual((await log(route.key)).map(row=>row.kind),['correct','held']);
     assert.equal(await page.locator('form').count(),0);
     await button('つぎへ').tap();

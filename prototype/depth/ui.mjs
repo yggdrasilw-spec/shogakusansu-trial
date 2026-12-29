@@ -1,3 +1,4 @@
+import {acceptCorrect,soundSetting,stopCorrectSound} from '../checkup/correct-feedback.mjs';
 import {withPublishedBank,grade3BatchFiles,upperBatchFiles,responseUnit} from '../checkup/batches.mjs';
 import {renderQuestionDiagram} from '../checkup/diagram-svg.mjs';
 import {pilot,labels,lanes} from './engine.mjs';
@@ -32,7 +33,7 @@ function readButton(text){
    if(!voice){b.replaceWith(el('p','端末の日本語音声がありません。読み方は保留にできます。'));return}
    speechSynthesis.cancel();
    const u=new SpeechSynthesisUtterance(text.replace(/(\d+)\/(\d+)/g,'$2 分の $1').replaceAll('％','パーセント').replaceAll('×','かける').replaceAll('÷','わる'));
-   u.voice=voice;speechSynthesis.speak(u)
+   stopCorrectSound();u.voice=voice;speechSynthesis.speak(u)
  });
  return b;
 }
@@ -89,6 +90,7 @@ function take(card,task){
    try{r=p.answer(s,q.id,answer,reason,Date.now(),(performance.now()-began)/1000)}catch{err.textContent='入力を確認してください。記録は変わっていません。';return}
    const unit=q===combined?q.unit:responseUnit(q)||'';
    s.feedback=checkFeedback(q,r,{prompt:figure.prompt,unit,fallback:(third&&worked[c]?.[0])||help[c]||p.family(c).practice});
+   if(s.feedback.kind==='correct')acceptCorrect();
    notice='';
    if(teach&&s.offer&&p.reserve(s,c,'repair').length)p.decide(s,'learn');
    draft='';go();
@@ -212,6 +214,7 @@ function render(){
  const homeLink=el('a','教員向けデモの入口');homeLink.href='../index.html';app.append(homeLink);
  if(saved)app.append(btn('試作の記録を消す',()=>{if(confirm('この端末の試作の記録を消しますか？')){try{localStorage.removeItem(key)}catch{}s=saved=null;view='home';draft='';render()}}));
  const h=app.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true});scrollTo(0,0);
+ app.append(soundSetting());
 }
 async function init(){
  const [[seed],g,u,catalog]=await Promise.all([files(['bank.json']),files(grade3BatchFiles),files(upperBatchFiles),fetchJson('catalog.json')]);

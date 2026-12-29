@@ -1,3 +1,4 @@
+import {acceptCorrect,soundSetting,stopCorrectSound} from '../checkup/correct-feedback.mjs';
 import {withPublishedBank,grade3BatchFiles,upperBatchFiles,responseUnit} from '../checkup/batches.mjs';
 import {renderQuestionDiagram} from '../checkup/diagram-svg.mjs';
 import {pilot} from './engine.mjs';
@@ -31,7 +32,7 @@ function audio(text,id){
    const v=window.speechSynthesis?.getVoices().find(v=>v.lang.startsWith('ja')&&v.localService);
    if(!v){alertBox.textContent='こえが でません。「あとで」に できます。';return}
    const u=new SpeechSynthesisUtterance(text.replaceAll('dL',' デシリットル ').replaceAll('cm',' センチメートル ').replaceAll('mm',' ミリメートル ').replaceAll('L',' リットル ').replaceAll('×',' かける ').replace(/[−-]/g,' ひく ').replace(/[+＋]/g,' たす ').replaceAll('□',' しかく '));
-   u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);if(id&&!s.heard.includes(id)){s.heard.push(id);save()}
+   stopCorrectSound();u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);if(id&&!s.heard.includes(id)){s.heard.push(id);save()}
  })
 }
 function keypad(box,expression,unit,submit){
@@ -100,6 +101,7 @@ function run(box){
    const row=a.log.at(-1);if(reason==='guess')row.reason='guess';
    if(reason==='support'&&a.offer&&p.reserve(a,c,'repair').length)p.decide(a,'learn');
    s.feedback=checkFeedback(q,row,{prompt:v.prompt,unit:v.unit||responseUnit(q)||'',fallback:guides[c]?.[0]||p.family(c).practice});
+   if(s.feedback.kind==='correct')acceptCorrect();
    change('run')
  };
  if(choices){
@@ -208,6 +210,7 @@ function lab(box){
    s.feedback=hold?{kind:'held',prompt:question}:{kind:row.kind==='correct'?'correct':'wrong',prompt:question,
      answer:year===1?'おさらに 1こずつ。のこりは '+(x.n-x.trays)+'こ。':'どの おさらも '+x.n/x.trays+'こずつ。のこりは 0こ。',
      reason:year===1?'それぞれの おさらに 1こ おき、つかわない たまは のこします。':'ぜんぶの たまを つかい、おさらごとの かずを おなじに します。'};
+   if(s.feedback.kind==='correct')acceptCorrect();
    go('lab')
  };
  box.append(button('これにする',()=>done(''),'primary'));controls(box,done)
@@ -273,6 +276,7 @@ function story(box){
    const afterFeedback=s.words.some(row=>row.result!=='held');
    s.words.push({id,step,...result,afterHelp:related||other,context,afterFeedback});delete w.opts;
    s.feedback=storyFeedback(c,step,result,prompt);
+   if(s.feedback.kind==='correct')acceptCorrect();
    if(hold==='support'){
      if(w.phase===0)w.at++;else {w.phase=0;w.at=3}
      return teach(id)
@@ -315,6 +319,7 @@ function render(){
  labFocus=null;
  (focus||h).focus({preventScroll:true});
  scrollTo(0,0);since=performance.now()
+ root.append(soundSetting());
 }
 async function init(){
  const files=await Promise.all(['bank.json',...grade3BatchFiles,...upperBatchFiles].map(async path=>{const r=await fetch('../checkup/'+path);if(!r.ok)throw Error(path);return r.json()}));

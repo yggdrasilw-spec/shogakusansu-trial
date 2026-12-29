@@ -1,3 +1,4 @@
+import {acceptCorrect,soundSetting,stopCorrectSound} from '../checkup/correct-feedback.mjs';
 import {cards,block,examples,mark,resources,phases,evidence,nextHelp,pathLabel,focusOne} from './mixed.mjs';
 import {storyFeedback,showFeedback} from './response-feedback.mjs';
 const key='step:teacher-depth:stories:1',app=document.querySelector('#app');
@@ -73,7 +74,7 @@ function audio(box,text){
    const voice=window.speechSynthesis?.getVoices().find(v=>v.localService&&v.lang.startsWith('ja'));
    if(!voice){b.replaceWith(el('p','この たんまつでは きけません。あとで に できます。'));return}
    const u=new SpeechSynthesisUtterance(text.replaceAll('×',' かける ').replaceAll('÷',' わる ').replaceAll('-',' ひく ').replaceAll('+',' たす '));
-   u.voice=voice;speechSynthesis.cancel();speechSynthesis.speak(u)
+   stopCorrectSound();u.voice=voice;speechSynthesis.cancel();speechSynthesis.speak(u)
  });box.append(b)
 }
 function task(box){
@@ -91,6 +92,7 @@ function task(box){
   const afterFeedback=[...s.rows,...s.previous].some(row=>row.result!=='held');
   s.rows.push({id,step,...r,method:!hold&&method.selectedIndex>0?method.value:null,afterFeedback});
   s.feedback=storyFeedback(c,step,r,prompt);
+   if(s.feedback.kind==='correct')acceptCorrect();
   s.draft='';s.queue.shift();
   if(hold==='support')return teach(id);
   if(s.queue.length&&s.rows.length%5===0)s.pause=true;
@@ -152,5 +154,6 @@ function render(){
   if(s)app.append(button('お話の きろくを 消す',()=>{if(confirm('この試作のお話のきろくを消しますか？')){try{localStorage.removeItem(key)}catch{}s=null;render()}}))
  }
  const h=box.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true});scrollTo(0,0)
+ app.append(soundSetting());
 }
 render();

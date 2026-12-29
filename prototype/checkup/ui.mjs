@@ -1,3 +1,4 @@
+import {acceptCorrect,markCorrectHeading,soundSetting,stopCorrectSound} from './correct-feedback.mjs';
 import {reviewLink} from './refutation-items.mjs';
 import {renderQuestionDiagram} from './diagram-svg.mjs';
 import {selectableFamilies,create,current,nextCheck,nextQuestionReason,observation,surveyProgress,transition,version,inGradeScope,percentPractice,contrastTip} from './engine.mjs';
@@ -68,6 +69,8 @@ async function dispatch(action,args={},after) {
         catch{saved=false;storageNote.textContent='保存できません。この回は画面内だけに記録します。';}
       }
       s=next;
+      if(showingFeedback)stopCorrectSound();
+      else if(previous&&fullCorrect(s.answers.at(-1)))acceptCorrect();
       if(action!=='external'){
         render();
         document.querySelector('#screen-title')?.focus();
@@ -132,11 +135,12 @@ function check(text,checked,onchange){
   const input=el('input');input.type='checkbox';input.checked=checked;input.onchange=()=>onchange(input.checked);
   label.append(input,el('span',text));return label;
 }
-function frame(heading,content){
+function frame(heading,content,correct=false){
   const card=el('section',undefined,'card');
   const h=el('h1',heading);h.id='screen-title';h.tabIndex=-1;
+  if(correct)markCorrectHeading(h);
   const message=el('p',undefined,'status');message.id='message';message.setAttribute('role','status');
-  card.append(h,content,message);
+  card.append(h,content,message,soundSetting());
   main.replaceChildren(card);
 }
 function scope(){
@@ -1254,6 +1258,7 @@ function practice(){
   controls.append(button('休む',()=>dispatch('pause')));
   body.append(controls);frame(f.code==='G5B4PROPASSUME'?'表と比例の練習':title(f)+'の練習',body);
 }
+const fullCorrect=row=>row&&!row.gridEvidence&&!row.sameValue&&['correct','supported_correct'].includes(row.result);
 function answerFeedback(){
   const row=s.answers.at(-1);
   const headings={correct:'○ 正解です',wrong:'今回は 正答とちがいました',held:'保留にしました',
@@ -1276,7 +1281,7 @@ function answerFeedback(){
   const nextButton=button(s.step==='summary'?'結果を見る':'つぎへ',()=>dispatch('continue-feedback'),true);
   nextButton.classList.add('feedback-next');
   body.append(actionRow(nextButton));
-  frame(row.gridEvidence?'途中まで 合っています':row.sameValue?'大きさは 同じです':headings[row.result],body);
+  frame(row.gridEvidence?'途中まで 合っています':row.sameValue?'大きさは 同じです':headings[row.result],body,fullCorrect(row));
 }
 function render(){
   if(Number.isInteger(s.feedbackRevision)&&s.feedbackRevision===s.revision&&s.answers.length)answerFeedback();
