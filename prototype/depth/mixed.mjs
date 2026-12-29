@@ -43,13 +43,21 @@ export function mark(c,step,value,hold){
    return {result:(Array.isArray(c[step])?c[step][0]===value:c[step]===x)?'match':'contrast'};
  }
  const pair=x.split('=');
- const expr=pair.length===2&&pair[1]===c.answer?pair[0]:pair.length===2&&pair[0]===c.answer?pair[1]:x;
  const rev=t=>t.includes('=')?t.split('=').reverse().join('='):t;
- if(expr===c.expression)return {result:'match',notation:'direct'};
- if(c.also.includes(x)||c.also.includes(rev(x))||c.also.includes(expr))return {result:'match',notation:expr.includes('□')?'box':'repetition'};
+ if(c.also.includes(x)||c.also.includes(rev(x)))return {result:'match',notation:x.includes('□')?'box':'repetition'};
+ const standalone=t=>/^(?:\d+|□)$/.test(t);
+ const sides=pair.length===2&&standalone(pair[0])!==standalone(pair[1])?
+   (standalone(pair[0])?[pair[1],pair[0]]:pair):[x,null];
+ const [expr,asserted]=sides;
+ const form=notation=>{
+   const writtenResult=asserted&&asserted!=='□'?(+asserted===+c.answer?'match':'contrast'):null;
+   return {result:'match',notation,...(writtenResult?{writtenResult}:{})};
+ };
+ if(expr===c.expression)return form('direct');
+ if(!expr.includes('□')&&c.also.includes(expr))return form('repetition');
  const [,a,o,b]=/^(\d+)(.)(\d+)$/.exec(c.expression);
- if(['+','×'].includes(o)&&expr===b+o+a)return {result:'match',notation:o==='×'?'factorOrder':'direct'};
- if(x===c.foil||(['+','×'].includes(c.foil.match(/\D/)[0])&&x===c.foil.split(/\D/).reverse().join(c.foil.match(/\D/)[0])))return {result:'contrast'};
+ if(['+','×'].includes(o)&&expr===b+o+a)return form(o==='×'?'factorOrder':'direct');
+ if(expr===c.foil||(['+','×'].includes(c.foil.match(/\D/)[0])&&expr===c.foil.split(/\D/).reverse().join(c.foil.match(/\D/)[0])))return {result:'contrast'};
  return {result:'review'}; // bare answers, novel arguments and malformed inputs are unclassified
 }
 export const phases=['form','target','relation','answer','meaning','check'];
@@ -88,7 +96,7 @@ export function pathLabel(s,id){
  const observations=[...(s.previous||[]),...s.rows].filter(r=>r.id===id);
  if(!observations.length)return id>=5&&s.supported?.includes(id-5)?'説明のあとの 別のお話 ・ まだ':'・ まだ';
  if(observations.every(r=>r.result==='held'))return 'Ⅱ いまは お休み';
- if(id>=5&&s.supported?.includes(id-5))return '◇ 説明のあとの 別のお話';
+ if(id>=5&&s.supportedAtStart?.includes(id-5))return '◇ 説明のあとの 別のお話';
  return '自分で 試したお話';
 }
 // Only after the five independent expressions are frozen. Do not use the

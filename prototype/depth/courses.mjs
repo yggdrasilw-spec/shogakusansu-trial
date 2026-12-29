@@ -7,11 +7,11 @@ export const combined={
  prompt:'図書室で かりた 本の 数です。\n目もりの 間は 同じです。\n何さつ かりましたか。',unit:'さつ',
  max:35,intervals:7,height:3,answer:'15',predictions:{count:'3',one:'5',top:'35'},
  needs:['目もりの幅','0から棒の先までの区間','数に直す'],
- alternative:'35の4/7、5ずつの暗算、概算からの予想',
+ alternative:'35の3/7、5ずつの暗算、概算からの予想',
  excluded:['途中起点','作図','異なる単位への換算','1目もりを言葉で説明する']
 };
 const crossRules=['G3B3BARREAD-1','G3B3BARSCALE-1'].map((omit,i)=>({
- id:'bar'+i,omit,need:['G3B3TICKS-1','G3BAR-1',combined.id],watch:['G3B3BARREAD','G3B3BARSCALE','G3B2SCALE'],
+ id:'bar'+i,audit:true,omit,need:['G3B3TICKS-1','G3BAR-1',combined.id],watch:['G3B3BARREAD','G3B3BARSCALE','G3B2SCALE'],
  label:i?'0からの ひと目もり':'0からの ぼうの 読み方',
  why:'テープ、人数のちがい、本のグラフを 自分で とけた',
  risk:i?'割合で求めた可能性。最初が0以外の目盛りは未確認。':'高さを見積もっただけでも当たり得る。ほかの棒は未確認。'

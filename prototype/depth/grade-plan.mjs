@@ -30,6 +30,7 @@ const probes=[
 ];
 const runs=probes.map(([name,answers,blind])=>{
  const s=p.start(false,'wide',time);
+ s.experimental=true; // Preserve the counterexamples for the research policy.
  for(let i=0;i<45;i++){
   if(s.offer)p.decide(s,'later',time);
   if(s.stopped||!p.plan(s,time))p.resume(s,'fine');

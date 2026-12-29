@@ -56,6 +56,14 @@ try{
    assert.equal((await g3()).log.at(-1).id,t.id)};
  await p.goto(new URL('three.html',base).href);await tap('5問 はじめる');
  for(const n of ['fact','circle','ruler','bars','box']){await shot('g3-'+n);await enter()}
+ await tap('くわしく 続ける');
+ assert.notEqual(three.plan(await g3()).id,'V3-D-01');
+ for(let i=0;i<4;i++)await enter();
+ await shot('g3-normal-four');assert.equal(await btn('この問題も解く').count(),0);
+ await tap('試作の記録を消す');await tap('5問 はじめる');
+ for(let i=0;i<5;i++)await enter();
+ await p.evaluate(()=>{const k='step:two-depth:3:2';const saved=JSON.parse(localStorage.getItem(k));saved.s.experimental=true;localStorage.setItem(k,JSON.stringify(saved))});
+ await p.reload();await tap('つづきから');
  await tap('くわしく 続ける');await shot('g3-transfer');assert.equal(await p.locator('svg path').last().evaluate(e=>getComputedStyle(e).fill),'none');
  assert.equal(await p.locator('svg path').count(),9);
  assert.equal(await p.locator('svg rect').getAttribute('height'),'63');await enter('１５');await enter();await enter();await enter();
@@ -70,6 +78,20 @@ try{
  const {cards}=await import('./mixed.mjs');
  const mix=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('step:blind:3:1')));
  await p.goto(new URL('stories.html',base).href);await tap('はじめる');await shot('story');
+ const firstStory=(await mix()).queue[0].id;
+ await p.setViewportSize({width:320,height:700});
+ await tap('おしえて');await shot('story-early-help');
+ assert.equal((await mix()).queue.length,24);
+ assert.ok((await mix()).queue.every(task=>task.id!==firstStory));
+ assert.equal((await mix()).rows[0].hold,'support');
+ await p.reload();await tap('まだ見ていない 問題へ');
+ const nextStory=cards[(await mix()).queue[0].id];
+ await p.locator('input').fill(nextStory.expression+'＝□');await p.locator('input').press('Enter');
+ assert.equal((await mix()).rows[1].result,'match');
+ assert.equal((await mix()).rows[1].id,nextStory.id);
+ await tap('休む');await tap('お話の きろくを 消す');
+ await p.setViewportSize({width:390,height:844});
+ await tap('はじめる');
  for(let i=0;i<30;i++){
    if(i&&i%5===0){await p.reload();await tap('つづける')}
    const {id,step,options}=(await mix()).queue[0],c=cards[id];

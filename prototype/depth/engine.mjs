@@ -95,7 +95,7 @@ export function pilot(bank,gradeLevel=5){
      return node(family(c).items[6].id,'later','前にできたことを、別の数で');
    // A late audit is a direct question, not proof of forgetting. Start with
    // the width: the joint item can be solved by a ratio without naming it.
-   if(gradeLevel===3&&s.log.some(x=>x.id===combined.id&&x.kind==='correct'&&now-x.at>=days)){
+   if(gradeLevel===3&&s.experimental&&s.log.some(x=>x.id===combined.id&&x.kind==='correct'&&now-x.at>=days)){
      for(const r of [...rules].reverse())if(!seen(s,r.omit)&&!s.due[of.get(r.omit)])
        return node(r.omit,'audit','前に とばした ところを、べつの 図で');
    }
@@ -107,8 +107,6 @@ export function pilot(bank,gradeLevel=5){
    const candidates=[...s.bookmarks,...s.broad,...extra,...rules.map(r=>r.omit)];
    for(const id of candidates){
      if(!allowed(s,of.get(id))||seen(s,id))continue;
-     if(id==='R4'&&s.due.R)continue;
-     if(gradeLevel===3&&s.due[of.get(id)])continue;
      const rule=ruleFor(id);
      if(rule&&decision(s,rule,now)==='defer')continue;
      return node(id,'fine',rule?'省略せず、この内容を直接確認':'まだ見ていない内容を確認');

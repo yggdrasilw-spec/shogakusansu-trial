@@ -9,11 +9,12 @@ const titles=['しきを かこう','何を きかれた？','お話に あう�
 const labels=['式','求める量','数の役割','示した式の計算','答えの意味','別の計算'];
 const words={unknown:'・ まだ',match:'○ できた',held:'Ⅱ あとで',review:'◇ たしかめたい',contrast:'↺ 見直し',direct:'式',factorOrder:'交換した積',box:'□を使った式',repetition:'くり返したし算',reading:'読み',input:'入力',unsure:'まだわからない',support:'説明を希望',guess:'予想'};
 function begin(second=false){
- s={offset:second?5:0,queue:block(second?5:0),rows:[],previous:second?s.rows:[],supported:second?s.supported||[]:[],draft:''};
+ s={offset:second?5:0,queue:block(second?5:0),rows:[],previous:second?s.rows:[],supported:second?s.supported||[]:[],supportedAtStart:second?[...(s.supported||[])]:[],draft:''};
  render()
 }
 function teach(id){
- (s.supported??=[]).push(id);s.lesson=id;s.pause=false;s.queue=[];s.draft='';render();
+ if(!(s.supported??=[]).includes(id))s.supported.push(id);
+ s.lesson=id;s.pause=false;s.queue=s.queue.filter(task=>task.id!==id);s.draft='';render();
 }
 function outcome(r){return words[r.result]+(r.hold?'（'+words[r.hold]+'）':r.notation?'（'+words[r.notation]+'）':'')}
 const advice={access:'読み方や 入れ方から ためそう。答えの まちがいには していません。',target:'何を きかれたか、絵と ことばで 見よう。',relation:'数が 何を あらわすか 見よう。',review:'べつの 書き方かもしれません。式の 例を 見られます。',form:'式の つくり方を 例で 見よう。',calculation:'計算の しかたを 見よう。',meaning:'答えの 数が 何を あらわすか 見よう。',open:'見たい お話の やり方を えらべます。'};
@@ -23,6 +24,7 @@ function mapOf(box,id){
  for(const [i,k] of ['target','relation','form','answer','check','meaning'].entries()){
    const r=e[k],tile=el('div');tile.className='tile '+(r.result==='match'?'good pop':r.result==='contrast'?'check':'');
    tile.append(el('strong',['きかれたこと','数の やくわり','式を 作る','式の 計算','別の 計算','答えの いみ'][i]),el('span',outcome(r)+(r.method?' ／ '+r.method:'')));
+   if(r.writtenResult==='contrast')tile.append(el('p','いっしょに 書いた 答えは 見なおそう。'));
    map.append(tile)
  }
  box.append(el('small',pathLabel(s,id)),map);
@@ -56,9 +58,13 @@ function practice(box,c){
  audio(box,examples[c.skill].join('。'));const link=resources.find(r=>r.id===(nextHelp(s,c.id)==='target'?162:c.link));
  const a=el('a',link.title+'で やってみる ↗');a.href=link.url;a.target='_blank';a.rel='noreferrer';
  box.append(a,el('p','れんしゅうが おわったら この タブに もどります。'));
- if(!s.offset)box.append(button('べつの お話で ためす',()=>begin(true),true));
- else box.append(el('p','新しい お話は ここまで。前の きろくを 見られます。'));
- box.append(button('きろくを 見る',()=>{delete s.lesson;render()}))
+ if(s.queue.length){
+   box.append(button('まだ見ていない 問題へ',()=>{delete s.lesson;render()},true));
+ }else{
+   if(!s.offset)box.append(button('べつの お話で ためす',()=>begin(true),true));
+   else box.append(el('p','新しい お話は ここまで。前の きろくを 見られます。'));
+   box.append(button('きろくを 見る',()=>{delete s.lesson;render()}));
+ }
 }
 function audio(box,text){
  const b=button('こえで きく',()=>{
@@ -115,14 +121,14 @@ function render(){
    box.append(el('h1','ひと休み'),el('p','ここまで '+s.rows.length+' こ。つぎは「'+titles[phases.indexOf(s.queue[0].step)]+'」'),button('つづける',()=>{s.pause=false;render()},true));
    if(s.rows.length===5&&s.focus==null){
      const d=el('details');d.append(el('summary','お話を 1つだけ くわしく'),el('p','ここから 5つ たしかめます。ほかの お話は 式の きろくだけ のこります。'));
-     for(const r of s.rows)d.append(button(cards[r.id].story,()=>{focusOne(s,r.id);render()}));
+     for(const r of s.rows.filter(r=>s.queue.some(t=>t.id===r.id)))d.append(button(cards[r.id].story,()=>{focusOne(s,r.id);render()}));
      box.append(d)
    }
    if(s.rows.length&&s.rows.length%5===0){
     const selected=s.rows.find(r=>r.result==='contrast'||r.result==='review')||s.rows.find(r=>r.result==='held');
     if(selected){
       const d=el('section');d.append(el('h2','今 見なおせる お話'),el('p',cards[selected.id].story),el('p',advice[nextHelp(s,selected.id)]));
-      d.append(button('おしえて',()=>teach(selected.id)),el('small',' ここで 問題を とめて、やり方を 見ます。'));box.append(d);
+      d.append(button('おしえて',()=>teach(selected.id)),el('small',' このお話の やり方を見ます。ほかの お話は 続けられます。'));box.append(d);
     }
    }
    if(s.rows.length)box.append(button('ここで おわって 見なおす',()=>{s.pause=false;s.queue=[];render()}))
@@ -134,7 +140,7 @@ function render(){
   if(s.previous.length){const d=el('details');d.append(el('summary','前の お話'));showRows(d,s.previous);box.append(d)}
   if(!s.offset)box.append(button('べつの お話で ためす',()=>begin(true),true));
  }
- if(!s||!s.queue.length||s.pause){
+ if(!s||!s.queue.length||s.pause||s.lesson!=null){
   const a=el('a','算数ステップへ');a.href='./three.html';app.append(a);
   if(s)app.append(button('お話の きろくを 消す',()=>{if(confirm('この試作のお話のきろくを消しますか？')){try{localStorage.removeItem(key)}catch{}s=null;render()}}))
  }

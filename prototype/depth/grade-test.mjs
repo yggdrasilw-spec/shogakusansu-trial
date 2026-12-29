@@ -9,8 +9,8 @@ import {worked} from './examples.mjs';
 const p=pilot(bank,3),t=1800000000000;
 const plan=JSON.parse(readFileSync(new URL('grade-plan.json',import.meta.url)));
 const respond=(s,value,reason='')=>{const task=p.plan(s,t);return p.answer(s,task.id,value??p.q(task.id).answer,reason,t)};
-function first(){
- const s=p.start(true,'wide',t);
+function first(experimental=false){
+ const s=p.start(true,'wide',t);s.experimental=experimental;
  for(let k=0;k<5;k++)respond(s);
  assert.ok(s.stopped);p.resume(s);
  return s
@@ -33,8 +33,45 @@ test('5 separate opportunities, not a blanket pass, both scopes',()=>{
   if(!until)assert.throws(()=>p.inspect(s,'TEN'));
  }
 });
+test('ordinary grade 3 route checks the two graph skills directly',()=>{
+ const s=first(),found=[];
+ for(let i=0;i<20;i++){
+   const task=p.plan(s,t);
+   if(!task){if(!s.stopped)break;p.resume(s);continue}
+   found.push(respond(s).id);
+ }
+ assert.ok(found.includes('G3B3BARREAD-1')&&found.includes('G3B3BARSCALE-1'));
+ assert.ok(!found.includes(combined.id));
+ assert.equal(p.deferred(s,t).length,0);
+});
+test('a grade 5 repair pair does not silently suppress an R4 screen',()=>{
+ const api=pilot(bank),s=api.start(true,'wide',t);
+ s.broad=['R1'];
+ api.answer(s,'R1','20','',t);api.decide(s,'learn',t);api.leaveLesson(s,t);
+ api.answer(s,'R5','50','',t);api.answer(s,'R6','40','',t);api.resume(s);
+ const visited=[];
+ for(let i=0;i<12;i++){
+   const task=api.plan(s,t);
+   if(!task){if(!s.stopped)break;api.resume(s);continue}
+   visited.push(task.id);api.answer(s,task.id,api.q(task.id).answer,'',t);
+ }
+ assert.ok(visited.includes('R4'));
+});
+test('open result boxes and separate written arithmetic are recognised',()=>{
+ for(const c of cards){
+   assert.equal(mark(c,'form',c.expression+'＝□').result,'match');
+   assert.equal(mark(c,'form','□＝'+c.expression).result,'match');
+   const asserted=mark(c,'form',c.expression+'＝'+(+c.answer+1));
+   assert.equal(asserted.result,'match');
+   assert.equal(asserted.writtenResult,'contrast');
+   assert.equal(mark(c,'form',c.foil+'＝□').result,'contrast');
+ }
+ assert.equal(mark(cards[4],'form','4+4+4=□').notation,'repetition');
+ const s={rows:[{id:7,step:'form',result:'match'}],supported:[2],supportedAtStart:[]};
+ assert.doesNotMatch(pathLabel(s,7),/説明のあと/);
+});
 test('joint observation requires both prior contexts, is revocable and time-limited',()=>{
- const s=first();assert.equal(p.plan(s,t).id,combined.id);
+ const s=first(true);assert.equal(p.plan(s,t).id,combined.id);
  assert.equal(combined.answer,String(combined.max/combined.intervals*combined.height));
  assert.ok(Object.values(combined.predictions).every(x=>x!==combined.answer));
  respond(s,'１５');assert.equal(p.deferred(s,t).length,2);
@@ -45,19 +82,19 @@ test('joint observation requires both prior contexts, is revocable and time-limi
 });
 test('avoid the combined task when a component is blocked or already checked',()=>{
  for(const override of [{kind:'held'},{kind:'wrong'},{cued:true},{edition:765},{at:t-days}]){
-   const s=first();Object.assign(s.log[2],override);assert.notEqual(p.plan(s,t).id,combined.id)
+   const s=first(true);Object.assign(s.log[2],override);assert.notEqual(p.plan(s,t).id,combined.id)
  }
- const s=first();p.inspect(s,'G3B3BARSCALE');respond(s);assert.notEqual(p.plan(s,t).id,combined.id)
+ const s=first(true);p.inspect(s,'G3B3BARSCALE');respond(s);assert.notEqual(p.plan(s,t).id,combined.id)
 });
 test('different bridge responses direct different contrasts, differentiated from input',()=>{
  for(const [v,id] of [['3','G3B3BARSCALE-1'],['5','G3B3BARREAD-1']]){
-  const s=first();respond(s,v);assert.equal(s.offer.branch.id,id);p.decide(s,'check');respond(s);
+  const s=first(true);respond(s,v);assert.equal(s.offer.branch.id,id);p.decide(s,'check');respond(s);
   assert.equal(p.deferred(s,t).length,0)
  }
  for(const reason of ['support','guess','reading','input','unsure']){
-  const s=first();respond(s,'15',reason);assert.equal(s.offer.branch,null);assert.equal(p.deferred(s,t).length,0)
+  const s=first(true);respond(s,'15',reason);assert.equal(s.offer.branch,null);assert.equal(p.deferred(s,t).length,0)
  }
- const s=first();assert.throws(()=>respond(s,'15冊'),/invalid_input/);assert.equal(s.log.length,5)
+ const s=first(true);assert.throws(()=>respond(s,'15冊'),/invalid_input/);assert.equal(s.log.length,5)
 });
 test('alternate answers after support require both new observations before recall',()=>{
  const s=p.start(false,'wide',t);respond(s);respond(s,'','unsure');p.decide(s,'learn',t);p.leaveLesson(s,t);

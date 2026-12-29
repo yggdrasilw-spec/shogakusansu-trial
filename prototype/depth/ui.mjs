@@ -119,7 +119,8 @@ function lesson(card){
  card.append(btn('別の問題を自分で解く',()=>{p.leaveLesson(s);notice='';go()},true),btn('休む',()=>go('pause')));
 }
 function summary(card){
- card.append(el('h1','ここまでの記録'),el('p','自分で正解した問題 '+s.log.filter(x=>x.kind==='correct').length+' 問。空いている所は、まだ調べていません。'));
+ const correct=s.log.filter(x=>x.kind==='correct');
+ card.append(el('h1','ここまでの記録'),el('p','その問いでの正答 '+correct.filter(x=>!x.part).length+' 問、部分の確認での正答 '+correct.filter(x=>x.part).length+' 問。空いている所は、まだ調べていません。'));
  if(third){
    const line=el('div','','tiles');
    for(const id of p.config.routes[+s.until].sequence.slice(0,5)){

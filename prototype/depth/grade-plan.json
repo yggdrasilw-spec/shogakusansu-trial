@@ -147,6 +147,7 @@
       "rules": [
         {
           "id": "bar0",
+          "audit": true,
           "omit": "G3B3BARREAD-1",
           "need": [
             "G3B3TICKS-1",
@@ -164,6 +165,7 @@
         },
         {
           "id": "bar1",
+          "audit": true,
           "omit": "G3B3BARSCALE-1",
           "need": [
             "G3B3TICKS-1",
@@ -428,7 +430,7 @@
       "0から棒の先までの区間",
       "数に直す"
     ],
-    "alternative": "35の4/7、5ずつの暗算、概算からの予想",
+    "alternative": "35の3/7、5ずつの暗算、概算からの予想",
     "excluded": [
       "途中起点",
       "作図",
