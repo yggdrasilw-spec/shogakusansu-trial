@@ -7,7 +7,7 @@ const year=Number(document.documentElement.dataset.grade||5),third=year===3;
 import {practiceUrl,help,drills} from './practice.mjs';
 const fetchJson=async path=>{const r=await fetch(path);if(!r.ok)throw Error(path);return r.json()};
 const files=ds=>Promise.all(ds.map(f=>fetchJson('../checkup/'+f)));
-const app=document.querySelector('#app'),key='step:two-depth:'+year+':2';
+const app=document.querySelector('#app'),key='step:teacher-depth:'+year+':1';
 let s,p,graph,view='home',saved,draft='',began=0,notice='',memoryOnly=false;
 const el=(tag,text='',cls='')=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e};
 function btn(text,click,primary=false){const b=el('button',text,primary?'primary':'');b.type='button';b.onclick=click;return b}
@@ -40,24 +40,21 @@ function home(card){
  else card.append(el('h1','どこから始めよう？'),el('p','最初の 5 問で分野を一回り。わからないときは、そこで練習できます。時間は競いません。'));
  const range=el('select');range.setAttribute('aria-label','範囲');
  for(const [v,t] of [['yes','小'+year+'までの復習'],['no','小'+year+'で習うこと']])range.add(new Option(t,v));
- const sync=el('input');sync.type='checkbox';
- const label=el('label');label.append(sync,' この端末の総チェックを参考にする');
  const begin=mode=>{
    if(saved&&!confirm('この試作の前の続きは消えます。新しく始めますか？'))return;
    s=p.start(range.value==='yes',mode);draft='';notice='';
-   if(sync.checked)try{const src=JSON.parse(localStorage.getItem('sansu-step:checkup:1'));p.importHistory(s,src);notice='同じ版の最近の回答だけを参考にしました。'}catch{notice='読み込める記録がないため、最初から始めます。'}
    go();
  };
  if(saved)card.append(btn('つづきから',()=>{({s,draft}=saved);go(saved.view==='pause'?'run':saved.view)},true));
  if(third){
    card.append(range,el('p'),btn('5問 はじめる',()=>begin('wide'),!saved),readButton('こまったら、おしえてを おしてね。'));
    const how=fold('ほかの はじめ方');
-   how.append(btn('くわしく 4問ずつ',()=>begin('fine')),el('p','お話は、ほかの もんだいの 前にも ためせます。'),link('お話で ためす','./stories.html'),el('p'),label);
+   how.append(btn('くわしく 4問ずつ',()=>begin('fine')),el('p','お話は、ほかの もんだいの 前にも ためせます。'),link('お話で ためす','./stories.html'));
    card.append(how,el('small','小3の おわりごろの 問題です。きろくは この たんまつだけに のこります。'));return
  }
  card.append(link('小3の 5問へ','./three.html'));
  card.append(range,el('p',''),btn('ざっくり 始める',()=>begin('wide'),!saved),el('p','いろいろな分野を一つずつ。途中で休めます。','minor'));
- card.append(btn('くわしく 確かめる',()=>begin('fine')),el('p','6 問ずつ。気になったことを別の問題で見直します。','minor'),label,el('p'),link('小3 お話でためす','./stories.html'),
+ card.append(btn('くわしく 確かめる',()=>begin('fine')),el('p','6 問ずつ。気になったことを別の問題で見直します。','minor'),link('小3 お話でためす','./stories.html'),
    el('p','記録はこの端末だけ。共有端末では、終わったら試作の記録を消せます。','minor'),readButton('まずは 5 問。ざっくり始める を押します。わからないときは練習できます。'));
 }
 function take(card,task){
@@ -184,7 +181,7 @@ function allMap(){
 function render(){
  window.speechSynthesis?.cancel();
  app.replaceChildren();
- const top=el('header');top.append(el('strong','算数ステップ'),el('small','小'+year+' ・ 試作'));app.append(top);
+ const top=el('header');top.append(el('strong','算数ステップ'),el('small','小'+year+' ・ 教員向け試作'));app.append(top);
  if(memoryOnly)app.append(el('aside','記録はこの画面だけです。閉じると続きは残りません。'));
  if(s&&notice){const note=el('aside',notice);note.setAttribute('role','status');app.append(note)}
  const card=el('section');app.append(card);
@@ -203,6 +200,7 @@ function render(){
    practice.append(el('p','別タブで開きます。練習の速さや得点で、このチェックの結果は変わりません。'));
    for(const d of drills)practice.append(link(d.name,d.url));app.append(practice);
  }
+ const homeLink=el('a','教員向けデモの入口');homeLink.href='../index.html';app.append(homeLink);
  if(saved)app.append(btn('試作の記録を消す',()=>{if(confirm('この端末の試作の記録を消しますか？')){try{localStorage.removeItem(key)}catch{}s=saved=null;view='home';draft='';render()}}));
  const h=app.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true});scrollTo(0,0);
 }

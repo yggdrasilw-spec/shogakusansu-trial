@@ -1,0 +1,2096 @@
+[
+  {
+    "code": "G5B4CENTER",
+    "grade": 5,
+    "target": "g5-regular-polygon",
+    "topic": "tb-g5-regular-polygon",
+    "related": "g5-polygons",
+    "stage": "circle-perimeter/2",
+    "stagePolicy": "verified",
+    "title": "一周を等分して正多角形の中心角を出す",
+    "claim": "一周を等分して正多角形の中心角を出す",
+    "hypotheses": [
+      "半周の180°を頂点の数で分ける",
+      "頂点にある内角を中心角として答える"
+    ],
+    "practice": "中心から各頂点へ線を引き、一周360°が同じ角に分かれることを確かめる。",
+    "process": "頂点ではなく中心を指したか、一周の角を使ったかを観察する。",
+    "models": "半周の180°を頂点の数で分ける／頂点にある内角を中心角として答える",
+    "interpretation": "複数の反応を照合するための問いです。単発の回答や速度で判断せず、作業や理由は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G5B4CENTER-1",
+        "role": "anchor",
+        "target": "g5-regular-polygon",
+        "context": "代表・正五角形の紙",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "正五角形の紙。\n正5角形の中心で、となり合う二つの頂点まで引いた線が作る角は何度ですか。",
+        "answer": "72",
+        "oracle": "quot",
+        "args": [
+          360,
+          5
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "36",
+          "H2": "108"
+        }
+      },
+      {
+        "id": "G5B4CENTER-2",
+        "role": "probe",
+        "target": "g5-regular-polygon",
+        "context": "対照A・正方形のカード",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "正方形のカード。\n正4角形の中心で、となり合う二つの頂点まで引いた線が作る角は何度ですか。",
+        "answer": "90",
+        "oracle": "quot",
+        "args": [
+          360,
+          4
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "45",
+          "H2": "90"
+        }
+      },
+      {
+        "id": "G5B4CENTER-3",
+        "role": "probe",
+        "target": "g5-regular-polygon",
+        "context": "対照B・正三角形の飾り",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "正三角形の飾り。\n正3角形の中心で、となり合う二つの頂点まで引いた線が作る角は何度ですか。",
+        "answer": "120",
+        "oracle": "quot",
+        "args": [
+          360,
+          3
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "60",
+          "H2": "60"
+        }
+      },
+      {
+        "id": "G5B4CENTER-4",
+        "role": "replicate",
+        "target": "g5-regular-polygon",
+        "context": "再確認・正六角形の紙",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "正六角形の紙。\n正6角形の中心で、となり合う二つの頂点まで引いた線が作る角は何度ですか。",
+        "answer": "60",
+        "oracle": "quot",
+        "args": [
+          360,
+          6
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "30",
+          "H2": "120"
+        }
+      },
+      {
+        "id": "G5B4CENTER-5",
+        "role": "independent",
+        "target": "g5-regular-polygon",
+        "context": "自力別問・別の正多角形",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の正多角形。\n正8角形の中心で、となり合う二つの頂点まで引いた線が作る角は何度ですか。",
+        "answer": "45",
+        "oracle": "quot",
+        "args": [
+          360,
+          8
+        ],
+        "format": "decimal",
+        "predictions": {}
+      },
+      {
+        "id": "G5B4CENTER-6",
+        "role": "transfer",
+        "target": "g5-regular-polygon",
+        "context": "別場面・花だんの飾りの形",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "花だんの飾りの形。\n正10角形の中心で、となり合う二つの頂点まで引いた線が作る角は何度ですか。",
+        "answer": "36",
+        "oracle": "quot",
+        "args": [
+          360,
+          10
+        ],
+        "format": "decimal",
+        "predictions": {}
+      },
+      {
+        "id": "G5B4CENTER-7",
+        "role": "delayed",
+        "target": "g5-regular-polygon",
+        "context": "後日・別の日の正多角形",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の日の正多角形。\n正12角形の中心で、となり合う二つの頂点まで引いた線が作る角は何度ですか。",
+        "answer": "30",
+        "oracle": "quot",
+        "args": [
+          360,
+          12
+        ],
+        "format": "decimal",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G5B4PARITY",
+    "grade": 5,
+    "target": "i5-even-odd",
+    "topic": "s5-parity",
+    "related": "n2-classify-number",
+    "stage": "number-groups/1",
+    "stagePolicy": "verified",
+    "title": "0を含めた整数の偶数・奇数を判定する",
+    "claim": "0を含めた整数の偶数・奇数を判定する",
+    "hypotheses": [
+      "0を奇数に入れる",
+      "一の位の代わりに十の位の偶奇で決める"
+    ],
+    "practice": "二つずつ組にして、一個余るかを確かめる。0は組がなく、余りもない。",
+    "process": "0の説明と、どの桁に注目したかを観察する。",
+    "models": "0を奇数に入れる／一の位の代わりに十の位の偶奇で決める",
+    "interpretation": "複数の反応を照合するための問いです。単発の回答や速度で判断せず、作業や理由は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G5B4PARITY-1",
+        "role": "anchor",
+        "target": "i5-even-odd",
+        "context": "代表・最初の番号札",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "最初の番号札。\n52 は偶数ですか、奇数ですか。\n1：偶数\n2：奇数",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G5B4PARITY-2",
+        "role": "probe",
+        "target": "i5-even-odd",
+        "context": "対照A・何もない台の記録",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "何もない台の記録。\n0 は偶数ですか、奇数ですか。\n1：奇数\n2：偶数",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G5B4PARITY-3",
+        "role": "probe",
+        "target": "i5-even-odd",
+        "context": "対照B・ロッカーの番号",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "ロッカーの番号。\n34 は偶数ですか、奇数ですか。\n1：偶数\n2：奇数",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G5B4PARITY-4",
+        "role": "replicate",
+        "target": "i5-even-odd",
+        "context": "再確認・番号札の分類",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "番号札の分類。\n21 は偶数ですか、奇数ですか。\n1：奇数\n2：偶数",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G5B4PARITY-5",
+        "role": "independent",
+        "target": "i5-even-odd",
+        "context": "自力別問・別の番号札",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の番号札。\n48 は偶数ですか、奇数ですか。\n1：偶数\n2：奇数",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G5B4PARITY-6",
+        "role": "transfer",
+        "target": "i5-even-odd",
+        "context": "別場面・二人一組にする人数",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "二人一組にする人数。\n73 は偶数ですか、奇数ですか。\n1：奇数\n2：偶数",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G5B4PARITY-7",
+        "role": "delayed",
+        "target": "i5-even-odd",
+        "context": "後日・別の日の参加人数",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の日の参加人数。\n56 は偶数ですか、奇数ですか。\n1：偶数\n2：奇数",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2"
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G5B4GCD",
+    "grade": 5,
+    "target": "i5-gcd",
+    "topic": "s5-gcd",
+    "related": "i5-divisor",
+    "stage": "number-groups/6",
+    "stagePolicy": "verified",
+    "title": "二つの量を同じ長さに切れる最大の単位を見つける",
+    "claim": "二つの量を同じ長さに切れる最大の単位を見つける",
+    "hypotheses": [
+      "短い方の長さをいつも選ぶ",
+      "共通の倍数のうち小さい数を選ぶ"
+    ],
+    "practice": "各ひもをあまりなく切れる長さを並べ、両方にある最大の長さを選ぶ。",
+    "process": "あまりがないこと、これより長くできないことを確かめたか観察する。",
+    "models": "短い方の長さをいつも選ぶ／共通の倍数のうち小さい数を選ぶ",
+    "interpretation": "複数の反応を照合するための問いです。単発の回答や速度で判断せず、作業や理由は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G5B4GCD-1",
+        "role": "anchor",
+        "target": "i5-gcd",
+        "context": "代表・二本の工作用のひも",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "二本の工作用のひも。\n長さ 18 cm と 30 cm の二本のひもを、同じ長さにあまりなく切ります。一切れは最も長くて何cmですか。",
+        "answer": "6",
+        "oracle": "stated",
+        "args": [
+          6
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "18",
+          "H2": "90"
+        }
+      },
+      {
+        "id": "G5B4GCD-2",
+        "role": "probe",
+        "target": "i5-gcd",
+        "context": "対照A・二本のかざりひも",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "二本のかざりひも。\n長さ 8 cm と 24 cm の二本のひもを、同じ長さにあまりなく切ります。一切れは最も長くて何cmですか。",
+        "answer": "8",
+        "oracle": "stated",
+        "args": [
+          8
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "8",
+          "H2": "24"
+        }
+      },
+      {
+        "id": "G5B4GCD-3",
+        "role": "probe",
+        "target": "i5-gcd",
+        "context": "対照B・二本の色ひも",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "二本の色ひも。\n長さ 14 cm と 21 cm の二本のひもを、同じ長さにあまりなく切ります。一切れは最も長くて何cmですか。",
+        "answer": "7",
+        "oracle": "stated",
+        "args": [
+          7
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "14",
+          "H2": "42"
+        }
+      },
+      {
+        "id": "G5B4GCD-4",
+        "role": "replicate",
+        "target": "i5-gcd",
+        "context": "再確認・二本の色テープ",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "二本の色テープ。\n長さ 20 cm と 28 cm の二本のひもを、同じ長さにあまりなく切ります。一切れは最も長くて何cmですか。",
+        "answer": "4",
+        "oracle": "stated",
+        "args": [
+          4
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "20",
+          "H2": "140"
+        }
+      },
+      {
+        "id": "G5B4GCD-5",
+        "role": "independent",
+        "target": "i5-gcd",
+        "context": "自力別問・別の二本のひも",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の二本のひも。\n長さ 25 cm と 40 cm の二本のひもを、同じ長さにあまりなく切ります。一切れは最も長くて何cmですか。",
+        "answer": "5",
+        "oracle": "stated",
+        "args": [
+          5
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G5B4GCD-6",
+        "role": "transfer",
+        "target": "i5-gcd",
+        "context": "別場面・展示用にそろえるひも",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "展示用にそろえるひも。\n長さ 27 cm と 45 cm の二本のひもを、同じ長さにあまりなく切ります。一切れは最も長くて何cmですか。",
+        "answer": "9",
+        "oracle": "stated",
+        "args": [
+          9
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G5B4GCD-7",
+        "role": "delayed",
+        "target": "i5-gcd",
+        "context": "後日・別の日の工作の材料",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の日の工作の材料。\n長さ 32 cm と 48 cm の二本のひもを、同じ長さにあまりなく切ります。一切れは最も長くて何cmですか。",
+        "answer": "16",
+        "oracle": "stated",
+        "args": [
+          16
+        ],
+        "format": "integer",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G5B4AREA",
+    "grade": 5,
+    "target": "me5-area-polygons",
+    "topic": "s5-triangle",
+    "related": "me4-area-rect",
+    "stage": "polygon-area/2",
+    "stagePolicy": "verified",
+    "title": "垂直な高さを使って三角形の面積を出す",
+    "claim": "垂直な高さを使って三角形の面積を出す",
+    "hypotheses": [
+      "長方形の面積のまま、半分にしない",
+      "垂直な高さの代わりに斜めの辺を使う"
+    ],
+    "practice": "底辺と高さの間に直角の印を付け、同じ三角形二枚でできる長方形・平行四辺形を作る。",
+    "process": "高さを垂直に測ったか、なぜ半分にするかを図と操作で確かめる。",
+    "models": "長方形の面積のまま、半分にしない／垂直な高さの代わりに斜めの辺を使う",
+    "interpretation": "複数の反応を照合するための問いです。単発の回答や速度で判断せず、作業や理由は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G5B4AREA-1",
+        "role": "anchor",
+        "target": "me5-area-polygons",
+        "context": "代表・紙の三角形",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "紙の三角形。\n三角形の底辺は 10 cm、底辺に垂直な高さは 6 cm、斜めの辺の一つは 10 cm です。面積は何cm²ですか。",
+        "answer": "30",
+        "oracle": "ratio",
+        "args": [
+          60,
+          2
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "60",
+          "H2": "50"
+        }
+      },
+      {
+        "id": "G5B4AREA-2",
+        "role": "probe",
+        "target": "me5-area-polygons",
+        "context": "対照A・三角形の掲示用カード",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "三角形の掲示用カード。\n三角形の底辺は 8 cm、底辺に垂直な高さは 12 cm、斜めの辺の一つは 13 cm です。面積は何cm²ですか。",
+        "answer": "48",
+        "oracle": "ratio",
+        "args": [
+          96,
+          2
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "96",
+          "H2": "52"
+        }
+      },
+      {
+        "id": "G5B4AREA-3",
+        "role": "probe",
+        "target": "me5-area-polygons",
+        "context": "対照B・三角形の工作の部品",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "三角形の工作の部品。\n三角形の底辺は 12 cm、底辺に垂直な高さは 8 cm、斜めの辺の一つは 10 cm です。面積は何cm²ですか。",
+        "answer": "48",
+        "oracle": "ratio",
+        "args": [
+          96,
+          2
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "96",
+          "H2": "60"
+        }
+      },
+      {
+        "id": "G5B4AREA-4",
+        "role": "replicate",
+        "target": "me5-area-polygons",
+        "context": "再確認・切り取った三角形",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "切り取った三角形。\n三角形の底辺は 16 cm、底辺に垂直な高さは 9 cm、斜めの辺の一つは 15 cm です。面積は何cm²ですか。",
+        "answer": "72",
+        "oracle": "ratio",
+        "args": [
+          144,
+          2
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "144",
+          "H2": "120"
+        }
+      },
+      {
+        "id": "G5B4AREA-5",
+        "role": "independent",
+        "target": "me5-area-polygons",
+        "context": "自力別問・別のカード",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別のカード。\n三角形の底辺は 9 cm、底辺に垂直な高さは 5 cm、斜めの辺の一つは 8 cm です。面積は何cm²ですか。",
+        "answer": "22.5",
+        "oracle": "ratio",
+        "args": [
+          45,
+          2
+        ],
+        "format": "decimal",
+        "predictions": {}
+      },
+      {
+        "id": "G5B4AREA-6",
+        "role": "transfer",
+        "target": "me5-area-polygons",
+        "context": "別場面・看板の三角の面",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "看板の三角の面。\n三角形の底辺は 20 cm、底辺に垂直な高さは 15 cm、斜めの辺の一つは 17 cm です。面積は何cm²ですか。",
+        "answer": "150",
+        "oracle": "ratio",
+        "args": [
+          300,
+          2
+        ],
+        "format": "decimal",
+        "predictions": {}
+      },
+      {
+        "id": "G5B4AREA-7",
+        "role": "delayed",
+        "target": "me5-area-polygons",
+        "context": "後日・別の日に作った三角旗",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の日に作った三角旗。\n三角形の底辺は 14 cm、底辺に垂直な高さは 10 cm、斜めの辺の一つは 12 cm です。面積は何cm²ですか。",
+        "answer": "70",
+        "oracle": "ratio",
+        "args": [
+          140,
+          2
+        ],
+        "format": "decimal",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G5B4CAP",
+    "grade": 5,
+    "target": "me5-volume-capacity",
+    "topic": "tb-me5-volume-capacity",
+    "related": "me5-volume-unit",
+    "stage": "box-volume/7",
+    "stagePolicy": "verified",
+    "title": "体積と水のかさの単位を換算する",
+    "claim": "体積と水のかさの単位を換算する",
+    "hypotheses": [
+      "単位を変えても数字を変えない",
+      "1 cm³と1 mLの関係や、1 Lの1000分割を取り違える"
+    ],
+    "practice": "1 cm³の箱に1 mLが入り、1000 mLで1 Lになる関係を二段階で確認する。",
+    "process": "数値が変わっても同じ量を指しているか、単位ごとの倍率を確かめる。",
+    "models": "単位を変えても数字を変えない／1 cm³と1 mLの関係や、1 Lの1000分割を取り違える",
+    "interpretation": "複数の反応を照合するための問いです。単発の回答や速度で判断せず、作業や理由は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G5B4CAP-1",
+        "role": "anchor",
+        "target": "me5-volume-capacity",
+        "context": "代表・小さな箱に入る水",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "小さな箱に入る水。\n28 cm³ の水のかさは何 mL ですか。",
+        "answer": "28",
+        "oracle": "ratio",
+        "args": [
+          28,
+          1
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "28",
+          "H2": "28000"
+        }
+      },
+      {
+        "id": "G5B4CAP-2",
+        "role": "probe",
+        "target": "me5-volume-capacity",
+        "context": "対照A・小さい水そう",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "小さい水そう。\n75 cm³ の水のかさは何 mL ですか。",
+        "answer": "75",
+        "oracle": "ratio",
+        "args": [
+          75,
+          1
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "75",
+          "H2": "75000"
+        }
+      },
+      {
+        "id": "G5B4CAP-3",
+        "role": "probe",
+        "target": "me5-volume-capacity",
+        "context": "対照B・水を入れたケース",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "水を入れたケース。\n600 cm³ の水のかさは何 L ですか。",
+        "answer": "0.6",
+        "oracle": "ratio",
+        "args": [
+          600,
+          1000
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "600",
+          "H2": "6"
+        }
+      },
+      {
+        "id": "G5B4CAP-4",
+        "role": "replicate",
+        "target": "me5-volume-capacity",
+        "context": "再確認・水槽の内側の体積",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "水槽の内側の体積。\n1400 cm³ の水のかさは何 L ですか。",
+        "answer": "1.4",
+        "oracle": "ratio",
+        "args": [
+          1400,
+          1000
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "1400",
+          "H2": "14"
+        }
+      },
+      {
+        "id": "G5B4CAP-5",
+        "role": "independent",
+        "target": "me5-volume-capacity",
+        "context": "自力別問・別の容器に入る水",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の容器に入る水。\n3 L の水のかさは何 cm³ ですか。",
+        "answer": "3000",
+        "oracle": "ratio",
+        "args": [
+          3000,
+          1
+        ],
+        "format": "decimal",
+        "predictions": {}
+      },
+      {
+        "id": "G5B4CAP-6",
+        "role": "transfer",
+        "target": "me5-volume-capacity",
+        "context": "別場面・かさの目盛を読み替える",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "かさの目盛を読み替える。\n2350 cm³ の水のかさは何 L ですか。",
+        "answer": "2.35",
+        "oracle": "ratio",
+        "args": [
+          2350,
+          1000
+        ],
+        "format": "decimal",
+        "predictions": {}
+      },
+      {
+        "id": "G5B4CAP-7",
+        "role": "delayed",
+        "target": "me5-volume-capacity",
+        "context": "後日・別の日に測った水のかさ",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の日に測った水のかさ。\n6 L の水のかさは何 cm³ ですか。",
+        "answer": "6000",
+        "oracle": "ratio",
+        "args": [
+          6000,
+          1
+        ],
+        "format": "decimal",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G5B4VOL",
+    "grade": 5,
+    "target": "me5-volume-prop",
+    "topic": "tb-me5-volume-prop",
+    "related": "me5-volume-box",
+    "stage": "box-volume/5",
+    "stagePolicy": "verified",
+    "title": "高さが同じなら体積は底面積に比例する",
+    "claim": "高さが同じなら体積は底面積に比例する",
+    "hypotheses": [
+      "底面積の差をそのまま体積の差にする",
+      "底面積を一辺の長さだと考え、倍率を二回かける"
+    ],
+    "practice": "同じ高さの柱を1段ずつ描き、各段の個数が何倍になるかを見比べる。",
+    "process": "底面積と辺の長さ、高さをどこに置いたか確認する。",
+    "models": "底面積の差をそのまま体積の差にする／底面積を一辺の長さだと考え、倍率を二回かける",
+    "interpretation": "複数の反応を照合するための問いです。単発の回答や速度で判断せず、作業や理由は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G5B4VOL-1",
+        "role": "anchor",
+        "target": "me5-volume-prop",
+        "context": "代表・二つのブロックの体積",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "二つのブロックの体積。\n高さが同じ 4 cm の二つの直方体です。底面積が 12 cm² の直方体の体積は 48 cm³ です。底面積が 36 cm² になった方の体積は何cm³ですか。",
+        "answer": "144",
+        "oracle": "mul",
+        "args": [
+          36,
+          4
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "72",
+          "H2": "432"
+        }
+      },
+      {
+        "id": "G5B4VOL-2",
+        "role": "probe",
+        "target": "me5-volume-prop",
+        "context": "対照A・浅い二つの箱",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "浅い二つの箱。\n高さが同じ 1 cm の二つの直方体です。底面積が 8 cm² の直方体の体積は 8 cm³ です。底面積が 24 cm² になった方の体積は何cm³ですか。",
+        "answer": "24",
+        "oracle": "mul",
+        "args": [
+          24,
+          1
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "24",
+          "H2": "72"
+        }
+      },
+      {
+        "id": "G5B4VOL-3",
+        "role": "probe",
+        "target": "me5-volume-prop",
+        "context": "対照B・積み木のケース",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "積み木のケース。\n高さが同じ 5 cm の二つの直方体です。底面積が 15 cm² の直方体の体積は 75 cm³ です。底面積が 30 cm² になった方の体積は何cm³ですか。",
+        "answer": "150",
+        "oracle": "mul",
+        "args": [
+          30,
+          5
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "90",
+          "H2": "300"
+        }
+      },
+      {
+        "id": "G5B4VOL-4",
+        "role": "replicate",
+        "target": "me5-volume-prop",
+        "context": "再確認・高さの等しい箱",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "高さの等しい箱。\n高さが同じ 6 cm の二つの直方体です。底面積が 16 cm² の直方体の体積は 96 cm³ です。底面積が 32 cm² になった方の体積は何cm³ですか。",
+        "answer": "192",
+        "oracle": "mul",
+        "args": [
+          32,
+          6
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "112",
+          "H2": "384"
+        }
+      },
+      {
+        "id": "G5B4VOL-5",
+        "role": "independent",
+        "target": "me5-volume-prop",
+        "context": "自力別問・別の直方体",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の直方体。\n高さが同じ 7 cm の二つの直方体です。底面積が 18 cm² の直方体の体積は 126 cm³ です。底面積が 54 cm² になった方の体積は何cm³ですか。",
+        "answer": "378",
+        "oracle": "mul",
+        "args": [
+          54,
+          7
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G5B4VOL-6",
+        "role": "transfer",
+        "target": "me5-volume-prop",
+        "context": "別場面・同じ高さの収納ケース",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "同じ高さの収納ケース。\n高さが同じ 8 cm の二つの直方体です。底面積が 11 cm² の直方体の体積は 88 cm³ です。底面積が 44 cm² になった方の体積は何cm³ですか。",
+        "answer": "352",
+        "oracle": "mul",
+        "args": [
+          44,
+          8
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G5B4VOL-7",
+        "role": "delayed",
+        "target": "me5-volume-prop",
+        "context": "後日・別の日の工作の箱",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の日の工作の箱。\n高さが同じ 9 cm の二つの直方体です。底面積が 13 cm² の直方体の体積は 117 cm³ です。底面積が 39 cm² になった方の体積は何cm³ですか。",
+        "answer": "351",
+        "oracle": "mul",
+        "args": [
+          39,
+          9
+        ],
+        "format": "integer",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G5B4SCALE",
+    "grade": 5,
+    "target": "n5-scale10",
+    "topic": "s5-scale-tenth",
+    "related": "n3-times10",
+    "stage": "decimal-structure/1",
+    "stagePolicy": "verified",
+    "title": "小数を10で割ったときの各位を求める",
+    "claim": "小数を10で割ったときの各位を求める",
+    "hypotheses": [
+      "10を掛けたときと同じ向きに動かす",
+      "数字を同じ位のままにする"
+    ],
+    "practice": "位取り表の同じ数字を一つ右の位へ動かし、空いた位を0で補う。",
+    "process": "小数点を固定したまま各数字がどの位に移ったかを観察する。",
+    "models": "10を掛けたときと同じ向きに動かす／数字を同じ位のままにする",
+    "interpretation": "複数の反応を照合するための問いです。単発の回答や速度で判断せず、作業や理由は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G5B4SCALE-1",
+        "role": "anchor",
+        "target": "n5-scale10",
+        "context": "代表・位取り表の小数",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "位取り表の小数。\n8.4 を10で割った数はいくつですか。",
+        "answer": "0.84",
+        "oracle": "ratio",
+        "args": [
+          84,
+          100
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "84",
+          "H2": "8.4"
+        }
+      },
+      {
+        "id": "G5B4SCALE-2",
+        "role": "probe",
+        "target": "n5-scale10",
+        "context": "対照A・リボンの長さ",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "リボンの長さ。\n0.7 を10で割った数はいくつですか。",
+        "answer": "0.07",
+        "oracle": "ratio",
+        "args": [
+          7,
+          100
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "7",
+          "H2": "0.7"
+        }
+      },
+      {
+        "id": "G5B4SCALE-3",
+        "role": "probe",
+        "target": "n5-scale10",
+        "context": "対照B・測った重さ",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "測った重さ。\n1.35 を10で割った数はいくつですか。",
+        "answer": "0.135",
+        "oracle": "ratio",
+        "args": [
+          135,
+          1000
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "13.5",
+          "H2": "1.35"
+        }
+      },
+      {
+        "id": "G5B4SCALE-4",
+        "role": "replicate",
+        "target": "n5-scale10",
+        "context": "再確認・0を途中に含む小数",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "0を途中に含む小数。\n2.04 を10で割った数はいくつですか。",
+        "answer": "0.204",
+        "oracle": "ratio",
+        "args": [
+          204,
+          1000
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "20.4",
+          "H2": "2.04"
+        }
+      },
+      {
+        "id": "G5B4SCALE-5",
+        "role": "independent",
+        "target": "n5-scale10",
+        "context": "自力別問・新しい小数",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "新しい小数。\n6.2 を10で割った数はいくつですか。",
+        "answer": "0.62",
+        "oracle": "ratio",
+        "args": [
+          62,
+          100
+        ],
+        "format": "decimal",
+        "predictions": {}
+      },
+      {
+        "id": "G5B4SCALE-6",
+        "role": "transfer",
+        "target": "n5-scale10",
+        "context": "別場面・重さを10等分する場面",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "重さを10等分する場面。\n0.91 を10で割った数はいくつですか。",
+        "answer": "0.091",
+        "oracle": "ratio",
+        "args": [
+          91,
+          1000
+        ],
+        "format": "decimal",
+        "predictions": {}
+      },
+      {
+        "id": "G5B4SCALE-7",
+        "role": "delayed",
+        "target": "n5-scale10",
+        "context": "後日・別の日の長さ",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の日の長さ。\n7.53 を10で割った数はいくつですか。",
+        "answer": "0.753",
+        "oracle": "ratio",
+        "args": [
+          753,
+          1000
+        ],
+        "format": "decimal",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G5B4LAW",
+    "grade": 5,
+    "target": "o5-dec-properties",
+    "topic": "tb-o5-dec-properties",
+    "related": "f5-dec-mul",
+    "stage": "decimal-multiplication/6",
+    "stagePolicy": "verified",
+    "title": "小数でも分配法則で式を書き換える",
+    "claim": "小数でも分配法則で式を書き換える",
+    "hypotheses": [
+      "はじめの項にだけ掛ける",
+      "分けた後の演算を引き算にする"
+    ],
+    "practice": "同じ幅の長方形を二つに分け、両方に同じ数を掛けて合わせる。",
+    "process": "値の選択だけを採点する。二つの部分を同じ数で拡大した理由を聞く。",
+    "models": "はじめの項にだけ掛ける／分けた後の演算を引き算にする",
+    "interpretation": "複数の反応を照合するための問いです。単発の回答や速度で判断せず、作業や理由は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G5B4LAW-1",
+        "role": "anchor",
+        "target": "o5-dec-properties",
+        "context": "代表・小数を含む式",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "小数を含む式。\n1.2 ×（3 ＋ 4）と、いつも同じ値になる式を選びましょう。\n1：1.2 × 3 ＋ 1.2 × 4\n2：1.2 × 3 ＋ 4\n3：1.2 × 3 − 1.2 × 4",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G5B4LAW-2",
+        "role": "probe",
+        "target": "o5-dec-properties",
+        "context": "対照A・布を使う式",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "布を使う式。\n1.1 ×（2.5 ＋ 1.5）と、いつも同じ値になる式を選びましょう。\n1：1.1 × 2.5 ＋ 1.5\n2：1.1 × 2.5 − 1.1 × 1.5\n3：1.1 × 2.5 ＋ 1.1 × 1.5",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G5B4LAW-3",
+        "role": "probe",
+        "target": "o5-dec-properties",
+        "context": "対照B・工作の材料の式",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "工作の材料の式。\n2.4 ×（0.8 ＋ 0.3）と、いつも同じ値になる式を選びましょう。\n1：2.4 × 0.8 − 2.4 × 0.3\n2：2.4 × 0.8 ＋ 2.4 × 0.3\n3：2.4 × 0.8 ＋ 0.3",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G5B4LAW-4",
+        "role": "replicate",
+        "target": "o5-dec-properties",
+        "context": "再確認・もう一つの式",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "もう一つの式。\n1.5 ×（2 ＋ 0.6）と、いつも同じ値になる式を選びましょう。\n1：1.5 × 2 ＋ 1.5 × 0.6\n2：1.5 × 2 ＋ 0.6\n3：1.5 × 2 − 1.5 × 0.6",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G5B4LAW-5",
+        "role": "independent",
+        "target": "o5-dec-properties",
+        "context": "自力別問・別の和を含む式",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の和を含む式。\n0.7 ×（0.9 ＋ 1.3）と、いつも同じ値になる式を選びましょう。\n1：0.7 × 0.9 ＋ 1.3\n2：0.7 × 0.9 − 0.7 × 1.3\n3：0.7 × 0.9 ＋ 0.7 × 1.3",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G5B4LAW-6",
+        "role": "transfer",
+        "target": "o5-dec-properties",
+        "context": "別場面・横に並べる二枚の板",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "横に並べる二枚の板。\n2.8 ×（0.4 ＋ 0.9）と、いつも同じ値になる式を選びましょう。\n1：2.8 × 0.4 − 2.8 × 0.9\n2：2.8 × 0.4 ＋ 2.8 × 0.9\n3：2.8 × 0.4 ＋ 0.9",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G5B4LAW-7",
+        "role": "delayed",
+        "target": "o5-dec-properties",
+        "context": "後日・別の日の材料の式",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の日の材料の式。\n3.1 ×（2.2 ＋ 1.4）と、いつも同じ値になる式を選びましょう。\n1：3.1 × 2.2 ＋ 3.1 × 1.4\n2：3.1 × 2.2 ＋ 1.4\n3：3.1 × 2.2 − 3.1 × 1.4",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G5B4PERAREA",
+    "grade": 5,
+    "target": "r5-per-unit",
+    "topic": "s5-unit",
+    "related": "r5-unitize-per1",
+    "stage": "unit-speed/2",
+    "stagePolicy": "verified",
+    "title": "全体の本数と1m²あたりの本数を区別する",
+    "claim": "全体の本数と1m²あたりの本数を区別する",
+    "hypotheses": [
+      "全体の本数が多い方とする",
+      "面積が小さい方とする"
+    ],
+    "practice": "二つの畑を同じ1 m²にそろえて、1 m²あたりの本数を並べる。",
+    "process": "本数と面積のどちらを基準にそろえたかを観察する。",
+    "models": "全体の本数が多い方とする／面積が小さい方とする",
+    "interpretation": "複数の反応を照合するための問いです。単発の回答や速度で判断せず、作業や理由は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G5B4PERAREA-1",
+        "role": "anchor",
+        "target": "r5-per-unit",
+        "context": "代表・二つの花だん",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "二つの花だん。\n畑Aは 6 m² に苗 42 本。畑Bは 9 m² に苗 45 本。1 m² あたりで比べると、どちらに多く植わっていますか。\n1：Aの方が多い\n2：同じ\n3：Bの方が多い",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G5B4PERAREA-2",
+        "role": "probe",
+        "target": "r5-per-unit",
+        "context": "対照A・校庭の二つの畑",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "校庭の二つの畑。\n畑Aは 4 m² に苗 24 本。畑Bは 4 m² に苗 20 本。1 m² あたりで比べると、どちらに多く植わっていますか。\n1：同じ\n2：Bの方が多い\n3：Aの方が多い",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G5B4PERAREA-3",
+        "role": "probe",
+        "target": "r5-per-unit",
+        "context": "対照B・花の苗の記録",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "花の苗の記録。\n畑Aは 9 m² に苗 36 本。畑Bは 6 m² に苗 36 本。1 m² あたりで比べると、どちらに多く植わっていますか。\n1：Bの方が多い\n2：Aの方が多い\n3：同じ",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G5B4PERAREA-4",
+        "role": "replicate",
+        "target": "r5-per-unit",
+        "context": "再確認・広さが違う畑",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "広さが違う畑。\n畑Aは 5 m² に苗 35 本。畑Bは 8 m² に苗 48 本。1 m² あたりで比べると、どちらに多く植わっていますか。\n1：Aの方が多い\n2：同じ\n3：Bの方が多い",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G5B4PERAREA-5",
+        "role": "independent",
+        "target": "r5-per-unit",
+        "context": "自力別問・別の二つの苗床",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の二つの苗床。\n畑Aは 3 m² に苗 27 本。畑Bは 6 m² に苗 48 本。1 m² あたりで比べると、どちらに多く植わっていますか。\n1：同じ\n2：Bの方が多い\n3：Aの方が多い",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G5B4PERAREA-6",
+        "role": "transfer",
+        "target": "r5-per-unit",
+        "context": "別場面・花の展示会の二つの区画",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "花の展示会の二つの区画。\n畑Aは 5 m² に苗 30 本。畑Bは 7 m² に苗 49 本。1 m² あたりで比べると、どちらに多く植わっていますか。\n1：Bの方が多い\n2：Aの方が多い\n3：同じ",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G5B4PERAREA-7",
+        "role": "delayed",
+        "target": "r5-per-unit",
+        "context": "後日・別の日の栽培記録",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の日の栽培記録。\n畑Aは 7 m² に苗 56 本。畑Bは 5 m² に苗 40 本。1 m² あたりで比べると、どちらに多く植わっていますか。\n1：Aの方が多い\n2：同じ\n3：Bの方が多い",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G5B4PERCENT",
+    "grade": 5,
+    "target": "r5-percent-expression",
+    "topic": "tb-r5-percent-expression",
+    "related": "r5-ratio-meaning",
+    "stage": "percentage-ratio/4",
+    "stagePolicy": "verified",
+    "title": "小数と百分率の表し方を行き来する",
+    "claim": "小数と百分率の表し方を行き来する",
+    "hypotheses": [
+      "数字をそのままで単位だけを書き換える",
+      "換算の向きを逆にする"
+    ],
+    "practice": "1を100%と置き、0.01が1%に対応するところから目盛を読む。",
+    "process": "100倍する向きと100で割る向きを数直線で説明できるか見る。",
+    "models": "数字をそのままで単位だけを書き換える／換算の向きを逆にする",
+    "interpretation": "複数の反応を照合するための問いです。単発の回答や速度で判断せず、作業や理由は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G5B4PERCENT-1",
+        "role": "anchor",
+        "target": "r5-percent-expression",
+        "context": "代表・割合を百分率へ",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "割合を百分率へ。\n0.36 を百分率で表します。何%ですか。",
+        "answer": "36",
+        "oracle": "mul",
+        "args": [
+          36,
+          1
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "0.36",
+          "H2": "0.0036"
+        }
+      },
+      {
+        "id": "G5B4PERCENT-2",
+        "role": "probe",
+        "target": "r5-percent-expression",
+        "context": "対照A・調査の回答率",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "調査の回答率。\n64% を小数で書きましょう。",
+        "answer": "0.64",
+        "oracle": "ratio",
+        "args": [
+          640,
+          1000
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "64",
+          "H2": "6400"
+        }
+      },
+      {
+        "id": "G5B4PERCENT-3",
+        "role": "probe",
+        "target": "r5-percent-expression",
+        "context": "対照B・使用量の割合",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "使用量の割合。\n0.8% を小数で書きましょう。",
+        "answer": "0.008",
+        "oracle": "ratio",
+        "args": [
+          8,
+          1000
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "0.8",
+          "H2": "80"
+        }
+      },
+      {
+        "id": "G5B4PERCENT-4",
+        "role": "replicate",
+        "target": "r5-percent-expression",
+        "context": "再確認・百分率にする別の小数",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "百分率にする別の小数。\n0.27 を百分率で表します。何%ですか。",
+        "answer": "27",
+        "oracle": "mul",
+        "args": [
+          27,
+          1
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "0.27",
+          "H2": "0.0027"
+        }
+      },
+      {
+        "id": "G5B4PERCENT-5",
+        "role": "independent",
+        "target": "r5-percent-expression",
+        "context": "自力別問・別の百分率",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の百分率。\n12.5% を小数で書きましょう。",
+        "answer": "0.125",
+        "oracle": "ratio",
+        "args": [
+          125,
+          1000
+        ],
+        "format": "decimal",
+        "predictions": {}
+      },
+      {
+        "id": "G5B4PERCENT-6",
+        "role": "transfer",
+        "target": "r5-percent-expression",
+        "context": "別場面・値引き前の価格を1とした割合",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "値引き前の価格を1とした割合。\n0.07 を百分率で表します。何%ですか。",
+        "answer": "7",
+        "oracle": "mul",
+        "args": [
+          7,
+          1
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G5B4PERCENT-7",
+        "role": "delayed",
+        "target": "r5-percent-expression",
+        "context": "後日・別の日の達成率",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の日の達成率。\n86% を小数で書きましょう。",
+        "answer": "0.86",
+        "oracle": "ratio",
+        "args": [
+          860,
+          1000
+        ],
+        "format": "decimal",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G5B4PROPASSUME",
+    "grade": 5,
+    "target": "r5-proportional-assumption",
+    "topic": "tb-r5-proportional-assumption",
+    "related": "r5-ratio-meaning",
+    "stage": "simple-proportion/6",
+    "stagePolicy": "verified",
+    "title": "増え方が一定でも比例とは限らないと判断する",
+    "claim": "増え方が一定でも比例とは限らないと判断する",
+    "hypotheses": [
+      "増える差が一定ならいつも比例とする",
+      "Xが1から始まっていないと比例しないとする"
+    ],
+    "practice": "表でXが二倍、三倍になったときYも同じ倍かを調べ、差が一定なだけの表と比べる。",
+    "process": "同じ差と同じ倍率を区別した根拠を聞き、表の外への推測は別に扱う。",
+    "models": "増える差が一定ならいつも比例とする／Xが1から始まっていないと比例しないとする",
+    "interpretation": "複数の反応を照合するための問いです。単発の回答や速度で判断せず、作業や理由は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G5B4PROPASSUME-1",
+        "role": "anchor",
+        "target": "r5-proportional-assumption",
+        "context": "代表・始めにいくつか入っている箱",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "始めにいくつか入っている箱。\n表の範囲で、YはXに比例しているといえますか。\nX：2、4、6\nY：7、11、15\n1：比例している\n2：比例していない",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G5B4PROPASSUME-2",
+        "role": "probe",
+        "target": "r5-proportional-assumption",
+        "context": "対照A・袋に詰めた玉の記録",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "袋に詰めた玉の記録。\n表の範囲で、YはXに比例しているといえますか。\nX：3、6、9\nY：9、18、27\n1：比例していない\n2：比例している",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G5B4PROPASSUME-3",
+        "role": "probe",
+        "target": "r5-proportional-assumption",
+        "context": "対照B・容器に入れた水の記録",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "容器に入れた水の記録。\n表の範囲で、YはXに比例しているといえますか。\nX：1、2、3\nY：8、13、18\n1：比例している\n2：比例していない",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G5B4PROPASSUME-4",
+        "role": "replicate",
+        "target": "r5-proportional-assumption",
+        "context": "再確認・同じ速さで増える表",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "同じ速さで増える表。\n表の範囲で、YはXに比例しているといえますか。\nX：4、8、12\nY：12、24、36\n1：比例していない\n2：比例している",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G5B4PROPASSUME-5",
+        "role": "independent",
+        "target": "r5-proportional-assumption",
+        "context": "自力別問・棚に並べた本の記録",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "棚に並べた本の記録。\n表の範囲で、YはXに比例しているといえますか。\nX：5、10、15\nY：22、37、52\n1：比例している\n2：比例していない",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G5B4PROPASSUME-6",
+        "role": "transfer",
+        "target": "r5-proportional-assumption",
+        "context": "別場面・農園で同じ本数ずつ植える記録",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "農園で同じ本数ずつ植える記録。\n表の範囲で、YはXに比例しているといえますか。\nX：7、14、21\nY：21、42、63\n1：比例していない\n2：比例している",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G5B4PROPASSUME-7",
+        "role": "delayed",
+        "target": "r5-proportional-assumption",
+        "context": "後日・別の日の補充記録",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の日の補充記録。\n表の範囲で、YはXに比例しているといえますか。\nX：6、12、18\nY：40、70、100\n1：比例している\n2：比例していない",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2"
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G5B4SPEED",
+    "grade": 5,
+    "target": "r5-speed-three",
+    "topic": "tb-r5-speed-three",
+    "related": "r5-speed",
+    "stage": "unit-speed/8",
+    "stagePolicy": "verified",
+    "title": "未知の量に合わせて道のり・速さ・時間を式にする",
+    "claim": "未知の量に合わせて道のり・速さ・時間を式にする",
+    "hypotheses": [
+      "何を求めても、与えられた二つの数を掛ける",
+      "わり算の順を逆にして計算する"
+    ],
+    "practice": "三量を単位付きで表に置き、秒速×秒がmになることから求める量の式を決める。",
+    "process": "式に書いた単位から、なぜその順序か説明するところを観察する。",
+    "models": "何を求めても、与えられた二つの数を掛ける／わり算の順を逆にして計算する",
+    "interpretation": "複数の反応を照合するための問いです。単発の回答や速度で判断せず、作業や理由は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G5B4SPEED-1",
+        "role": "anchor",
+        "target": "r5-speed-three",
+        "context": "代表・模型列車にかかる時間",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "模型列車にかかる時間。\n150 m を秒速 6 m で進みます。何秒かかりますか。",
+        "answer": "25",
+        "oracle": "quot",
+        "args": [
+          150,
+          6
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "900",
+          "H2": "6/150"
+        }
+      },
+      {
+        "id": "G5B4SPEED-2",
+        "role": "probe",
+        "target": "r5-speed-three",
+        "context": "対照A・運動場の模型車",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "運動場の模型車。\n秒速 8 m で 17 秒進みます。何m進みますか。",
+        "answer": "136",
+        "oracle": "mul",
+        "args": [
+          8,
+          17
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "136",
+          "H2": "17/8"
+        }
+      },
+      {
+        "id": "G5B4SPEED-3",
+        "role": "probe",
+        "target": "r5-speed-three",
+        "context": "対照B・直線の走行記録",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "直線の走行記録。\n98 m を 14 秒で進みます。秒速何mですか。",
+        "answer": "7",
+        "oracle": "quot",
+        "args": [
+          98,
+          14
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "1372",
+          "H2": "14/98"
+        }
+      },
+      {
+        "id": "G5B4SPEED-4",
+        "role": "replicate",
+        "target": "r5-speed-three",
+        "context": "再確認・廊下を進む時間",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "廊下を進む時間。\n176 m を秒速 8 m で進みます。何秒かかりますか。",
+        "answer": "22",
+        "oracle": "quot",
+        "args": [
+          176,
+          8
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "1408",
+          "H2": "8/176"
+        }
+      },
+      {
+        "id": "G5B4SPEED-5",
+        "role": "independent",
+        "target": "r5-speed-three",
+        "context": "自力別問・別の速さの記録",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の速さの記録。\n156 m を 12 秒で進みます。秒速何mですか。",
+        "answer": "13",
+        "oracle": "quot",
+        "args": [
+          156,
+          12
+        ],
+        "format": "decimal",
+        "predictions": {}
+      },
+      {
+        "id": "G5B4SPEED-6",
+        "role": "transfer",
+        "target": "r5-speed-three",
+        "context": "別場面・走行を続けた道のり",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "走行を続けた道のり。\n秒速 13 m で 16 秒進みます。何m進みますか。",
+        "answer": "208",
+        "oracle": "mul",
+        "args": [
+          13,
+          16
+        ],
+        "format": "decimal",
+        "predictions": {}
+      },
+      {
+        "id": "G5B4SPEED-7",
+        "role": "delayed",
+        "target": "r5-speed-three",
+        "context": "後日・別の日にかかった時間",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の日にかかった時間。\n225 m を秒速 9 m で進みます。何秒かかりますか。",
+        "answer": "25",
+        "oracle": "quot",
+        "args": [
+          225,
+          9
+        ],
+        "format": "decimal",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G5B4EXPRREAD",
+    "grade": 5,
+    "target": "x5-expression-read-general",
+    "topic": "tb-x5-expression-read-general",
+    "related": "x5-quantity-expression",
+    "stagePolicy": "verified",
+    "title": "式の中の数や部分式が表す数量を読む",
+    "claim": "式の中の数や部分式が表す数量を読む",
+    "hypotheses": [
+      "1つ分といくつ分を入れ替える",
+      "加えた分と、袋に入った分を混同する"
+    ],
+    "practice": "袋の数、1袋分、ばらの個数を図で置き、式の各部分と線で結ぶ。",
+    "process": "自動判定は選択した数量だけ。自分で式を作り、同じ部分を別場面で説明できるかは観察する。",
+    "models": "1つ分といくつ分を入れ替える／加えた分と、袋に入った分を混同する",
+    "interpretation": "複数の反応を照合するための問いです。単発の回答や速度で判断せず、作業や理由は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G5B4EXPRREAD-1",
+        "role": "anchor",
+        "target": "x5-expression-read-general",
+        "context": "代表・工作用の玉の式",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "工作用の玉の式。\n「1袋分の個数 × 袋の数」に、袋に入っていない個数をたします。全部は 4 × 7 ＋ 2 個です。4 が表すものは？\n1：1袋に入っている個数\n2：同じだけ入った袋の数\n3：袋に入っていない個数",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G5B4EXPRREAD-2",
+        "role": "probe",
+        "target": "x5-expression-read-general",
+        "context": "対照A・袋詰めのビーズ",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "袋詰めのビーズ。\n「1袋分の個数 × 袋の数」に、袋に入っていない個数をたします。全部は 8 × 5 ＋ 3 個です。5 が表すものは？\n1：1袋に入っている個数\n2：袋に入っていない個数\n3：同じだけ入った袋の数",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G5B4EXPRREAD-3",
+        "role": "probe",
+        "target": "x5-expression-read-general",
+        "context": "対照B・配るシール",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "配るシール。\n「1袋分の個数 × 袋の数」に、袋に入っていない個数をたします。全部は 6 × 4 ＋ 5 個です。5 が表すものは？\n1：1袋に入っている個数\n2：袋に入っていない個数\n3：袋に入っている分だけの個数",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G5B4EXPRREAD-4",
+        "role": "replicate",
+        "target": "x5-expression-read-general",
+        "context": "再確認・袋に詰める種",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "袋に詰める種。\n「1袋分の個数 × 袋の数」に、袋に入っていない個数をたします。全部は 7 × 3 ＋ 2 個です。7 × 3 が表すものは？\n1：袋に入っている分だけの個数\n2：袋に入っていない個数\n3：1袋に入っている個数",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G5B4EXPRREAD-5",
+        "role": "independent",
+        "target": "x5-expression-read-general",
+        "context": "自力別問・集めた色紙",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "集めた色紙。\n「1袋分の個数 × 袋の数」に、袋に入っていない個数をたします。全部は 9 × 6 ＋ 4 個です。9 が表すものは？\n1：同じだけ入った袋の数\n2：袋に入っていない個数\n3：1袋に入っている個数",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G5B4EXPRREAD-6",
+        "role": "transfer",
+        "target": "x5-expression-read-general",
+        "context": "別場面・行事で配る小袋の数量",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "行事で配る小袋の数量。\n「1袋分の個数 × 袋の数」に、袋に入っていない個数をたします。全部は 10 × 8 ＋ 7 個です。8 が表すものは？\n1：袋に入っていない個数\n2：同じだけ入った袋の数\n3：1袋に入っている個数",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G5B4EXPRREAD-7",
+        "role": "delayed",
+        "target": "x5-expression-read-general",
+        "context": "後日・別の日のばらの数量",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の日のばらの数量。\n「1袋分の個数 × 袋の数」に、袋に入っていない個数をたします。全部は 11 × 9 ＋ 6 個です。6 が表すものは？\n1：袋に入っていない個数\n2：袋に入っている分だけの個数\n3：1袋に入っている個数",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      }
+    ]
+  }
+]

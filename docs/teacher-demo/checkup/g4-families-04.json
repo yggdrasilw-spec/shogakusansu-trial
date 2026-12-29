@@ -1,0 +1,1987 @@
+[
+  {
+    "code": "G4B4DIST",
+    "grade": 4,
+    "target": "o4-four-properties",
+    "topic": "tb-o4-four-properties",
+    "related": "o4-four-properties",
+    "stagePolicy": "verified",
+    "stage": "calculation-rules/11",
+    "title": "分配して等しい式を選ぶ",
+    "claim": "分配して等しい式を選ぶ",
+    "hypotheses": [
+      "前の数だけ掛ける",
+      "後ろの数だけ掛ける"
+    ],
+    "models": "前の数だけ掛ける／後ろの数だけ掛ける",
+    "practice": "左右の二つのまとまりを、同じ組数でそれぞれ繰り返す。",
+    "process": "左右の二つのまとまりを、同じ組数でそれぞれ繰り返す。",
+    "interpretation": "答えを記録し、考えた理由や実際の操作は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G4B4DIST-1",
+        "role": "anchor",
+        "context": "代表",
+        "target": "o4-four-properties",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "(7 ＋ 3) × 4 と 同じ 値の 式は どれですか。\n1：7×4 ＋ 3\n2：7×4 ＋ 3×4\n3：7 ＋ 3×4",
+        "answer": "2",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G4B4DIST-2",
+        "role": "probe",
+        "context": "対照1",
+        "target": "o4-four-properties",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "(12 − 4) × 3 と 同じ 値の 式は どれですか。\n1：12×3 − 4\n2：12 − 4×3\n3：12×3 − 4×3",
+        "answer": "3",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G4B4DIST-3",
+        "role": "probe",
+        "context": "対照2",
+        "target": "o4-four-properties",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "(8 ＋ 6) × 5 と 同じ 値の 式は どれですか。\n1：8 ＋ 6×5\n2：8×5 ＋ 6×5\n3：8×5 ＋ 6",
+        "answer": "2",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G4B4DIST-4",
+        "role": "replicate",
+        "context": "再確認",
+        "target": "o4-four-properties",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "(15 − 4) × 6 と 同じ 値の 式は どれですか。\n1：15 − 4×6\n2：15×6 − 4\n3：15×6 − 4×6",
+        "answer": "3",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G4B4DIST-5",
+        "role": "independent",
+        "context": "練習後の新問",
+        "target": "o4-four-properties",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "(23 ＋ 7) × 3 と 同じ 値の 式は どれですか。\n1：23×3 ＋ 7×3\n2：23×3 ＋ 7\n3：23 ＋ 7×3",
+        "answer": "1",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B4DIST-6",
+        "role": "transfer",
+        "context": "別場面",
+        "target": "o4-four-properties",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "作る 個数を 確かめます。(19 − 8) × 4 と 同じ 値の 式は どれですか。\n1：19×4 − 8×4\n2：19 − 8×4\n3：19×4 − 8",
+        "answer": "1",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B4DIST-7",
+        "role": "delayed",
+        "context": "後日",
+        "target": "o4-four-properties",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "(11 ＋ 6) × 7 と 同じ 値の 式は どれですか。\n1：11×7 ＋ 6\n2：11 ＋ 6×7\n3：11×7 ＋ 6×7",
+        "answer": "3",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4B4BEAD",
+    "grade": 4,
+    "target": "o4-soroban",
+    "topic": "tb-o4-soroban",
+    "related": "o4-soroban",
+    "stagePolicy": "verified",
+    "stage": "soroban-g4/3",
+    "title": "そろばんの小数を位ごとに読む",
+    "claim": "そろばんの小数を位ごとに読む",
+    "hypotheses": [
+      "位を区切らず整数にする",
+      "十分の一と百分の一を入れ替える"
+    ],
+    "models": "位を区切らず整数にする／十分の一と百分の一を入れ替える",
+    "practice": "小数点の場所を指し、右へ一つずつ移って珠を読む。",
+    "process": "小数点の場所を指し、右へ一つずつ移って珠を読む。",
+    "interpretation": "答えを記録し、考えた理由や実際の操作は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G4B4BEAD-1",
+        "role": "anchor",
+        "context": "代表",
+        "target": "o4-soroban",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "教室の そろばんです。●は 位の 中央に よった 珠。上の 一つは 5、下の 珠は 一つで 1を 表します。\n1の位：○｜●●○○\n十分の一：○｜●●●●\n百分の一：●｜●●○○\nそれぞれ 上の珠｜下の珠の 順です。表している 小数は いくつですか。",
+        "answer": "2.47",
+        "format": "decimal",
+        "oracle": "ratio",
+        "args": [
+          247,
+          100
+        ],
+        "predictions": {
+          "H1": "247",
+          "H2": "2.74"
+        }
+      },
+      {
+        "id": "G4B4BEAD-2",
+        "role": "probe",
+        "context": "対照1",
+        "target": "o4-soroban",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "練習の そろばんです。●は 位の 中央に よった 珠。上の 一つは 5、下の 珠は 一つで 1を 表します。\n1の位：○｜●○○○\n十分の一：○｜●●●○\n百分の一：○｜●●●○\nそれぞれ 上の珠｜下の珠の 順です。表している 小数は いくつですか。",
+        "answer": "1.33",
+        "format": "decimal",
+        "oracle": "ratio",
+        "args": [
+          133,
+          100
+        ],
+        "predictions": {
+          "H1": "133",
+          "H2": "1.33"
+        }
+      },
+      {
+        "id": "G4B4BEAD-3",
+        "role": "probe",
+        "context": "対照2",
+        "target": "o4-soroban",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "板の そろばんです。●は 位の 中央に よった 珠。上の 一つは 5、下の 珠は 一つで 1を 表します。\n1の位：○｜○○○○\n十分の一：●｜○○○○\n百分の一：○｜●●○○\nそれぞれ 上の珠｜下の珠の 順です。表している 小数は いくつですか。",
+        "answer": "0.52",
+        "format": "decimal",
+        "oracle": "ratio",
+        "args": [
+          52,
+          100
+        ],
+        "predictions": {
+          "H1": "52",
+          "H2": "0.25"
+        }
+      },
+      {
+        "id": "G4B4BEAD-4",
+        "role": "replicate",
+        "context": "再確認",
+        "target": "o4-soroban",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "工作の そろばんです。●は 位の 中央に よった 珠。上の 一つは 5、下の 珠は 一つで 1を 表します。\n1の位：○｜●●●●\n十分の一：●｜●○○○\n百分の一：○｜●○○○\nそれぞれ 上の珠｜下の珠の 順です。表している 小数は いくつですか。",
+        "answer": "4.61",
+        "format": "decimal",
+        "oracle": "ratio",
+        "args": [
+          461,
+          100
+        ],
+        "predictions": {
+          "H1": "461",
+          "H2": "4.16"
+        }
+      },
+      {
+        "id": "G4B4BEAD-5",
+        "role": "independent",
+        "context": "練習後の新問",
+        "target": "o4-soroban",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "見本の そろばんです。●は 位の 中央に よった 珠。上の 一つは 5、下の 珠は 一つで 1を 表します。\n1の位：○｜●●●○\n十分の一：○｜○○○○\n百分の一：●｜●●●○\nそれぞれ 上の珠｜下の珠の 順です。表している 小数は いくつですか。",
+        "answer": "3.08",
+        "format": "decimal",
+        "oracle": "ratio",
+        "args": [
+          308,
+          100
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B4BEAD-6",
+        "role": "transfer",
+        "context": "別場面",
+        "target": "o4-soroban",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "計算の 記録の そろばんです。●は 位の 中央に よった 珠。上の 一つは 5、下の 珠は 一つで 1を 表します。\n1の位：●｜○○○○\n十分の一：○｜●●○○\n百分の一：●｜●●●●\nそれぞれ 上の珠｜下の珠の 順です。表している 小数は いくつですか。",
+        "answer": "5.29",
+        "format": "decimal",
+        "oracle": "ratio",
+        "args": [
+          529,
+          100
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B4BEAD-7",
+        "role": "delayed",
+        "context": "後日",
+        "target": "o4-soroban",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "確かめの そろばんです。●は 位の 中央に よった 珠。上の 一つは 5、下の 珠は 一つで 1を 表します。\n1の位：●｜●○○○\n十分の一：●｜●●○○\n百分の一：○｜●●●●\nそれぞれ 上の珠｜下の珠の 順です。表している 小数は いくつですか。",
+        "answer": "6.74",
+        "format": "decimal",
+        "oracle": "ratio",
+        "args": [
+          674,
+          100
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4B4CHANGE",
+    "grade": 4,
+    "target": "r4-change-feature",
+    "topic": "tb-r4-change-feature",
+    "related": "r4-change-feature",
+    "stagePolicy": "verified",
+    "stage": "change-patterns/5",
+    "title": "一つ増えるごとの変わり方を求める",
+    "claim": "一つ増えるごとの変わり方を求める",
+    "hypotheses": [
+      "区間全体の増加を答える",
+      "変わった後の長さを答える"
+    ],
+    "models": "区間全体の増加を答える／変わった後の長さを答える",
+    "practice": "前と後の増加をそれぞれ引き、数の増加一つあたりにそろえる。",
+    "process": "前と後の増加をそれぞれ引き、数の増加一つあたりにそろえる。",
+    "interpretation": "答えを記録し、考えた理由や実際の操作は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G4B4CHANGE-1",
+        "role": "anchor",
+        "context": "代表",
+        "target": "r4-change-feature",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "板の ならびの 表です。増え方は いつも 同じです。\n数：2｜5\n長さ（cm）：9｜21\n数が 1つ 増えると、長さは 何 cm 増えますか。",
+        "answer": "4",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          4
+        ],
+        "predictions": {
+          "H1": "12",
+          "H2": "21"
+        }
+      },
+      {
+        "id": "G4B4CHANGE-2",
+        "role": "probe",
+        "context": "対照1",
+        "target": "r4-change-feature",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "ひもの 組の 表です。増え方は いつも 同じです。\n数：3｜4\n長さ（cm）：14｜19\n数が 1つ 増えると、長さは 何 cm 増えますか。",
+        "answer": "5",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          5
+        ],
+        "predictions": {
+          "H1": "5",
+          "H2": "19"
+        }
+      },
+      {
+        "id": "G4B4CHANGE-3",
+        "role": "probe",
+        "context": "対照2",
+        "target": "r4-change-feature",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "箱の ならびの 表です。増え方は いつも 同じです。\n数：4｜7\n長さ（cm）：17｜26\n数が 1つ 増えると、長さは 何 cm 増えますか。",
+        "answer": "3",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "predictions": {
+          "H1": "9",
+          "H2": "26"
+        }
+      },
+      {
+        "id": "G4B4CHANGE-4",
+        "role": "replicate",
+        "context": "再確認",
+        "target": "r4-change-feature",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "歩いた ますの 表です。増え方は いつも 同じです。\n数：2｜6\n長さ（cm）：11｜35\n数が 1つ 増えると、長さは 何 cm 増えますか。",
+        "answer": "6",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          6
+        ],
+        "predictions": {
+          "H1": "24",
+          "H2": "35"
+        }
+      },
+      {
+        "id": "G4B4CHANGE-5",
+        "role": "independent",
+        "context": "練習後の新問",
+        "target": "r4-change-feature",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "タイルの 表です。増え方は いつも 同じです。\n数：1｜5\n長さ（cm）：7｜35\n数が 1つ 増えると、長さは 何 cm 増えますか。",
+        "answer": "7",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          7
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B4CHANGE-6",
+        "role": "transfer",
+        "context": "別場面",
+        "target": "r4-change-feature",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "木の 棒の 表です。増え方は いつも 同じです。\n数：6｜9\n長さ（cm）：27｜42\n数が 1つ 増えると、長さは 何 cm 増えますか。",
+        "answer": "5",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          5
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B4CHANGE-7",
+        "role": "delayed",
+        "context": "後日",
+        "target": "r4-change-feature",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "工作の 列の 表です。増え方は いつも 同じです。\n数：3｜8\n長さ（cm）：16｜36\n数が 1つ 増えると、長さは 何 cm 増えますか。",
+        "answer": "4",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          4
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4B4DIFF",
+    "grade": 4,
+    "target": "r4-difference-or-ratio",
+    "topic": "tb-r4-difference-or-ratio",
+    "related": "r4-difference-or-ratio",
+    "stagePolicy": "verified",
+    "stage": "multiples/5",
+    "title": "差と倍を別々に答える",
+    "claim": "差と倍を別々に答える",
+    "hypotheses": [
+      "差を両方の答えにする",
+      "倍を両方の答えにする"
+    ],
+    "models": "差を両方の答えにする／倍を両方の答えにする",
+    "practice": "長さの差は引き算、一つ分が何組かは割り算。どちらを求めたか言う。",
+    "process": "長さの差は引き算、一つ分が何組かは割り算。どちらを求めたか言う。",
+    "interpretation": "答えを記録し、考えた理由や実際の操作は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G4B4DIFF-1",
+        "role": "anchor",
+        "context": "代表",
+        "target": "r4-difference-or-ratio",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "紙テープの Aは 6 cm、Bは 18 cmです。Bは Aより 何 cm 長く、Aの 何倍ですか。\n1：12 cm 長い、12 倍\n2：12 cm 長い、3 倍\n3：3 cm 長い、3 倍",
+        "answer": "2",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G4B4DIFF-2",
+        "role": "probe",
+        "context": "対照1",
+        "target": "r4-difference-or-ratio",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "ひもの Aは 5 cm、Bは 20 cmです。Bは Aより 何 cm 長く、Aの 何倍ですか。\n1：15 cm 長い、15 倍\n2：4 cm 長い、4 倍\n3：15 cm 長い、4 倍",
+        "answer": "3",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G4B4DIFF-3",
+        "role": "probe",
+        "context": "対照2",
+        "target": "r4-difference-or-ratio",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "板の Aは 7 cm、Bは 14 cmです。Bは Aより 何 cm 長く、Aの 何倍ですか。\n1：2 cm 長い、2 倍\n2：7 cm 長い、2 倍\n3：7 cm 長い、7 倍",
+        "answer": "2",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G4B4DIFF-4",
+        "role": "replicate",
+        "context": "再確認",
+        "target": "r4-difference-or-ratio",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "つなぐ 棒の Aは 8 cm、Bは 24 cmです。Bは Aより 何 cm 長く、Aの 何倍ですか。\n1：3 cm 長い、3 倍\n2：16 cm 長い、16 倍\n3：16 cm 長い、3 倍",
+        "answer": "3",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G4B4DIFF-5",
+        "role": "independent",
+        "context": "練習後の新問",
+        "target": "r4-difference-or-ratio",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "布の Aは 9 cm、Bは 45 cmです。Bは Aより 何 cm 長く、Aの 何倍ですか。\n1：36 cm 長い、5 倍\n2：36 cm 長い、36 倍\n3：5 cm 長い、5 倍",
+        "answer": "1",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B4DIFF-6",
+        "role": "transfer",
+        "context": "別場面",
+        "target": "r4-difference-or-ratio",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "飾りの 長さの Aは 11 cm、Bは 22 cmです。Bは Aより 何 cm 長く、Aの 何倍ですか。\n1：11 cm 長い、2 倍\n2：2 cm 長い、2 倍\n3：11 cm 長い、11 倍",
+        "answer": "1",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B4DIFF-7",
+        "role": "delayed",
+        "context": "後日",
+        "target": "r4-difference-or-ratio",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "リボンの Aは 12 cm、Bは 48 cmです。Bは Aより 何 cm 長く、Aの 何倍ですか。\n1：36 cm 長い、36 倍\n2：4 cm 長い、4 倍\n3：36 cm 長い、4 倍",
+        "answer": "3",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4B4GRAPH",
+    "grade": 4,
+    "target": "r4-linegraph-relation",
+    "topic": "tb-r4-linegraph-relation",
+    "related": "r4-linegraph-relation",
+    "stagePolicy": "verified",
+    "title": "変化のグラフ全体に合う式を選ぶ",
+    "claim": "変化のグラフ全体に合う式を選ぶ",
+    "hypotheses": [
+      "最初からある量を式に入れない",
+      "一つ増える分を掛けずに足す"
+    ],
+    "models": "最初からある量を式に入れない／一つ増える分を掛けずに足す",
+    "practice": "0の点で初めの量を、となりの点との間で一つ増えるときの変化を確かめる。",
+    "process": "0の点で初めの量を、となりの点との間で一つ増えるときの変化を確かめる。",
+    "interpretation": "答えを記録し、考えた理由や実際の操作は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G4B4GRAPH-1",
+        "role": "anchor",
+        "context": "代表",
+        "target": "r4-linegraph-relation",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "棒の 長さの 数と 長さの グラフです。点は 左から 数が 0、1、2の ときです。長さの 単位は cmです。\n08｜・ ・ ●\n07｜・ ・ ・\n06｜・ ・ ・\n05｜・ ● ・\n04｜・ ・ ・\n03｜・ ・ ・\n02｜● ・ ・\n01｜・ ・ ・\n00｜・ ・ ・\n    0　1　2\n三つの 点すべてに 合う きまりは どれですか。\n1：長さ＝数×3\n2：長さ＝数×3＋2\n3：長さ＝数＋2",
+        "answer": "2",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G4B4GRAPH-2",
+        "role": "probe",
+        "context": "対照1",
+        "target": "r4-linegraph-relation",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "ひもの 長さの 数と 長さの グラフです。点は 左から 数が 0、1、2の ときです。長さの 単位は cmです。\n08｜・ ・ ●\n07｜・ ・ ・\n06｜・ ● ・\n05｜・ ・ ・\n04｜● ・ ・\n03｜・ ・ ・\n02｜・ ・ ・\n01｜・ ・ ・\n00｜・ ・ ・\n    0　1　2\n三つの 点すべてに 合う きまりは どれですか。\n1：長さ＝数×2\n2：長さ＝数＋4\n3：長さ＝数×2＋4",
+        "answer": "3",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G4B4GRAPH-3",
+        "role": "probe",
+        "context": "対照2",
+        "target": "r4-linegraph-relation",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "紙の 長さの 数と 長さの グラフです。点は 左から 数が 0、1、2の ときです。長さの 単位は cmです。\n09｜・ ・ ●\n08｜・ ・ ・\n07｜・ ・ ・\n06｜・ ・ ・\n05｜・ ● ・\n04｜・ ・ ・\n03｜・ ・ ・\n02｜・ ・ ・\n01｜● ・ ・\n00｜・ ・ ・\n    0　1　2\n三つの 点すべてに 合う きまりは どれですか。\n1：長さ＝数＋1\n2：長さ＝数×4＋1\n3：長さ＝数×4",
+        "answer": "2",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G4B4GRAPH-4",
+        "role": "replicate",
+        "context": "再確認",
+        "target": "r4-linegraph-relation",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "板の ならびの 数と 長さの グラフです。点は 左から 数が 0、1、2の ときです。長さの 単位は cmです。\n11｜・ ・ ●\n10｜・ ・ ・\n09｜・ ・ ・\n08｜・ ・ ・\n07｜・ ● ・\n06｜・ ・ ・\n05｜・ ・ ・\n04｜・ ・ ・\n03｜● ・ ・\n02｜・ ・ ・\n01｜・ ・ ・\n00｜・ ・ ・\n    0　1　2\n三つの 点すべてに 合う きまりは どれですか。\n1：長さ＝数＋3\n2：長さ＝数×4\n3：長さ＝数×4＋3",
+        "answer": "3",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G4B4GRAPH-5",
+        "role": "independent",
+        "context": "練習後の新問",
+        "target": "r4-linegraph-relation",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "リボンの 数と 長さの グラフです。点は 左から 数が 0、1、2の ときです。長さの 単位は cmです。\n09｜・ ・ ●\n08｜・ ・ ・\n07｜・ ● ・\n06｜・ ・ ・\n05｜● ・ ・\n04｜・ ・ ・\n03｜・ ・ ・\n02｜・ ・ ・\n01｜・ ・ ・\n00｜・ ・ ・\n    0　1　2\n三つの 点すべてに 合う きまりは どれですか。\n1：長さ＝数×2＋5\n2：長さ＝数×2\n3：長さ＝数＋5",
+        "answer": "1",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B4GRAPH-6",
+        "role": "transfer",
+        "context": "別場面",
+        "target": "r4-linegraph-relation",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "つないだ カードの 数と 長さの グラフです。点は 左から 数が 0、1、2の ときです。長さの 単位は cmです。\n12｜・ ・ ●\n11｜・ ・ ・\n10｜・ ・ ・\n09｜・ ● ・\n08｜・ ・ ・\n07｜・ ・ ・\n06｜● ・ ・\n05｜・ ・ ・\n04｜・ ・ ・\n03｜・ ・ ・\n02｜・ ・ ・\n01｜・ ・ ・\n00｜・ ・ ・\n    0　1　2\n三つの 点すべてに 合う きまりは どれですか。\n1：長さ＝数×3＋6\n2：長さ＝数＋6\n3：長さ＝数×3",
+        "answer": "1",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B4GRAPH-7",
+        "role": "delayed",
+        "context": "後日",
+        "target": "r4-linegraph-relation",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "工作の 材料の 数と 長さの グラフです。点は 左から 数が 0、1、2の ときです。長さの 単位は cmです。\n12｜・ ・ ●\n11｜・ ・ ・\n10｜・ ・ ・\n09｜・ ・ ・\n08｜・ ● ・\n07｜・ ・ ・\n06｜・ ・ ・\n05｜・ ・ ・\n04｜● ・ ・\n03｜・ ・ ・\n02｜・ ・ ・\n01｜・ ・ ・\n00｜・ ・ ・\n    0　1　2\n三つの 点すべてに 合う きまりは どれですか。\n1：長さ＝数×4\n2：長さ＝数＋4\n3：長さ＝数×4＋4",
+        "answer": "3",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4B4EXPLAIN",
+    "grade": 4,
+    "target": "x-all-communicate",
+    "topic": "tb-x-all-communicate",
+    "related": "x-all-communicate",
+    "stagePolicy": "verified",
+    "title": "面積が等しいことを支える式を選ぶ",
+    "claim": "面積が等しいことを支える式を選ぶ",
+    "hypotheses": [
+      "周の長さにつながる辺の和を根拠にする",
+      "一辺の長さだけを根拠にする"
+    ],
+    "models": "周の長さにつながる辺の和を根拠にする／一辺の長さだけを根拠にする",
+    "practice": "結論が面積か周かを確かめ、対応する二つの式と単位を言う。",
+    "process": "結論が面積か周かを確かめ、対応する二つの式と単位を言う。",
+    "interpretation": "答えを記録し、考えた理由や実際の操作は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G4B4EXPLAIN-1",
+        "role": "anchor",
+        "context": "代表",
+        "target": "x-all-communicate",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "掲示の 紙。長方形Aは 3 cmと 8 cm、Bは 4 cmと 6 cmです。「AとBの 面積は 同じ」を たしかめる 式は どれですか。\n1：3＋8 と 4＋6の 和を 比べる\n2：3 cm × 8 cm と 4 cm × 6 cmの 積を 比べる\n3：Aの 3 cmと Bの 4 cmだけを 比べる",
+        "answer": "2",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G4B4EXPLAIN-2",
+        "role": "probe",
+        "context": "対照1",
+        "target": "x-all-communicate",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "工作の 板。長方形Aは 2 cmと 15 cm、Bは 5 cmと 6 cmです。「AとBの 面積は 同じ」を たしかめる 式は どれですか。\n1：2＋15 と 5＋6の 和を 比べる\n2：Aの 2 cmと Bの 5 cmだけを 比べる\n3：2 cm × 15 cm と 5 cm × 6 cmの 積を 比べる",
+        "answer": "3",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G4B4EXPLAIN-3",
+        "role": "probe",
+        "context": "対照2",
+        "target": "x-all-communicate",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "二つの 布。長方形Aは 4 cmと 9 cm、Bは 6 cmと 6 cmです。「AとBの 面積は 同じ」を たしかめる 式は どれですか。\n1：Aの 4 cmと Bの 6 cmだけを 比べる\n2：4 cm × 9 cm と 6 cm × 6 cmの 積を 比べる\n3：4＋9 と 6＋6の 和を 比べる",
+        "answer": "2",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G4B4EXPLAIN-4",
+        "role": "replicate",
+        "context": "再確認",
+        "target": "x-all-communicate",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "二つの 花だん。長方形Aは 3 cmと 14 cm、Bは 6 cmと 7 cmです。「AとBの 面積は 同じ」を たしかめる 式は どれですか。\n1：Aの 3 cmと Bの 6 cmだけを 比べる\n2：3＋14 と 6＋7の 和を 比べる\n3：3 cm × 14 cm と 6 cm × 7 cmの 積を 比べる",
+        "answer": "3",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G4B4EXPLAIN-5",
+        "role": "independent",
+        "context": "練習後の新問",
+        "target": "x-all-communicate",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "展示の 枠。長方形Aは 4 cmと 10 cm、Bは 5 cmと 8 cmです。「AとBの 面積は 同じ」を たしかめる 式は どれですか。\n1：4 cm × 10 cm と 5 cm × 8 cmの 積を 比べる\n2：4＋10 と 5＋8の 和を 比べる\n3：Aの 4 cmと Bの 5 cmだけを 比べる",
+        "answer": "1",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B4EXPLAIN-6",
+        "role": "transfer",
+        "context": "別場面",
+        "target": "x-all-communicate",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "地図の 長方形。長方形Aは 5 cmと 12 cm、Bは 6 cmと 10 cmです。「AとBの 面積は 同じ」を たしかめる 式は どれですか。\n1：5 cm × 12 cm と 6 cm × 10 cmの 積を 比べる\n2：Aの 5 cmと Bの 6 cmだけを 比べる\n3：5＋12 と 6＋10の 和を 比べる",
+        "answer": "1",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B4EXPLAIN-7",
+        "role": "delayed",
+        "context": "後日",
+        "target": "x-all-communicate",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "色の 紙。長方形Aは 2 cmと 18 cm、Bは 3 cmと 12 cmです。「AとBの 面積は 同じ」を たしかめる 式は どれですか。\n1：2＋18 と 3＋12の 和を 比べる\n2：Aの 2 cmと Bの 3 cmだけを 比べる\n3：2 cm × 18 cm と 3 cm × 12 cmの 積を 比べる",
+        "answer": "3",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4B4MODEL",
+    "grade": 4,
+    "target": "x-all-model",
+    "topic": "tb-x-all-model",
+    "related": "x-all-model",
+    "stagePolicy": "verified",
+    "title": "かけ算が使える条件を確かめる",
+    "claim": "かけ算が使える条件を確かめる",
+    "hypotheses": [
+      "最初の一箱だけ確かめればよい",
+      "数でなく見かけをそろえればよい"
+    ],
+    "models": "最初の一箱だけ確かめればよい／数でなく見かけをそろえればよい",
+    "practice": "一箱を一組とし、すべての組が同じ個数かを見る。違う場合は別に数える。",
+    "process": "一箱を一組とし、すべての組が同じ個数かを見る。違う場合は別に数える。",
+    "interpretation": "答えを記録し、考えた理由や実際の操作は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G4B4MODEL-1",
+        "role": "anchor",
+        "context": "代表",
+        "target": "x-all-model",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "針の ない クリップを 4箱 集めたとき、全部の 数を 6 × 4 で 求めたいです。箱について 先に たしかめる 条件は どれですか。\n1：最初の 箱だけに 6こ 入っている\n2：どの 箱にも 6こずつ 入っている\n3：箱の 色が すべて 同じ",
+        "answer": "2",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G4B4MODEL-2",
+        "role": "probe",
+        "context": "対照1",
+        "target": "x-all-model",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "色紙を 5箱 集めたとき、全部の 数を 8 × 5 で 求めたいです。箱について 先に たしかめる 条件は どれですか。\n1：最初の 箱だけに 8こ 入っている\n2：箱の 色が すべて 同じ\n3：どの 箱にも 8こずつ 入っている",
+        "answer": "3",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G4B4MODEL-3",
+        "role": "probe",
+        "context": "対照2",
+        "target": "x-all-model",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "部品を 3箱 集めたとき、全部の 数を 7 × 3 で 求めたいです。箱について 先に たしかめる 条件は どれですか。\n1：箱の 色が すべて 同じ\n2：どの 箱にも 7こずつ 入っている\n3：最初の 箱だけに 7こ 入っている",
+        "answer": "2",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G4B4MODEL-4",
+        "role": "replicate",
+        "context": "再確認",
+        "target": "x-all-model",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "ボタンを 6箱 集めたとき、全部の 数を 9 × 6 で 求めたいです。箱について 先に たしかめる 条件は どれですか。\n1：箱の 色が すべて 同じ\n2：最初の 箱だけに 9こ 入っている\n3：どの 箱にも 9こずつ 入っている",
+        "answer": "3",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G4B4MODEL-5",
+        "role": "independent",
+        "context": "練習後の新問",
+        "target": "x-all-model",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "カードを 7箱 集めたとき、全部の 数を 4 × 7 で 求めたいです。箱について 先に たしかめる 条件は どれですか。\n1：どの 箱にも 4こずつ 入っている\n2：最初の 箱だけに 4こ 入っている\n3：箱の 色が すべて 同じ",
+        "answer": "1",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B4MODEL-6",
+        "role": "transfer",
+        "context": "別場面",
+        "target": "x-all-model",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "給食の 札を 3箱 集めたとき、全部の 数を 12 × 3 で 求めたいです。箱について 先に たしかめる 条件は どれですか。\n1：どの 箱にも 12こずつ 入っている\n2：箱の 色が すべて 同じ\n3：最初の 箱だけに 12こ 入っている",
+        "answer": "1",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B4MODEL-7",
+        "role": "delayed",
+        "context": "後日",
+        "target": "x-all-model",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "木の 実を 8箱 集めたとき、全部の 数を 5 × 8 で 求めたいです。箱について 先に たしかめる 条件は どれですか。\n1：最初の 箱だけに 5こ 入っている\n2：箱の 色が すべて 同じ\n3：どの 箱にも 5こずつ 入っている",
+        "answer": "3",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4B4REFLECT",
+    "grade": 4,
+    "target": "x-all-reflect",
+    "topic": "tb-x-all-reflect",
+    "related": "x-all-reflect",
+    "stagePolicy": "verified",
+    "title": "逆算して引き算の答えを振り返る",
+    "claim": "逆算して引き算の答えを振り返る",
+    "hypotheses": [
+      "答えから同じ数をもう一度引く",
+      "もとの数に引いた数を足す"
+    ],
+    "models": "答えから同じ数をもう一度引く／もとの数に引いた数を足す",
+    "practice": "減った後の数に引いた分を戻して、はじめの数と一致するか確かめる。",
+    "process": "減った後の数に引いた分を戻して、はじめの数と一致するか確かめる。",
+    "interpretation": "答えを記録し、考えた理由や実際の操作は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G4B4REFLECT-1",
+        "role": "anchor",
+        "context": "代表",
+        "target": "x-all-reflect",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "集めた 札。42 − 17 ＝ 25 と 答えました。この 引き算を 逆の 計算で たしかめる 式は どれですか。\n1：25 − 17 ＝ 42\n2：25 ＋ 17 ＝ 42\n3：42 ＋ 17 ＝ 25",
+        "answer": "2",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G4B4REFLECT-2",
+        "role": "probe",
+        "context": "対照1",
+        "target": "x-all-reflect",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "工作の 紙。53 − 28 ＝ 25 と 答えました。この 引き算を 逆の 計算で たしかめる 式は どれですか。\n1：25 − 28 ＝ 53\n2：53 ＋ 28 ＝ 25\n3：25 ＋ 28 ＝ 53",
+        "answer": "3",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G4B4REFLECT-3",
+        "role": "probe",
+        "context": "対照2",
+        "target": "x-all-reflect",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "箱の 部品。61 − 23 ＝ 38 と 答えました。この 引き算を 逆の 計算で たしかめる 式は どれですか。\n1：61 ＋ 23 ＝ 38\n2：38 ＋ 23 ＝ 61\n3：38 − 23 ＝ 61",
+        "answer": "2",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G4B4REFLECT-4",
+        "role": "replicate",
+        "context": "再確認",
+        "target": "x-all-reflect",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "カード。70 − 34 ＝ 36 と 答えました。この 引き算を 逆の 計算で たしかめる 式は どれですか。\n1：70 ＋ 34 ＝ 36\n2：36 − 34 ＝ 70\n3：36 ＋ 34 ＝ 70",
+        "answer": "3",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G4B4REFLECT-5",
+        "role": "independent",
+        "context": "練習後の新問",
+        "target": "x-all-reflect",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "色えんぴつ。83 − 27 ＝ 56 と 答えました。この 引き算を 逆の 計算で たしかめる 式は どれですか。\n1：56 ＋ 27 ＝ 83\n2：56 − 27 ＝ 83\n3：83 ＋ 27 ＝ 56",
+        "answer": "1",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B4REFLECT-6",
+        "role": "transfer",
+        "context": "別場面",
+        "target": "x-all-reflect",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "用意した 棒。96 − 49 ＝ 47 と 答えました。この 引き算を 逆の 計算で たしかめる 式は どれですか。\n1：47 ＋ 49 ＝ 96\n2：96 ＋ 49 ＝ 47\n3：47 − 49 ＝ 96",
+        "answer": "1",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B4REFLECT-7",
+        "role": "delayed",
+        "context": "後日",
+        "target": "x-all-reflect",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "道具の 数。102 − 37 ＝ 65 と 答えました。この 引き算を 逆の 計算で たしかめる 式は どれですか。\n1：65 − 37 ＝ 102\n2：102 ＋ 37 ＝ 65\n3：65 ＋ 37 ＝ 102",
+        "answer": "3",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4B4FORM",
+    "grade": 4,
+    "target": "x4-formula",
+    "topic": "tb-x4-formula",
+    "related": "x4-formula",
+    "stagePolicy": "verified",
+    "title": "公式に使う値を選んで入れる",
+    "claim": "公式に使う値を選んで入れる",
+    "hypotheses": [
+      "値段と個数を足す",
+      "買う個数でなく持っている個数を使う"
+    ],
+    "models": "値段と個数を足す／買う個数でなく持っている個数を使う",
+    "practice": "式の言葉ごとに表の数を対応させ、求めたい量に使わない数を外す。",
+    "process": "式の言葉ごとに表の数を対応させ、求めたい量に使わない数を外す。",
+    "interpretation": "答えを記録し、考えた理由や実際の操作は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G4B4FORM-1",
+        "role": "anchor",
+        "context": "代表",
+        "target": "x4-formula",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "ふせんは 一つ 45 円。4こ 買います。持っている 数は 2こです。\n買う 分の 代金＝一つの ねだん×買う 個数\n買う 分の 代金は 何円ですか。",
+        "answer": "180",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          180
+        ],
+        "predictions": {
+          "H1": "49",
+          "H2": "90"
+        }
+      },
+      {
+        "id": "G4B4FORM-2",
+        "role": "probe",
+        "context": "対照1",
+        "target": "x4-formula",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "色紙は 一つ 72 円。3こ 買います。持っている 数は 5こです。\n買う 分の 代金＝一つの ねだん×買う 個数\n買う 分の 代金は 何円ですか。",
+        "answer": "216",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          216
+        ],
+        "predictions": {
+          "H1": "75",
+          "H2": "360"
+        }
+      },
+      {
+        "id": "G4B4FORM-3",
+        "role": "probe",
+        "context": "対照2",
+        "target": "x4-formula",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "札は 一つ 36 円。7こ 買います。持っている 数は 6こです。\n買う 分の 代金＝一つの ねだん×買う 個数\n買う 分の 代金は 何円ですか。",
+        "answer": "252",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          252
+        ],
+        "predictions": {
+          "H1": "43",
+          "H2": "216"
+        }
+      },
+      {
+        "id": "G4B4FORM-4",
+        "role": "replicate",
+        "context": "再確認",
+        "target": "x4-formula",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "名札は 一つ 85 円。6こ 買います。持っている 数は 3こです。\n買う 分の 代金＝一つの ねだん×買う 個数\n買う 分の 代金は 何円ですか。",
+        "answer": "510",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          510
+        ],
+        "predictions": {
+          "H1": "91",
+          "H2": "255"
+        }
+      },
+      {
+        "id": "G4B4FORM-5",
+        "role": "independent",
+        "context": "練習後の新問",
+        "target": "x4-formula",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "小さな ノートは 一つ 54 円。8こ 買います。持っている 数は 5こです。\n買う 分の 代金＝一つの ねだん×買う 個数\n買う 分の 代金は 何円ですか。",
+        "answer": "432",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          432
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B4FORM-6",
+        "role": "transfer",
+        "context": "別場面",
+        "target": "x4-formula",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "工作の 部品は 一つ 128 円。5こ 買います。持っている 数は 7こです。\n買う 分の 代金＝一つの ねだん×買う 個数\n買う 分の 代金は 何円ですか。",
+        "answer": "640",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          640
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B4FORM-7",
+        "role": "delayed",
+        "context": "後日",
+        "target": "x4-formula",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "白い カードは 一つ 63 円。9こ 買います。持っている 数は 4こです。\n買う 分の 代金＝一つの ねだん×買う 個数\n買う 分の 代金は 何円ですか。",
+        "answer": "567",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          567
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4B4GENERAL",
+    "grade": 4,
+    "target": "x4-formula-generalize",
+    "topic": "tb-x4-formula-generalize",
+    "related": "x4-formula-generalize",
+    "stagePolicy": "verified",
+    "title": "すべての長方形に使える面積の式を選ぶ",
+    "claim": "すべての長方形に使える面積の式を選ぶ",
+    "hypotheses": [
+      "たてと横を足す",
+      "一つの例の横の長さをどんな長方形にも使う"
+    ],
+    "models": "たてと横を足す／一つの例の横の長さをどんな長方形にも使う",
+    "practice": "たてや横を変えても、両方の長さを掛けると面積が出るか確かめる。",
+    "process": "たてや横を変えても、両方の長さを掛けると面積が出るか確かめる。",
+    "interpretation": "答えを記録し、考えた理由や実際の操作は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G4B4GENERAL-1",
+        "role": "anchor",
+        "context": "代表",
+        "target": "x4-formula-generalize",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "花だん。長方形の たて・横・面積を 調べました。\nたて(cm)｜横(cm)｜面積(cm²)\n3｜7｜21\n5｜4｜20\nどんな 長方形にも 使える 面積の 式は どれですか。\n1：面積＝たて＋横\n2：面積＝たて×横\n3：面積＝たて×7",
+        "answer": "2",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G4B4GENERAL-2",
+        "role": "probe",
+        "context": "対照1",
+        "target": "x4-formula-generalize",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "工作の 紙。長方形の たて・横・面積を 調べました。\nたて(cm)｜横(cm)｜面積(cm²)\n4｜8｜32\n6｜5｜30\nどんな 長方形にも 使える 面積の 式は どれですか。\n1：面積＝たて＋横\n2：面積＝たて×8\n3：面積＝たて×横",
+        "answer": "3",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G4B4GENERAL-3",
+        "role": "probe",
+        "context": "対照2",
+        "target": "x4-formula-generalize",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "布。長方形の たて・横・面積を 調べました。\nたて(cm)｜横(cm)｜面積(cm²)\n2｜11｜22\n9｜3｜27\nどんな 長方形にも 使える 面積の 式は どれですか。\n1：面積＝たて×11\n2：面積＝たて×横\n3：面積＝たて＋横",
+        "answer": "2",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G4B4GENERAL-4",
+        "role": "replicate",
+        "context": "再確認",
+        "target": "x4-formula-generalize",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "広場。長方形の たて・横・面積を 調べました。\nたて(cm)｜横(cm)｜面積(cm²)\n7｜3｜21\n4｜12｜48\nどんな 長方形にも 使える 面積の 式は どれですか。\n1：面積＝たて×3\n2：面積＝たて＋横\n3：面積＝たて×横",
+        "answer": "3",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G4B4GENERAL-5",
+        "role": "independent",
+        "context": "練習後の新問",
+        "target": "x4-formula-generalize",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "小さな 板。長方形の たて・横・面積を 調べました。\nたて(cm)｜横(cm)｜面積(cm²)\n6｜13｜78\n8｜7｜56\nどんな 長方形にも 使える 面積の 式は どれですか。\n1：面積＝たて×横\n2：面積＝たて＋横\n3：面積＝たて×13",
+        "answer": "1",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B4GENERAL-6",
+        "role": "transfer",
+        "context": "別場面",
+        "target": "x4-formula-generalize",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "箱の 底。長方形の たて・横・面積を 調べました。\nたて(cm)｜横(cm)｜面積(cm²)\n5｜15｜75\n6｜8｜48\nどんな 長方形にも 使える 面積の 式は どれですか。\n1：面積＝たて×横\n2：面積＝たて×15\n3：面積＝たて＋横",
+        "answer": "1",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B4GENERAL-7",
+        "role": "delayed",
+        "context": "後日",
+        "target": "x4-formula-generalize",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "通り道。長方形の たて・横・面積を 調べました。\nたて(cm)｜横(cm)｜面積(cm²)\n8｜5｜40\n5｜14｜70\nどんな 長方形にも 使える 面積の 式は どれですか。\n1：面積＝たて＋横\n2：面積＝たて×5\n3：面積＝たて×横",
+        "answer": "3",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4B4ORDER",
+    "grade": 4,
+    "target": "x4-mixed-expression",
+    "topic": "s4-order",
+    "related": "x4-mixed-expression",
+    "stagePolicy": "verified",
+    "stage": "calculation-rules/1",
+    "title": "かっこと掛け算の順序を守る",
+    "claim": "かっこと掛け算の順序を守る",
+    "hypotheses": [
+      "かっこの後は左から順に計算する",
+      "かっこを無視して掛け算を先にする"
+    ],
+    "models": "かっこの後は左から順に計算する／かっこを無視して掛け算を先にする",
+    "practice": "かっこに囲まれた部分を先に一つの数にし、それから掛け算を行う。",
+    "process": "かっこに囲まれた部分を先に一つの数にし、それから掛け算を行う。",
+    "interpretation": "答えを記録し、考えた理由や実際の操作は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G4B4ORDER-1",
+        "role": "anchor",
+        "context": "代表",
+        "target": "x4-mixed-expression",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "22 ＋ (13 − 4) × 3 を 計算しましょう。",
+        "answer": "49",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          49
+        ],
+        "predictions": {
+          "H1": "93",
+          "H2": "23"
+        }
+      },
+      {
+        "id": "G4B4ORDER-2",
+        "role": "probe",
+        "context": "対照1",
+        "target": "x4-mixed-expression",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "(8 ＋ 5) × 4 を 計算しましょう。",
+        "answer": "52",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          52
+        ],
+        "predictions": {
+          "H1": "52",
+          "H2": "28"
+        }
+      },
+      {
+        "id": "G4B4ORDER-3",
+        "role": "probe",
+        "context": "対照2",
+        "target": "x4-mixed-expression",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "11 ＋ 9 × 6 を 計算しましょう。",
+        "answer": "65",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          65
+        ],
+        "predictions": {
+          "H1": "120",
+          "H2": "65"
+        }
+      },
+      {
+        "id": "G4B4ORDER-4",
+        "role": "replicate",
+        "context": "再確認",
+        "target": "x4-mixed-expression",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "30 ＋ (18 − 5) × 4 を 計算しましょう。",
+        "answer": "82",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          82
+        ],
+        "predictions": {
+          "H1": "172",
+          "H2": "28"
+        }
+      },
+      {
+        "id": "G4B4ORDER-5",
+        "role": "independent",
+        "context": "練習後の新問",
+        "target": "x4-mixed-expression",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "32 ＋ (16 − 6) × 5 を 計算しましょう。",
+        "answer": "82",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          82
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B4ORDER-6",
+        "role": "transfer",
+        "context": "別場面",
+        "target": "x4-mixed-expression",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "まとまりを 先に 計算します。(14 ＋ 8) × 7 を 計算しましょう。",
+        "answer": "154",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          154
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B4ORDER-7",
+        "role": "delayed",
+        "context": "後日",
+        "target": "x4-mixed-expression",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "17 ＋ 12 × 4 を 計算しましょう。",
+        "answer": "65",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          65
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4B4SYM",
+    "grade": 4,
+    "target": "x4-symbol-expression",
+    "topic": "tb-x4-symbol-expression",
+    "related": "x4-symbol-expression",
+    "stagePolicy": "verified",
+    "title": "二つの記号の関係を行き来する",
+    "claim": "二つの記号の関係を行き来する",
+    "hypotheses": [
+      "○を求めるときも式と同じ順に計算する",
+      "最後の足し算を使わない"
+    ],
+    "models": "○を求めるときも式と同じ順に計算する／最後の足し算を使わない",
+    "practice": "求めたい記号がどちらかを指す。逆向きでは足した数を引いてから割る。",
+    "process": "求めたい記号がどちらかを指す。逆向きでは足した数を引いてから割る。",
+    "interpretation": "答えを記録し、考えた理由や実際の操作は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G4B4SYM-1",
+        "role": "anchor",
+        "context": "代表",
+        "target": "x4-symbol-expression",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "ひもの 長さの きまりは「□ ＝ ○ × 3 ＋ 2」です。□が 26 の とき、○は いくつですか。",
+        "answer": "8",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          8
+        ],
+        "predictions": {
+          "H1": "80",
+          "H2": "26/3"
+        }
+      },
+      {
+        "id": "G4B4SYM-2",
+        "role": "probe",
+        "context": "対照1",
+        "target": "x4-symbol-expression",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "部品の 数の きまりは「□ ＝ ○ × 4 ＋ 3」です。○が 5 の とき、□は いくつですか。",
+        "answer": "23",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          23
+        ],
+        "predictions": {
+          "H1": "23",
+          "H2": "20"
+        }
+      },
+      {
+        "id": "G4B4SYM-3",
+        "role": "probe",
+        "context": "対照2",
+        "target": "x4-symbol-expression",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "箱の 数の きまりは「□ ＝ ○ × 5 ＋ 4」です。□が 39 の とき、○は いくつですか。",
+        "answer": "7",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          7
+        ],
+        "predictions": {
+          "H1": "199",
+          "H2": "39/5"
+        }
+      },
+      {
+        "id": "G4B4SYM-4",
+        "role": "replicate",
+        "context": "再確認",
+        "target": "x4-symbol-expression",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "工作の 長さの きまりは「□ ＝ ○ × 6 ＋ 5」です。□が 53 の とき、○は いくつですか。",
+        "answer": "8",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          8
+        ],
+        "predictions": {
+          "H1": "323",
+          "H2": "53/6"
+        }
+      },
+      {
+        "id": "G4B4SYM-5",
+        "role": "independent",
+        "context": "練習後の新問",
+        "target": "x4-symbol-expression",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "イスの 数の きまりは「□ ＝ ○ × 7 ＋ 2」です。○が 6 の とき、□は いくつですか。",
+        "answer": "44",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          44
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B4SYM-6",
+        "role": "transfer",
+        "context": "別場面",
+        "target": "x4-symbol-expression",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "並べた 道具の きまりは「□ ＝ ○ × 8 ＋ 7」です。□が 55 の とき、○は いくつですか。",
+        "answer": "6",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          6
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B4SYM-7",
+        "role": "delayed",
+        "context": "後日",
+        "target": "x4-symbol-expression",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "花だんの 数の きまりは「□ ＝ ○ × 9 ＋ 6」です。○が 7 の とき、□は いくつですか。",
+        "answer": "69",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          69
+        ],
+        "predictions": {}
+      }
+    ]
+  }
+]

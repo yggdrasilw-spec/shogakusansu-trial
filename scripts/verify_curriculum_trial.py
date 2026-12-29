@@ -6,7 +6,7 @@ from pathlib import Path
 from browser_numeric_oracle import regenerate, encode
 
 
-def verify(root, spec_path, topic_base=None):
+def verify(root, spec_path, topic_base=None, verified_teacher_demo=False):
     root = Path(root); manifest = json.loads((root / 'manifest.json').read_bytes())
     files = manifest['files']
     assert manifest['format'] == 'curriculum-experimental-publication/2'
@@ -15,6 +15,9 @@ def verify(root, spec_path, topic_base=None):
     assert not manifest['private_sources_included']
     topic_base = Path(topic_base).resolve() if topic_base else None
     paths = {p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file()}
+    if verified_teacher_demo:
+        # The caller verified the separate, inventoried teacher bundle first.
+        paths = {name for name in paths if not name.startswith('teacher-demo/')}
     if topic_base:
         paths.update(p.relative_to(topic_base).as_posix() for p in (topic_base / 'topics').glob('*.json'))
     assert paths == {*files, 'manifest.json'}
@@ -59,6 +62,7 @@ def verify(root, spec_path, topic_base=None):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(); parser.add_argument('--root',required=True); parser.add_argument('--spec',required=True); parser.add_argument('--report'); parser.add_argument('--topic-base')
-    args = parser.parse_args(); result = verify(args.root,args.spec,args.topic_base)
+    parser.add_argument('--verified-teacher-demo', action='store_true')
+    args = parser.parse_args(); result = verify(args.root,args.spec,args.topic_base,args.verified_teacher_demo)
     if args.report: Path(args.report).write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({k:v for k,v in result.items() if k != 'numeric_topics'}))

@@ -1,0 +1,1924 @@
+[
+  {
+    "code": "G4B3DMUL",
+    "grade": 4,
+    "target": "f4-dec-mul-int",
+    "topic": "s4-dec-mul",
+    "related": "f4-dec-mul-int",
+    "stagePolicy": "verified",
+    "stage": "decimal-multiply/2",
+    "title": "小数を整数倍する",
+    "claim": "小数を整数倍する",
+    "hypotheses": [
+      "小数点を消してから掛ける",
+      "整数部分だけを掛ける"
+    ],
+    "models": "小数点を消してから掛ける／整数部分だけを掛ける",
+    "practice": "1のまとまりと十分の一・百分の一を、同じ回数だけ集める。",
+    "process": "1のまとまりと十分の一・百分の一を、同じ回数だけ集める。",
+    "interpretation": "答えを記録し、考えた理由や実際の操作は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G4B3DMUL-1",
+        "role": "anchor",
+        "context": "代表",
+        "target": "f4-dec-mul-int",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "1.46 × 3 を 計算しましょう。",
+        "answer": "4.38",
+        "format": "decimal",
+        "oracle": "ratio",
+        "args": [
+          438,
+          100
+        ],
+        "predictions": {
+          "H1": "438",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G4B3DMUL-2",
+        "role": "probe",
+        "context": "対照1",
+        "target": "f4-dec-mul-int",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "7 × 4 を 計算しましょう。",
+        "answer": "28",
+        "format": "decimal",
+        "oracle": "ratio",
+        "args": [
+          2800,
+          100
+        ],
+        "predictions": {
+          "H1": "28",
+          "H2": "28"
+        }
+      },
+      {
+        "id": "G4B3DMUL-3",
+        "role": "probe",
+        "context": "対照2",
+        "target": "f4-dec-mul-int",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "0.83 × 5 を 計算しましょう。",
+        "answer": "4.15",
+        "format": "decimal",
+        "oracle": "ratio",
+        "args": [
+          415,
+          100
+        ],
+        "predictions": {
+          "H1": "415",
+          "H2": "0"
+        }
+      },
+      {
+        "id": "G4B3DMUL-4",
+        "role": "replicate",
+        "context": "再確認",
+        "target": "f4-dec-mul-int",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "2.15 × 6 を 計算しましょう。",
+        "answer": "12.9",
+        "format": "decimal",
+        "oracle": "ratio",
+        "args": [
+          1290,
+          100
+        ],
+        "predictions": {
+          "H1": "1290",
+          "H2": "12"
+        }
+      },
+      {
+        "id": "G4B3DMUL-5",
+        "role": "independent",
+        "context": "練習後の新問",
+        "target": "f4-dec-mul-int",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "3.04 × 4 を 計算しましょう。",
+        "answer": "12.16",
+        "format": "decimal",
+        "oracle": "ratio",
+        "args": [
+          1216,
+          100
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B3DMUL-6",
+        "role": "transfer",
+        "context": "別場面",
+        "target": "f4-dec-mul-int",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "一つの リボンの 長さは 一つ 1.72 m です。5こ分は 何 m ですか。",
+        "answer": "8.6",
+        "format": "decimal",
+        "oracle": "ratio",
+        "args": [
+          860,
+          100
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B3DMUL-7",
+        "role": "delayed",
+        "context": "後日",
+        "target": "f4-dec-mul-int",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "2.67 × 7 を 計算しましょう。",
+        "answer": "18.69",
+        "format": "decimal",
+        "oracle": "ratio",
+        "args": [
+          1869,
+          100
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4B3MIX",
+    "grade": 4,
+    "target": "f4-frac-mixed",
+    "topic": "tb-f4-frac-mixed",
+    "related": "f4-frac-mixed",
+    "stagePolicy": "verified",
+    "stage": "fraction-meaning/7",
+    "title": "整数と真分数を同じ分母にする",
+    "claim": "整数と真分数を同じ分母にする",
+    "hypotheses": [
+      "整数と分子だけを足す",
+      "整数分だけを分子にする"
+    ],
+    "models": "整数と分子だけを足す／整数分だけを分子にする",
+    "practice": "1を分母の数だけの小片に分け、もとの真分数と一緒に数える。",
+    "process": "1を分母の数だけの小片に分け、もとの真分数と一緒に数える。",
+    "interpretation": "答えを記録し、考えた理由や実際の操作は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G4B3MIX-1",
+        "role": "anchor",
+        "context": "代表",
+        "target": "f4-frac-mixed",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "2 と 3/7 を 合わせた 数は □/7 です。□ に 入る 整数は 何ですか。",
+        "answer": "17",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          17
+        ],
+        "predictions": {
+          "H1": "5",
+          "H2": "14"
+        }
+      },
+      {
+        "id": "G4B3MIX-2",
+        "role": "probe",
+        "context": "対照1",
+        "target": "f4-frac-mixed",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "0 と 4/9 を 合わせた 数は □/9 です。□ に 入る 整数は 何ですか。",
+        "answer": "4",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          4
+        ],
+        "predictions": {
+          "H1": "4",
+          "H2": "0"
+        }
+      },
+      {
+        "id": "G4B3MIX-3",
+        "role": "probe",
+        "context": "対照2",
+        "target": "f4-frac-mixed",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "3 と 0/5 を 合わせた 数は □/5 です。□ に 入る 整数は 何ですか。",
+        "answer": "15",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          15
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "15"
+        }
+      },
+      {
+        "id": "G4B3MIX-4",
+        "role": "replicate",
+        "context": "再確認",
+        "target": "f4-frac-mixed",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "4 と 5/8 を 合わせた 数は □/8 です。□ に 入る 整数は 何ですか。",
+        "answer": "37",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          37
+        ],
+        "predictions": {
+          "H1": "9",
+          "H2": "32"
+        }
+      },
+      {
+        "id": "G4B3MIX-5",
+        "role": "independent",
+        "context": "練習後の新問",
+        "target": "f4-frac-mixed",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "1 と 6/11 を 合わせた 数は □/11 です。□ に 入る 整数は 何ですか。",
+        "answer": "17",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          17
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B3MIX-6",
+        "role": "transfer",
+        "context": "別場面",
+        "target": "f4-frac-mixed",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "液体の量を 表します。5 と 2/6 を 合わせた 数は □/6 です。□ に 入る 整数は 何ですか。",
+        "answer": "32",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          32
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B3MIX-7",
+        "role": "delayed",
+        "context": "後日",
+        "target": "f4-frac-mixed",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "3 と 7/10 を 合わせた 数は □/10 です。□ に 入る 整数は 何ですか。",
+        "answer": "37",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          37
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4B3PLANE",
+    "grade": 4,
+    "target": "g4-lines-planes",
+    "topic": "tb-g4-lines-planes",
+    "related": "g4-lines-planes",
+    "stagePolicy": "verified",
+    "stage": "solid-space/5",
+    "title": "面に含まれない平行な辺を選ぶ",
+    "claim": "面に含まれない平行な辺を選ぶ",
+    "hypotheses": [
+      "面の中にある平行な辺を選ぶ",
+      "その面に垂直な辺を選ぶ"
+    ],
+    "models": "面の中にある平行な辺を選ぶ／その面に垂直な辺を選ぶ",
+    "practice": "箱を回し、同じ方向で、しかも指定の面に乗っていない辺を指す。",
+    "process": "箱を回し、同じ方向で、しかも指定の面に乗っていない辺を指す。",
+    "interpretation": "答えを記録し、考えた理由や実際の操作は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G4B3PLANE-1",
+        "role": "anchor",
+        "context": "代表",
+        "target": "g4-lines-planes",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "工作の 箱です。下の 面は ABCD、上の 面は EFGH。AとE、BとF、CとG、DとHが たての 辺です。\n下の 面と 平行で、その 面に ふくまれない 辺は どれですか。\n1：AB\n2：EF\n3：AE",
+        "answer": "2",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G4B3PLANE-2",
+        "role": "probe",
+        "context": "対照1",
+        "target": "g4-lines-planes",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "道具の 箱です。下の 面は ABCD、上の 面は EFGH。AとE、BとF、CとG、DとHが たての 辺です。\n上の 面と 平行で、その 面に ふくまれない 辺は どれですか。\n1：FG\n2：FB\n3：BC",
+        "answer": "3",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G4B3PLANE-3",
+        "role": "probe",
+        "context": "対照2",
+        "target": "g4-lines-planes",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "積み木の 箱です。下の 面は ABCD、上の 面は EFGH。AとE、BとF、CとG、DとHが たての 辺です。\n下の 面と 平行で、その 面に ふくまれない 辺は どれですか。\n1：DH\n2：HE\n3：DA",
+        "answer": "2",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G4B3PLANE-4",
+        "role": "replicate",
+        "context": "再確認",
+        "target": "g4-lines-planes",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "厚紙の 箱です。下の 面は ABCD、上の 面は EFGH。AとE、BとF、CとG、DとHが たての 辺です。\n上の 面と 平行で、その 面に ふくまれない 辺は どれですか。\n1：GC\n2：GH\n3：CD",
+        "answer": "3",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G4B3PLANE-5",
+        "role": "independent",
+        "context": "練習後の新問",
+        "target": "g4-lines-planes",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "図工の 箱です。下の 面は ABCD、上の 面は EFGH。AとE、BとF、CとG、DとHが たての 辺です。\n下の 面と 平行で、その 面に ふくまれない 辺は どれですか。\n1：FG\n2：BC\n3：BF",
+        "answer": "1",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B3PLANE-6",
+        "role": "transfer",
+        "context": "別場面",
+        "target": "g4-lines-planes",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "色紙の 箱です。下の 面は ABCD、上の 面は EFGH。AとE、BとF、CとG、DとHが たての 辺です。\n上の 面と 平行で、その 面に ふくまれない 辺は どれですか。\n1：AB\n2：EA\n3：EF",
+        "answer": "1",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B3PLANE-7",
+        "role": "delayed",
+        "context": "後日",
+        "target": "g4-lines-planes",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "おかしの 箱です。下の 面は ABCD、上の 面は EFGH。AとE、BとF、CとG、DとHが たての 辺です。\n下の 面と 平行で、その 面に ふくまれない 辺は どれですか。\n1：CD\n2：CG\n3：GH",
+        "answer": "3",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4B3NET",
+    "grade": 4,
+    "target": "g4-net-view",
+    "topic": "tb-g4-net-view",
+    "related": "g4-net-view",
+    "stagePolicy": "verified",
+    "stage": "solid-space/7",
+    "title": "展開図で向かい合う面を選ぶ",
+    "claim": "展開図で向かい合う面を選ぶ",
+    "hypotheses": [
+      "となりの面を選ぶ",
+      "列から出た上の面を選ぶ"
+    ],
+    "models": "となりの面を選ぶ／列から出た上の面を選ぶ",
+    "practice": "一列の四面を筒のように折ってから、間に一面ある向かい側を探す。",
+    "process": "一列の四面を筒のように折ってから、間に一面ある向かい側を探す。",
+    "interpretation": "答えを記録し、考えた理由や実際の操作は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G4B3NET-1",
+        "role": "anchor",
+        "context": "代表",
+        "target": "g4-net-view",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "さいころの 立方体の 展開図です。四つの 面を 一列に つなぎ、二番目の 面の 上と 下に 一面ずつ つなぎました。\n一列の 面：A―B―C―D\n上につなぐ 面：E　下につなぐ 面：F\n組み立てると、Aの 向かいに くる 面は どれですか。\n1：B\n2：C\n3：E",
+        "answer": "2",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G4B3NET-2",
+        "role": "probe",
+        "context": "対照1",
+        "target": "g4-net-view",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "積み木の 立方体の 展開図です。四つの 面を 一列に つなぎ、二番目の 面の 上と 下に 一面ずつ つなぎました。\n一列の 面：B―C―D―A\n上につなぐ 面：F　下につなぐ 面：E\n組み立てると、Cの 向かいに くる 面は どれですか。\n1：D\n2：F\n3：A",
+        "answer": "3",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G4B3NET-3",
+        "role": "probe",
+        "context": "対照2",
+        "target": "g4-net-view",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "工作の 立方体の 展開図です。四つの 面を 一列に つなぎ、二番目の 面の 上と 下に 一面ずつ つなぎました。\n一列の 面：D―A―F―C\n上につなぐ 面：B　下につなぐ 面：E\n組み立てると、Fの 向かいに くる 面は どれですか。\n1：B\n2：D\n3：C",
+        "answer": "2",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G4B3NET-4",
+        "role": "replicate",
+        "context": "再確認",
+        "target": "g4-net-view",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "色紙の 立方体の 展開図です。四つの 面を 一列に つなぎ、二番目の 面の 上と 下に 一面ずつ つなぎました。\n一列の 面：A―B―D―F\n上につなぐ 面：C　下につなぐ 面：E\n組み立てると、Fの 向かいに くる 面は どれですか。\n1：C\n2：A\n3：B",
+        "answer": "3",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G4B3NET-5",
+        "role": "independent",
+        "context": "練習後の新問",
+        "target": "g4-net-view",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "箱の 立方体の 展開図です。四つの 面を 一列に つなぎ、二番目の 面の 上と 下に 一面ずつ つなぎました。\n一列の 面：E―A―F―B\n上につなぐ 面：D　下につなぐ 面：C\n組み立てると、Eの 向かいに くる 面は どれですか。\n1：F\n2：A\n3：D",
+        "answer": "1",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B3NET-6",
+        "role": "transfer",
+        "context": "別場面",
+        "target": "g4-net-view",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "展示の 立方体の 展開図です。四つの 面を 一列に つなぎ、二番目の 面の 上と 下に 一面ずつ つなぎました。\n一列の 面：B―F―E―A\n上につなぐ 面：C　下につなぐ 面：D\n組み立てると、Fの 向かいに くる 面は どれですか。\n1：A\n2：C\n3：E",
+        "answer": "1",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B3NET-7",
+        "role": "delayed",
+        "context": "後日",
+        "target": "g4-net-view",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "道具の 立方体の 展開図です。四つの 面を 一列に つなぎ、二番目の 面の 上と 下に 一面ずつ つなぎました。\n一列の 面：F―A―C―D\n上につなぐ 面：B　下につなぐ 面：E\n組み立てると、Cの 向かいに くる 面は どれですか。\n1：D\n2：B\n3：F",
+        "answer": "3",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4B3POS",
+    "grade": 4,
+    "target": "g4-position-coordinate",
+    "topic": "tb-g4-position-coordinate",
+    "related": "g4-position-coordinate",
+    "stagePolicy": "verified",
+    "stage": "solid-space/8",
+    "title": "立体の点を横・たて・高さで表す",
+    "claim": "立体の点を横・たて・高さで表す",
+    "hypotheses": [
+      "横とたてを入れ替える",
+      "出発点を1と数える"
+    ],
+    "models": "横とたてを入れ替える／出発点を1と数える",
+    "practice": "出発点に0の目印を置き、横・たて・高さの順で数える。",
+    "process": "出発点に0の目印を置き、横・たて・高さの順で数える。",
+    "interpretation": "答えを記録し、考えた理由や実際の操作は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G4B3POS-1",
+        "role": "anchor",
+        "context": "代表",
+        "target": "g4-position-coordinate",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "教室の 立体の 方眼です。出発点は 横0、たて0、高さ0。横に 2ます、たてに 5ます、高さに 3ます 進みました。位置は どれですか。\n1：横 5、たて 2、高さ 3\n2：横 2、たて 5、高さ 3\n3：横 3、たて 6、高さ 4",
+        "answer": "2",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G4B3POS-2",
+        "role": "probe",
+        "context": "対照1",
+        "target": "g4-position-coordinate",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "工作の 立体の 方眼です。出発点は 横0、たて0、高さ0。横に 6ます、たてに 3ます、高さに 1ます 進みました。位置は どれですか。\n1：横 3、たて 6、高さ 1\n2：横 7、たて 4、高さ 2\n3：横 6、たて 3、高さ 1",
+        "answer": "3",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G4B3POS-3",
+        "role": "probe",
+        "context": "対照2",
+        "target": "g4-position-coordinate",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "地図の 立体の 方眼です。出発点は 横0、たて0、高さ0。横に 4ます、たてに 1ます、高さに 2ます 進みました。位置は どれですか。\n1：横 5、たて 2、高さ 3\n2：横 4、たて 1、高さ 2\n3：横 1、たて 4、高さ 2",
+        "answer": "2",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G4B3POS-4",
+        "role": "replicate",
+        "context": "再確認",
+        "target": "g4-position-coordinate",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "カードの 立体の 方眼です。出発点は 横0、たて0、高さ0。横に 3ます、たてに 7ます、高さに 1ます 進みました。位置は どれですか。\n1：横 4、たて 8、高さ 2\n2：横 7、たて 3、高さ 1\n3：横 3、たて 7、高さ 1",
+        "answer": "3",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G4B3POS-5",
+        "role": "independent",
+        "context": "練習後の新問",
+        "target": "g4-position-coordinate",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "公園の 立体の 方眼です。出発点は 横0、たて0、高さ0。横に 8ます、たてに 2ます、高さに 3ます 進みました。位置は どれですか。\n1：横 8、たて 2、高さ 3\n2：横 2、たて 8、高さ 3\n3：横 9、たて 3、高さ 4",
+        "answer": "1",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B3POS-6",
+        "role": "transfer",
+        "context": "別場面",
+        "target": "g4-position-coordinate",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "花だんの 立体の 方眼です。出発点は 横0、たて0、高さ0。横に 5ます、たてに 4ます、高さに 3ます 進みました。位置は どれですか。\n1：横 5、たて 4、高さ 3\n2：横 6、たて 5、高さ 4\n3：横 4、たて 5、高さ 3",
+        "answer": "1",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B3POS-7",
+        "role": "delayed",
+        "context": "後日",
+        "target": "g4-position-coordinate",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "見取り図の 立体の 方眼です。出発点は 横0、たて0、高さ0。横に 7ます、たてに 1ます、高さに 2ます 進みました。位置は どれですか。\n1：横 1、たて 7、高さ 2\n2：横 8、たて 2、高さ 3\n3：横 7、たて 1、高さ 2",
+        "answer": "3",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4B3DIAG",
+    "grade": 4,
+    "target": "g4-quad-properties",
+    "topic": "tb-g4-quad-properties",
+    "related": "g4-quad-properties",
+    "stagePolicy": "verified",
+    "stage": "parallel-shapes/8",
+    "title": "対角線二本の中点を確かめる",
+    "claim": "対角線二本の中点を確かめる",
+    "hypotheses": [
+      "対角線の長さの合計が等しければよい",
+      "一方の対角線だけ真ん中ならよい"
+    ],
+    "models": "対角線の長さの合計が等しければよい／一方の対角線だけ真ん中ならよい",
+    "practice": "Oの両側を二本それぞれ比べ、どちらにも同じ印を付けられるかを見る。",
+    "process": "Oの両側を二本それぞれ比べ、どちらにも同じ印を付けられるかを見る。",
+    "interpretation": "答えを記録し、考えた理由や実際の操作は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G4B3DIAG-1",
+        "role": "anchor",
+        "context": "代表",
+        "target": "g4-quad-properties",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "旗の 四角形です。対角線ACとBDは Oで 交わります。Oが 二本とも ちょうど 真ん中に なるのは どれですか。\n1：AO 3 cm、OC 5 cm、BO 5 cm、OD 3 cm\n2：AO 2 cm、OC 2 cm、BO 4 cm、OD 4 cm\n3：AO 5 cm、OC 5 cm、BO 5 cm、OD 7 cm",
+        "answer": "2",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G4B3DIAG-2",
+        "role": "probe",
+        "context": "対照1",
+        "target": "g4-quad-properties",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "紙の 四角形です。対角線ACとBDは Oで 交わります。Oが 二本とも ちょうど 真ん中に なるのは どれですか。\n1：AO 2 cm、OC 4 cm、BO 4 cm、OD 2 cm\n2：AO 4 cm、OC 4 cm、BO 4 cm、OD 6 cm\n3：AO 3 cm、OC 3 cm、BO 5 cm、OD 5 cm",
+        "answer": "3",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G4B3DIAG-3",
+        "role": "probe",
+        "context": "対照2",
+        "target": "g4-quad-properties",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "板の 四角形です。対角線ACとBDは Oで 交わります。Oが 二本とも ちょうど 真ん中に なるのは どれですか。\n1：AO 3 cm、OC 3 cm、BO 3 cm、OD 5 cm\n2：AO 4 cm、OC 4 cm、BO 7 cm、OD 7 cm\n3：AO 5 cm、OC 7 cm、BO 7 cm、OD 5 cm",
+        "answer": "2",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G4B3DIAG-4",
+        "role": "replicate",
+        "context": "再確認",
+        "target": "g4-quad-properties",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "札の 四角形です。対角線ACとBDは Oで 交わります。Oが 二本とも ちょうど 真ん中に なるのは どれですか。\n1：AO 6 cm、OC 6 cm、BO 6 cm、OD 8 cm\n2：AO 3 cm、OC 5 cm、BO 5 cm、OD 3 cm\n3：AO 5 cm、OC 5 cm、BO 8 cm、OD 8 cm",
+        "answer": "3",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G4B3DIAG-5",
+        "role": "independent",
+        "context": "練習後の新問",
+        "target": "g4-quad-properties",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "布の 四角形です。対角線ACとBDは Oで 交わります。Oが 二本とも ちょうど 真ん中に なるのは どれですか。\n1：AO 4 cm、OC 4 cm、BO 6 cm、OD 6 cm\n2：AO 7 cm、OC 9 cm、BO 9 cm、OD 7 cm\n3：AO 9 cm、OC 9 cm、BO 9 cm、OD 11 cm",
+        "answer": "1",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B3DIAG-6",
+        "role": "transfer",
+        "context": "別場面",
+        "target": "g4-quad-properties",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "窓の 模型の 四角形です。対角線ACとBDは Oで 交わります。Oが 二本とも ちょうど 真ん中に なるのは どれですか。\n1：AO 6 cm、OC 6 cm、BO 9 cm、OD 9 cm\n2：AO 7 cm、OC 7 cm、BO 7 cm、OD 9 cm\n3：AO 2 cm、OC 4 cm、BO 4 cm、OD 2 cm",
+        "answer": "1",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B3DIAG-7",
+        "role": "delayed",
+        "context": "後日",
+        "target": "g4-quad-properties",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "しおりの 四角形です。対角線ACとBDは Oで 交わります。Oが 二本とも ちょうど 真ん中に なるのは どれですか。\n1：AO 4 cm、OC 6 cm、BO 6 cm、OD 4 cm\n2：AO 5 cm、OC 5 cm、BO 5 cm、OD 7 cm\n3：AO 7 cm、OC 7 cm、BO 10 cm、OD 10 cm",
+        "answer": "3",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4B3ANGLE",
+    "grade": 4,
+    "target": "me4-angle-measure",
+    "topic": "s4-angle",
+    "related": "me4-angle-measure",
+    "stagePolicy": "verified",
+    "stage": "angle-size/4",
+    "title": "一直線や直角を分けた残りを求める",
+    "claim": "一直線や直角を分けた残りを求める",
+    "hypotheses": [
+      "いつも90度から引く",
+      "示された角をそのまま答える"
+    ],
+    "models": "いつも90度から引く／示された角をそのまま答える",
+    "practice": "一直線は180度、直角は90度。まずもとの角の大きさを指す。",
+    "process": "一直線は180度、直角は90度。まずもとの角の大きさを指す。",
+    "interpretation": "答えを記録し、考えた理由や実際の操作は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G4B3ANGLE-1",
+        "role": "anchor",
+        "context": "代表",
+        "target": "me4-angle-measure",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "紙に 線を 引きました。一直線の 角を 二つに 分けたら、一方は 35 度でした。もう一方は 何度ですか。",
+        "answer": "145",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          145
+        ],
+        "predictions": {
+          "H1": "55",
+          "H2": "35"
+        }
+      },
+      {
+        "id": "G4B3ANGLE-2",
+        "role": "probe",
+        "context": "対照1",
+        "target": "me4-angle-measure",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "直角の 角を 見ます。直角を 二つに 分けたら、一方は 26 度でした。もう一方は 何度ですか。",
+        "answer": "64",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          64
+        ],
+        "predictions": {
+          "H1": "64",
+          "H2": "26"
+        }
+      },
+      {
+        "id": "G4B3ANGLE-3",
+        "role": "probe",
+        "context": "対照2",
+        "target": "me4-angle-measure",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "板の 線を 見ます。一直線の 角を 二つに 分けたら、一方は 65 度でした。もう一方は 何度ですか。",
+        "answer": "115",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          115
+        ],
+        "predictions": {
+          "H1": "25",
+          "H2": "65"
+        }
+      },
+      {
+        "id": "G4B3ANGLE-4",
+        "role": "replicate",
+        "context": "再確認",
+        "target": "me4-angle-measure",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "図工で 線を 引きました。一直線の 角を 二つに 分けたら、一方は 43 度でした。もう一方は 何度ですか。",
+        "answer": "137",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          137
+        ],
+        "predictions": {
+          "H1": "47",
+          "H2": "43"
+        }
+      },
+      {
+        "id": "G4B3ANGLE-5",
+        "role": "independent",
+        "context": "練習後の新問",
+        "target": "me4-angle-measure",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "かざりの 線です。一直線の 角を 二つに 分けたら、一方は 28 度でした。もう一方は 何度ですか。",
+        "answer": "152",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          152
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B3ANGLE-6",
+        "role": "transfer",
+        "context": "別場面",
+        "target": "me4-angle-measure",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "箱の かどです。直角を 二つに 分けたら、一方は 37 度でした。もう一方は 何度ですか。",
+        "answer": "53",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          53
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B3ANGLE-7",
+        "role": "delayed",
+        "context": "後日",
+        "target": "me4-angle-measure",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "しおりの 線です。一直線の 角を 二つに 分けたら、一方は 56 度でした。もう一方は 何度ですか。",
+        "answer": "124",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          124
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4B3AREAS",
+    "grade": 4,
+    "target": "me4-area-a-ha",
+    "topic": "tb-me4-area-a-ha",
+    "related": "me4-area-a-ha",
+    "stagePolicy": "verified",
+    "stage": "area-measure/11",
+    "title": "aとhaを換算する",
+    "claim": "aとhaを換算する",
+    "hypotheses": [
+      "10倍・10分の一とする",
+      "m²への換算と同じ10000倍・10000分の一にする"
+    ],
+    "models": "10倍・10分の一とする／m²への換算と同じ10000倍・10000分の一にする",
+    "practice": "100aを囲むと1haになることを対応表で確かめる。",
+    "process": "100aを囲むと1haになることを対応表で確かめる。",
+    "interpretation": "答えを記録し、考えた理由や実際の操作は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G4B3AREAS-1",
+        "role": "anchor",
+        "context": "代表",
+        "target": "me4-area-a-ha",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "3 ha は 何 a ですか。",
+        "answer": "300",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          300
+        ],
+        "predictions": {
+          "H1": "30",
+          "H2": "30000"
+        }
+      },
+      {
+        "id": "G4B3AREAS-2",
+        "role": "probe",
+        "context": "対照1",
+        "target": "me4-area-a-ha",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "7 ha は 何 a ですか。",
+        "answer": "700",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          700
+        ],
+        "predictions": {
+          "H1": "70",
+          "H2": "70000"
+        }
+      },
+      {
+        "id": "G4B3AREAS-3",
+        "role": "probe",
+        "context": "対照2",
+        "target": "me4-area-a-ha",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "600 a は 何 ha ですか。",
+        "answer": "6",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          6
+        ],
+        "predictions": {
+          "H1": "60",
+          "H2": "0.06"
+        }
+      },
+      {
+        "id": "G4B3AREAS-4",
+        "role": "replicate",
+        "context": "再確認",
+        "target": "me4-area-a-ha",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "4 ha は 何 a ですか。",
+        "answer": "400",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          400
+        ],
+        "predictions": {
+          "H1": "40",
+          "H2": "40000"
+        }
+      },
+      {
+        "id": "G4B3AREAS-5",
+        "role": "independent",
+        "context": "練習後の新問",
+        "target": "me4-area-a-ha",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "900 a は 何 ha ですか。",
+        "answer": "9",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          9
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B3AREAS-6",
+        "role": "transfer",
+        "context": "別場面",
+        "target": "me4-area-a-ha",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "畑の 面積です。12 ha は 何 a ですか。",
+        "answer": "1200",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          1200
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B3AREAS-7",
+        "role": "delayed",
+        "context": "後日",
+        "target": "me4-area-a-ha",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "1500 a は 何 ha ですか。",
+        "answer": "15",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          15
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4B3EST",
+    "grade": 4,
+    "target": "n4-estimate",
+    "topic": "tb-n4-estimate",
+    "related": "n4-estimate",
+    "stagePolicy": "verified",
+    "stage": "rounding/11",
+    "title": "二つの数を丸めて積を見積もる",
+    "claim": "二つの数を丸めて積を見積もる",
+    "hypotheses": [
+      "最初の数だけ丸める",
+      "二つとも小さい側の十にする"
+    ],
+    "models": "最初の数だけ丸める／二つとも小さい側の十にする",
+    "practice": "二つの数を別々に数直線へ置き、それぞれ近い十にしてからかける。",
+    "process": "二つの数を別々に数直線へ置き、それぞれ近い十にしてからかける。",
+    "interpretation": "答えを記録し、考えた理由や実際の操作は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G4B3EST-1",
+        "role": "anchor",
+        "context": "代表",
+        "target": "n4-estimate",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "28 × 37 の 見当を つけます。二つの 数を それぞれ いちばん 近い 10の まとまりに して かけると いくつですか。",
+        "answer": "1200",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          1200
+        ],
+        "predictions": {
+          "H1": "1110",
+          "H2": "600"
+        }
+      },
+      {
+        "id": "G4B3EST-2",
+        "role": "probe",
+        "context": "対照1",
+        "target": "n4-estimate",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "26 × 40 の 見当を つけます。二つの 数を それぞれ いちばん 近い 10の まとまりに して かけると いくつですか。",
+        "answer": "1200",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          1200
+        ],
+        "predictions": {
+          "H1": "1200",
+          "H2": "800"
+        }
+      },
+      {
+        "id": "G4B3EST-3",
+        "role": "probe",
+        "context": "対照2",
+        "target": "n4-estimate",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "32 × 43 の 見当を つけます。二つの 数を それぞれ いちばん 近い 10の まとまりに して かけると いくつですか。",
+        "answer": "1200",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          1200
+        ],
+        "predictions": {
+          "H1": "1290",
+          "H2": "1200"
+        }
+      },
+      {
+        "id": "G4B3EST-4",
+        "role": "replicate",
+        "context": "再確認",
+        "target": "n4-estimate",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "46 × 58 の 見当を つけます。二つの 数を それぞれ いちばん 近い 10の まとまりに して かけると いくつですか。",
+        "answer": "3000",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3000
+        ],
+        "predictions": {
+          "H1": "2900",
+          "H2": "2000"
+        }
+      },
+      {
+        "id": "G4B3EST-5",
+        "role": "independent",
+        "context": "練習後の新問",
+        "target": "n4-estimate",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "72 × 36 の 見当を つけます。二つの 数を それぞれ いちばん 近い 10の まとまりに して かけると いくつですか。",
+        "answer": "2800",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          2800
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B3EST-6",
+        "role": "transfer",
+        "context": "別場面",
+        "target": "n4-estimate",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "品物の 数を 見積もります。58 × 27 の 見当を つけます。二つの 数を それぞれ いちばん 近い 10の まとまりに して かけると いくつですか。",
+        "answer": "1800",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          1800
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B3EST-7",
+        "role": "delayed",
+        "context": "後日",
+        "target": "n4-estimate",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "63 × 48 の 見当を つけます。二つの 数を それぞれ いちばん 近い 10の まとまりに して かけると いくつですか。",
+        "answer": "3000",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3000
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4B3OKU",
+    "grade": 4,
+    "target": "n4-oku-cho",
+    "topic": "tb-n4-oku-cho",
+    "related": "n4-oku-cho",
+    "stagePolicy": "verified",
+    "stage": "large-numbers/2",
+    "title": "兆を億のまとまりで表す",
+    "claim": "兆を億のまとまりで表す",
+    "hypotheses": [
+      "1兆を千億と考える",
+      "兆に足される億を数えない"
+    ],
+    "models": "1兆を千億と考える／兆に足される億を数えない",
+    "practice": "1兆に億が1万個あることを単位の表で確かめてから、残りの億を足す。",
+    "process": "1兆に億が1万個あることを単位の表で確かめてから、残りの億を足す。",
+    "interpretation": "答えを記録し、考えた理由や実際の操作は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G4B3OKU-1",
+        "role": "anchor",
+        "context": "代表",
+        "target": "n4-oku-cho",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "2 兆と 43 億を 合わせると、1億の まとまりが いくつ ありますか。",
+        "answer": "20043",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          20043
+        ],
+        "predictions": {
+          "H1": "2043",
+          "H2": "20000"
+        }
+      },
+      {
+        "id": "G4B3OKU-2",
+        "role": "probe",
+        "context": "対照1",
+        "target": "n4-oku-cho",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "0 兆と 530 億を 合わせると、1億の まとまりが いくつ ありますか。",
+        "answer": "530",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          530
+        ],
+        "predictions": {
+          "H1": "530",
+          "H2": "0"
+        }
+      },
+      {
+        "id": "G4B3OKU-3",
+        "role": "probe",
+        "context": "対照2",
+        "target": "n4-oku-cho",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "4 兆と 0 億を 合わせると、1億の まとまりが いくつ ありますか。",
+        "answer": "40000",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          40000
+        ],
+        "predictions": {
+          "H1": "4000",
+          "H2": "40000"
+        }
+      },
+      {
+        "id": "G4B3OKU-4",
+        "role": "replicate",
+        "context": "再確認",
+        "target": "n4-oku-cho",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "3 兆と 86 億を 合わせると、1億の まとまりが いくつ ありますか。",
+        "answer": "30086",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          30086
+        ],
+        "predictions": {
+          "H1": "3086",
+          "H2": "30000"
+        }
+      },
+      {
+        "id": "G4B3OKU-5",
+        "role": "independent",
+        "context": "練習後の新問",
+        "target": "n4-oku-cho",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "5 兆と 408 億を 合わせると、1億の まとまりが いくつ ありますか。",
+        "answer": "50408",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          50408
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B3OKU-6",
+        "role": "transfer",
+        "context": "別場面",
+        "target": "n4-oku-cho",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "数の まとまりを たしかめます。6 兆と 312 億を 合わせると、1億の まとまりが いくつ ありますか。",
+        "answer": "60312",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          60312
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B3OKU-7",
+        "role": "delayed",
+        "context": "後日",
+        "target": "n4-oku-cho",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "7 兆と 92 億を 合わせると、1億の まとまりが いくつ ありますか。",
+        "answer": "70092",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          70092
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4B3PURPOSE",
+    "grade": 4,
+    "target": "n4-purposeful-rounding",
+    "topic": "tb-n4-purposeful-rounding",
+    "related": "n4-purposeful-rounding",
+    "stagePolicy": "verified",
+    "stage": "rounding/14",
+    "title": "目的に合った概数の側を選ぶ",
+    "claim": "目的に合った概数の側を選ぶ",
+    "hypotheses": [
+      "目的に関係なく近い倍数にする",
+      "目的に関係なく小さい側の倍数にする"
+    ],
+    "models": "目的に関係なく近い倍数にする／目的に関係なく小さい側の倍数にする",
+    "practice": "足りないと困る場合と、こえてはいけない場合を言い分け、数直線の側を選ぶ。",
+    "process": "足りないと困る場合と、こえてはいけない場合を言い分け、数直線の側を選ぶ。",
+    "interpretation": "答えを記録し、考えた理由や実際の操作は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G4B3PURPOSE-1",
+        "role": "anchor",
+        "context": "代表",
+        "target": "n4-purposeful-rounding",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "そろえる 材料は 32こ です。10の 倍数で、これより 少なくならない いちばん 小さい 数は いくつですか。",
+        "answer": "40",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          40
+        ],
+        "predictions": {
+          "H1": "30",
+          "H2": "30"
+        }
+      },
+      {
+        "id": "G4B3PURPOSE-2",
+        "role": "probe",
+        "context": "対照1",
+        "target": "n4-purposeful-rounding",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "集める 札は 67こ です。10の 倍数で、これより 少なくならない いちばん 小さい 数は いくつですか。",
+        "answer": "70",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          70
+        ],
+        "predictions": {
+          "H1": "70",
+          "H2": "60"
+        }
+      },
+      {
+        "id": "G4B3PURPOSE-3",
+        "role": "probe",
+        "context": "対照2",
+        "target": "n4-purposeful-rounding",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "使える ボタンは 148こ です。10の 倍数で、これより 多くならない いちばん 大きい 数は いくつですか。",
+        "answer": "140",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          140
+        ],
+        "predictions": {
+          "H1": "150",
+          "H2": "140"
+        }
+      },
+      {
+        "id": "G4B3PURPOSE-4",
+        "role": "replicate",
+        "context": "再確認",
+        "target": "n4-purposeful-rounding",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "必要な 風船は 203こ です。100の 倍数で、これより 少なくならない いちばん 小さい 数は いくつですか。",
+        "answer": "300",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          300
+        ],
+        "predictions": {
+          "H1": "200",
+          "H2": "200"
+        }
+      },
+      {
+        "id": "G4B3PURPOSE-5",
+        "role": "independent",
+        "context": "練習後の新問",
+        "target": "n4-purposeful-rounding",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "用意した 紙は 576こ です。100の 倍数で、これより 多くならない いちばん 大きい 数は いくつですか。",
+        "answer": "500",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          500
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B3PURPOSE-6",
+        "role": "transfer",
+        "context": "別場面",
+        "target": "n4-purposeful-rounding",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "必要な かざりは 782こ です。100の 倍数で、これより 少なくならない いちばん 小さい 数は いくつですか。",
+        "answer": "800",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          800
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B3PURPOSE-7",
+        "role": "delayed",
+        "context": "後日",
+        "target": "n4-purposeful-rounding",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "使える 部品は 91こ です。10の 倍数で、これより 多くならない いちばん 大きい 数は いくつですか。",
+        "answer": "90",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          90
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4B3INVAR",
+    "grade": 4,
+    "target": "o4-div-invariance",
+    "topic": "s4-div-invariance",
+    "related": "o4-div-invariance",
+    "stagePolicy": "verified",
+    "stage": "division-column/11",
+    "title": "両方を同じ倍にすると商が変わらない",
+    "claim": "両方を同じ倍にすると商が変わらない",
+    "hypotheses": [
+      "わる数だけ倍にする",
+      "わられる数だけ倍にする"
+    ],
+    "models": "わる数だけ倍にする／わられる数だけ倍にする",
+    "practice": "一組分と全部を同じ倍にし、何組できるかを図で比べる。",
+    "process": "一組分と全部を同じ倍にし、何組できるかを図で比べる。",
+    "interpretation": "答えを記録し、考えた理由や実際の操作は教師の観察で確かめます。",
+    "items": [
+      {
+        "id": "G4B3INVAR-1",
+        "role": "anchor",
+        "context": "代表",
+        "target": "o4-div-invariance",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "24 ÷ 6 と 商が 同じで、わる数が 18 の 式は どれですか。\n1：24 ÷ 18\n2：72 ÷ 18\n3：72 ÷ 6",
+        "answer": "2",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G4B3INVAR-2",
+        "role": "probe",
+        "context": "対照1",
+        "target": "o4-div-invariance",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "56 ÷ 8 と 商が 同じで、わる数が 16 の 式は どれですか。\n1：56 ÷ 16\n2：112 ÷ 8\n3：112 ÷ 16",
+        "answer": "3",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G4B3INVAR-3",
+        "role": "probe",
+        "context": "対照2",
+        "target": "o4-div-invariance",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "35 ÷ 5 と 商が 同じで、わる数が 20 の 式は どれですか。\n1：140 ÷ 5\n2：140 ÷ 20\n3：35 ÷ 20",
+        "answer": "2",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G4B3INVAR-4",
+        "role": "replicate",
+        "context": "再確認",
+        "target": "o4-div-invariance",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "48 ÷ 12 と 商が 同じで、わる数が 60 の 式は どれですか。\n1：240 ÷ 12\n2：48 ÷ 60\n3：240 ÷ 60",
+        "answer": "3",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G4B3INVAR-5",
+        "role": "independent",
+        "context": "練習後の新問",
+        "target": "o4-div-invariance",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "63 ÷ 9 と 商が 同じで、わる数が 54 の 式は どれですか。\n1：378 ÷ 54\n2：63 ÷ 54\n3：378 ÷ 9",
+        "answer": "1",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B3INVAR-6",
+        "role": "transfer",
+        "context": "別場面",
+        "target": "o4-div-invariance",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "入れ物の 組を 比べます。72 ÷ 8 と 商が 同じで、わる数が 56 の 式は どれですか。\n1：504 ÷ 56\n2：504 ÷ 8\n3：72 ÷ 56",
+        "answer": "1",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4B3INVAR-7",
+        "role": "delayed",
+        "context": "後日",
+        "target": "o4-div-invariance",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "108 ÷ 12 と 商が 同じで、わる数が 36 の 式は どれですか。\n1：108 ÷ 36\n2：324 ÷ 12\n3：324 ÷ 36",
+        "answer": "3",
+        "format": "integer",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      }
+    ]
+  }
+]

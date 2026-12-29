@@ -61,7 +61,7 @@ DB の478線のうち、両端が有効な260概念の419線を使った。brows
 
 [かずの芽ラボ](https://yggdrasilw-spec.github.io/sonohoka/dopaclone/app/index.html) の js/main.js の renderTree / openTree / openSkillInfo と js/session.js の schoolStarsOf / nextSchoolStar / rustyOf を参照。次に何をすればよいかを短い言葉で示す、進んだ場所を軽く動かす、速度と別に後日確認するという考えを利用。LANESの全体配置、新枝の描画、星の閾値は移植していない。placementPlan の masterWithAncestors による祖先の一括更新は行わない。
 
-旧履歴は明示選択時だけ sansu-step:checkup:1 を読取専用で参照。現行版・同系列の自力2題を直近48時間で確かめられれば同系列の初問を後日に回す。旧単発正答は推論源にしない。既出初問は別例に差し替える。小5は step:two-depth:5:2、小3は step:blind:3:1 に分離。別アプリからの自動書戻しはない。将来は問題ID・版・系列・役割・支援種別・時刻・一意なイベントIDを照合し、練習の開始・終了と自力別問を別イベントで統合する。読込失敗・重複・不明版は未確認として扱う。ゲームには本人情報を送らず、得点を算数ステップの正答にしない。
+旧履歴を明示した互換試験では sansu-step:checkup:1 相当の記録を読み取れる。教員向け配信の画面にはこの読込を置かない。現行版・同系列の自力2題を直近48時間で確かめられれば同系列の初問を後日に回す。旧単発正答は推論源にしない。既出初問は別例に差し替える。教員向け配信は step:teacher-depth: で小3・小5・混合文章題を分離。別アプリからの自動書戻しはない。将来は問題ID・版・系列・役割・支援種別・時刻・一意なイベントIDを照合し、練習の開始・終了と自力別問を別イベントで統合する。読込失敗・重複・不明版は未確認として扱う。ゲームには本人情報を送らず、得点を算数ステップの正答にしない。
 
 ## 4　合成試験
 
@@ -80,7 +80,7 @@ first は最初の不一致、offer は支援を提示できる時点、waitToPa
 
 ## 5　再現・統合
 
-リポジトリ直下で次を実行。作成済みJSONで動かすだけなら外部DBなしでよい。catalogの再生成には正規の概念網が必要。別配置なら第1引数で指定する。Web画面はリポジトリを静的配信し /prototype/depth/index.html を開く。
+リポジトリ直下で次を実行。作成済みJSONで動かすだけなら外部DBなしでよい。catalogの再生成には正規の概念網が必要。別配置なら第1引数で指定する。試用は [教員向けデモの配信手順](TEACHER-DEMO.md) を参照。
 
 ```sh
 node prototype/depth/catalog.mjs ../shogakusansuDB/concept-map/index.json

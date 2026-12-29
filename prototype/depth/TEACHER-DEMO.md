@@ -1,0 +1,11 @@
+# 教員向けデモの配信
+
+入口は `/shogakusansu-trial/teacher-demo/`。GitHub Pages の予定URLは <https://yggdrasilw-spec.github.io/shogakusansu-trial/teacher-demo/>。教師試用用の直リンクで、認証は付いていない。検索向けの索引指定と、児童用のトップや総チェックからのリンクを分ける。
+
+`node tutor-lab/preview.cjs` を起動すると、<http://127.0.0.1:4179/shogakusansu-trial/teacher-demo/> で同じ配信ファイルを試せる。起動したWindows端末から開く。
+
+- `node scripts/teacher-demo.mjs` で `docs/teacher-demo/` の入口と試作画面を更新する。問題・採点・図は検証したスナップショットを保持する。問題スナップショットを差し替える際は `--refresh-bank` を付ける。
+- `node scripts/teacher-demo.mjs --check` で試作のファイル構成とハッシュを照合する。既存の教材は従来の `docs/manifest.json` に照合し、独立して検証済みの試作だけ別に管理する。
+- `node --test prototype/depth/test.mjs prototype/depth/grade-test.mjs` が試作の機械判定。 `node prototype/depth/browser.mjs --published` は、配信対象の実ファイルを使うPlaywrightの回帰。既設のPlaywrightとChromeを使う。
+- 試作の小3・小5・混合文章題はそれぞれ `step:teacher-depth:` の保存キーを使い、本番の保存領域を参照しない。これはブラウザ内での記録分離であり、共有プロファイルでの閲覧防止やログイン認証ではない。
+- 学校での試用と端末の受入条件は [学校試用](SCHOOL.md) と [敵対的レビュー](ADVERSARIAL.md) に記載。発話文字列のテストと実機での聴取は別に評価する。

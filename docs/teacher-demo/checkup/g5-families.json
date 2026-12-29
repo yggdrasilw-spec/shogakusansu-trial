@@ -1,0 +1,2256 @@
+[
+  {
+    "code": "G5RATIO",
+    "grade": 5,
+    "target": "r5-ratio-meaning",
+    "topic": "s5-base",
+    "related": "r4-simple-ratio",
+    "stage": "percentage-ratio/6",
+    "stagePolicy": "verified",
+    "title": "割合の基準量と比較量を区別する",
+    "claim": "割合の基準量と比較量を区別する",
+    "hypotheses": [
+      "求める量に関係なく、示された個数に割合をかける",
+      "示された割合を残った割合に置きかえる"
+    ],
+    "practice": "全体を1とした帯に既知の量と未知の量を置く。既知が比較量なら、割合でわって全体を求める。",
+    "process": "帯に既知の量と全体をどう書いたか、残りの割合を使ったかを尋ねる。",
+    "models": "求める量に関係なく、示された個数に割合をかける／示された割合を残った割合に置きかえる",
+    "interpretation": "回答は仮説を確かめる手がかりです。単発の答え、反応速度、支援後の成功から原因や習得を決めません。操作や理由は教師の観察で確認します。",
+    "items": [
+      {
+        "id": "G5RATIO-1",
+        "role": "anchor",
+        "target": "r5-ratio-meaning",
+        "context": "代表・色紙の袋を調べました。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "色紙の袋を調べました。\n全体の 25% は 12 個です。全体は何個ですか。",
+        "answer": "48",
+        "oracle": "quot",
+        "args": [
+          1200,
+          25
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "3",
+          "H2": "16"
+        }
+      },
+      {
+        "id": "G5RATIO-2",
+        "role": "probe",
+        "target": "r5-ratio-meaning",
+        "context": "条件を変えた対照A・棚の本を調べました。",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "棚の本を調べました。\n全体の 50% は 18 個です。全体は何個ですか。",
+        "answer": "36",
+        "oracle": "quot",
+        "args": [
+          1800,
+          50
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "9",
+          "H2": "36"
+        }
+      },
+      {
+        "id": "G5RATIO-3",
+        "role": "probe",
+        "target": "r5-ratio-meaning",
+        "context": "条件を変えた対照B・カードを全部使います。",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "カードを全部使います。\n全体は 60 個です。その 100% は何個ですか。",
+        "answer": "60",
+        "oracle": "quot",
+        "args": [
+          6000,
+          100
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "60",
+          "H2": "0"
+        }
+      },
+      {
+        "id": "G5RATIO-4",
+        "role": "replicate",
+        "target": "r5-ratio-meaning",
+        "context": "再確認・箱の部品を調べました。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "箱の部品を調べました。\n全体の 25% は 15 個です。全体は何個ですか。",
+        "answer": "60",
+        "oracle": "quot",
+        "args": [
+          1500,
+          25
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "3.75",
+          "H2": "20"
+        }
+      },
+      {
+        "id": "G5RATIO-5",
+        "role": "independent",
+        "target": "r5-ratio-meaning",
+        "context": "支援と別の自力確認・集めたボタンの記録です。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "集めたボタンの記録です。\n全体の 25% は 24 個です。全体は何個ですか。",
+        "answer": "96",
+        "oracle": "quot",
+        "args": [
+          2400,
+          25
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G5RATIO-6",
+        "role": "transfer",
+        "target": "r5-ratio-meaning",
+        "context": "別場面での自力確認・図工で使う紙を分けます。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "図工で使う紙を分けます。\n全体は 80 個です。その 75% は何個ですか。",
+        "answer": "60",
+        "oracle": "quot",
+        "args": [
+          6000,
+          100
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G5RATIO-7",
+        "role": "delayed",
+        "target": "r5-ratio-meaning",
+        "context": "後日の確認・別の日に苗の数を調べました。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の日に苗の数を調べました。\n全体の 25% は 30 個です。全体は何個ですか。",
+        "answer": "120",
+        "oracle": "quot",
+        "args": [
+          3000,
+          25
+        ],
+        "format": "integer",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G5DIVMEAN",
+    "grade": 5,
+    "target": "f5-dec-div-meaning",
+    "topic": "tb-f5-dec-div-meaning",
+    "related": "f4-dec-times",
+    "stage": "decimal-division/6",
+    "stagePolicy": "verified",
+    "title": "わる数が1の前後で商の大小を考える",
+    "claim": "わる数が1の前後で商の大小を考える",
+    "hypotheses": [
+      "正の数のわり算はいつも商が小さくなる",
+      "わる数が1より大きいと商も大きくなると考える"
+    ],
+    "practice": "同じ長さを1 mずつ、1 mより短く、1 mより長く区切って、できる組の数を比べる。",
+    "process": "わる数が表す一組分と、商が表す組数を説明できるかを見る。",
+    "models": "正の数のわり算はいつも商が小さくなる／わる数が1より大きいと商も大きくなると考える",
+    "interpretation": "回答は仮説を確かめる手がかりです。単発の答え、反応速度、支援後の成功から原因や習得を決めません。操作や理由は教師の観察で確認します。",
+    "items": [
+      {
+        "id": "G5DIVMEAN-1",
+        "role": "anchor",
+        "target": "f5-dec-div-meaning",
+        "context": "代表・長さの区切りを考えます。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "長さの区切りを考えます。\n12 ÷ 0.4 の商を、わられる数 12 と比べると？\n1：小さい\n2：同じ\n3：大きい",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G5DIVMEAN-2",
+        "role": "probe",
+        "target": "f5-dec-div-meaning",
+        "context": "条件を変えた対照A・ひもの区切りを考えます。",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "ひもの区切りを考えます。\n15 ÷ 1.5 の商を、わられる数 15 と比べると？\n1：同じ\n2：大きい\n3：小さい",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G5DIVMEAN-3",
+        "role": "probe",
+        "target": "f5-dec-div-meaning",
+        "context": "条件を変えた対照B・1ずつの組に分けます。",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "1ずつの組に分けます。\n9 ÷ 1 の商を、わられる数 9 と比べると？\n1：大きい\n2：小さい\n3：同じ",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G5DIVMEAN-4",
+        "role": "replicate",
+        "target": "f5-dec-div-meaning",
+        "context": "再確認・紙テープを区切ります。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "紙テープを区切ります。\n16 ÷ 0.8 の商を、わられる数 16 と比べると？\n1：小さい\n2：同じ\n3：大きい",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G5DIVMEAN-5",
+        "role": "independent",
+        "target": "f5-dec-div-meaning",
+        "context": "支援と別の自力確認・ひもの式を考えます。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "ひもの式を考えます。\n18 ÷ 1.2 の商を、わられる数 18 と比べると？\n1：同じ\n2：大きい\n3：小さい",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G5DIVMEAN-6",
+        "role": "transfer",
+        "target": "f5-dec-div-meaning",
+        "context": "別場面での自力確認・7 Lを0.5 Lずつに分ける式です。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "7 Lを0.5 Lずつに分ける式です。\n7 ÷ 0.5 の商を、わられる数 7 と比べると？\n1：大きい\n2：小さい\n3：同じ",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G5DIVMEAN-7",
+        "role": "delayed",
+        "target": "f5-dec-div-meaning",
+        "context": "後日の確認・花だんに沿う長さの式です。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "花だんに沿う長さの式です。\n11 ÷ 1.25 の商を、わられる数 11 と比べると？\n1：小さい\n2：同じ\n3：大きい",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G5DIVCALC",
+    "grade": 5,
+    "target": "f5-dec-div",
+    "topic": "s5-dec-div",
+    "related": "f5-dec-div-meaning",
+    "stage": "decimal-division/1",
+    "stagePolicy": "verified",
+    "title": "被除数と除数を同じ倍率にして商を保つ",
+    "claim": "被除数と除数を同じ倍率にして商を保つ",
+    "hypotheses": [
+      "わられる数だけを、わる数の小数点を動かす倍率でかける",
+      "わる数だけを整数にする"
+    ],
+    "practice": "小数のわる数を整数にする倍率を決め、わられる数にも同じ倍率を使う。",
+    "process": "筆算に移る前に式の両側に記した倍率と、商の小数点や0を確かめる。",
+    "models": "わられる数だけを、わる数の小数点を動かす倍率でかける／わる数だけを整数にする",
+    "interpretation": "回答は仮説を確かめる手がかりです。単発の答え、反応速度、支援後の成功から原因や習得を決めません。操作や理由は教師の観察で確認します。",
+    "items": [
+      {
+        "id": "G5DIVCALC-1",
+        "role": "anchor",
+        "target": "f5-dec-div",
+        "context": "代表・式の商を求めます。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "式の商を求めます。\n15.4 ÷ 0.7 を計算しましょう。",
+        "answer": "22",
+        "oracle": "quot",
+        "args": [
+          154,
+          7
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "220",
+          "H2": "2.2"
+        }
+      },
+      {
+        "id": "G5DIVCALC-2",
+        "role": "probe",
+        "target": "f5-dec-div",
+        "context": "条件を変えた対照A・百分の一を含む式です。",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "百分の一を含む式です。\n1.35 ÷ 0.09 を計算しましょう。",
+        "answer": "15",
+        "oracle": "quot",
+        "args": [
+          135,
+          9
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "1500",
+          "H2": "0.15"
+        }
+      },
+      {
+        "id": "G5DIVCALC-3",
+        "role": "probe",
+        "target": "f5-dec-div",
+        "context": "条件を変えた対照B・わられる数とわる数を見ます。",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "わられる数とわる数を見ます。\n8.8 ÷ 0.4 を計算しましょう。",
+        "answer": "22",
+        "oracle": "quot",
+        "args": [
+          88,
+          4
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "220",
+          "H2": "2.2"
+        }
+      },
+      {
+        "id": "G5DIVCALC-4",
+        "role": "replicate",
+        "target": "f5-dec-div",
+        "context": "再確認・位をそろえて計算します。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "位をそろえて計算します。\n11.4 ÷ 0.6 を計算しましょう。",
+        "answer": "19",
+        "oracle": "quot",
+        "args": [
+          114,
+          6
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "190",
+          "H2": "1.9"
+        }
+      },
+      {
+        "id": "G5DIVCALC-5",
+        "role": "independent",
+        "target": "f5-dec-div",
+        "context": "支援と別の自力確認・別の式を計算します。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の式を計算します。\n1.38 ÷ 0.06 を計算しましょう。",
+        "answer": "23",
+        "oracle": "quot",
+        "args": [
+          138,
+          6
+        ],
+        "format": "decimal",
+        "predictions": {}
+      },
+      {
+        "id": "G5DIVCALC-6",
+        "role": "transfer",
+        "target": "f5-dec-div",
+        "context": "別場面での自力確認・1.24 Lを0.08 Lずつ分ける計算です。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "1.24 Lを0.08 Lずつ分ける計算です。\n1.24 ÷ 0.08 を計算しましょう。",
+        "answer": "15.5",
+        "oracle": "quot",
+        "args": [
+          124,
+          8
+        ],
+        "format": "decimal",
+        "predictions": {}
+      },
+      {
+        "id": "G5DIVCALC-7",
+        "role": "delayed",
+        "target": "f5-dec-div",
+        "context": "後日の確認・袋に分ける場面の式です。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "袋に分ける場面の式です。\n1.89 ÷ 0.09 を計算しましょう。",
+        "answer": "21",
+        "oracle": "quot",
+        "args": [
+          189,
+          9
+        ],
+        "format": "decimal",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G5MULMEAN",
+    "grade": 5,
+    "target": "f5-dec-mul-meaning",
+    "topic": "tb-f5-dec-mul-meaning",
+    "related": "f4-dec-times",
+    "stage": "decimal-times/3",
+    "stagePolicy": "verified",
+    "title": "小数の倍で量がどう変わるか考える",
+    "claim": "小数の倍で量がどう変わるか考える",
+    "hypotheses": [
+      "正の数をかけると積はいつも大きくなる",
+      "1未満の倍で大きくなり、1を超える倍で小さくなると考える"
+    ],
+    "practice": "もとの長さを1本分とする帯で、1本未満・同じ・1本を超える倍を並べる。",
+    "process": "元の量をどこに置き、1倍と比べたかを観察する。",
+    "models": "正の数をかけると積はいつも大きくなる／1未満の倍で大きくなり、1を超える倍で小さくなると考える",
+    "interpretation": "回答は仮説を確かめる手がかりです。単発の答え、反応速度、支援後の成功から原因や習得を決めません。操作や理由は教師の観察で確認します。",
+    "items": [
+      {
+        "id": "G5MULMEAN-1",
+        "role": "anchor",
+        "target": "f5-dec-mul-meaning",
+        "context": "代表・模型の縮尺を考えます。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "模型の縮尺を考えます。\n14 × 0.35 の積を、かけられる数 14 と比べると？\n1：小さい\n2：同じ\n3：大きい",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G5MULMEAN-2",
+        "role": "probe",
+        "target": "f5-dec-mul-meaning",
+        "context": "条件を変えた対照A・紙の長さを変えます。",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "紙の長さを変えます。\n19 × 1.65 の積を、かけられる数 19 と比べると？\n1：同じ\n2：大きい\n3：小さい",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G5MULMEAN-3",
+        "role": "probe",
+        "target": "f5-dec-mul-meaning",
+        "context": "条件を変えた対照B・1倍の長さを考えます。",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "1倍の長さを考えます。\n17 × 1 の積を、かけられる数 17 と比べると？\n1：大きい\n2：小さい\n3：同じ",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G5MULMEAN-4",
+        "role": "replicate",
+        "target": "f5-dec-mul-meaning",
+        "context": "再確認・工作の長さを比べます。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "工作の長さを比べます。\n28 × 0.85 の積を、かけられる数 28 と比べると？\n1：小さい\n2：同じ\n3：大きい",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G5MULMEAN-5",
+        "role": "independent",
+        "target": "f5-dec-mul-meaning",
+        "context": "支援と別の自力確認・別の長さを比べます。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の長さを比べます。\n33 × 1.45 の積を、かけられる数 33 と比べると？\n1：同じ\n2：大きい\n3：小さい",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G5MULMEAN-6",
+        "role": "transfer",
+        "target": "f5-dec-mul-meaning",
+        "context": "別場面での自力確認・絵を0.75倍に縮める計算です。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "絵を0.75倍に縮める計算です。\n44 × 0.75 の積を、かけられる数 44 と比べると？\n1：大きい\n2：小さい\n3：同じ",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G5MULMEAN-7",
+        "role": "delayed",
+        "target": "f5-dec-mul-meaning",
+        "context": "後日の確認・別の日の地図の計算です。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の日の地図の計算です。\n26 × 1.2 の積を、かけられる数 26 と比べると？\n1：小さい\n2：同じ\n3：大きい",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G5FEQ",
+    "grade": 5,
+    "target": "f5-frac-equivalence-order",
+    "topic": "c-equivalent",
+    "related": "f4-equivalent-frac",
+    "stage": "fraction-add-subtract/1",
+    "stagePolicy": "verified",
+    "title": "分子・分母を組にして分数の大小と同値を判断する",
+    "claim": "分子・分母を組にして分数の大小と同値を判断する",
+    "hypotheses": [
+      "分子の大小だけで決める",
+      "分母の大きい方を大きいとする"
+    ],
+    "practice": "同じ長さの帯に分数を置き、等しい広さを残したまま区切りだけ変える。",
+    "process": "全体の長さをそろえたか、同じ大きさの区切りにしたかを図や説明で見る。",
+    "models": "分子の大小だけで決める／分母の大きい方を大きいとする",
+    "interpretation": "回答は仮説を確かめる手がかりです。単発の答え、反応速度、支援後の成功から原因や習得を決めません。操作や理由は教師の観察で確認します。",
+    "items": [
+      {
+        "id": "G5FEQ-1",
+        "role": "anchor",
+        "target": "f5-frac-equivalence-order",
+        "context": "代表・同じ全体の二つの分数です。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "同じ全体の二つの分数です。\n3/5 を 6/10 と比べると？\n1：小さい\n2：同じ\n3：大きい",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G5FEQ-2",
+        "role": "probe",
+        "target": "f5-frac-equivalence-order",
+        "context": "条件を変えた対照A・分子が同じときに比べます。",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "分子が同じときに比べます。\n3/7 を 3/8 と比べると？\n1：同じ\n2：大きい\n3：小さい",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G5FEQ-3",
+        "role": "probe",
+        "target": "f5-frac-equivalence-order",
+        "context": "条件を変えた対照B・分母が同じときに比べます。",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "分母が同じときに比べます。\n4/11 を 7/11 と比べると？\n1：大きい\n2：小さい\n3：同じ",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G5FEQ-4",
+        "role": "replicate",
+        "target": "f5-frac-equivalence-order",
+        "context": "再確認・大きさを比べます。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "大きさを比べます。\n5/8 を 10/16 と比べると？\n1：小さい\n2：同じ\n3：大きい",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G5FEQ-5",
+        "role": "independent",
+        "target": "f5-frac-equivalence-order",
+        "context": "支援と別の自力確認・別の二つの分数です。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の二つの分数です。\n7/12 を 11/18 と比べると？\n1：同じ\n2：大きい\n3：小さい",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G5FEQ-6",
+        "role": "transfer",
+        "target": "f5-frac-equivalence-order",
+        "context": "別場面での自力確認・同じ長さのリボンを取った割合です。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "同じ長さのリボンを取った割合です。\n5/9 を 11/20 と比べると？\n1：大きい\n2：小さい\n3：同じ",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G5FEQ-7",
+        "role": "delayed",
+        "target": "f5-frac-equivalence-order",
+        "context": "後日の確認・二つの容器から取った割合です。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "二つの容器から取った割合です。\n4/13 を 7/21 と比べると？\n1：小さい\n2：同じ\n3：大きい",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G5COMMON",
+    "grade": 5,
+    "target": "f5-common-denom",
+    "topic": "c-common",
+    "related": "f5-frac-equivalence-order",
+    "stage": "fraction-add-subtract/3",
+    "stagePolicy": "verified",
+    "title": "二つの分母の最小公倍数を見つける",
+    "claim": "二つの分母の最小公倍数を見つける",
+    "hypotheses": [
+      "分母をいつもかけ合わせる",
+      "大きい方の分母をいつも選ぶ"
+    ],
+    "practice": "二つの分母の倍数を書き、最初に一致する数に帯の区切りをそろえる。",
+    "process": "候補が双方でわり切れるかと、より小さい候補を見たかを確かめる。",
+    "models": "分母をいつもかけ合わせる／大きい方の分母をいつも選ぶ",
+    "interpretation": "回答は仮説を確かめる手がかりです。単発の答え、反応速度、支援後の成功から原因や習得を決めません。操作や理由は教師の観察で確認します。",
+    "items": [
+      {
+        "id": "G5COMMON-1",
+        "role": "anchor",
+        "target": "f5-common-denom",
+        "context": "代表・二つの分母をそろえます。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "二つの分母をそろえます。\n分母 6 と 10 の分数を通分します。共通にできる最小の分母は？",
+        "answer": "30",
+        "oracle": "stated",
+        "args": [
+          30
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "60",
+          "H2": "10"
+        }
+      },
+      {
+        "id": "G5COMMON-2",
+        "role": "probe",
+        "target": "f5-common-denom",
+        "context": "条件を変えた対照A・同じ大きさの区切りをつくります。",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "同じ大きさの区切りをつくります。\n分母 5 と 7 の分数を通分します。共通にできる最小の分母は？",
+        "answer": "35",
+        "oracle": "stated",
+        "args": [
+          35
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "35",
+          "H2": "7"
+        }
+      },
+      {
+        "id": "G5COMMON-3",
+        "role": "probe",
+        "target": "f5-common-denom",
+        "context": "条件を変えた対照B・片方の分母が他方の倍数です。",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "片方の分母が他方の倍数です。\n分母 4 と 16 の分数を通分します。共通にできる最小の分母は？",
+        "answer": "16",
+        "oracle": "stated",
+        "args": [
+          16
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "64",
+          "H2": "16"
+        }
+      },
+      {
+        "id": "G5COMMON-4",
+        "role": "replicate",
+        "target": "f5-common-denom",
+        "context": "再確認・分母をそろえる計画です。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "分母をそろえる計画です。\n分母 8 と 12 の分数を通分します。共通にできる最小の分母は？",
+        "answer": "24",
+        "oracle": "stated",
+        "args": [
+          24
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "96",
+          "H2": "12"
+        }
+      },
+      {
+        "id": "G5COMMON-5",
+        "role": "independent",
+        "target": "f5-common-denom",
+        "context": "支援と別の自力確認・別の二つの分母です。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の二つの分母です。\n分母 9 と 15 の分数を通分します。共通にできる最小の分母は？",
+        "answer": "45",
+        "oracle": "stated",
+        "args": [
+          45
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G5COMMON-6",
+        "role": "transfer",
+        "target": "f5-common-denom",
+        "context": "別場面での自力確認・同じ長さのひもを等分する場面です。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "同じ長さのひもを等分する場面です。\n分母 6 と 14 の分数を通分します。共通にできる最小の分母は？",
+        "answer": "42",
+        "oracle": "stated",
+        "args": [
+          42
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G5COMMON-7",
+        "role": "delayed",
+        "target": "f5-common-denom",
+        "context": "後日の確認・二つの目盛を同じ幅にそろえます。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "二つの目盛を同じ幅にそろえます。\n分母 12 と 18 の分数を通分します。共通にできる最小の分母は？",
+        "answer": "36",
+        "oracle": "stated",
+        "args": [
+          36
+        ],
+        "format": "integer",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G5REDUCE",
+    "grade": 5,
+    "target": "f5-reduce",
+    "topic": "c-reduce",
+    "related": "f5-frac-equivalence-order",
+    "stage": "fraction-add-subtract/2",
+    "stagePolicy": "verified",
+    "title": "同値を保って約分しきったときの分母を決める",
+    "claim": "同値を保って約分しきったときの分母を決める",
+    "hypotheses": [
+      "分母は元のまま残す",
+      "最初に見つけた小さい素因数で一度だけわる"
+    ],
+    "practice": "分子と分母を同じ数でわり、共通に使える数が残るか調べる。",
+    "process": "分けた数を説明してもらい、1回で止めたか、次の共通因子を見たかを確認する。",
+    "models": "分母は元のまま残す／最初に見つけた小さい素因数で一度だけわる",
+    "interpretation": "回答は仮説を確かめる手がかりです。単発の答え、反応速度、支援後の成功から原因や習得を決めません。操作や理由は教師の観察で確認します。",
+    "items": [
+      {
+        "id": "G5REDUCE-1",
+        "role": "anchor",
+        "target": "f5-reduce",
+        "context": "代表・分数カードを整理します。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "分数カードを整理します。\n12/20 を、これ以上約分できない分数にします。その分母は？",
+        "answer": "5",
+        "oracle": "stated",
+        "args": [
+          5
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "20",
+          "H2": "10"
+        }
+      },
+      {
+        "id": "G5REDUCE-2",
+        "role": "probe",
+        "target": "f5-reduce",
+        "context": "条件を変えた対照A・一度の約分で済むか考えます。",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "一度の約分で済むか考えます。\n14/22 を、これ以上約分できない分数にします。その分母は？",
+        "answer": "11",
+        "oracle": "stated",
+        "args": [
+          11
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "22",
+          "H2": "11"
+        }
+      },
+      {
+        "id": "G5REDUCE-3",
+        "role": "probe",
+        "target": "f5-reduce",
+        "context": "条件を変えた対照B・さらに約分できるか考えます。",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "さらに約分できるか考えます。\n18/30 を、これ以上約分できない分数にします。その分母は？",
+        "answer": "5",
+        "oracle": "stated",
+        "args": [
+          5
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "30",
+          "H2": "15"
+        }
+      },
+      {
+        "id": "G5REDUCE-4",
+        "role": "replicate",
+        "target": "f5-reduce",
+        "context": "再確認・分数を簡単にします。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "分数を簡単にします。\n16/28 を、これ以上約分できない分数にします。その分母は？",
+        "answer": "7",
+        "oracle": "stated",
+        "args": [
+          7
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "28",
+          "H2": "14"
+        }
+      },
+      {
+        "id": "G5REDUCE-5",
+        "role": "independent",
+        "target": "f5-reduce",
+        "context": "支援と別の自力確認・別の分数で確かめます。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の分数で確かめます。\n24/42 を、これ以上約分できない分数にします。その分母は？",
+        "answer": "7",
+        "oracle": "stated",
+        "args": [
+          7
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G5REDUCE-6",
+        "role": "transfer",
+        "target": "f5-reduce",
+        "context": "別場面での自力確認・同じ量を表す長さの分数です。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "同じ量を表す長さの分数です。\n30/48 を、これ以上約分できない分数にします。その分母は？",
+        "answer": "8",
+        "oracle": "stated",
+        "args": [
+          8
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G5REDUCE-7",
+        "role": "delayed",
+        "target": "f5-reduce",
+        "context": "後日の確認・水を取った割合を分数で表します。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "水を取った割合を分数で表します。\n36/60 を、これ以上約分できない分数にします。その分母は？",
+        "answer": "5",
+        "oracle": "stated",
+        "args": [
+          5
+        ],
+        "format": "integer",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G5MEAN",
+    "grade": 5,
+    "target": "d5-average",
+    "topic": "s5-average",
+    "related": "d5-average",
+    "stage": "average/4",
+    "stagePolicy": "verified",
+    "title": "測定済みの0と未測定を区別して平均を求める",
+    "claim": "測定済みの0と未測定を区別して平均を求める",
+    "hypotheses": [
+      "測れた0も個数から除く",
+      "未測定を0として個数に入れる"
+    ],
+    "practice": "測れた記録に印を付け、0は印の数に入れ、未測定には印を付けない。合計を印の数でわる。",
+    "process": "足した記録、わる数、未測定を含めたかを観察する。",
+    "models": "測れた0も個数から除く／未測定を0として個数に入れる",
+    "interpretation": "回答は仮説を確かめる手がかりです。単発の答え、反応速度、支援後の成功から原因や習得を決めません。操作や理由は教師の観察で確認します。",
+    "items": [
+      {
+        "id": "G5MEAN-1",
+        "role": "anchor",
+        "target": "d5-average",
+        "context": "代表・紙舟が進んだ距離です。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "紙舟が進んだ距離です。\n記録（cm）：0、12、24、未測定。測った記録だけの平均は何cmですか。",
+        "answer": "12",
+        "oracle": "quot",
+        "args": [
+          36,
+          3
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "18",
+          "H2": "9"
+        }
+      },
+      {
+        "id": "G5MEAN-2",
+        "role": "probe",
+        "target": "d5-average",
+        "context": "条件を変えた対照A・ボールが転がった距離です。",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "ボールが転がった距離です。\n記録（m）：0、18、36。測った記録だけの平均は何mですか。",
+        "answer": "18",
+        "oracle": "quot",
+        "args": [
+          54,
+          3
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "27",
+          "H2": "18"
+        }
+      },
+      {
+        "id": "G5MEAN-3",
+        "role": "probe",
+        "target": "d5-average",
+        "context": "条件を変えた対照B・読書した時間を調べました。",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "読書した時間を調べました。\n記録（分）：15、30、未測定。測った記録だけの平均は何分ですか。",
+        "answer": "22.5",
+        "oracle": "quot",
+        "args": [
+          45,
+          2
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "22.5",
+          "H2": "15"
+        }
+      },
+      {
+        "id": "G5MEAN-4",
+        "role": "replicate",
+        "target": "d5-average",
+        "context": "再確認・風で帆が動いた時間です。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "風で帆が動いた時間です。\n記録（秒）：0、30、30、未測定。測った記録だけの平均は何秒ですか。",
+        "answer": "20",
+        "oracle": "quot",
+        "args": [
+          60,
+          3
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "30",
+          "H2": "15"
+        }
+      },
+      {
+        "id": "G5MEAN-5",
+        "role": "independent",
+        "target": "d5-average",
+        "context": "支援と別の自力確認・玉が箱に入った回数です。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "玉が箱に入った回数です。\n記録（回）：0、6、12、未測定。測った記録だけの平均は何回ですか。",
+        "answer": "6",
+        "oracle": "quot",
+        "args": [
+          18,
+          3
+        ],
+        "format": "decimal",
+        "predictions": {}
+      },
+      {
+        "id": "G5MEAN-6",
+        "role": "transfer",
+        "target": "d5-average",
+        "context": "別場面での自力確認・回ごとに集まったカードの枚数です。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "回ごとに集まったカードの枚数です。\n記録（枚）：0、24、36、未測定。測った記録だけの平均は何枚ですか。",
+        "answer": "20",
+        "oracle": "quot",
+        "args": [
+          60,
+          3
+        ],
+        "format": "decimal",
+        "predictions": {}
+      },
+      {
+        "id": "G5MEAN-7",
+        "role": "delayed",
+        "target": "d5-average",
+        "context": "後日の確認・別の日に進んだ距離です。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の日に進んだ距離です。\n記録（cm）：0、48、72、未測定。測った記録だけの平均は何cmですか。",
+        "answer": "40",
+        "oracle": "quot",
+        "args": [
+          120,
+          3
+        ],
+        "format": "decimal",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G5CHART",
+    "grade": 5,
+    "target": "d5-pie-band-read",
+    "topic": "tb-d5-pie-band-read",
+    "related": "d5-pie-band",
+    "stage": "part-graphs/3",
+    "stagePolicy": "verified",
+    "title": "帯グラフで部分の始まりと終わりから割合を読む",
+    "claim": "帯グラフで部分の始まりと終わりから割合を読む",
+    "hypotheses": [
+      "終わりの目盛がその部分の割合だと考える",
+      "始まりの目盛がその部分の割合だと考える"
+    ],
+    "practice": "始まりと終わりに印を付け、間の長さとして終わりから始まりを引く。",
+    "process": "どの二つの目盛を読んだかと、全体が100%であることを確認する。",
+    "models": "終わりの目盛がその部分の割合だと考える／始まりの目盛がその部分の割合だと考える",
+    "interpretation": "回答は仮説を確かめる手がかりです。単発の答え、反応速度、支援後の成功から原因や習得を決めません。操作や理由は教師の観察で確認します。",
+    "items": [
+      {
+        "id": "G5CHART-1",
+        "role": "anchor",
+        "target": "d5-pie-band-read",
+        "context": "代表・好きな色を調べました。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "好きな色を調べました。\n全体を0%から100%までの帯で表しました。「青」の部分は 25% の目盛から 65% の目盛までです。青の割合は何%ですか。",
+        "answer": "40",
+        "oracle": "sub",
+        "args": [
+          65,
+          25
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "65",
+          "H2": "25"
+        }
+      },
+      {
+        "id": "G5CHART-2",
+        "role": "probe",
+        "target": "d5-pie-band-read",
+        "context": "条件を変えた対照A・休み時間の遊びの記録です。",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "休み時間の遊びの記録です。\n全体を0%から100%までの帯で表しました。「読書」の部分は 0% の目盛から 35% の目盛までです。読書の割合は何%ですか。",
+        "answer": "35",
+        "oracle": "sub",
+        "args": [
+          35,
+          0
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "35",
+          "H2": "0"
+        }
+      },
+      {
+        "id": "G5CHART-3",
+        "role": "probe",
+        "target": "d5-pie-band-read",
+        "context": "条件を変えた対照B・移動手段の記録です。",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "移動手段の記録です。\n全体を0%から100%までの帯で表しました。「徒歩」の部分は 35% の目盛から 70% の目盛までです。徒歩の割合は何%ですか。",
+        "answer": "35",
+        "oracle": "sub",
+        "args": [
+          70,
+          35
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "70",
+          "H2": "35"
+        }
+      },
+      {
+        "id": "G5CHART-4",
+        "role": "replicate",
+        "target": "d5-pie-band-read",
+        "context": "再確認・委員会の希望を調べました。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "委員会の希望を調べました。\n全体を0%から100%までの帯で表しました。「図書」の部分は 30% の目盛から 85% の目盛までです。図書の割合は何%ですか。",
+        "answer": "55",
+        "oracle": "sub",
+        "args": [
+          85,
+          30
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "85",
+          "H2": "30"
+        }
+      },
+      {
+        "id": "G5CHART-5",
+        "role": "independent",
+        "target": "d5-pie-band-read",
+        "context": "支援と別の自力確認・別の帯を読みます。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の帯を読みます。\n全体を0%から100%までの帯で表しました。「緑」の部分は 20% の目盛から 75% の目盛までです。緑の割合は何%ですか。",
+        "answer": "55",
+        "oracle": "sub",
+        "args": [
+          75,
+          20
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G5CHART-6",
+        "role": "transfer",
+        "target": "d5-pie-band-read",
+        "context": "別場面での自力確認・集めた紙の種類の記録です。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "集めた紙の種類の記録です。\n全体を0%から100%までの帯で表しました。「新聞紙」の部分は 45% の目盛から 90% の目盛までです。新聞紙の割合は何%ですか。",
+        "answer": "45",
+        "oracle": "sub",
+        "args": [
+          90,
+          45
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G5CHART-7",
+        "role": "delayed",
+        "target": "d5-pie-band-read",
+        "context": "後日の確認・別の日に用具の数を調べました。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の日に用具の数を調べました。\n全体を0%から100%までの帯で表しました。「ボール」の部分は 15% の目盛から 60% の目盛までです。ボールの割合は何%ですか。",
+        "answer": "45",
+        "oracle": "sub",
+        "args": [
+          60,
+          15
+        ],
+        "format": "integer",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G5CUBUNIT",
+    "grade": 5,
+    "target": "me5-volume-unit",
+    "topic": "tb-me5-volume-unit",
+    "related": "g4-cube-cuboid",
+    "stage": "box-volume/6",
+    "stagePolicy": "verified",
+    "title": "立方単位をcm³とm³の間で換算する",
+    "claim": "立方単位をcm³とm³の間で換算する",
+    "hypotheses": [
+      "長さと同じ倍率100を使う",
+      "面積と同じ倍率10,000を使う"
+    ],
+    "practice": "1 mを100 cmと読み替え、たて・横・高さの各方向で100倍の個数になることを立方体で見る。",
+    "process": "100が何回出てくるか、換算の向きと書いた単位を尋ねる。",
+    "models": "長さと同じ倍率100を使う／面積と同じ倍率10,000を使う",
+    "interpretation": "回答は仮説を確かめる手がかりです。単発の答え、反応速度、支援後の成功から原因や習得を決めません。操作や理由は教師の観察で確認します。",
+    "items": [
+      {
+        "id": "G5CUBUNIT-1",
+        "role": "anchor",
+        "target": "me5-volume-unit",
+        "context": "代表・立方単位を換えます。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "立方単位を換えます。\n2 m³ は何 cm³ ですか。",
+        "answer": "2000000",
+        "oracle": "mul",
+        "args": [
+          2,
+          1000000
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "200",
+          "H2": "20000"
+        }
+      },
+      {
+        "id": "G5CUBUNIT-2",
+        "role": "probe",
+        "target": "me5-volume-unit",
+        "context": "条件を変えた対照A・1 mの立方体を考えます。",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "1 mの立方体を考えます。\n1000000 cm³ は何 m³ ですか。",
+        "answer": "1",
+        "oracle": "quot",
+        "args": [
+          1000000,
+          1000000
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "10000",
+          "H2": "100"
+        }
+      },
+      {
+        "id": "G5CUBUNIT-3",
+        "role": "probe",
+        "target": "me5-volume-unit",
+        "context": "条件を変えた対照B・立方センチメートルで表します。",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "立方センチメートルで表します。\n3 m³ は何 cm³ ですか。",
+        "answer": "3000000",
+        "oracle": "mul",
+        "args": [
+          3,
+          1000000
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "300",
+          "H2": "30000"
+        }
+      },
+      {
+        "id": "G5CUBUNIT-4",
+        "role": "replicate",
+        "target": "me5-volume-unit",
+        "context": "再確認・同じ体積を別の単位で書きます。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "同じ体積を別の単位で書きます。\n4000000 cm³ は何 m³ ですか。",
+        "answer": "4",
+        "oracle": "quot",
+        "args": [
+          4000000,
+          1000000
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "40000",
+          "H2": "400"
+        }
+      },
+      {
+        "id": "G5CUBUNIT-5",
+        "role": "independent",
+        "target": "me5-volume-unit",
+        "context": "支援と別の自力確認・別の体積を換算します。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の体積を換算します。\n5 m³ は何 cm³ ですか。",
+        "answer": "5000000",
+        "oracle": "mul",
+        "args": [
+          5,
+          1000000
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G5CUBUNIT-6",
+        "role": "transfer",
+        "target": "me5-volume-unit",
+        "context": "別場面での自力確認・箱が占める空間をm³で表します。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "箱が占める空間をm³で表します。\n6000000 cm³ は何 m³ ですか。",
+        "answer": "6",
+        "oracle": "quot",
+        "args": [
+          6000000,
+          1000000
+        ],
+        "format": "decimal",
+        "predictions": {}
+      },
+      {
+        "id": "G5CUBUNIT-7",
+        "role": "delayed",
+        "target": "me5-volume-unit",
+        "context": "後日の確認・荷物が占める空間をcm³で表します。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "荷物が占める空間をcm³で表します。\n7 m³ は何 cm³ ですか。",
+        "answer": "7000000",
+        "oracle": "mul",
+        "args": [
+          7,
+          1000000
+        ],
+        "format": "integer",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G5BOX",
+    "grade": 5,
+    "target": "me5-volume-box",
+    "topic": "s5-volume",
+    "related": "me5-volume-unit",
+    "stage": "box-volume/4",
+    "stagePolicy": "verified",
+    "title": "一段の個数と段数から直方体の体積を出す",
+    "claim": "一段の個数と段数から直方体の体積を出す",
+    "hypotheses": [
+      "底面の数だけを答える",
+      "三方向の長さをたす"
+    ],
+    "practice": "1 cm³の立方体を底に並べ、同じ一段を高さの段数だけ重ねる。",
+    "process": "一段分と段数を別の数で説明したか、cm²とcm³を区別したかを見る。",
+    "models": "底面の数だけを答える／三方向の長さをたす",
+    "interpretation": "回答は仮説を確かめる手がかりです。単発の答え、反応速度、支援後の成功から原因や習得を決めません。操作や理由は教師の観察で確認します。",
+    "items": [
+      {
+        "id": "G5BOX-1",
+        "role": "anchor",
+        "target": "me5-volume-box",
+        "context": "代表・箱Aを測りました。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "箱Aを測りました。\n直方体の内側は、たて 4 cm、横 5 cm、高さ 3 cm です。体積は何 cm³ ですか。",
+        "answer": "60",
+        "oracle": "mul",
+        "args": [
+          20,
+          3
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "20",
+          "H2": "12"
+        }
+      },
+      {
+        "id": "G5BOX-2",
+        "role": "probe",
+        "target": "me5-volume-box",
+        "context": "条件を変えた対照A・浅い箱を測りました。",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "浅い箱を測りました。\n直方体の内側は、たて 7 cm、横 4 cm、高さ 1 cm です。体積は何 cm³ ですか。",
+        "answer": "28",
+        "oracle": "mul",
+        "args": [
+          28,
+          1
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "28",
+          "H2": "12"
+        }
+      },
+      {
+        "id": "G5BOX-3",
+        "role": "probe",
+        "target": "me5-volume-box",
+        "context": "条件を変えた対照B・小さなケースを測りました。",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "小さなケースを測りました。\n直方体の内側は、たて 1 cm、横 2 cm、高さ 3 cm です。体積は何 cm³ ですか。",
+        "answer": "6",
+        "oracle": "mul",
+        "args": [
+          2,
+          3
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "2",
+          "H2": "6"
+        }
+      },
+      {
+        "id": "G5BOX-4",
+        "role": "replicate",
+        "target": "me5-volume-box",
+        "context": "再確認・模型を測りました。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "模型を測りました。\n直方体の内側は、たて 6 cm、横 3 cm、高さ 4 cm です。体積は何 cm³ ですか。",
+        "answer": "72",
+        "oracle": "mul",
+        "args": [
+          18,
+          4
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "18",
+          "H2": "13"
+        }
+      },
+      {
+        "id": "G5BOX-5",
+        "role": "independent",
+        "target": "me5-volume-box",
+        "context": "支援と別の自力確認・別の箱を測りました。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の箱を測りました。\n直方体の内側は、たて 7 cm、横 5 cm、高さ 2 cm です。体積は何 cm³ ですか。",
+        "answer": "70",
+        "oracle": "mul",
+        "args": [
+          35,
+          2
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G5BOX-6",
+        "role": "transfer",
+        "target": "me5-volume-box",
+        "context": "別場面での自力確認・種を入れる箱の内のりを測りました。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "種を入れる箱の内のりを測りました。\n直方体の内側は、たて 8 cm、横 3 cm、高さ 3 cm です。体積は何 cm³ ですか。",
+        "answer": "72",
+        "oracle": "mul",
+        "args": [
+          24,
+          3
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G5BOX-7",
+        "role": "delayed",
+        "target": "me5-volume-box",
+        "context": "後日の確認・引き出しの内側を測りました。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "引き出しの内側を測りました。\n直方体の内側は、たて 4 cm、横 6 cm、高さ 5 cm です。体積は何 cm³ ですか。",
+        "answer": "120",
+        "oracle": "mul",
+        "args": [
+          24,
+          5
+        ],
+        "format": "integer",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G5SPEED",
+    "grade": 5,
+    "target": "r5-speed",
+    "topic": "s5-speed",
+    "related": "r5-per-unit",
+    "stage": "unit-speed/5",
+    "stagePolicy": "verified",
+    "title": "同じ時間単位で進んだ距離から速さを比べる",
+    "claim": "同じ時間単位で進んだ距離から速さを比べる",
+    "hypotheses": [
+      "長い道のりを進んだ方が速いと考える",
+      "かかった時間が短い方が速いと考える"
+    ],
+    "practice": "距離と時間を表に置き、どちらも1秒（または1分）あたりの距離に直して比べる。",
+    "process": "距離または時間だけを見たか、1あたりに直す式と単位を観察する。",
+    "models": "長い道のりを進んだ方が速いと考える／かかった時間が短い方が速いと考える",
+    "interpretation": "回答は仮説を確かめる手がかりです。単発の答え、反応速度、支援後の成功から原因や習得を決めません。操作や理由は教師の観察で確認します。",
+    "items": [
+      {
+        "id": "G5SPEED-1",
+        "role": "anchor",
+        "target": "r5-speed",
+        "context": "代表・二人がかけっこをしました。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "二人がかけっこをしました。\nA は 90 m を 15秒、B は 112 m を 28秒 で進みました。平均の速さは？\n1：Aが速い\n2：同じ\n3：Bが速い",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G5SPEED-2",
+        "role": "probe",
+        "target": "r5-speed",
+        "context": "条件を変えた対照A・同じ時間で進みました。",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "同じ時間で進みました。\nA は 72 m を 12秒、B は 84 m を 12秒 で進みました。平均の速さは？\n1：同じ\n2：Bが速い\n3：Aが速い",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G5SPEED-3",
+        "role": "probe",
+        "target": "r5-speed",
+        "context": "条件を変えた対照B・同じ道のりを進みました。",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "同じ道のりを進みました。\nA は 120 m を 20秒、B は 120 m を 15秒 で進みました。平均の速さは？\n1：Bが速い\n2：Aが速い\n3：同じ",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G5SPEED-4",
+        "role": "replicate",
+        "target": "r5-speed",
+        "context": "再確認・おもちゃの車の記録です。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "おもちゃの車の記録です。\nA は 200 m を 40秒、B は 144 m を 24秒 で進みました。平均の速さは？\n1：Aが速い\n2：同じ\n3：Bが速い",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G5SPEED-5",
+        "role": "independent",
+        "target": "r5-speed",
+        "context": "支援と別の自力確認・別の二人を比べます。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の二人を比べます。\nA は 160 m を 20秒、B は 180 m を 30秒 で進みました。平均の速さは？\n1：同じ\n2：Bが速い\n3：Aが速い",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G5SPEED-6",
+        "role": "transfer",
+        "target": "r5-speed",
+        "context": "別場面での自力確認・公園を歩いた記録です。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "公園を歩いた記録です。\nA は 420 m を 7分、B は 480 m を 6分 で進みました。平均の速さは？\n1：Bが速い\n2：Aが速い\n3：同じ",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G5SPEED-7",
+        "role": "delayed",
+        "target": "r5-speed",
+        "context": "後日の確認・模型の列車の記録です。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "模型の列車の記録です。\nA は 240 m を 40秒、B は 189 m を 27秒 で進みました。平均の速さは？\n1：Aが速い\n2：同じ\n3：Bが速い",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G5PROP",
+    "grade": 5,
+    "target": "r5-simple-prop",
+    "topic": "tb-r5-simple-prop",
+    "related": "r4-table-expression",
+    "stage": "simple-proportion/3",
+    "stagePolicy": "verified",
+    "title": "一方の倍率をもう一方の量にも使う",
+    "claim": "一方の倍率をもう一方の量にも使う",
+    "hypotheses": [
+      "組数の増えた個数を中身の総数に加える",
+      "最初の総数を1組分の数として使う"
+    ],
+    "practice": "表に組数と総数の対応をそろえ、組数が何倍かを総数に当てはめる。",
+    "process": "倍率と増加量のどちらを使ったか、最初の総数が何組分だったかを確かめる。",
+    "models": "組数の増えた個数を中身の総数に加える／最初の総数を1組分の数として使う",
+    "interpretation": "回答は仮説を確かめる手がかりです。単発の答え、反応速度、支援後の成功から原因や習得を決めません。操作や理由は教師の観察で確認します。",
+    "items": [
+      {
+        "id": "G5PROP-1",
+        "role": "anchor",
+        "target": "r5-simple-prop",
+        "context": "代表・集めた石を数えます。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "集めた石を数えます。\n同じ数ずつ入った 石の袋 が 3 組で 15個 あります。12 組なら全部で何個ですか。",
+        "answer": "60",
+        "oracle": "prop",
+        "args": [
+          3,
+          15,
+          12
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "24",
+          "H2": "180"
+        }
+      },
+      {
+        "id": "G5PROP-2",
+        "role": "probe",
+        "target": "r5-simple-prop",
+        "context": "条件を変えた対照A・カードを分けました。",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "カードを分けました。\n同じ数ずつ入った カードの包み が 1 組で 7枚 あります。4 組なら全部で何枚ですか。",
+        "answer": "28",
+        "oracle": "prop",
+        "args": [
+          1,
+          7,
+          4
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "10",
+          "H2": "28"
+        }
+      },
+      {
+        "id": "G5PROP-3",
+        "role": "probe",
+        "target": "r5-simple-prop",
+        "context": "条件を変えた対照B・鉛筆をそろえました。",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "鉛筆をそろえました。\n同じ数ずつ入った 鉛筆の袋 が 5 組で 5本 あります。15 組なら全部で何本ですか。",
+        "answer": "15",
+        "oracle": "prop",
+        "args": [
+          5,
+          5,
+          15
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "15",
+          "H2": "75"
+        }
+      },
+      {
+        "id": "G5PROP-4",
+        "role": "replicate",
+        "target": "r5-simple-prop",
+        "context": "再確認・同じ袋に分けました。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "同じ袋に分けました。\n同じ数ずつ入った 色紙の袋 が 4 組で 24枚 あります。12 組なら全部で何枚ですか。",
+        "answer": "72",
+        "oracle": "prop",
+        "args": [
+          4,
+          24,
+          12
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "32",
+          "H2": "288"
+        }
+      },
+      {
+        "id": "G5PROP-5",
+        "role": "independent",
+        "target": "r5-simple-prop",
+        "context": "支援と別の自力確認・別の袋を数えます。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の袋を数えます。\n同じ数ずつ入った ボタンの袋 が 6 組で 48個 あります。18 組なら全部で何個ですか。",
+        "answer": "144",
+        "oracle": "prop",
+        "args": [
+          6,
+          48,
+          18
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G5PROP-6",
+        "role": "transfer",
+        "target": "r5-simple-prop",
+        "context": "別場面での自力確認・会場で同じ並べ方をします。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "会場で同じ並べ方をします。\n同じ数ずつ入った いすの列 が 4 組で 36脚 あります。20 組なら全部で何脚ですか。",
+        "answer": "180",
+        "oracle": "prop",
+        "args": [
+          4,
+          36,
+          20
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G5PROP-7",
+        "role": "delayed",
+        "target": "r5-simple-prop",
+        "context": "後日の確認・別の日の材料です。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の日の材料です。\n同じ数ずつ入った 丸太の束 が 7 組で 42本 あります。14 組なら全部で何本ですか。",
+        "answer": "84",
+        "oracle": "prop",
+        "args": [
+          7,
+          42,
+          14
+        ],
+        "format": "integer",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G5DIVISOR",
+    "grade": 5,
+    "target": "i5-divisor",
+    "topic": "s5-divisor",
+    "related": "o3-div-basic",
+    "stage": "number-groups/3",
+    "stagePolicy": "verified",
+    "title": "指定された個数で余りなく分け切れるか判断する",
+    "claim": "指定された個数で余りなく分け切れるか判断する",
+    "hypotheses": [
+      "わられる数と組の大きさを逆にして割り切れるか判定する",
+      "両方が偶数なら割り切れ、どちらかが奇数なら割り切れないと考える"
+    ],
+    "practice": "同じ個数ずつチップを囲み、できた組と余ったものを分ける。最後の余りが0かを見る。",
+    "process": "最初の総数と一組の数を先に指し、余ったチップを数えたかを確認する。",
+    "models": "わられる数と組の大きさを逆にして割り切れるか判定する／両方が偶数なら割り切れ、どちらかが奇数なら割り切れないと考える",
+    "interpretation": "回答は仮説を確かめる手がかりです。単発の答え、反応速度、支援後の成功から原因や習得を決めません。操作や理由は教師の観察で確認します。",
+    "items": [
+      {
+        "id": "G5DIVISOR-1",
+        "role": "anchor",
+        "target": "i5-divisor",
+        "context": "代表・木の実を分けます。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "木の実を分けます。\n30 個を 10 個ずつの組に分けます。余らずに分け切れますか。\n1：分け切れる\n2：分け切れない",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G5DIVISOR-2",
+        "role": "probe",
+        "target": "i5-divisor",
+        "context": "条件を変えた対照A・石を分けます。",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "石を分けます。\n26 個を 8 個ずつの組に分けます。余らずに分け切れますか。\n1：分け切れない\n2：分け切れる",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G5DIVISOR-3",
+        "role": "probe",
+        "target": "i5-divisor",
+        "context": "条件を変えた対照B・玉を分けます。",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "玉を分けます。\n9 個を 27 個ずつの組に分けます。余らずに分け切れますか。\n1：分け切れる\n2：分け切れない",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G5DIVISOR-4",
+        "role": "replicate",
+        "target": "i5-divisor",
+        "context": "再確認・タイルを分けます。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "タイルを分けます。\n35 個を 7 個ずつの組に分けます。余らずに分け切れますか。\n1：分け切れる\n2：分け切れない",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G5DIVISOR-5",
+        "role": "independent",
+        "target": "i5-divisor",
+        "context": "支援と別の自力確認・別のカードを分けます。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別のカードを分けます。\n48 個を 12 個ずつの組に分けます。余らずに分け切れますか。\n1：分け切れない\n2：分け切れる",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G5DIVISOR-6",
+        "role": "transfer",
+        "target": "i5-divisor",
+        "context": "別場面での自力確認・参加者用のバッジを小袋に入れます。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "参加者用のバッジを小袋に入れます。\n45 個を 8 個ずつの組に分けます。余らずに分け切れますか。\n1：分け切れる\n2：分け切れない",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G5DIVISOR-7",
+        "role": "delayed",
+        "target": "i5-divisor",
+        "context": "後日の確認・別の日に拾った貝を分けます。",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の日に拾った貝を分けます。\n42 個を 14 個ずつの組に分けます。余らずに分け切れますか。\n1：分け切れる\n2：分け切れない",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2"
+        ],
+        "predictions": {}
+      }
+    ]
+  }
+]

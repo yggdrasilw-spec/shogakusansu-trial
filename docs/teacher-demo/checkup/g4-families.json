@@ -1,0 +1,1882 @@
+[
+  {
+    "code": "G4DECUNIT",
+    "grade": 4,
+    "target": "f4-dec-relative",
+    "topic": "tb-f4-dec-relative",
+    "related": "f4-dec-relative",
+    "stage": "decimal-place/5",
+    "title": "小数の単位を換えていくつ分か求める",
+    "claim": "小数の単位を換えていくつ分か求める",
+    "hypotheses": [
+      "小数点を取った数字をそのまま答える",
+      "いつも0.01の個数を答える"
+    ],
+    "practice": "0.1を10個の0.01に、0.01を10個の0.001に取り替える。指定された小さいまとまりだけを数える。",
+    "process": "0.1を10個の0.01に、0.01を10個の0.001に取り替える。指定された小さいまとまりだけを数える。",
+    "models": "小数点を取った数字をそのまま答える／いつも0.01の個数を答える",
+    "interpretation": "答えは仮説をたしかめる手がかりです。理由や実際の操作は回答だけで決めません。",
+    "items": [
+      {
+        "id": "G4DECUNIT-1",
+        "role": "anchor",
+        "target": "f4-dec-relative",
+        "context": "千分の一で数える",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "0.4 は 0.001 を いくつ 集めた 数ですか。",
+        "answer": "400",
+        "oracle": "quot",
+        "args": [
+          400,
+          1
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "4",
+          "H2": "40"
+        }
+      },
+      {
+        "id": "G4DECUNIT-2",
+        "role": "probe",
+        "target": "f4-dec-relative",
+        "context": "百分の一の対照",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "0.7 は 0.01 を いくつ 集めた 数ですか。",
+        "answer": "70",
+        "oracle": "quot",
+        "args": [
+          700,
+          10
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "7",
+          "H2": "70"
+        }
+      },
+      {
+        "id": "G4DECUNIT-3",
+        "role": "probe",
+        "target": "f4-dec-relative",
+        "context": "十分の一の対照",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "0.9 は 0.1 を いくつ 集めた 数ですか。",
+        "answer": "9",
+        "oracle": "quot",
+        "args": [
+          900,
+          100
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "9",
+          "H2": "90"
+        }
+      },
+      {
+        "id": "G4DECUNIT-4",
+        "role": "replicate",
+        "target": "f4-dec-relative",
+        "context": "百分の一をさらに分ける",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "0.04 は 0.001 を いくつ 集めた 数ですか。",
+        "answer": "40",
+        "oracle": "quot",
+        "args": [
+          40,
+          1
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "4",
+          "H2": "4"
+        }
+      },
+      {
+        "id": "G4DECUNIT-5",
+        "role": "independent",
+        "target": "f4-dec-relative",
+        "context": "0が間にある小数",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "カードの 数です。0.305 は 0.001 を いくつ 集めた 数ですか。",
+        "answer": "305",
+        "oracle": "quot",
+        "args": [
+          305,
+          1
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G4DECUNIT-6",
+        "role": "transfer",
+        "target": "f4-dec-relative",
+        "context": "位の違うまとまり",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の カードの 数です。0.25 は 0.01 を いくつ 集めた 数ですか。",
+        "answer": "25",
+        "oracle": "quot",
+        "args": [
+          250,
+          10
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G4DECUNIT-7",
+        "role": "delayed",
+        "target": "f4-dec-relative",
+        "context": "別日の小数",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "ノートの 数です。0.84 は 0.001 を いくつ 集めた 数ですか。",
+        "answer": "840",
+        "oracle": "quot",
+        "args": [
+          840,
+          1
+        ],
+        "format": "integer",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4LINE",
+    "grade": 4,
+    "target": "d4-line",
+    "topic": "tb-d4-line",
+    "related": "d4-line",
+    "stage": "line-graph/4",
+    "title": "折れ線の指定された区間の増加",
+    "claim": "折れ線の指定された区間の増加",
+    "hypotheses": [
+      "いつも最初と最後の差を答える",
+      "最後または一番高い点の値を答える"
+    ],
+    "practice": "横の区間を二点でおさえ、縦軸でそれぞれの高さを読んで、間に増えた分だけを数える。",
+    "process": "横の区間を二点でおさえ、縦軸でそれぞれの高さを読んで、間に増えた分だけを数える。",
+    "models": "いつも最初と最後の差を答える／最後または一番高い点の値を答える",
+    "interpretation": "答えは仮説をたしかめる手がかりです。理由や実際の操作は回答だけで決めません。",
+    "items": [
+      {
+        "id": "G4LINE-1",
+        "role": "anchor",
+        "target": "d4-line",
+        "context": "前の区間の増加",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "記録した 鳥の 声の 記録です。縦の 数は 回数を 表します。\n08｜・ ・ ・ ・ ●\n07｜・ ・ ・ ╱ ・\n06｜・ ・ ・ ・ ・\n05｜・ ・ ● ・ ・\n04｜・ ╱ ・ ・ ・\n03｜・ ・ ・ ・ ・\n02｜● ・ ・ ・ ・\n01｜・ ・ ・ ・ ・\n00｜・ ・ ・ ・ ・\n    A　 B　 C\nA から B までに 何回 ふえましたか。",
+        "answer": "3",
+        "oracle": "sub",
+        "args": [
+          5,
+          2
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "6",
+          "H2": "8"
+        }
+      },
+      {
+        "id": "G4LINE-2",
+        "role": "probe",
+        "target": "d4-line",
+        "context": "最初と最後の差が合う対照",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "こいだ ペダルの 記録です。縦の 数は 回数を 表します。\n08｜・ ・ ● ─ ●\n07｜・ ・ ・ ・ ・\n06｜・ ╱ ・ ・ ・\n05｜・ ・ ・ ・ ・\n04｜・ ・ ・ ・ ・\n03｜● ・ ・ ・ ・\n02｜・ ・ ・ ・ ・\n01｜・ ・ ・ ・ ・\n00｜・ ・ ・ ・ ・\n    A　 B　 C\nA から B までに 何回 ふえましたか。",
+        "answer": "5",
+        "oracle": "sub",
+        "args": [
+          8,
+          3
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "5",
+          "H2": "8"
+        }
+      },
+      {
+        "id": "G4LINE-3",
+        "role": "probe",
+        "target": "d4-line",
+        "context": "後ろの区間を読む",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "投げ入れた ボールの 記録です。縦の 数は 回数を 表します。\n09｜・ ・ ・ ・ ●\n08｜・ ・ ・ ・ ・\n07｜・ ・ ・ ╱ ・\n06｜・ ・ ・ ・ ・\n05｜・ ・ ・ ・ ・\n04｜・ ・ ● ・ ・\n03｜・ ╱ ・ ・ ・\n02｜● ・ ・ ・ ・\n01｜・ ・ ・ ・ ・\n00｜・ ・ ・ ・ ・\n    A　 B　 C\nB から C までに 何回 ふえましたか。",
+        "answer": "5",
+        "oracle": "sub",
+        "args": [
+          9,
+          4
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "7",
+          "H2": "9"
+        }
+      },
+      {
+        "id": "G4LINE-4",
+        "role": "replicate",
+        "target": "d4-line",
+        "context": "数を変えて再確認",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "走った 周の 記録です。縦の 数は 回数を 表します。\n07｜・ ・ ・ ・ ●\n06｜・ ・ ・ ╱ ・\n05｜・ ・ ・ ・ ・\n04｜・ ・ ● ・ ・\n03｜・ ╱ ・ ・ ・\n02｜・ ・ ・ ・ ・\n01｜● ・ ・ ・ ・\n00｜・ ・ ・ ・ ・\n    A　 B　 C\nB から C までに 何回 ふえましたか。",
+        "answer": "3",
+        "oracle": "sub",
+        "args": [
+          7,
+          4
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "6",
+          "H2": "7"
+        }
+      },
+      {
+        "id": "G4LINE-5",
+        "role": "independent",
+        "target": "d4-line",
+        "context": "途中からの増加",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "入った シュートの 記録です。縦の 数は 回数を 表します。\n09｜・ ・ ・ ・ ●\n08｜・ ・ ・ ╱ ・\n07｜・ ・ ・ ・ ・\n06｜・ ・ ● ・ ・\n05｜・ ╱ ・ ・ ・\n04｜● ・ ・ ・ ・\n03｜・ ・ ・ ・ ・\n02｜・ ・ ・ ・ ・\n01｜・ ・ ・ ・ ・\n00｜・ ・ ・ ・ ・\n    A　 B　 C\nA から B までに 何回 ふえましたか。",
+        "answer": "2",
+        "oracle": "sub",
+        "args": [
+          6,
+          4
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G4LINE-6",
+        "role": "transfer",
+        "target": "d4-line",
+        "context": "練習の回数へ移す",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "水を くんだ 回数の 記録です。縦の 数は 回数を 表します。\n10｜・ ・ ・ ・ ●\n09｜・ ・ ・ ・ ・\n08｜・ ・ ・ ╱ ・\n07｜・ ・ ・ ・ ・\n06｜・ ・ ・ ・ ・\n05｜・ ・ ● ・ ・\n04｜・ ╱ ・ ・ ・\n03｜● ・ ・ ・ ・\n02｜・ ・ ・ ・ ・\n01｜・ ・ ・ ・ ・\n00｜・ ・ ・ ・ ・\n    A　 B　 C\nB から C までに 何回 ふえましたか。",
+        "answer": "5",
+        "oracle": "sub",
+        "args": [
+          10,
+          5
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G4LINE-7",
+        "role": "delayed",
+        "target": "d4-line",
+        "context": "別の日のグラフ",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "ジャンプの 記録です。縦の 数は 回数を 表します。\n09｜・ ・ ・ ・ ●\n08｜・ ・ ・ ╱ ・\n07｜・ ・ ● ・ ・\n06｜・ ・ ・ ・ ・\n05｜・ ╱ ・ ・ ・\n04｜・ ・ ・ ・ ・\n03｜・ ・ ・ ・ ・\n02｜● ・ ・ ・ ・\n01｜・ ・ ・ ・ ・\n00｜・ ・ ・ ・ ・\n    A　 B　 C\nB から C までに 何回 ふえましたか。",
+        "answer": "2",
+        "oracle": "sub",
+        "args": [
+          9,
+          7
+        ],
+        "format": "integer",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4DECTIMES",
+    "grade": 4,
+    "target": "f4-dec-times",
+    "topic": "tb-f4-dec-times",
+    "related": "f4-dec-times",
+    "stage": "decimal-place/9",
+    "title": "小数を10倍か100倍にする",
+    "claim": "小数を10倍か100倍にする",
+    "hypotheses": [
+      "倍の数を元の小数に足す",
+      "100倍でも右へ一つ分だけ位を移す"
+    ],
+    "practice": "位の表で、一つ上の位に移るごとに10倍になることを確かめる。100倍なら上の位を二つたどる。",
+    "process": "位の表で、一つ上の位に移るごとに10倍になることを確かめる。100倍なら上の位を二つたどる。",
+    "models": "倍の数を元の小数に足す／100倍でも右へ一つ分だけ位を移す",
+    "interpretation": "答えは仮説をたしかめる手がかりです。理由や実際の操作は回答だけで決めません。",
+    "items": [
+      {
+        "id": "G4DECTIMES-1",
+        "role": "anchor",
+        "target": "f4-dec-times",
+        "context": "100倍から考える",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "0.36 の 100倍は いくつですか。",
+        "answer": "36",
+        "oracle": "ratio",
+        "args": [
+          36000,
+          1000
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "100.36",
+          "H2": "3.6"
+        }
+      },
+      {
+        "id": "G4DECTIMES-2",
+        "role": "probe",
+        "target": "f4-dec-times",
+        "context": "10倍の対照",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "0.74 の 10倍は いくつですか。",
+        "answer": "7.4",
+        "oracle": "ratio",
+        "args": [
+          7400,
+          1000
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "10.74",
+          "H2": "7.4"
+        }
+      },
+      {
+        "id": "G4DECTIMES-3",
+        "role": "probe",
+        "target": "f4-dec-times",
+        "context": "小さい数の100倍",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "0.027 の 100倍は いくつですか。",
+        "answer": "2.7",
+        "oracle": "ratio",
+        "args": [
+          2700,
+          1000
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "100.027",
+          "H2": "0.27"
+        }
+      },
+      {
+        "id": "G4DECTIMES-4",
+        "role": "replicate",
+        "target": "f4-dec-times",
+        "context": "0のある小数",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "0.504 の 100倍は いくつですか。",
+        "answer": "50.4",
+        "oracle": "ratio",
+        "args": [
+          50400,
+          1000
+        ],
+        "format": "decimal",
+        "predictions": {
+          "H1": "100.504",
+          "H2": "5.04"
+        }
+      },
+      {
+        "id": "G4DECTIMES-5",
+        "role": "independent",
+        "target": "f4-dec-times",
+        "context": "0.01が残る場面",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "数の カードです。0.801 の 10倍は いくつですか。",
+        "answer": "8.01",
+        "oracle": "ratio",
+        "args": [
+          8010,
+          1000
+        ],
+        "format": "decimal",
+        "predictions": {}
+      },
+      {
+        "id": "G4DECTIMES-6",
+        "role": "transfer",
+        "target": "f4-dec-times",
+        "context": "1を超える数の100倍",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "ノートの 数です。1.25 の 100倍は いくつですか。",
+        "answer": "125",
+        "oracle": "ratio",
+        "args": [
+          125000,
+          1000
+        ],
+        "format": "decimal",
+        "predictions": {}
+      },
+      {
+        "id": "G4DECTIMES-7",
+        "role": "delayed",
+        "target": "f4-dec-times",
+        "context": "別日の小数",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の 数です。0.096 の 10倍は いくつですか。",
+        "answer": "0.96",
+        "oracle": "ratio",
+        "args": [
+          960,
+          1000
+        ],
+        "format": "decimal",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4COVARY",
+    "grade": 4,
+    "target": "r4-covary",
+    "topic": "tb-r4-covary",
+    "related": "r4-covary",
+    "stage": "change-patterns/5",
+    "title": "片方が変わったときもう片方の増加を読む",
+    "claim": "片方が変わったときもう片方の増加を読む",
+    "hypotheses": [
+      "変わった後の値だけを答える",
+      "両方が同じ数だけ増えるとする"
+    ],
+    "practice": "変化の前と後を表で一列ずつ対応させる。下の行で何がいくつ変わったかに印をつける。",
+    "process": "変化の前と後を表で一列ずつ対応させる。下の行で何がいくつ変わったかに印をつける。",
+    "models": "変わった後の値だけを答える／両方が同じ数だけ増えるとする",
+    "interpretation": "答えは仮説をたしかめる手がかりです。理由や実際の操作は回答だけで決めません。",
+    "items": [
+      {
+        "id": "G4COVARY-1",
+        "role": "anchor",
+        "target": "r4-covary",
+        "context": "二つの増え方",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "階だんの 表です。\n段の 数：2｜4\n横の 長さ：8｜14\n段の 数が 2 から 4 に ふえました。横の 長さは いくつ ふえましたか。",
+        "answer": "6",
+        "oracle": "sub",
+        "args": [
+          14,
+          8
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "14",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G4COVARY-2",
+        "role": "probe",
+        "target": "r4-covary",
+        "context": "同じ増え方の対照",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "まっすぐな 囲いの 表です。\n板の 数：4｜7\n外の 長さ：10｜13\n板の 数が 4 から 7 に ふえました。外の 長さは いくつ ふえましたか。",
+        "answer": "3",
+        "oracle": "sub",
+        "args": [
+          13,
+          10
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "13",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G4COVARY-3",
+        "role": "probe",
+        "target": "r4-covary",
+        "context": "後の値が増加と合う対照",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "ビーズの ふくろの 表です。\nふくろの 数：0｜3\nビーズの 数：0｜12\nふくろの 数が 0 から 3 に ふえました。ビーズの 数は いくつ ふえましたか。",
+        "answer": "12",
+        "oracle": "sub",
+        "args": [
+          12,
+          0
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "12",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G4COVARY-4",
+        "role": "replicate",
+        "target": "r4-covary",
+        "context": "表の値を変える",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "工作の 列の 表です。\n組の 数：3｜5\n道具の 数：11｜17\n組の 数が 3 から 5 に ふえました。道具の 数は いくつ ふえましたか。",
+        "answer": "6",
+        "oracle": "sub",
+        "args": [
+          17,
+          11
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "17",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G4COVARY-5",
+        "role": "independent",
+        "target": "r4-covary",
+        "context": "一つ増えたとき",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "工作の ひもの 表です。\nなわの 数：6｜7\n長さ：20｜24\nなわの 数が 6 から 7 に ふえました。長さは いくつ ふえましたか。",
+        "answer": "4",
+        "oracle": "sub",
+        "args": [
+          24,
+          20
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G4COVARY-6",
+        "role": "transfer",
+        "target": "r4-covary",
+        "context": "場面を変えて読む",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "図書室の 台の 表です。\n台の 数：2｜5\n本の 数：9｜21\n台の 数が 2 から 5 に ふえました。本の 数は いくつ ふえましたか。",
+        "answer": "12",
+        "oracle": "sub",
+        "args": [
+          21,
+          9
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G4COVARY-7",
+        "role": "delayed",
+        "target": "r4-covary",
+        "context": "別の日の表",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "かざりの 表です。\n台の 数：1｜4\nかざりの 数：7｜16\n台の 数が 1 から 4 に ふえました。かざりの 数は いくつ ふえましたか。",
+        "answer": "9",
+        "oracle": "sub",
+        "args": [
+          16,
+          7
+        ],
+        "format": "integer",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4EDGES",
+    "grade": 4,
+    "target": "g4-cube-cuboid",
+    "topic": "tb-g4-cube-cuboid",
+    "related": "g4-cube-cuboid",
+    "stage": "solid-space/3",
+    "title": "箱の同じ長さの辺を数える",
+    "claim": "箱の同じ長さの辺を数える",
+    "hypotheses": [
+      "辺の本数の代わりに長さの種類を答える",
+      "どの長さでも辺を全て数える"
+    ],
+    "practice": "箱を回し、選んだ一本に平行な四本を探す。高さや横も同じ長さだったら、同じ長さの別の組を加える。",
+    "process": "箱を回し、選んだ一本に平行な四本を探す。高さや横も同じ長さだったら、同じ長さの別の組を加える。",
+    "models": "辺の本数の代わりに長さの種類を答える／どの長さでも辺を全て数える",
+    "interpretation": "答えは仮説をたしかめる手がかりです。理由や実際の操作は回答だけで決めません。",
+    "items": [
+      {
+        "id": "G4EDGES-1",
+        "role": "anchor",
+        "target": "g4-cube-cuboid",
+        "context": "三つの長さ",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "工作の 箱は、たて 4 cm、横 6 cm、高さ 7 cmの 箱です。長さが 6 cmの 辺は 全部で 何本 ありますか。",
+        "answer": "4",
+        "oracle": "stated",
+        "args": [
+          4
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "3",
+          "H2": "12"
+        }
+      },
+      {
+        "id": "G4EDGES-2",
+        "role": "probe",
+        "target": "g4-cube-cuboid",
+        "context": "全部同じ対照",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "立方体の 箱は、たて 5 cm、横 5 cm、高さ 5 cmの 箱です。長さが 5 cmの 辺は 全部で 何本 ありますか。",
+        "answer": "12",
+        "oracle": "stated",
+        "args": [
+          12
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "1",
+          "H2": "12"
+        }
+      },
+      {
+        "id": "G4EDGES-3",
+        "role": "probe",
+        "target": "g4-cube-cuboid",
+        "context": "二方向が同じ長さ",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "おかしの 箱は、たて 3 cm、横 9 cm、高さ 3 cmの 箱です。長さが 3 cmの 辺は 全部で 何本 ありますか。",
+        "answer": "8",
+        "oracle": "stated",
+        "args": [
+          8
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "2",
+          "H2": "12"
+        }
+      },
+      {
+        "id": "G4EDGES-4",
+        "role": "replicate",
+        "target": "g4-cube-cuboid",
+        "context": "高さの辺を数える",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "カードの 箱は、たて 8 cm、横 7 cm、高さ 6 cmの 箱です。長さが 6 cmの 辺は 全部で 何本 ありますか。",
+        "answer": "4",
+        "oracle": "stated",
+        "args": [
+          4
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "3",
+          "H2": "12"
+        }
+      },
+      {
+        "id": "G4EDGES-5",
+        "role": "independent",
+        "target": "g4-cube-cuboid",
+        "context": "二方向にまたがる",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "色紙の 箱は、たて 4 cm、横 11 cm、高さ 11 cmの 箱です。長さが 11 cmの 辺は 全部で 何本 ありますか。",
+        "answer": "8",
+        "oracle": "stated",
+        "args": [
+          8
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G4EDGES-6",
+        "role": "transfer",
+        "target": "g4-cube-cuboid",
+        "context": "形を組み立てる場面",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "工作で 作った 箱は、たて 9 cm、横 5 cm、高さ 9 cmの 箱です。長さが 9 cmの 辺は 全部で 何本 ありますか。",
+        "answer": "8",
+        "oracle": "stated",
+        "args": [
+          8
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G4EDGES-7",
+        "role": "delayed",
+        "target": "g4-cube-cuboid",
+        "context": "別の日の箱",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "道具の 箱は、たて 12 cm、横 8 cm、高さ 6 cmの 箱です。長さが 8 cmの 辺は 全部で 何本 ありますか。",
+        "answer": "4",
+        "oracle": "stated",
+        "args": [
+          4
+        ],
+        "format": "integer",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4RANGE",
+    "grade": 4,
+    "target": "n4-round-meaning",
+    "topic": "tb-n4-round-meaning",
+    "related": "n4-round-meaning",
+    "stage": "rounding/7",
+    "title": "同じ概数になる整数の端を求める",
+    "claim": "同じ概数になる整数の端を求める",
+    "hypotheses": [
+      "上側も半分の境目を含むとする",
+      "丸めた値そのものを範囲の端とする"
+    ],
+    "practice": "数直線で両側の境目を見つけ、下の境目は含める。上の境目は次の概数になるので一つ手前で止める。",
+    "process": "数直線で両側の境目を見つけ、下の境目は含める。上の境目は次の概数になるので一つ手前で止める。",
+    "models": "上側も半分の境目を含むとする／丸めた値そのものを範囲の端とする",
+    "interpretation": "答えは仮説をたしかめる手がかりです。理由や実際の操作は回答だけで決めません。",
+    "items": [
+      {
+        "id": "G4RANGE-1",
+        "role": "anchor",
+        "target": "n4-round-meaning",
+        "context": "百の位の上側",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "整数を 四捨五入して 百の 位までの がい数に すると 3500 です。もとの 整数の うち、いちばん 大きい 数は いくつですか。",
+        "answer": "3549",
+        "oracle": "stated",
+        "args": [
+          3549
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "3550",
+          "H2": "3500"
+        }
+      },
+      {
+        "id": "G4RANGE-2",
+        "role": "probe",
+        "target": "n4-round-meaning",
+        "context": "百の位の下側",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "整数を 四捨五入して 百の 位までの がい数に すると 4600 です。もとの 整数の うち、いちばん 小さい 数は いくつですか。",
+        "answer": "4550",
+        "oracle": "stated",
+        "args": [
+          4550
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "4550",
+          "H2": "4600"
+        }
+      },
+      {
+        "id": "G4RANGE-3",
+        "role": "probe",
+        "target": "n4-round-meaning",
+        "context": "千の位の上側",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "整数を 四捨五入して 千の 位までの がい数に すると 7000 です。もとの 整数の うち、いちばん 大きい 数は いくつですか。",
+        "answer": "7499",
+        "oracle": "stated",
+        "args": [
+          7499
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "7500",
+          "H2": "7000"
+        }
+      },
+      {
+        "id": "G4RANGE-4",
+        "role": "replicate",
+        "target": "n4-round-meaning",
+        "context": "別の百の位",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "整数を 四捨五入して 百の 位までの がい数に すると 8200 です。もとの 整数の うち、いちばん 大きい 数は いくつですか。",
+        "answer": "8249",
+        "oracle": "stated",
+        "args": [
+          8249
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "8250",
+          "H2": "8200"
+        }
+      },
+      {
+        "id": "G4RANGE-5",
+        "role": "independent",
+        "target": "n4-round-meaning",
+        "context": "千の位の下側",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "整数を 四捨五入して 千の 位までの がい数に すると 21000 です。もとの 整数の うち、いちばん 小さい 数は いくつですか。",
+        "answer": "20500",
+        "oracle": "stated",
+        "args": [
+          20500
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G4RANGE-6",
+        "role": "transfer",
+        "target": "n4-round-meaning",
+        "context": "観客数を丸める場面",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "ある 会場の 人数です。整数を 四捨五入して 百の 位までの がい数に すると 5600 です。もとの 整数の うち、いちばん 大きい 数は いくつですか。",
+        "answer": "5649",
+        "oracle": "stated",
+        "args": [
+          5649
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G4RANGE-7",
+        "role": "delayed",
+        "target": "n4-round-meaning",
+        "context": "別の日の見当",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "集めた 数の 見当です。整数を 四捨五入して 千の 位までの がい数に すると 33000 です。もとの 整数の うち、いちばん 大きい 数は いくつですか。",
+        "answer": "33499",
+        "oracle": "stated",
+        "args": [
+          33499
+        ],
+        "format": "integer",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4SWAP",
+    "grade": 4,
+    "target": "r4-base-comparison",
+    "topic": "tb-r4-base-comparison",
+    "related": "r4-base-comparison",
+    "stage": "multiples/6",
+    "title": "同じ二つの量で基準だけを換える",
+    "claim": "同じ二つの量で基準だけを換える",
+    "hypotheses": [
+      "Aをいつも基準にする",
+      "倍率ではなく二つの量の差を答える"
+    ],
+    "practice": "基準にした帯に1を置く。基準を入れ替えたら、割る数も新しい1の量に取り替える。",
+    "process": "基準にした帯に1を置く。基準を入れ替えたら、割る数も新しい1の量に取り替える。",
+    "models": "Aをいつも基準にする／倍率ではなく二つの量の差を答える",
+    "interpretation": "答えは仮説をたしかめる手がかりです。理由や実際の操作は回答だけで決めません。",
+    "items": [
+      {
+        "id": "G4SWAP-1",
+        "role": "anchor",
+        "target": "r4-base-comparison",
+        "context": "Bを基準にする",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "紙テープの Aは 12 cm、Bは 8 cm です。Bを 1と すると、Aは Bの 何倍ですか。",
+        "answer": "12/8",
+        "oracle": "ratio",
+        "args": [
+          12,
+          8
+        ],
+        "format": "fraction",
+        "predictions": {
+          "H1": "8/12",
+          "H2": "4"
+        }
+      },
+      {
+        "id": "G4SWAP-2",
+        "role": "probe",
+        "target": "r4-base-comparison",
+        "context": "Aが基準の対照",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "リボンの Aは 6 cm、Bは 18 cm です。Aを 1と すると、Bは Aの 何倍ですか。",
+        "answer": "18/6",
+        "oracle": "ratio",
+        "args": [
+          18,
+          6
+        ],
+        "format": "fraction",
+        "predictions": {
+          "H1": "18/6",
+          "H2": "12"
+        }
+      },
+      {
+        "id": "G4SWAP-3",
+        "role": "probe",
+        "target": "r4-base-comparison",
+        "context": "Bの基準と差が一致する対照",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "まるい 棒の Aは 4 cm、Bは 2 cm です。Bを 1と すると、Aは Bの 何倍ですか。",
+        "answer": "4/2",
+        "oracle": "ratio",
+        "args": [
+          4,
+          2
+        ],
+        "format": "fraction",
+        "predictions": {
+          "H1": "2/4",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G4SWAP-4",
+        "role": "replicate",
+        "target": "r4-base-comparison",
+        "context": "別のBで確認",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "板の 長さの Aは 15 cm、Bは 25 cm です。Bを 1と すると、Aは Bの 何倍ですか。",
+        "answer": "15/25",
+        "oracle": "ratio",
+        "args": [
+          15,
+          25
+        ],
+        "format": "fraction",
+        "predictions": {
+          "H1": "25/15",
+          "H2": "10"
+        }
+      },
+      {
+        "id": "G4SWAP-5",
+        "role": "independent",
+        "target": "r4-base-comparison",
+        "context": "基準をAに戻す",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "通り道の Aは 8 m、Bは 14 m です。Aを 1と すると、Bは Aの 何倍ですか。",
+        "answer": "14/8",
+        "oracle": "ratio",
+        "args": [
+          14,
+          8
+        ],
+        "format": "fraction",
+        "predictions": {}
+      },
+      {
+        "id": "G4SWAP-6",
+        "role": "transfer",
+        "target": "r4-base-comparison",
+        "context": "かさに移す",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "水の かさの Aは 18 L、Bは 24 L です。Bを 1と すると、Aは Bの 何倍ですか。",
+        "answer": "18/24",
+        "oracle": "ratio",
+        "args": [
+          18,
+          24
+        ],
+        "format": "fraction",
+        "predictions": {}
+      },
+      {
+        "id": "G4SWAP-7",
+        "role": "delayed",
+        "target": "r4-base-comparison",
+        "context": "別の日の基準",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "ひもの 長さの Aは 16 cm、Bは 6 cm です。Bを 1と すると、Aは Bの 何倍ですか。",
+        "answer": "16/6",
+        "oracle": "ratio",
+        "args": [
+          16,
+          6
+        ],
+        "format": "fraction",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4PART",
+    "grade": 4,
+    "target": "r4-simple-ratio",
+    "topic": "tb-r4-simple-ratio",
+    "related": "r4-simple-ratio",
+    "stage": "multiples/2",
+    "title": "全体を1として部分の大きさを表す",
+    "claim": "全体を1として部分の大きさを表す",
+    "hypotheses": [
+      "全体を部分の数で割る",
+      "部分の個数をそのまま答える"
+    ],
+    "practice": "全部の帯に1を置き、部分が帯のどれだけかを考える。部分の数を全部の数で割る。",
+    "process": "全部の帯に1を置き、部分が帯のどれだけかを考える。部分の数を全部の数で割る。",
+    "models": "全体を部分の数で割る／部分の個数をそのまま答える",
+    "interpretation": "答えは仮説をたしかめる手がかりです。理由や実際の操作は回答だけで決めません。",
+    "items": [
+      {
+        "id": "G4PART-1",
+        "role": "anchor",
+        "target": "r4-simple-ratio",
+        "context": "全部を1にする",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "カードは 全部で 12こ。そのうち 青い カードが 3こ あります。全部の 数を 1とすると、青い カードの 数は 全部の 何倍ですか。",
+        "answer": "3/12",
+        "oracle": "ratio",
+        "args": [
+          3,
+          12
+        ],
+        "format": "fraction",
+        "predictions": {
+          "H1": "12/3",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G4PART-2",
+        "role": "probe",
+        "target": "r4-simple-ratio",
+        "context": "部分が全部の対照",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "箱の 札は 全部で 5こ。そのうち 丸い 札が 5こ あります。全部の 数を 1とすると、丸い 札の 数は 全部の 何倍ですか。",
+        "answer": "5/5",
+        "oracle": "ratio",
+        "args": [
+          5,
+          5
+        ],
+        "format": "fraction",
+        "predictions": {
+          "H1": "5/5",
+          "H2": "5"
+        }
+      },
+      {
+        "id": "G4PART-3",
+        "role": "probe",
+        "target": "r4-simple-ratio",
+        "context": "半分の対照",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "かざりは 全部で 14こ。そのうち 白い かざりが 7こ あります。全部の 数を 1とすると、白い かざりの 数は 全部の 何倍ですか。",
+        "answer": "7/14",
+        "oracle": "ratio",
+        "args": [
+          7,
+          14
+        ],
+        "format": "fraction",
+        "predictions": {
+          "H1": "14/7",
+          "H2": "7"
+        }
+      },
+      {
+        "id": "G4PART-4",
+        "role": "replicate",
+        "target": "r4-simple-ratio",
+        "context": "別の分け方",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "石は 全部で 15こ。そのうち 平たい 石が 6こ あります。全部の 数を 1とすると、平たい 石の 数は 全部の 何倍ですか。",
+        "answer": "6/15",
+        "oracle": "ratio",
+        "args": [
+          6,
+          15
+        ],
+        "format": "fraction",
+        "predictions": {
+          "H1": "15/6",
+          "H2": "6"
+        }
+      },
+      {
+        "id": "G4PART-5",
+        "role": "independent",
+        "target": "r4-simple-ratio",
+        "context": "新しい全体",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "色紙は 全部で 20こ。そのうち ピンクの 色紙が 18こ あります。全部の 数を 1とすると、ピンクの 色紙の 数は 全部の 何倍ですか。",
+        "answer": "18/20",
+        "oracle": "ratio",
+        "args": [
+          18,
+          20
+        ],
+        "format": "fraction",
+        "predictions": {}
+      },
+      {
+        "id": "G4PART-6",
+        "role": "transfer",
+        "target": "r4-simple-ratio",
+        "context": "出した本の場面",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "集めた 本は 全部で 24こ。そのうち 物語の 本が 9こ あります。全部の 数を 1とすると、物語の 本の 数は 全部の 何倍ですか。",
+        "answer": "9/24",
+        "oracle": "ratio",
+        "args": [
+          9,
+          24
+        ],
+        "format": "fraction",
+        "predictions": {}
+      },
+      {
+        "id": "G4PART-7",
+        "role": "delayed",
+        "target": "r4-simple-ratio",
+        "context": "別の日の箱",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "ボタンは 全部で 16こ。そのうち 小さい ボタンが 13こ あります。全部の 数を 1とすると、小さい ボタンの 数は 全部の 何倍ですか。",
+        "answer": "13/16",
+        "oracle": "ratio",
+        "args": [
+          13,
+          16
+        ],
+        "format": "fraction",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4RULE",
+    "grade": 4,
+    "target": "r4-table-expression",
+    "topic": "tb-r4-table-expression",
+    "related": "r4-table-expression",
+    "stage": "change-patterns/7",
+    "title": "表の全部の列に合う式を選ぶ",
+    "claim": "表の全部の列に合う式を選ぶ",
+    "hypotheses": [
+      "一定の加わり分を式に入れない",
+      "一つ増える分を掛けずに足す"
+    ],
+    "practice": "○の一つ分ずつの数と、いつも最後に足す数を分ける。別の列でも同じ式が合うか確かめる。",
+    "process": "○の一つ分ずつの数と、いつも最後に足す数を分ける。別の列でも同じ式が合うか確かめる。",
+    "models": "一定の加わり分を式に入れない／一つ増える分を掛けずに足す",
+    "interpretation": "答えは仮説をたしかめる手がかりです。理由や実際の操作は回答だけで決めません。",
+    "items": [
+      {
+        "id": "G4RULE-1",
+        "role": "anchor",
+        "target": "r4-table-expression",
+        "context": "最初からある量",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "箱の 台の 二つの 数の 関係です。\n○：1｜2｜4\n□：5｜8｜14\nどの 列にも 合う □の 式は どれですか。\n1：○ × 3\n2：○ × 3 ＋ 2\n3：○ ＋ 3 ＋ 2",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G4RULE-2",
+        "role": "probe",
+        "target": "r4-table-expression",
+        "context": "正答位置をかえる",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "紙の ふくろの 二つの 数の 関係です。\n○：2｜3｜6\n□：9｜11｜17\nどの 列にも 合う □の 式は どれですか。\n1：○ × 2 ＋ 5\n2：○ × 2\n3：○ ＋ 2 ＋ 5",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G4RULE-3",
+        "role": "probe",
+        "target": "r4-table-expression",
+        "context": "0がある対照",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "かざりの 数の 二つの 数の 関係です。\n○：0｜1｜3\n□：4｜9｜19\nどの 列にも 合う □の 式は どれですか。\n1：○ × 5\n2：○ ＋ 5 ＋ 4\n3：○ × 5 ＋ 4",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G4RULE-4",
+        "role": "replicate",
+        "target": "r4-table-expression",
+        "context": "別の式",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "板の 印の 二つの 数の 関係です。\n○：1｜3｜5\n□：7｜15｜23\nどの 列にも 合う □の 式は どれですか。\n1：○ × 4\n2：○ × 4 ＋ 3\n3：○ ＋ 4 ＋ 3",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G4RULE-5",
+        "role": "independent",
+        "target": "r4-table-expression",
+        "context": "かける数が大きい",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "集めた 切手の 二つの 数の 関係です。\n○：1｜2｜5\n□：13｜19｜37\nどの 列にも 合う □の 式は どれですか。\n1：○ × 6\n2：○ ＋ 6 ＋ 7\n3：○ × 6 ＋ 7",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4RULE-6",
+        "role": "transfer",
+        "target": "r4-table-expression",
+        "context": "場面を変える",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "席の 準備の 二つの 数の 関係です。\n○：2｜4｜6\n□：16｜30｜44\nどの 列にも 合う □の 式は どれですか。\n1：○ × 7 ＋ 2\n2：○ × 7\n3：○ ＋ 7 ＋ 2",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4RULE-7",
+        "role": "delayed",
+        "target": "r4-table-expression",
+        "context": "別の日の表",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "箱に 入れた 数の 二つの 数の 関係です。\n○：0｜2｜7\n□：6｜22｜62\nどの 列にも 合う □の 式は どれですか。\n1：○ × 8\n2：○ × 8 ＋ 6\n3：○ ＋ 8 ＋ 6",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4EQUIV",
+    "grade": 4,
+    "target": "f4-equivalent-frac",
+    "topic": "tb-f4-equivalent-frac",
+    "related": "f4-equivalent-frac",
+    "title": "分母を換えて等しい分数を作る",
+    "claim": "分母を換えて等しい分数を作る",
+    "hypotheses": [
+      "分子はもとのままにする",
+      "分母に足した数を分子にも足す"
+    ],
+    "practice": "同じ長さの帯をさらに等分し、分母を何倍にしたか確かめる。選んだ部分も同じ倍の数に分かれる。",
+    "process": "同じ長さの帯をさらに等分し、分母を何倍にしたか確かめる。選んだ部分も同じ倍の数に分かれる。",
+    "models": "分子はもとのままにする／分母に足した数を分子にも足す",
+    "interpretation": "答えは仮説をたしかめる手がかりです。理由や実際の操作は回答だけで決めません。",
+    "items": [
+      {
+        "id": "G4EQUIV-1",
+        "role": "anchor",
+        "target": "f4-equivalent-frac",
+        "context": "分母を3倍",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "2/5 と □/15 は 同じ 大きさです。□に 入る 整数を 書きましょう。",
+        "answer": "6",
+        "oracle": "prop",
+        "args": [
+          5,
+          2,
+          15
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "2",
+          "H2": "12"
+        }
+      },
+      {
+        "id": "G4EQUIV-2",
+        "role": "probe",
+        "target": "f4-equivalent-frac",
+        "context": "分母が同じ対照",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "3/7 と □/7 は 同じ 大きさです。□に 入る 整数を 書きましょう。",
+        "answer": "3",
+        "oracle": "prop",
+        "args": [
+          7,
+          3,
+          7
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "3",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G4EQUIV-3",
+        "role": "probe",
+        "target": "f4-equivalent-frac",
+        "context": "分母を2倍",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "4/9 と □/18 は 同じ 大きさです。□に 入る 整数を 書きましょう。",
+        "answer": "8",
+        "oracle": "prop",
+        "args": [
+          9,
+          4,
+          18
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "4",
+          "H2": "13"
+        }
+      },
+      {
+        "id": "G4EQUIV-4",
+        "role": "replicate",
+        "target": "f4-equivalent-frac",
+        "context": "分母を4倍",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "3/8 と □/32 は 同じ 大きさです。□に 入る 整数を 書きましょう。",
+        "answer": "12",
+        "oracle": "prop",
+        "args": [
+          8,
+          3,
+          32
+        ],
+        "format": "integer",
+        "predictions": {
+          "H1": "3",
+          "H2": "27"
+        }
+      },
+      {
+        "id": "G4EQUIV-5",
+        "role": "independent",
+        "target": "f4-equivalent-frac",
+        "context": "別の倍",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "5/12 と □/36 は 同じ 大きさです。□に 入る 整数を 書きましょう。",
+        "answer": "15",
+        "oracle": "prop",
+        "args": [
+          12,
+          5,
+          36
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G4EQUIV-6",
+        "role": "transfer",
+        "target": "f4-equivalent-frac",
+        "context": "同じ長さを表す",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "同じ ひもの 長さを 分数で 表します。7/16 と □/48 は 同じ 大きさです。□に 入る 整数を 書きましょう。",
+        "answer": "21",
+        "oracle": "prop",
+        "args": [
+          16,
+          7,
+          48
+        ],
+        "format": "integer",
+        "predictions": {}
+      },
+      {
+        "id": "G4EQUIV-7",
+        "role": "delayed",
+        "target": "f4-equivalent-frac",
+        "context": "別の日の分数",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "4/11 と □/44 は 同じ 大きさです。□に 入る 整数を 書きましょう。",
+        "answer": "16",
+        "oracle": "prop",
+        "args": [
+          11,
+          4,
+          44
+        ],
+        "format": "integer",
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4FRACFORM",
+    "grade": 4,
+    "target": "f4-fraction-types",
+    "topic": "tb-f4-fraction-types",
+    "related": "f4-fraction-types",
+    "title": "1と比べて真分数と仮分数を分ける",
+    "claim": "1と比べて真分数と仮分数を分ける",
+    "hypotheses": [
+      "分母が分子より大きい数を仮分数とする",
+      "1ちょうどは真分数と考える"
+    ],
+    "practice": "分母と分子が同じときは1になる。1より小さいか、1以上かを数直線に置いて考える。",
+    "process": "分母と分子が同じときは1になる。1より小さいか、1以上かを数直線に置いて考える。",
+    "models": "分母が分子より大きい数を仮分数とする／1ちょうどは真分数と考える",
+    "interpretation": "答えは仮説をたしかめる手がかりです。理由や実際の操作は回答だけで決めません。",
+    "items": [
+      {
+        "id": "G4FRACFORM-1",
+        "role": "anchor",
+        "target": "f4-fraction-types",
+        "context": "ちょうど1",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "7/7 は どちらですか。\n1：真分数\n2：仮分数",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G4FRACFORM-2",
+        "role": "probe",
+        "target": "f4-fraction-types",
+        "context": "1より大きい対照",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "11/8 は どちらですか。\n1：真分数\n2：仮分数",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "2"
+        }
+      },
+      {
+        "id": "G4FRACFORM-3",
+        "role": "probe",
+        "target": "f4-fraction-types",
+        "context": "もう一つの1ちょうど",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "カードの 分数です。9/9 は どちらですか。\n1：真分数\n2：仮分数",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G4FRACFORM-4",
+        "role": "replicate",
+        "target": "f4-fraction-types",
+        "context": "1ちょうどをもう一度",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "10/10 は どちらですか。\n1：真分数\n2：仮分数",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2"
+        ],
+        "predictions": {
+          "H1": "1",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G4FRACFORM-5",
+        "role": "independent",
+        "target": "f4-fraction-types",
+        "context": "1をこえる別の分数",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "13/6 は どちらですか。\n1：真分数\n2：仮分数",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4FRACFORM-6",
+        "role": "transfer",
+        "target": "f4-fraction-types",
+        "context": "水の かさ",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "水の 量を Lで 表した 分数です。8/8 は どちらですか。\n1：真分数\n2：仮分数",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4FRACFORM-7",
+        "role": "delayed",
+        "target": "f4-fraction-types",
+        "context": "別の日の分数",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "4/7 は どちらですか。\n1：真分数\n2：仮分数",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2"
+        ],
+        "predictions": {}
+      }
+    ]
+  },
+  {
+    "code": "G4LINEPAIR",
+    "grade": 4,
+    "target": "g4-parallel-perp",
+    "topic": "tb-g4-parallel-perp",
+    "related": "g4-parallel-perp",
+    "stage": "parallel-shapes/9",
+    "title": "線の向きをもとに平行・垂直を見分ける",
+    "claim": "線の向きをもとに平行・垂直を見分ける",
+    "hypotheses": [
+      "矢印が反対向きなら平行にならないとする",
+      "横・縦の線以外の平行と垂直を見落とす"
+    ],
+    "practice": "直線はどちら向きにも延ばせる。向きがそろうか、直角のかどを当てた形になるかを確認する。",
+    "process": "直線はどちら向きにも延ばせる。向きがそろうか、直角のかどを当てた形になるかを確認する。",
+    "models": "矢印が反対向きなら平行にならないとする／横・縦の線以外の平行と垂直を見落とす",
+    "interpretation": "答えは仮説をたしかめる手がかりです。理由や実際の操作は回答だけで決めません。",
+    "items": [
+      {
+        "id": "G4LINEPAIR-1",
+        "role": "anchor",
+        "target": "g4-parallel-perp",
+        "context": "反対を向くななめ",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "Aと Bは 別々の 場所に ある 直線です。矢印で 向きを 表しました。\nA：↗　B：↙\n二つの 直線の 関係を えらびましょう。\n1：平行\n2：垂直\n3：どちらでもない",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G4LINEPAIR-2",
+        "role": "probe",
+        "target": "g4-parallel-perp",
+        "context": "ななめ同士の直角",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "Aと Bは 別々の 場所に ある 直線です。矢印で 向きを 表しました。\nA：↗　B：↖\n二つの 直線の 関係を えらびましょう。\n1：平行\n2：垂直\n3：どちらでもない",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "2",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G4LINEPAIR-3",
+        "role": "probe",
+        "target": "g4-parallel-perp",
+        "context": "反対を向く横の線",
+        "scope": "focus",
+        "load": "reduced",
+        "prompt": "Aと Bは 別々の 場所に ある 直線です。矢印で 向きを 表しました。\nA：→　B：←\n二つの 直線の 関係を えらびましょう。\n1：平行\n2：垂直\n3：どちらでもない",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "1"
+        }
+      },
+      {
+        "id": "G4LINEPAIR-4",
+        "role": "replicate",
+        "target": "g4-parallel-perp",
+        "context": "もう一つのななめ方向",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "Aと Bは 別々の 場所に ある 直線です。矢印で 向きを 表しました。\nA：↖　B：↘\n二つの 直線の 関係を えらびましょう。\n1：平行\n2：垂直\n3：どちらでもない",
+        "answer": "1",
+        "oracle": "stated",
+        "args": [
+          1
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {
+          "H1": "3",
+          "H2": "3"
+        }
+      },
+      {
+        "id": "G4LINEPAIR-5",
+        "role": "independent",
+        "target": "g4-parallel-perp",
+        "context": "横と縦の線",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "方眼紙の 線です。Aと Bは 別々の 場所に ある 直線です。矢印で 向きを 表しました。\nA：←　B：↑\n二つの 直線の 関係を えらびましょう。\n1：平行\n2：垂直\n3：どちらでもない",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4LINEPAIR-6",
+        "role": "transfer",
+        "target": "g4-parallel-perp",
+        "context": "別の場面は平行でも垂直でもない",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "板の 上の 直線です。Aと Bは 別々の 場所に ある 直線です。矢印で 向きを 表しました。\nA：→　B：↗\n二つの 直線の 関係を えらびましょう。\n1：平行\n2：垂直\n3：どちらでもない",
+        "answer": "3",
+        "oracle": "stated",
+        "args": [
+          3
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      },
+      {
+        "id": "G4LINEPAIR-7",
+        "role": "delayed",
+        "target": "g4-parallel-perp",
+        "context": "別の日はななめの直角",
+        "scope": "focus",
+        "load": "core",
+        "prompt": "別の 紙の 直線です。Aと Bは 別々の 場所に ある 直線です。矢印で 向きを 表しました。\nA：↙　B：↘\n二つの 直線の 関係を えらびましょう。\n1：平行\n2：垂直\n3：どちらでもない",
+        "answer": "2",
+        "oracle": "stated",
+        "args": [
+          2
+        ],
+        "format": "integer",
+        "choices": [
+          "1",
+          "2",
+          "3"
+        ],
+        "predictions": {}
+      }
+    ]
+  }
+]

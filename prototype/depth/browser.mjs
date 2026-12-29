@@ -4,9 +4,11 @@ import {readFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {bank} from './catalog.mjs';
 import {pilot} from './engine.mjs';
-const {chromium}=createRequire(import.meta.url)('playwright');
+const require=createRequire(import.meta.url);
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+const published=process.argv.includes('--published');
 const api=pilot(bank);
-const server=createServer(async(req,res)=>{
+const server=published?require('../../tutor-lab/preview.cjs')():createServer(async(req,res)=>{
  try{
   const url=new URL(req.url,'http://localhost');
   if(!/^\/(depth|checkup)\/[a-zA-Z0-9_./-]+$/.test(url.pathname)||url.pathname.includes('..'))throw Error();
@@ -16,15 +18,37 @@ const server=createServer(async(req,res)=>{
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const b=await chromium.launch({channel:'chrome'});
-const base='http://127.0.0.1:'+server.address().port+'/depth/index.html';
+const origin='http://127.0.0.1:'+server.address().port;
+const lobby=origin+'/shogakusansu-trial/teacher-demo/';
+const base=published?lobby+'depth/index.html':origin+'/depth/index.html';
 try{
  const p=await b.newPage({viewport:{width:360,height:800},hasTouch:true,locale:'ja-JP'});
- const errors=[];p.on('pageerror',e=>errors.push(e.message));
+ const errors=[],productionTouches=[],requests=[];
+ p.on('pageerror',e=>errors.push(e.message));
+ p.on('console',message=>{if(message.text().startsWith('QA production storage:'))productionTouches.push(message.text())});
+ p.on('request',request=>requests.push(request.url()));
+ await p.addInitScript(()=>{
+   const production='sansu-step:checkup:1';
+   const get=Storage.prototype.getItem,set=Storage.prototype.setItem,remove=Storage.prototype.removeItem;
+   if(get.call(localStorage,production)===null)set.call(localStorage,production,'{"demoIsolationSentinel":true}');
+   window.qaVerifyProduction=()=>get.call(localStorage,production);
+   for(const [name,method] of [['getItem',get],['setItem',set],['removeItem',remove]]){
+     Storage.prototype[name]=function(key,...rest){
+       if(this===localStorage&&key===production)console.log('QA production storage: '+name);
+       return method.call(this,key,...rest);
+     };
+   }
+   window.qaSpeech=[];
+   window.SpeechSynthesisUtterance=class {constructor(text){this.text=text}};
+   Object.defineProperty(speechSynthesis,'getVoices',{value:()=>window.qaNoVoice?[]:[{localService:true,lang:'ja-JP'}]});
+   Object.defineProperty(speechSynthesis,'speak',{value:utterance=>window.qaSpeech.push(utterance.text)});
+   Object.defineProperty(speechSynthesis,'cancel',{value:()=>{}});
+ });
  p.setDefaultTimeout(18000);
  const btn=name=>p.getByRole('button',{name,exact:true});
  const tap=name=>btn(name).tap();
- const state=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('step:two-depth:5:2')).s);
- const shot=async name=>{if(process.env.CHECKUP_SCREEN_DIR)if(process.env.CHECKUP_SCREEN_DIR)await p.screenshot({path:process.env.CHECKUP_SCREEN_DIR+'/'+name+'.png',fullPage:true});assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))};
+ const state=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('step:teacher-depth:5:1')).s);
+ const shot=async name=>{if(process.env.CHECKUP_SCREEN_DIR)await p.screenshot({path:process.env.CHECKUP_SCREEN_DIR+'/'+name+'.png',fullPage:true});assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))};
  const send=async v=>{
    const id=api.plan(await state()).id,q=api.q(id);
    const x=v??q.answer;
@@ -35,7 +59,16 @@ try{
    }
    assert.equal((await state()).log.at(-1).id,id);
  };
- await p.goto(base);await btn('ざっくり 始める').waitFor();await shot('start');await tap('ざっくり 始める');
+ if(published){
+   await p.goto(lobby);
+   await p.getByRole('heading',{name:'教員向け 算数診断デモ'}).waitFor();
+   const links=await p.getByRole('main').locator('a').evaluateAll(a=>a.map(link=>link.href));
+   assert.deepEqual(links,[lobby+'depth/three.html',lobby+'depth/stories.html',base]);
+   assert.match(await p.locator('meta[name=robots]').getAttribute('content'),/noindex/);
+   await shot('teacher-demo-entry');
+   await p.getByRole('link',{name:'小5の粗・精密診断'}).tap();
+ }else await p.goto(base);
+ await btn('ざっくり 始める').waitFor();await shot('start');await tap('ざっくり 始める');
  await send();await shot('area');await send('72');await tap('短い練習をする');await shot('learn');
  await tap('別の問題を自分で解く');await send();await send();assert.ok((await state()).due.G5B4AREA);
  await p.locator('form input').fill('25');await tap('ここで休む');await p.reload();await tap('つづきから');
@@ -50,11 +83,13 @@ try{
  await p.getByText('まだ見ていない所を選ぶ').tap();await p.locator('select').selectOption('G5B3NET');await tap('ここを確かめる');await send();await btn('この問題も解く').first().tap();assert.equal(api.plan(await state()).id,'G4PART-1');
  await send('1/3');assert.equal(api.status(await state(),'G4PART'),'wrong');
  console.log('PASS coarse, fine, omission, override');
- const three=pilot(bank,3),g3=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('step:two-depth:3:2')).s);
+ const three=pilot(bank,3),g3=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('step:teacher-depth:3:1')).s);
  const enter=async x=>{const t=three.plan(await g3());const item=three.q(t.id);
    await p.locator('form input').fill(x||item.answer);await p.locator('form input').press('Enter');
    assert.equal((await g3()).log.at(-1).id,t.id)};
  await p.goto(new URL('three.html',base).href);await tap('5問 はじめる');
+ await tap('声で聞く');assert.match(await p.evaluate(()=>window.qaSpeech.at(-1)),/32.*わる.*8/);
+ await p.evaluate(()=>{window.qaNoVoice=true});await tap('声で聞く');await p.getByText('端末の日本語音声がありません。読み方は保留にできます。').waitFor();
  for(const n of ['fact','circle','ruler','bars','box']){await shot('g3-'+n);await enter()}
  await tap('くわしく 続ける');
  assert.notEqual(three.plan(await g3()).id,'V3-D-01');
@@ -62,7 +97,7 @@ try{
  await shot('g3-normal-four');assert.equal(await btn('この問題も解く').count(),0);
  await tap('試作の記録を消す');await tap('5問 はじめる');
  for(let i=0;i<5;i++)await enter();
- await p.evaluate(()=>{const k='step:two-depth:3:2';const saved=JSON.parse(localStorage.getItem(k));saved.s.experimental=true;localStorage.setItem(k,JSON.stringify(saved))});
+ await p.evaluate(()=>{const k='step:teacher-depth:3:1';const saved=JSON.parse(localStorage.getItem(k));saved.s.experimental=true;localStorage.setItem(k,JSON.stringify(saved))});
  await p.reload();await tap('つづきから');
  await tap('くわしく 続ける');await shot('g3-transfer');assert.equal(await p.locator('svg path').last().evaluate(e=>getComputedStyle(e).fill),'none');
  assert.equal(await p.locator('svg path').count(),9);
@@ -76,7 +111,7 @@ try{
  await p.locator('summary').tap();await tap('答えを入れにくい');assert.equal((await g3()).log.at(-1).kind,'held');
  console.log('PASS grade 3 five domains, combined, audit, lesson, new pair, reload, input');
  const {cards}=await import('./mixed.mjs');
- const mix=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('step:blind:3:1')));
+ const mix=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('step:teacher-depth:stories:1')));
  await p.goto(new URL('stories.html',base).href);await tap('はじめる');await shot('story');
  const firstStory=(await mix()).queue[0].id;
  await p.setViewportSize({width:320,height:700});
@@ -132,4 +167,13 @@ try{
  await p.emulateMedia({reducedMotion:'reduce'});if(process.env.CHECKUP_SCREEN_DIR)await p.screenshot({path:process.env.CHECKUP_SCREEN_DIR+'/g3-result.png'});
  console.log('PASS targeted 10 responses, preserved contradiction, fresh independent five, paired meaning');
  assert.deepEqual(errors,[]);
+ assert.deepEqual(productionTouches,[]);
+ assert.equal(await p.evaluate(()=>window.qaVerifyProduction()),'{"demoIsolationSentinel":true}');
+ if(published){
+   assert.ok(requests.every(url=>url.startsWith(lobby)),JSON.stringify(requests.filter(url=>!url.startsWith(lobby))));
+   const original=await p.request.get(origin+'/shogakusansu-trial/checkup/');
+   assert.equal(original.ok(),true);
+   assert.doesNotMatch(await original.text(),/teacher-demo/);
+ }
+ console.log('PASS first-use links, scoped requests, storage isolation, local Japanese speech text and no-voice path');
 }finally{await b.close();server.close()}

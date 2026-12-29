@@ -108,7 +108,12 @@ assert.equal(guided.status,0,guided.stdout + guided.stderr);
 console.log(guided.stdout.trim());
 const python = process.env.QA_PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
 const topicBase = process.env.QA_TOPIC_ROOT ? ['--topic-base',process.env.QA_TOPIC_ROOT] : [];
-const result = spawnSync(python,['scripts/verify_curriculum_trial.py','--root','docs','--spec','scripts/numeric-spec.json',...topicBase],{cwd:root,encoding:'utf8'});
+// The teacher pilot ships with its own manifest and never enters the curriculum artifact.
+const demo=spawnSync(process.execPath,['scripts/teacher-demo.mjs','--check'],{cwd:root,encoding:'utf8'});
+if(demo.error) throw demo.error;
+assert.equal(demo.status,0,demo.stdout+demo.stderr);
+console.log(demo.stdout.trim());
+const result = spawnSync(python,['scripts/verify_curriculum_trial.py','--root','docs','--spec','scripts/numeric-spec.json','--verified-teacher-demo',...topicBase],{cwd:root,encoding:'utf8'});
 if(result.error)throw result.error;
 assert.equal(result.status,0,result.stderr || result.stdout);
 console.log(result.stdout.trim());

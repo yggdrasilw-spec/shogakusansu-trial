@@ -1,5 +1,5 @@
 import {cards,block,examples,mark,resources,phases,evidence,nextHelp,pathLabel,focusOne} from './mixed.mjs';
-const key='step:blind:3:1',app=document.querySelector('#app');
+const key='step:teacher-depth:stories:1',app=document.querySelector('#app');
 const el=(tag,t='')=>{const e=document.createElement(tag);e.textContent=t;return e};
 const button=(s,f,on=false)=>{const b=el('button',s);b.type='button';b.onclick=f;if(on)b.className='primary';return b};
 let s,memory=false;
@@ -112,7 +112,7 @@ function task(box){
  box.append(more);
 }
 function render(){
- window.speechSynthesis?.cancel();app.replaceChildren();const box=el('section');app.append(box);
+ window.speechSynthesis?.cancel();app.replaceChildren();app.append(el('header','小3 ・ 教員向け試作'));const box=el('section');app.append(box);
  if(s)save();
  if(memory)box.append(el('aside','この画面を とじると きろくは のこりません。'));
  if(!s)box.append(el('h1','お話で ためそう'),el('p','小3の おわりごろ。まずは 5つの お話で しきを 書きます。とちゅうで おしえて を おせます。'),button('はじめる',()=>begin(),true));
@@ -141,7 +141,8 @@ function render(){
   if(!s.offset)box.append(button('べつの お話で ためす',()=>begin(true),true));
  }
  if(!s||!s.queue.length||s.pause||s.lesson!=null){
-  const a=el('a','算数ステップへ');a.href='./three.html';app.append(a);
+  const a=el('a','小3の横断へ');a.href='./three.html';
+  const hub=el('a','教員向けデモの入口');hub.href='../index.html';app.append(a,hub);
   if(s)app.append(button('お話の きろくを 消す',()=>{if(confirm('この試作のお話のきろくを消しますか？')){try{localStorage.removeItem(key)}catch{}s=null;render()}}))
  }
  const h=box.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true});scrollTo(0,0)
