@@ -5,6 +5,7 @@ import {combined} from './courses.mjs';
 import {worked,bar,illustration} from './examples.mjs';
 const year=Number(document.documentElement.dataset.grade||5),third=year===3;
 import {practiceUrl,help,drills} from './practice.mjs';
+import {checkFeedback,showFeedback} from './response-feedback.mjs';
 const fetchJson=async path=>{const r=await fetch(path);if(!r.ok)throw Error(path);return r.json()};
 const files=ds=>Promise.all(ds.map(f=>fetchJson('../checkup/'+f)));
 const app=document.querySelector('#app'),key='step:teacher-depth:'+year+':1';
@@ -80,13 +81,16 @@ function take(card,task){
    const l=el('label');l.append(q.format==='fraction'?'分数で入力（分子 / 分母）':'答えを数字で入力',el('br'),field,' '+unit);form.append(l);
  }
  const send=(reason='',teach=false)=>{
+   if(s.feedback)return;
    const answer=draft;
    if((!reason||reason==='guess'||reason==='support')&&!answer.trim()){err.textContent='答えを入れるか、保留を選んでください。';return}
    if(!q.choices&&(!reason||['guess','support'].includes(reason))&&q.format==='fraction'&&!/^\d+\s*\/\s*[1-9]\d*$/.test(answer.normalize('NFKC').trim())){err.textContent='分子と分母の間に / を入れます。分母は 1 以上です。';return}
    let r;
    try{r=p.answer(s,q.id,answer,reason,Date.now(),(performance.now()-began)/1000)}catch{err.textContent='入力を確認してください。記録は変わっていません。';return}
-   notice=r.kind==='correct'?(p.status(s,c)==='pair'?'★ 別の問題でもできました。2日後にもう一度。':'○ 前の問題は正解。'):r.kind==='wrong'?'今回は合いませんでした。':'支援・保留として記録しました。';
-   if(teach&&s.offer&&p.reserve(s,c,'repair').length){p.decide(s,'learn');notice='手順を 見てから、べつの 問題を ためします。'}
+   const unit=q===combined?q.unit:responseUnit(q)||'';
+   s.feedback=checkFeedback(q,r,{prompt:figure.prompt,unit,fallback:(third&&worked[c]?.[0])||help[c]||p.family(c).practice});
+   notice='';
+   if(teach&&s.offer&&p.reserve(s,c,'repair').length)p.decide(s,'learn');
    draft='';go();
  };
  const ok=el('button',q.choices?'これにする':'答える','primary');ok.type='submit';form.onsubmit=e=>{e.preventDefault();send()};
@@ -187,10 +191,15 @@ function render(){
  const card=el('section');app.append(card);
  if(!s)home(card);
  else if(view==='pause')card.append(el('h1','ここでひと休み'),btn('つづきから',()=>go(),true));
+ else if(s.feedback){
+   const question=p.q(s.feedback.questionId);
+   const figure=question===combined?bar(question):question?renderQuestionDiagram(question).svg:null;
+   showFeedback(card,s.feedback,()=>{delete s.feedback;go()},false,figure,(box,text)=>box.append(readButton(text)));
+ }
  else if(s.lesson)lesson(card);
  else if(s.offer)offer(card);
  else {const task=p.plan(s);if(task)take(card,task);else summary(card)}
- if(s&&view!=='pause'&&!s.lesson&&!s.offer&&!p.plan(s)){
+ if(s&&view!=='pause'&&!s.feedback&&!s.lesson&&!s.offer&&!p.plan(s)){
    local();allMap();
    const log=fold('記録をくわしく見る');
    log.append(el('p','○はその問題での正答。◇は関連問題からの推定です。★は別問2問の自力正答。◎は選択を含む別問での正答。学年の合格を表しません。'));

@@ -1,4 +1,5 @@
 import {cards,block,examples,mark,resources,phases,evidence,nextHelp,pathLabel,focusOne} from './mixed.mjs';
+import {storyFeedback,showFeedback} from './response-feedback.mjs';
 const key='step:teacher-depth:stories:1',app=document.querySelector('#app');
 const el=(tag,t='')=>{const e=document.createElement(tag);e.textContent=t;return e};
 const button=(s,f,on=false)=>{const b=el('button',s);b.type='button';b.onclick=f;if(on)b.className='primary';return b};
@@ -28,6 +29,7 @@ function mapOf(box,id){
    map.append(tile)
  }
  box.append(el('small',pathLabel(s,id)),map);
+ if(Object.values(e).some(r=>r.afterFeedback))box.append(el('p','前の問題で答えや説明を見たあとの記録を含みます。'));
  if(Object.values(e).every(r=>r.result==='match')){
    box.append(el('aside','この お話で、式も 答えの いみも 合いました。'));
  }else box.append(el('p',advice[nextHelp(s,id)]));
@@ -83,9 +85,12 @@ function task(box){
  const input=el('input'),method=el('select');method.setAttribute('aria-label','とき方');
  for(const v of ['えらばなくても いいよ','あんざん','ひっさん','そのほか'])method.add(new Option(v,v));
  function send(value='',hold){
+  if(s.feedback)return;
   const r=mark(c,step,value,hold);
   if(r.result==='empty'){alert.textContent='書くか、あとで を おしてね。';return}
-  s.rows.push({id,step,...r,method:!hold&&method.selectedIndex>0?method.value:null});
+  const afterFeedback=[...s.rows,...s.previous].some(row=>row.result!=='held');
+  s.rows.push({id,step,...r,method:!hold&&method.selectedIndex>0?method.value:null,afterFeedback});
+  s.feedback=storyFeedback(c,step,r,prompt);
   s.draft='';s.queue.shift();
   if(hold==='support')return teach(id);
   if(s.queue.length&&s.rows.length%5===0)s.pause=true;
@@ -103,7 +108,7 @@ function task(box){
     for(const t of '1234567890＋−×÷□＝')f.append(button(t,()=>{input.value+=t;input.oninput()}));
     f.append(button('1つ けす',()=>{input.value=input.value.slice(0,-1);input.oninput()}));
   }else{input.inputMode='numeric';f.append(input,el('p','とき方（じゆう）'),method)}
-  const ok=el('button','つぎへ');ok.className='primary';f.append(el('p'),ok);
+  const ok=el('button','答えを きめる');ok.className='primary';f.append(el('p'),ok);
   f.onsubmit=e=>{e.preventDefault();send(input.value)};box.append(f,alert)
  }
  box.append(el('p'),button('おしえて',()=>send('','support')),button('休む',()=>{s.pause=true;render()}));
@@ -115,7 +120,8 @@ function render(){
  window.speechSynthesis?.cancel();app.replaceChildren();app.append(el('header','小3 ・ 教員向け試作'));const box=el('section');app.append(box);
  if(s)save();
  if(memory)box.append(el('aside','この画面を とじると きろくは のこりません。'));
- if(!s)box.append(el('h1','お話で ためそう'),el('p','小3の おわりごろ。まずは 5つの お話で しきを 書きます。とちゅうで おしえて を おせます。'),button('はじめる',()=>begin(),true));
+ if(!s)box.append(el('h1','お話で ためそう'),el('p','小3の おわりごろ。まず5つのお話で式を作ります。答えを決めたら、式の例を見てから次へ進めます。'),button('はじめる',()=>begin(),true));
+ else if(s.feedback)showFeedback(box,s.feedback,()=>{delete s.feedback;render()},false,null,audio);
  else if(s.lesson!=null)practice(box,cards[s.lesson]);
  else if(s.pause){
    box.append(el('h1','ひと休み'),el('p','ここまで '+s.rows.length+' こ。つぎは「'+titles[phases.indexOf(s.queue[0].step)]+'」'),button('つづける',()=>{s.pause=false;render()},true));
@@ -140,7 +146,7 @@ function render(){
   if(s.previous.length){const d=el('details');d.append(el('summary','前の お話'));showRows(d,s.previous);box.append(d)}
   if(!s.offset)box.append(button('べつの お話で ためす',()=>begin(true),true));
  }
- if(!s||!s.queue.length||s.pause||s.lesson!=null){
+ if(!s||!s.feedback&&(!s.queue.length||s.pause||s.lesson!=null)){
   const a=el('a','小3の横断へ');a.href='./three.html';
   const hub=el('a','教員向けデモの入口');hub.href='../index.html';app.append(a,hub);
   if(s)app.append(button('お話の きろくを 消す',()=>{if(confirm('この試作のお話のきろくを消しますか？')){try{localStorage.removeItem(key)}catch{}s=null;render()}}))

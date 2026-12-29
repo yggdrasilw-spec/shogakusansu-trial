@@ -110,3 +110,23 @@ test('explicitly opted-out practice never masquerades as completion',()=>{
  const s=setup();run(s,'F1','2/5');p.decide(s,'later');assert.equal(p.plan(s),null);
  p.resume(s);assert.equal(p.plan(s).id,'F2');assert.equal(s.events.length,0);
 });
+
+import {answerText,checkFeedback,storyFeedback} from './response-feedback.mjs';
+test('feedback gives the exact answer, the named option and the reason on the question it scored',()=>{
+ const p=pilot(bank,5);
+ assert.equal(answerText(p.q('G5B4AREA-1'),'cm²'),'36 cm²');
+ assert.equal(answerText({answer:'1/3',format:'decimal'}),'1/3');
+ assert.equal(answerText(p.q('G5B2EXPR-1')),'1：7 × 4');
+ const wrong=checkFeedback(p.q('G5B4AREA-1'),{kind:'wrong',c:'G5B4AREA'},{unit:'cm²'});
+ assert.equal(wrong.answer,'36 cm²');
+ assert.match(wrong.reason,/底辺.*高さ.*半分/);
+ assert.equal(checkFeedback(p.q('G5B4AREA-1'),{kind:'held',c:'G5B4AREA'}).answer,undefined);
+});
+test('story feedback keeps an equation and any voluntarily written arithmetic distinct',()=>{
+ const c=cards[0];
+ const equation=mark(c,'form','12−3＝□');
+ assert.equal(storyFeedback(c,'form',equation,c.story).answer,'12-3');
+ const partial=storyFeedback(c,'form',mark(c,'form','12−3＝10'),c.story);
+ assert.equal(partial.kind,'partial');assert.equal(partial.answer,'12-3 ＝ 9');
+ assert.equal(storyFeedback(c,'form',mark(c,'form','','input'),c.story).answer,undefined);
+});

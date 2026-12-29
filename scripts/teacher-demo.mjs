@@ -12,7 +12,7 @@ assert(!(values.check && values['refresh-bank']), 'Choose --check or --refresh-b
 
 const runtimeFiles = [
   'catalog.json', 'courses.mjs', 'engine.mjs', 'examples.mjs', 'index.html',
-  'mixed.mjs', 'order.mjs', 'practice.mjs', 'q.mjs', 'stories.html', 'stories.mjs',
+  'mixed.mjs', 'order.mjs', 'practice.mjs', 'q.mjs', 'response-feedback.mjs', 'stories.html', 'stories.mjs',
   'three.html', 'ui.mjs',
 ];
 const bankFiles = [

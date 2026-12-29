@@ -47,17 +47,38 @@ try{
  p.setDefaultTimeout(18000);
  const btn=name=>p.getByRole('button',{name,exact:true});
  const tap=name=>btn(name).tap();
+ const next=async()=>{assert.equal(await p.locator('form').count(),0);await p.locator('[data-feedback-next]').tap()};
+ const storyAnswer=async()=>{await tap('答えを きめる');await next()};
+ const storyChoice=async text=>{await tap(text);await next()};
+ const storyFill=async value=>{await p.locator('input').fill(value);await storyAnswer()};
  const state=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('step:teacher-depth:5:1')).s);
  const shot=async name=>{if(process.env.CHECKUP_SCREEN_DIR)await p.screenshot({path:process.env.CHECKUP_SCREEN_DIR+'/'+name+'.png',fullPage:true});assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))};
  const send=async v=>{
-   const id=api.plan(await state()).id,q=api.q(id);
+   const before=await state(),id=api.plan(before).id,q=api.q(id);
    const x=v??q.answer;
    if(q.choices){await p.locator('input[type=radio][value="'+x+'"]').check();await tap('これにする')}
    else{
     const val=x.includes('/')&&q.format!=='fraction'?String(x.split('/').reduce((a,t)=>Number(a)/Number(t))):x;
-    await p.locator('form input').fill(val);await p.locator('form input').press('Enter')
+    await p.locator('form input').fill(val);
+    if(v==='72')await p.locator('form').evaluate(form=>{
+      form.dispatchEvent(new Event('submit',{cancelable:true}));
+      form.dispatchEvent(new Event('submit',{cancelable:true}));
+    });
+    else await p.locator('form input').press('Enter');
    }
    assert.equal((await state()).log.at(-1).id,id);
+   assert.equal((await state()).log.length,before.log.length+1);
+   if(v==='72'){
+    await p.getByRole('heading',{name:'正しい答えと ちがいました'}).waitFor();
+    await p.getByText(/正しい答えの例.*36/).waitFor();
+    await p.getByText(/底辺と、それに直角な高さ/).waitFor();
+    await tap('声で聞く');assert.match(await p.evaluate(()=>window.qaSpeech.at(-1)),/36.*底辺/);
+    await shot('feedback-area');
+    await p.reload();await tap('つづきから');
+    await p.getByText(/正しい答えの例.*36/).waitFor();
+    assert.equal((await state()).log.length,before.log.length+1);
+   }
+   await next();
  };
  if(published){
    await p.goto(lobby);
@@ -86,7 +107,7 @@ try{
  const three=pilot(bank,3),g3=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('step:teacher-depth:3:1')).s);
  const enter=async x=>{const t=three.plan(await g3());const item=three.q(t.id);
    await p.locator('form input').fill(x||item.answer);await p.locator('form input').press('Enter');
-   assert.equal((await g3()).log.at(-1).id,t.id)};
+   assert.equal((await g3()).log.at(-1).id,t.id);await next()};
  await p.goto(new URL('three.html',base).href);await tap('5問 はじめる');
  await tap('声で聞く');assert.match(await p.evaluate(()=>window.qaSpeech.at(-1)),/32.*わる.*8/);
  await p.evaluate(()=>{window.qaNoVoice=true});await tap('声で聞く');await p.getByText('端末の日本語音声がありません。読み方は保留にできます。').waitFor();
@@ -106,22 +127,27 @@ try{
  await btn('この問題も解く').first().tap();await enter('6');
  assert.equal(three.deferred(await g3(),Date.now()).length,0);
  await tap('試作の記録を消す');await tap('5問 はじめる');await enter();await tap('おしえて');
+ await p.getByRole('heading',{name:'保留にしました'}).waitFor();
+ assert.equal(await p.getByText(/正しい答えの例/).count(),0);await shot('feedback-held');await next();
  await shot('g3-radius');await p.reload();await tap('つづきから');await tap('別の問題を自分で解く');await enter();await enter();
  assert.ok((await g3()).due.G3CIRCLE);assert.equal(three.plan(await g3()).id,'G3B3TICKS-1');
- await p.locator('summary').tap();await tap('答えを入れにくい');assert.equal((await g3()).log.at(-1).kind,'held');
+ await p.locator('summary').tap();await tap('答えを入れにくい');assert.equal((await g3()).log.at(-1).kind,'held');await next();
  console.log('PASS grade 3 five domains, combined, audit, lesson, new pair, reload, input');
  const {cards}=await import('./mixed.mjs');
  const mix=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('step:teacher-depth:stories:1')));
  await p.goto(new URL('stories.html',base).href);await tap('はじめる');await shot('story');
  const firstStory=(await mix()).queue[0].id;
  await p.setViewportSize({width:320,height:700});
- await tap('おしえて');await shot('story-early-help');
+ await tap('おしえて');await next();await shot('story-early-help');
  assert.equal((await mix()).queue.length,24);
  assert.ok((await mix()).queue.every(task=>task.id!==firstStory));
  assert.equal((await mix()).rows[0].hold,'support');
  await p.reload();await tap('まだ見ていない 問題へ');
  const nextStory=cards[(await mix()).queue[0].id];
- await p.locator('input').fill(nextStory.expression+'＝□');await p.locator('input').press('Enter');
+ await p.locator('input').fill(nextStory.expression+'＝□');await tap('答えを きめる');
+ await p.getByRole('heading',{name:'○ 正解です'}).waitFor();
+ await p.reload();await p.getByRole('heading',{name:'○ 正解です'}).waitFor();
+ assert.equal((await mix()).rows.length,2);await shot('feedback-story');await next();
  assert.equal((await mix()).rows[1].result,'match');
  assert.equal((await mix()).rows[1].id,nextStory.id);
  await tap('休む');await tap('お話の きろくを 消す');
@@ -134,33 +160,33 @@ try{
      assert.equal(await p.locator('h1').textContent(),c.story);
      assert.equal(await p.locator('svg,a,select').count(),0);
      assert.equal(await p.locator('input').inputValue(),'');
-     if(c.skill==='before'){for(const t of '□−3＝12')await tap(t);await tap('つぎへ');continue}
+     if(c.skill==='before'){for(const t of '□−3＝12')await tap(t);await storyAnswer();continue}
    }
-   if(options.length)await tap(c[step][0]);
-   else{await p.locator('input').fill(step==='form'?c.expression:c[step]);await p.locator('input').press('Enter')}
+   if(options.length)await storyChoice(c[step][0]);
+   else await storyFill(step==='form'?c.expression:c[step]);
  }
  assert.ok((await mix()).rows.every(r=>r.result==='match'));
  assert.equal(await p.getByRole('group',{name:'この お話の きろく'}).count(),1);
- await p.screenshot({path:process.env.CHECKUP_SCREEN_DIR+'/story-skill.png'});
+ await shot('story-skill');
  await p.locator('summary').first().tap();await p.getByText('この お話の れんしゅう').first().tap();
  await shot('story-support');await p.reload();await tap('べつの お話で ためす');
- assert.ok((await mix()).queue.every(r=>r.id>=5));await p.locator('summary').tap();await tap('書けない');
- assert.equal((await mix()).rows[0].hold,'input');await tap('おしえて');
+ assert.ok((await mix()).queue.every(r=>r.id>=5));await p.locator('summary').tap();await tap('書けない');await next();
+ assert.equal((await mix()).rows[0].hold,'input');await tap('おしえて');await next();
  assert.equal((await mix()).rows[1].hold,'support');assert.equal((await mix()).previous.length,30);
  console.log('PASS concealed form, box, target, relation, computation, meaning, fresh form, hold');
  await tap('お話の きろくを 消す');await tap('はじめる');
- for(let i=0;i<5;i++){const c=cards[(await mix()).queue[0].id];await p.locator('input').fill(c.id===3?'12×3':c.expression);await tap('つぎへ')}
+ for(let i=0;i<5;i++){const c=cards[(await mix()).queue[0].id];await storyFill(c.id===3?'12×3':c.expression)}
  await p.getByText('お話を 1つだけ くわしく').tap();
  await tap(cards[3].story);
- for(const k of ['target','relation'])await tap(cards[3][k][0]);
- await p.locator('input').fill('4');await tap('つぎへ');await tap(cards[3].meaning[1]);await p.locator('input').fill('5');await tap('つぎへ');
+ for(const k of ['target','relation'])await storyChoice(cards[3][k][0]);
+ await storyFill('4');await storyChoice(cards[3].meaning[1]);await storyFill('5');
  assert.equal((await mix()).rows.length,10);
  await tap('この やり方を 見る');await shot('explain-groups');
  await tap('べつの お話で ためす');
- for(let i=0;i<5;i++){const c=cards[(await mix()).queue[0].id];await p.locator('input').fill(c.expression);await tap('つぎへ')}
+ for(let i=0;i<5;i++){const c=cards[(await mix()).queue[0].id];await storyFill(c.expression)}
  await p.getByText('お話を 1つだけ くわしく').tap();await tap(cards[8].story);
- for(const k of ['target','relation'])await tap(cards[8][k][0]);
- await p.locator('input').fill('6');await tap('つぎへ');await tap(cards[8].meaning[0]);await p.locator('input').fill('3');await tap('つぎへ');
+ for(const k of ['target','relation'])await storyChoice(cards[8][k][0]);
+ await storyFill('6');await storyChoice(cards[8].meaning[0]);await storyFill('3');
  assert.equal((await mix()).previous.find(r=>r.id===3&&r.step==='meaning').result,'contrast');
  assert.equal((await mix()).rows.find(r=>r.id===8&&r.step==='meaning').result,'match');
  await p.reload();await p.getByText('◇ 説明のあとの 別のお話').first().waitFor();await p.setViewportSize({width:1366,height:768});
