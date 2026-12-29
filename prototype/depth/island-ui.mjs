@@ -1,4 +1,4 @@
-import {areas,area,badge,recommendation,checkRoute,beginCheck} from './island-model.mjs';
+import {areas,area,badge,recommendation,guide,beginCheck} from './island-model.mjs';
 
 const early={NCOUNT:'ものを かぞえる',TEN:'10に なる くみ',ADD:'たしざん',SUB:'ひきざん',MATCH:'ひとつずつ くみにする',
  T:'10の まとまり',REPEAT:'おなじ もの いくつぶん',SHAREEQ:'おなじ かずずつ わける',CAPMATCH:'かさ くらべ',NEARH:'100の まえと あと',PARTS:'ぜんぶと いちぶ',KEEP:'ならべかたと かず',AREAG:'ますで ひろさ くらべ',
@@ -39,40 +39,80 @@ export function showMap({s,p,net,links,save,page,render,el,add,b,line,title,acti
  const emit=(...nodes)=>panel.append(...nodes.filter(Boolean));
  const item=(c,relation='',mode='near')=>{
    const n=net.by.get(c),z=state(c);
-   const x=b('',()=>jump(c,mode),'spot '+z.key);
+   const x=b('',()=>{
+     if(m.view==='near'&&mode==='near'){
+       const trail=s.mapPath??=[];
+       if(trail.at(-1)===c)trail.pop();
+       else {trail.push(m.code);if(trail.length>6)trail.shift()}
+     }else s.mapPath=[];
+     jump(c,mode)
+   },'spot '+z.key);
    x.dataset.code=c;x.append(el('small',[relation,grade(n)].filter(Boolean).join(' ・ ')),el('strong',name(n)),el('span',z.mark+' '+z.label));
    return x
  };
  const open=(c,via)=>{
-   // A link click records possible exposure only. It cannot supply an answer.
-   a.events.push({type:'visit',source:'map-open',via,c,at:Date.now()});save();render()
+   a.events.push({type:'visit',source:'map-open',via,c,at:Date.now(),offset:a.log.length});save();render()
  };
+ const plan=n=>guide(p,a,n.code,links[n.code],state(n.code).key);
  function resources(n){
-   const c=n.code,entry=links[c],bar=el('div','','tools');
-   const route=checkRoute(p,a,c);
-   if(route)bar.append(b(({manual:'1もん ためす',pair:'自分で べつの 2もん',resume:'つづきを ためす'})[route],()=>{
+   const c=n.code,bar=el('div','','tools'),g=plan(n);
+   const primary=el('div','','next-step');
+   primary.append(line(g.why));
+   const options=[];
+   function put(key,control){
+     if(g.action===key){
+       control.classList.add('go');control.dataset.best=key;primary.append(control)
+     }else options.push(control)
+   }
+   if(g.route)put('check',b(({manual:'1もん ためす',pair:'自分で べつの 2もん',resume:'つづきを ためす'})[g.route],()=>{
      beginCheck(p,a,c);s.returnCode=c;page('run')
-   },'go'));
-   else if(rows.has(c))bar.append(el('small',a.due[c]?'日を おいて きろくから ためそう。':a.focus.length||a.queue.length?'きろくから つづきを えらべるよ。':'新しい もんだいは 今は ありません。'));
-   else bar.append(el('small','この回の 診断の 外です。'));
-   for(const [i,film] of (entry?.films||[]).entries())bar.append(link(home+'tutor-lab/#watch/'+film,'説明を みる ↗'+(entry.films.length>1?' '+(i+1):''),()=>open(c,'watch')));
-   if(entry?.practice)bar.append(link(entry.practice[0],'ひとつずつ ↗',()=>open(c,'practice')));
-   if(!entry?.practice&&n.topics.length)bar.append(link(home+'?topic='+encodeURIComponent(p.family(c).topic),'算数ステップで 練習 ↗',()=>open(c,'practice')));
-   if(!bar.querySelector('a'))bar.append(el('small','この内容の 教材は 準備中です。'));
-   else bar.append(el('small','↗ は べつの タブ。ここに もどってね。'));
+   }));
+   if(g.watch)put('watch',link(home+'tutor-lab/#watch/'+g.watch[0],'説明を みる ↗　'+g.watch[1],()=>open(c,'watch')));
+   if(g.practice)put('practice',link(g.practice[0],'ひとつずつ ↗　'+g.practice[1],()=>open(c,'practice')));
+   if(g.action==='back')put('back',b('きろくに もどる',()=>page('result')));
+   bar.append(primary);
+   if(options.length){
+     const more=el('div','','other-ways');more.append(el('small','ほかの えらび方'),...options);bar.append(more)
+   }
+   const registered=links[c];
+   const otherFilms=(registered?.films||[]).filter(id=>id!==g.watch?.[0]);
+   if(otherFilms.length){
+     const library=fold('同じ単元の ほかの 説明');
+     for(const id of otherFilms){
+       const label=registered.names?.[registered.films.indexOf(id)]||name(n);
+       library.append(link(home+'tutor-lab/#watch/'+id,'説明を みる ↗　'+label,()=>open(c,'watch')));
+     }
+     bar.append(library)
+   }
+   const event=a.events.findLast(e=>e.c===c);
+   if(event?.type==='visit'&&event.source==='map-open'&&event.offset===a.log.length&&rows.has(c)){
+     const note=el('div','','other-ways');
+     note.append(el('small','ひらいただけなら、そのままで いいよ。'),b('お手本で 練習した',()=>{
+       a.events.push({type:'practice',source:'map-support',via:event.via,c,at:Date.now(),offset:a.log.length});
+       save();render()
+     }));
+     primary.append(note)
+   }
+   if(bar.querySelector('a'))bar.append(el('small','↗ は べつの タブ。見たら ここに もどってね。'));
+   if(m.view==='teacher'&&g.specific)bar.append(el('small','この答えに対する見直し候補です。誤りの原因は未確定です。'));
    return bar
  }
  function center(n){
    const c=n.code,z=state(c),root=el('div','','focus-node '+z.key);
    root.dataset.code=c;
    root.append(el('small',grade(n)+'　'+areas[area(n)]+'　'+z.mark+' '+z.label),el('h2',name(n)));
-   if(c===rec.code)root.append(line(rec.why));
-   if(z.key==='star')root.append(line('べつの 日も できたね！'));
-   const read=audio(name(n)+'。'+z.label+'。'+(c===rec.code?rec.why:''));
+   const g=plan(n);
+   if(z.key==='inferred')root.append(line('ほかの 問題からの 予想だよ。ここは まだ ためしていないよ。','hint'));
+   if(z.key==='prior')root.append(line('前の きろくだよ。今回は まだ ためしていないよ。','hint'));
+   const read=audio(name(n)+'。'+z.label+'。'+g.why+'。'+(g.action==='watch'?g.watch[1]:g.action==='practice'?g.practice[1]:''));
    root.append(resources(n));if(read)root.append(read);
    return root
  }
  function near(){
+   const last=net.by.get(s.mapPath?.at(-1));
+   if(last&&last.code!==current.code&&rows.has(last.code)){
+     emit(b(last.code===rec.code?'おすすめに もどる':'← '+grade(last)+'の「'+name(last)+'」へ もどる',()=>{s.mapPath.pop();jump(last.code)},'trail'))
+   }
    emit(center(current));
    const {edges,peers}=net.local(m.code,rows);
    if(edges.length){
@@ -85,7 +125,8 @@ export function showMap({s,p,net,links,save,page,render,el,add,b,line,title,acti
      for(const c of peers)grid.append(item(c));
      emit(el('h2','ほかに えらべる ところ'),grid)
    }
-   if(m.code!==rec.code)emit(b('おすすめに もどる',()=>jump(rec.code)))
+   if(m.code!==rec.code&&last?.code!==rec.code)emit(b('おすすめに もどる',()=>{s.mapPath=[];jump(rec.code)}));
+   emit(line('線は 学びの つながり。どこからでも えらべるよ。','tags'))
  }
  function islands(){
    const grid=el('div','','tiles');
@@ -113,11 +154,14 @@ export function showMap({s,p,net,links,save,page,render,el,add,b,line,title,acti
    for(const x of [...net.by.values()].sort((a,b)=>(a.grade||7)-(b.grade||7))){
      const o=el('option',grade(x)+' '+areas[area(x)]+' / '+x.title);o.value=x.code;o.selected=n.code===x.code;picker.append(o)
    }
-   picker.onchange=()=>jump(picker.value,'teacher');
+   picker.onchange=()=>{s.mapPath=[];jump(picker.value,'teacher')};
    emit(picker,el('h2',n.title),line(n.concept+' ／ '+n.code,'tags'),line(p.family(n.code).claim),
      line(r?rowLabel(r):'今回の範囲外','tone'));
    const opened=a.events.filter(e=>e.c===n.code&&e.source==='map-open').length;
-   if(opened)emit(line('教材リンクを開いた回数 '+opened+'。完了や正答は未確認。'));
+   if(opened){
+     const confirmed=a.events.filter(e=>e.c===n.code&&e.type==='practice'&&e.source==='map-support').length;
+     emit(line('教材の訪問 '+opened+'回。本人が練習を記録 '+confirmed+'回。完了や正答は未確認。'))
+   }
    emit(resources(n));
    for(const incoming of [true,false]){
      const edges=net.near.get(n.code).filter(e=>incoming?e.to===n.code:e.from===n.code);

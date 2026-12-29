@@ -84,7 +84,8 @@ try{
  await page.reload();
  await finish.waitFor();
  const summary=await page.locator('#view').innerText();
- assert.ok(summary.includes(pending.title+'は また こんど。'));
+ const pendingTile=page.locator('.ops > div').filter({hasText:pending.title});
+ assert.match(await pendingTile.innerText(),/まだ 出ていない/);
  assert.match(summary,/まだの ところは つぎの ときに/);
  assert.doesNotMatch(summary,/(?:全て|すべて|ぜんぶ).{0,12}確認済み|習得/);
  const stopped=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('step:teacher-depth:choice:1')));
@@ -110,7 +111,7 @@ try{
      await mapPage.getByRole('heading',{name:'じぶんの しま'}).waitFor();
      await mapPage.locator('[data-area=A]').press('Enter');
      await mapPage.locator('.spot[data-code=NCOUNT]').press('Enter');
-     await mapPage.getByRole('link',{name:/講義|おはなし|みる/}).first().waitFor();
+     await mapPage.getByRole('link',{name:/説明を みる/}).first().waitFor();
      console.log('PASS direct map, no horizontal overflow, touch/keyboard and lesson link at '+width+'px');
    }finally{await mapPage.close()}
  }

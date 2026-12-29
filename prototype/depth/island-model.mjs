@@ -55,8 +55,16 @@ export function badge(p,a,r,now=Date.now()){
  const [mark,label]=states[key];
  return {key,mark,label,bloom:['correct','pair','choicePair','later','star'].includes(key)&&r.correct>0}
 }
+function preview(p,a,c){
+ const copy=structuredClone(a);
+ // A map visit must not pull a different postponed item in front of an
+ // unfinished pair, or silently continue into another node.
+ if(copy.queue.length)copy.focus=[];
+ else if(c)copy.focus=copy.focus.filter(t=>p.of.get(t.id)===c);
+ p.resume(copy);return copy
+}
 export function recommendation(p,a,now=Date.now()){
- const copy=structuredClone(a);p.resume(copy);
+ const copy=preview(p,a);
  const next=p.plan(copy,now);
  if(next&&['later','repair','fresh'].includes(next.stage))return {code:p.of.get(next.id),why:next.why};
  const trouble=a.log.findLast(v=>['wrong','help'].includes(v.kind)&&!a.log.some(x=>x.c===v.c&&x.at>=v.at&&x.kind==='correct'));
@@ -68,11 +76,14 @@ export function recommendation(p,a,now=Date.now()){
 }
 export function checkRoute(p,a,c,now=Date.now()){
  if(a.offer||a.lesson||!p.family(c)?.grade||!(a.until?p.family(c).grade<=a.gradeLevel:p.family(c).grade===a.gradeLevel))return null;
- const copy=structuredClone(a);p.resume(copy);
+ const copy=preview(p,a,c);
  const t=p.plan(copy,now);
+ // A child may revisit an actual prerequisite without consuming postponed
+ // probes in another family. Never interrupt a pair already in progress.
+ if(!a.queue.length&&!a.due[c]&&a.events.some(e=>e.c===c&&isSupport(e))&&p.reserve(a,c,'repair').length)return 'pair';
  if(t&&p.of.get(t.id)===c&&(['later','repair','fresh'].includes(t.stage)||copy.queue.length))return 'resume';
- if(a.queue.length||a.focus.length||a.due[c])return null;
- if(a.events.some(e=>e.c===c&&isSupport(e))&&p.reserve(a,c,'repair').length)return 'pair';
+ if(a.queue.length||a.due[c])return null;
+
  if(p.available(a,c))return 'manual';
  if(p.reserve(a,c,'fresh').length)return 'pair';
  return null
@@ -80,6 +91,15 @@ export function checkRoute(p,a,c,now=Date.now()){
 export function beginCheck(p,a,c,now=Date.now()){
  const route=checkRoute(p,a,c,now);
  if(!route)throw Error('not_available');
+ // A deferred probe answered after the worked example cannot refute an
+ // earlier hypothesis. Keep its audit trail, not a redundant scheduled probe.
+ const pending=[],deferred=a.focus.splice(0);
+ for(const t of deferred){
+   if(route==='resume'&&!a.queue.length&&p.of.get(t.id)===c)a.focus.push(t);
+   else pending.push(t)
+ }
+ for(const t of pending)if(route==='pair'&&t.origin===c)
+   a.events.push({c,at:now,type:'replaced-by-pair',id:t.id});
  if(route==='manual'){p.inspect(a,c);a.limit=1}
  else{
    p.resume(a);
@@ -88,4 +108,62 @@ export function beginCheck(p,a,c,now=Date.now()){
      a.queue.unshift(...p.reserve(a,c,kind));a.limit=2
    }else a.limit=Math.max(1,a.queue.length)
  }
+ a.focus.push(...pending.filter(t=>route!=='pair'||t.origin!==c))
+}
+// The branch is a suggested place to look, never a misconception label.
+// Only the reviewed, versioned anchor can select an error-specific resource.
+export const reviewedStops={
+ G4B2DIV:{id:'G4B2DIV-1',edition:11,base:['midzero','商の とちゅうの 0'],cases:{
+  H1:['midzero','商の とちゅうの 0','division-column/5','商の 途中や 最後に 0を 書く','商の 十の位に 0を 書くところを 見よう。'],
+  H2:['divpen','わり算の 筆算','division-column/3','あまりの 右へ 次の 数を おろす','十の位の あまりと、つぎに おろす 数を いっしょに 見よう。']}},
+ G3MCOL:{id:'G3MCOL-1',edition:12,base:['tensrow','2だん目の ばしょ'],cases:{
+  H1:['tensrow','2だん目の ばしょ','written-multiply/7','十の位の 段を 一つ 左から 書く','十の位を かけた 数を 書く ばしょを 見よう。'],
+  H2:['addrows','2だんを 足すわけ','written-multiply/8','二つの 部分積を 足す','1だん目と 2だん目を 合わせる わけを 見よう。']}},
+ G5B2MUL:{id:'G5B2MUL-1',edition:14,base:['tinysquare','小数 かける 小数'],cases:{
+  H1:['tinysquare','小数 かける 小数','decimal-multiplication/1','整数にしてかけ、積の位を戻す','右の数を 何倍にしたかも 見てみよう。'],
+  H2:['tinysquare','小数 かける 小数','decimal-multiplication/4','積の小数点の位置を決める','左の数の 小数点を 動かした分も 見てみよう。']}},
+ B:{id:'B1',edition:0,base:['subpen','ひき算の ひっ算'],cases:{
+  H1:['subpen','ひき算の ひっ算',null,null,'一のくらいで ひけない ときは、十のたばを 1つ ほどくよ。'],
+  H2:['subpen','ひき算の ひっ算',null,null,'十のたばを 1つ ほどくと、のこりは 何たばかな。図で 見よう。']}},
+ F:{id:'F1',edition:0,base:['fraction','分数の たし算'],cases:{
+  H1:['fraction','分数の たし算',null,null,'同じ 大きさの ひと切れに そろえる 図を 見よう。'],
+  H2:['fraction','分数の たし算',null,null,'線を ふやすと、何こ分に なるかも 変わるよ。']}},
+ // The registered videos cover 0/1 division and crossing 10, not 32÷8 and 6+3.
+ DFACT:{base:[]},ADD:{base:[]},
+ CAPUNIT:{base:['litre','1Lと dL']}
+};
+export function guide(p,a,c,entry,key,now=Date.now()){
+ const f=p.family(c),spec=reviewedStops[c],r=a.log.findLast(x=>x.c===c);
+ const supported=a.events.findLast(e=>e.c===c&&isSupport(e)&&e.source==='map-support'&&
+   (e.offset!=null?e.offset>a.log.findLastIndex(x=>x.c===c):!r||e.at>r.at));
+ const match=r?.kind==='wrong'&&r.matches?.length===1&&!r.part&&r.id===spec?.id&&r.edition===spec.edition&&
+   (p.q(r.id)?.edition||0)===spec.edition?spec.cases?.[r.matches[0]]:null;
+ const hint=match||(c==='CAPUNIT'&&r&&p.q(r.id)?.prompt?.includes('mL')?['milli','mLと dL']:spec?.base);
+ const ids=entry?.films||[];
+ const film=hint?hint[0]:ids.length===1?ids[0]:null;
+ const watch=film&&ids.includes(film)?[film,hint?.[1]||entry.names?.[ids.indexOf(film)]||f.title]:null;
+ let practice=entry?.practice;
+ if(match?.[2]&&practice&&f.quantityReview?.stages?.includes(match[2])){
+   const url=new URL(practice[0]);
+   if(url.searchParams.get('topic')===f.topic){url.hash=match[2];practice=[url.href,match[3]]}
+ }
+ const route=checkRoute(p,a,c,now);
+ const choice=(action,why)=>({action,why,watch,practice,route,specific:!!match});
+ if(key==='outside')return choice('back','今回は 学年の 範囲外です。');
+ if(route==='resume'&&a.queue.some(t=>p.of.get(t.id)===c&&['fresh','repair'].includes(t.stage)))
+   return choice('check','べつの 問題の つづきだよ。自分で ためしてみよう。');
+ if(supported&&route)return choice('check',route==='pair'?'お手本を 見たら、べつの 2問で ためそう。':'教材から もどったら、つづきの 問題を ためそう。');
+ if(key==='held'||r?.kind==='held')return choice('back','今は あとまわしで いいよ。まちがいには 入りません。');
+ if(key==='star'||key==='later')return choice('back','日を おいても できたね。今日は ここまででも いいよ。');
+ if(a.due[c]>now)return choice('back','べつの 2問が できたよ。つぎは '+new Date(a.due[c]).toLocaleDateString('ja-JP')+' に 見なおそう。');
+ if(route==='resume'&&a.due[c]<=now)return choice('check','日を おいて もう1問。お手本を 見る前に ためせるよ。');
+ if(['wrong','mixed','help'].includes(key)||r?.kind==='wrong'){
+   if(watch)return choice('watch',match?.[4]||'まず お手本で やり方を 見よう。');
+   if(practice)return choice('practice','ひとつずつで やり方を 見ながら 練習しよう。');
+ }
+ if(route)return choice('check',route==='manual'?'まず 1問。こまったら「おしえて」を おしてね。':
+   route==='pair'?'ちがう 2問でも ためしてみよう。':'つづきの 問題に もどれるよ。');
+ if(watch)return choice('watch','やり方を お手本で 見られるよ。');
+ if(practice)return choice('practice','ひとつずつで 練習できるよ。');
+ return choice('back','今は ここまで。きろくから つづけよう。')
 }

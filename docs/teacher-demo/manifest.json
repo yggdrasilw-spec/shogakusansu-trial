@@ -138,16 +138,16 @@
       "sha256": "073a67fc1405eb91471411d870d0f9cf90d07b91874cde51713ad50bfb983048"
     },
     "choice-ui.mjs": {
-      "bytes": 23219,
-      "sha256": "58afa39413ff6faec1a93a3c95956a6864cb7aaa05ac9c6743c33e8a98cd7f39"
+      "bytes": 25869,
+      "sha256": "eda5aa93a5a01b24a698c4ed66d85ca3aa5d040bf43ff32cc3f03c6831c91374"
     },
     "choice-words.mjs": {
       "bytes": 5289,
       "sha256": "0ac98b1c0681e8737834df72392eebfabd107d5c70b04f5f24fdd9cf804622b2"
     },
     "choice.html": {
-      "bytes": 5925,
-      "sha256": "124a669fa58786926e5cda9f499dd0d4d661dbd47ea095537893f62269561820"
+      "bytes": 6705,
+      "sha256": "dd7864bd6a6a77b0dd6e48a8e81003488d9fa5a28b906a91afda435da03af503"
     },
     "courses.mjs": {
       "bytes": 4777,
@@ -186,16 +186,16 @@
       "sha256": "1cf5288b252f0bab2b9022c87077303e695c8b5c78ea7d9a7df3e070ec491ea1"
     },
     "island-links.json": {
-      "bytes": 47370,
-      "sha256": "c8afed64251563558a7b3c9cf289d0accc5651ad58349d22620b38fd7fbec5b8"
+      "bytes": 60896,
+      "sha256": "8ad9eee9f8d86b0a255e329be7a88b1edbd40496ac1a5aa7bee58d08ca2c7fb8"
     },
     "island-model.mjs": {
-      "bytes": 4917,
-      "sha256": "bbc70a987c443aeaf8715f3b0b512aca0dfcbb85dfec086187a22c3d85220b0c"
+      "bytes": 11099,
+      "sha256": "22ec135a8fa4d28226e3c799b21391250e55348a11d52f3272c9c4692a2e86be"
     },
     "island-ui.mjs": {
-      "bytes": 9262,
-      "sha256": "27d80b56d7edbf846ddd981f1962fec70b704721ea3fc769b3cb336f7322e59c"
+      "bytes": 11250,
+      "sha256": "5c3e818b83cfb15fb9c4ed5f0702e82fe9cd03aa6c9071c4c18057286f6c84ae"
     },
     "mixed.mjs": {
       "bytes": 9723,
@@ -212,6 +212,10 @@
     "neutral-routes.mjs": {
       "bytes": 12206,
       "sha256": "80939e13bb6ddf9cfcccb4f7a657e74776832fa1fd30856c7b1a8f5cd198d3fc"
+    },
+    "operation-samples.mjs": {
+      "bytes": 3018,
+      "sha256": "faad5c5f6f3d7c08b8cd56719c2f6f63e9b6c3a5f68fdbe0cc33d6cc036bdd59"
     },
     "order.mjs": {
       "bytes": 4580,

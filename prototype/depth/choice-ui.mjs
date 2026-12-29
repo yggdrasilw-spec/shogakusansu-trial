@@ -1,3 +1,4 @@
+import {samples,choose,signs,differences,markDifference} from './operation-samples.mjs';
 import {acceptCorrect,markCorrectHeading,soundSetting,stopCorrectSound} from '../checkup/correct-feedback.mjs';
 import {network} from './island-model.mjs';
 import {showMap} from './island-ui.mjs';
@@ -45,7 +46,7 @@ function audio(text){
 }
 function home(){
  add(title(mapFirst?'ちずで みる 学年は？':'どの 学年で ためす？'),
-     line(mapFirst?'学年を えらんで、気になる ところを ひらこう。':'はじめは 5もんまで。とちゅうで やすめます。'));
+     line(mapFirst?'学年を えらんで、気になる ところを ひらこう。':'はじめは 5もんまで。計算は あとで 1もんずつ えらべます。とちゅうで やすめます。'));
  add(b(mapFirst?'もんだいから はじめる':'まなびの ちずを みる',()=>{mapFirst=!mapFirst;render()}));
  let old;
  try{old=JSON.parse(localStorage.getItem(laterKey))}catch{}
@@ -232,6 +233,49 @@ function rowLabel(r){
  if(more[r.status])parts.push(more[r.status]);
  return parts.join(' ／ ')||'・ 未確認'
 }
+function operationPanel(done=false){
+ const a=s.a,rows=samples(a);
+ const box=el('div','','operation');
+ box.append(el('strong','計算だけの もんだい'));
+ if(!rows.length){
+   const c=['ADD','B','G3FSUM'][s.g-1],r=a.log.findLast(x=>x.id===p.anchor(c));
+   box.append(line((p.calculation(a)?.title||p.family(c).title)+'　'+(r?signs[r.kind]:'まだ 出ていない'),'tags'));
+   return box
+ }
+ const tried=rows.filter(r=>r.state==='correct'||r.state==='wrong').length;
+ box.append(line(tried?'下の計算で 答えたのは '+tried+'つ。':'下の計算は まだ 答えていません。','tags'));
+ const list=el('div','','ops');
+ for(const r of rows){
+   const tile=el('div');tile.append(el('strong',r.op+' '+r.title),el('small',r.state==='unseen'?'まだ 出ていない':r.label));list.append(tile)
+ }
+ box.append(list);
+ if(a.differences?.length)box.append(el('small','別わくの ひき算　'+a.differences.map(x=>signs[x.kind]+(x.afterExample?'（例を見たあと）':'')).join(' → ')));
+ box.append(el('small','式を つくる力や、筆算の やり方・速さは 別です。'));
+ if(!done&&p.initialDone(a)){
+   const calc=p.calculation(a);if(calc)box.append(el('br'),b(calc.title+'を 1もん',()=>{p.chooseCalculation(a);page('run')},'go'));
+   const available=rows.filter(r=>r.available&&r.id!==p.calculation(a)?.id&&!a.due[p.of.get(r.id)]);
+   if(available.length){
+     const menu=fold('ほかの 計算を 1もん えらぶ');
+     for(const r of available)menu.append(b(r.title,()=>page(choose(p,a,r.id))));
+     box.append(menu)
+   }
+ }
+ return box
+}
+function difference(){
+ const a=s.a,row=s.diffResult;
+ if(row){
+   const q=differences.find(x=>x.id===row.id);
+   const h=title(names[row.kind]);if(row.kind==='correct')markCorrectHeading(h);
+   add(h,line(q.prompt),row.kind==='held'?line('保留です。まちがいに 入りません。'):line('答え　'+q.answer+'。'+q.why,'tone'));
+   if(a.differences.length===1)add(b('べつの 数で ためす',()=>{delete s.diffResult;render()}));
+   add(b('つぎへ',()=>{delete s.diffResult;page('result')},'go'));return
+ }
+ const q=differences[a.differences?.length||0];
+ if(!q)return page('result');
+ add(el('small','別わくの ひき算 ・ 自分で えらんだ 1問'),title(q.prompt),audio(q.prompt));
+ form(null,(v,r)=>{s.diffResult=markDifference(a,v,r);if(s.diffResult.kind==='correct')acceptCorrect();render()},{fraction:true})
+}
 function checkpoint(){
  const a=s.a,res=p.summary(a),calc=p.calculation(a);
  const tryMore=structuredClone(a);p.resume(tryMore);
@@ -266,14 +310,15 @@ function checkpoint(){
    if(r.help)flags.push('＋ お手本');
    if(!r.visited)flags.push(r.previous?'今日は まだ（前の記録）':r.needsNew?'未出題・新しい問が必要':'まだ 見ていない');
    if(!flags.length)flags.push('一部だけ');
-   const div=el('div');div.append(el('span',r.name),el('span',flags.join('・')));coverage.append(div)
+   const div=el('div');div.append(el('span',({G4DECUNIT:'小数の位',G5B2MULT:'倍数の順番',G6FMULINT:'分数×整数'})[r.code]||r.name),el('span',flags.join('・')));coverage.append(div)
  }
- add(coverage,line('この5つで 答えたのは '+reach.direct+'つ。\nほかの 内容も あります。','tags'));
+ add(coverage,line('この5つで 答えたのは '+reach.direct+'つ。全体の一部です。','tags'));
  if(reach.remaining.length&&!a.queue.length)add(b('のこり '+reach.remaining.length+'つを 見る',()=>{p.continueSurvey(a);page('run')},'go'));
- if(calc)add(line(calc.title+'は まだです。計算も ためしたいときに。'),b(calc.title+'を 1もん',()=>{p.chooseCalculation(a);page('run')},'go'));
+ add(operationPanel());
+ if(calc&&s.g<4)add(b(calc.title+'を 1もん',()=>{p.chooseCalculation(a);page('run')},'go'));
  add(b('きょうは おわる',()=>page('done')));
  add(b(s.returnCode?'ちずに もどる':'まなびの ちず',()=>{
-   if(s.returnCode)s.map={view:'near',code:s.returnCode};else delete s.map;
+   if(s.returnCode)s.map={view:'near',code:s.returnCode};else {delete s.map;delete s.mapPath;}
    delete s.returnCode;page('map')
  }));
  if(!s.words||s.words.feedback||wordQuestion(s.words))add(b(s.words?'お話の つづき':'お話から 式を つくる',()=>{s.words??=beginWords(s.g);page('word')}));
@@ -313,7 +358,7 @@ function word(){
  add(b('きろくへ もどる',()=>page('result')))
 }
 function render(){
- if(s?.screen!=='feedback'&&!(s?.screen==='word'&&s.words.feedback))stopCorrectSound();
+ if(!s?.diffResult&&s?.screen!=='feedback'&&!(s?.screen==='word'&&s.words.feedback))stopCorrectSound();
  window.speechSynthesis?.cancel();out.replaceChildren();
  if(!s)home();
  else{
@@ -328,10 +373,11 @@ function render(){
        }))
      }else add(line('前の記録だけで とばせる ところは ありません。見た問題は できるだけ 別の問題に かえます。'));
      add(b('はじめる',()=>page('run'),'go'))
-   }else if(s.screen==='done'){
+   }else if(s.screen==='difference')difference();
+   else if(s.screen==='done'){
      add(title('きょうは ここまで'),line('おつかれさま。まだの ところは つぎの ときに。'),
        line(s.keep?'この端末に 保存しています。':'このタブを とじるまで 記録が のこります。'),
-       p.calculation(s.a)&&line(p.calculation(s.a).title+'は また こんど。','tone'),
+       operationPanel(true),
        (p.reach(s.a).unseen>0)&&line('はじめの5つの うち、まだ 見ていないのは '+p.reach(s.a).unseen+'つ。'),
        b('きろくへ もどる',()=>page('result')),b('保存の せってい',pause))
    }else if(s.screen==='pause'){
@@ -344,7 +390,7 @@ function render(){
          catch{document.querySelector('#storage').textContent='この端末には 保存できません。';return}
          s.keep=true;if(!persist())s.keep=false;render()
        }));
-     if(!s.a.offer&&!s.a.lesson&&s.back!=='feedback')add(b('ここまでの きろく',()=>page('result')))
+     if(!s.a.offer&&!s.a.lesson&&s.back!=='feedback'&&s.back!=='difference')add(b('ここまでの きろく',()=>page('result')))
    }else if(s.screen==='feedback')feedback();
    else if(s.screen==='map')showMap({s,p,net,links,save,page,render,el,add,b,line,title,action,fold,rowLabel,audio});
    else if(s.screen==='word')word();

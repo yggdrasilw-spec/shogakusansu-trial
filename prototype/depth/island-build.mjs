@@ -1,14 +1,35 @@
-// Read-only bridge to the existing topic / tutor registers. Run after integrating a lecture batch.
+// Keep routes tied to the actual player. Read literal fields only, never run page script.
 import {readFileSync,writeFileSync} from 'node:fs';
 import {bank} from './catalog.mjs';
 import links from '../../docs/sansu-db-links.js';
 import {resolvedPracticeStep} from '../checkup/batches.mjs';
 const file=name=>readFileSync(new URL(name,import.meta.url),'utf8');
-const coverage=new Map(file('../../tutor-lab/LECTURE-COVERAGE.tsv').trim().split(/\r?\n/).slice(1).map(r=>{
- const cols=r.split('\t');return [cols[0],cols[9]?.split(/\s*／\s*/).filter(Boolean)||[]]
-}));
-const html=file('../../docs/tutor-lab/index.html');
-export function register(){
+const sources=()=>({
+ html:file('../../docs/tutor-lab/index.html'),
+ tsv:file('../../tutor-lab/LECTURE-COVERAGE.tsv')
+});
+export function register({html,tsv}=sources()){
+ const sets=new Map(bank.families.map(f=>[f.target,[]])),titles=new Map();
+ const series=html.split('const shows=[')[1]?.split('].map(([id,concept,')[0];
+ if(!series||!series.trim())throw Error('missing player catalogue');
+ for(const line of series.trim().split(/\r?\n/)){
+   if(!line.trim()||line.trim().startsWith('//'))continue;
+   const match=line.trim().match(/^\[\s*['"]([a-z0-9_-]+)['"],\s*['"]([a-z0-9_-]+)['"],\s*['"]([^'"]+)['"],\s*['"]([^'"]+)['"]/);
+   if(!match)throw Error('unknown catalogue layout '+line.slice(0,42));
+   const [,id,concept,title,sub]=match;
+   if(titles.has(id)||!sets.has(concept))throw Error('ambiguous or unregistered '+id);
+   titles.set(id,title+' ・ '+sub);sets.get(concept).push(id)
+ }
+ if(tsv){
+   const seen=new Set();
+   for(const row of tsv.trim().split(/\r?\n/).slice(1)){
+     const cols=row.split('\t'),concept=cols[0];
+     const declared=(cols[9]||'').split(/\s*／\s*/).filter(Boolean);
+     if(seen.has(concept)||JSON.stringify(declared)!==JSON.stringify(sets.get(concept)))throw Error('check lecture coverage for '+concept);
+     seen.add(concept)
+   }
+   if(seen.size!==sets.size)throw Error('incomplete inventory')
+ }
  const rows={};
  for(const f of bank.families){
    const r=rows[f.code]={};
@@ -17,13 +38,21 @@ export function register(){
      const url=new URL(links.appUrl(step[0],f.topic));
      url.searchParams.set('via','map');r.practice=[url.href,step[1]]
    }
-   if(!coverage.has(f.target))throw Error(f.code);
-   for(const film of coverage.get(f.target)){
-     if(!/^[a-z0-9_-]+$/.test(film)||!new RegExp("['\"]"+film+"['\"]\\s*,\\s*['\"]"+f.target+"['\"]").test(html))throw Error(film);
-     (r.films??=[]).push(film)
-   }
+   const films=sets.get(f.target);
+   if(films.length){r.films=films;r.names=films.map(x=>titles.get(x))}
  }
  return rows
 }
 export const serialize=rows=>'{\n'+Object.entries(rows).map(([k,v])=>'  '+JSON.stringify(k)+':'+JSON.stringify(v)).join(',\n')+'\n}\n';
-if(process.argv.includes('--write'))writeFileSync(new URL('island-links.json',import.meta.url),serialize(register()));
+
+export const total=rows=>Object.values(rows).reduce((s,x)=>s+(x.films?.length||0),0);
+if(process.argv.includes('--write')||process.argv.includes('--check')){
+ const next=register();
+ const old=JSON.parse(file('island-links.json'));
+ const count=total(next);
+ if(count<total(old))throw Error('refusing to silently remove registered lectures');
+ const encoded=serialize(next);
+ if(process.argv.includes('--write'))writeFileSync(new URL('island-links.json',import.meta.url),encoded);
+ else if(serialize(old)!==encoded)throw Error('stale learning map');
+ console.log('map lectures',count,'concepts with explanations',Object.values(next).filter(x=>x.films).length)
+}

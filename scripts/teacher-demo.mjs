@@ -14,7 +14,7 @@ const runtimeFiles = [
   'catalog.json', 'choice-flow.mjs', 'choice-ui.mjs', 'choice-words.mjs', 'choice.html', 'courses.mjs', 'early-content.mjs', 'early-lab.mjs', 'early-pictures.mjs',
   'early.html', 'early.mjs', 'engine.mjs', 'examples.mjs', 'index.html',
   'island-links.json', 'island-model.mjs', 'island-ui.mjs',
-  'mixed.mjs', 'neutral-extra.mjs', 'neutral-probes.mjs', 'neutral-routes.mjs', 'order.mjs', 'practice.mjs', 'q.mjs', 'response-feedback.mjs', 'scenario-policy.mjs', 'stories.html', 'stories.mjs',
+  'mixed.mjs', 'neutral-extra.mjs', 'neutral-probes.mjs', 'neutral-routes.mjs', 'operation-samples.mjs', 'order.mjs', 'practice.mjs', 'q.mjs', 'response-feedback.mjs', 'scenario-policy.mjs', 'stories.html', 'stories.mjs',
   'three.html', 'ui.mjs', 'upper-guides.mjs', 'upper-stories.mjs', 'upper-visual.mjs', 'upper.html', 'upper.mjs',
 ];
 const presentationFiles = ['correct-feedback.mjs'];

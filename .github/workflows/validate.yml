@@ -15,4 +15,4 @@ jobs:
           python-version: '3.12'
       - run: node scripts/verify.mjs
       - run: node scripts/ui-regression.cjs
-      - run: node --test prototype/depth/test.mjs prototype/depth/grade-test.mjs prototype/depth/early-test.mjs prototype/depth/upper-test.mjs prototype/depth/neutral-test.mjs prototype/depth/scenario-test.mjs prototype/depth/choice-test.mjs prototype/depth/choice-coverage-test.mjs prototype/depth/island-test.mjs prototype/depth/choice-acceptance.test.mjs
+      - run: node --test prototype/depth/test.mjs prototype/depth/grade-test.mjs prototype/depth/early-test.mjs prototype/depth/upper-test.mjs prototype/depth/neutral-test.mjs prototype/depth/scenario-test.mjs prototype/depth/choice-test.mjs prototype/depth/choice-coverage-test.mjs prototype/depth/island-test.mjs prototype/depth/choice-acceptance.test.mjs prototype/depth/operation-test.mjs prototype/depth/island-guidance-test.mjs
