@@ -29,6 +29,8 @@ module.exports = {
       paths: { math: ['prototype/depth/', 'docs/teacher-demo/', 'scripts/teacher-demo.mjs'] } },
     { id: 'checkup-correct-feedback', app: 'math', script: 'prototype/depth/correct-feedback-browser.mjs',
       paths: { math: ['prototype/checkup/correct-feedback.mjs', 'prototype/checkup/ui.mjs', 'prototype/depth/correct-feedback-browser.mjs', 'docs/checkup/', 'docs/teacher-demo/'] } },
+    { id: 'teacher-demo-choice', app: 'math', script: 'prototype/depth/choice-release-browser.mjs',
+      paths: { math: ['prototype/depth/choice', 'prototype/depth/island', 'docs/teacher-demo/', ...lecture] } },
     { id: 'learning-guide', app: 'practice', smoke: true, script: 'tests/neutral-learning-guide-browser.cjs',
       paths: { practice } },
     { id: 'supported-retry', app: 'practice', script: 'tests/measure-exchange-support-browser.cjs', paths: { practice } },

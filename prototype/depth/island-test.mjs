@@ -1,0 +1,79 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {bank} from './catalog.mjs';
+import {childPilot} from './choice-flow.mjs';
+import {days} from './engine.mjs';
+import {network,badge,areas,area,checkRoute,beginCheck,recommendation} from './island-model.mjs';
+import {serialize,register} from './island-build.mjs';
+const read=f=>readFileSync(new URL(f,import.meta.url),'utf8').replaceAll('\r','');
+const {graph}=JSON.parse(read('catalog.json')),net=network(graph),t=1800000000000;
+test('map edges are real and the neighbourhood uses only tested grades; no invented line for isolated cards',()=>{
+ assert.equal(net.by.size,260);
+ assert.equal(graph.reduce((n,x)=>n+x.incoming.length,0),419);
+ for(let g=1;g<=6;g++)for(const through of [false,true]){
+   const p=childPilot(bank,g,graph),a=p.start(through,'wide',t);
+   const scope=new Set(p.summary(a,t).rows.map(r=>r.code));
+   assert.ok(scope.has(recommendation(p,a,t).code));
+   assert.equal(scope.size,graph.filter(n=>n.grade&&(through?n.grade<=g:n.grade===g)).length);
+   for(const c of scope){
+     const n=net.by.get(c),{edges,peers}=net.local(c,scope);
+     assert.ok(n.grade&&areas[area(n)]);assert.equal(n.concept,p.family(c).target);
+     const codes=[c,...edges.map(e=>e.code),...peers];
+     assert.ok(codes.length>=5&&codes.length<=7&&codes.every(x=>scope.has(x)));
+     assert.equal(codes.length,new Set(codes).size);
+     for(const e of edges)assert.ok(net.by.get(e.to).incoming.some(([from,k])=>e.from===from&&e.kind===k));
+     for(const x of peers)assert.ok(!net.near.get(c).some(e=>e.code===x))
+   }
+ }
+ assert.equal(net.near.get('ADDTRIO').length,0)
+});
+test('resources match the existing registered topic, lecture inventory and deployed player',()=>{
+ const links=register();assert.equal(read('island-links.json'),serialize(links));
+ assert.equal(Object.values(links).filter(x=>x.practice).length,248);
+ assert.equal(Object.values(links).filter(x=>x.films).length,198);
+ assert.equal(Object.values(links).reduce((total,x)=>total+(x.films?.length??0),0),204);
+ for(const n of graph){
+   const entry=links[n.code];
+   if(entry.practice){
+     const url=new URL(entry.practice[0]);assert.equal(url.hostname,'yggdrasilw-spec.github.io');
+     assert.equal(url.searchParams.get('topic'),bank.families.find(f=>f.code===n.code).topic);
+     assert.ok(url.hash.length>2)
+   }
+ }
+});
+test('each graded concept can be requested; never promote manual entry to an ancestor or an independent pair',()=>{
+ const p=childPilot(bank,6,graph);
+ for(const n of graph){
+   const a=p.start(true,'wide',t);
+   if(!n.grade){assert.equal(checkRoute(p,a,n.code,t),null);continue}
+   beginCheck(p,a,n.code,t);
+   const q=p.q(p.plan(a,t).id);assert.equal(q.id,n.primary);
+   const row=p.answer(a,q.id,q.answer,'',t);
+   assert.equal(row.kind,'correct');assert.equal(row.cued,true);
+   assert.deepEqual(a.due,{});
+   const res=p.summary(a,t);assert.equal(res.direct,1);
+   assert.ok(!res.rows.some(x=>x.status==='inferred'));
+   assert.equal(badge(p,a,res.rows.find(x=>x.code===n.code),t).key,'correct')
+ }
+});
+test('prior, inference, help, hold and a later clean observation remain distinct',()=>{
+ const p=childPilot(bank,1,graph),a=p.start(),c='NCOUNT';
+ const state=(s,now=t+days+10)=>badge(p,s,p.summary(s,now).rows.find(x=>x.code===c),now);
+ for(const status of ['inferred','unknown','held','help','wrong','mixed','part','prior']){
+   const mark=badge(p,a,{code:c,status:['part','prior'].includes(status)?'unknown':status,prior:status==='prior',partial:status==='part'});
+   assert.equal(mark.key,status);assert.ok(!mark.bloom)
+ }
+ a.events.push({type:'practice',source:'map-open',at:t,c});
+ assert.equal(state(a).key,'help');
+ beginCheck(p,a,c,t+1);
+ const hit=at=>{const q=p.q(p.plan(a,at).id);return p.answer(a,q.id,q.answer,'',at)};
+ hit(t+2);hit(t+3);assert.equal(state(a).key,'pair');
+ assert.equal(checkRoute(p,a,c,t+days+2),null);
+ beginCheck(p,a,c,t+days+4);hit(t+days+4);
+ assert.equal(state(a).key,'star');
+ for(const breakProof of [s=>s.log[0].cued=true,s=>s.log[1].part=true,s=>s.log[1].edition++,
+   s=>s.log[2].at=t+days,s=>s.log[2].id=s.log[1].id,s=>s.events.push({type:'practice',at:t+4,c})]){
+   const copy=structuredClone(a);breakProof(copy);assert.notEqual(state(copy).key,'star')
+ }
+});

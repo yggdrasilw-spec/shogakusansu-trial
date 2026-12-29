@@ -133,6 +133,22 @@
       "bytes": 144907,
       "sha256": "17c293185eedd807356b65781a30c7e406baea268aeb118b1537eddd146e7850"
     },
+    "choice-flow.mjs": {
+      "bytes": 6255,
+      "sha256": "109f435bc4a581f090e05b4a6b5619538f92545fc884a00bc583627e3aeb40c1"
+    },
+    "choice-ui.mjs": {
+      "bytes": 23219,
+      "sha256": "58afa39413ff6faec1a93a3c95956a6864cb7aaa05ac9c6743c33e8a98cd7f39"
+    },
+    "choice-words.mjs": {
+      "bytes": 5289,
+      "sha256": "0ac98b1c0681e8737834df72392eebfabd107d5c70b04f5f24fdd9cf804622b2"
+    },
+    "choice.html": {
+      "bytes": 5925,
+      "sha256": "124a669fa58786926e5cda9f499dd0d4d661dbd47ea095537893f62269561820"
+    },
     "courses.mjs": {
       "bytes": 4777,
       "sha256": "bc55e57b8244e7f865837dafa7b58f809dcdcf22d31257e5efa7edac45cf9493"
@@ -169,9 +185,33 @@
       "bytes": 2637,
       "sha256": "1cf5288b252f0bab2b9022c87077303e695c8b5c78ea7d9a7df3e070ec491ea1"
     },
+    "island-links.json": {
+      "bytes": 47199,
+      "sha256": "03be030b29020e4d0435365e6bf5094c2f8d5d529975249b6c58b2ad25a2583f"
+    },
+    "island-model.mjs": {
+      "bytes": 4928,
+      "sha256": "2457ccc962634fce082574ec490afae0e1d5ec5df7a430dfe67e9461ede77e2d"
+    },
+    "island-ui.mjs": {
+      "bytes": 9225,
+      "sha256": "95775f5c37444a3ec94549ab97f3b2f990ac952a910577174ae7d6032586d17b"
+    },
     "mixed.mjs": {
       "bytes": 9723,
       "sha256": "1914675029c0b9f07edb1754f54d98474444c01d41cee1b2920fd39bf1c29ead"
+    },
+    "neutral-extra.mjs": {
+      "bytes": 5513,
+      "sha256": "90da2cf303b9c9d5fcb59e56436c4480146fb12ce3094d8636445bbeeb94de9d"
+    },
+    "neutral-probes.mjs": {
+      "bytes": 12816,
+      "sha256": "2f64da0601d70c57c094185e913afe3cfd8954db4e506c43aba7003f0e3f83f5"
+    },
+    "neutral-routes.mjs": {
+      "bytes": 12206,
+      "sha256": "80939e13bb6ddf9cfcccb4f7a657e74776832fa1fd30856c7b1a8f5cd198d3fc"
     },
     "order.mjs": {
       "bytes": 4580,
@@ -188,6 +228,10 @@
     "response-feedback.mjs": {
       "bytes": 7881,
       "sha256": "997ae2ab2a18d4354c625748981f41680199a9bded97349e52d76e9c912edf03"
+    },
+    "scenario-policy.mjs": {
+      "bytes": 1387,
+      "sha256": "e048656d96ec62fa78c291e92d32ba7918e05fcbaa847086a220013f4466494b"
     },
     "stories.html": {
       "bytes": 3031,
