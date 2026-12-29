@@ -1,7 +1,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto')
 process.chdir(__dirname)
-const scripts=['components','lesson','lecture-data','teaching-parts','collections','measure-parts','measures','unit-scenes','fraction-scenes','whole-scenes','group-scenes','clock-scenes','length-scenes','area-scenes','scale-scenes','place-scenes','integer-scenes','fact-scenes','pencil-scenes','quotient-scenes','exchange-parts','exchange-scenes','decimal-parts','decimal-scenes','fraction-factor-scenes','fraction-anchor-scenes','fraction-step-scenes','geometry-scenes','space-scenes','orbit-scenes','fold-scenes','solid-scenes','rate-scenes','percent-scenes','ratio-scenes','change-scenes','stats-scenes','charts-scenes','record-scenes','product-scenes','story-scenes','addgroup-scenes','take-scenes','edge-scenes','bunch-scenes','unitstep-scenes','measurelink-scenes','unitview-scenes','shapeview-scenes','roundview-scenes','lecture-boards'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')
-const {sequence,shows,variants,mlDigits}=vm.runInNewContext(scripts+';({sequence,shows,variants,mlDigits})',{structuredClone})
+const scripts=['components','lesson','lecture-data','teaching-parts','collections','measure-parts','measures','unit-scenes','fraction-scenes','whole-scenes','group-scenes','clock-scenes','length-scenes','area-scenes','scale-scenes','place-scenes','integer-scenes','fact-scenes','pencil-scenes','quotient-scenes','exchange-parts','exchange-scenes','decimal-parts','decimal-scenes','fraction-factor-scenes','fraction-anchor-scenes','fraction-step-scenes','geometry-scenes','space-scenes','orbit-scenes','fold-scenes','solid-scenes','rate-scenes','percent-scenes','ratio-scenes','change-scenes','stats-scenes','charts-scenes','record-scenes','product-scenes','story-scenes','addgroup-scenes','take-scenes','edge-scenes','bunch-scenes','unitstep-scenes','measurelink-scenes','unitview-scenes','shapeview-scenes','roundview-scenes','division-talk','lecture-boards'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')
+const {sequence,shows,variants,mlDigits,divisionTalk}=vm.runInNewContext(scripts+';({sequence,shows,variants,mlDigits,divisionTalk})',{structuredClone})
 const examples=id=>shows.find(s=>s.id===id).examples
 const amounts=examples('together').map(([a,b,swap])=>swap?[b,a]:[a,b])
 assert.equal(JSON.stringify(amounts),'[[3,2],[3,2],[4,2]]')
@@ -731,6 +731,25 @@ for(const g of shows)for(const alt of variants[g.id]?[false,true]:[false])g.exam
  if(g.id==='count')assert(end.art.includes(value+'こ'))
  if(g.id==='ten')assert.equal(pieces(end,'gold'),10-value)
 })
-console.log({count,frames,clips:spoken.size})
+const amiLines=new Set()
+for(const value of examples('division')){
+ const talk=divisionTalk(value),[d,q]=value
+ assert.equal(talk.length,9)
+ for(const [i,f] of talk.entries()){
+  assert(f.caption&&f.spoken&&!/NaN|undefined/.test(f.art))
+  assert.equal(f.speaker,[0,4,8].includes(i)?'ami':'guide')
+  if(i<8)assert.equal((f.art.match(/data-piece="seed/g)||[]).length,d*q)
+  if(i===3)assert(f.art.includes('1人分は '+q+'こ'))
+  if(i===7)assert(f.art.includes(q+'組 できた'))
+  if(i===8)assert(f.art.includes(d*q+' ÷ '+d+' ＝ '+q))
+  if(f.speaker==='ami'){
+   assert(!spoken.has(f.spoken)||amiLines.has(f.spoken))
+   amiLines.add(f.spoken)
+  }
+  spoken.set(f.spoken,crypto.createHash('sha256').update((f.speaker==='ami'?'ami-v1:':'')+f.spoken).digest('hex').slice(0,12))
+ }
+}
+assert.deepEqual(new Set(require('./division-ami.json')),amiLines)
+console.log({count,frames,clips:spoken.size,dialogueExamples:2})
 if(process.argv.includes('--write'))fs.writeFileSync('lecture-lines.json',JSON.stringify(Object.fromEntries(spoken),null,2)+'\n')
 else assert.deepEqual(require('./lecture-lines.json'),Object.fromEntries(spoken))

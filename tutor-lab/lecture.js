@@ -251,9 +251,21 @@ const lecture=(()=>{
  }
  let show,index=0,part=0,other=false,frames=[],timer=0,playing=false,voice=true,generation=0,saying=false
  let animations=[],returnLesson
+ let dialogue=false,pausedLine=false,rest=null
+ const canTalk=()=>show?.id==='division'
+ function pauseTalk(){
+  if(!dialogue||saying||(!rest&&(audio.paused||!audio.onended)))return false
+  if(rest)rest.remaining=Math.max(0,rest.until-performance.now())
+  audio.pause()
+  clearTimeout(timer)
+  animations.forEach(a=>{if(a.playState==='running')a.pause()})
+  pausedLine=true;playing=false;controls()
+  return true
+ }
  const node=id=>document.getElementById(id)
  const data=(action,title)=>`<button type="button" data-movie="${action}">${title}</button>`
  function halt(){
+  pausedLine=false;rest=null
   generation++
   clearTimeout(timer)
   audio.onended=audio.onerror=null
@@ -264,7 +276,7 @@ const lecture=(()=>{
   animations.forEach(a=>a.cancel());animations=[]
  }
  function saveFrame(){
-  positions[show.id]={index,part,other,done:part===frames.length-1}
+  positions[show.id]={index,part,other,done:part===frames.length-1,...(dialogue?{dialogue:1,voice}:{})}
   positions.last=show.id
   try{localStorage.setItem(key,JSON.stringify(positions))}catch{}
  }
@@ -276,7 +288,7 @@ const lecture=(()=>{
   control.setAttribute('aria-pressed',String(voice))
  }
  function controls(){
-  node('filmPlay').textContent=playing?'とめる':last()?'はじめから':'▶ さいせい'
+  node('filmPlay').textContent=playing?'とめる':pausedLine?'▶ つづき':last()?'はじめから':'▶ さいせい'
   node('filmPlay').setAttribute('aria-pressed',String(playing))
   node('filmNext').disabled=last()
   node('filmNext').textContent=last()?'おわり':'つぎへ'
@@ -300,6 +312,14 @@ const lecture=(()=>{
   node('filmBoard').setAttribute('aria-label',f.caption)
   const caption=node('filmCaption')
   caption.textContent=f.caption
+  if(dialogue){
+   const child=f.speaker==='ami'
+   const speaker=node('speaker')
+   speaker.innerHTML=(child?amiFace:guideFace)+'<span>'+(child?'あみ':'先生')+'</span>'
+   speaker.dataset.role=f.speaker
+   caption.setAttribute('aria-label',(child?'あみ。':'先生。')+f.caption)
+   caption.setAttribute('aria-live',voice?'off':'polite')
+  }
   // Keep spoken fraction names together on a narrow display.
   caption.style.wordBreak=['farther','join','redivide','ribbon','boundary','unbundle','quotient','integers','reduce','common','order','faircut','halfmark','decimalmark','threeways','repeatfrac','sharefrac','blendfrac','splitprod','sidestick','fanopen','zeroray','straightcorners','slideguide','sidepairs','tilehalf','buildbox','needleturn','equalturn','rollrim','morelayers','foldpair','cubicstep','fanstrip','tripile','strawbox','edgegap','twocaps','wrapwalls','perbox','yardrate','pacecar','triptime','switchref','goalpct','warimark','findbase','endmark','frontback','samepack','splitpool','tblgrow','startgift','waterline','fixedshare','classmark','midpair','tallest','pollpair','tickgap','barcap','dotstack','dotspan','fruitrow','namegrid','bargap','dayrise','readtray','turntray','cuttray','tenpacks','storysign','storyop','backpart','boxstory','tilepair','twoarrivals','swapadd','pairfirst','takeout','stepmark','takepacks','clothpart','endrank','twoplaces','crosshundred','lengthgap','roweq','addrow','emptyplate','lastbox','retie','stride','fitband','gaprate','metreeye','sameedge','roadkm','watertrade','prefix','landunit','innerbox','roughgrid','crossmid','wholeturn','walkrim','pairedoff','nearstep','roundspan','enoughyen','nearprod'].includes(show.id)?'keep-all':''
   node('voiceStatus').textContent=''
@@ -406,6 +426,11 @@ const lecture=(()=>{
     if(forward&&!start&&part===1&&g.dataset.piece.startsWith('yenRow'))start=from.get(g.dataset.piece.split('_')[0]+'_0')
     if(forward&&show.id==='findbase'&&g.dataset.piece.startsWith('copy28'))start=from.get('quarter')
     if(!start||start.every((v,i)=>v===end[i]))continue
+    if(dialogue){
+     if(forward&&f.deal&&g.dataset.piece.startsWith('seed'))
+      dealTalk(g,start,end,show.examples[index][0],animations)
+     continue
+    }
     if(forward&&show.id==='goalpct'&&g.dataset.piece==='runner'){run28(g,start,end,animations);continue}
     if((show.id==='pacecar'||show.id==='triptime')&&g.dataset.piece.startsWith('car')){drive27(g,start,end,animations);continue}
     if(show.id==='pairfirst'&&other&&g.dataset.piece==='window36'){
@@ -535,11 +560,13 @@ const lecture=(()=>{
   function after(delay){
    if(finished||stamp!==generation)return
    finished=true;clearTimeout(timer)
-   timer=setTimeout(()=>{
+   const advance=()=>{
     if(stamp!==generation)return
     if(auto&&!last())jump(part+1,true)
     else{playing=false;controls()}
-   },delay)
+   }
+   if(dialogue)rest={advance,until:performance.now()+delay}
+   timer=setTimeout(advance,delay)
   }
   if(!voice){after(dwell);return}
   function fallback(){
@@ -551,6 +578,7 @@ const lecture=(()=>{
    try{
     const u=new SpeechSynthesisUtterance(current.spoken)
     u.lang='ja-JP';u.voice=v;u.rate=.88
+    if(dialogue&&current.speaker==='ami'){u.pitch=1.2;u.rate=.96}
     u.onend=()=>{if(stamp===generation){saying=false;after(1150)}}
     u.onerror=()=>after(dwell)
     timer=setTimeout(()=>after(0),Math.max(11000,dwell*2))
@@ -563,7 +591,7 @@ const lecture=(()=>{
   let failed=false
   const fail=()=>{if(!failed){failed=true;fallback()}}
   audio.src='./voice/'+clips[current.spoken]+'.mp3'
-  audio.onended=()=>after(875)
+  audio.onended=()=>after(dialogue?(current.hold?1500:current.speaker==='ami'?380:710):875)
   audio.onerror=fail
   timer=setTimeout(fail,16000)
   audio.play().catch(fail)
@@ -591,7 +619,8 @@ const lecture=(()=>{
   back.textContent=backToTape?'練習に もどる':'もくじ'
   back.onclick=backToTape?()=>{halt();location.assign(backToTape)}:leave
   halt()
-  frames=sequence(show,index,other)
+  film.classList.toggle('talking',dialogue)
+  frames=dialogue?divisionTalk(show.examples[index]):sequence(show,index,other)
   if(!Number.isInteger(part)||part<0||part>=frames.length)part=0
   const variant=variants[show.id]
   const tenfold=['growten','splitten'].includes(show.id)
@@ -609,10 +638,13 @@ const lecture=(()=>{
     ?data('practice','手を うごかす 練習')
     :`<a href="/sansu-hitotsuzutsu/?lecture=${show.id}${['pollpair','tickgap','barcap','dotstack','dotspan','fruitrow','namegrid','bargap','dayrise','readtray','turntray','cuttray','tenpacks','storysign','storyop','backpart','boxstory','tilepair','twoarrivals','swapadd','pairfirst','takeout','stepmark','takepacks','clothpart','endrank','twoplaces','crosshundred','lengthgap','roweq','addrow','emptyplate','lastbox','retie','stride','fitband','gaprate','metreeye','sameedge','roadkm','watertrade','prefix','landunit','innerbox','roughgrid','crossmid','wholeturn','walkrim','pairedoff','nearstep','roundspan','enoughyen','nearprod'].includes(show.id)?'&amp;topic='+show.topic:''}${practiceContext}#${cutYen?'rounding/2':show.route}">${cutYen?'切りすてを 使う':({slideguide:"平行な 線を 引く 練習",sidepairs:"四角形を 分ける 練習",tilehalf:"2まいを 合わせる 練習",buildbox:"1段ずつ 重ねる 練習",needleturn:"直径を 分ける 練習",equalturn:"頂点を 置く 練習",rollrim:"円周を はかる 練習",morelayers:"高さを 変える 練習",foldpair:"展開図を たどる 練習",cubicstep:"立方単位を かえる 練習",fanstrip:"扇形を ならべる 練習",tripile:"三角柱の 体積の 練習",strawbox:"箱の 辺や 面を 数える 練習",edgegap:"辺と 面を くらべる 練習",twocaps:"底面から 名前を えらぶ 練習",wrapwalls:"底面を つなぐ 練習",perbox:"1m²あたりの 人数を 見る 練習",yardrate:"同じ 広さで くらべる 練習",pacecar:"1秒あたりを 求める 練習",switchref:"もとを 入れかえる 練習",goalpct:"割合を 求める 練習",warimark:"小数と ％の 練習",findbase:"もとの 量を 求める 練習",endmark:"はしに 合う 割合を えらぶ",frontback:"比の 値を 求める 練習",samepack:"等しい 比を つくる 練習",splitpool:"ぜんぶを 分ける 練習",tblgrow:"何倍かを たしかめる",startgift:"はじめの 数を 見る 練習",waterline:"表の 組を 点に する 練習",classmark:"階級に 分ける 練習",midpair:"小さい順に 並べる 練習",tallest:"最も 多い 値の 練習",pollpair:"二組の 割合を 比べる 練習",tickgap:"目もりを 読む 練習",barcap:"棒の 高さを 合わせる 練習",dotstack:"点を 数える 練習",dotspan:"2組の 点を 比べる 練習",fruitrow:"えを ならべる れんしゅう",namegrid:"名前を 見て うつす 練習",bargap:"ちがいと 合計の 練習",dayrise:"変化と 差の 練習",readtray:"式に 合う 組を 作る 練習",turntray:"たての 列に かえる 練習",cuttray:"一つ分を 分ける 練習",tenpacks:"十の 束に 分ける 練習",storysign:"しきに あう おはなしを つくる",storyop:"お話に 合う 式を えらぶ",backpart:"ふえる 前の 数を さがす",boxstory:"はじめと ふえた 分に □を おく",tilepair:"ふたつを えらんで しきに",twoarrivals:"カードを 2かい うごかす",swapadd:"順番を かえて とる 練習",pairfirst:"二つを まとめて 何十を 作る",takeout:"とって のこりに しるし",stepmark:"めもりを たどって しるしを つける",takepacks:"十の たばで ひきざん",clothpart:"図を 見て □の 式を 書く",endrank:"はしと ばしょを えらぶ",twoplaces:"十と 一に かきこむ",crosshundred:"100の そばの ならび",lengthgap:"おなじ こまで はかる",roweq:"ひと列を えらんで 式にする",addrow:"ひと組 ふやす",emptyplate:"0や 1で たしかめる",lastbox:"あまりを どうするか 決める",retie:"ちがう まとまりを 作る",stride:"同じ はばで 進む",fitband:"何倍かを 式にする",gaprate:"差と 倍を 使い分ける",metreeye:"1mを おいて みる",sameedge:"長さを 直す",roadkm:"kmと mを かえる",watertrade:"水を うつす",prefix:"キロと ミリを くらべる",landunit:"aと haを かえる",innerbox:"内のりを 使う",roughgrid:"広さを 見積もる",nearstep:"四捨五入する",roundspan:"はんいを 見つける",enoughyen:"切り上げを 使う",nearprod:"積を 見積もる",crossmid:"対角線を くらべる",wholeturn:"のこりの 角を 出す",walkrim:"三角形に 分ける",pairedoff:"重なる 辺と 角を 見る",fixedshare:"同じ 積を たしかめる",triptime:"時間を 求める 練習",sidestick:"辺の 長さで 分ける 練習",fanopen:"角を 重ねる 練習",zeroray:"目もりを 読む 練習",straightcorners:"残りの 角を 求める 練習",repeatfrac:"分数に 整数を かける 練習",sharefrac:"一人分を 帯で たしかめる",blendfrac:"帯分数や 小数を 直す 練習",splitprod:"両方に かける 練習",faircut:"紙の 分け方を えらぶ",halfmark:"分母を そろえて くらべる",decimalmark:"分数を 小数に 直す",threeways:"長さ・商・割合を たしかめる",splitten:"10倍 → 10で わる 練習",ofset:"紙を 分ける 練習",crossgrid:"分子と 分母を かける 練習",howmany:"帯で はかる 練習",flipunit:"逆数を 使う 練習"})[show.id]||"手を うごかす 練習"}</a>`
   film.innerHTML=`<div class="filmline"><small>見て わかる 算数　れい ${index+1}</small><small id="filmProgress"></small></div>
+${canTalk()?'<div class="talkChoice">':''}
    <h1 tabindex="-1">${show.title}${other?'　'+(variant.heading||variant.name):''}</h1>
+   ${canTalk()?data('talk',dialogue?'いつもの 説明':'あみと 先生の 会話')+'</div>':''}
    <div class="sheet"><div class="stepmarks" id="filmSteps" aria-hidden="true"></div>
    <svg id="filmBoard" viewBox="0 0 400 228" role="img"></svg>
-   <p id="filmCaption" aria-live="polite"></p></div>
+   ${dialogue?'<div class="speechStrip"><div id="speaker" aria-hidden="true"></div>':''}
+   <p id="filmCaption" aria-live="polite"></p>${dialogue?'</div>':''}</div>
    <div class="transport"><button type="button" id="filmPrev" data-movie="prev">もどす</button>
    <button type="button" id="filmPlay" data-movie="play" class="primary"></button>
    <button type="button" id="filmNext" data-movie="next">つぎへ</button></div>
@@ -644,6 +676,8 @@ const lecture=(()=>{
   show=lesson
   returnLesson=parent&&variants[parent]?.base===key&&parent!==key?byId(parent):null
   const saved=positions[key]
+  dialogue=canTalk()&&saved?.dialogue===1&&!returnLesson
+  if(dialogue&&typeof saved.voice==='boolean')voice=saved.voice
   index=Number.isInteger(saved?.index)&&show.examples[saved.index]!==undefined?saved.index:0
   const query=new URLSearchParams(location.search)
   const fromPractice=query.get('return')==='practice'
@@ -661,17 +695,42 @@ const lecture=(()=>{
   if(!cmd||!show)return
   if(cmd==='backTape')return back.click()
   if(cmd==='home')return leave()
+  if(cmd==='talk'&&canTalk()){
+   dialogue=!dialogue;part=0;setup()
+   film.querySelector('[data-movie=talk]').focus({preventScroll:true})
+   if(dialogue)jump(0,true)
+   return
+  }
   if(cmd==='play'){
+   if(playing&&pauseTalk())return
+   if(pausedLine){
+    const stamp=generation
+    pausedLine=false;playing=true;controls()
+    animations.forEach(a=>{if(a.playState==='paused')a.play()})
+    if(rest){
+     rest.until=performance.now()+rest.remaining
+     timer=setTimeout(rest.advance,rest.remaining)
+     return
+    }
+    timer=setTimeout(()=>{if(stamp===generation)jump(part,true,true)},16000)
+    audio.play().catch(()=>{if(stamp===generation)jump(part,true,true)})
+    return
+   }
    if(playing){halt();controls()}
    else jump(last()?0:part,true,!last())
   }
   if(cmd==='again')jump(part,false,true)
   if(cmd==='prev'&&part)jump(part-1,false)
-  if(cmd==='next'&&!last())jump(part+1,false)
-  if(cmd==='voice'){halt();voice=!voice;controls();if(voice)speak(false)}
+  if(cmd==='next'&&!last())jump(part+1,dialogue&&playing)
+  if(cmd==='voice'){
+   const resume=dialogue&&playing
+   halt();voice=!voice;playing=resume;controls()
+   if(dialogue){saveFrame();node('filmCaption').setAttribute('aria-live',voice?'off':'polite')}
+   if(voice||resume)speak(resume)
+  }
   if(cmd==='coins'&&['growten','splitten'].includes(show.id)){index=3;part=0;setup()}
   if(cmd==='bridgeExample'&&['halfmark','decimalmark','blendfrac'].includes(show.id)){index=3;part=0;setup()}
-  if(cmd==='change'){index=(index+1)%show.examples.length;part=0;setup()}
+  if(cmd==='change'){index=(index+1)%show.examples.length;part=0;setup();if(dialogue)jump(0,true)}
   if(cmd==='variant'){
    // Replay the same change from the other frame of reference.
    const compare=['growten','splitten'].includes(show.id)&&part>=4

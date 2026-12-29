@@ -35,3 +35,23 @@ body.showing #history,body.showing #status,body.showing #home{display:none}
 @media(max-width:650px){.showgrid{grid-template-columns:1fr;gap:7px}.showgrid a{min-height:76px;padding:6px 12px}.showgrid svg{width:64px}}
 @media(max-width:420px){#movie,.catalogue{padding-inline:8px}#movie .sheet{padding:7px}#movie button,#movie a{padding:8px 7px}#movie .transport{font-size:16px}.filmline small{font-size:14px}#filmCaption{min-height:4.2em}.catalogue h1{font-size:23px}.catalogue>p{font-size:16px}body.showing header{min-height:56px}}
 @media(max-height:500px) and (min-width:620px){#movie .sheet{display:flex;align-items:center}#movie .sheet svg{width:58%;max-height:180px}#filmCaption{max-width:40%;font-size:17px}}
+
+/* Keep one small speaker beside the single existing caption. */
+#movie .talkChoice{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:5px}
+#movie .talkChoice h1{margin:0;font-size:clamp(18px,4vw,25px)}
+#movie .talkChoice button{font-size:clamp(15px,3.7vw,18px);padding:4px 8px;background:#f2faf8;border-color:var(--sea)}
+.speechStrip{display:flex;align-items:center;gap:10px;border-top:1px solid #d7e5e0;padding-top:5px;margin-top:4px}
+#speaker{flex:none;text-align:center;color:#055d56;font-size:15px;font-weight:700}
+#speaker[data-role="ami"]{color:#8a3c18}
+#movie #speaker svg{width:40px;height:40px}
+#speaker span{display:block}
+#movie .speechStrip #filmCaption{text-align:left;flex:1;margin:0;min-height:3em;display:flex;align-items:center}
+@media(max-width:420px){
+ #movie .speechStrip #filmCaption{min-height:4.2em;font-size:18px}
+ #movie.talking .transport{margin-top:7px}
+}
+@media(max-height:500px) and (min-width:620px){
+ #movie.talking .sheet>#filmBoard{width:52%}
+ #movie .speechStrip{width:46%;border:0}
+ #movie .speechStrip #filmCaption{max-width:none}
+}

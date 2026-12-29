@@ -29,11 +29,12 @@ def read(text):
         ('足した','たした'),('足す','たす'),('足して','たして'),('なし','梨'),('「','、'),('」','、')
     ]:text=text.replace(src,spoken)
     return re.sub(r'\d+',lambda m:number[int(m[0])],text).replace(' ','')
+ami=set(json.loads((here/"division-ami.json").read_text(encoding="utf8")))
 for text,stem in json.loads((here/'lecture-lines.json').read_text(encoding='utf8')).items():
     filename=dest/(stem+'.mp3')
     if '--missing' in sys.argv and filename.exists(): continue
     if '--labels' in sys.argv and not text.startswith(('あ は ','い は ')): continue
-    audio,sr=tts.tts(read(text),speed=.92,half_tone=-1.5)
+    audio,sr=tts.tts(read(text),speed=.96 if text in ami else .92,half_tone=1.6 if text in ami else -1.5)
     peak=np.abs(audio).max()
     assert peak>100 and len(audio)>sr*.25
     active=np.where(abs(audio)>peak*.005)[0]
