@@ -166,5 +166,9 @@ const shows=[
  ["sameedge","me3-metric-structure","同じ 長さを 読みかえる","cm・mm・m","tb-me3-metric-structure","grade-three-operations/3",[[4,10,1],[4,10,-1],[2,100,1]],"リボンの端を固定し、単位の細分と束ね直しを示す。別表示は小さい単位をまとめるカード。","monosashi.buildRulerSvg / grade-three-operations metric"],
  ["roadkm","me3-length-km","道のりの kmと m","1000mの まとまり","s3-km","measure-length/6",[[1200],[2000],[2050]],"道を100m間隔でたどり1000mずつくくる。別表示は1000m札を1km札に替え、残りを別に読む。","nagasa-tashi-hiki.unitAddParts / measure-length trade"],
  ["watertrade","me2-capacity","1Lと 10dLの 交換","水を たす・ひく","s2-capacity-add","water/5",[[8,2],[8,5],[13,-5]],"小ますを移し、10杯分を大ますにまとめる。引く時は大ますを開き戻す。別表示は単位ごとに分けて式につなぐ。","kasa_keisan.buildStepPlan / water exchange"],
+ ["prefix","me3-metric-prefix","キロと ミリの 1000","長さ・重さ・かさ","tb-me3-metric-prefix","g3-metric-compare/1",[[1,"km","m"],[3,"kg","g"],[2,"L","mL"]],"道、分銅、水の100ずつを十組集め、大きい単位で数え直す。別表示はまとまりの札を開いて小さい単位で読む。","tanni_shikumi.animateToStep / renderRightPanItems / renderM1Step / middle-curriculum-operations.metricPattern"],
+ ["landunit","me4-area-a-ha","土地の aと ha","たてにも 横にも 10こ","tb-me4-area-a-ha","area-measure/11",[[1,1],[10,1],[10,3]],"正方形を1列、10列と並べて100区画。別表示は大きい土地を縦横に区切り、逆向きにも読む。","tan_i_master 面積 / menseki_guide.fig / grade-four-data field"],
+ ["innerbox","me5-volume-capacity","箱に 入る 水の かさ","内のりと 1mL","tb-me5-volume-capacity","box-volume/7",[[3,2,1],[3,2,2],[2,3,2]],"箱の内側だけを測り、1cm³の水を横、奥、高さへ満たす。別表示は真上から底を数えて段ごとの水量を積算する。","taiseki_koushiki.addCubeFaces / tanni_shikumi.drawIsoBox / block23 / grade-five-solid-data"],
+ ["roughgrid","me6-approx-area","広さを はさむ","内側と 外側の 目安","tb-me6-approx-area","approximate-measures/3",[[5,4,1],[5,4,2],[6,4,2]],"丸みのある形に内外の長方形を重ね、1ますの面積を掛ける。別表示は外枠から上下と左右を順に除き内枠を残す。","menseki_guide.fig / grade6-estimates-fractions-data.lower・upper"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows
