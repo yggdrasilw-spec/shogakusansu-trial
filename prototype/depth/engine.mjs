@@ -22,6 +22,8 @@ export function pilot(bank,gradeLevel=5){
  function grade(id,value,reason){
    const item=q(id),c=of.get(id);
    if(!item||!['','input','reading','unsure','support','guess'].includes(reason))throw Error('invalid_input');
+   // Asking to see an example before attempting is not a scored answer.
+   if(gradeLevel<=2&&reason==='support'&&!value)return {kind:'help',reason,matches:[]};
    if(item===combined){
      const x=String(value).normalize('NFKC').trim();
      if(!reason&&!/^\d+$/.test(x))throw Error('invalid_input');
@@ -88,6 +90,7 @@ export function pilot(bank,gradeLevel=5){
  }
  function plan(s,now=Date.now()){
    if(s.offer||s.stopped||s.lesson)return null;
+   if(s.gradeLevel!=null&&s.gradeLevel!==gradeLevel)throw Error('wrong_grade');
    const queued=s.queue.find(x=>!seen(s,x.id));
    if(queued)return queued;
    if(s.mode==='wide')return s.broad.filter(id=>!seen(s,id)).map(id=>node(id,'wide','別の内容も見てみよう'))[0]||null;
@@ -107,6 +110,7 @@ export function pilot(bank,gradeLevel=5){
    const candidates=[...s.bookmarks,...s.broad,...extra,...rules.map(r=>r.omit)];
    for(const id of candidates){
      if(!allowed(s,of.get(id))||seen(s,id))continue;
+     if(gradeLevel<=2&&s.history?.recent.includes(of.get(id))&&s.due[of.get(id)]>now&&!trail(s,of.get(id)).length)continue;
      const rule=ruleFor(id);
      if(rule&&decision(s,rule,now)==='defer')continue;
      return node(id,'fine',rule?'省略せず、この内容を直接確認':'まだ見ていない内容を確認');
@@ -193,7 +197,7 @@ export function pilot(bank,gradeLevel=5){
      enqueue(s,fresh);
    }else if(action==='later'){
      if(branch)s.focus.push(branch);
-     else if(!(gradeLevel===3&&['held','help'].includes(o.kind))&&!['probe','access'].includes(s.log.at(-1)?.stage))s.focus.push(...reserve(s,c,'fresh'));
+     else if(!(gradeLevel<=3&&['held','help'].includes(o.kind))&&!['probe','access'].includes(s.log.at(-1)?.stage))s.focus.push(...reserve(s,c,'fresh'));
    }else throw Error('action');
    s.offer=null;
  }
@@ -231,7 +235,11 @@ export function pilot(bank,gradeLevel=5){
      const clean=r=>r&&r.phase==='independent'&&r.result==='correct'&&!r.reason&&!r.component&&
        !q(r.item).choices&&(r.edition||0)===(q(r.item).edition||0);
      const pair=clean(a)&&clean(b)&&a.at<=b.at&&rows.at(-1)===b&&[f.items.slice(4,6),f.retryPair].some(p=>p?.[0]?.id===a.item&&p?.[1]?.id===b.item);
-     if(pair&&!recent.some(r=>r.result!=='correct')){
+     if(pair&&(!config.repeatEvidence||(
+       config.repeatEvidence.includes(c)&&f.items[4].id===a.item&&f.items[5].id===b.item&&
+       a.at<b.at&&rows.every(r=>Number.isFinite(r.at)&&r.at<=now)&&
+       recent.every(r=>!r.reason&&r.result==='correct'&&(r.edition||0)===(q(r.item).edition||0))
+     ))&&!recent.some(r=>r.result!=='correct')){
        h.recent.push(c);h.next[c]=b.at+days;s.due[c]=b.at+days;
      }else if(rows.at(-1).result!=='correct')h.blocked.push(c);
    }

@@ -15,10 +15,10 @@ function first(experimental=false){
  assert.ok(s.stopped);p.resume(s);
  return s
 }
-test('all grades keep two explicit paths; grade 3 and 5 are executable',()=>{
+test('all grades keep two explicit paths; 1, 2, 3 and 5 are executable',()=>{
  assert.equal(plan.tracks.length,6);assert.equal(plan.pending.length,189);
  assert.equal(new Set([...plan.pending,...plan.reviewed].map(x=>x.code)).size,201);
- assert.deepEqual(plan.tracks.filter(c=>c.live).map(c=>c.grade),[3,5]);
+ assert.deepEqual(plan.tracks.filter(c=>c.live).map(c=>c.grade),[1,2,3,5]);
  assert.deepEqual([...new Set(plan.reviewed.map(x=>x.grade))].sort(),[1,2,3,4,5,6]);
  assert.throws(()=>course(4),/design_only/);
  for(const c of plan.tracks)for(const a of c.routes)assert.equal(a.sequence.length,new Set(a.sequence).size);

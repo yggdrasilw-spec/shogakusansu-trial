@@ -4,7 +4,7 @@
   "tracks": [
     {
       "grade": 1,
-      "live": false,
+      "live": true,
       "routes": [
         {
           "until": false,
@@ -35,20 +35,36 @@
           "first": 5
         }
       ],
-      "wideCap": 12,
-      "fineCap": 6,
+      "wideCap": 5,
+      "fineCap": 3,
       "softSeconds": [
-        480,
-        300
+        210,
+        150
       ],
-      "back": {},
+      "repeatEvidence": [
+        "NCOUNT",
+        "T",
+        "B"
+      ],
+      "back": {
+        "MATCH": "NCOUNT",
+        "PICT": "NCOUNT",
+        "LENDIFF": "ALIGN",
+        "SUB": "MATCH",
+        "ADD": "NCOUNT"
+      },
       "rules": [],
-      "extensions": [],
+      "extensions": [
+        "SUB",
+        "CLOCKH",
+        "TEN",
+        "PICTEQ"
+      ],
       "extraIds": []
     },
     {
       "grade": 2,
-      "live": false,
+      "live": true,
       "routes": [
         {
           "until": false,
@@ -80,15 +96,36 @@
           "first": 5
         }
       ],
-      "wideCap": 12,
-      "fineCap": 6,
+      "wideCap": 5,
+      "fineCap": 3,
       "softSeconds": [
-        480,
-        300
+        210,
+        150
       ],
-      "back": {},
+      "repeatEvidence": [
+        "NCOUNT",
+        "T",
+        "B"
+      ],
+      "back": {
+        "PLACE": "T",
+        "CHARTCOPY": "PICT",
+        "ADDUNDO": "SUB",
+        "MUL": "EQSETS",
+        "B": "TEN",
+        "CAPCAL": "CAPUNIT",
+        "LENMM": "LENDIFF"
+      },
       "rules": [],
-      "extensions": [],
+      "extensions": [
+        "LENMM",
+        "TIMEU",
+        "MUL",
+        "B",
+        "EQSETS",
+        "MULREAD",
+        "CAPUNIT"
+      ],
       "extraIds": []
     },
     {
@@ -133,6 +170,7 @@
         240,
         180
       ],
+      "repeatEvidence": null,
       "back": {
         "DFACT": "KUKU",
         "G3B3TICKS": "LENDIFF",
@@ -232,6 +270,7 @@
         480,
         300
       ],
+      "repeatEvidence": null,
       "back": {},
       "rules": [],
       "extensions": [],
@@ -281,6 +320,7 @@
         480,
         300
       ],
+      "repeatEvidence": null,
       "back": {
         "G5B2MULT": "KUKU",
         "G5B4AREA": "A",
@@ -402,6 +442,7 @@
         480,
         300
       ],
+      "repeatEvidence": null,
       "back": {},
       "rules": [],
       "extensions": [],

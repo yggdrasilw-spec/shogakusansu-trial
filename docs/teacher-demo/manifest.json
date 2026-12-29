@@ -128,12 +128,32 @@
       "sha256": "17c293185eedd807356b65781a30c7e406baea268aeb118b1537eddd146e7850"
     },
     "courses.mjs": {
-      "bytes": 3981,
-      "sha256": "bda7112206948e7e795e49207bdcd74302fddaa5e7a32f82bfd068c0e8569835"
+      "bytes": 4357,
+      "sha256": "ed20e484ba8e08aee54f3aa527ab1cbfd021e23a5bdd5ae548f49be2f1997a49"
+    },
+    "early-content.mjs": {
+      "bytes": 8805,
+      "sha256": "3e9826d63b3585b4228471bbaf79cf8095b990991b9ba94327d2af71143d831b"
+    },
+    "early-lab.mjs": {
+      "bytes": 1109,
+      "sha256": "eb2b3327e395b8ae09b38ae211e104d6effbd701492b84a0a490dbb299a0e960"
+    },
+    "early-pictures.mjs": {
+      "bytes": 7104,
+      "sha256": "4aa1f6a4ba8fae1420ff88d8dc1225e4face41216d39d69b5a033cea2df24448"
+    },
+    "early.html": {
+      "bytes": 4296,
+      "sha256": "da06b5eb71fd93294e2e84352732a2213b8eea155a210e8a1381bab449b5e7f6"
+    },
+    "early.mjs": {
+      "bytes": 23815,
+      "sha256": "a8195037cc79df0403acf71322e97a0b3d9f43491fa973e550a6610827a0fe81"
     },
     "engine.mjs": {
-      "bytes": 13493,
-      "sha256": "d47115450c7f007df210c3a09a17fa3062351c01e54db14032494146aa01e740"
+      "bytes": 14149,
+      "sha256": "1170e1976a4d40f721c72940f6fc4617515a4ecf54f508c02c4269a5be3e8913"
     },
     "examples.mjs": {
       "bytes": 4992,

@@ -11,7 +11,8 @@ const {values} = parseArgs({options: {check: {type: 'boolean'}, 'refresh-bank': 
 assert(!(values.check && values['refresh-bank']), 'Choose --check or --refresh-bank');
 
 const runtimeFiles = [
-  'catalog.json', 'courses.mjs', 'engine.mjs', 'examples.mjs', 'index.html',
+  'catalog.json', 'courses.mjs', 'early-content.mjs', 'early-lab.mjs', 'early-pictures.mjs',
+  'early.html', 'early.mjs', 'engine.mjs', 'examples.mjs', 'index.html',
   'mixed.mjs', 'order.mjs', 'practice.mjs', 'q.mjs', 'response-feedback.mjs', 'stories.html', 'stories.mjs',
   'three.html', 'ui.mjs',
 ];
