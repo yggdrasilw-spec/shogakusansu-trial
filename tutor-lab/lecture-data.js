@@ -182,5 +182,10 @@ const shows=[
  ["tenthex","f3-dec-addsub","小数を たす・ひく","10まいで 1","s3-dec-add","decimal-add-sub/2",[[7,3],[7,5],[12,-5]],"10枚枠で1を作り、1をくずす。ひく例は decimal-add-sub/4 へ戻す。","shousu_sekai.drawTenthTiles / renderUnitCalc / decimal-fraction-data.decimal"],
  ["stacktenth","f4-dec-mul-int","小数に 整数を かける","同じ 量が 何組分","s4-dec-mul","decimal-multiply/1",[[3,2],[3,3],[4,3]],"1組の0.1の個数を保って組を増やし、合計を小数に戻す。","GradeFourDecimalOperations.composeGroups / groupMultiply / drawTenthTiles"],
  ["sharetenth","f4-dec-div-int","小数を 整数で わる","1人分の 大きさ","s4-dec-div","decimal-divide/1",[[3,2],[3,3],[4,3]],"0.1の玉を全員に同数ずつ配り、1人の枠を読む。","GradeFourDecimalOperations.wholeUnits / groupDivide / shousu_sekai.drawNumberline"],
+ ["baseband","f5-dec-mul-meaning","小数の 倍","1倍と くらべる","tb-f5-dec-mul-meaning","decimal-times/2",[[5],[10],[15]],"20cmを1倍に固定。0.1倍を積み上げ、1倍の線をまたぐ。","wariai-lab.diagram / renderExplore / grade-five-data.scale"],
+ ["piecesize","f5-dec-div-meaning","わる 数と 商の 大きさ","1つ分を かえる","tb-f5-dec-div-meaning","decimal-division/6",[[5],[10],[15]],"3mを0.5、1、1.5mずつに切って本数を比べる。正の量の例。","GradeFiveDivisionFraction.div-compare / comparison / shousu_sekai.pourBottles"],
+ ["tinysquare","f5-dec-mul","小数 かける 小数","積を もどす わけ","s5-dec-mul","decimal-multiplication/1",[[3,4],[6,4],[6,5]],"1を100ますに区切って小数の積を数え、2方向の10倍で100倍になる理由を示す。","crossgrid / GradeFiveDecimalStructure.mul-build・mul-restore"],
+ ["bothmove","f5-dec-div","小数 わる 小数","両方を 同じ 倍に","s5-dec-div","decimal-division/1",[[12,3,10],[12,4,10],[12,4,100]],"1本と全体を同じ単位で読み替え、何本分かは変わらないことを示す。","warizan-hissan.drawMovedDot / GradeFiveDivisionFraction.div-scale"],
+ ["bothparts","o5-dec-properties","小数を 分けて かける","両方に かける","tb-o5-dec-properties","decimal-multiplication/6",[[2,5],[2,3],[3,3]],"同じ高さの長方形を切り分ける。縦の数を両方の式に残してから合わせる。","splitprod / GradeFiveDecimalStructure.mul-property"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows

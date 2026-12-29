@@ -300,6 +300,11 @@ const variants={
  tenthex:{"name":"線で 進む・もどる","heading":"右へ・左へ","base":"pourleft","reason":"10枚を1に戻せないとき、1を通る数直線で着地点を見る。"},
  stacktenth:{"name":"つないで 見る","heading":"リボンを つなぐ","base":"tenths","reason":"組数を足してしまうとき、同じ長さを繰り返す。"},
  sharetenth:{"name":"切って 見る","heading":"リボンを 分ける","base":"division","reason":"個数をそのまま答えたとき、等分した1本分の長さを読む。"},
+ baseband:{"name":"ねだんで 見る","heading":"1mの ねだん","base":"stacktenth","reason":"いつでも長くなると思う時は、必要な長さにだけ値札を付ける。"},
+ piecesize:{"name":"水で 見る","heading":"何杯 とれるかな","base":"division","reason":"わり算は小さくなると思う時は小さい容器で測り直す。"},
+ tinysquare:{"name":"式で 見る","heading":"10倍が 2回","base":"hundredths","reason":"小数点を1桁しか戻さない時は二つの倍率を並べる。"},
+ bothmove:{"name":"式で 見る","heading":"商は 同じ","base":"piecesize","reason":"片方だけ10倍する時は全体と1本の単位をそろえる。"},
+ bothparts:{"name":"式で 見る","heading":"2つの 積","base":"baseband","reason":"片側にしかかけない時は同じ数を両方に書く。"},
  nearstep:{"name":"位の 表で 見る","heading":"すぐ 右の 位","base":"twoplaces","reason":"残す位自身を見てしまう時は、枠のすぐ右だけを指す。"},
  roundspan:{"name":"はしを 大きく","heading":"１ちがうと どうなる","base":"nearstep","reason":"どちらの端も含めた時は、端の整数を前後の数と一緒に丸める。"},
  enoughyen:{"name":"使える お金","heading":"100円ずつ 使う","base":"hundred","reason":"どんな時も四捨五入する時は、足りるように持つ場合と手持ちの中で使う場合を対比する。"},
@@ -486,6 +491,11 @@ function sequence(show,index,alt){
   case 'tenthex':return tenthexStory(value,alt)
   case 'stacktenth':return packs45(value,alt,false)
   case 'sharetenth':return packs45(value,alt,true)
+  case 'baseband':return basebandStory(value,alt)
+  case 'piecesize':return piecesizeStory(value,alt)
+  case 'tinysquare':return tinysquareStory(value,alt)
+  case 'bothmove':return bothmoveStory(value,alt)
+  case 'bothparts':return bothpartsStory(value,alt)
   case 'nearstep':return nearstepStory(value,alt)
   case 'roundspan':return roundspanStory(value,alt)
   case 'enoughyen':return enoughyenStory(value,alt)

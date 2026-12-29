@@ -1162,6 +1162,11 @@ function practice(){
     ["f3-dec-addsub",["tenthex","小数を たす・ひく"]],
     ["f4-dec-mul-int",["stacktenth","小数に 整数を かける"]],
     ["f4-dec-div-int",["sharetenth","小数を 整数で わる"]],
+    ["f5-dec-mul-meaning",["baseband","小数の 倍"]],
+    ["f5-dec-div-meaning",["piecesize","わる 数と 商の 大きさ"]],
+    ["f5-dec-mul",["tinysquare","小数 かける 小数"]],
+    ["f5-dec-div",["bothmove","小数 わる 小数"]],
+    ["o5-dec-properties",["bothparts","小数を 分けて かける"]],
     ["n4-round",["nearstep","四捨五入で近い数へ"]],
     ["n4-round-meaning",["roundspan","がい数になるはんい"]],
     ["n4-purposeful-rounding",["enoughyen","足りるように見積もる"]],
@@ -1186,7 +1191,7 @@ function practice(){
     ['f5-frac-meaning-integrate',['threeways','長さ・商・割合を見比べる']]
   ]).get(f.items[0].diameterTask?(!partial&&guideKey===f.hypotheses[0]?'g3-circle-elements':'g5-pi'):f.target);
   // Keep the targeted prerequisite first. The conversion story uses other examples.
-  if(story&&(!lesson||((f.code==='G5B3FRACDEC'||f.code==='G5FEQ'||f.code==='G5CUBUNIT')&&lesson[0]!==story[0]))){
+  if(story&&(!lesson||((f.code==='G5B3FRACDEC'||f.code==='G5FEQ'||f.code==='G5CUBUNIT'||f.code==='G5B2MUL'||f.code==='G5DIVCALC')&&lesson[0]!==story[0]))){
     const caption=story[0]==='watertrade'?'「1Lと10dLの交換」で 水の ふえ方と へり方を 見る（別タブ）':
       story[0]==='boxstory'?'「□はどこの数？」で、□ の場所を見くらべる（別タブ）':
       story[0]==='lengthgap'?'「ながさの ちがい」で はしを そろえて みる（別タブ）':
