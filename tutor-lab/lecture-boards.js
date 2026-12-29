@@ -292,6 +292,10 @@ const variants={
  prefix:{"name":"札を ひらく","heading":"大きい 単位を ほどく","base":"roadkm","reason":"キロを100倍と見る時は100ずつ十組、ミリが大きいと思う時は1Lの中の1mLに戻る。"},
  landunit:{"name":"区切って 見る","heading":"土地を 分ける","base":"squareunit","reason":"一辺の倍率だけで面積を変える時は縦にも十列敷き詰める。"},
  innerbox:{"name":"上から 見る","heading":"底の ますと 段","base":"buildbox","reason":"外のりを掛ける時は厚みを色分けし水の入る内側を指す。"},
+ crossmid:{"name":"直角を あてる","heading":"直角に なるかな","base":"sidepairs","reason":"交点が中央なら全て直角と思う時は横長の長方形と正方形に同じ直角を当てる。"},
+ wholeturn:{"name":"角を 集める","heading":"角で ひと回り","base":"straightcorners","reason":"対角線で角が増えると思う時は元の四隅だけを移し一周を確かめる。"},
+ walkrim:{"name":"線で 分ける","heading":"ひとつの 頂点から","base":"sidepairs","reason":"最後の辺を数え忘れる時は出発点だけを二重丸で固定する。"},
+ pairedoff:{"name":"点で 追う","heading":"両はしを 見る","base":"sidestick","reason":"文字順で決める時は片方の頂点を追い、次にもう一方を追う。"},
  roughgrid:{"name":"外から しぼる","heading":"ふちの ますを よける","base":"rectangle","reason":"境目のますを全て入れる時は内側だけの長方形と全体を覆う長方形で挟む。"},
  fixedshare:{"name":"ますで 見る","heading":"ます","base":"tblgrow","reason":"減れば反比例→人数と1人分をかけていつも全部の数か確かめる"},
  perbox:{"name":"帯で 見る","heading":"帯で","base":"division","reason":"箱数を総数で割る→分けるものと箱の数を色と単位で追う"},
@@ -466,6 +470,10 @@ function sequence(show,index,alt){
   case 'prefix':return prefixStory(value,alt)
   case 'landunit':return landunitStory(value,alt)
   case 'innerbox':return innerboxStory(value,alt)
+  case 'crossmid':return crossmidStory(value,alt)
+  case 'wholeturn':return wholeturnStory(value,alt)
+  case 'walkrim':return walkrimStory(value,alt)
+  case 'pairedoff':return pairedoffStory(value,alt)
   case 'roughgrid':return roughgridStory(value,alt)
   case 'fixedshare':return fixedshareStory(value,alt)
   case 'perbox':return perboxStory(value,alt)
