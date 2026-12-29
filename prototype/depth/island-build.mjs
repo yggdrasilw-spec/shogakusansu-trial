@@ -33,7 +33,8 @@ export function register({html,tsv}=sources()){
  const rows={};
  for(const f of bank.families){
    const r=rows[f.code]={};
-   const step=resolvedPracticeStep(f,links);
+   const direct={ADDSWAP:'g2-inverse-parts/1',G3B2KM:'measure-length/6'}[f.code];
+   const step=direct?links.exerciseSteps.find(([id,,...topics])=>id===direct&&topics.includes(f.topic)):resolvedPracticeStep(f,links);
    if(step&&links.exerciseSteps.some(([id,,...topics])=>id===step[0]&&topics.includes(f.topic))){
      const url=new URL(links.appUrl(step[0],f.topic));
      url.searchParams.set('via','map');r.practice=[url.href,step[1]]

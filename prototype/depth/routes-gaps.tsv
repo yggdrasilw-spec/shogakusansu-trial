@@ -1,0 +1,58 @@
+系列	概念ID	topic	採用講義	採用練習	講義状況	練習状況	現状
+ADD	o1-add-basic	a-basic		combine/3	課題と異なるため留保	あり	片方のみ
+KUKU	o2-kuku	s2-kuku		kuku/8	課題と異なるため留保	あり	片方のみ
+DFACT	o3-div-basic	b-basic		division/6	課題と異なるため留保	あり	片方のみ
+SHIFT	n3-times10	s3-times10		multiply/9	登録なし	あり	片方のみ
+SHAREEQ	n1-equal-share	tb-n1-equal-share		division/1	登録なし	あり	片方のみ
+PARTS	m-partwhole	tb-m-partwhole		group/4	登録なし	あり	片方のみ
+KEEP	m-conservation	tb-m-conservation			登録なし	登録なし	地図から外部案内なし
+EDGES	g2-elements	tb-g2-elements		review/3	登録なし	あり	片方のみ
+FEATURE	g1-shape-features	tb-g1-shape-features		solid/2	登録なし	あり	片方のみ
+UNITPACK	m-unitize	tb-m-unitize		make-units/1	登録なし	あり	片方のみ
+G3CLASS	d3-classify-table	tb-d3-classify-table		bar-table/1	登録なし	あり	片方のみ
+G3B2REL	m-relative	tb-m-relative		times-comparison/3	登録なし	あり	片方のみ
+G3B3UNDO	m-inverse-operation	tb-m-inverse-operation		grade-three-operations/1	登録なし	あり	片方のみ
+G3B3EXPR	m-represent	tb-m-represent		grade-three-operations/2	登録なし	あり	片方のみ
+G3B3MODEL	m-model	tb-m-model		multiply/2	登録なし	あり	片方のみ
+G3B3SPHERE	g3-sphere	tb-g3-sphere			登録なし	向きによる見え方と切り口を区別する	地図から外部案内なし
+G3B3EST	o3-estimate	tb-o3-estimate		grade-three-operations/4	登録なし	あり	片方のみ
+ATTRIBUTE	me1-quantity-attribute	tb-me1-quantity-attribute			登録なし	登録なし	地図から外部案内なし
+ADDEST	n2-add-estimate	tb-n2-add-estimate		g2-add-estimate/1	登録なし	あり	片方のみ
+RANGESEL	n2-classify-number	tb-n2-classify-number		g2-number-range/1	登録なし	あり	片方のみ
+BOXPAREN	x2-parens-box	tb-x2-parens-box			登録なし	まとめて取った後の未知数に「何十を作る」は不一致	地図から外部案内なし
+G4PART	r4-simple-ratio	tb-r4-simple-ratio		multiples/2	登録なし	あり	片方のみ
+G6REP	d6-stat-choice	tb-d6-stat-choice		data-investigation/6	登録なし	あり	片方のみ
+G6DIVMEAN	f6-frac-div-meaning	tb-f6-frac-div-meaning		fraction-multiples/5	課題と異なるため留保	あり	片方のみ
+G6SYM	g6-symmetry	tb-g6-symmetry		shape-symmetry/7	登録なし	あり	片方のみ
+G6MEAN	d6-center	tb-d6-center		data-investigation/4	登録なし	あり	片方のみ
+G4B2DIVPROP	o4-div-properties	tb-o4-div-properties		division-column/11	登録なし	あり	片方のみ
+G4B2RELATED	r4-find-related-quantity	tb-r4-find-related-quantity		multiples/1	登録なし	あり	片方のみ
+G4B2REASON	m-reasonableness	tb-m-reasonableness			登録なし	積の範囲にわり算の検算は不一致	地図から外部案内なし
+G4B2CROSS	d4-two-criteria	tb-d4-two-criteria		line-graph/10	登録なし	あり	片方のみ
+G4B3POS	g4-position-coordinate	tb-g4-position-coordinate		solid-space/8	登録なし	あり	片方のみ
+G4B4DIST	o4-four-properties	tb-o4-four-properties		calculation-rules/11	登録なし	あり	片方のみ
+G4B4EXPLAIN	x-all-communicate	tb-x-all-communicate		concept-bridges/1	登録なし	あり	片方のみ
+G4B4MODEL	x-all-model	tb-x-all-model			登録なし	同じ数ずつの条件と括弧を含む立式の違い	地図から外部案内なし
+G4B4REFLECT	x-all-reflect	tb-x-all-reflect			登録なし	ひき算の逆算にわり算の検算は不一致	地図から外部案内なし
+G4B4FORM	x4-formula	tb-x4-formula			登録なし	単価と購入個数に長方形のますは不一致	地図から外部案内なし
+G4B4GENERAL	x4-formula-generalize	tb-x4-formula-generalize		concept-bridges/1	登録なし	あり	片方のみ
+G4B4ORDER	x4-mixed-expression	s4-order		calculation-rules/1	登録なし	あり	片方のみ
+G4B4SYM	x4-symbol-expression	tb-x4-symbol-expression		concept-bridges/2	登録なし	あり	片方のみ
+G5B2POLY	g5-polygons	tb-g5-polygons	walkrim		あり	一周の辺と頂点の数に正多角形の判定は不一致	片方のみ
+G5B2PERONE	r5-unitize-per1	tb-r5-unitize-per1	perbox		あり	一人あたりの枚数と面積あたりの人数の違い	片方のみ
+G5B2EXPR	x5-quantity-expression	tb-x5-quantity-expression		simple-proportion/8	登録なし	あり	片方のみ
+G5B2MEASURE	m-equivalence	tb-m-equivalence		unit-speed/10	登録なし	あり	片方のみ
+G6CRIT	d6-critical	tb-d6-critical		data-investigation/7	登録なし	あり	片方のみ
+G6AXIS	g6-symmetry-properties	tb-g6-symmetry-properties		shape-symmetry/2	登録なし	あり	片方のみ
+G6PROP	r6-prop-apply	tb-r6-prop-apply		proportional-change/3	登録なし	あり	片方のみ
+G5B3ANALYZE	d5-stat-analyze	tb-d5-stat-analyze			登録なし	グラフ選択のみ。前日差・割合・平均の選択は未対応	地図から外部案内なし
+G5B3CYCLE	d5-stat-cycle	tb-d5-stat-cycle			登録なし	登録なし	地図から外部案内なし
+G5B3PLAN	d5-stat-plan	tb-d5-stat-plan			登録なし	登録なし	地図から外部案内なし
+G5B3PROBLEM	d5-stat-problem	tb-d5-stat-problem			登録なし	登録なし	地図から外部案内なし
+G5B3DIAM	g5-circumference-diameter	tb-g5-circumference-diameter		circle-perimeter/6	登録なし	あり	片方のみ
+G5B4VOL	me5-volume-prop	tb-me5-volume-prop	morelayers		あり	高さ固定と底面固定の取り違えを避ける	片方のみ
+G5B4EXPRREAD	x5-expression-read-general	tb-x5-expression-read-general		simple-proportion/9	登録なし	あり	片方のみ
+XGADD	o1-add-meaning	tb-m-partwhole			学年別の対象外	登録なし	地図から外部案内なし
+XGSUB	o1-sub-meaning	tb-m-partwhole			学年別の対象外	登録なし	地図から外部案内なし
+XGSUMDIFF	n1-number-as-sumdiff	a-complement			学年別の対象外	登録なし	地図から外部案内なし
+XGEXPR	o1-addsub-expression	tb-x1-picture-to-expression			学年別の対象外	登録なし	地図から外部案内なし

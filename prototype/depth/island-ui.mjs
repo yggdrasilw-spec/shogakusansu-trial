@@ -1,4 +1,4 @@
-import {areas,area,badge,recommendation,guide,beginCheck} from './island-model.mjs';
+import {evidenceAxes,scopeNote,areas,area,badge,recommendation,guide,beginCheck} from './island-model.mjs';
 
 const early={NCOUNT:'ものを かぞえる',TEN:'10に なる くみ',ADD:'たしざん',SUB:'ひきざん',MATCH:'ひとつずつ くみにする',
  T:'10の まとまり',REPEAT:'おなじ もの いくつぶん',SHAREEQ:'おなじ かずずつ わける',CAPMATCH:'かさ くらべ',NEARH:'100の まえと あと',PARTS:'ぜんぶと いちぶ',KEEP:'ならべかたと かず',AREAG:'ますで ひろさ くらべ',
@@ -75,7 +75,7 @@ export function showMap({s,p,net,links,save,page,render,el,add,b,line,title,acti
      const more=el('div','','other-ways');more.append(el('small','ほかの えらび方'),...options);bar.append(more)
    }
    const registered=links[c];
-   const otherFilms=(registered?.films||[]).filter(id=>id!==g.watch?.[0]);
+   const otherFilms=g.relatedFilms.filter(id=>id!==g.watch?.[0]);
    if(otherFilms.length){
      const library=fold('同じ単元の ほかの 説明');
      for(const id of otherFilms){
@@ -157,6 +157,7 @@ export function showMap({s,p,net,links,save,page,render,el,add,b,line,title,acti
    picker.onchange=()=>{s.mapPath=[];jump(picker.value,'teacher')};
    emit(picker,el('h2',n.title),line(n.concept+' ／ '+n.code,'tags'),line(p.family(n.code).claim),
      line(r?rowLabel(r):'今回の範囲外','tone'));
+   emit(line('代表問題の観点　'+evidenceAxes.get(n.code)+'。'+scopeNote(n.code)));
    const opened=a.events.filter(e=>e.c===n.code&&e.source==='map-open').length;
    if(opened){
      const confirmed=a.events.filter(e=>e.c===n.code&&e.type==='practice'&&e.source==='map-support').length;

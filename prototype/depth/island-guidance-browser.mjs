@@ -58,7 +58,7 @@ try{
  const hit=process.env.HITOTSU_REPO;
  if(!hit)throw Error('set HITOTSU_REPO to a local practice checkout');
  const git=(...args)=>execFileSync('git',['-C',hit,...args],{maxBuffer:64e6});
- const ref='2a9a2ba69cdf5c58c1afe7327d170543649b7bcf';
+ const ref='034bd0da3889c2ae457bbe157685dc928ecab7ef';
  const files=git('ls-tree','--name-only',ref).toString().split('\n').filter(x=>/\.(js|mjs|css|json|html)$/.test(x));
  const raw=execFileSync('git',['-C',hit,'cat-file','--batch'],{input:files.map(f=>ref+':'+f+'\n').join(''),maxBuffer:96e6});
  let offset=0;const assets=new Map();
@@ -172,5 +172,64 @@ try{
  await tap('お手本で 練習した');assert.equal(await primary.getAttribute('data-best'),'check');
  await select('FEATURE');assert.equal(await p.locator('.focus-node a[href*="watch"]').count(),0);
  await select('KEEP');assert.equal(await p.locator('.focus-node a').count(),0);
+ // From an actual anchor response, verify the map and first rendered
+ // exercise, then return to the same tab and take a fresh pair.
+ const path=async(c,value,stage,filmId,width,height)=>{
+   await p.setViewportSize({width,height});
+   await start(6);await tap('ここで やすむ');await tap('ここまでの きろく');await tap('まなびの ちず');
+   await select(c);await tap('1もん ためす');
+   const pilot=childPilot(bank,6,graph),q=pilot.q(pilot.anchor(c));
+   if(q.choices)await p.locator('form button[aria-pressed]').nth(q.choices.indexOf(value)).tap();
+   else await p.locator('form input').fill(value);
+   await tap('これにする');await tap('つぎへ');await tap('あとで 見る');await tap('ちずに もどる');
+   await shot('route-'+c);
+   const card=p.locator('.focus-node');
+   const tabFor=async link=>{
+     const opened=p.context().waitForEvent('page');await link.tap();
+     const tab=await opened;await tab.waitForLoadState('domcontentloaded');
+     return tab
+   };
+   if(!stage){
+     assert.equal(await card.locator('a').count(),0);
+     assert.equal(await primary.getAttribute('data-best'),'check');return
+   }
+   if(filmId){
+     const tab=await tabFor(card.locator('a[data-best=watch]'));
+     assert.equal(new URL(tab.url()).hash,'#watch/'+filmId);
+     await tab.getByRole('button',{name:'つぎへ',exact:true}).click({timeout:6000});
+     if(process.env.CHECKUP_SCREEN_DIR)await tab.screenshot({path:process.env.CHECKUP_SCREEN_DIR+'/lesson-'+c+'.png'});
+     await tab.close()
+   }else assert.equal(await card.locator('a[href*="#watch/"]').count(),0);
+   const link=card.locator('a[href*="sansu-hitotsuzutsu"]');
+   const title=(await link.innerText()).split('↗').at(-1).trim();
+   const tab=await tabFor(link);
+   assert.equal(new URL(tab.url()).hash,'#'+stage);
+   assert.ok((await tab.locator('body').innerText()).replace(/\s/g,'').includes(title.replace(/\s/g,'')),stage+' '+title);
+   const exercise=tab.locator('body'),initial=await exercise.innerText();
+   const targetText=({DIV:'3こ ひく',G6DIVMEAN:'一つ分を置く',G5DIVCALC:'21 ÷ 7'})[c];
+   if(targetText){
+     await tab.getByRole('button',{name:targetText,exact:true}).first().tap({timeout:5000});
+     await tab.waitForFunction(t=>document.body.innerText!==t,initial,{timeout:5000});
+     const updated=await exercise.innerText();
+     if(c==='DIV')assert.match(updated,/のこり\s*9こ/);
+     if(c==='G6DIVMEAN')assert.match(updated,/1 個|1個/);
+   }
+   if(process.env.CHECKUP_SCREEN_DIR)await tab.screenshot({path:process.env.CHECKUP_SCREEN_DIR+'/exercise-'+c+'.png'});
+   await tab.close();await p.bringToFront();await p.reload();
+   assert.equal(await primary.getAttribute('data-best'),filmId?'watch':'practice');
+   await tap('お手本で 練習した');await primary.press('Enter');
+   await respond(6,pilot);await respond(6,pilot);await tap('ちずに もどる');
+   const a=(await state()).a;
+   assert.ok(a.due[c]);assert.equal(a.log[0].kind,'wrong');
+   assert.deepEqual(a.log.slice(1).map(r=>r.id),pilot.family(c).items.slice(4,6).map(x=>x.id));
+   console.log(c,stage,a.log.map(r=>r.id))
+ };
+ await path('ADDSWAP','9','g2-inverse-parts/1','swapadd',390,844);
+ await path('G3B2KM','540','measure-length/6','roadkm',768,1024);
+ await path('MULEX','1','multiply/1','roweq',360,800);
+ await path('DIV','12','division/10','division',1024,768);
+ await path('G6DIVMEAN','7','fraction-multiples/5',null,768,1024);
+ await path('G5DIVCALC','0.78','decimal-division/2','bothmove',1366,768);
+ await path('G4B4REFLECT','2',null,null,320,650);
  assert.deepEqual(errors,[]);console.log('PASS guided map')
 }finally{await b.close();if(server.listening)server.close()}
