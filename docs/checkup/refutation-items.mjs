@@ -2203,7 +2203,109 @@ function withSwap(f){
       '2こは もう 左に あります。\n右に うつるのは 4こです。\n4 ＋ 2 ＝ 2 ＋ 4']}};
 }
 
+function withLengthGap(f){
+  // A tape occupies [start,end). Keep every space on the same unit grid.
+  const rows=[
+    [0,7,4,8,'tapes','テープの ながさは\nなんこぶん ちがう？\nひとますが 1こぶんです。'],
+    [4,6,0,6,'tapes','ながさは なんこぶん ちがう？'],
+    [3,8,0,5,'tapes','ながさの ちがいは なんこぶん？',[3,0,5]],
+    [3,6,0,8,'tapes','うえと したの テープは\nなんこぶん ながさが ちがう？'],
+    [0,5,3,7,'tapes','ながさの ちがいは なんこぶん？',[5,2,1]],
+    [2,5,0,7,'upright','たての テープの ながさは\nなんこぶん ちがう？'],
+    [0,2,1,3,'tapes','テープの ながさは なんこぶん ちがう？'],
+    [0,8,4,9,'tapes','ながさの ちがいは なんこぶん？',[3,8,1]],
+    [0,7,4,6,'upright','たての テープの ながさは\nなんこぶん ちがう？']
+  ];
+  const tasks=rows.map(([x,u,y,v,view,question,options],i)=>{
+    // The convention for equal lengths must not identify the two zero answers.
+    const display=question+'\nおなじ なら 0 です。';
+    const retry=i>=7,base=f.items[retry?i-3:i],a=u-x,b=v-y;
+    const gap=Math.abs(a-b),longer=Math.max(a,b),edge=Math.abs(u-v);
+    if(Math.min(a,b)<1||new Set([gap,longer,edge]).size!==3)throw Error('ambiguous_length_gap');
+    const cells=(l,r)=>Array.from({length:Math.max(u,v)},(_,j)=>j>=l&&j<r?'■':'□').join(' ');
+    const labels=view==='upright'?['ひだり（したから）','みぎ（したから）']:['うえ','した'];
+    const context=['ずれたテープ','右はしが同じ','場所だけちがう','下が長い','横の差を選ぶ','たてに並べて書く','後日、長さが同じ','もう一組から選ぶ','たての別の組'][i];
+    const q={...base,edition:49,context,lengthGap:{x,u,y,v,view},display,
+      prompt:display+'\n'+labels[0]+'：'+cells(x,u)+'\n'+labels[1]+'：'+cells(y,v),
+      oracle:'segmentCompare',args:[x,u,y,v,1],answer:String(gap),format:'integer',predictions:{},
+      ...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    delete q.choices;
+    if(options){
+      q.choices=options.map(String);
+      q.legend='なんこぶんか えらぼう';
+    }else q.quantity=true;
+    if(i===0||i===3)q.predictions={H1:String(longer),H2:String(edge)};
+    if(i===0)q.contrast={[longer]:2,[edge]:3};
+    if(i===1||i===2)Object.assign(q,{component:true,
+      predictions:i===1?{H1:String(longer)}:{H2:String(edge)},
+      purpose:i===1?'みぎの はしが そろった ときです。':'こんどは すうじを えらびます。'});
+    if(i===3)q.purpose='べつの 2ほんでも みてみよう。';
+    return q;
+  });
+  const title='ながさの ちがい',stage='length/3';
+  const hypotheses=['長いほうをぜんぶ数えた場合','右はしのずれをそのまま数えた場合'];
+  const practice='ひだりの はしを そろえよう。\nおなじ ところを かくすと、\nでているのは 6こぶん。';
+  return {...f,title,claim:title,practice,hypotheses,models:hypotheses.join('／'),
+    observedScope:'同じ大きさのますで、二つの長さのちがいを調べます。数を選ぶ問題と、向きを変えて自分で書く問題があります。',
+    process:'端をそろえる前とあとで、どこからどこまでを数えたかを指してもらう。ますの数え方、ずれ、0の意味、引き算も別に確かめる。',
+    items:tasks.slice(0,7),retryPair:tasks.slice(7),quantityReview:{stage,guides:[
+      'ながい ほうは 8こぶん。\nふたつとも ある 2こぶんを かくすと、\nでているのは 6こぶん。',
+      'したの テープを ひだりに うごかそう。\nながさは かわりません。\nはしを そろえると、6こぶん でています。']}};
+}
+
+function withScaleSpan(f){
+  // From the number at the first mark, advance by step for each gap.
+  // a and b are positions in gaps, never the measured values themselves.
+  const rows=[
+    [0,3,7,2,6,'ends','テープ'],
+    [0,2,6,3,5,'labels','テープ'],
+    [0,4,5,1,3,'labels','テープ',[2,8,12]],
+    [10,5,6,2,5,'ends','リボン'],
+    [5,3,6,1,4,'ends','テープ',[17,3,9]],
+    [0,5,7,1,5,'up','紙テープ'],
+    [6,4,7,2,6,'ends','リボン'],
+    [0,2,7,2,5,'ends','リボン',[6,10,3]],
+    [10,6,6,1,4,'up','紙テープ']
+  ];
+  const tasks=rows.map(([lo,step,n,a,b,view,name,options],i)=>{
+    const high=lo+n*step,end=lo+b*step,gaps=b-a,answer=gaps*step;
+    if(!(step>1&&0<a&&a<b&&b<n)||new Set([answer,end,gaps]).size!==3)throw Error('ambiguous_scale_span');
+    const retry=i>=7,base=f.items[retry?i-3:i];
+    const display=(view==='labels'?'':'目もりの 間は 同じです。\n')+
+      name+'は Aから Bまで。\n長さは 何cm？';
+    const bounds=(view==='up'?'下':'左')+'はし '+lo+' cm、'+(view==='up'?'上':'右')+'はし '+high+' cm';
+    const marks=Array.from({length:n+1},(_,j)=>j===a?'A':j===b?'B':'│').join(' ');
+    const context=['目もりの間とテープ','数字をつけた目もり','長さを選ぶ','途中の数から始まる図','横向きの目もり','たての紙テープ','後日のリボン','別の横向きの図','別のたての図'][i];
+    const q={...base,edition:50,context,scaleSpan:{lo,step,n,a,b,view},display,
+      prompt:display+'\n'+bounds+'\n'+marks+(view==='labels'?'\nAは '+(lo+a*step)+' cm、Bは '+end+' cm。':''),
+      oracle:'mul',args:[gaps,step],answer:String(answer),predictions:{},
+      ...(retry?{id:f.code+'-retry-'+(i-6)}:{legacy:base})};
+    if(options){
+      q.choices=options.map(String);q.legend='長さを 選ぼう（cm）';
+    }else q.quantity=true;
+    if(i===0||i===3)q.predictions={H1:String(end),H2:String(gaps)};
+    if(!i)q.contrast={[end]:2,[gaps]:3};
+    if(i===1||i===2)Object.assign(q,{component:true,
+      predictions:i===1?{H1:String(end)}:{H2:String(gaps)},
+      purpose:i===1?'数字の ある 図で 確かめます。':'今度は 数を 選びます。'});
+    if(i===3)q.purpose='はしの 数を 変えて 確かめます。';
+    return q;
+  });
+  const title='目もりの 間と テープの 長さ';
+  const hypotheses=['Bの位置の数をそのまま答えた場合','AからBまでの間の数をそのまま答えた場合'];
+  const practice='0から 25までに 間が 5つ。ひと目もりは 25 ÷ 5 ＝ 5cm。\nAから Bまでは 2つ分で、5 × 2 ＝ 10cm。';
+  return {...f,title,claim:title,practice,hypotheses,models:hypotheses.join('／'),
+    observedScope:'目もりの間が何cmかを使って、途中から始まるテープの長さを求めます。横の図で選び、たての図で数字を書きます。',
+    process:'両端の数、線と間のどちらを数えたか、AとBの位置を指してもらう。目盛りの読み、引き算、掛け算、単位や入力の負担も確認する。',
+    items:tasks.slice(0,7),retryPair:tasks.slice(7),quantityReview:{
+      topic:'tb-me3-length-measure',stage:'measure-length/3',stages:['measure-length/5','measure-length/3'],
+      guides:['Bは 15cmの ところ。Aは 5cmの ところです。\nテープは Aから 始まるので、15 − 5 ＝ 10cm。',
+        '線は 6本。線と線の 間は 5つ。ひと目もりは 25 ÷ 5 ＝ 5cm。\nテープは 2つ分で、5 × 2 ＝ 10cm。']}};
+}
+
 export function withQuantities(f){
+  if(f.code==='G3B3TICKS')return withScaleSpan(f);
+  if(f.code==='LENDIFF')return withLengthGap(f);
   if(f.code==='ADDTRIO')return withTrio(f);
   if(f.code==='ADDSWAP')return withSwap(f);
   if(f.code==='G3B2BOX')return withBoxStory(f);

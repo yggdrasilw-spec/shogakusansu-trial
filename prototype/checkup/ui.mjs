@@ -41,7 +41,7 @@ function keepDraft() {
 }
 function prepareDraft(q) {
   if(draft.item===q.id)return;
-  draft={item:q.id,edition:q.edition,format:q.quantity&&!q.boxTask&&!q.trioTask&&!q.undoTask&&!q.swapTask&&!q.bandTask&&!q.barTask&&!q.lineRead&&!q.spreadTask&&!q.modeTask&&!q.frequency&&!q.plotTask&&!q.equalRatio&&!q.inverseTask&&!q.netTask&&!q.prismTask&&!q.cubicUnits&&!q.volumeBox&&!q.splitAngle&&!q.benchmark&&!q.commonGrid&&!q.reduction&&!q.mixedNumber&&!q.elapsed&&!q.squareUnits&&!q.divisionWork&&!q.columnProduct&&!q.exchange&&!q.decimalProduct&&!q.decimalQuotient&&!q.fractionDivisor&&(!q.fractionProduct||q.fractionProduct.phase==='change')?'decimal':q.format,values:{},guess:false};
+  draft={item:q.id,edition:q.edition,format:q.quantity&&!q.boxTask&&!q.scaleSpan&&!q.lengthGap&&!q.trioTask&&!q.undoTask&&!q.swapTask&&!q.bandTask&&!q.barTask&&!q.lineRead&&!q.spreadTask&&!q.modeTask&&!q.frequency&&!q.plotTask&&!q.equalRatio&&!q.inverseTask&&!q.netTask&&!q.prismTask&&!q.cubicUnits&&!q.volumeBox&&!q.splitAngle&&!q.benchmark&&!q.commonGrid&&!q.reduction&&!q.mixedNumber&&!q.elapsed&&!q.squareUnits&&!q.divisionWork&&!q.columnProduct&&!q.exchange&&!q.decimalProduct&&!q.decimalQuotient&&!q.fractionDivisor&&(!q.fractionProduct||q.fractionProduct.phase==='change')?'decimal':q.format,values:{},guess:false};
   if(!saved)return;
   try {
     const d=JSON.parse(sessionStorage.getItem(draftKey));
@@ -82,6 +82,8 @@ async function dispatch(action,args={},after) {
       const id=fraction?(/^\d{1,12}$/.test((draft.values.numerator||'').normalize('NFKC').trim())?'denominator':'numerator'):'value';
       const field=document.getElementById(id);
       const msg=current(bank,s).boxTask?'数字だけ 入れましょう。「まい」は右にあります。':
+        current(bank,s).scaleSpan?'cmを つけずに 数字だけ 入れましょう。':
+        current(bank,s).lengthGap?'すうじだけ いれましょう。':
         current(bank,s).trioTask?'すうじだけ いれましょう。':
         current(bank,s).swapTask?'□ に 入る 数だけを 入れましょう。':
         current(bank,s).undoTask?'すうじだけ 入れましょう。「こ」は 右に あります。':
@@ -265,6 +267,10 @@ function fields(form,q) {
     add('denominator','分母');
   }else if(q.boxTask){
     add('value',q.boxTask.view==='gain'?'もらった 数（数字だけ）':'はじめの 数（数字だけ）');
+  }else if(q.scaleSpan){
+    add('value','テープの長さ（数字だけ）');
+  }else if(q.lengthGap){
+    add('value','ちがい（すうじだけ）');
   }else if(q.trioTask){
     add('value',q.trioTask.view==='sum'?'こたえ（すうじだけ）':'ぜんぶで（すうじだけ）');
   }else if(q.swapTask){
@@ -662,6 +668,8 @@ function summary(){
         f.items[0].bandTask?'次は、3 色の帯と 4 色の帯で人数を確かめます。':
         f.items[0].pairTask?'次は、カードと点の図で中央値を 1 問ずつ確かめます。':
         f.items[0].boxTask?'次は、□ のいみを選んでから、別のお話で 数を求めます。':
+        f.items[0].scaleSpan?'次は 横の図で 長さを選び、たての図で 数字を書きます。':
+        f.items[0].lengthGap?'つぎは、よこの テープで えらんで、たての テープで すうじを かきます。':
         f.items[0].trioTask?'つぎは、しきを えらんでから、べつの おはなしで さいごの かずを もとめます。':
         f.items[0].swapTask?'つぎは、しきを えらんでから、べつの お話で □ に 入る 数を 書きます。':
         f.items[0].undoTask?'つぎは、もどす しきを えらんでから、べつの お話で はじめの かずを もとめます。':
@@ -733,7 +741,7 @@ function practice(){
   const hintStep=lastWritten?.reason==='hint'&&f.items.find(q=>q.id===lastWritten.item&&q.edition===lastWritten.edition&&q.component);
   const missing=f.items[0].benchmark&&lastWritten&&lastWritten.result!=='correct'&&
     [...f.items,...f.retryPair].some(q=>q.id===lastWritten.item&&q.edition===lastWritten.edition&&q.benchmark.phase==='missing');
-  const guideKey=missing?f.hypotheses[0]:f.items[0].reduction&&(hintStep?.reduction?.phase==='continue'||lastWritten?.sameValue)?f.hypotheses[1]:hintStep?f.hypotheses[(hintStep.divisionWork?.phase==='drop'||hintStep.columnProduct?.phase==='sum'||hintStep.exchange?.phase==='tens'||hintStep.decimalProduct?.phase==='restore'||hintStep.decimalQuotient?.phase==='dividend'||hintStep.fractionDivisor?.phase==='check'||hintStep.fractionProduct?.phase==='change'||hintStep.mixedNumber?.phase==='end'||hintStep.commonGrid?.phase==='offset'||hintStep.fractionDecimal?.phase==='grid'||hintStep.benchmark?.phase==='strips'||hintStep.bandTask?.cuts.length===1||hintStep.pairTask?.view==='cards'||hintStep.barTask?.horizontal||(hintStep.lineRead?.change?hintStep.lineRead.column===0:hintStep.lineRead?.column===2)||hintStep.spreadTask?.view==='dots'||hintStep.modeTask?.view==='dots'||hintStep.frequency?.view==='lower'||hintStep.plotTask?.view==='scale'||hintStep.equalRatio?.view==='groups'||hintStep.inverseTask?.view==='table'||hintStep.percentBase?.view==='left'||hintStep.densityTask?.sameArea||hintStep.tripTask?.view==='rate'||hintStep.speedTask?.sameTime||hintStep.netTask?.view==='rim'||hintStep.prismTask?.view==='height'||hintStep.diameterTask?.view==='tapes'||hintStep.cubicUnits?.view==='face'||hintStep.volumeBox?.view==='top'||hintStep.splitAngle?.total===90)?1:0]:tip;
+  const guideKey=hintStep?.scaleSpan?null:missing?f.hypotheses[0]:f.items[0].reduction&&(hintStep?.reduction?.phase==='continue'||lastWritten?.sameValue)?f.hypotheses[1]:hintStep?f.hypotheses[(hintStep.divisionWork?.phase==='drop'||hintStep.columnProduct?.phase==='sum'||hintStep.exchange?.phase==='tens'||hintStep.decimalProduct?.phase==='restore'||hintStep.decimalQuotient?.phase==='dividend'||hintStep.fractionDivisor?.phase==='check'||hintStep.fractionProduct?.phase==='change'||hintStep.mixedNumber?.phase==='end'||hintStep.commonGrid?.phase==='offset'||hintStep.fractionDecimal?.phase==='grid'||hintStep.benchmark?.phase==='strips'||hintStep.bandTask?.cuts.length===1||hintStep.pairTask?.view==='cards'||hintStep.barTask?.horizontal||(hintStep.lineRead?.change?hintStep.lineRead.column===0:hintStep.lineRead?.column===2)||hintStep.spreadTask?.view==='dots'||hintStep.modeTask?.view==='dots'||hintStep.frequency?.view==='lower'||hintStep.plotTask?.view==='scale'||hintStep.equalRatio?.view==='groups'||hintStep.inverseTask?.view==='table'||hintStep.percentBase?.view==='left'||hintStep.densityTask?.sameArea||hintStep.tripTask?.view==='rate'||hintStep.speedTask?.sameTime||hintStep.netTask?.view==='rim'||hintStep.prismTask?.view==='height'||hintStep.diameterTask?.view==='tapes'||hintStep.cubicUnits?.view==='face'||hintStep.volumeBox?.view==='top'||hintStep.splitAngle?.total===90)?1:0]:tip;
   const reviewed=(f.review||f.quantityReview)&&reviewLink(f,guideKey,registry,partial);
   if(f.items[0].bandTask){
     const bandTask=partial?{total:40,cuts:[20,40,70],colors:'黄赤緑青',chosen:'緑'}:
@@ -749,6 +757,14 @@ function practice(){
   if(f.items[0].boxTask){
     body.append(el('p','別の例　カードを 4まい\nわたして、8まい のこりました。\n□ − 4 ＝ 8','prompt'),
       renderQuestionDiagram({boxTask:{view:'example',n:4,end:8}}).svg);
+  }
+  if(f.items[0].scaleSpan){
+    body.append(el('p','別の例　左はしが 0、右はしが 25の 図','note'),
+      renderQuestionDiagram({scaleSpan:{lo:0,step:5,n:5,a:1,b:3,view:'example'}}).svg);
+  }
+  if(f.items[0].lengthGap){
+    body.append(el('p','べつの れい　8こぶん と 2こぶん','note'),
+      renderQuestionDiagram({lengthGap:{x:0,u:8,y:3,v:5,view:'example'}}).svg);
   }
   if(f.items[0].trioTask){
     body.append(el('p','べつの れい　カードが 2まい。2まい もらって、また 3まい もらいます。','note'),
@@ -1043,7 +1059,10 @@ function practice(){
     links.push(link('わり算れんしゅうで「6-1」を選ぶ（横向きがおすすめ）','https://yggdrasilw-spec.github.io/suji-ninshiki/warizan_renshu_hint.html'));
     links.push(link('筆算ノートの「問題」で 824 ÷ 8 を試す','https://yggdrasilw-spec.github.io/sonohoka/warizan-hissan.html'));
   }
-  const lesson=((partial?.exchange||partial?.fractionDecimal)&&f.quantityReview.transfer.lesson)||
+  const lesson=(f.items[0].scaleSpan&&(guideKey===f.hypotheses[0]?
+    ['offset','「とちゅうから はかる」で 両はしの 数を見る']:
+    ['interval','「ひと目盛り」で 線と線の 間を数える']))||
+    ((partial?.exchange||partial?.fractionDecimal)&&f.quantityReview.transfer.lesson)||
     (guideKey===f.hypotheses?.[1]&&f.quantityReview?.hundredthsLesson)||f.review?.lesson||(guideKey===f.hypotheses?.[0]&&f.quantityReview?.unitLesson)||f.quantityReview?.lesson;
   if(lesson){
     const [id,name]=lesson;
@@ -1143,6 +1162,7 @@ function practice(){
   // Keep the targeted prerequisite first. The conversion story uses other examples.
   if(story&&(!lesson||((f.code==='G5B3FRACDEC'||f.code==='G5FEQ'||f.code==='G5CUBUNIT')&&lesson[0]!==story[0]))){
     const caption=story[0]==='boxstory'?'「□はどこの数？」で、□ の場所を見くらべる（別タブ）':
+      story[0]==='lengthgap'?'「ながさの ちがい」で はしを そろえて みる（別タブ）':
       story[0]==='twoarrivals'?'「2かい もらう」で とちゅうと さいごを みる（別タブ）':
       story[0]==='swapadd'?'「足す 順番を かえる」で 二つの まとまりを 見る（別タブ）':
       story[0]==='backpart'?'「ふえる前にもどす」で 入れた たまを 出してみる（別タブ）':
@@ -1152,7 +1172,7 @@ function practice(){
       story[0]==='dotspan'?'「記録の広がり」で両はしの点を見比べる（別タブ）':
       (lesson?'別の見方　':'')+story[1]+'説明を見る（別タブ）';
     const storyLink=link(caption,'../tutor-lab/#watch/'+story[0]);
-    if(f.items[0].swapTask)links.unshift(storyLink);
+    if(f.items[0].swapTask||f.items[0].lengthGap)links.unshift(storyLink);
     else links.push(storyLink);
   }
   if(f.items[0].lineRead?.change||f.items[0].barTask)
@@ -1163,8 +1183,12 @@ function practice(){
   }
   // Open in the click gesture. Logging never copies the other app's results.
   links.forEach(a=>a.onclick=()=>{void dispatch('external');});
-  const returnNote=story?.[0]==='boxstory'?
+  const returnNote=f.items[0].scaleSpan?
+    'まずは ものさしで 目もりを なぞれます。説明や練習のあと、この総チェックのタブに戻ってください。':
+    story?.[0]==='boxstory'?
     '説明の れい3では、とる前の数が □ です。説明や練習のあと、この総チェックのタブに戻ってください。':
+    story?.[0]==='lengthgap'?
+    'れんしゅうでは おなじ こまを おいて ながさを はかるよ。ちがいを かぞえる ときは、この 総チェックの タブに もどってください。':
     story?.[0]==='twoarrivals'?
     '2かいめは なんまいから はじめるかな。せつめいや れんしゅうの あと、この 総チェックの タブに もどってください。':
     story?.[0]==='swapadd'?

@@ -758,6 +758,71 @@ function missingStart({n,end,view}){
   return svg;
 }
 
+function scaleSpanFigure({lo,step,n,a,b,view}){
+  const up=view==='up',worked=view==='example',labels=view==='labels'||worked;
+  const ends=up?'下から上':'左から右';
+  const desc=ends+'に '+lo+'cmから '+(lo+n*step)+'cmまで、等しい間が '+n+'つ。'+
+    (labels?'Aは '+(lo+a*step)+'cm、Bは '+(lo+b*step)+'cmの目もり。':
+      '最初の線を含めると、Aは '+(a+1)+'本目、Bは '+(b+1)+'本目の線。')+
+    'テープはAからBまで。'+(worked?' ひと目もり5cmが2つ分。':'');
+  const {svg,line,rect,text}=canvas(up?264:worked?156:116,desc);
+  svg.style.fontSize='18px';
+  const p=i=>up?238-210*i/n:24+252*i/n;
+  if(up){
+    rect(90,p(b),24,p(a)-p(b),'#a4e4dc');
+    line(132,p(0),132,p(n));
+    text(226,22,'cm');
+  }else{
+    rect(p(a),30,p(b)-p(a),20,'#a4e4dc');
+    line(p(0),66,p(n),66);
+    text(278,22,'cm');
+  }
+  for(let i=0;i<=n;i++){
+    const v=p(i),tick=lo+i*step;
+    if(up)line(132,v,154,v);else line(v,66,v,83);
+    if(labels||!i||i===n){
+      if(up)text(167,v+6,tick,'start');else text(v,105,tick);
+    }
+    if(i===a||i===b){
+      const label=i===a?'A':'B',dash={'stroke-dasharray':'3 2','stroke-width':1.6};
+      if(up){text(68,v+6,label);line(114,v,132,v,ink,dash);}
+      else{text(v,22,label);line(v,50,v,66,ink,dash);}
+    }
+    if(worked&&i>=a&&i<b){
+      const next=p(i+1);
+      line(v,112,v,122);line(v,122,next,122);line(next,112,next,122);
+      text((v+next)/2,145,step+'cm');
+    }
+  }
+  return svg;
+}
+
+function lengthGapFigure({x,u,y,v,view}){
+  const upright=view==='upright',example=view==='example';
+  const a=u-x,b=v-y;
+  const desc=upright?'下から数えて、左のテープは '+(x+1)+'ます目から '+u+'ます目、右は '+(y+1)+'ます目から '+v+'ます目。':
+    '左から数えて、上のテープは '+(x+1)+'ます目から '+u+'ます目、下は '+(y+1)+'ます目から '+v+'ます目。';
+  const {svg,rect,line,text}=canvas(example?236:upright?218:112,desc+(example?' 左端をそろえると、上だけが'+(a-b)+'こぶん出ます。':''));
+  svg.style.fontSize='17px';
+  const n=Math.max(u,v),size=upright?26:Math.min(38,Math.floor(278/n)),start=(300-size*n)/2;
+  const draw=(l,r,row,off,paired=0)=>{
+    for(let j=l;j<r;j++){
+      const left=upright?91+row*92:start+size*j,top=upright?200-(j+1)*size:off+row*(size+11);
+      rect(left,top,size,size,j<paired?'#e2e7ed':row?'#ffd684':'#afe2ef');
+      if(j<paired)line(left+6,top+size-6,left+size-6,top+6,'#63788d',{'stroke-width':2});
+    }
+  };
+  draw(x,u,0,10);draw(y,v,1,10);
+  if(example){
+    text(150,121,'↓　ひだりを そろえる');
+    draw(0,a,0,132,b);draw(0,b,1,132,b);
+    line(start+b*size,175,start+a*size,175);
+    for(const k of [b,a])line(start+k*size,173,start+k*size,182);
+    text(start+(a+b)*size/2,203,(a-b)+'こぶん');
+  }
+  return svg;
+}
+
 function trioCards({start,first,last,view,gains}){
   const example=view==='example',counts=[start,first,last],colors=['#afe2ef','#ffd684','#bce9d1'];
   const desc='はじめ '+start+'まい。'+first+'まい もらう。また '+last+'まい もらう。';
@@ -1822,6 +1887,8 @@ function mixedNumberDiagram({w,r,d,phase}){
 
 export function renderQuestionDiagram(q){
   if(q.boxTask)return {prompt:q.display,svg:['map','example'].includes(q.boxTask.view)?missingStart(q.boxTask):null};
+  if(q.scaleSpan)return {prompt:q.display,svg:scaleSpanFigure(q.scaleSpan)};
+  if(q.lengthGap)return {prompt:q.display,svg:lengthGapFigure(q.lengthGap)};
   if(q.trioTask)return {prompt:q.display,svg:['cards','example'].includes(q.trioTask.view)?trioCards(q.trioTask):null};
   if(q.swapTask)return {prompt:q.display,svg:['picture','example'].includes(q.swapTask.view)?swapGroups(q.swapTask):null};
   if(q.undoTask)return {prompt:q.display,svg:['flow','undo','example'].includes(q.undoTask.view)?undoStory(q.undoTask):null};
