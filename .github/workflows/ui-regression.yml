@@ -1,0 +1,91 @@
+name: Education UI regression
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      math-ref:
+        type: string
+        required: true
+  schedule:
+    - cron: '23 18 * * 0'
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: subject
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        if: github.repository == 'yggdrasilw-spec/shogakusansu-trial'
+        with:
+          repository: yggdrasilw-spec/sansu-hitotsuzutsu
+          ref: main
+          path: peer-practice
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        if: github.repository == 'yggdrasilw-spec/sansu-hitotsuzutsu'
+        with:
+          repository: yggdrasilw-spec/shogakusansu-trial
+          ref: ${{ inputs.math-ref }}
+          path: peer-math
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: yggdrasilw-spec/sonohoka
+          ref: main
+          path: peer-feedback
+          sparse-checkout: edu-feedback/v1
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ui-regression" --no-save --ignore-scripts --no-audit --no-fund playwright@1.58.2
+          command -v google-chrome || "$RUNNER_TEMP/ui-regression/node_modules/.bin/playwright" install chrome
+          echo "PLAYWRIGHT_MODULE=$RUNNER_TEMP/ui-regression/node_modules/playwright" >> "$GITHUB_ENV"
+      - name: Run registered journeys
+        env:
+          SUBJECT_REPO: ${{ github.repository }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ "$SUBJECT_REPO" == 'yggdrasilw-spec/shogakusansu-trial' ]]; then
+            math=subject
+            practice=peer-practice
+            compare=--changed-from
+          else
+            math=peer-math
+            practice=subject
+            compare=--changed-practice-from
+          fi
+          git -C "$math" rev-parse HEAD
+          git -C "$practice" rev-parse HEAD
+          git -C peer-feedback rev-parse HEAD
+          options=()
+          if [[ "$GITHUB_EVENT_NAME" == 'schedule' || "$GITHUB_EVENT_NAME" == 'workflow_dispatch' ]]; then
+            mode=full
+          else
+            mode=smoke
+            if [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ && "$BASE_SHA" != '0000000000000000000000000000000000000000' ]]; then
+              git -C subject cat-file -e "$BASE_SHA^{commit}" 2>/dev/null || git -C subject fetch --depth=1 origin "$BASE_SHA"
+              options+=("$compare" "$BASE_SHA")
+            fi
+          fi
+          node "$math/scripts/ui-regression.cjs" --mode "$mode" --practice-root "$practice" --feedback-root peer-feedback --artifacts "$RUNNER_TEMP/screens" "${options[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: education-ui-regression-screens
+          path: ${{ runner.temp }}/screens
+          if-no-files-found: ignore
+          retention-days: 7

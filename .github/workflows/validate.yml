@@ -14,3 +14,4 @@ jobs:
         with:
           python-version: '3.12'
       - run: node scripts/verify.mjs
+      - run: node scripts/ui-regression.cjs
