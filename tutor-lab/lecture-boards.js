@@ -336,6 +336,11 @@ const variants={
  levelmean:{"name":"式で 見る","heading":"式","base":"mean","reason":"全員が同じ数だと思ったら、合計から1人分を求め、元の3人と比べる。"},
  whichstat:{"name":"数で 見る","heading":"数","base":"levelmean","reason":"代表値を混同したら、合計・何番目・回数の違いを数で照合する。"},
  onlyseen:{"name":"線で 見る","heading":"線","base":"dotstack","reason":"調べていない記録を0と読んだら、数直線に置ける記録だけを示す。"},
+ firstgroup:{"name":"式で 見る","heading":"式","base":"readtray","reason":"左から先に足してしまったら、一番先に計算する範囲を式の中で囲む。"},
+ cutcolumns:{"name":"式で 見る","heading":"式","base":"roweq","reason":"片方だけにかけたら、左右の列の上に同じ縦の数を付けて式と照合する。"},
+ signbags:{"name":"札で 見る","heading":"札","base":"tilepair","reason":"同じ印に違う数を入れたら、印と中身の数の札を照らし合わせる。"},
+ unitbag:{"name":"帯で 見る","heading":"帯","base":"readtray","reason":"個数と袋数を取り違えたら、帯の1区切りと区切りの数を式に移す。"},
+ allrows:{"name":"表で 見る","heading":"表","base":"rectangle","reason":"横の数を固定したら、表で横が異なる例を追加して比べる。"},
  patchwork:{"name":"しかくで みる","heading":"あいた ところ","base":"patchwork","reason":"ななめの辺の向きが難しい時は四角でへこみや穴を埋める。"},
  loopside:{"name":"ひらいた 線で 見る","heading":"はしと はし","base":"patchwork","reason":"線の本数だけで決める時は最後の辺をつないで閉じる。"},
  papercorner:{"name":"へんで 見る","heading":"本数と 長さ","base":"loopside","reason":"直角だけで決めてしまう時は辺の数と長さを見比べる。"},
@@ -562,6 +567,11 @@ function sequence(show,index,alt){
   case 'levelmean':return levelmeanStory(value,alt)
   case 'whichstat':return whichstatStory(value,alt)
   case 'onlyseen':return onlyseenStory(value,alt)
+  case 'firstgroup':return firstgroupStory(value,alt)
+  case 'cutcolumns':return cutcolumnsStory(value,alt)
+  case 'signbags':return signbagsStory(value,alt)
+  case 'unitbag':return unitbagStory(value,alt)
+  case 'allrows':return allrowsStory(value,alt)
   case 'patchwork':return patchworkStory(value,alt)
   case 'loopside':return loopsideStory(value,alt)
   case 'papercorner':return papercornerStory(value,alt)

@@ -222,5 +222,10 @@ const shows=[
  ["levelmean","d6-center","平均と もとの 記録","同じ 平均","tb-d6-center","data-investigation/4",[[1,3,5],[0,4,5],[2,4,6]],"同じ平均でも個人の記録は異なる。ならした後に元の3人を見直す。","ならしてぴったり demonstrate / GradeSixRelationsStatsData.targets.mean"],
  ["whichstat","d6-stat-choice","何を 知りたいか","代表値の 使い分け","tb-d6-stat-choice","data-investigation/6",[[0],[1],[2]],"同じ5人の冊数をならす、順に並べる、同じ値を積む。目的による代表値の違いを示す。","GradeSixRelationsStatsData の mean・median・modeValue と representative"],
  ["onlyseen","d6-critical","記録から 言えること","調べた 人と 日","tb-d6-critical","data-investigation/7",[[2,4,5,6,0],[2,4,5,6,1],[2,4,3,6,2]],"時間の条件を満たす札を抽出し、未調査の人や別の日を空欄で区別する。","GradeSixRelationsStatsData.evidence / 調査条件の比較"],
+ ["firstgroup","x4-mixed-expression","先に まとめるのは","かっこと 計算の 順","s4-order","calculation-rules/1",[[2,3,2,0],[2,3,2,1],[5,2,3,2]],"同じ2、3、2でも箱に入る範囲が変わる。1箱分から式を短くする。","GradeFourCalculation.parentheses / priority / sequence"],
+ ["cutcolumns","o4-four-properties","分けても 同じ 数","左右に 分ける","tb-o4-four-properties","calculation-rules/11",[[3,5,2],[3,4,3],[4,4,2]],"列の間の切り口を変える。どちらの積にも同じ縦の個数が要る。","kakezan_wakeyou.pickK / renderLaw / GradeFourCalculation.distribute"],
+ ["signbags","x4-symbol-expression","○と △の ふくろ","同じ 印に 同じ 数","tb-x4-symbol-expression","concept-bridges/2",[[2,3,2],[3,2,2],[2,3,3]],"袋ごとに付いた印を並べてから、同じ印をすべて同じ数に替える。","GradeFourConceptBridges.symbols / grade-four-concept-bridge-model"],
+ ["unitbag","x5-quantity-expression","1ふくろ分と ふくろの 数","同じ 数ずつ","tb-x5-quantity-expression","simple-proportion/8",[[2,3],[3,2],[2,4]],"同じ6個を2個ずつと3個ずつに袋分け。式の左右の数が何を表すかを示す。","grade-five-practice-four-data quantity-expression / readtray"],
+ ["allrows","x4-formula-generalize","形が 変わっても","どの 長方形にも","tb-x4-formula-generalize","concept-bridges/1",[[5,2,3],[5,3,4],[3,2,4]],"行数を変え、次に横幅も変える。横1行のマス数がどの行でも同じことを確かめる。","GradeFourConceptBridges.rectangle / g4bridge-grid"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows
