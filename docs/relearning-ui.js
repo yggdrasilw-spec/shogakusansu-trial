@@ -55,7 +55,7 @@ function loadDraft(id) {
 }
 async function act(action,data={},after=null){
  if(busy)return;busy=true;const locked=[...document.querySelectorAll('button')].map(b=>[b,b.disabled]);locked.forEach(([b])=>b.disabled=true);$('error').hidden=true;
- try{const result=await learningTransport.action(action,{...data,revision:state.revision});state=result;if(action==='start'||action==='recommended'){draftItem=null;drafts={};}
+ try{const result=await learningTransport.action(action,{...data,revision:state.revision});state=result;if(action==='start'||action==='recommended'){requestedTopic=null;draftItem=null;drafts={};}
   if(action==='support'){
    const s=result.support, item=data.completed?result.feedback.item:result.pending.item;
    $('support-title').textContent=data.completed?'前の問題の答えと考え方':s.answer===null?'ヒント':'答えと考え方';
@@ -132,7 +132,32 @@ function renderDetour(d) {
   }
   if(actions.children.length)host.append(actions);
 }
+let requestedTopic = new URLSearchParams(location.search).get('topic');
+const requestedContent = () => state.topics.find(t=>t.id===requestedTopic);
+function selectRequestedTopic() {
+  const topic=requestedContent();
+  if(!topic||state.pending||detour())return;
+  document.querySelector('#home details').open=true;
+  $('topic').value=topic.id;
+  $('start-selected').focus();
+}
+function renderTopicHandoff(host,currentTopic) {
+  const topic=requestedContent();
+  if(!topic||!currentTopic||topic.id===currentTopic||detour())return;
+  const title=element('p','リンク先は「'+label(topic.id)+'」。今は「'+label(currentTopic)+'」の 取り組みです。');
+  title.id='linked-topic-title';
+  title.tabIndex=-1;
+  const notice=element('aside','','note');
+  notice.id='linked-topic-notice';
+  notice.setAttribute('aria-labelledby',title.id);
+  notice.append(title,button('今の取り組みを終えて「'+label(topic.id)+'」を選ぶ',()=>{
+    screen='home';
+    act('pause',{},()=>requestAnimationFrame(selectRequestedTopic));
+  }));
+  host.prepend(notice);
+}
 function render(focusDetour=false){
+ $('linked-topic-notice')?.remove();
  const p=state.pending,s=state.session,d=detour();
  renderDetour(d);
  if(d?.paused||d?.phase==='external'||(d&&!p&&!state.feedback)){
@@ -143,7 +168,12 @@ function render(focusDetour=false){
   return;
  }
  const completed=state.session?.stop!=='paused'&&state.feedback?.item;
- if(completed){renderResult();if(d&&!p&&focusDetour)$('detour-title').focus();return;}
+ if(completed){
+  renderResult();
+  renderTopicHandoff($('result-screen'),state.feedback.topic);
+  if(d&&!p&&focusDetour)$('detour-title').focus();
+  return;
+ }
  $('result-screen').hidden=true;
  document.body.classList.toggle('learning',!!p);
  for(const [id,key]of [['home','home'],['map-screen','map'],['review-screen','review']])$(id).hidden=!!p||screen!==key;
@@ -151,7 +181,12 @@ function render(focusDetour=false){
  for(const [id,key]of [['go-home','home'],['go-map','map'],['go-review','review']]){$(id).classList.toggle('active',!p&&screen===key);$(id).disabled=!!p;}
  $('due-count').textContent=state.due.length||'';
  $('feedback').hidden=true;
- if(p){renderAttempt(p,s);if(d&&focusDetour)$('detour-title').focus();return;}
+ if(p){
+  renderAttempt(p,s);
+  renderTopicHandoff($('attempt'),p.topic);
+  if(d&&focusDetour)$('detour-title').focus();
+  return;
+ }
  stopTextbookPlayback();
  if(screen==='map'){renderMap();return;}
  if(screen==='review'){renderReviews();return;}
@@ -1150,7 +1185,7 @@ function renderInputs(rational){
  if(rational&&(!policy||policy.kind==='value_only'))host.append(button(rationalMode==='fraction'?'小数・整数で入れる':'分数で入れる',()=>{for(const i of host.querySelectorAll('input'))drafts[i.id]=i.value;rationalMode=rationalMode==='fraction'?'decimal':'fraction';keepDraft();renderInputs(true);},'input-switch'));
  $('format').textContent=policy?.kind==='required_denominator'?`分母を${state.pending.item.required_denominator}にして、分子と分母を入力してください。`:policy?.kind==='reduced_fraction'?'これ以上約分できない分数で、分子と分母を入力してください。':rational?(rationalMode==='fraction'?'分数で答えよう。':'小数・整数で答えよう。'):'答えを入力してください。';
  // Keep mobile keyboards closed until the learner taps the answer field.
- if(!detour()&&matchMedia('(min-width:701px)').matches)requestAnimationFrame(()=>host.querySelector('input')?.focus());
+ if(!detour()&&matchMedia('(min-width:701px)').matches)requestAnimationFrame(()=>{if(!$('linked-topic-title'))host.querySelector('input')?.focus();});
 }
 function connections(){
  const owners=new Map();for(const t of state.topics){if(!owners.has(t.owner))owners.set(t.owner,[]);owners.get(t.owner).push(t.id);}
@@ -1205,7 +1240,12 @@ $('skip').onclick=()=>act('submit',{item_id:state.pending.item_id,response:null}
 $('next-question').onclick=()=>act('continue');$('review-answer').onclick=()=>act('support',{kind:'answer',completed:true});
 $('finish-result').onclick=()=>{screen='home';act('pause');};
 $('go-home').onclick=()=>navigate('home');$('go-map').onclick=$('browse').onclick=()=>navigate('map');$('go-review').onclick=()=>navigate('review');$('close-support').onclick=$('back-question').onclick=closeSupport;$('support-dialog').addEventListener('close',stopTextbookPlayback);$('close-node').onclick=()=>$('node-dialog').close();$('node-start').onclick=()=>start(selectedNode);$('about').onclick=()=>openDialog('about-dialog');$('close-about').onclick=()=>$('about-dialog').close();
-learningTransport.state().then(s=>{state=s;render();const topic=new URLSearchParams(location.search).get('topic');if(detour())$('detour-title').focus();else if(topic&&state.topics.some(t=>t.id===topic)&&!state.pending){document.querySelector('#home details').open=true;$('topic').value=topic;$('start-selected').focus();}}).catch(e=>{$('error').textContent=e.message==='browser_record_corrupt'?'保存記録を読み取れません。記録は消していません。「このアプリについて」から書き出せます。':e.message==='browser_version_stale'?'以前の版の記録が残っています。自動では消しません。「このアプリについて」から書き出せます。':'読みこめなかったよ。ページを開きなおしてね。';$('error').hidden=false;});
+learningTransport.state().then(s=>{
+ state=s;render();
+ if(detour())$('detour-title').focus();
+ else if($('linked-topic-title'))$('linked-topic-title').focus();
+ else if($('result-screen').hidden)selectRequestedTopic();
+}).catch(e=>{$('error').textContent=e.message==='browser_record_corrupt'?'保存記録を読み取れません。記録は消していません。「このアプリについて」から書き出せます。':e.message==='browser_version_stale'?'以前の版の記録が残っています。自動では消しません。「このアプリについて」から書き出せます。':'読みこめなかったよ。ページを開きなおしてね。';$('error').hidden=false;});
 
 window.addEventListener('pageshow',event=>{
  if(!event.persisted)return;

@@ -23,7 +23,7 @@ const boards=spawnSync(process.execPath,['tutor-lab/lecture-check.cjs'],{cwd:roo
 assert.equal(boards.status,0,boards.stdout+boards.stderr);
 console.log(boards.stdout.trim());
 const clips=Object.values(JSON.parse(fs.readFileSync(path.join(root,'tutor-lab/lecture-lines.json'))));
-for (const key of ['tutor-lab/index.html','checkup/ui.mjs','index.html',...clips.map(c=>'tutor-lab/voice/'+c+'.mp3')]) {
+for (const key of ['tutor-lab/index.html','checkup/ui.mjs','index.html','relearning-ui.js',...clips.map(c=>'tutor-lab/voice/'+c+'.mp3')]) {
   const data=fs.readFileSync(path.join(root,'docs',key));
   assert.deepEqual(manifest.files[key],{bytes:data.length,sha256:digest(data)});
   if(key.startsWith('tutor-lab/'))delete reportFiles[key];
@@ -55,7 +55,8 @@ bindReportBase({artifact_sha256:'a237a82aa51705c8b17a01d91efa6f5237e1dba28fc1a31
   'checkup/ui.mjs':{bytes:32000,sha256:'ba94f373662e68f785c3798e010ab2750257deada63d99bdb974643e6a61d5a5'},
   'index.html':{bytes:21350,sha256:'767bda26a6be4403a41c94519f985f1b1b7a8020538189e659413b900341b64b'},
   'relearning.css':{bytes:26532,sha256:'d4f6ddf61fa9b49e2cd20e2dbbaf89314b6fa3ffc870e5f1608fe278fd8d8aad'},
-}},['index.html','relearning.css','checkup/engine.mjs','checkup/batches.mjs','checkup/style.css','checkup/ui.mjs','checkup/diagram-data.mjs','checkup/diagram-svg.mjs']);
+  'relearning-ui.js':{bytes:203364,sha256:'44e771d06ae0d1017d0b68585eb62613e8d76011ca14f0eb131aa4266359af7c'},
+}},['index.html','relearning.css','relearning-ui.js','checkup/engine.mjs','checkup/batches.mjs','checkup/style.css','checkup/ui.mjs','checkup/diagram-data.mjs','checkup/diagram-svg.mjs']);
 // Added after the archived reports. The current manifest and the frozen source
 // revision both attest to the bytes of this separately shared asset.
 const enclosureCore = 'enclosure-input.js';
