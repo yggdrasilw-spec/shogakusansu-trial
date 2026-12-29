@@ -95,13 +95,14 @@ try{
  await shot('island-six');await p.setViewportSize({width:320,height:650});
  await btn('先生・大人の 系統図').press('Space');
  await p.locator('select').selectOption('G6FDIV');await shot('island-small');
- const newFilms={G6SCALE:'gridzoom',G6CORR:'edgezoom',G6SURVEY:'mapwalk',G6RSCALE:'mapback'};
+ const newFilms={G6SCALE:'gridzoom',G6CORR:'edgezoom',G6SURVEY:'mapwalk',G6RSCALE:'mapback',
+   G6LETTER:'boxletter',G6SUBST:'insertcard',G6PAIR:'pairflags',G6LIST:'listcheck'};
  const before=(await state()).a;
  for(const [code,film] of Object.entries(newFilms)){
    await p.locator('select').selectOption(code);
    assert.equal(await p.locator('.tools a').first().getAttribute('href'),
      'https://yggdrasilw-spec.github.io/shogakusansu-trial/tutor-lab/#watch/'+film);
-   assert.match(await p.locator('.tools a').last().getAttribute('href'), /via=map#scale-drawings[/](3|5|7)$/);
+   assert.match(await p.locator('.tools a').last().getAttribute('href'), /via=map#(?:scale-drawings[/](3|5|7)|letter-expressions[/][12]|counting-cases[/][45])$/);
  }
  assert.deepEqual((await state()).a, before);
 
