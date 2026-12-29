@@ -191,5 +191,10 @@ const shows=[
  ["loopside","g2-tri-quad","へんを ひとまわり","三角形と 四角形","tb-g2-tri-quad","review/3",[[0],[1],[2]],"まっすぐな辺を角から角までたどって出発点に戻る。開いた線を閉じる別表示。","ReviewData.shape / trace23 / しきつめ #55 drawPolygonShape"],
  ["papercorner","g2-rect-square-righttri","かみの かどを あてる","直角の ある 形","tb-g2-rect-square-righttri","rectangle/1",[[0],[1],[2],[3]],"紙の角を合わせて片辺をそろえ、もう一方が重なるか見る。別表示では辺の本数と長さも比べる。","RectangleData.gauge / pose22 / しきつめ #55 TRIANGLE"],
  ["turnbox","g2-box-shape","はこの めんを さがす","うらと そこも 見る","tb-g2-box-shape","box/1",[[122,70,56],[66,114,56],[82,82,82]],"印を残して箱を回し新しい面だけ数える。向かい合う面を同じ寸法で並べ直す。","はこの形 #76 explore / BoxData.faces / rods26"],
+ ["manroom","n3-man","万の 右は 4けた","4の ばしょ","s3-large","large-number/3",[[4],[40],[400]],"万の右に千・百・十・一の席を残す。4の場所を変え、空席に0を置く。","位取り表 #21 moveAggregateDigits / NumberStructure.place"],
+ ["okutrade","n3-hundred-million","千万を 集めて 億へ","10こで こうかん","tb-n3-hundred-million","large-number/1",[[9],[10],[12]],"千万の札を10枚まとめて1億に替える。万単位でも数え直す。","位取り表 #21 自動交換 / NumberStructure.exchange"],
+ ["chopack","n4-oku-cho","億を 集めて 兆へ","1万こで ひと組","tb-n4-oku-cho","large-numbers/2",[[1,0],[1,3],[2,3]],"1億の札を2500枚ずつ4箱で1兆。余りの億を含めて逆向きにも読む。","位取り表 #21 gatherDigits / GradeFourLarge.units"],
+ ["beamfive","o3-soroban","はりに よった 玉","上の 玉は 5","tb-o3-soroban","soroban-g3/1",[[0,3],[0,8],[2,8]],"同じ3個の下玉に上玉を寄せて5を足す。十の位だけ2を足すと20増える。","SorobanData.move / sb-rod / 5のまとまり"],
+ ["beamdecimal","o4-soroban","そろばんで 小数を 読む","小数点の 右","tb-o4-soroban","soroban-g4/3",[[0,0,7],[0,7,0],[1,0,7]],"同じ7でも寄せる軸で0.07と0.7になる。何も寄せない軸は0。","SorobanData.board / placeName / hundredths"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows

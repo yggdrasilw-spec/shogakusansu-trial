@@ -305,6 +305,11 @@ const variants={
  tinysquare:{"name":"式で 見る","heading":"10倍が 2回","base":"hundredths","reason":"小数点を1桁しか戻さない時は二つの倍率を並べる。"},
  bothmove:{"name":"式で 見る","heading":"商は 同じ","base":"piecesize","reason":"片方だけ10倍する時は全体と1本の単位をそろえる。"},
  bothparts:{"name":"式で 見る","heading":"2つの 積","base":"baseband","reason":"片側にしかかけない時は同じ数を両方に書く。"},
+ manroom:{"name":"わけて 見る","heading":"右から 4けた","base":"thousand","reason":"数字を詰めてしまうときは、右端から4つ囲んで数を分け直す。"},
+ okutrade:{"name":"万で 数える","heading":"1万が いくつ","base":"manroom","reason":"何万かに戻れないときは1千万を1万の札1000枚として数える。"},
+ chopack:{"name":"億で 数える","heading":"兆を ほどく","base":"okutrade","reason":"兆の右を詰めるときは、4けたの箱を億の枚数へ読み替える。"},
+ beamfive:{"name":"まるで 見る","heading":"上の 玉を ほどく","base":"beamfive","reason":"上玉も1個と数える時は丸5個の束に置き直す。"},
+ beamdecimal:{"name":"ますで 見る","heading":"1を 100ますに","base":"beamfive","reason":"0.07と0.7を混同するときは、7ますと7列を見比べる。"},
  patchwork:{"name":"しかくで みる","heading":"あいた ところ","base":"patchwork","reason":"ななめの辺の向きが難しい時は四角でへこみや穴を埋める。"},
  loopside:{"name":"ひらいた 線で 見る","heading":"はしと はし","base":"patchwork","reason":"線の本数だけで決める時は最後の辺をつないで閉じる。"},
  papercorner:{"name":"へんで 見る","heading":"本数と 長さ","base":"loopside","reason":"直角だけで決めてしまう時は辺の数と長さを見比べる。"},
@@ -500,6 +505,11 @@ function sequence(show,index,alt){
   case 'tinysquare':return tinysquareStory(value,alt)
   case 'bothmove':return bothmoveStory(value,alt)
   case 'bothparts':return bothpartsStory(value,alt)
+  case 'manroom':return manroomStory(value,alt)
+  case 'okutrade':return okutradeStory(value,alt)
+  case 'chopack':return chopackStory(value,alt)
+  case 'beamfive':return beamfiveStory(value,alt)
+  case 'beamdecimal':return beamdecimalStory(value,alt)
   case 'patchwork':return patchworkStory(value,alt)
   case 'loopside':return loopsideStory(value,alt)
   case 'papercorner':return papercornerStory(value,alt)
