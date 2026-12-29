@@ -323,6 +323,10 @@ const variants={
  edgezoom:{"name":"帯で 見る","heading":"元を 1に","base":"gridzoom","reason":"逆に割ったら、元を1とした同じ始点の帯を重ねる。"},
  mapwalk:{"name":"先に かける","heading":"cmから 直す","base":"gridzoom","reason":"単位を忘れたら、cm同士の比を先に使い、最後にmかkmへ変換する。"},
  mapback:{"name":"表で 見る","heading":"1cmに 戻す","base":"mapwalk","reason":"差を足したら、実際と図を同時に割って1cmの列を作り、そこから比べる。"},
+ boxletter:{"name":"表で 見る","heading":"変わる 数","base":"rectpair","reason":"合計を文字と読んだら、表の左の箱数と右の合計を分ける。"},
+ insertcard:{"name":"まとまりで 見る","heading":"外は 1回","base":"boxletter","reason":"外の玉まで何度も足したら、箱の分と外の玉を別々に並べる。"},
+ pairflags:{"name":"表で 見る","heading":"順の ちがい","base":"namegrid","reason":"同じ旗を2回使ったら、表の同じ旗どうしを外し、逆の順を比べる。"},
+ listcheck:{"name":"表で 見る","heading":"印で 検算","base":"pairflags","reason":"行数で済ませたら、組の表に記録の印を置き、空きと二重を個別に見る。"},
  patchwork:{"name":"しかくで みる","heading":"あいた ところ","base":"patchwork","reason":"ななめの辺の向きが難しい時は四角でへこみや穴を埋める。"},
  loopside:{"name":"ひらいた 線で 見る","heading":"はしと はし","base":"patchwork","reason":"線の本数だけで決める時は最後の辺をつないで閉じる。"},
  papercorner:{"name":"へんで 見る","heading":"本数と 長さ","base":"loopside","reason":"直角だけで決めてしまう時は辺の数と長さを見比べる。"},
@@ -536,6 +540,10 @@ function sequence(show,index,alt){
   case 'edgezoom':return edgezoomStory(value,alt)
   case 'mapwalk':return mapwalkStory(value,alt)
   case 'mapback':return mapbackStory(value,alt)
+  case 'boxletter':return boxletterStory(value,alt)
+  case 'insertcard':return insertcardStory(value,alt)
+  case 'pairflags':return pairflagsStory(value,alt)
+  case 'listcheck':return listcheckStory(value,alt)
   case 'patchwork':return patchworkStory(value,alt)
   case 'loopside':return loopsideStory(value,alt)
   case 'papercorner':return papercornerStory(value,alt)

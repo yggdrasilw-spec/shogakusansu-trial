@@ -209,5 +209,9 @@ const shows=[
  ["edgezoom","g6-scale-correspondence","元の 辺の 何倍","対応する 辺","tb-g6-scale-correspondence","scale-drawings/3",[[3,6,0],[4,6,1],[6,3,2]],"二つの端の印で対応する辺を探し、向きが変わっても後の長さを元で割る。","GradeSixScaleCasesData.transformed / bai.html 倍の目盛り"],
  ["mapwalk","g6-scale-survey","地図から 実際へ","縮尺と 単位","s6-scale","scale-drawings/7",[[3,1000],[3.5,4000],[4,50000]],"地図の1cmと実際の長さを一組にして増やす。半分の区間とkmへの変換も分ける。","GradeSixScaleCasesData.mapLength / bai.html 線分図"],
  ["mapback","r6-scale","実際から 図へ","何cm分か","tb-r6-scale","scale-drawings/7",[[2,10,20],[3,30,50],[2,40,30]],"図1cmに当たる実際の長さを求め、必要な長さに何区間入るかを調べる。","GradeSixScaleCasesData.mapReverse / bai.html テープ図"],
+ ["boxletter","x6-letter-meaning","文字が 表す もの","箱の 数と 全部の 数","tb-x6-letter-meaning","letter-expressions/1",[[3,1,2],[3,1,3],[2,2,3]],"一箱分と外の玉を固定して箱を増やす。数の札を文字に替え、入力と合計を区別する。","GradeSixLettersVisuals.story と letterRole / 一次関数ラボ labFocus"],
+ ["insertcard","x6-letter-expression","文字に 数を 入れる","外の 玉は 1回だけ","s6-letter","letter-expressions/2",[[3,2,2],[3,2,4],[4,1,0]],"数の札を文字の枠に移す。一箱分と箱数をかけ、最後に外を足す。箱がない例も扱う。","GradeSixLettersVisuals.substitution / 一次関数ラボ labStep"],
+ ["pairflags","d6-cases","順番と 組","2まいの 旗","tb-d6-cases","counting-cases/4",[[3,0],[3,1],[4,0]],"一緒に使う旗と順に上げる旗を対比。順を数えるか決めてから、先頭別に並べる。","GradeSixScaleCasesData.caseKey と casesFor / GradeSixWorkedExamples.other"],
+ ["listcheck","d6-cases-systematic","重なりと ぬけ","記録の 見直し","tb-d6-cases-systematic","counting-cases/5",[[0,"01 10 12"],[1,"01 10 02 20 12"],[0,"10 20 12 21"]],"記録を置く場所を決め、逆順を同じ組とみるかを区別して、抜けと重複を別々に示す。","GradeSixScaleCasesData.audit と validCase / GradeSixWorkedExamples.other"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows
