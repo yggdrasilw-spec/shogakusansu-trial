@@ -319,6 +319,10 @@ const variants={
  outerjoin:{"name":"棒で 数える","heading":"本数の 差","base":"walkrim","reason":"新しい辺だけ数えたら、隠れた1本を外してから3本を並べる。"},
  stairgain:{"name":"表で 見る","heading":"2だん分","base":"outerjoin","reason":"2段分の差をそのまま読んだら、同じ増え方を2回に分ける。"},
  striprule:{"name":"表で 見る","heading":"のこる 数","base":"outerjoin","reason":"端を毎回足す場合は、表の値から上下の長さを取り除き、一定の残りを示す。"},
+ gridzoom:{"name":"帯で 見る","heading":"横の 辺","base":"baseband","reason":"横の長さに倍率を足したら、半分の帯を単位に何個分かを見せる。"},
+ edgezoom:{"name":"帯で 見る","heading":"元を 1に","base":"gridzoom","reason":"逆に割ったら、元を1とした同じ始点の帯を重ねる。"},
+ mapwalk:{"name":"先に かける","heading":"cmから 直す","base":"gridzoom","reason":"単位を忘れたら、cm同士の比を先に使い、最後にmかkmへ変換する。"},
+ mapback:{"name":"表で 見る","heading":"1cmに 戻す","base":"mapwalk","reason":"差を足したら、実際と図を同時に割って1cmの列を作り、そこから比べる。"},
  patchwork:{"name":"しかくで みる","heading":"あいた ところ","base":"patchwork","reason":"ななめの辺の向きが難しい時は四角でへこみや穴を埋める。"},
  loopside:{"name":"ひらいた 線で 見る","heading":"はしと はし","base":"patchwork","reason":"線の本数だけで決める時は最後の辺をつないで閉じる。"},
  papercorner:{"name":"へんで 見る","heading":"本数と 長さ","base":"loopside","reason":"直角だけで決めてしまう時は辺の数と長さを見比べる。"},
@@ -528,6 +532,10 @@ function sequence(show,index,alt){
   case 'outerjoin':return outerjoinStory(value,alt)
   case 'stairgain':return stairgainStory(value,alt)
   case 'striprule':return stripruleStory(value,alt)
+  case 'gridzoom':return gridzoomStory(value,alt)
+  case 'edgezoom':return edgezoomStory(value,alt)
+  case 'mapwalk':return mapwalkStory(value,alt)
+  case 'mapback':return mapbackStory(value,alt)
   case 'patchwork':return patchworkStory(value,alt)
   case 'loopside':return loopsideStory(value,alt)
   case 'papercorner':return papercornerStory(value,alt)

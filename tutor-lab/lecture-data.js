@@ -205,5 +205,9 @@ const shows=[
  ["outerjoin","r4-covary","つないだ 辺は どこ","外だけ 数える","tb-r4-covary","change-patterns/4",[[1],[2],[3]],"正方形を右に1枚つなぎ、消える外の辺1本と新しい外の辺3本の差を追う。","GradeFourChange.edges / GradeFourTrackModel.tiles"],
  ["stairgain","r4-change-feature","1だんで 何cm","階だんの 外まわり","tb-r4-change-feature","change-patterns/5",[[1,2],[2,2],[2,3]],"階段が増えるときの外周を上下左右で分ける。飛んだ段数の差を等分し1段分へ戻す。","GradeFourChange.stairs / 一次関数ラボ rate"],
  ["striprule","r4-table-expression","ならべた 数と 式","両はしを わすれずに","tb-r4-table-expression","change-patterns/7",[[2,1],[3,1],[3,2]],"上と下は枚数分、左右は端の2本だけ。表でも繰り返しと固定分を分ける。","GradeFourChange.strip / formula / 一次関数ラボ table"],
+ ["gridzoom","g6-scale-shape","辺を 同じ倍に","横と たて","tb-g6-scale-shape","scale-drawings/5",[[4,2,2],[4,2,1.5],[6,4,0.5]],"方眼で基準点を置き、横とたての移動を同じ倍率にして三角形を結ぶ。","GradeSixScaleCasesData.scaledPoint / bai.html リボンとテープ"],
+ ["edgezoom","g6-scale-correspondence","元の 辺の 何倍","対応する 辺","tb-g6-scale-correspondence","scale-drawings/3",[[3,6,0],[4,6,1],[6,3,2]],"二つの端の印で対応する辺を探し、向きが変わっても後の長さを元で割る。","GradeSixScaleCasesData.transformed / bai.html 倍の目盛り"],
+ ["mapwalk","g6-scale-survey","地図から 実際へ","縮尺と 単位","s6-scale","scale-drawings/7",[[3,1000],[3.5,4000],[4,50000]],"地図の1cmと実際の長さを一組にして増やす。半分の区間とkmへの変換も分ける。","GradeSixScaleCasesData.mapLength / bai.html 線分図"],
+ ["mapback","r6-scale","実際から 図へ","何cm分か","tb-r6-scale","scale-drawings/7",[[2,10,20],[3,30,50],[2,40,30]],"図1cmに当たる実際の長さを求め、必要な長さに何区間入るかを調べる。","GradeSixScaleCasesData.mapReverse / bai.html テープ図"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows
