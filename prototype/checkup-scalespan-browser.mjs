@@ -107,11 +107,12 @@ async function session(route,width,act){
    page.setDefaultTimeout(90000);
    try{
      const hit=id=>page.locator('#ml-'+id).tap();
-     const [start,end,answer]=offset?[3,9,'60']:[0,4,'5'];
+     const [start,end,answer]=offset?[3,9,'60']:[0,1,'5'];
      for(let i=0;i<start;i++)await hit('forward');
      await hit('anchor');
      for(let i=start;i<end;i++)await hit('forward');
      assert.equal(await page.locator('#ml-cursor').inputValue(),String(end));
+     assert.match(await page.locator('#ml-endpoints').innerText(),offset?/左はし 30cm.*右はし 90cm/:/1区間。.*4区間/);
      if(dir)await page.screenshot({path:path.join(dir,code+'-'+route+'-trace.png'),fullPage:true});
      for(const d of answer)await hit('digit-'+d);
      await hit('check');await page.locator('#ml-next').waitFor();

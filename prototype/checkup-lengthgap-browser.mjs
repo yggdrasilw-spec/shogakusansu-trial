@@ -117,7 +117,16 @@ async function session(route,width,act){
        for(let i=0;i<n;i++)await hit('add');
        await hit('check');
      }
-     await hit('choice-a');await hit('check');await page.locator('#length-next').waitFor();
+     await hit('choice-a');await hit('check');
+     await hit('lineUp');
+     const edges=await page.locator('.length-strip').evaluateAll(els=>els.map(el=>el.getBoundingClientRect().left));
+     assert.equal(edges.length,2);
+     assert.ok(Math.abs(edges[0]-edges[1])<0.15);
+     await page.locator('#length-cover').press('Enter');
+     assert.equal(await page.locator('.length-tile-covered').count(),6);
+     assert.equal(await page.locator('.length-tile:not(.length-tile-covered)').count(),2);
+     await page.locator('#length-value').fill('２');
+     await hit('check');await page.locator('#length-next').waitFor();
      await page.reload();await page.locator('#length-next').waitFor();
      assert.match(await page.locator('body').innerText(),/もとの 総チェックの タブへ/);
      if(dir)await page.screenshot({path:path.join(dir,code+'-'+route+'-done.png'),fullPage:true});
