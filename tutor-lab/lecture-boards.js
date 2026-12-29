@@ -296,6 +296,10 @@ const variants={
  wholeturn:{"name":"角を 集める","heading":"角で ひと回り","base":"straightcorners","reason":"対角線で角が増えると思う時は元の四隅だけを移し一周を確かめる。"},
  walkrim:{"name":"線で 分ける","heading":"ひとつの 頂点から","base":"sidepairs","reason":"最後の辺を数え忘れる時は出発点だけを二重丸で固定する。"},
  pairedoff:{"name":"点で 追う","heading":"両はしを 見る","base":"sidestick","reason":"文字順で決める時は片方の頂点を追い、次にもう一方を追う。"},
+ nearstep:{"name":"位の 表で 見る","heading":"すぐ 右の 位","base":"twoplaces","reason":"残す位自身を見てしまう時は、枠のすぐ右だけを指す。"},
+ roundspan:{"name":"はしを 大きく","heading":"１ちがうと どうなる","base":"nearstep","reason":"どちらの端も含めた時は、端の整数を前後の数と一緒に丸める。"},
+ enoughyen:{"name":"使える お金","heading":"100円ずつ 使う","base":"hundred","reason":"どんな時も四捨五入する時は、足りるように持つ場合と手持ちの中で使う場合を対比する。"},
+ nearprod:{"name":"２本の 線で","heading":"２つとも 四捨五入","base":"roweq","reason":"一方しか丸めない時は２本の目盛りから別々に数を運ぶ。"},
  roughgrid:{"name":"外から しぼる","heading":"ふちの ますを よける","base":"rectangle","reason":"境目のますを全て入れる時は内側だけの長方形と全体を覆う長方形で挟む。"},
  fixedshare:{"name":"ますで 見る","heading":"ます","base":"tblgrow","reason":"減れば反比例→人数と1人分をかけていつも全部の数か確かめる"},
  perbox:{"name":"帯で 見る","heading":"帯で","base":"division","reason":"箱数を総数で割る→分けるものと箱の数を色と単位で追う"},
@@ -474,6 +478,10 @@ function sequence(show,index,alt){
   case 'wholeturn':return wholeturnStory(value,alt)
   case 'walkrim':return walkrimStory(value,alt)
   case 'pairedoff':return pairedoffStory(value,alt)
+  case 'nearstep':return nearstepStory(value,alt)
+  case 'roundspan':return roundspanStory(value,alt)
+  case 'enoughyen':return enoughyenStory(value,alt)
+  case 'nearprod':return nearprodStory(value,alt)
   case 'roughgrid':return roughgridStory(value,alt)
   case 'fixedshare':return fixedshareStory(value,alt)
   case 'perbox':return perboxStory(value,alt)

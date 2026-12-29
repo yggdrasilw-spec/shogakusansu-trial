@@ -174,5 +174,9 @@ const shows=[
  ["wholeturn","g5-angle-sum-quad","四角形の 角の 和","三角形が ふたつ","tb-g5-angle-sum-quad","shape-angles/3",[[0],[48],[-55]],"対角線で三角形を二つに分ける。別表示は平行四辺形の四隅だけを切って一点に移し、1周を確かめる。","triangle_naikaku.renderPartGroup / startAutoAnimation / grade-five-data.angles"],
  ["walkrim","g5-polygons","辺と 頂点を 数える","ひと回りで とまる","tb-g5-polygons","shape-angles/4",[[4,0],[5,-15],[6,22]],"印のある出発点から一周し、最後の辺と共有頂点を分けて数える。別表示は頂点から対角線で三角形に分ける。","shikakukei_nakamawake.renderCheckMarks / grade-five-data.angles split"],
  ["pairedoff","g5-congruence","重なる 辺を 見つける","両はしの 点が 目じるし","tb-g5-congruence","congruence/4",[[0,0,"QRP"],[90,1,"RPQ"],[180,2,"PRQ"]],"三角形を回して重ね、対応する辺を追跡。別表示では頂点の組を順に結び、両端から対応する辺を探す。","goudou_app.ghostPoly / grade-five-geometry-data.turn, congruent"],
+ ["nearstep","n4-round","四捨五入で 近い数へ","まん中の ５","s4-round","rounding/4",[[34,10],[35,10],[352,100]],"十や百の目盛りの間に数を置き、真ん中と比べて丸める。","kuraidorihyo.renderChart / grade-four-rounding.rounding"],
+ ["roundspan","n4-round-meaning","がい数に なる はんい","入る はしと 入らない はし","tb-n4-round-meaning","rounding/7",[[40,10,0],[70,10,1],[400,100,1]],"同じ数になる整数の両端を見せ、境目の前後の整数で確かめる。","grade-four-measure-model.numberLine / grade-four-rounding.between"],
+ ["enoughyen","n4-purposeful-rounding","足りるように 見積もる","100円玉で 用意","tb-n4-purposeful-rounding","rounding/9",[[120,210],[120,290],[100,290]],"一品ずつ別の封筒に入れる100円玉を増やす。別の場面では手持ちの金額から使える百円の数を見る。","10bai 硬貨 / grade-four-rounding.rounding"],
+ ["nearprod","n4-estimate","かけ算の 見積もり","たてと 横を 近い数へ","tb-n4-estimate","rounding/11",[[18,32],[22,28],[25,32]],"座席の行列の２辺を十の位まで丸めた後に10×10の区画を数える。","kakezan_ohajiki.tidy / grade-four-rounding.rounding"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows
