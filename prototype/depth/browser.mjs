@@ -1,0 +1,76 @@
+import {createRequire} from 'node:module';
+import {createServer} from 'node:http';
+import {readFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import {bank} from './catalog.mjs';
+import {pilot} from './engine.mjs';
+const {chromium}=createRequire(import.meta.url)('playwright');
+const api=pilot(bank);
+const server=createServer(async(req,res)=>{
+ try{
+  const url=new URL(req.url,'http://localhost');
+  if(!/^\/(depth|checkup)\/[a-zA-Z0-9_./-]+$/.test(url.pathname)||url.pathname.includes('..'))throw Error();
+  const bytes=await readFile(new URL('..'+url.pathname,import.meta.url));
+  res.setHeader('Content-Type',url.pathname.endsWith('.mjs')?'text/javascript':url.pathname.endsWith('.json')?'application/json':'text/html; charset=utf-8');res.end(bytes);
+ }catch{res.writeHead(404);res.end()}
+});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const b=await chromium.launch({channel:'chrome'});
+const base='http://127.0.0.1:'+server.address().port+'/depth/index.html';
+try{
+ const p=await b.newPage({viewport:{width:360,height:800},hasTouch:true,locale:'ja-JP'});
+ const errors=[];p.on('pageerror',e=>errors.push(e.message));
+ p.setDefaultTimeout(18000);
+ const btn=name=>p.getByRole('button',{name,exact:true});
+ const tap=name=>btn(name).tap();
+ const state=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('step:two-depth:5:2')).s);
+ const shot=async name=>{if(process.env.CHECKUP_SCREEN_DIR)await p.screenshot({path:process.env.CHECKUP_SCREEN_DIR+'/'+name+'.png',fullPage:true});assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))};
+ const send=async v=>{
+   const id=api.plan(await state()).id,q=api.q(id);
+   const x=v??q.answer;
+   if(q.choices){await p.locator('input[type=radio][value="'+x+'"]').check();await tap('これにする')}
+   else{
+    const val=x.includes('/')&&q.format!=='fraction'?String(x.split('/').reduce((a,t)=>Number(a)/Number(t))):x;
+    await p.locator('form input').fill(val);await p.locator('form input').press('Enter')
+   }
+   assert.equal((await state()).log.at(-1).id,id);
+ };
+ await p.goto(base);await btn('ざっくり 始める').waitFor();await shot('start');await tap('ざっくり 始める');
+ await send();await shot('area');await send('72');await tap('短い練習をする');await shot('learn');
+ await tap('別の問題を自分で解く');await send();await send();assert.ok((await state()).due.G5B4AREA);
+ await p.locator('form input').fill('25');await tap('ここで休む');await p.reload();await tap('つづきから');
+ assert.equal(await p.locator('form input').inputValue(),'25');await send();await shot('mean');
+ for(let i=0;i<15&&await p.locator('form').count();i++)await send();
+ await shot('summary');console.log('PASS touch, lesson, pair, resume, keyboard');
+ p.on('dialog',d=>d.accept());
+ await tap('試作の記録を消す');await tap('ざっくり 始める');
+ for(let i=0;i<11;i++)await send();
+ await tap('くわしく 続ける');for(let i=0;i<5;i++)await send();
+ await shot('map');assert.equal(await btn('この問題も解く').count(),2);
+ await p.getByText('まだ見ていない所を選ぶ').tap();await p.locator('select').selectOption('G5B3NET');await tap('ここを確かめる');await send();await btn('この問題も解く').first().tap();assert.equal(api.plan(await state()).id,'G4PART-1');
+ await send('1/3');assert.equal(api.status(await state(),'G4PART'),'wrong');
+ console.log('PASS coarse, fine, omission, override');
+ const {cards}=await import('./mixed.mjs');
+ const mix=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('step:blind:3:1')));
+ await p.goto(new URL('stories.html',base).href);await tap('はじめる');await shot('story');
+ for(let i=0;i<30;i++){
+   if(i&&i%5===0){await p.reload();await tap('つづける')}
+   const {id,step,options}=(await mix()).queue[0],c=cards[id];
+   if(step==='form'){
+     assert.equal(await p.locator('h1').textContent(),c.story);
+     assert.equal(await p.locator('svg,a,select').count(),0);
+     assert.equal(await p.locator('input').inputValue(),'');
+     if(c.skill==='before'){for(const t of '□−3＝12')await tap(t);await tap('つぎへ');continue}
+   }
+   if(options.length)await tap(c[step][0]);
+   else{await p.locator('input').fill(step==='form'?c.expression:c[step]);await p.locator('input').press('Enter')}
+ }
+ assert.ok((await mix()).rows.every(r=>r.result==='match'));
+ await p.locator('summary').first().tap();await p.getByText('この お話の れんしゅう').first().tap();
+ await shot('story-support');await p.reload();await tap('べつの お話で ためす');
+ assert.ok((await mix()).queue.every(r=>r.id>=5));await p.locator('summary').tap();await tap('書けない');
+ assert.equal((await mix()).rows[0].hold,'input');await tap('おしえて');
+ assert.equal((await mix()).rows[1].hold,'support');assert.equal((await mix()).previous.length,30);
+ console.log('PASS concealed form, box, target, relation, computation, meaning, fresh form, hold');
+ assert.deepEqual(errors,[]);
+}finally{await b.close();server.close()}
