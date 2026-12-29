@@ -327,6 +327,10 @@ const variants={
  insertcard:{"name":"まとまりで 見る","heading":"外は 1回","base":"boxletter","reason":"外の玉まで何度も足したら、箱の分と外の玉を別々に並べる。"},
  pairflags:{"name":"表で 見る","heading":"順の ちがい","base":"namegrid","reason":"同じ旗を2回使ったら、表の同じ旗どうしを外し、逆の順を比べる。"},
  listcheck:{"name":"表で 見る","heading":"印で 検算","base":"pairflags","reason":"行数で済ませたら、組の表に記録の印を置き、空きと二重を個別に見る。"},
+ bartop:{"name":"区切って 見る","heading":"区切り","base":"tickgap","reason":"棒の長さを人数と読んだら、同じ高さの区切りに2人ずつ、5人ずつ入れる。"},
+ bandall:{"name":"帯で 見る","heading":"全体と 部分","base":"goalpct","reason":"部分を全員と読んだら、全体の帯の下に一部だけの帯を置く。"},
+ bandjoin:{"name":"目もりで 見る","heading":"合計","base":"bandall","reason":"2つ目の数をそのまま選んだら、最初の区切りから次の幅だけ進む。"},
+ bandpart:{"name":"切って 見る","heading":"左を 0に","base":"bandjoin","reason":"終わりの数だけを読んだら、選んだ部分を0まで平行移動する。"},
  patchwork:{"name":"しかくで みる","heading":"あいた ところ","base":"patchwork","reason":"ななめの辺の向きが難しい時は四角でへこみや穴を埋める。"},
  loopside:{"name":"ひらいた 線で 見る","heading":"はしと はし","base":"patchwork","reason":"線の本数だけで決める時は最後の辺をつないで閉じる。"},
  papercorner:{"name":"へんで 見る","heading":"本数と 長さ","base":"loopside","reason":"直角だけで決めてしまう時は辺の数と長さを見比べる。"},
@@ -544,6 +548,10 @@ function sequence(show,index,alt){
   case 'insertcard':return insertcardStory(value,alt)
   case 'pairflags':return pairflagsStory(value,alt)
   case 'listcheck':return listcheckStory(value,alt)
+  case 'bartop':return bartopStory(value,alt)
+  case 'bandall':return bandallStory(value,alt)
+  case 'bandjoin':return bandjoinStory(value,alt)
+  case 'bandpart':return bandpartStory(value,alt)
   case 'patchwork':return patchworkStory(value,alt)
   case 'loopside':return loopsideStory(value,alt)
   case 'papercorner':return papercornerStory(value,alt)

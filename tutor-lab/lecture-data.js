@@ -213,5 +213,9 @@ const shows=[
  ["insertcard","x6-letter-expression","文字に 数を 入れる","外の 玉は 1回だけ","s6-letter","letter-expressions/2",[[3,2,2],[3,2,4],[4,1,0]],"数の札を文字の枠に移す。一箱分と箱数をかけ、最後に外を足す。箱がない例も扱う。","GradeSixLettersVisuals.substitution / 一次関数ラボ labStep"],
  ["pairflags","d6-cases","順番と 組","2まいの 旗","tb-d6-cases","counting-cases/4",[[3,0],[3,1],[4,0]],"一緒に使う旗と順に上げる旗を対比。順を数えるか決めてから、先頭別に並べる。","GradeSixScaleCasesData.caseKey と casesFor / GradeSixWorkedExamples.other"],
  ["listcheck","d6-cases-systematic","重なりと ぬけ","記録の 見直し","tb-d6-cases-systematic","counting-cases/5",[[0,"01 10 12"],[1,"01 10 02 20 12"],[0,"10 20 12 21"]],"記録を置く場所を決め、逆順を同じ組とみるかを区別して、抜けと重複を別々に示す。","GradeSixScaleCasesData.audit と validCase / GradeSixWorkedExamples.other"],
+ ["bartop","d3-bar-read","ぼうの 上を 読む","どの ぼうを 見るか","tb-d3-bar-read","bar-table/3",[[2,3,1,4,2],[5,3,1,4,2],[2,0,4,2,0]],"名前から上へ、上端から横へたどる。高さを固定して単位だけ替え、0人も示す。","ComparisonModel.chart の barGuide と chartStep / tickgap"],
+ ["bandall","d5-pie-band","帯の 全体と 人数","ぜんぶで 100％","tb-d5-pie-band","part-graphs/1",[[10,5],[20,10],[20,5]],"玉を1人ずつ並べ、集めた全員と帯1本を対応させる。全体が違えば同じ割合でも人数が変わる。","割合ラボ diagram / GradeFiveGraphPatternData.chart-whole"],
+ ["bandjoin","d5-pie-band-create","帯に 区切りを 入れる","前の 続きから","tb-d5-pie-band-create","part-graphs/2",[[20,30],[40,30],[35,20]],"短い帯を前の端に動かす。2本目の幅と位置を区別し、最後の残りを確かめる。","GradeFiveGraphPattern の model-build と marks / 割合ラボ diagram"],
+ ["bandpart","d5-pie-band-read","帯の はばを 読む","はじまりと 終わり","tb-d5-pie-band-read","part-graphs/3",[[20,30,0],[20,30,1],[35,20,2]],"記号を照合し、両端の差と、切り取って0に移した幅を比べる。","GradeFiveGraphPattern の chart-read / 割合ラボ diagram"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows
