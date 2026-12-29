@@ -70,7 +70,7 @@ test('prior, inference, help, hold and a later clean observation remain distinct
    const mark=badge(p,a,{code:c,status:['part','prior'].includes(status)?'unknown':status,prior:status==='prior',partial:status==='part'});
    assert.equal(mark.key,status);assert.ok(!mark.bloom)
  }
- a.events.push({type:'practice',source:'map-open',at:t,c});
+ a.events.push({type:'practice',source:'map-support',at:t,c});
  assert.equal(state(a).key,'help');
  beginCheck(p,a,c,t+1);
  const hit=at=>{const q=p.q(p.plan(a,at).id);return p.answer(a,q.id,q.answer,'',at)};
@@ -82,4 +82,37 @@ test('prior, inference, help, hold and a later clean observation remain distinct
    s=>s.log[2].at=t+days,s=>s.log[2].id=s.log[1].id,s=>s.events.push({type:'practice',at:t+4,c})]){
    const copy=structuredClone(a);breakProof(copy);assert.notEqual(state(copy).key,'star')
  }
+});
+
+test('map visits in both formats preserve the route, flower, delayed star and learner evidence',()=>{
+ const p=childPilot(bank,1,graph),a=p.start(),c='NCOUNT';
+ const now=t+3*days;
+ const facts=s=>{
+   const row=p.summary(s,now).rows.find(r=>r.code===c);
+   return {row,badge:badge(p,s,row,now),route:checkRoute(p,s,c,now),next:recommendation(p,s,now),
+     due:s.due,log:s.log};
+ };
+ const assertVisits=s=>{
+   for(const type of ['practice','visit']){
+     const copy=structuredClone(s);
+     for(const via of ['watch','practice'])copy.events.push({type,source:'map-open',via,c,at:now-1});
+     assert.deepEqual(facts(JSON.parse(JSON.stringify(copy))),facts(s),type);
+   }
+ };
+ assertVisits(a);
+ a.events.push({type:'practice',source:'map-support',c,at:t});
+ beginCheck(p,a,c,t+1);
+ const hit=at=>{const q=p.q(p.plan(a,at).id);p.answer(a,q.id,q.answer,'',at)};
+ hit(t+2);hit(t+3);
+ assert.equal(facts(a).badge.key,'pair');
+ assertVisits(a);
+ beginCheck(p,a,c,t+days+4);hit(t+days+4);
+ assert.equal(facts(a).badge.key,'star');
+ assert.equal(facts(a).badge.bloom,true);
+ assertVisits(a);
+ const supported=structuredClone(a);
+ supported.events.push({type:'practice',source:'map-support',c,at:now-1});
+ assert.equal(facts(supported).badge.key,'help');
+ assert.equal(facts(supported).badge.bloom,false);
+ assert.deepEqual(supported.log,a.log);
 });

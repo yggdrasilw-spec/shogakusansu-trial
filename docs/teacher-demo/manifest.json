@@ -134,8 +134,8 @@
       "sha256": "17c293185eedd807356b65781a30c7e406baea268aeb118b1537eddd146e7850"
     },
     "choice-flow.mjs": {
-      "bytes": 6255,
-      "sha256": "109f435bc4a581f090e05b4a6b5619538f92545fc884a00bc583627e3aeb40c1"
+      "bytes": 6258,
+      "sha256": "073a67fc1405eb91471411d870d0f9cf90d07b91874cde51713ad50bfb983048"
     },
     "choice-ui.mjs": {
       "bytes": 23219,
@@ -174,8 +174,8 @@
       "sha256": "87c21854d04eda24925888742f0d21fe66700f78b8e628dab757b80a0cc8d2f6"
     },
     "engine.mjs": {
-      "bytes": 14166,
-      "sha256": "c8c3f1543dd44b6f4b3c89b8414f1ec2652008185ad68063c992aa5dcc3354f2"
+      "bytes": 14314,
+      "sha256": "4a01f83a000df8cc752145b51a6f4738e363d575bca964e48a4547b4953f33d1"
     },
     "examples.mjs": {
       "bytes": 4992,
@@ -190,12 +190,12 @@
       "sha256": "c8afed64251563558a7b3c9cf289d0accc5651ad58349d22620b38fd7fbec5b8"
     },
     "island-model.mjs": {
-      "bytes": 4928,
-      "sha256": "2457ccc962634fce082574ec490afae0e1d5ec5df7a430dfe67e9461ede77e2d"
+      "bytes": 4917,
+      "sha256": "bbc70a987c443aeaf8715f3b0b512aca0dfcbb85dfec086187a22c3d85220b0c"
     },
     "island-ui.mjs": {
-      "bytes": 9225,
-      "sha256": "95775f5c37444a3ec94549ab97f3b2f990ac952a910577174ae7d6032586d17b"
+      "bytes": 9262,
+      "sha256": "27d80b56d7edbf846ddd981f1962fec70b704721ea3fc769b3cb336f7322e59c"
     },
     "mixed.mjs": {
       "bytes": 9723,

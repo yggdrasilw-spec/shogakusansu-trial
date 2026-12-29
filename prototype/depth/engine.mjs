@@ -2,6 +2,8 @@ import {course,combined} from './courses.mjs';
 import {create,transition,chooseProbe,equalValue,DAY} from '../checkup/engine.mjs';
 
 export const days=2*DAY;
+// Older map visits used the practice type. They only record navigation.
+export const isSupport=event=>event.type==='practice'&&event.source!=='map-open';
 export const labels={correct:'この問で正答',wrong:'もう一度',held:'保留',help:'支援あり',choicePair:'別問で選択を確認',pair:'別問で確認',mixed:'結果に違い',later:'後日も正答',unknown:'未確認',inferred:'関連から推定'};
 export const lanes={A:'数と計算',B:'図形',C:'変化と関係',D:'データ',X:'式と場面'};
 export function pilot(bank,gradeLevel=5){
@@ -61,7 +63,7 @@ export function pilot(bank,gradeLevel=5){
    if(r.audit&&!s.experimental)return 'audit';
    if(s.bookmarks.includes(r.omit))return 'requested';
    const codes=[...r.need.map(id=>of.get(id)),...r.watch,of.get(r.omit)];
-   if(s.history?.blocked.some(c=>codes.includes(c))||s.log.some(x=>codes.includes(x.c)&&weak(x))||s.events.some(x=>x.type==='practice'&&codes.includes(x.c)))return 'reopen';
+   if(s.history?.blocked.some(c=>codes.includes(c))||s.log.some(x=>codes.includes(x.c)&&weak(x))||s.events.some(x=>isSupport(x)&&codes.includes(x.c)))return 'reopen';
    const proof=r.need.map(id=>s.log.find(x=>x.id===id));
    if(proof.some(x=>!x||x.kind!=='correct'||x.reason||x.cued||(x.part&&x.id!==combined.id)||q(x.id)?.choices||
      x.edition!==(q(x.id)?.edition||0)||x.at>now||now-x.at>=days))return 'missing';

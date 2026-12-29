@@ -1,4 +1,4 @@
-import {days} from './engine.mjs';
+import {days,isSupport} from './engine.mjs';
 
 export const areas={A:'数と計算',B:'図形',M:'測定',C:'変化と関係',D:'データ',X:'式と場面'};
 export const area=n=>n.strand==='C'&&n.grade<=3?'M':n.strand;
@@ -39,7 +39,7 @@ const states={
 export function badge(p,a,r,now=Date.now()){
  let key=r?.status||'outside';
  if(key==='unknown')key=r.partial?'part':r.support?'help':r.prior?'prior':key;
- const events=r?a.events.filter(x=>x.c===r.code&&x.type==='practice'):[];
+ const events=r?a.events.filter(x=>x.c===r.code&&isSupport(x)):[];
  const log=r?a.log.filter(x=>x.c===r.code):[];
  const opened=events.at(-1);
  if(opened&&(!log.length||opened.at>log.at(-1).at))key='help';
@@ -72,7 +72,7 @@ export function checkRoute(p,a,c,now=Date.now()){
  const t=p.plan(copy,now);
  if(t&&p.of.get(t.id)===c&&(['later','repair','fresh'].includes(t.stage)||copy.queue.length))return 'resume';
  if(a.queue.length||a.focus.length||a.due[c])return null;
- if(a.events.some(e=>e.c===c&&e.type==='practice')&&p.reserve(a,c,'repair').length)return 'pair';
+ if(a.events.some(e=>e.c===c&&isSupport(e))&&p.reserve(a,c,'repair').length)return 'pair';
  if(p.available(a,c))return 'manual';
  if(p.reserve(a,c,'fresh').length)return 'pair';
  return null
@@ -84,7 +84,7 @@ export function beginCheck(p,a,c,now=Date.now()){
  else{
    p.resume(a);
    if(route==='pair'){
-     const kind=a.events.some(e=>e.c===c&&e.type==='practice')?'repair':'fresh';
+     const kind=a.events.some(e=>e.c===c&&isSupport(e))?'repair':'fresh';
      a.queue.unshift(...p.reserve(a,c,kind));a.limit=2
    }else a.limit=Math.max(1,a.queue.length)
  }

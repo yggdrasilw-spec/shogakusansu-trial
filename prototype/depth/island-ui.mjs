@@ -43,9 +43,9 @@ export function showMap({s,p,net,links,save,page,render,el,add,b,line,title,acti
    x.dataset.code=c;x.append(el('small',[relation,grade(n)].filter(Boolean).join(' ・ ')),el('strong',name(n)),el('span',z.mark+' '+z.label));
    return x
  };
- const open=c=>{
+ const open=(c,via)=>{
    // A link click records possible exposure only. It cannot supply an answer.
-   a.events.push({type:'practice',source:'map-open',c,at:Date.now()});save();render()
+   a.events.push({type:'visit',source:'map-open',via,c,at:Date.now()});save();render()
  };
  function resources(n){
    const c=n.code,entry=links[c],bar=el('div','','tools');
@@ -55,9 +55,9 @@ export function showMap({s,p,net,links,save,page,render,el,add,b,line,title,acti
    },'go'));
    else if(rows.has(c))bar.append(el('small',a.due[c]?'日を おいて きろくから ためそう。':a.focus.length||a.queue.length?'きろくから つづきを えらべるよ。':'新しい もんだいは 今は ありません。'));
    else bar.append(el('small','この回の 診断の 外です。'));
-   for(const [i,film] of (entry?.films||[]).entries())bar.append(link(home+'tutor-lab/#watch/'+film,'説明を みる ↗'+(entry.films.length>1?' '+(i+1):''),()=>open(c)));
-   if(entry?.practice)bar.append(link(entry.practice[0],'ひとつずつ ↗',()=>open(c)));
-   if(!entry?.practice&&n.topics.length)bar.append(link(home+'?topic='+encodeURIComponent(p.family(c).topic),'算数ステップで 練習 ↗',()=>open(c)));
+   for(const [i,film] of (entry?.films||[]).entries())bar.append(link(home+'tutor-lab/#watch/'+film,'説明を みる ↗'+(entry.films.length>1?' '+(i+1):''),()=>open(c,'watch')));
+   if(entry?.practice)bar.append(link(entry.practice[0],'ひとつずつ ↗',()=>open(c,'practice')));
+   if(!entry?.practice&&n.topics.length)bar.append(link(home+'?topic='+encodeURIComponent(p.family(c).topic),'算数ステップで 練習 ↗',()=>open(c,'practice')));
    if(!bar.querySelector('a'))bar.append(el('small','この内容の 教材は 準備中です。'));
    else bar.append(el('small','↗ は べつの タブ。ここに もどってね。'));
    return bar

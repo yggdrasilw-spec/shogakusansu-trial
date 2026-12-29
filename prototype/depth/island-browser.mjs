@@ -5,10 +5,14 @@ import assert from 'node:assert/strict';
 const {chromium}=createRequire(import.meta.url)('playwright');
 import {bank} from './catalog.mjs';
 import {childPilot} from './choice-flow.mjs';
+import {recommendation} from './island-model.mjs';
 import {deck} from './choice-words.mjs';
 import {create,transition,DAY} from '../checkup/engine.mjs';
 const graph=JSON.parse(await readFile(new URL('catalog.json',import.meta.url))).graph;
-const server=createServer(async(req,res)=>{
+const publicLobby=process.env.CHECKUP_PUBLIC_LOBBY;
+const published=!!publicLobby||process.argv.includes('--published');
+const key=published?'step:teacher-depth:choice:1':'depth-choice/1';
+const server=published?createRequire(import.meta.url)('../../tutor-lab/preview.cjs')():createServer(async(req,res)=>{
  try{
   const url=new URL(req.url,'http://localhost');
   if(!/^\/(depth|checkup)\/[a-zA-Z0-9_./-]+$/.test(url.pathname)||url.pathname.includes('..'))throw Error();
@@ -16,9 +20,9 @@ const server=createServer(async(req,res)=>{
   res.setHeader('Content-Type',url.pathname.endsWith('.mjs')?'text/javascript':url.pathname.endsWith('.json')?'application/json':'text/html; charset=utf-8');res.end(bytes);
  }catch{res.writeHead(404);res.end()}
 });
-await new Promise(r=>server.listen(0,'127.0.0.1',r));
+if(!publicLobby)await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const b=await chromium.launch({channel:'chrome'});
-const base='http://127.0.0.1:'+server.address().port+'/depth/index.html';
+const base=publicLobby?new URL('depth/index.html',publicLobby).href:'http://127.0.0.1:'+server.address().port+(published?'/shogakusansu-trial/teacher-demo/depth/index.html':'/depth/index.html');
 try{
  const p=await b.newPage({viewport:{width:360,height:800},hasTouch:true,locale:'ja-JP'});
  const errors=[];p.on('pageerror',e=>console.error(e.message)||errors.push(e.message));
@@ -28,7 +32,7 @@ try{
 
 
 
- const state=()=>p.evaluate(()=>JSON.parse(sessionStorage.getItem('depth-choice/1')));
+ const state=()=>p.evaluate(key=>JSON.parse(sessionStorage.getItem(key)),key);
  const h=()=>p.locator('h1').innerText();
  const shot=async name=>{
    if(process.env.CHECKUP_SCREEN_DIR)await p.screenshot({fullPage:true,path:process.env.CHECKUP_SCREEN_DIR+'/'+name+'.png'});
@@ -68,12 +72,13 @@ try{
  assert.equal(href,'https://yggdrasilw-spec.github.io/shogakusansu-trial/tutor-lab/#watch/count');
  assert.match(await p.locator('.tools a').last().getAttribute('href'),/sansu-hitotsuzutsu.*#group\/3$/);
  // Keep this run offline. Inspect the destination, never fake a completion.
- await p.context().route('https://yggdrasilw-spec.github.io/**',route=>route.abort());
+ await p.context().route(/https:\/\/yggdrasilw-spec\.github\.io\/(?:shogakusansu-trial\/tutor-lab\/|sansu-hitotsuzutsu\/)/,route=>route.abort());
  const opened=p.context().waitForEvent('page');await p.locator('.tools a').first().tap();
  const tab=await opened;await tab.close();
  await btn('自分で べつの 2もん').waitFor();
  assert.equal((await state()).a.log.length,5);
  assert.equal((await state()).a.events.at(-1).source,'map-open');
+ assert.equal((await state()).a.events.at(-1).type,'visit');
  await tap('自分で べつの 2もん');await respond(1,api);await respond(1,api);
  await tap('ちずに もどる');await shot('island-after');
  const a=(await state()).a;
@@ -83,6 +88,32 @@ try{
  assert.match(await p.locator('.focus-node').innerText(),/★ 習得の目安/);
  assert.equal(await p.locator('.spot[data-code^=XG]').count(),0);
  assert.equal((await state()).a.log.at(-1).stage,'later');
+ const flower=()=>p.locator('.land[data-area=A] span').innerText();
+ await tap('島を みる');const flowersBefore=await flower();await tap('近くの ちず');
+ const beforeVisit=(await state()).a;
+ const recommendedBefore=recommendation(api,beforeVisit);
+ await p.clock.setFixedTime(new Date(beforeVisit.log.at(-1).at+1000));
+ for(const via of ['watch','practice']){
+   const link=p.locator('.tools a')[via==='watch'?'first':'last']();
+   const pendingTab=p.context().waitForEvent('page');
+   await link.tap();await (await pendingTab).close();
+   const visit=(await state()).a.events.at(-1);
+   assert.deepEqual([visit.type,visit.source,visit.via],['visit','map-open',via]);
+   await p.reload();
+   assert.match(await p.locator('.focus-node').innerText(),/★ 習得の目安/);
+ }
+ await p.evaluate(({key,c})=>{
+   const s=JSON.parse(sessionStorage.getItem(key));
+   s.a.events.push({type:'practice',source:'map-open',c,at:Date.now()});
+   sessionStorage.setItem(key,JSON.stringify(s));
+ },{key,c:'NCOUNT'});
+ await p.reload();
+ assert.match(await p.locator('.focus-node').innerText(),/★ 習得の目安/);
+ const afterVisit=(await state()).a;
+ assert.deepEqual(afterVisit.log,beforeVisit.log);
+ assert.deepEqual(afterVisit.due,beforeVisit.due);
+ assert.deepEqual(recommendation(api,afterVisit),recommendedBefore);
+ await tap('島を みる');assert.equal(await flower(),flowersBefore);await tap('近くの ちず');
  await p.setViewportSize({width:1366,height:768});
  await btn('先生・大人の 系統図').press('Enter');await shot('island-teacher');
  assert.equal(await p.locator('option').count(),260);
@@ -106,5 +137,13 @@ try{
  }
  assert.deepEqual((await state()).a, before);
 
- assert.deepEqual(errors,[]);console.log('PASS local, islands, links (offline), two fresh, later, teacher, keyboard and touch')
-}finally{await b.close();server.close()}
+ await start(1);await tap('おしえて');await tap('つぎへ');
+ await p.getByRole('heading',{name:'やりかたを 見よう'}).waitFor();
+ const learned=(await state()).a;
+ assert.equal(learned.events.at(-1).type,'practice');
+ assert.equal(learned.log.at(-1).kind,'help');
+ assert.equal(learned.log.filter(r=>r.kind==='correct').length,0);
+ await tap('べつの もんだいへ');
+ assert.equal(api.plan((await state()).a).stage,'repair');
+ assert.deepEqual(errors,[]);console.log('PASS map links, new and legacy visits preserve the star, flower and recommendation; real support leads to a repair task')
+}finally{await b.close();if(server.listening)server.close()}

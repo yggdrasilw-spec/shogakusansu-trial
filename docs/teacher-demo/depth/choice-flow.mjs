@@ -1,5 +1,5 @@
 import {reviewPlan} from './neutral-routes.mjs';
-import {pilot} from './engine.mjs';
+import {pilot,isSupport} from './engine.mjs';
 import {entryPlan,postpone} from './scenario-policy.mjs';
 
 // A pilot adapter shared by the child screen and the simulation. No writes
@@ -104,7 +104,7 @@ export function childPilot(bank,grade,graph){
        wrong:log.filter(r=>r.kind==='wrong').length,
        partial:log.some(r=>r.part),chosen:log.some(r=>r.cued),
        held:log.filter(r=>r.kind==='held').map(r=>r.reason),
-       support:log.some(r=>r.kind==='help')||s.events.some(r=>r.c===f.code&&r.type==='practice')}
+       support:log.some(r=>r.kind==='help')||s.events.some(r=>r.c===f.code&&isSupport(r))}
    });
    const direct=rows.filter(r=>r.direct).length;
    return {rows,direct,total:rows.length,notDirect:rows.length-direct,mastered:[]}
