@@ -2,6 +2,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
 const server=require('./preview.cjs')()
 const shows=require('./lecture-data.js').slice(226,230)
 const {exerciseSteps}=require(path.resolve(process.env.LECTURE_PRACTICE_ROOT,'db-links.js'))
+const keepPractice=require(path.resolve(process.env.LECTURE_PRACTICE_ROOT,'keep-count.js'))
+const boxPractice=require(path.resolve(process.env.LECTURE_PRACTICE_ROOT,'parentheses-box.js'))
 ;(async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r))
  const b=await chromium.launch({channel:'chrome'})
@@ -91,24 +93,26 @@ const {exerciseSteps}=require(path.resolve(process.env.LECTURE_PRACTICE_ROOT,'db
    assert.equal(new URL(await p.locator('.lesson-db a').getAttribute('href')).searchParams.get('topic'),g.topic)
    if(process.env.GOAL56_SHOTS)await p.screenshot({path:process.env.GOAL56_SHOTS+'/exercise56-'+index+'.png'})
    if(g.id==='stonepath'){
-    for(let i=0;i<4;i++)await p.tap('#keep-move-'+i)
+    for(let i=0;i<keepPractice.example[0];i++)await p.tap('#keep-move-'+i)
     await p.tap('#keep-show');await p.tap('#keep-begin')
-    for(let i=0;i<7;i++)await p.tap('#keep-move-'+i)
-    for(const step of ['show','pick-1','check'])await p.tap('#keep-'+step)
+    const task=keepPractice.stages[0].rows[0]
+    for(let i=0;i<task[0];i++)await p.tap('#keep-move-'+i)
+    for(const step of ['show','pick-'+keepPractice.relations.indexOf(keepPractice.answer(task)),'check'])await p.tap('#keep-'+step)
     await p.waitForSelector('#keep-next')
    }else if(g.id==='whattool'){
     for(let i=0;i<7;i++)await p.tap('#measure-attr-act-'+(i<4?0:1))
     for(const step of ['begin','tool-height','act-0','act-1','pick-0','check'])await p.tap('#measure-attr-'+step)
     await p.waitForSelector('#measure-attr-next')
    }else if(g.id==='innercard'){
-    for(const left of [5,7]){
-     for(let i=0;i<left;i++)await p.tap('#pbox-add-left')
+    const task=boxPractice.stages[0].rows[0]
+    for(const [i,row] of [boxPractice.example,task].entries()){
+     for(let j=0;j<row.left;j++)await p.tap('#pbox-add-left')
      await p.tap('#pbox-step')
-     for(let i=0;i<3;i++)await p.tap('#pbox-add-red')
+     for(let j=0;j<row.known;j++)await p.tap('#pbox-add-red')
      await p.tap('#pbox-step')
-     if(left===5)await p.tap('#pbox-begin')
+     if(i===0)await p.tap('#pbox-begin')
     }
-    await p.fill('#pbox-answer','5')
+    await p.fill('#pbox-answer',String(boxPractice.missing(task)))
     await p.tap('#pbox-check')
     await p.waitForSelector('#pbox-next')
    }else if(g.id==='restorecheck'){
