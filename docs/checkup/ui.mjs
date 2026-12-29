@@ -994,7 +994,7 @@ function practice(){
   if(f.items[0].inverseTask)body.append(el('p',partial?'この表し方では、たてが x、横が y です。':'袋の数を x、1 袋の枚数を y とすると、x × y は全部の枚数です。','note'));
   if(f.review?.bridge)body.append(el('p',f.review.bridge,'note'));
   const related=Object.values(pack.topics).find(t=>t.owner===f.related)?.id;
-  const goalStep={"KEEP":"keep-count/1","ATTRIBUTE":"what-measure/1","BOXPAREN":"parentheses-box/1","G4B4REFLECT":"subtraction-check/1","G5B3CYCLE":"stat-study-steps/1","G5B3PROBLEM":"stat-questions/1","G5B3PLAN":"fair-study-plan/1","G5B3ANALYZE":"stat-record-analysis/1"}[f.code];
+  const goalStep={"KEEP":"keep-count/1","ATTRIBUTE":"what-measure/1","BOXPAREN":"parentheses-box/1","G4B4REFLECT":"subtraction-check/1","G5B3CYCLE":"stat-study-steps/1","G5B3PROBLEM":"stat-questions/1","G5B3PLAN":"fair-study-plan/1","G5B3ANALYZE":"stat-record-analysis/1","G4B2REASON":"rounding/15","G3B3SPHERE":"circle/8"}[f.code];
   // Keep the reviewed prerequisite when the paired practice update isn't available.
   const direct=goalStep&&registry?.steps?.find(([id,,...topics])=>id===goalStep&&topics.includes(f.topic));
   const step=direct||(reviewed?reviewed.step:goalStep?null:resolvedPracticeStep(focus?{...f,stage:focus.stage}:f,registry)??resolvedPracticeStep(f,registry));
@@ -1214,6 +1214,8 @@ function practice(){
     ["me1-quantity-attribute",["whattool","なにを はかるの"]],
     ["x2-parens-box",["innercard","かっこの 中の □"]],
     ["x-all-reflect",["restorecheck","引いた 分を もどす"]],
+    ["m-reasonableness",["twobounds","積の はんい"]],
+    ["g3-sphere",["sphereview","球の 見え方"]],
     ["d5-stat-cycle",["votesteps","調べる 順番"]],
     ["d5-stat-problem",["canask","この 記録で 分かる？"]],
     ["d5-stat-plan",["fairtime","調べ方を そろえる"]],

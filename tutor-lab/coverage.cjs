@@ -66,6 +66,8 @@ const plans={
  whattool:"高さだけを見たら、杯の印、棒、はかりの目盛りで見直す。",
  innercard:"取った計を□にしたら、帯を既知と未知に分ける。",
  restorecheck:"元に戻らない例でテープの右端のずれを比べる。",
+ twobounds:"片方のはしだけ変えたとき、0をそろえて左右のはしをともに移す。",
+ sphereview:"上からの円だけで決めてしまうとき、同じ立体の外のふちをたてに比べる。",
  votesteps:"最後の班だけを見たら、列の合計で2班分を比べる。",
  canask:"別の組や理由を言い切ったら、いつ・どこ・何の欄に記録があるかを見る。",
  fairtime:"全員に聞けば良いと思ったら、そろっていない終点を二行の札で比べる。",
@@ -296,6 +298,8 @@ const variations={
  whattool:["比べたい量と道具","同じ2つの入れ物","高さだけでは入る量や重さを比べられない"],
  innercard:["既知の枚数と□の位置","取った計は8枚","□は取った全部の一部分"],
  restorecheck:["同じ引き算の正誤、桁数","候補に引いた量を戻す","元と一致するかが判断点"],
+ twobounds:["1本の範囲と2・3・4本","同じ長さをすきまなくつなぐ","はしを両方とも本数倍。上のはしは含まない"],
+ sphereview:["左右の位置、缶の高さ、球と缶の大きさ","同じ立体を上・横・斜めから比べる","缶の横は四角、球のふちはいつも円"],
  votesteps:["班ごとの票、星が多い・同じ・花が多い","2班各4人、同じ二択と1人1票","全部を集めてから比べる"],
  canask:["最高、別の組、理由","今朝の1組の3本と高さ","記録のないことは次に調べる"],
  fairtime:["聞く相手、測る終点、くじの利用","通学時間を2組で比較する","参加の機会とはかり方を別々に点検する"],
@@ -477,7 +481,7 @@ const variations={
  times:['2個を3皿、3個を2皿、3個を4皿','どの皿も同数。テープの1マスはいつも1個','同じ6個でも一皿分と皿数は別。皿が増えれば一皿分ずつ増える']
 }
 // Legacy diagnostic anchors for these families point to broader topics.
-const targeted=new Set(['stonepath','whattool','innercard','restorecheck','votesteps','canask','fairtime','chooseview'])
+const targeted=new Set(['stonepath','whattool','innercard','restorecheck','votesteps','canask','fairtime','chooseview','twobounds','sphereview'])
 const hist={}
 const rows=original.map(r=>{
  const id=r.概念ID,group=worked.filter(w=>w.concept_id===id),topics=group.map(w=>w.topic_id)
@@ -494,7 +498,7 @@ const rows=original.map(r=>{
  }
  const assets=(r.ポートフォリオ既存対応.match(/app-\d+/g)||[]).filter(k=>cards.some(c=>c.カードID===k))
  const focused=stories.find(c=>targeted.has(c.id))
- return [id,group.map(w=>w.label).join(' / ')||r.診断系列,status,edges('hard'),edges('support'),topics.join(' '),(focused?routes.filter(k=>k.split('/')[0]===focused.route.split('/')[0]):routes).join(' '),focused?.route||r.明記された診断練習入口,assets.join(' '),field(c=>c.id),field(c=>c.source),field(c=>c.route),field(c=>c.purpose),field(c=>plans[c.id]),stories.length?'学習効果未検証':!topics.length?'固有の確認先を要照合':!routes.length?'固有の練習先を要照合':!assets.length?'専用の説明部品を要探索':'動作・誤概念との対応を要精査',...[0,1,2].map(i=>field(c=>variations[c.id]?.[i]))]
+ return [id,group.map(w=>w.label).join(' / ')||r.診断系列,status,edges('hard'),edges('support'),topics.join(' '),(focused?routes.filter(k=>focused.id==='twobounds'?['rounding/15','rounding/16'].includes(k):focused.id==='sphereview'?['circle/8','circle/9'].includes(k):k.split('/')[0]===focused.route.split('/')[0]):routes).join(' '),focused?.route||r.明記された診断練習入口,assets.join(' '),field(c=>c.id),field(c=>c.source),field(c=>c.route),field(c=>c.purpose),field(c=>plans[c.id]),stories.length?'学習効果未検証':!topics.length?'固有の確認先を要照合':!routes.length?'固有の練習先を要照合':!assets.length?'専用の説明部品を要探索':'動作・誤概念との対応を要精査',...[0,1,2].map(i=>field(c=>variations[c.id]?.[i]))]
 })
 console.log(hist)
 assert.equal(hist['講義あり'],new Set(shows.map(s=>s.concept)).size)

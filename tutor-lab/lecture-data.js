@@ -235,5 +235,7 @@ const shows=[
  ["canask","d5-stat-problem","この 記録で 分かる？","あさがおの 高さ","tb-d5-stat-problem","stat-questions/1",[[0],[1],[2]],"今朝の1組の3本という範囲と高さだけを記録。最大値、別の組、理由の順に問いと資料を照合。","onlyseen の記録範囲 / dayrise の位置と数の対応"],
  ["fairtime","d5-stat-plan","調べ方を そろえる","通学時間","tb-d5-stat-plan","fair-study-plan/1",[[0],[1],[2]],"近くの人への偏り、計時区間のずれを別々に直す。全員から公平なくじで選ぶ例も見せる。","g6-study-conditions の条件対照 / trace23"],
  ["chooseview","d5-stat-analyze","どこを 比べる？","貸し出した 本","tb-d5-stat-analyze","stat-record-analysis/1",[[0],[1],[2]],"同じ3日間の3、6、3冊で前日差、全体と部分、ならした1日分を見分ける。","heikin-narasu-motion.soilPlan / levelmean の移動 / dayrise の隣接 / pollpair の部分と全体"],
+ ["twobounds","m-reasonableness","積の はんい","テープを つなぐ","tb-m-reasonableness","rounding/15",[[10,20,2],[10,20,3],[12,22,4]],"同じ長さをつなぎ、両端を同じ本数倍。上限そのものは作れない。","grade-four-rounding.productRange / grade-four-measure-model.productRange / kakezan_fueru.draw"],
+ ["sphereview","g3-sphere","球の 見え方","上・横・ななめ","tb-g3-sphere","circle/8",[[0,38,88,38],[1,42,50,33],[0,32,64,44]],"球と立てた缶を外から見る。位置と大きさを入れ替え、どの向きからも円に見えるものを確かめる。","circle-app.silhouetteBoard / circle-data.silhouettes"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows

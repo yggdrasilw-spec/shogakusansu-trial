@@ -36,9 +36,10 @@ try{
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),name)
  };
  const start=async(g,history=null)=>{
-   await p.goto(new URL('choice.html',base).href);
+   // Clear on the same origin before the choice app can restore a previous scenario asynchronously.
+   await p.goto(new URL('island-links.json',base).href);
    await p.evaluate(h=>{sessionStorage.clear();localStorage.clear();if(h)localStorage.setItem('sansu-step:checkup:1',JSON.stringify(h))},history);
-   await p.reload();await btn(g+'年').waitFor();
+   await p.goto(new URL('choice.html',base).href);await btn(g+'年').waitFor();
    if(history)await p.locator('input').nth(1).check();
    await tap(g+'年');
    if(!history)await p.locator('form').waitFor()
@@ -226,7 +227,7 @@ try{
    assert.deepEqual(a.log.slice(1).map(r=>r.kind),['correct','correct'])
    // A declaration of practice does not establish what the learner saw.
    // The teacher pilot deliberately withholds independent credit in this case.
-   if(published&&['G4B4REFLECT','G5B3CYCLE','G5B3PROBLEM','G5B3PLAN','G5B3ANALYZE'].includes(c)){
+   if(published&&['G4B4REFLECT','G5B3CYCLE','G5B3PROBLEM','G5B3PLAN','G5B3ANALYZE','G4B2REASON','G3B3SPHERE'].includes(c)){
     console.log(c,a.log.slice(1).map(r=>r.evidenceHold))
     assert.deepEqual(a.log.slice(1).map(r=>r.evidenceHold),['needs-content-review','needs-content-review'])
     assert.equal(a.due[c],undefined)
@@ -242,6 +243,8 @@ try{
  await path('G5DIVCALC','0.78','decimal-division/2','bothmove',1366,768);
  await path('G4B4REFLECT','2','subtraction-check/1','restorecheck',320,650);
  if(published){
+  await path('G4B2REASON','1','rounding/15','twobounds',320,740)
+  await path('G3B3SPHERE','1','circle/8','sphereview',1024,768)
   await path('G5B3CYCLE','3','stat-study-steps/1','votesteps',320,740)
   await path('G5B3PROBLEM','1','stat-questions/1','canask',390,780)
   await path('G5B3PLAN','2','fair-study-plan/1','fairtime',1024,768)

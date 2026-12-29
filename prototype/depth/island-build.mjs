@@ -33,7 +33,7 @@ export function register({html,tsv}=sources()){
  const rows={};
  for(const f of bank.families){
    const r=rows[f.code]={};
-   const direct={...{"KEEP":"keep-count/1","ATTRIBUTE":"what-measure/1","BOXPAREN":"parentheses-box/1","G4B4REFLECT":"subtraction-check/1","G5B3CYCLE":"stat-study-steps/1","G5B3PROBLEM":"stat-questions/1","G5B3PLAN":"fair-study-plan/1","G5B3ANALYZE":"stat-record-analysis/1"},ADDSWAP:'g2-inverse-parts/1',G3B2KM:'measure-length/6'}[f.code];
+   const direct={...{"KEEP":"keep-count/1","ATTRIBUTE":"what-measure/1","BOXPAREN":"parentheses-box/1","G4B4REFLECT":"subtraction-check/1","G5B3CYCLE":"stat-study-steps/1","G5B3PROBLEM":"stat-questions/1","G5B3PLAN":"fair-study-plan/1","G5B3ANALYZE":"stat-record-analysis/1","G4B2REASON":"rounding/15","G3B3SPHERE":"circle/8"},ADDSWAP:'g2-inverse-parts/1',G3B2KM:'measure-length/6'}[f.code];
    const step=direct?links.exerciseSteps.find(([id,,...topics])=>id===direct&&topics.includes(f.topic)):resolvedPracticeStep(f,links);
    if(step&&links.exerciseSteps.some(([id,,...topics])=>id===step[0]&&topics.includes(f.topic))){
      const url=new URL(links.appUrl(step[0],f.topic));

@@ -248,6 +248,7 @@ export const gaps={
  "G4B4MODEL": "同じ数ずつの条件と括弧を含む立式の違い"
 };
 export const scopeNotes={
+ "G3B3SPHERE":"名前と見え方の文を読んで球を選ぶ課題。図だけで見分けたかは未確認。",
  "G4B2REASON":"積が入る範囲を選んだことまで。上下の限度を自分で見積もったかは未確認。",
  "G3B3BIGCALC": "別問の一つは加法。0をまたぐ減法の反復は未確認。",
  "G5RATIO": "別問の一つは比較量を求める。基準量の逆算を繰り返したとは限らない。",
@@ -307,7 +308,7 @@ export function guide(p,a,c,entry,key,now=Date.now()){
  const film=hint?hint[0]:ids.length===1?ids[0]:null;
  const watch=film&&ids.includes(film)?[film,hint?.[1]||entry.names?.[ids.indexOf(film)]||f.title]:null;
  // Only the matching new stage can supersede the gap. Cached legacy links stay hidden.
- const targetStage={"KEEP":"keep-count/1","ATTRIBUTE":"what-measure/1","BOXPAREN":"parentheses-box/1","G4B4REFLECT":"subtraction-check/1","G5B3CYCLE":"stat-study-steps/1","G5B3PROBLEM":"stat-questions/1","G5B3PLAN":"fair-study-plan/1","G5B3ANALYZE":"stat-record-analysis/1"}[c];
+ const targetStage={"KEEP":"keep-count/1","ATTRIBUTE":"what-measure/1","BOXPAREN":"parentheses-box/1","G4B4REFLECT":"subtraction-check/1","G5B3CYCLE":"stat-study-steps/1","G5B3PROBLEM":"stat-questions/1","G5B3PLAN":"fair-study-plan/1","G5B3ANALYZE":"stat-record-analysis/1","G4B2REASON":"rounding/15","G3B3SPHERE":"circle/8"}[c];
  const wrongTarget=targetStage ? !entry?.practice || new URL(entry.practice[0]).hash!=='#'+targetStage : gaps[c];
  let practice=different||wrongTarget?null:entry?.practice;
  const step=match?.[2]||spec?.stage;

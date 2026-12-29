@@ -30,7 +30,7 @@ try{
 
  const screen=async()=> (await p.locator('body').innerText()).replace(/\s+/g,' ');
  const shot=async name=>{if(process.env.CHECKUP_SCREEN_DIR)await p.screenshot({path:process.env.CHECKUP_SCREEN_DIR+'/'+name+'.png'})};
- const open=async path=>{await p.goto('https://yggdrasilw-spec.github.io/'+path);if(/#(?:stat-study-steps|stat-questions|fair-study-plan|stat-record-analysis)\//.test(path))await p.locator('.lesson-panel h3').first().waitFor();else if(path.includes('#circle/'))await p.getByRole('button',{name:'横から',exact:true}).waitFor();else await p.locator('.keep-move,#measure-attr-act-0,#measure-attr-tool-capacity,#pbox-answer,#pbox-step,#subcheck-restore,#subcheck-formula-2').first().waitFor()};
+ const open=async path=>{await p.goto('https://yggdrasilw-spec.github.io/'+path);if(path.includes('#rounding/'))await p.locator('#g4next-trace,#g4next-value').first().waitFor();else if(/#(?:stat-study-steps|stat-questions|fair-study-plan|stat-record-analysis)\//.test(path))await p.locator('.lesson-panel h3').first().waitFor();else if(path.includes('#circle/'))await p.getByRole('button',{name:'横から',exact:true}).waitFor();else await p.locator('.keep-move,#measure-attr-act-0,#measure-attr-tool-capacity,#pbox-answer,#pbox-step,#subcheck-restore,#subcheck-formula-2').first().waitFor()};
 
 
 for(const {topic,routes} of Object.values(reviewed))for(const route of routes){
@@ -84,6 +84,10 @@ for(const {topic,routes} of Object.values(reviewed))for(const route of routes){
    }
   }
   console.log(key,(await screen()).slice(0,215));
+ }else if(route.startsWith('rounding/')){
+  if(route.endsWith('/15'))await p.locator('#g4next-trace').tap()
+  else await p.locator('#g4next-value').fill('1')
+  assert.equal(await p.locator('.g4measure-product-range').count(),1)
  }else if(route.startsWith('what')){
   const click=id=>p.locator('#measure-attr-'+id).tap();
   if(await p.locator('#measure-attr-tool-capacity').isVisible())await click('tool-capacity');

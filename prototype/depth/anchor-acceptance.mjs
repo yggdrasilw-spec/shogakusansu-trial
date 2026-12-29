@@ -19,7 +19,7 @@ export const reviewed={
   check:'対象と測り方をそろえる。正答語の繰り返しを避けた問いでも確認。',sameFacet:[5,6,7]},
  G5B3ANALYZE:{topic:'tb-d5-stat-analyze',routes:['stat-record-analysis/1','stat-record-analysis/2'],reject:['part-graphs/7'],
   check:'前日差を調べる方法の選択。平均・割合の計算とは別。',sameFacet:[7]},
- G4B2REASON:{topic:'tb-m-reasonableness',routes:[],reject:['concept-bridges/3'],
+ G4B2REASON:{topic:'tb-m-reasonableness',routes:['rounding/15','rounding/16'],reject:['concept-bridges/3'],
   check:'正確な積を含む区間の選択まで。両端の見積もりは別。',sameFacet:[5,6,7]},
  G3B3SPHERE:{topic:'tb-g3-sphere',routes:['circle/8','circle/9'],reject:['circle/6','circle/7'],
   check:'名前と形の説明を読んで選ぶ。図だけの見分けは別。',sameFacet:[5,6,7]}
