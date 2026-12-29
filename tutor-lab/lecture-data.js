@@ -162,5 +162,9 @@ const shows=[
  ["stride","m-iteration","同じ はばで 進む","はじめの 場所と 進んだ 分","tb-m-iteration","g2-equal-jumps/1",[[0,2,3],[2,2,3],[2,3,2]],"駒が数直線を跳ぶ。別表示は出発点から同じ長さの棒をつないで到着点を読む。","kakezan_textbook_interactive.twoJumpSvg / G2ActivitiesData.jumps"],
  ["fitband","r3-relative-number","何倍かを 見つける","もとの 長さが いくつ分","tb-r3-relative-number","times-comparison/3",[[2,3],[3,2],[3,1]],"見本の帯を左から1本ずつ重ねる。別表示では長さと倍の目盛りを対にする。","bai.drawSegment / showMultipleText / ComparisonData.times"],
  ["gaprate","r4-difference-or-ratio","差と 倍の ちがい","出た 分と 全体","tb-r4-difference-or-ratio","multiples/5",[[2,6],[4,8],[3,9]],"伸びた帯の元の端を残して増分を示し、伸びた後の全体を元の幅で区切る。別表示は玉の組で比較。","bai_hikaku_houtai.renderTransfer / GradeFourMultiples.difference"],
+ ["metreeye","me2-estimate-unit","1mで 見当を つける","いちばん 近い 長さ","tb-me2-estimate-unit","long-length/1",[[90],[180],[220]],"同じ幅の1m帯をベンチの左端から並べ、端のずれを拡大せず示す。別表示は0からの数直線で近い印を選ぶ様子。","monosashi.animateRulerTo / nagasa-tashi-hiki.animateCombine / long-length estimate"],
+ ["sameedge","me3-metric-structure","同じ 長さを 読みかえる","cm・mm・m","tb-me3-metric-structure","grade-three-operations/3",[[4,10,1],[4,10,-1],[2,100,1]],"リボンの端を固定し、単位の細分と束ね直しを示す。別表示は小さい単位をまとめるカード。","monosashi.buildRulerSvg / grade-three-operations metric"],
+ ["roadkm","me3-length-km","道のりの kmと m","1000mの まとまり","s3-km","measure-length/6",[[1200],[2000],[2050]],"道を100m間隔でたどり1000mずつくくる。別表示は1000m札を1km札に替え、残りを別に読む。","nagasa-tashi-hiki.unitAddParts / measure-length trade"],
+ ["watertrade","me2-capacity","1Lと 10dLの 交換","水を たす・ひく","s2-capacity-add","water/5",[[8,2],[8,5],[13,-5]],"小ますを移し、10杯分を大ますにまとめる。引く時は大ますを開き戻す。別表示は単位ごとに分けて式につなぐ。","kasa_keisan.buildStepPlan / water exchange"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows

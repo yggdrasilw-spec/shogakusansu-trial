@@ -285,6 +285,10 @@ const variants={
  stride:{"name":"ぼうで みる","heading":"ぼう","base":"stepmark","reason":"出発点を1回に数える→出発点に0回と示し1本足すごとに1回進める"},
  fitband:{"name":"目もりで みる","heading":"目もり","base":"stride","reason":"長さの差を求める→もとの長さ1本ずつ区切り回数を数える"},
  gaprate:{"name":"玉で みる","heading":"玉","base":"fitband","reason":"差の長さを倍として読む→余分だけと全体とで囲みを切り替える"},
+ metreeye:{"name":"線で みる","heading":"近い しるし","base":"centimetre","reason":"少しでもはみ出すと切り上げる時は、近い両側の印までの距離を見る。"},
+ sameedge:{"name":"組で みる","heading":"小さい 単位の 組","base":"millimetre","reason":"単位と数を一緒に大きくする時は、同じ両端の間に入る目盛りの数を比べる。"},
+ roadkm:{"name":"カードで みる","heading":"1000mを 交換","base":"metreeye","reason":"50mを500mと読む時は最後の100mの半分を示し、まとまりから分ける。"},
+ watertrade:{"name":"単位で みる","heading":"Lと dLを 分ける","base":"litre","reason":"dLが足りない時は1Lを小ます10杯に戻す。"},
  fixedshare:{"name":"ますで 見る","heading":"ます","base":"tblgrow","reason":"減れば反比例→人数と1人分をかけていつも全部の数か確かめる"},
  perbox:{"name":"帯で 見る","heading":"帯で","base":"division","reason":"箱数を総数で割る→分けるものと箱の数を色と単位で追う"},
  yardrate:{"name":"広さを 倍に","heading":"4ますで","base":"perbox","reason":"合計だけで判断→全体の数と1ますの数を隣に並べて比べる"},
@@ -451,6 +455,10 @@ function sequence(show,index,alt){
   case 'stride':return strideStory(value,alt)
   case 'fitband':return fitbandStory(value,alt)
   case 'gaprate':return gaprateStory(value,alt)
+  case 'metreeye':return metreeyeStory(value,alt)
+  case 'sameedge':return sameedgeStory(value,alt)
+  case 'roadkm':return roadkmStory(value,alt)
+  case 'watertrade':return watertradeStory(value,alt)
   case 'fixedshare':return fixedshareStory(value,alt)
   case 'perbox':return perboxStory(value,alt)
   case 'yardrate':return yardrateStory(value,alt)
