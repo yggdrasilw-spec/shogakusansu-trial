@@ -154,8 +154,8 @@
       "sha256": "0ac98b1c0681e8737834df72392eebfabd107d5c70b04f5f24fdd9cf804622b2"
     },
     "choice.html": {
-      "bytes": 6705,
-      "sha256": "dd7864bd6a6a77b0dd6e48a8e81003488d9fa5a28b906a91afda435da03af503"
+      "bytes": 12640,
+      "sha256": "59ceef019b2dd013049e923b210d11747c61cbb76f5ef34b02a65ca4e45099f6"
     },
     "courses.mjs": {
       "bytes": 4777,
@@ -206,8 +206,8 @@
       "sha256": "9806a99e090b89e5056fd1f178022f5d0ad771d84c8512e96085996a3540aa83"
     },
     "island-ui.mjs": {
-      "bytes": 12295,
-      "sha256": "cfc768570fad68712cad87302fb19ebe99af69be110fa389c89581ac3abee11f"
+      "bytes": 17884,
+      "sha256": "a25ed8f9a222cfdc17badf3f5a2929ea5d5d0385da7eab13ef219a2885a44a67"
     },
     "mixed.mjs": {
       "bytes": 9723,

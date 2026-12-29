@@ -10,24 +10,82 @@ const home='https://yggdrasilw-spec.github.io/shogakusansu-trial/';
 const link=(href,text,open)=>{
  const a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=text;a.addEventListener('click',open);return a
 };
-const landscapes=['#d1eee4','#ffebc0','#cae8ef','#ffddd0','#e1defa','#f6e8bf'];
-function islandImage(index,count){
- const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
- svg.setAttribute('viewBox','0 0 160 75');svg.setAttribute('aria-hidden','true');
- const draw=(tag,attrs)=>{
-   const child=document.createElementNS(svg.namespaceURI,tag);for(const [k,v] of Object.entries(attrs))child.setAttribute(k,v);svg.append(child)
+// The trail is decoration within one subject. Only DB edges join actual nodes.
+function islandImage(k,count){
+ const make=(parent,tag,attrs={})=>{
+   const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+   for(const [key,value] of Object.entries(attrs))node.setAttribute(key,value);
+   parent?.append(node);return node
  };
- const shore='M13 41 Q12 24 39 24 Q50 6 86 16 Q115 8 126 27 Q151 27 149 46 Q143 63 107 60 Q87 75 59 62 Q17 66 13 41Z';
- draw('path',{d:shore,fill:'#a9cdd3',transform:'translate(0 5)'});
- draw('path',{d:shore,fill:landscapes[index],stroke:'#42716b'});
- const coords=[[82,39],[45,36],[116,42],[64,51],[98,25],[62,23]];
- for(let i=0;i<coords.length;i++){
-   const [x,y]=coords[i];
-   if(i<count){
-     draw('path',{d:'M'+x+' '+(y+6)+'v-9 m0 8 q-12 0 -9 -7q8 0 9 7',fill:'#469572',stroke:'#165651'});
-     draw('circle',{cx:x,cy:y-6,r:6,fill:'#ffbd3a',stroke:'#73431d'})
-   }else draw('circle',{cx:x,cy:y,r:2,fill:'#658581'})
+ const svg=make(null,'svg',{viewBox:'0 0 240 148','aria-hidden':'true',focusable:'false',
+   'stroke-linejoin':'round','stroke-linecap':'round',class:'islet'});
+ const ink='#184f58',cream='#fff8d9',red='#f3543c',blue='#2489a3',gold='#ffc644';
+ const path=(d,fill='none',stroke='none',w=2,parent=svg)=>make(parent,'path',{d,fill,stroke,'stroke-width':w});
+ const dot=(cx,cy,r,fill,stroke='none',parent=svg)=>make(parent,'circle',{cx,cy,r,fill,stroke,'stroke-width':1.8});
+ const oval=(cx,cy,rx,ry,fill)=>make(svg,'ellipse',{cx,cy,rx,ry,fill});
+ const rect=(x,y,width,height,fill,rx=2)=>make(svg,'rect',{x,y,width,height,fill,rx,stroke:ink,'stroke-width':2});
+ const meadow={A:'#98da82',B:'#7fd5b4',M:'#c6df77',C:'#a4db71',D:'#84dfc7',X:'#c8c0f6'}[k];
+ oval(120,103,109,39,'#83d5dc');
+ path('M4 87q6 4 12 0M21 132q6 4 12 0t12 0M191 135q6 4 12 0t12 0M221 77q6 4 12 0M7 116h6m204 1h14','none','#fff',3);
+ const shore='M21 95Q17 78 43 75Q53 56 90 64Q116 50 145 64Q176 54 191 74Q221 75 218 96Q230 116 188 116Q171 132 141 123Q109 137 78 122Q40 128 35 111Q14 108 21 95Z';
+ path(shore,'#ebb564','#fff',4).setAttribute('transform','translate(0 7)');
+ path(shore,'#ffe391','#b97735',1.7);
+ path(shore,meadow,'#468362',1.8).setAttribute('transform','translate(8 -2) scale(.93 .97)');
+ const road='M46 101C78 77 89 122 120 102S169 110 190 79';
+ path(road,'none','#fff5b4',10);
+ path(road,'none','#a6753e',2.4).setAttribute('stroke-dasharray','2 6');
+ path('M26 44q6 -6 12 1q4 -9 12 -7M54 24q4 -3 8 1q3 -6 8 -5','none',ink,2);
+ function tree(x,y,h){
+   oval(x,y,12,4,'#428969');
+   path('M'+x+' '+y+'v-13','none','#784335',4);
+   path('M'+x+' '+(y-h)+'l-12 '+(h-9)+'q12 5 24 0Z','#228661',ink,1.7);
+   path('M'+x+' '+(y-h+5)+'l-6 '+(h-19),'none','#91d969',3)
  }
+ tree(63,78,39);tree(46,84,28);tree(159,76,31);
+ oval(111,78,39,6,'#57a278');
+ if(k==='A'){
+   // Striped beacon
+   path('M91 78L98 38H124L131 78Z',cream,ink);
+   path('M97 48h28l2 10H95ZM93 68h36l1 9H92Z',red);
+   rect(100,24,22,15,gold);path('M111 24v13M94 39h34','none',ink,3);
+   path('M94 24l17 -14l17 14Z',red,ink);dot(111,10,3,gold,ink);
+   path('M106 78v-7a5 5 0 0 1 10 0v7',ink);
+   path('M89 25l-12 -6m12 14H76m57 -8l12 -6m-12 14h13','none','#d8820e',3)
+ }else if(k==='B'){
+   path('M68 76L108 11L146 76Z','#588bb0',ink);
+   path('M87 46L108 11L128 46L115 39L105 49L98 40Z','white',ink);
+   path('M111 78L140 37L167 78Z','#419b93',ink);
+   path('M129 53L140 37L152 55L142 51L138 57Z',cream,ink)
+ }else if(k==='M'){
+   rect(91,32,42,46,'#ffb450');path('M83 32L112 8L141 32Z',red,ink);
+   dot(112,49,14,'white',ink);path('M112 39v10l8 3','none',ink,3);dot(112,49,2,ink);
+   rect(106,67,12,11,blue)
+ }else if(k==='C'){
+   path('M91 78L99 34H125L132 78Z',cream,ink);rect(107,64,9,14,red);
+   for(let i=0;i<4;i++)path('M112 42L120 13L130 18L119 34Z',i%2?gold:red,ink).setAttribute('transform','rotate('+90*i+' 112 42)');
+   dot(112,42,5,cream,ink)
+ }else if(k==='D'){
+   for(const [i,h] of [26,44,61].entries()){
+     const x=78+i*23;rect(x,78-h,21,h,[blue,gold,red][i]);
+     path('M'+(x+5)+' '+(84-h)+'h10','none',cream,3)
+   }
+ }else{
+   path('M74 31H151V78H74Z',red,ink);
+   path('M112 31Q97 15 77 24V68Q95 60 112 75Q129 60 148 68V24Q127 15 112 31Z',cream,ink);
+   path('M112 31V74M85 36q8 -2 17 3M85 46q8 -2 17 3M122 39q8 -5 17 -3M122 49q8 -5 17 -3','none',ink);
+   path('M126 22v29l5 -6l5 4V21Z',red,ink)
+ }
+ path('M190 78V37','none',ink,3);path('M191 39l27 9l-27 10Z',red,ink);dot(190,37,3,gold,ink);
+ // Six garden plots. The exact uncapped tally is always printed alongside.
+ const garden=[[48,108],[79,99],[106,117],[137,98],[163,112],[192,98]];
+ garden.forEach(([x,y],i)=>{
+   oval(x,y,8,3,'#548b57');
+   if(i>=count){path('M'+x+' '+y+'q-7 -1 -6 -6q6 0 6 6q2 -6 7 -5q0 5 -7 5','#266547');return}
+   const flower=make(svg,'g',{class:'bloom',transform:'translate('+x+' '+y+')'});
+   path('M0 0v-12m0 11q-8 0 -8 -6q7 0 8 6q1 -6 8 -6q0 6 -8 6','#318d51','#245b3a',1.6,flower);
+   path('M0 -20C6 -29 13 -17 7 -15C15 -9 4 -3 0 -9C-5 -3 -15 -10 -7 -15C-13 -18 -5 -29 0 -20Z',i%2?'#fff':'#ff7890','#873952',1.4,flower);
+   dot(0,-15,3.8,'#ffbd3a','#9a4e14',flower)
+ });
  return svg
 }
 export function showMap({s,p,net,links,save,page,render,el,add,b,line,title,action,fold,rowLabel,audio}){
@@ -40,7 +98,32 @@ export function showMap({s,p,net,links,save,page,render,el,add,b,line,title,acti
  const m=s.map??={code:rec.code,view:'near'};
  const jump=(code,view='near',island)=>{s.map={code,view,island};render()};
  const current=net.by.get(m.code),state=c=>badge(p,a,rows.get(c));
- const panel=el('div','','atlas');
+ const panel=el('div','',m.view==='teacher'?'atlas':'atlas voyage '+m.view);
+ // One tally per subject, shared by the scene and the counters.
+ const gardens=new Map();
+ const young=s.g<=2;
+ const shoreName=k=>young?({A:'かずと けいさん',B:'かたち',M:'ながさ・かさ・とけい',D:'データ',X:'しきと おはなし'})[k]||areas[k]:areas[k];
+ function garden(k){
+   if(!gardens.has(k)){
+     const codes=[...rows.keys()].filter(c=>area(net.by.get(c))===k);
+     const count=codes.filter(c=>state(c).bloom).length;
+     gardens.set(k,{count,total:codes.length})
+   }
+   return gardens.get(k)
+ }
+ function landscape(k,overview=false){
+   const {count,total}=garden(k);
+   const scene=el('div','','lagoon');
+   scene.append(islandImage(k,count));
+   const fill=el('i','','petals');
+   fill.setAttribute('aria-hidden','true');
+   const bar=el('i');bar.style.width=(total?100*count/total:0)+'%';fill.append(bar);
+   const caption=overview?(young?'せいかい ':'正解あり ')+count+' / '+total:
+     count?(young?'せいかい ':'正解した ところ ')+count+'こ':(young?'せいかいで 花が さくよ':'正解で 花が さくよ');
+   scene.append(el('strong',young?shoreName(k):shoreName(k)+'の しま'),el('span',caption));
+   if(overview)scene.append(fill);
+   return scene
+ }
  const emit=(...nodes)=>panel.append(...nodes.filter(Boolean));
  const item=(c,relation='',mode='near')=>{
    const n=net.by.get(c),z=state(c);
@@ -53,6 +136,7 @@ export function showMap({s,p,net,links,save,page,render,el,add,b,line,title,acti
      jump(c,mode)
    },'spot '+z.key);
    x.dataset.code=c;x.append(el('small',[relation,grade(n)].filter(Boolean).join(' ・ ')),el('strong',name(n)),el('span',z.mark+' '+z.label));
+   if(m.view!=='teacher'&&z.bloom)x.classList.add('flowered');
    return x
  };
  const open=(c,via)=>{
@@ -116,12 +200,20 @@ export function showMap({s,p,net,links,save,page,render,el,add,b,line,title,acti
  function center(n){
    const c=n.code,z=state(c),root=el('div','','focus-node '+z.key);
    root.dataset.code=c;
-   root.append(el('small',grade(n)+'　'+areas[area(n)]+'　'+z.mark+' '+z.label),el('h2',name(n)));
+   const hero=el('div','','harbor'),stop=el('div','','destination');
+   const tag=el('small',grade(n)+'　'+(c===rec.code?'おすすめ':'えらんだ ところ'));
+   const seal=el('span',z.mark+' '+z.label,'seal');
+   if(z.bloom)root.classList.add('flowered');
+   stop.append(tag,el('h2',name(n)),seal);
+   hero.append(landscape(area(n)),stop);
+   root.append(hero);
    const g=plan(n);
    if(z.key==='inferred')root.append(line('ほかの 問題からの 予想だよ。ここは まだ ためしていないよ。','hint'));
    if(z.key==='prior')root.append(line('前の きろくだよ。今回は まだ ためしていないよ。','hint'));
    const read=audio(name(n)+'。'+z.label+'。'+g.why+'。'+(g.action==='app'?g.app[1]+'。'+g.app[2]:g.action==='watch'?g.watch[1]:g.action==='practice'?g.practice[1]:''));
-   root.append(resources(n));if(read)root.append(read);
+   const tools=resources(n);
+   if(read){read.classList.add('listen');tools.querySelector('.next-step').append(read)}
+   root.append(tools);
    return root
  }
  function near(){
@@ -129,7 +221,14 @@ export function showMap({s,p,net,links,save,page,render,el,add,b,line,title,acti
    if(last&&last.code!==current.code&&rows.has(last.code)){
      emit(b(last.code===rec.code?'おすすめに もどる':'← '+grade(last)+'の「'+name(last)+'」へ もどる',()=>{s.mapPath.pop();jump(last.code)},'trail'))
    }
-   emit(center(current));
+   const focus=center(current);
+   emit(focus);
+   if(state(m.code).bloom&&p&&m.code!==rec.code&&last?.code!==rec.code&&rows.has(rec.code)){
+     const target=net.by.get(rec.code);
+     const next=b('',()=>{s.mapPath=[m.code];jump(rec.code)},'next-port');
+     next.append(el('small','つぎの おすすめ'),el('strong',grade(target)+'　'+name(target)),el('b','→'));
+     focus.querySelector('.tools').append(next)
+   }
    const {edges,peers}=net.local(m.code,rows);
    if(edges.length){
      const branches=el('div','','branches');
@@ -141,22 +240,21 @@ export function showMap({s,p,net,links,save,page,render,el,add,b,line,title,acti
      for(const c of peers)grid.append(item(c));
      emit(el('h2','ほかに えらべる ところ'),grid)
    }
-   if(m.code!==rec.code&&last?.code!==rec.code)emit(b('おすすめに もどる',()=>{s.mapPath=[];jump(rec.code)}));
+   if(m.code!==rec.code&&last?.code!==rec.code&&!focus.querySelector('.next-port'))emit(b('おすすめに もどる',()=>{s.mapPath=[];jump(rec.code)}));
    emit(line('線は 学びの つながり。どこからでも えらべるよ。','tags'))
  }
  function islands(){
-   const grid=el('div','','tiles');
-   Object.entries(areas).forEach(([k,label],i)=>{
-     const codes=[...rows.keys()].filter(c=>area(net.by.get(c))===k);
-     if(!codes.length)return;
-     const count=codes.filter(c=>state(c).bloom).length;
+   const grid=el('div','','tiles sea');
+   Object.keys(areas).forEach(k=>{
+     if(!garden(k).total)return;
      const tile=b('',()=>jump(m.code,'list',k),'land');
-     tile.dataset.area=k;tile.append(islandImage(i,count),el('strong',label),el('span','正解あり '+count+' / '+codes.length));grid.append(tile)
+     tile.dataset.area=k;tile.append(landscape(k,true));grid.append(tile)
    });
-   emit(line('できた ところに 花が さくよ。島に 6つまで。'),grid)
+   emit(line(young?'いきたい しまを おしてね。':'正解した ところに 花が さくよ。行きたい しまを おしてね。'),grid,
+     el('small',young?'花は ６つまで。せいかいした ところは ぜんぶ かぞえるよ。':'花は ６つまで。数と バーは 正解のある ところを ぜんぶ かぞえるよ。'))
  }
  function group(){
-   emit(el('h2',areas[m.island]),b('島を えらびなおす',()=>jump(m.code,'islands')));
+   emit(el('h2',shoreName(m.island)),b('島を えらびなおす',()=>jump(m.code,'islands')));
    for(let g=1;g<=s.g;g++){
      const nodes=[...net.by.values()].filter(n=>n.grade===g&&area(n)===m.island&&rows.has(n.code));
      if(!nodes.length)continue;

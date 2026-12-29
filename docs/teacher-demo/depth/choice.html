@@ -54,6 +54,91 @@ ul{list-style:none;padding:0}li{padding:6px 0;border-bottom:1px solid #d4e1e5}li
 .atlas .trail{width:100%;background:#edf5fb;margin-bottom:12px}
 .operation{padding:10px 11px;background:#edf6f2;border-radius:14px;margin:8px 0}.operation p{margin-bottom:5px}
 .ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr));gap:5px;margin-bottom:4px}.ops>div{background:white;padding:5px 7px;border-radius:8px;font-size:.94rem}.ops small{display:block;font-size:.89rem}
+/* Child map only. No scale transform, horizontal drag or fixed-height text. */
+main:has(.voyage){max-width:926px}
+main:has(.voyage) header{margin:0 3px 8px}
+#view:has(.voyage){padding:clamp(10px,2vw,20px);background:linear-gradient(#fff 52px,#e4f7fc 290px,#f4fbf7)}
+#view:has(.voyage) h1{margin:0 0 10px;color:#104455;font-size:1.44rem}
+.voyage .actions button{margin:0;color:#0a5161;border-color:#508593;font-weight:bold}
+.voyage .focus-node{border-radius:22px;padding:0;background:white;box-shadow:0 4px #26768032;border-color:#337780}
+.harbor,.lagoon{background:linear-gradient(160deg,#e7fbff 0%,#b4eff6 60%,#93e2ee 100%)}
+.harbor{display:grid;grid-template-columns:minmax(120px,40%) minmax(0,1fr);border-radius:20px 20px 0 0;align-items:center;padding:9px 12px 12px 5px;gap:6px}
+.lagoon{display:grid;text-align:center;justify-items:center;align-content:center;color:#123f50;line-height:1.38}
+.harbor .lagoon{background:none}
+.islet{display:block;max-width:100%;width:224px}
+.lagoon strong{font-size:1rem;text-wrap:balance}.lagoon span{text-wrap:balance}
+.lagoon span,.voyage .land span{font-size:.95rem;padding:1px 0;background:transparent;border-radius:0;margin:0;font-weight:600}
+.petals{width:min(84%,142px);height:9px;overflow:hidden;border:1px solid #447583;border-radius:20px;background:#fff;margin-top:5px}
+.petals i{height:100%;display:block;background:#087060;border-radius:20px}
+.destination{padding:10px;background:#ffffffeb;border-radius:18px;border:1px solid #7ec2c9;overflow-wrap:anywhere}
+.destination small{font-weight:bold;color:#155b64}
+.voyage .destination h2{font-size:clamp(1.14rem,3.5vw,1.6rem);margin:6px 0 10px;line-height:1.43;text-wrap:balance}
+.seal{display:inline-block;background:#edf2f6;padding:4px 10px;font-weight:bold;border-radius:14px;font-size:1rem}
+.voyage .flowered{border-color:#247764}
+.flowered .seal{background:#c9f3dd;color:#105144}
+.voyage .star .seal{background:#ffe384;color:#533302}
+.voyage .focus-node.star{background:#fffbec;border-color:#987125}
+.voyage :is(.help,.wrong,.mixed) .seal{background:#ffebc8;color:#743c08}
+.voyage :is(.inferred,.prior) .seal{background:#ede6ff;color:#493883}
+.voyage .tools{padding:10px 13px 13px;gap:4px}
+.voyage .next-step{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.voyage .tools .next-step>*{grid-column:1/-1}
+.voyage .tools .next-step:has(.listen) .go{grid-column:1;justify-self:stretch;justify-content:center}
+.voyage .tools .next-step .listen{grid-column:2;grid-row:2;min-height:52px}
+.voyage .tools .next-step:has(>p+p) .listen{grid-row:3}
+.voyage .next-step .go{background:#00615d;min-height:52px;border-radius:15px;box-shadow:0 3px #064742;font-size:1.12rem;text-decoration:none}
+.voyage .next-step .go:active{box-shadow:none}
+.voyage .tools .other-ways{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.voyage .other-ways a{max-width:100%;text-align:left;text-wrap:balance}
+.voyage .next-port{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px 14px;padding:10px;width:100%;margin:12px 0 0;background:#fff2bc;color:#4e3811;border:2px solid #ab6918}
+.next-port small{color:#634110}
+.next-port b{font-size:1.3rem}
+.voyage .spot{border-radius:17px;border-color:#638795;box-shadow:0 3px #a5cfd4}
+.voyage .spot.flowered{background:#edfff2;border-color:#2f8364;box-shadow:0 3px #8dc7a3}
+.voyage .spot.flowered span:before{content:'✿' / '';padding-right:4px}
+.voyage .branches .spot:before,.voyage .branches .spot:after{border-color:#327681;border-width:3px;border-style:dashed none none}
+.voyage .branches .spot:nth-child(odd):after{border-style:none none none dashed}
+.voyage .branches{row-gap:14px;padding-top:20px}
+.voyage .branches .spot:nth-child(odd):after{top:-16px}
+.voyage .branches .spot:first-child:after{top:-21px}
+.voyage .branches .spot:nth-child(odd):nth-last-child(-n+2):after{height:31px}
+.voyage .branches .spot:first-child:nth-last-child(-n+2):after{height:36px}
+.voyage .land{border-radius:23px;background:#bfedf2;border:2px solid #4a8791;padding:0;box-shadow:0 4px #8cc7cf}
+.land .lagoon{border-radius:21px;padding:6px 2px 15px}
+.land .lagoon strong{font-size:1.1rem}
+.voyage .sea{gap:16px 12px;margin-bottom:18px}
+.voyage :is(.spot,.land,.next-port):hover{border-color:#006365;box-shadow:0 0 0 2px #006365}
+.voyage :is(button,a,summary):focus-visible{outline:4px solid #9e4300;outline-offset:2px}
+@media(min-width:700px){
+ .voyage .sea{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .voyage.near .focus-node{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);align-items:center}
+ .voyage.near .harbor{grid-template-columns:1fr;align-self:stretch;align-content:center;padding:12px;border-radius:20px 0 0 20px}
+ .voyage.near .tools{grid-column:2;padding:15px}
+ .voyage.near .focus-node>.hint{grid-column:2}
+ .voyage.near .harbor:has(+.hint){grid-row:span 2}
+ .voyage .spot{display:grid;grid-template-columns:1fr auto;gap:4px;align-content:center;text-align:left;padding:10px 14px}
+ .voyage .spot span{grid-column:2;grid-row:1/3;align-self:center}
+ .voyage .spot strong{grid-column:1}
+ .voyage .actions{justify-content:flex-end}
+ .voyage .actions button{flex:0 1 auto;min-width:142px}
+ #view:has(.voyage.near) h1,#view:has(.voyage.islands) h1{float:left;line-height:48px}
+}
+@media(max-width:480px){
+ main:has(.voyage){padding:8px}
+ .voyage .tools{padding:8px 9px 12px}
+ .voyage .next-step .go{padding-inline:7px}
+ .harbor{padding-right:7px}
+ .destination{padding:8px 4px}
+ .voyage .sea{gap:14px 8px}
+ .voyage .land strong{font-size:1rem}
+ .voyage .spot small,.voyage small,.voyage .spot span{font-size:.94rem}
+}
+@media(max-width:350px){
+ .voyage .tools .next-step{grid-template-columns:1fr}
+ .voyage .tools .next-step .listen,.voyage .tools .next-step:has(>p+p) .listen{grid-column:1;grid-row:auto}
+ .voyage .branches{column-gap:26px}
+}
+@media(forced-colors:active){.petals i{background:Highlight;forced-color-adjust:none}.islet{forced-color-adjust:none}}
 </style></head>
 <body><main><header><strong>算数ステップ</strong><small>おためし版</small></header>
 <div id="storage" role="status"></div><section id="view">もんだいを よんでいます。</section></main>
