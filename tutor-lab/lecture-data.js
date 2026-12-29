@@ -237,5 +237,8 @@ const shows=[
  ["chooseview","d5-stat-analyze","どこを 比べる？","貸し出した 本","tb-d5-stat-analyze","stat-record-analysis/1",[[0],[1],[2]],"同じ3日間の3、6、3冊で前日差、全体と部分、ならした1日分を見分ける。","heikin-narasu-motion.soilPlan / levelmean の移動 / dayrise の隣接 / pollpair の部分と全体"],
  ["twobounds","m-reasonableness","積の はんい","テープを つなぐ","tb-m-reasonableness","rounding/15",[[10,20,2],[10,20,3],[12,22,4]],"同じ長さをつなぎ、両端を同じ本数倍。上限そのものは作れない。","grade-four-rounding.productRange / grade-four-measure-model.productRange / kakezan_fueru.draw"],
  ["sphereview","g3-sphere","球の 見え方","上・横・ななめ","tb-g3-sphere","circle/8",[[0,38,88,38],[1,42,50,33],[0,32,64,44]],"球と立てた缶を外から見る。位置と大きさを入れ替え、どの向きからも円に見えるものを確かめる。","circle-app.silhouetteBoard / circle-data.silhouettes"],
+ ["inout","m-partwhole","ぜんぶと のこり","わくの そと","tb-m-partwhole","group/4",[[5,2,0],[5,4,1],[5,5,0]],"5個を残したまま囲みを変え、外だけを数える。全てを囲むと外は0個。","1nen_first_kazu_gainen 分解 / group-app.partsBoard・enclosureBoard"],
+ ["dishturn","n1-equal-share","おなじ かずずつ","おさらに くばる","tb-n1-equal-share","share-equally/1",[[4,2],[8,2],[8,4]],"一皿に一つ置いた続きから一周ずつ配る。配り切った後も全ての皿を確認。","warizan-imi-anime.makeCompareProblem A / foundation-operations.share"],
+ ["fullset","m-unitize","くみと ばら","1くみの 数","tb-m-unitize","make-units/1",[[8,3],[9,3],[9,4]],"決めた数まで集めて1組にする。1組に足りない玉も総数に戻す。","kakezan_ohajiki.groups・analyze / foundation-operations.bundle"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows

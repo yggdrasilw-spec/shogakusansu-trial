@@ -68,6 +68,9 @@ const plans={
  restorecheck:"元に戻らない例でテープの右端のずれを比べる。",
  twobounds:"片方のはしだけ変えたとき、0をそろえて左右のはしをともに移す。",
  sphereview:"上からの円だけで決めてしまうとき、同じ立体の外のふちをたてに比べる。",
+ inout:"囲んで消えたと思ったら、同じ5ますをしきりで分け直す。",
+ dishturn:"配り切ればよいと思ったら、偏りを1個の移動で直す。",
+ fullset:"1組を玉1個と思ったら、1組の札を開いて中の玉を見せる。",
  votesteps:"最後の班だけを見たら、列の合計で2班分を比べる。",
  canask:"別の組や理由を言い切ったら、いつ・どこ・何の欄に記録があるかを見る。",
  fairtime:"全員に聞けば良いと思ったら、そろっていない終点を二行の札で比べる。",
@@ -300,6 +303,9 @@ const variations={
  restorecheck:["同じ引き算の正誤、桁数","候補に引いた量を戻す","元と一致するかが判断点"],
  twobounds:["1本の範囲と2・3・4本","同じ長さをすきまなくつなぐ","はしを両方とも本数倍。上のはしは含まない"],
  sphereview:["左右の位置、缶の高さ、球と缶の大きさ","同じ立体を上・横・斜めから比べる","缶の横は四角、球のふちはいつも円"],
+ inout:["囲む数と向き","全体は5個","内と外の合計はいつも5個"],
+ dishturn:["りんごの総数、次に皿の枚数","各皿に1個ずつ配り切る","全ての皿の数をそろえる"],
+ fullset:["全体の数、次に1組の数","同数で1組。ばらも含めて数える","9個でも3個ずつと4個ずつで組数とばらが変わる"],
  votesteps:["班ごとの票、星が多い・同じ・花が多い","2班各4人、同じ二択と1人1票","全部を集めてから比べる"],
  canask:["最高、別の組、理由","今朝の1組の3本と高さ","記録のないことは次に調べる"],
  fairtime:["聞く相手、測る終点、くじの利用","通学時間を2組で比較する","参加の機会とはかり方を別々に点検する"],
@@ -481,7 +487,7 @@ const variations={
  times:['2個を3皿、3個を2皿、3個を4皿','どの皿も同数。テープの1マスはいつも1個','同じ6個でも一皿分と皿数は別。皿が増えれば一皿分ずつ増える']
 }
 // Legacy diagnostic anchors for these families point to broader topics.
-const targeted=new Set(['stonepath','whattool','innercard','restorecheck','votesteps','canask','fairtime','chooseview','twobounds','sphereview'])
+const targeted=new Set(['stonepath','whattool','innercard','restorecheck','votesteps','canask','fairtime','chooseview','twobounds','sphereview','inout','dishturn','fullset'])
 const hist={}
 const rows=original.map(r=>{
  const id=r.概念ID,group=worked.filter(w=>w.concept_id===id),topics=group.map(w=>w.topic_id)

@@ -1,0 +1,5 @@
+系列	目標ID	小1目標	現在の関連topic（専用ではない）	再利用できる講義と練習	足りない操作・意味	別問での確認例	状態
+XGADD	o1-add-meaning	たすときに求める数	tb-m-partwhole	together #combine/1、tilepair #combine/2、inout #group/4	合併と増加の両方で合計に含まれる物を指す。片方や増加分が0でも全体を保つ	最初の5匹に2匹来た場面で7匹が指す範囲を選ぶ。0匹来た場合も確かめる	直接接続不足
+XGSUB	o1-sub-meaning	ひくときに求める数	tb-m-partwhole	takeout #remain/1、compare #group/5、inout #group/4	取り去った残り、一対一で対応しない差、目標までの不足を同じ数で対比。何の数か指す	6個から4個取った残りと、6個と4個をそろえた差を各図で指す。6個にするために足す数も確認	直接接続不足
+XGSUMDIFF	n1-number-as-sumdiff	数を二つの数の和や差で見る	a-complement	ten #make-ten/1、inout #group/4	10に限定せず同じ数の複数の分け方と大きい数から取り去った残りを結ぶ	同じ6個を1＋5、3＋3、8−2の図に作り替える。別の数で和と差を再現する	直接接続不足
+XGEXPR	o1-addsub-expression	たし算・ひき算の式を場面と結ぶ	tb-x1-picture-to-expression	tilepair #combine/2、storysign #equation-scene/1、storyop #choose-operation/1、boxstory #unknown-equation/2	小1の同一場面で初め・変化・結果と□の対応を加減両方向で示す。演算選択や□の計算だけでは不十分	7枚から3枚渡す場面で□−3＝4、7−□＝4、7−3＝□と隠す箇所を交替し、増加でも確認	直接接続不足

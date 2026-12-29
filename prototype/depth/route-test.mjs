@@ -65,8 +65,8 @@ test('calculation, equation choice, reading an equation and modelling the same q
  assert.equal(respond('G5DIVMEAN','1').result().specific,false);
  assert.equal(respond('G5B4CAP','28').r.kind,'correct')
 });
-test('ten targeted goals recommend only their own films and exercises',()=>{
- for(const [c,[film,route]] of Object.entries({"KEEP":["stonepath","keep-count/1"],"ATTRIBUTE":["whattool","what-measure/1"],"BOXPAREN":["innercard","parentheses-box/1"],"G4B4REFLECT":["restorecheck","subtraction-check/1"],"G5B3CYCLE":["votesteps","stat-study-steps/1"],"G5B3PROBLEM":["canask","stat-questions/1"],"G5B3PLAN":["fairtime","fair-study-plan/1"],"G5B3ANALYZE":["chooseview","stat-record-analysis/1"],"G4B2REASON":["twobounds","rounding/15"],"G3B3SPHERE":["sphereview","circle/8"]})){
+test('thirteen targeted goals recommend only their own films and exercises',()=>{
+ for(const [c,[film,route]] of Object.entries({"KEEP":["stonepath","keep-count/1"],"ATTRIBUTE":["whattool","what-measure/1"],"BOXPAREN":["innercard","parentheses-box/1"],"G4B4REFLECT":["restorecheck","subtraction-check/1"],"G5B3CYCLE":["votesteps","stat-study-steps/1"],"G5B3PROBLEM":["canask","stat-questions/1"],"G5B3PLAN":["fairtime","fair-study-plan/1"],"G5B3ANALYZE":["chooseview","stat-record-analysis/1"],"G4B2REASON":["twobounds","rounding/15"],"G3B3SPHERE":["sphereview","circle/8"],"PARTS":["inout","group/4"],"SHAREEQ":["dishturn","share-equally/1"],"UNITPACK":["fullset","make-units/1"]})){
    const g=respond(c,p.q(p.anchor(c)).predictions.H1).result();
    assert.equal(g.watch?.[0],film,c);
    assert.equal(new URL(g.practice[0]).hash,'#'+route);

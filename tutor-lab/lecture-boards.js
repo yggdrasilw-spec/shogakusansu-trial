@@ -347,6 +347,9 @@ const variants={
  restorecheck:{"name":"テープで 見る","heading":"テープ","base":"backpart","reason":"元に戻らない例でテープの右端のずれを比べる。"},
  twobounds:{"name":"数直線で 見る","heading":"数直線","reason":"片方のはしだけ変えたとき、0をそろえて左右のはしをともに移す。"},
  sphereview:{"name":"表で くらべる","heading":"表","reason":"上からの円だけで決めてしまうとき、同じ立体の外のふちをたてに比べる。"},
+ inout:{"name":"ますで みる","heading":"ます","reason":"囲んで消えたと思ったら、同じ5ますをしきりで分け直す。"},
+ dishturn:{"name":"わけなおす","heading":"わけなおす","reason":"配り切ればよいと思ったら、偏りを1個の移動で直す。"},
+ fullset:{"name":"ふだで 見る","heading":"ふだ","reason":"1組を玉1個と思ったら、1組の札を開いて中の玉を見せる。"},
  votesteps:{"name":"表で 見る","heading":"表","base":"sortmarks","reason":"最後の班だけを見たら、列の合計で2班分を比べる。"},
  canask:{"name":"記録札で 見る","heading":"記録札","base":"onlyseen","reason":"別の組や理由を言い切ったら、いつ・どこ・何の欄に記録があるかを見る。"},
  fairtime:{"name":"表で 見る","heading":"表","base":"votesteps","reason":"全員に聞けば良いと思ったら、そろっていない終点を二行の札で比べる。"},
@@ -588,6 +591,9 @@ function sequence(show,index,alt){
   case 'restorecheck':return restorecheckStory(value,alt)
   case 'twobounds':return twoboundsStory(value,alt)
   case 'sphereview':return sphereviewStory(value,alt)
+  case 'inout':return inoutStory(value,alt)
+  case 'dishturn':return dishturnStory(value,alt)
+  case 'fullset':return fullsetStory(value,alt)
   case 'votesteps':return votestepsStory(value,alt)
   case 'canask':return canaskStory(value,alt)
   case 'fairtime':return fairtimeStory(value,alt)
