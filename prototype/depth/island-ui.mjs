@@ -1,8 +1,8 @@
-import {evidenceAxes,scopeNote,areas,area,badge,recommendation,portfolioGuide,beginCheck} from './island-model.mjs';
+import {evidenceAxes,scopeNote,areas,area,badge,recommendation,portfolioGuide,beginCheck,gaps,reviewedStops} from './island-model.mjs';
 
 const early={NCOUNT:'ものを かぞえる',TEN:'10に なる くみ',ADD:'たしざん',SUB:'ひきざん',MATCH:'ひとつずつ くみにする',
- T:'10の まとまり',REPEAT:'おなじ もの いくつぶん',SHAREEQ:'おなじ かずずつ わける',CAPMATCH:'かさ くらべ',NEARH:'100の まえと あと',PARTS:'ぜんぶと いちぶ',KEEP:'ならべかたと かず',AREAG:'ますで ひろさ くらべ',
- JOINSH:'かたちを あわせる',POSROW:'ひだりと みぎから なんばんめ',FEATURE:'たいらな ところと まるい ところ',CLOCKH:'とけいの 2ほんの はり',TRACE:'ながさを うつして くらべる',ATTRIBUTE:'なにを はかるかな',ORDERNUM:'まえと あとの かず',TWOFORM:'カードで 2けたの かず',PICTEQ:'えから しきへ',EQSCENE:'しきから おはなしへ',
+ T:'10の まとまり',REPEAT:'おなじ こまで ながさを はかる',SHAREEQ:'おなじ かずずつ わける',CAPMATCH:'かさ くらべ',NEARH:'100の まえと あと',PARTS:'ぜんぶと いちぶ',KEEP:'ならべかたと かず',AREAG:'ますで ひろさ くらべ',
+ JOINSH:'かたちを あわせて ちょうほうけいを つくる',POSROW:'ひだりと みぎから なんばんめ',FEATURE:'たいらな ところと まるい ところ',CLOCKH:'とけいの 2ほんの はり',TRACE:'ながさを うつして くらべる',ATTRIBUTE:'なにを はかるかな',ORDERNUM:'まえと あとの かず',TWOFORM:'カードで 2けたの かず',PICTEQ:'えから しきへ',EQSCENE:'しきから おはなしへ',
  TENSOP:'10の たばを たす・ひく',NCMP:'かずの くらべかた',GROUPALL:'あわせて いくつ',ALIGN:'ながさ くらべ',PICT:'えを かぞえる',B:'くり下がりの ひき算'};
 const grade=n=>n.grade?n.grade+'年':'学年横断';
 const name=n=>early[n.code]||n.title;
@@ -31,7 +31,12 @@ function islandImage(index,count){
  return svg
 }
 export function showMap({s,p,net,links,save,page,render,el,add,b,line,title,action,fold,rowLabel,audio}){
- const a=s.a,rows=new Map(p.summary(a).rows.map(r=>[r.code,r])),rec=recommendation(p,a);
+ const a=s.a;
+ const scoped=p?p.summary(a).rows:[...net.by.values()]
+   .filter(n=>n.grade&&(a.until?n.grade<=s.g:n.grade===s.g))
+   .map(n=>({code:n.code,status:'unknown'}));
+ const rows=new Map(scoped.map(r=>[r.code,r]));
+ const rec=p?recommendation(p,a):{code:scoped[0].code,why:'気になる ところを えらぼう'};
  const m=s.map??={code:rec.code,view:'near'};
  const jump=(code,view='near',island)=>{s.map={code,view,island};render()};
  const current=net.by.get(m.code),state=c=>badge(p,a,rows.get(c));
@@ -53,7 +58,13 @@ export function showMap({s,p,net,links,save,page,render,el,add,b,line,title,acti
  const open=(c,via)=>{
    a.events.push({type:'visit',source:'map-open',via,c,at:Date.now(),offset:a.log.length});save();render()
  };
- const plan=n=>portfolioGuide(p,a,n.code,links[n.code],state(n.code).key);
+ const plan=n=>{
+   const entry=links[n.code];
+   if(p?.family(n.code))return portfolioGuide(p,a,n.code,entry,state(n.code).key);
+   return {why:p?'この回の はんいの 外です。':'ちずだけ 見られます。',
+     relatedFilms:reviewedStops[n.code]?.base?.length===0?[]:entry?.films||[],
+     practice:gaps[n.code]?null:entry?.practice}
+ };
  function resources(n){
    const c=n.code,bar=el('div','','tools'),g=plan(n);
    const primary=el('div','','next-step');
@@ -90,7 +101,7 @@ export function showMap({s,p,net,links,save,page,render,el,add,b,line,title,acti
      bar.append(library)
    }
    const event=a.events.findLast(e=>e.c===c);
-   if(event?.type==='visit'&&event.source==='map-open'&&event.offset===a.log.length&&rows.has(c)){
+   if(p&&event?.type==='visit'&&event.source==='map-open'&&event.offset===a.log.length&&rows.has(c)){
      const note=el('div','','other-ways');
      note.append(el('small','ひらいただけなら、そのままで いいよ。'),b('お手本で 練習した',()=>{
        a.events.push({type:'practice',source:'map-support',via:event.via,c,at:Date.now(),offset:a.log.length});
@@ -160,8 +171,8 @@ export function showMap({s,p,net,links,save,page,render,el,add,b,line,title,acti
      const o=el('option',grade(x)+' '+areas[area(x)]+' / '+x.title);o.value=x.code;o.selected=n.code===x.code;picker.append(o)
    }
    picker.onchange=()=>{s.mapPath=[];jump(picker.value,'teacher')};
-   emit(picker,el('h2',n.title),line(n.concept+' ／ '+n.code,'tags'),line(p.family(n.code).claim),
-     line(r?rowLabel(r):'今回の範囲外','tone'));
+   emit(picker,el('h2',n.title),line(n.concept+' ／ '+n.code,'tags'),p?.family(n.code)?.claim?line(p.family(n.code).claim):null,
+     line(r?(p?rowLabel(r):'この回は 未確認'):'今回の範囲外','tone'));
    emit(line('代表問題の観点　'+evidenceAxes.get(n.code)+'。'+scopeNote(n.code)));
    const opened=a.events.filter(e=>e.c===n.code&&e.source==='map-open').length;
    if(opened){
@@ -182,7 +193,7 @@ export function showMap({s,p,net,links,save,page,render,el,add,b,line,title,acti
  }
  add(title(({near:'まなびの ちず',islands:'じぶんの しま',list:'島を たんけん',teacher:'系統図 ・ 全学年'})[m.view]),panel);
  const back=()=>jump(rows.has(m.code)?m.code:rec.code);
- emit(action(b('きろくへ',()=>page('result')),m.view!=='near'&&b('近くの ちず',back),m.view!=='islands'&&b('島を みる',()=>jump(rows.has(m.code)?m.code:rec.code,'islands'))));
+ emit(action(p&&b('きろくへ',()=>page('result')),m.view!=='near'&&b('近くの ちず',back),m.view!=='islands'&&b('島を みる',()=>jump(rows.has(m.code)?m.code:rec.code,'islands'))));
  if(m.view==='near')near();else if(m.view==='islands')islands();else if(m.view==='list')group();else detail();
  const key=fold('しるしの いみ');
  key.append(line('・まだ　Ⅱあとで　△練習中　↺見直し\n○正解あり　◎別問で正解　★習得の目安\n◇推定　▧前の記録　◐一部だけ'),

@@ -3,7 +3,7 @@ import {acceptCorrect,markCorrectHeading,soundSetting,stopCorrectSound} from '..
 import {network} from './island-model.mjs';
 import {showMap} from './island-ui.mjs';
 let net,links;
-import {withPublishedBank,grade3BatchFiles,upperBatchFiles} from '../checkup/batches.mjs';
+import {choiceBankFiles,loadChoiceBank} from './choice-bank.mjs';
 import {childPilot} from './choice-flow.mjs';
 import {beginWords,wordQuestion,markWord,followWord} from './choice-words.mjs';
 import {diagram,labelsFor,aid} from './upper-visual.mjs';
@@ -14,7 +14,7 @@ import {worked} from './examples.mjs';
 import {shuffle} from './mixed.mjs';
 const teacherDemo=location.pathname.split('/').includes('teacher-demo');
 const out=document.querySelector('#view'),key=teacherDemo?'step:teacher-depth:choice:1':'depth-choice/1';
-let bank,graph,p,s,begin;
+let graph,p,s,begin;
 let mapFirst=new URLSearchParams(location.search).get('view')==='map';
 const el=(tag,text='',cls='')=>{const x=document.createElement(tag);x.textContent=text;x.className=cls;return x};
 const add=(...xs)=>out.append(...xs.filter(Boolean));
@@ -44,6 +44,57 @@ function audio(text){
    u.lang='ja-JP';u.rate=.88;speechSynthesis.speak(u)
  })
 }
+const jsonFiles=new Map();
+let loading,unavailable,recoverable;
+function readJSON(path){
+ if(!jsonFiles.has(path)){
+   jsonFiles.set(path,fetch(path).then(r=>{
+     if(!r.ok)throw Error(path+' '+r.status);
+     return r.json()
+   }).catch(error=>{jsonFiles.delete(path);throw error}))
+ }
+ return jsonFiles.get(path)
+}
+async function openGrade(request){
+ if(loading)return;
+ const {g,until,fromMap,restore,history}=request;
+ loading=request;unavailable=null;render();
+ try{
+   const bank=await loadChoiceBank(readJSON,graph,g);
+   const pilot=childPilot(bank,g,graph);
+   const a=restore?.a??pilot.start(until,'wide',Date.now(),{history,sameLearner:!!history});
+   if(request.browse)a.events.push(...request.browse.a.events);
+   p=pilot;
+   s=restore??{g,a,screen:fromMap?'map':request.showHistory?'history':'run',words:null};
+   recoverable=null
+ }catch(error){
+   console.error(error);
+   if(error.message?.startsWith('Incomplete choice bank:')){
+     for(const file of choiceBankFiles(g))jsonFiles.delete('../checkup/'+file)
+   }
+   unavailable=request;
+   if(fromMap&&!request.browse)request.browse={g,a:{until:restore?.a.until??until,log:[],events:[]}}
+ }finally{
+   loading=null;render()
+ }
+}
+function gradeStatus(){
+ const request=unavailable||loading;
+ add(title(request.g+'年の もんだい'));
+ if(loading){add(line('もんだいを よみこんでいます。'));return}
+ add(line('もんだいを ぜんぶ よみこめませんでした。つうしんを たしかめてね。'),
+   b('もういちど よみこむ',()=>openGrade(request),'go'),
+   b('学年を えらぶ',()=>{
+     recoverable=request.restore??s??recoverable;
+     unavailable=null;s=null;render()
+   }));
+ if(!request.browse)add(b('ちずを みる',()=>{
+   request.browse={g:request.g,a:{until:request.restore?.a.until??request.until,log:[],events:[]}};
+   render()
+ }));
+ if(request.browse)showMap({s:request.browse,p:null,net,links,save:()=>{},page:()=>{},render,el,add,b,line,title,action,fold,rowLabel,audio})
+}
+
 function home(){
  add(title(mapFirst?'ちずで みる 学年は？':'どの 学年で ためす？'),
      line(mapFirst?'学年を えらんで、気になる ところを ひらこう。':'はじめは 5もんまで。計算は あとで 1もんずつ えらべます。とちゅうで やすめます。'));
@@ -52,9 +103,10 @@ function home(){
  try{old=JSON.parse(localStorage.getItem(laterKey))}catch{}
  if(old?.keep&&old.a?.v===2&&old.a.gradeLevel===old.g&&Array.isArray(old.a.survey)){
    add(line('この端末に つづきが あります。自分の 記録の ときだけ 開いてね。'),
-    b('前の つづきから',()=>{s=old;p=childPilot(bank,s.g,graph);render()},'go'),
+    b('前の つづきから',()=>openGrade({g:old.g,restore:old}),'go'),
     b('保存を 消す',()=>{if(confirm('保存した つづきを 消しますか？')){localStorage.removeItem(laterKey);render()}}))
  }
+ if(recoverable)add(b('この タブの つづきから',()=>openGrade({g:recoverable.g,restore:recoverable}),'go'));
  const range=el('input'),sync=el('input');
  range.type=sync.type='checkbox';range.checked=true;
  const label=(x,t)=>{const l=el('label');l.append(x,' '+t);return l};
@@ -63,11 +115,7 @@ function home(){
    let history=null;
    const useHistory=!teacherDemo&&sync.checked;
    if(useHistory)try{history=JSON.parse(localStorage.getItem('sansu-step:checkup:1'))}catch{}
-   p=childPilot(bank,g,graph);
-   const a=p.start(range.checked,'wide',Date.now(),{history,sameLearner:useHistory});
-   s={g,a,screen:mapFirst?'map':'run',words:null};
-   if(useHistory&&!mapFirst)s.screen='history';
-   render()
+   openGrade({g,until:range.checked,fromMap:mapFirst,history,showHistory:useHistory})
  },'go'));
  add(label(range,'まえの 学年も ふくむ'),grid,
     teacherDemo?line('教員向けの試作です。架空の回答でお試しください。','tags'):label(sync,'自分の 算数ステップの 記録を つかう'),
@@ -360,7 +408,8 @@ function word(){
 function render(){
  if(!s?.diffResult&&s?.screen!=='feedback'&&!(s?.screen==='word'&&s.words.feedback))stopCorrectSound();
  window.speechSynthesis?.cancel();out.replaceChildren();
- if(!s)home();
+ if(loading||unavailable)gradeStatus();
+ else if(!s)home();
  else{
    if(s.screen==='history'){
      add(title('前の 記録を 見ました'));
@@ -401,13 +450,12 @@ function render(){
  const h=out.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true});scrollTo(0,0)
 }
 async function boot(){
- const files=await Promise.all(['bank.json',...grade3BatchFiles,...upperBatchFiles,'../depth/catalog.json'].map(async path=>{
-   const r=await fetch('../checkup/'+path);if(!r.ok)throw Error(path);return r.json()
- }));
- links=await (await fetch('./island-links.json')).json();graph=files.pop().graph;net=network(graph);bank=withPublishedBank(files[0],files.slice(1,grade3BatchFiles.length+1),files.slice(grade3BatchFiles.length+1));
- try{s=JSON.parse(sessionStorage.getItem(key))}catch{}
- if(s)p=childPilot(bank,s.g,graph);
+ const [catalog,mapLinks]=await Promise.all([readJSON('./catalog.json'),readJSON('./island-links.json')]);
+ graph=catalog.graph;net=network(graph);links=mapLinks;
+ let restore;
+ try{restore=JSON.parse(sessionStorage.getItem(key))}catch{}
  out.after(soundSetting());
- render()
+ if(restore)await openGrade({g:restore.g,restore,fromMap:restore.screen==='map'});
+ else render()
 }
 boot().catch(e=>{console.error(e);out.textContent='もんだいを 開けませんでした。通信を たしかめてね。'})

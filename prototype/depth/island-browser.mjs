@@ -43,7 +43,8 @@ try{
    await p.evaluate(h=>{sessionStorage.clear();localStorage.clear();if(h)localStorage.setItem('sansu-step:checkup:1',JSON.stringify(h))},history);
    await p.reload();await btn(g+'年').waitFor();
    if(history)await p.locator('input').nth(1).check();
-   await tap(g+'年')
+   await tap(g+'年');
+   if(!history)await p.locator('form').waitFor()
  };
  const respond=async(g,pilot,name)=>{
    const current=await state(),q=pilot.q(pilot.plan(current.a,await p.evaluate(()=>Date.now())).id);
