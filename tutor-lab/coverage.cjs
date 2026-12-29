@@ -15,7 +15,7 @@ const {exerciseSteps}=require(path.resolve(practice||resolve('../../sansu-lectur
 const worked=table(resolve('../WORKED-EXAMPLE-ASSETS.tsv'))
 const ids=graph.nodes.filter(n=>n.active&&n.kind==='concept').map(n=>n.id)
 assert.deepEqual(ids.sort(),original.map(r=>r.概念ID).sort())
-assert.deepEqual([ids.length,exerciseSteps.length,worked.length,cards.length,units.length],[260,921,281,114,112])
+assert.deepEqual([ids.length,exerciseSteps.length,worked.length,cards.length,units.length],[260,931,281,114,112])
 const plans={
  pourleft:"整数を忘れたとき、長い目盛りから端数の分だけ進む。",
  tenthex:"10枚を1に戻せないとき、1を通る数直線で着地点を見る。",
@@ -62,6 +62,10 @@ const plans={
  signbags:"同じ印に違う数を入れたら、印と中身の数の札を照らし合わせる。",
  unitbag:"個数と袋数を取り違えたら、帯の1区切りと区切りの数を式に移す。",
  allrows:"横の数を固定したら、表で横が異なる例を追加して比べる。",
+ stonepath:"列の長さに引かれたら、元の枠へ1個ずつ戻す。",
+ whattool:"高さだけを見たら、杯の印、棒、はかりの目盛りで見直す。",
+ innercard:"取った計を□にしたら、帯を既知と未知に分ける。",
+ restorecheck:"元に戻らない例でテープの右端のずれを比べる。",
  patchwork:"ななめの辺の向きが難しい時は四角でへこみや穴を埋める。",
  loopside:"線の本数だけで決める時は最後の辺をつないで閉じる。",
  papercorner:"直角だけで決めてしまう時は辺の数と長さを見比べる。",
@@ -284,6 +288,10 @@ const variations={
  signbags:["中身の数と袋の数","同じ印の袋には同数","印が繰り返されればそのたび足す"],
  unitbag:["2個ずつ3袋、3個ずつ2袋、2個ずつ4袋","中の個数×袋数","同じ合計でも式の数が表す量は違う"],
  allrows:["行数と横幅","各行が同数の方眼","行の数と1行の数をかければどれにも使える"],
+ stonepath:["移動のみ、1個入る、1個出る","同じ6個を広げる","出入りだけが個数を変える"],
+ whattool:["比べたい量と道具","同じ2つの入れ物","高さだけでは入る量や重さを比べられない"],
+ innercard:["既知の枚数と□の位置","取った計は8枚","□は取った全部の一部分"],
+ restorecheck:["同じ引き算の正誤、桁数","候補に引いた量を戻す","元と一致するかが判断点"],
  patchwork:["板の向きと列数、穴の場所","同じ板で外枠を埋める","隣と辺を合わせて隙間も重なりもなくす"],
  loopside:["上下の向き、辺の数","角から次の角までの直線を1本とする","向きが変わっても閉じた3辺なら三角形、4辺なら四角形"],
  papercorner:["直角三角形、長方形、傾けた正方形、直角のない三角形","紙の直角を重ねる","直角の数と辺の長さを別々に調べる"],
@@ -460,6 +468,8 @@ const variations={
  packs:['6個から7個へ。7個のまま2個ずつから3個ずつへ','同じボタンを左から重ならない組にする','同数の組だけ進み、残り1個も数えるとどちらも7個'],
  times:['2個を3皿、3個を2皿、3個を4皿','どの皿も同数。テープの1マスはいつも1個','同じ6個でも一皿分と皿数は別。皿が増えれば一皿分ずつ増える']
 }
+// Legacy diagnostic anchors for these four families point to broader topics.
+const goal56=new Set(['stonepath','whattool','innercard','restorecheck'])
 const hist={}
 const rows=original.map(r=>{
  const id=r.概念ID,group=worked.filter(w=>w.concept_id===id),topics=group.map(w=>w.topic_id)
@@ -475,7 +485,8 @@ const rows=original.map(r=>{
   else assert(routes.includes(card.route),id+' '+routes)
  }
  const assets=(r.ポートフォリオ既存対応.match(/app-\d+/g)||[]).filter(k=>cards.some(c=>c.カードID===k))
- return [id,group.map(w=>w.label).join(' / ')||r.診断系列,status,edges('hard'),edges('support'),topics.join(' '),routes.join(' '),r.明記された診断練習入口,assets.join(' '),field(c=>c.id),field(c=>c.source),field(c=>c.route),field(c=>c.purpose),field(c=>plans[c.id]),stories.length?'学習効果未検証':!topics.length?'固有の確認先を要照合':!routes.length?'固有の練習先を要照合':!assets.length?'専用の説明部品を要探索':'動作・誤概念との対応を要精査',...[0,1,2].map(i=>field(c=>variations[c.id]?.[i]))]
+ const focused=stories.find(c=>goal56.has(c.id))
+ return [id,group.map(w=>w.label).join(' / ')||r.診断系列,status,edges('hard'),edges('support'),topics.join(' '),(focused?routes.filter(k=>k.split('/')[0]===focused.route.split('/')[0]):routes).join(' '),focused?.route||r.明記された診断練習入口,assets.join(' '),field(c=>c.id),field(c=>c.source),field(c=>c.route),field(c=>c.purpose),field(c=>plans[c.id]),stories.length?'学習効果未検証':!topics.length?'固有の確認先を要照合':!routes.length?'固有の練習先を要照合':!assets.length?'専用の説明部品を要探索':'動作・誤概念との対応を要精査',...[0,1,2].map(i=>field(c=>variations[c.id]?.[i]))]
 })
 console.log(hist)
 assert.equal(hist['講義あり'],new Set(shows.map(s=>s.concept)).size)

@@ -994,15 +994,18 @@ function practice(){
   if(f.items[0].inverseTask)body.append(el('p',partial?'この表し方では、たてが x、横が y です。':'袋の数を x、1 袋の枚数を y とすると、x × y は全部の枚数です。','note'));
   if(f.review?.bridge)body.append(el('p',f.review.bridge,'note'));
   const related=Object.values(pack.topics).find(t=>t.owner===f.related)?.id;
-  const step=reviewed?reviewed.step:resolvedPracticeStep(focus?{...f,stage:focus.stage}:f,registry)??resolvedPracticeStep(f,registry);
-  const topic=reviewed?.topic||f.topic;
+  const goalStep={"KEEP":"keep-count/1","ATTRIBUTE":"what-measure/1","BOXPAREN":"parentheses-box/1","G4B4REFLECT":"subtraction-check/1"}[f.code];
+  // Keep the reviewed prerequisite when the paired practice update isn't available.
+  const direct=goalStep&&registry?.steps?.find(([id,,...topics])=>id===goalStep&&topics.includes(f.topic));
+  const step=direct||(reviewed?reviewed.step:goalStep?null:resolvedPracticeStep(focus?{...f,stage:focus.stage}:f,registry)??resolvedPracticeStep(f,registry));
+  const topic=direct?f.topic:reviewed?.topic||f.topic;
   const local=topic=>'../?topic='+encodeURIComponent(topic);
   const href=step ? new URL(registry.appUrl(step[0],topic)) : local(topic);
   if(step)href.searchParams.set('via','checkup');
   const out=link(reviewed?(step?'ひとつずつで「'+step[1]+'」':'算数ステップで「'+pack.topics[topic].label+'」')+'（別タブ）':f.grade===null
     ? '関連する練習：'+pack.topics[f.topic].label+'（別タブ）'
     : step?'さんすうひとつずつで練習（別タブ）':'算数ステップで練習（別タブ）',href);
-  const links=[out];
+  const links=goalStep&&!step&&!reviewed?[]:[out];
   const lessonHref=id=>'../tutor-lab/'+(saved?'?from=checkup':'')+'#watch/'+id;
   if(f.items[0].boxTask){
     const stage='diagram/6',topic='tb-o2-addsub-properties';
@@ -1207,6 +1210,10 @@ function practice(){
     ["x4-symbol-expression",["signbags","○と △の ふくろ"]],
     ["x5-quantity-expression",["unitbag","1ふくろ分と ふくろの 数"]],
     ["x4-formula-generalize",["allrows","形が 変わっても"]],
+    ["m-conservation",["stonepath","いしを はなしても"]],
+    ["me1-quantity-attribute",["whattool","なにを はかるの"]],
+    ["x2-parens-box",["innercard","かっこの 中の □"]],
+    ["x-all-reflect",["restorecheck","引いた 分を もどす"]],
     ["g1-compose-decompose",["patchwork","すきまを うめる"]],
     ["g2-tri-quad",["loopside","へんを ひとまわり"]],
     ["g2-rect-square-righttri",["papercorner","かみの かどを あてる"]],

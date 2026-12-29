@@ -227,5 +227,9 @@ const shows=[
  ["signbags","x4-symbol-expression","○と △の ふくろ","同じ 印に 同じ 数","tb-x4-symbol-expression","concept-bridges/2",[[2,3,2],[3,2,2],[2,3,3]],"袋ごとに付いた印を並べてから、同じ印をすべて同じ数に替える。","GradeFourConceptBridges.symbols / grade-four-concept-bridge-model"],
  ["unitbag","x5-quantity-expression","1ふくろ分と ふくろの 数","同じ 数ずつ","tb-x5-quantity-expression","simple-proportion/8",[[2,3],[3,2],[2,4]],"同じ6個を2個ずつと3個ずつに袋分け。式の左右の数が何を表すかを示す。","grade-five-practice-four-data quantity-expression / readtray"],
  ["allrows","x4-formula-generalize","形が 変わっても","どの 長方形にも","tb-x4-formula-generalize","concept-bridges/1",[[5,2,3],[5,3,4],[3,2,4]],"行数を変え、次に横幅も変える。横1行のマス数がどの行でも同じことを確かめる。","GradeFourConceptBridges.rectangle / g4bridge-grid"],
+ ["stonepath","m-conservation","いしを はなしても","いしの かず","tb-m-conservation","keep-count/1",[[6,0],[6,1],[6,-1]],"同じ石を空の枠から離す。追加・除去したときだけ過不足が生じる。","KeepCountData / keep-count.js の空き枠・一対一"],
+ ["whattool","me1-quantity-attribute","なにを はかるの","かさ・たかさ・おもさ","tb-me1-quantity-attribute","what-measure/1",[[0],[1],[2]],"満水の杯数、底をそろえた高さ、空の重さを同じ容器で実演する。","measures.vessel / animateTransfer / balance"],
+ ["innercard","x2-parens-box","かっこの 中の □","とった カード","tb-x2-parens-box","parentheses-box/1",[[13,2,5,0],[13,4,5,0],[14,3,6,1]],"残りをよけて取った計、その中の既知の分をよけて□を求める。","boxstory / part51 / firstgroup のかっこの範囲"],
+ ["restorecheck","x-all-reflect","引いた 分を もどす","ひき算の 確かめ","tb-x-all-reflect","subtraction-check/1",[[15,6,9],[15,6,10],[31,13,18]],"残りの候補と引いた数を合わせた長さを元と比べて検算。","backpart / part51 / 単位マス"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows

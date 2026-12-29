@@ -59,7 +59,7 @@ try{
  const hit=process.env.HITOTSU_REPO;
  if(!hit)throw Error('set HITOTSU_REPO to a local practice checkout');
  const git=(...args)=>execFileSync('git',['-C',hit,...args],{maxBuffer:64e6});
- const ref='034bd0da3889c2ae457bbe157685dc928ecab7ef';
+ const ref='ccd1f4f8e0d71949fe2f0990a7884cdf8839b409';
  const files=git('ls-tree','--name-only',ref).toString().split('\n').filter(x=>/\.(js|mjs|css|json|html)$/.test(x));
  const raw=execFileSync('git',['-C',hit,'cat-file','--batch'],{input:files.map(f=>ref+':'+f+'\n').join(''),maxBuffer:96e6});
  let offset=0;const assets=new Map();
@@ -172,7 +172,7 @@ try{
  assert.equal(await primary.getAttribute('data-best'),'practice');
  await tap('お手本で 練習した');assert.equal(await primary.getAttribute('data-best'),'check');
  await select('FEATURE');assert.equal(await p.locator('.focus-node a[href*="watch"]').count(),0);
- await select('KEEP');assert.equal(await p.locator('.focus-node a').count(),0);
+ await select('KEEP');assert.equal(await p.locator('.focus-node a[href*="#watch/stonepath"]').count(),1);
  // From an actual anchor response, verify the map and first rendered
  // exercise, then return to the same tab and take a fresh pair.
  const path=async(c,value,stage,filmId,width,height)=>{
@@ -231,6 +231,6 @@ try{
  await path('DIV','12','division/10','division',1024,768);
  await path('G6DIVMEAN','7','fraction-multiples/5',null,768,1024);
  await path('G5DIVCALC','0.78','decimal-division/2','bothmove',1366,768);
- await path('G4B4REFLECT','2',null,null,320,650);
+ await path('G4B4REFLECT','2','subtraction-check/1','restorecheck',320,650);
  assert.deepEqual(errors,[]);console.log('PASS guided map')
 }finally{await b.close();if(server.listening)server.close()}

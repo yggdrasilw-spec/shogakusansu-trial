@@ -341,6 +341,10 @@ const variants={
  signbags:{"name":"札で 見る","heading":"札","base":"tilepair","reason":"同じ印に違う数を入れたら、印と中身の数の札を照らし合わせる。"},
  unitbag:{"name":"帯で 見る","heading":"帯","base":"readtray","reason":"個数と袋数を取り違えたら、帯の1区切りと区切りの数を式に移す。"},
  allrows:{"name":"表で 見る","heading":"表","base":"rectangle","reason":"横の数を固定したら、表で横が異なる例を追加して比べる。"},
+ stonepath:{"name":"わくに もどす","heading":"わく","base":"count","reason":"列の長さに引かれたら、元の枠へ1個ずつ戻す。"},
+ whattool:{"name":"しるしで 見る","heading":"しるし","base":"pour","reason":"高さだけを見たら、杯の印、棒、はかりの目盛りで見直す。"},
+ innercard:{"name":"おびで 見る","heading":"おび","base":"boxstory","reason":"取った計を□にしたら、帯を既知と未知に分ける。"},
+ restorecheck:{"name":"テープで 見る","heading":"テープ","base":"backpart","reason":"元に戻らない例でテープの右端のずれを比べる。"},
  patchwork:{"name":"しかくで みる","heading":"あいた ところ","base":"patchwork","reason":"ななめの辺の向きが難しい時は四角でへこみや穴を埋める。"},
  loopside:{"name":"ひらいた 線で 見る","heading":"はしと はし","base":"patchwork","reason":"線の本数だけで決める時は最後の辺をつないで閉じる。"},
  papercorner:{"name":"へんで 見る","heading":"本数と 長さ","base":"loopside","reason":"直角だけで決めてしまう時は辺の数と長さを見比べる。"},
@@ -572,6 +576,10 @@ function sequence(show,index,alt){
   case 'signbags':return signbagsStory(value,alt)
   case 'unitbag':return unitbagStory(value,alt)
   case 'allrows':return allrowsStory(value,alt)
+  case 'stonepath':return stonepathStory(value,alt)
+  case 'whattool':return whattoolStory(value,alt)
+  case 'innercard':return innercardStory(value,alt)
+  case 'restorecheck':return restorecheckStory(value,alt)
   case 'patchwork':return patchworkStory(value,alt)
   case 'loopside':return loopsideStory(value,alt)
   case 'papercorner':return papercornerStory(value,alt)

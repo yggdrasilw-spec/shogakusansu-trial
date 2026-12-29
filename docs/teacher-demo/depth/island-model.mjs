@@ -305,7 +305,10 @@ export function guide(p,a,c,entry,key,now=Date.now()){
  const ids=different||reviewed?.base?.length===0?[]:entry?.films||[];
  const film=hint?hint[0]:ids.length===1?ids[0]:null;
  const watch=film&&ids.includes(film)?[film,hint?.[1]||entry.names?.[ids.indexOf(film)]||f.title]:null;
- let practice=different||gaps[c]?null:entry?.practice;
+ // Only the matching new stage can supersede the gap. Cached legacy links stay hidden.
+ const targetStage={"KEEP":"keep-count/1","ATTRIBUTE":"what-measure/1","BOXPAREN":"parentheses-box/1","G4B4REFLECT":"subtraction-check/1"}[c];
+ const wrongTarget=targetStage ? !entry?.practice || new URL(entry.practice[0]).hash!=='#'+targetStage : gaps[c];
+ let practice=different||wrongTarget?null:entry?.practice;
  const step=match?.[2]||spec?.stage;
  if(step&&practice&&(spec?.expected||f.quantityReview?.stages?.includes(step))){
    const url=new URL(practice[0]);

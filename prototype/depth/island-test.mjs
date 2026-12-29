@@ -31,7 +31,7 @@ test('map edges are real and the neighbourhood uses only tested grades; no inven
 });
 test('resources match the existing registered topic, lecture inventory and deployed player',()=>{
  const links=register();assert.equal(read('island-links.json'),serialize(links));
- assert.equal(Object.values(links).filter(x=>x.practice).length,250);
+ assert.equal(Object.values(links).filter(x=>x.practice).length,252);
  const expectedFilms = {};
  for (const lecture of lectures) (expectedFilms[lecture.concept] ??= []).push(lecture.id);
  const actualFilms = {};
