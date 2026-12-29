@@ -200,5 +200,10 @@ const shows=[
  ["tickread","d4-line-read","目もりと 点の 高さ","同じ 高さでも","tb-d4-line-read","line-graph/6",[[1],[2],[3]],"同じ3目盛りが何個になるか、1目盛りの数を変え、点から左へ戻る。","一次関数ラボ renderLab / GradeFourLineGraph.tick"],
  ["twinlines","d4-multiseries","2本の 線を くらべる","同じ 日で くらべる","tb-d4-multiseries","line-graph/9",[[2],[8],[6]],"火曜日に絞って丸と四角を読む。2列のボールを対応させ、差と同じ数を示す。","GradeFourLineGraph.second / record-scenes.dayriseStory"],
  ["startstep","r4-linegraph-relation","点に 合う 式","はじめと 1回分","tb-r4-linegraph-relation","line-graph/13",[[2,1],[2,2],[0,2]],"カードの初期枚数と毎回の追加を分離し、0回、1回、2回の点と式の対応を示す。","一次関数ラボ rate / GradeFourLineGraph.relation"],
+ ["rectpair","m-corresponding-pairs","表で ひと組を 見る","たてと 横","tb-m-corresponding-pairs","change-patterns/1",[[1],[2],[3]],"方眼の長方形をたて、横の順にたどり、同じ行に記録する。上下に並べた表でも対応を取り出す。","GradeFourChange.rect / GradeFourTrackModel.shape / 一次関数ラボ labFocus"],
+ ["sidemove","m-covariation","横は どう 変わる","ふえる・へる・同じ","tb-m-covariation","change-patterns/2",[[3],[4],[5]],"たてを2から3に伸ばす。たてと横の合計が一定の時と、その条件がない時を比べる。","GradeFourChange.difference / 一次関数ラボ rate"],
+ ["outerjoin","r4-covary","つないだ 辺は どこ","外だけ 数える","tb-r4-covary","change-patterns/4",[[1],[2],[3]],"正方形を右に1枚つなぎ、消える外の辺1本と新しい外の辺3本の差を追う。","GradeFourChange.edges / GradeFourTrackModel.tiles"],
+ ["stairgain","r4-change-feature","1だんで 何cm","階だんの 外まわり","tb-r4-change-feature","change-patterns/5",[[1,2],[2,2],[2,3]],"階段が増えるときの外周を上下左右で分ける。飛んだ段数の差を等分し1段分へ戻す。","GradeFourChange.stairs / 一次関数ラボ rate"],
+ ["striprule","r4-table-expression","ならべた 数と 式","両はしを わすれずに","tb-r4-table-expression","change-patterns/7",[[2,1],[3,1],[3,2]],"上と下は枚数分、左右は端の2本だけ。表でも繰り返しと固定分を分ける。","GradeFourChange.strip / formula / 一次関数ラボ table"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows

@@ -314,6 +314,11 @@ const variants={
  tickread:{"name":"組で 数える","heading":"1目もりの 中","base":"plotday","reason":"線の本数を読む時は、間を一組として玉に置き換える。"},
  twinlines:{"name":"玉で 比べる","heading":"ペア","base":"tickread","reason":"一番高い点を選ぶ時は、火曜日だけ取り出して1対1で並べる。"},
  startstep:{"name":"点で 見る","heading":"0回の 点から","base":"tickread","reason":"初めの枚数を忘れる時は、0回の点から右に1回分進め、縦に増えた分をたどる。"},
+ rectpair:{"name":"上下の 表","heading":"同じ 列","base":"dayrise","reason":"違う時の値を合わせたら、上下に並べた表で同じ列を囲む。"},
+ sidemove:{"name":"棒で 見る","heading":"長さ 比べ","base":"rectpair","reason":"一方が増えたら常に他方も増えると思ったら、横だけを並べて端を比べる。"},
+ outerjoin:{"name":"棒で 数える","heading":"本数の 差","base":"walkrim","reason":"新しい辺だけ数えたら、隠れた1本を外してから3本を並べる。"},
+ stairgain:{"name":"表で 見る","heading":"2だん分","base":"outerjoin","reason":"2段分の差をそのまま読んだら、同じ増え方を2回に分ける。"},
+ striprule:{"name":"表で 見る","heading":"のこる 数","base":"outerjoin","reason":"端を毎回足す場合は、表の値から上下の長さを取り除き、一定の残りを示す。"},
  patchwork:{"name":"しかくで みる","heading":"あいた ところ","base":"patchwork","reason":"ななめの辺の向きが難しい時は四角でへこみや穴を埋める。"},
  loopside:{"name":"ひらいた 線で 見る","heading":"はしと はし","base":"patchwork","reason":"線の本数だけで決める時は最後の辺をつないで閉じる。"},
  papercorner:{"name":"へんで 見る","heading":"本数と 長さ","base":"loopside","reason":"直角だけで決めてしまう時は辺の数と長さを見比べる。"},
@@ -518,6 +523,11 @@ function sequence(show,index,alt){
   case 'tickread':return tickreadStory(value,alt)
   case 'twinlines':return twinlinesStory(value,alt)
   case 'startstep':return startstepStory(value,alt)
+  case 'rectpair':return rectpairStory(value,alt)
+  case 'sidemove':return sidemoveStory(value,alt)
+  case 'outerjoin':return outerjoinStory(value,alt)
+  case 'stairgain':return stairgainStory(value,alt)
+  case 'striprule':return stripruleStory(value,alt)
   case 'patchwork':return patchworkStory(value,alt)
   case 'loopside':return loopsideStory(value,alt)
   case 'papercorner':return papercornerStory(value,alt)
