@@ -80,7 +80,7 @@ try {
       assert.match(await page.locator('.live-progress').innerText(),/「要確認」に含めます/);
     }else if(code==='F'){
       await click('手がかりを見る');
-      const lecture=page.locator('a[href="../tutor-lab/#watch/fraction"]');
+      const lecture=page.locator('a[href="../tutor-lab/?from=checkup#watch/fraction"]');
       await lecture.waitFor();
       await shot('hint');
       const [movie]=await Promise.all([page.context().waitForEvent('page'),tap(lecture)]);

@@ -88,7 +88,7 @@ async function session(route,width,act){
      try{
        const caption=film.locator('#filmCaption');
        await caption.waitFor();
-       assert.equal(film.url(),new URL('../tutor-lab/#watch/'+id,base).href);
+       assert.equal(film.url(),new URL('../tutor-lab/?from=checkup#watch/'+id,base).href);
        for(const [i,text] of steps.entries()){
          await film.locator('#filmNext').press('Enter');
          await film.getByText(text,{exact:true}).first().waitFor();

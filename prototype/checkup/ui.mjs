@@ -990,6 +990,7 @@ function practice(){
     ? '関連する練習：'+pack.topics[f.topic].label+'（別タブ）'
     : step?'さんすうひとつずつで練習（別タブ）':'算数ステップで練習（別タブ）',href);
   const links=[out];
+  const lessonHref=id=>'../tutor-lab/'+(saved?'?from=checkup':'')+'#watch/'+id;
   if(f.items[0].boxTask){
     const stage='diagram/6',topic='tb-o2-addsub-properties';
     if(registry?.steps.some(([id,,...topics])=>id===stage&&topics.includes(topic))){
@@ -1036,7 +1037,7 @@ function practice(){
     links.push(link('比例のグラフで点を打って読む（別タブ）',back));
   }
   if(f.items[0].inverseTask&&!partial){
-    links.push(link('分け方の復習　1 箱あたりの数を見る（別タブ）','../tutor-lab/#watch/perbox'));
+    links.push(link('分け方の復習　1 箱あたりの数を見る（別タブ）',lessonHref('perbox')));
   }
   if(f.items[0].speedTask&&step){
     links.push(link('算数ステップで「ここを練習する」→「別の数で やり方を見る」（別タブ）',local(f.topic)));
@@ -1066,7 +1067,7 @@ function practice(){
     (guideKey===f.hypotheses?.[1]&&f.quantityReview?.hundredthsLesson)||f.review?.lesson||(guideKey===f.hypotheses?.[0]&&f.quantityReview?.unitLesson)||f.quantityReview?.lesson;
   if(lesson){
     const [id,name]=lesson;
-    links.push(link(name+'（別タブ）','../tutor-lab/#watch/'+id));
+    links.push(link(name+'（別タブ）',lessonHref(id)));
   }
   // Only inside practice, after the item is closed. Never pass learner state.
   const story=new Map([
@@ -1171,13 +1172,13 @@ function practice(){
       story[0]==='bargap'?'「棒のちがいと合計」で本の数を比べる（別タブ）':
       story[0]==='dotspan'?'「記録の広がり」で両はしの点を見比べる（別タブ）':
       (lesson?'別の見方　':'')+story[1]+'説明を見る（別タブ）';
-    const storyLink=link(caption,'../tutor-lab/#watch/'+story[0]);
+    const storyLink=link(caption,lessonHref(story[0]));
     if(f.items[0].swapTask||f.items[0].lengthGap)links.unshift(storyLink);
     else links.push(storyLink);
   }
   if(f.items[0].lineRead?.change||f.items[0].barTask)
-    links.push(link('目もりで迷ったら、棒グラフで 1目もりの大きさを見る（別タブ）','../tutor-lab/#watch/tickgap'));
-  if(f.code==='F')links.push(link('分数のたし算の動く説明を見る（別タブ）','../tutor-lab/#watch/fraction'));
+    links.push(link('目もりで迷ったら、棒グラフで 1目もりの大きさを見る（別タブ）',lessonHref('tickgap')));
+  if(f.code==='F')links.push(link('分数のたし算の動く説明を見る（別タブ）',lessonHref('fraction')));
   if(!reviewed&&related&&related!==f.topic){
     links.push(link('関連する練習：'+pack.topics[related].label+'（別タブ）',local(related)));
   }

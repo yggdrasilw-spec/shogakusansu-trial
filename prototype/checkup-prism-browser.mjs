@@ -70,7 +70,7 @@ async function session(route,width,act){
      assert.equal(url.searchParams.get('via'),'checkup');assert.equal(url.searchParams.get('topic'),'s6-prism');
    }
    if(index===0){
-     assert.equal(await links.last().getAttribute('href'),'../tutor-lab/#watch/morelayers');
+     assert.equal(await links.last().getAttribute('href'),'../tutor-lab/?from=checkup#watch/morelayers');
      assert.equal(await svg.locator('line[stroke-width="2"]').count(),6);
    }else assert.equal(await svg.locator('line[stroke-width="4"]').count(),1);
    if(!external||!visit)return;

@@ -70,7 +70,7 @@ async function session(route,width,act){
    }
    if(!external||!visit)return;
    const story=stage===3?'needleturn':'rollrim';
-   assert.equal(await links.last().getAttribute('href'),'../tutor-lab/#watch/'+story);
+   assert.equal(await links.last().getAttribute('href'),'../tutor-lab/?from=checkup#watch/'+story);
    for(const i of (index===0?[0,1,2]:[0,2])){
      const prior=(await state()).answers;
      assert.match(await links.nth(i).getAttribute('rel'),/noreferrer/);

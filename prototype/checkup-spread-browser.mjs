@@ -79,7 +79,7 @@ async function session(route,width,act){
    const msg=await p.locator('body').innerText();
    assert.ok(msg.includes(['最も長い時間','点は 7 つ','最大値と最小値の差','カードの中'][index]));
    const story=p.getByRole('link',{name:'「記録の広がり」で両はしの点を見比べる（別タブ）'});
-   assert.equal(new URL(await story.getAttribute('href'),base).href,new URL('../tutor-lab/#watch/dotspan',base).href);
+   assert.equal(new URL(await story.getAttribute('href'),base).href,new URL('../tutor-lab/?from=checkup#watch/dotspan',base).href);
    assert.ok(msg.includes('どちらも 5 人です'));
    if(!visit)return;
    const prior=(await state()).answers;

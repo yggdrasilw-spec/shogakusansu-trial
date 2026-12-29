@@ -77,7 +77,7 @@ async function session(route,width,act){
      try{
        const caption=film.locator('#filmCaption');
        await caption.waitFor();
-       assert.equal(film.url(),new URL('../tutor-lab/#watch/'+id,base).href);
+       assert.equal(film.url(),new URL('../tutor-lab/?from=checkup#watch/'+id,base).href);
        for(let k=0;k<3&&!((await caption.innerText()).includes('とる 前'));k++)await film.locator('[data-movie="change"]').tap();
        assert.ok((await caption.innerText()).includes('とる 前'));
        for(const [i,text] of captions.entries()){
