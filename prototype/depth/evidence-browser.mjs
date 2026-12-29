@@ -17,7 +17,7 @@ try{
    const url=new URL(route.request().url());
    return url.origin===origin&&url.pathname.startsWith('/shogakusansu-trial/teacher-demo/')?route.continue():route.abort()
  });
- const p=await ctx.newPage();
+ let p;
  const show=async q=>(await q.locator('body').innerText()).replace(/\s+/g,' ').trim();
 
  const base=publicLobby?new URL('depth/choice.html',publicLobby).href:'https://trial.test/shogakusansu-trial/teacher-demo/depth/choice.html';
@@ -26,8 +26,7 @@ try{
    if(!/^\/(depth|checkup)\/[a-zA-Z0-9_.\/-]+$/.test(path)||path.includes('..'))return route.abort();
    return route.fulfill({body:readFileSync(new URL('../../docs/teacher-demo'+path,import.meta.url)),contentType:path.endsWith('.mjs')?'text/javascript':path.endsWith('.json')?'application/json':'text/html; charset=utf-8'})
  });
- const errors=[];p.on('pageerror',e=>console.error(e.message)||errors.push(e.message));
- p.setDefaultTimeout(20000);
+ const errors=[];
  const btn=name=>p.getByRole('button',{name,exact:true});
  const tap=name=>btn(name).tap();
 
@@ -37,12 +36,12 @@ try{
    if(process.env.CHECKUP_SCREEN_DIR)await p.screenshot({fullPage:true,path:process.env.CHECKUP_SCREEN_DIR+'/'+name+'.png'});
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),name)
  };
- const start=async(g,history=null)=>{
-   await p.goto(new URL('choice.html',base).href);
-   await p.locator('#view h1').waitFor();
-   await p.evaluate(h=>{sessionStorage.clear();localStorage.clear();if(h)localStorage.setItem('sansu-step:checkup:1',JSON.stringify(h))},history);
-   await p.reload();await btn(g+'年').waitFor();
-   if(history)await p.locator('input').nth(1).check();
+ const start=async g=>{
+   await p?.close();
+   p=await ctx.newPage();
+   p.on('pageerror',e=>console.error(e.message)||errors.push(e.message));
+   p.setDefaultTimeout(20000);
+   await p.goto(base);
    await tap(g+'年')
  };
  const select=async c=>{await tap('先生・大人の 系統図');await p.locator('select').selectOption(c);await tap('近くの ちず')};
