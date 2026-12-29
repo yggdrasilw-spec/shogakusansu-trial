@@ -240,5 +240,8 @@ const shows=[
  ["inout","m-partwhole","ぜんぶと のこり","わくの そと","tb-m-partwhole","group/4",[[5,2,0],[5,4,1],[5,5,0]],"5個を残したまま囲みを変え、外だけを数える。全てを囲むと外は0個。","1nen_first_kazu_gainen 分解 / group-app.partsBoard・enclosureBoard"],
  ["dishturn","n1-equal-share","おなじ かずずつ","おさらに くばる","tb-n1-equal-share","share-equally/1",[[4,2],[8,2],[8,4]],"一皿に一つ置いた続きから一周ずつ配る。配り切った後も全ての皿を確認。","warizan-imi-anime.makeCompareProblem A / foundation-operations.share"],
  ["fullset","m-unitize","くみと ばら","1くみの 数","tb-m-unitize","make-units/1",[[8,3],[9,3],[9,4]],"決めた数まで集めて1組にする。1組に足りない玉も総数に戻す。","kakezan_ohajiki.groups・analyze / foundation-operations.bundle"],
+ ["nearsum","n2-add-estimate","たす 前の 見当","近い 十を さがす","tb-n2-add-estimate","g2-add-estimate/1",[[22,13],[28,13],[28,16]],"たす前に左右の十までの距離を比べる。見当と実際の答えにずれがある。","ookii_kazu_lab.miniConceptLineHTML / g2-activities-app.operationBoard"],
+ ["readmove","m-represent","矢印を 式に する","はじめと うごき","tb-m-represent","grade-three-operations/2",[[6,3],[6,-3],[9,-4]],"玉を出し入れしてから、丸から三角へ進む間を数える。","memoori_tantei.getTickValue・drawHintGuideLine / grade-three-operation-model.expression"],
+ ["rewindtwo","m-inverse-operation","さいごから もどす","二つの うごき","tb-m-inverse-operation","grade-three-operations/1",[[6,3,-2],[6,-3,2],[6,3,-3]],"二つの操作を見て、最後の操作から逆にたどり、途中と最初の数を確かめる。","grade-three-operation-model.undo / grade-three-operations.undo"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows
