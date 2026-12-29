@@ -178,5 +178,9 @@ const shows=[
  ["roundspan","n4-round-meaning","がい数に なる はんい","入る はしと 入らない はし","tb-n4-round-meaning","rounding/7",[[40,10,0],[70,10,1],[400,100,1]],"同じ数になる整数の両端を見せ、境目の前後の整数で確かめる。","grade-four-measure-model.numberLine / grade-four-rounding.between"],
  ["enoughyen","n4-purposeful-rounding","足りるように 見積もる","100円玉で 用意","tb-n4-purposeful-rounding","rounding/9",[[120,210],[120,290],[100,290]],"一品ずつ別の封筒に入れる100円玉を増やす。別の場面では手持ちの金額から使える百円の数を見る。","10bai 硬貨 / grade-four-rounding.rounding"],
  ["nearprod","n4-estimate","かけ算の 見積もり","たてと 横を 近い数へ","tb-n4-estimate","rounding/11",[[18,32],[22,28],[25,32]],"座席の行列の２辺を十の位まで丸めた後に10×10の区画を数える。","kakezan_ohajiki.tidy / grade-four-rounding.rounding"],
+ ["pourleft","f3-dec-meaning","1と はんぱを 読む","水の かさと 小数","tb-f3-dec-meaning","decimal-meaning/2",[[4],[14],[18]],"満杯を先に数え、動かない水面に等間隔の目盛りを付けて端数を読む。","shousu_sekai.pourBottles / revealStep2Scales / ReviewDecimalData.strips"],
+ ["tenthex","f3-dec-addsub","小数を たす・ひく","10まいで 1","s3-dec-add","decimal-add-sub/2",[[7,3],[7,5],[12,-5]],"10枚枠で1を作り、1をくずす。ひく例は decimal-add-sub/4 へ戻す。","shousu_sekai.drawTenthTiles / renderUnitCalc / decimal-fraction-data.decimal"],
+ ["stacktenth","f4-dec-mul-int","小数に 整数を かける","同じ 量が 何組分","s4-dec-mul","decimal-multiply/1",[[3,2],[3,3],[4,3]],"1組の0.1の個数を保って組を増やし、合計を小数に戻す。","GradeFourDecimalOperations.composeGroups / groupMultiply / drawTenthTiles"],
+ ["sharetenth","f4-dec-div-int","小数を 整数で わる","1人分の 大きさ","s4-dec-div","decimal-divide/1",[[3,2],[3,3],[4,3]],"0.1の玉を全員に同数ずつ配り、1人の枠を読む。","GradeFourDecimalOperations.wholeUnits / groupDivide / shousu_sekai.drawNumberline"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows

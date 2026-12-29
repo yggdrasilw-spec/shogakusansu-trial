@@ -296,6 +296,10 @@ const variants={
  wholeturn:{"name":"角を 集める","heading":"角で ひと回り","base":"straightcorners","reason":"対角線で角が増えると思う時は元の四隅だけを移し一周を確かめる。"},
  walkrim:{"name":"線で 分ける","heading":"ひとつの 頂点から","base":"sidepairs","reason":"最後の辺を数え忘れる時は出発点だけを二重丸で固定する。"},
  pairedoff:{"name":"点で 追う","heading":"両はしを 見る","base":"sidestick","reason":"文字順で決める時は片方の頂点を追い、次にもう一方を追う。"},
+ pourleft:{"name":"数直線で 見る","heading":"0から 進む","base":"tenths","reason":"整数を忘れたとき、長い目盛りから端数の分だけ進む。"},
+ tenthex:{"name":"線で 進む・もどる","heading":"右へ・左へ","base":"pourleft","reason":"10枚を1に戻せないとき、1を通る数直線で着地点を見る。"},
+ stacktenth:{"name":"つないで 見る","heading":"リボンを つなぐ","base":"tenths","reason":"組数を足してしまうとき、同じ長さを繰り返す。"},
+ sharetenth:{"name":"切って 見る","heading":"リボンを 分ける","base":"division","reason":"個数をそのまま答えたとき、等分した1本分の長さを読む。"},
  nearstep:{"name":"位の 表で 見る","heading":"すぐ 右の 位","base":"twoplaces","reason":"残す位自身を見てしまう時は、枠のすぐ右だけを指す。"},
  roundspan:{"name":"はしを 大きく","heading":"１ちがうと どうなる","base":"nearstep","reason":"どちらの端も含めた時は、端の整数を前後の数と一緒に丸める。"},
  enoughyen:{"name":"使える お金","heading":"100円ずつ 使う","base":"hundred","reason":"どんな時も四捨五入する時は、足りるように持つ場合と手持ちの中で使う場合を対比する。"},
@@ -478,6 +482,10 @@ function sequence(show,index,alt){
   case 'wholeturn':return wholeturnStory(value,alt)
   case 'walkrim':return walkrimStory(value,alt)
   case 'pairedoff':return pairedoffStory(value,alt)
+  case 'pourleft':return pourleftStory(value,alt)
+  case 'tenthex':return tenthexStory(value,alt)
+  case 'stacktenth':return packs45(value,alt,false)
+  case 'sharetenth':return packs45(value,alt,true)
   case 'nearstep':return nearstepStory(value,alt)
   case 'roundspan':return roundspanStory(value,alt)
   case 'enoughyen':return enoughyenStory(value,alt)
