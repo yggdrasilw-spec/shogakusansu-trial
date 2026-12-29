@@ -231,5 +231,9 @@ const shows=[
  ["whattool","me1-quantity-attribute","なにを はかるの","かさ・たかさ・おもさ","tb-me1-quantity-attribute","what-measure/1",[[0],[1],[2]],"満水の杯数、底をそろえた高さ、空の重さを同じ容器で実演する。","measures.vessel / animateTransfer / balance"],
  ["innercard","x2-parens-box","かっこの 中の □","とった カード","tb-x2-parens-box","parentheses-box/1",[[13,2,5,0],[13,4,5,0],[14,3,6,1]],"残りをよけて取った計、その中の既知の分をよけて□を求める。","boxstory / part51 / firstgroup のかっこの範囲"],
  ["restorecheck","x-all-reflect","引いた 分を もどす","ひき算の 確かめ","tb-x-all-reflect","subtraction-check/1",[[15,6,9],[15,6,10],[31,13,18]],"残りの候補と引いた数を合わせた長さを元と比べて検算。","backpart / part51 / 単位マス"],
+ ["votesteps","d5-stat-cycle","調べる 順番","星と 花の かざり","tb-d5-stat-cycle","stat-study-steps/1",[[3,2],[3,1],[2,1]],"問い→計画→収集→比較→係に限った結論と振り返り。8票を班別から形別に移す。","StatStudyStepsData.totals / pollpair の票 / part51"],
+ ["canask","d5-stat-problem","この 記録で 分かる？","あさがおの 高さ","tb-d5-stat-problem","stat-questions/1",[[0],[1],[2]],"今朝の1組の3本という範囲と高さだけを記録。最大値、別の組、理由の順に問いと資料を照合。","onlyseen の記録範囲 / dayrise の位置と数の対応"],
+ ["fairtime","d5-stat-plan","調べ方を そろえる","通学時間","tb-d5-stat-plan","fair-study-plan/1",[[0],[1],[2]],"近くの人への偏り、計時区間のずれを別々に直す。全員から公平なくじで選ぶ例も見せる。","g6-study-conditions の条件対照 / trace23"],
+ ["chooseview","d5-stat-analyze","どこを 比べる？","貸し出した 本","tb-d5-stat-analyze","stat-record-analysis/1",[[0],[1],[2]],"同じ3日間の3、6、3冊で前日差、全体と部分、ならした1日分を見分ける。","heikin-narasu-motion.soilPlan / levelmean の移動 / dayrise の隣接 / pollpair の部分と全体"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows

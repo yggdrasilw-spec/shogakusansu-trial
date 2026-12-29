@@ -345,6 +345,10 @@ const variants={
  whattool:{"name":"しるしで 見る","heading":"しるし","base":"pour","reason":"高さだけを見たら、杯の印、棒、はかりの目盛りで見直す。"},
  innercard:{"name":"おびで 見る","heading":"おび","base":"boxstory","reason":"取った計を□にしたら、帯を既知と未知に分ける。"},
  restorecheck:{"name":"テープで 見る","heading":"テープ","base":"backpart","reason":"元に戻らない例でテープの右端のずれを比べる。"},
+ votesteps:{"name":"表で 見る","heading":"表","base":"sortmarks","reason":"最後の班だけを見たら、列の合計で2班分を比べる。"},
+ canask:{"name":"記録札で 見る","heading":"記録札","base":"onlyseen","reason":"別の組や理由を言い切ったら、いつ・どこ・何の欄に記録があるかを見る。"},
+ fairtime:{"name":"表で 見る","heading":"表","base":"votesteps","reason":"全員に聞けば良いと思ったら、そろっていない終点を二行の札で比べる。"},
+ chooseview:{"name":"表と 式で 見る","heading":"表と 式","base":"levelmean","reason":"計算を先に決めたら、何日分が必要かと、全体に当たる数を表で確かめる。"},
  patchwork:{"name":"しかくで みる","heading":"あいた ところ","base":"patchwork","reason":"ななめの辺の向きが難しい時は四角でへこみや穴を埋める。"},
  loopside:{"name":"ひらいた 線で 見る","heading":"はしと はし","base":"patchwork","reason":"線の本数だけで決める時は最後の辺をつないで閉じる。"},
  papercorner:{"name":"へんで 見る","heading":"本数と 長さ","base":"loopside","reason":"直角だけで決めてしまう時は辺の数と長さを見比べる。"},
@@ -580,6 +584,10 @@ function sequence(show,index,alt){
   case 'whattool':return whattoolStory(value,alt)
   case 'innercard':return innercardStory(value,alt)
   case 'restorecheck':return restorecheckStory(value,alt)
+  case 'votesteps':return votestepsStory(value,alt)
+  case 'canask':return canaskStory(value,alt)
+  case 'fairtime':return fairtimeStory(value,alt)
+  case 'chooseview':return chooseviewStory(value,alt)
   case 'patchwork':return patchworkStory(value,alt)
   case 'loopside':return loopsideStory(value,alt)
   case 'papercorner':return papercornerStory(value,alt)

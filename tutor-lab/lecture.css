@@ -55,3 +55,7 @@ body.showing #history,body.showing #status,body.showing #home{display:none}
  #movie .speechStrip{width:46%;border:0}
  #movie .speechStrip #filmCaption{max-width:none}
 }
+
+#studyCompare{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:7px 0;text-align:center}
+#studyCompare span{grid-column:1/-1;font-weight:700}
+#studyCompare [aria-pressed="true"]{background:#ffecb7;color:#163950;box-shadow:inset 0 -4px #9f440e}

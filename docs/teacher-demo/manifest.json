@@ -130,8 +130,8 @@
   },
   "depth": {
     "anchor-acceptance.mjs": {
-      "bytes": 3378,
-      "sha256": "03bca7b3d79b00f95f65c6a6249aa533ec4dbc4d24025049aa5f43881821a1da"
+      "bytes": 3544,
+      "sha256": "185696ec5acaed7d89d9ca0c214064fdaccbdf56e2af9d65649a5088cdb4300a"
     },
     "catalog.json": {
       "bytes": 144907,
@@ -198,12 +198,12 @@
       "sha256": "1cf5288b252f0bab2b9022c87077303e695c8b5c78ea7d9a7df3e070ec491ea1"
     },
     "island-links.json": {
-      "bytes": 63013,
-      "sha256": "f1e4a4bde4f9d25a23bbb353c72f8fd2e642bfb006a9726ae399ff0ee7e11f04"
+      "bytes": 63957,
+      "sha256": "1c087be3269556429b1822c2b36b25abec444a667911186de35442629fba8dfb"
     },
     "island-model.mjs": {
-      "bytes": 40070,
-      "sha256": "9806a99e090b89e5056fd1f178022f5d0ad771d84c8512e96085996a3540aa83"
+      "bytes": 40206,
+      "sha256": "ff702ddf4b095f62128359b197a6760a68a0780700f5b04578fced1543a30f3c"
     },
     "island-ui.mjs": {
       "bytes": 17884,

@@ -1,5 +1,5 @@
 // Conservative QA contract only. A match is a cue to review, never a skill grant.
-export const hitotsuRevision='be8d941d1ab227cfbf9c2c6baa4fadfbeb797b45';
+export const hitotsuRevision='ada2c952a353e4ada42f185b5c6df4587e085b54';
 export const reviewed={
  KEEP:{topic:'tb-m-conservation',routes:['keep-count/1','keep-count/2'],similar:{
   'keep-count/1':['KEEP1','KEEP3'],'keep-count/2':['KEEP2']},
@@ -11,13 +11,13 @@ export const reviewed={
   check:'残りをよけ、取ったまとまりから既知分を除く。括弧と□の位置を記録。',sameFacet:[5,7]},
  G4B4REFLECT:{topic:'tb-x-all-reflect',routes:['subtraction-check/1','subtraction-check/2'],reject:['concept-bridges/3'],
   check:'引いた数を戻す式の選択。誤った答えを検算で退ける判断は別。',sameFacet:[5,7]},
- G5B3CYCLE:{topic:'tb-d5-stat-cycle',routes:[],
+ G5B3CYCLE:{topic:'tb-d5-stat-cycle',routes:['stat-study-steps/1','stat-study-steps/2'],
   check:'問いから調べ方へ進む判断。別段階の選択だけでは再確認できない。',sameFacet:[]},
- G5B3PROBLEM:{topic:'tb-d5-stat-problem',routes:[],
+ G5B3PROBLEM:{topic:'tb-d5-stat-problem',routes:['stat-questions/1','stat-questions/2'],
   check:'記録した対象や項目から答えられる問いを選ぶ。問いの作成は別。',sameFacet:[5,6,7]},
- G5B3PLAN:{topic:'tb-d5-stat-plan',routes:[],
+ G5B3PLAN:{topic:'tb-d5-stat-plan',routes:['fair-study-plan/1','fair-study-plan/2'],
   check:'対象と測り方をそろえる。正答語の繰り返しを避けた問いでも確認。',sameFacet:[5,6,7]},
- G5B3ANALYZE:{topic:'tb-d5-stat-analyze',routes:[],reject:['part-graphs/7'],
+ G5B3ANALYZE:{topic:'tb-d5-stat-analyze',routes:['stat-record-analysis/1','stat-record-analysis/2'],reject:['part-graphs/7'],
   check:'前日差を調べる方法の選択。平均・割合の計算とは別。',sameFacet:[7]},
  G4B2REASON:{topic:'tb-m-reasonableness',routes:[],reject:['concept-bridges/3'],
   check:'正確な積を含む区間の選択まで。両端の見積もりは別。',sameFacet:[5,6,7]},

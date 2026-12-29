@@ -307,7 +307,7 @@ export function guide(p,a,c,entry,key,now=Date.now()){
  const film=hint?hint[0]:ids.length===1?ids[0]:null;
  const watch=film&&ids.includes(film)?[film,hint?.[1]||entry.names?.[ids.indexOf(film)]||f.title]:null;
  // Only the matching new stage can supersede the gap. Cached legacy links stay hidden.
- const targetStage={"KEEP":"keep-count/1","ATTRIBUTE":"what-measure/1","BOXPAREN":"parentheses-box/1","G4B4REFLECT":"subtraction-check/1"}[c];
+ const targetStage={"KEEP":"keep-count/1","ATTRIBUTE":"what-measure/1","BOXPAREN":"parentheses-box/1","G4B4REFLECT":"subtraction-check/1","G5B3CYCLE":"stat-study-steps/1","G5B3PROBLEM":"stat-questions/1","G5B3PLAN":"fair-study-plan/1","G5B3ANALYZE":"stat-record-analysis/1"}[c];
  const wrongTarget=targetStage ? !entry?.practice || new URL(entry.practice[0]).hash!=='#'+targetStage : gaps[c];
  let practice=different||wrongTarget?null:entry?.practice;
  const step=match?.[2]||spec?.stage;

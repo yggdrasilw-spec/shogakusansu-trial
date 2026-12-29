@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 const {chromium}=createRequire(import.meta.url)('playwright');
 import {bank} from './catalog.mjs';
 import {childPilot} from './choice-flow.mjs';
+import {evidencePilot} from './evidence-pilot.mjs';
 const graph=JSON.parse(await readFile(new URL('catalog.json',import.meta.url))).graph;
 const publicLobby=process.env.CHECKUP_PUBLIC_LOBBY;
 const published=!!publicLobby||process.argv.includes('--published');
@@ -59,7 +60,7 @@ try{
  const hit=process.env.HITOTSU_REPO;
  if(!hit)throw Error('set HITOTSU_REPO to a local practice checkout');
  const git=(...args)=>execFileSync('git',['-C',hit,...args],{maxBuffer:64e6});
- const ref='ccd1f4f8e0d71949fe2f0990a7884cdf8839b409';
+ const ref='ada2c952a353e4ada42f185b5c6df4587e085b54';
  const files=git('ls-tree','--name-only',ref).toString().split('\n').filter(x=>/\.(js|mjs|css|json|html)$/.test(x));
  const raw=execFileSync('git',['-C',hit,'cat-file','--batch'],{input:files.map(f=>ref+':'+f+'\n').join(''),maxBuffer:96e6});
  let offset=0;const assets=new Map();
@@ -179,7 +180,7 @@ try{
    await p.setViewportSize({width,height});
    await start(6);await tap('ここで やすむ');await tap('ここまでの きろく');await tap('まなびの ちず');
    await select(c);await tap('1もん ためす');
-   const pilot=childPilot(bank,6,graph),q=pilot.q(pilot.anchor(c));
+   const pilot=(published?evidencePilot:childPilot)(bank,6,graph),q=pilot.q(pilot.anchor(c));
    if(q.choices)await p.locator('form button[aria-pressed]').nth(q.choices.indexOf(value)).tap();
    else await p.locator('form input').fill(value);
    await tap('これにする');await tap('つぎへ');await tap('あとで 見る');await tap('ちずに もどる');
@@ -221,7 +222,15 @@ try{
    await tap('お手本で 練習した');await primary.press('Enter');
    await respond(6,pilot);await respond(6,pilot);await tap('ちずに もどる');
    const a=(await state()).a;
-   assert.ok(a.due[c]);assert.equal(a.log[0].kind,'wrong');
+   assert.equal(a.log[0].kind,'wrong')
+   assert.deepEqual(a.log.slice(1).map(r=>r.kind),['correct','correct'])
+   // A declaration of practice does not establish what the learner saw.
+   // The teacher pilot deliberately withholds independent credit in this case.
+   if(published&&['G4B4REFLECT','G5B3CYCLE','G5B3PROBLEM','G5B3PLAN','G5B3ANALYZE'].includes(c)){
+    console.log(c,a.log.slice(1).map(r=>r.evidenceHold))
+    assert.deepEqual(a.log.slice(1).map(r=>r.evidenceHold),['needs-content-review','needs-content-review'])
+    assert.equal(a.due[c],undefined)
+   }else assert.ok(a.due[c]);
    assert.deepEqual(a.log.slice(1).map(r=>r.id),pilot.family(c).items.slice(4,6).map(x=>x.id));
    console.log(c,stage,a.log.map(r=>r.id))
  };
@@ -232,5 +241,11 @@ try{
  await path('G6DIVMEAN','7','fraction-multiples/5',null,768,1024);
  await path('G5DIVCALC','0.78','decimal-division/2','bothmove',1366,768);
  await path('G4B4REFLECT','2','subtraction-check/1','restorecheck',320,650);
+ if(published){
+  await path('G5B3CYCLE','3','stat-study-steps/1','votesteps',320,740)
+  await path('G5B3PROBLEM','1','stat-questions/1','canask',390,780)
+  await path('G5B3PLAN','2','fair-study-plan/1','fairtime',1024,768)
+  await path('G5B3ANALYZE','2','stat-record-analysis/1','chooseview',1366,768)
+ }
  assert.deepEqual(errors,[]);console.log('PASS guided map')
 }finally{await b.close();if(server.listening)server.close()}

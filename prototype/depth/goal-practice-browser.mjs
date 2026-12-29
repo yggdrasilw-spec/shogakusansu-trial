@@ -30,7 +30,7 @@ try{
 
  const screen=async()=> (await p.locator('body').innerText()).replace(/\s+/g,' ');
  const shot=async name=>{if(process.env.CHECKUP_SCREEN_DIR)await p.screenshot({path:process.env.CHECKUP_SCREEN_DIR+'/'+name+'.png'})};
- const open=async path=>{await p.goto('https://yggdrasilw-spec.github.io/'+path);if(path.includes('#circle/'))await p.getByRole('button',{name:'横から',exact:true}).waitFor();else await p.locator('.keep-move,#measure-attr-act-0,#measure-attr-tool-capacity,#pbox-answer,#pbox-step,#subcheck-restore,#subcheck-formula-2').first().waitFor()};
+ const open=async path=>{await p.goto('https://yggdrasilw-spec.github.io/'+path);if(/#(?:stat-study-steps|stat-questions|fair-study-plan|stat-record-analysis)\//.test(path))await p.locator('.lesson-panel h3').first().waitFor();else if(path.includes('#circle/'))await p.getByRole('button',{name:'横から',exact:true}).waitFor();else await p.locator('.keep-move,#measure-attr-act-0,#measure-attr-tool-capacity,#pbox-answer,#pbox-step,#subcheck-restore,#subcheck-formula-2').first().waitFor()};
 
 
 for(const {topic,routes} of Object.values(reviewed))for(const route of routes){
@@ -94,6 +94,11 @@ for(const {topic,routes} of Object.values(reviewed))for(const route of routes){
     await p.locator('#measure-attr-next').waitFor()
   }else await p.locator('#measure-attr-begin').waitFor();
   console.log(key,(await screen()).slice(0,215));
+ }else if(/^(?:stat-study-steps|stat-questions|fair-study-plan|stat-record-analysis)\//.test(route)){
+  const before=await screen()
+  const btn=p.locator('button[id^="study-"],button[id^="statq-"],button[id^="fair-"],button[id^="analysis-"]').first()
+  await btn.tap()
+  assert.ok((await screen())!==before||await btn.getAttribute('aria-pressed')==='true',route)
  }else{
   await p.getByRole('button',{name:'横から',exact:true}).tap();
   assert.ok(await p.locator('[data-view=side]').count()>0);
