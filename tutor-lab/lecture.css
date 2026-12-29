@@ -28,7 +28,7 @@ body.showing #history,body.showing #status,body.showing #home{display:none}
 .stepmarks .seen{background:#128677}
 #movie #follow{padding-top:12px;border-top:1px solid #add0c8}
 #movie #follow>*{flex:auto}
-#movie #follow .guide{width:100%;font-size:.9em;color:var(--muted)}
+#movie #follow>:first-child{flex-basis:100%;background:var(--sea);color:white}
 #movie #filmMore{font-size:.9em}
 #movie #filmMore>*{flex:auto}
 #movie button:focus-visible,#movie a:focus-visible,.catalogue a:focus-visible{outline:3px solid #9f440e;outline-offset:2px}
