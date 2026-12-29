@@ -217,5 +217,10 @@ const shows=[
  ["bandall","d5-pie-band","帯の 全体と 人数","ぜんぶで 100％","tb-d5-pie-band","part-graphs/1",[[10,5],[20,10],[20,5]],"玉を1人ずつ並べ、集めた全員と帯1本を対応させる。全体が違えば同じ割合でも人数が変わる。","割合ラボ diagram / GradeFiveGraphPatternData.chart-whole"],
  ["bandjoin","d5-pie-band-create","帯に 区切りを 入れる","前の 続きから","tb-d5-pie-band-create","part-graphs/2",[[20,30],[40,30],[35,20]],"短い帯を前の端に動かす。2本目の幅と位置を区別し、最後の残りを確かめる。","GradeFiveGraphPattern の model-build と marks / 割合ラボ diagram"],
  ["bandpart","d5-pie-band-read","帯の はばを 読む","はじまりと 終わり","tb-d5-pie-band-read","part-graphs/3",[[20,30,0],[20,30,1],[35,20,2]],"記号を照合し、両端の差と、切り取って0に移した幅を比べる。","GradeFiveGraphPattern の chart-read / 割合ラボ diagram"],
+ ["sortmarks","d3-classify-table","形ごとに 数える","カードを 表に","tb-d3-classify-table","bar-table/1",[["01021",0],["12011",1],["00110",2]],"カードを左から1枚ずつ同じ形の行へ。別の見方では印をつけてから数を表に移す。","ComparisonModel.classify と ComparisonData.classified"],
+ ["meetcell","d4-two-criteria","行と 列の 出会う ます","色と 形","tb-d4-two-criteria","line-graph/10",[["012132",0,1],["012132",1,1],["002122",1,1]],"色の行と形の列を重ねる。別の見方では札から条件を一つずつ絞る。","GradeFourLineGraph の g4-cross-table と CrossClassificationData.matrix"],
+ ["levelmean","d6-center","平均と もとの 記録","同じ 平均","tb-d6-center","data-investigation/4",[[1,3,5],[0,4,5],[2,4,6]],"同じ平均でも個人の記録は異なる。ならした後に元の3人を見直す。","ならしてぴったり demonstrate / GradeSixRelationsStatsData.targets.mean"],
+ ["whichstat","d6-stat-choice","何を 知りたいか","代表値の 使い分け","tb-d6-stat-choice","data-investigation/6",[[0],[1],[2]],"同じ5人の冊数をならす、順に並べる、同じ値を積む。目的による代表値の違いを示す。","GradeSixRelationsStatsData の mean・median・modeValue と representative"],
+ ["onlyseen","d6-critical","記録から 言えること","調べた 人と 日","tb-d6-critical","data-investigation/7",[[2,4,5,6,0],[2,4,5,6,1],[2,4,3,6,2]],"時間の条件を満たす札を抽出し、未調査の人や別の日を空欄で区別する。","GradeSixRelationsStatsData.evidence / 調査条件の比較"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows

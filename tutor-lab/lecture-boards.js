@@ -331,6 +331,11 @@ const variants={
  bandall:{"name":"帯で 見る","heading":"全体と 部分","base":"goalpct","reason":"部分を全員と読んだら、全体の帯の下に一部だけの帯を置く。"},
  bandjoin:{"name":"目もりで 見る","heading":"合計","base":"bandall","reason":"2つ目の数をそのまま選んだら、最初の区切りから次の幅だけ進む。"},
  bandpart:{"name":"切って 見る","heading":"左を 0に","base":"bandjoin","reason":"終わりの数だけを読んだら、選んだ部分を0まで平行移動する。"},
+ sortmarks:{"name":"印で 見る","heading":"印","base":"fruitrow","reason":"重ねて数えたら、元の札を残して調べた札にだけ印を付ける。"},
+ meetcell:{"name":"札で 見る","heading":"札","base":"sortmarks","reason":"行の合計を使ったら、色だけを残し、次にその中から形を選ぶ。"},
+ levelmean:{"name":"式で 見る","heading":"式","base":"mean","reason":"全員が同じ数だと思ったら、合計から1人分を求め、元の3人と比べる。"},
+ whichstat:{"name":"数で 見る","heading":"数","base":"levelmean","reason":"代表値を混同したら、合計・何番目・回数の違いを数で照合する。"},
+ onlyseen:{"name":"線で 見る","heading":"線","base":"dotstack","reason":"調べていない記録を0と読んだら、数直線に置ける記録だけを示す。"},
  patchwork:{"name":"しかくで みる","heading":"あいた ところ","base":"patchwork","reason":"ななめの辺の向きが難しい時は四角でへこみや穴を埋める。"},
  loopside:{"name":"ひらいた 線で 見る","heading":"はしと はし","base":"patchwork","reason":"線の本数だけで決める時は最後の辺をつないで閉じる。"},
  papercorner:{"name":"へんで 見る","heading":"本数と 長さ","base":"loopside","reason":"直角だけで決めてしまう時は辺の数と長さを見比べる。"},
@@ -552,6 +557,11 @@ function sequence(show,index,alt){
   case 'bandall':return bandallStory(value,alt)
   case 'bandjoin':return bandjoinStory(value,alt)
   case 'bandpart':return bandpartStory(value,alt)
+  case 'sortmarks':return sortmarksStory(value,alt)
+  case 'meetcell':return meetcellStory(value,alt)
+  case 'levelmean':return levelmeanStory(value,alt)
+  case 'whichstat':return whichstatStory(value,alt)
+  case 'onlyseen':return onlyseenStory(value,alt)
   case 'patchwork':return patchworkStory(value,alt)
   case 'loopside':return loopsideStory(value,alt)
   case 'papercorner':return papercornerStory(value,alt)

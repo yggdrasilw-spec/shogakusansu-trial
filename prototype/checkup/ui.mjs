@@ -1197,6 +1197,11 @@ function practice(){
     ["d5-pie-band",["bandall","帯の 全体と 人数"]],
     ["d5-pie-band-create",["bandjoin","帯に 区切りを 入れる"]],
     ["d5-pie-band-read",["bandpart","帯の はばを 読む"]],
+    ["d3-classify-table",["sortmarks","形ごとに 数える"]],
+    ["d4-two-criteria",["meetcell","行と 列の 出会う ます"]],
+    ["d6-center",["levelmean","平均と もとの 記録"]],
+    ["d6-stat-choice",["whichstat","何を 知りたいか"]],
+    ["d6-critical",["onlyseen","記録から 言えること"]],
     ["g1-compose-decompose",["patchwork","すきまを うめる"]],
     ["g2-tri-quad",["loopside","へんを ひとまわり"]],
     ["g2-rect-square-righttri",["papercorner","かみの かどを あてる"]],
@@ -1225,8 +1230,9 @@ function practice(){
     ['f5-frac-meaning-integrate',['threeways','長さ・商・割合を見比べる']]
   ]).get(f.items[0].diameterTask?(!partial&&guideKey===f.hypotheses[0]?'g3-circle-elements':'g5-pi'):f.target);
   // Keep the targeted prerequisite first. The conversion story uses other examples.
-  if(story&&(!lesson||((f.code==='G5B3FRACDEC'||f.code==='G5FEQ'||f.code==='G5CUBUNIT'||f.code==='G5B2MUL'||f.code==='G5DIVCALC')&&lesson[0]!==story[0]))){
-    const caption=story[0]==='watertrade'?'「1Lと10dLの交換」で 水の ふえ方と へり方を 見る（別タブ）':
+  if(story&&(!lesson||((f.code==='G5B3FRACDEC'||f.code==='G5FEQ'||f.code==='G5CUBUNIT'||f.code==='G5B2MUL'||f.code==='G5DIVCALC'||f.code==='G6MEAN')&&lesson[0]!==story[0]))){
+    const caption=story[0]==='levelmean'?'別の見方　玉をならして、もとの数と比べる（別タブ）':
+      story[0]==='watertrade'?'「1Lと10dLの交換」で 水の ふえ方と へり方を 見る（別タブ）':
       story[0]==='boxstory'?'「□はどこの数？」で、□ の場所を見くらべる（別タブ）':
       story[0]==='lengthgap'?'「ながさの ちがい」で はしを そろえて みる（別タブ）':
       story[0]==='twoarrivals'?'「2かい もらう」で とちゅうと さいごを みる（別タブ）':
