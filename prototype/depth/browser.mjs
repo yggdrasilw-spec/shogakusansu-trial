@@ -24,7 +24,7 @@ try{
  const btn=name=>p.getByRole('button',{name,exact:true});
  const tap=name=>btn(name).tap();
  const state=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('step:two-depth:5:2')).s);
- const shot=async name=>{if(process.env.CHECKUP_SCREEN_DIR)await p.screenshot({path:process.env.CHECKUP_SCREEN_DIR+'/'+name+'.png',fullPage:true});assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))};
+ const shot=async name=>{if(process.env.CHECKUP_SCREEN_DIR)if(process.env.CHECKUP_SCREEN_DIR)await p.screenshot({path:process.env.CHECKUP_SCREEN_DIR+'/'+name+'.png',fullPage:true});assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))};
  const send=async v=>{
    const id=api.plan(await state()).id,q=api.q(id);
    const x=v??q.answer;
@@ -50,6 +50,23 @@ try{
  await p.getByText('まだ見ていない所を選ぶ').tap();await p.locator('select').selectOption('G5B3NET');await tap('ここを確かめる');await send();await btn('この問題も解く').first().tap();assert.equal(api.plan(await state()).id,'G4PART-1');
  await send('1/3');assert.equal(api.status(await state(),'G4PART'),'wrong');
  console.log('PASS coarse, fine, omission, override');
+ const three=pilot(bank,3),g3=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('step:two-depth:3:2')).s);
+ const enter=async x=>{const t=three.plan(await g3());const item=three.q(t.id);
+   await p.locator('form input').fill(x||item.answer);await p.locator('form input').press('Enter');
+   assert.equal((await g3()).log.at(-1).id,t.id)};
+ await p.goto(new URL('three.html',base).href);await tap('5問 はじめる');
+ for(const n of ['fact','circle','ruler','bars','box']){await shot('g3-'+n);await enter()}
+ await tap('くわしく 続ける');await shot('g3-transfer');assert.equal(await p.locator('svg path').last().evaluate(e=>getComputedStyle(e).fill),'none');
+ assert.equal(await p.locator('svg path').count(),9);
+ assert.equal(await p.locator('svg rect').getAttribute('height'),'63');await enter('１５');await enter();await enter();await enter();
+ assert.equal(await btn('この問題も解く').count(),2);
+ await btn('この問題も解く').first().tap();await enter('6');
+ assert.equal(three.deferred(await g3(),Date.now()).length,0);
+ await tap('試作の記録を消す');await tap('5問 はじめる');await enter();await tap('おしえて');
+ await shot('g3-radius');await p.reload();await tap('つづきから');await tap('別の問題を自分で解く');await enter();await enter();
+ assert.ok((await g3()).due.G3CIRCLE);assert.equal(three.plan(await g3()).id,'G3B3TICKS-1');
+ await p.locator('summary').tap();await tap('答えを入れにくい');assert.equal((await g3()).log.at(-1).kind,'held');
+ console.log('PASS grade 3 five domains, combined, audit, lesson, new pair, reload, input');
  const {cards}=await import('./mixed.mjs');
  const mix=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('step:blind:3:1')));
  await p.goto(new URL('stories.html',base).href);await tap('はじめる');await shot('story');
@@ -66,11 +83,31 @@ try{
    else{await p.locator('input').fill(step==='form'?c.expression:c[step]);await p.locator('input').press('Enter')}
  }
  assert.ok((await mix()).rows.every(r=>r.result==='match'));
+ assert.equal(await p.getByRole('group',{name:'この お話の きろく'}).count(),1);
+ await p.screenshot({path:process.env.CHECKUP_SCREEN_DIR+'/story-skill.png'});
  await p.locator('summary').first().tap();await p.getByText('この お話の れんしゅう').first().tap();
  await shot('story-support');await p.reload();await tap('べつの お話で ためす');
  assert.ok((await mix()).queue.every(r=>r.id>=5));await p.locator('summary').tap();await tap('書けない');
  assert.equal((await mix()).rows[0].hold,'input');await tap('おしえて');
  assert.equal((await mix()).rows[1].hold,'support');assert.equal((await mix()).previous.length,30);
  console.log('PASS concealed form, box, target, relation, computation, meaning, fresh form, hold');
+ await tap('お話の きろくを 消す');await tap('はじめる');
+ for(let i=0;i<5;i++){const c=cards[(await mix()).queue[0].id];await p.locator('input').fill(c.id===3?'12×3':c.expression);await tap('つぎへ')}
+ await p.getByText('お話を 1つだけ くわしく').tap();
+ await tap(cards[3].story);
+ for(const k of ['target','relation'])await tap(cards[3][k][0]);
+ await p.locator('input').fill('4');await tap('つぎへ');await tap(cards[3].meaning[1]);await p.locator('input').fill('5');await tap('つぎへ');
+ assert.equal((await mix()).rows.length,10);
+ await tap('この やり方を 見る');await shot('explain-groups');
+ await tap('べつの お話で ためす');
+ for(let i=0;i<5;i++){const c=cards[(await mix()).queue[0].id];await p.locator('input').fill(c.expression);await tap('つぎへ')}
+ await p.getByText('お話を 1つだけ くわしく').tap();await tap(cards[8].story);
+ for(const k of ['target','relation'])await tap(cards[8][k][0]);
+ await p.locator('input').fill('6');await tap('つぎへ');await tap(cards[8].meaning[0]);await p.locator('input').fill('3');await tap('つぎへ');
+ assert.equal((await mix()).previous.find(r=>r.id===3&&r.step==='meaning').result,'contrast');
+ assert.equal((await mix()).rows.find(r=>r.id===8&&r.step==='meaning').result,'match');
+ await p.reload();await p.getByText('◇ 説明のあとの 別のお話').first().waitFor();await p.setViewportSize({width:1366,height:768});
+ await p.emulateMedia({reducedMotion:'reduce'});if(process.env.CHECKUP_SCREEN_DIR)await p.screenshot({path:process.env.CHECKUP_SCREEN_DIR+'/g3-result.png'});
+ console.log('PASS targeted 10 responses, preserved contradiction, fresh independent five, paired meaning');
  assert.deepEqual(errors,[]);
 }finally{await b.close();server.close()}

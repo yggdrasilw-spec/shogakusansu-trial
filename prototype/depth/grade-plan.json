@@ -1,0 +1,2257 @@
+{
+  "version": "g3-pilot/1",
+  "calibrated": false,
+  "tracks": [
+    {
+      "grade": 1,
+      "live": false,
+      "routes": [
+        {
+          "until": false,
+          "sequence": [
+            "NCOUNT",
+            "ALIGN",
+            "FEATURE",
+            "PICT",
+            "MATCH",
+            "T",
+            "ADD",
+            "LENDIFF"
+          ],
+          "first": 5
+        },
+        {
+          "until": true,
+          "sequence": [
+            "NCOUNT",
+            "ALIGN",
+            "FEATURE",
+            "PICT",
+            "MATCH",
+            "T",
+            "ADD",
+            "LENDIFF"
+          ],
+          "first": 5
+        }
+      ],
+      "wideCap": 12,
+      "fineCap": 6,
+      "softSeconds": [
+        480,
+        300
+      ],
+      "back": {},
+      "rules": [],
+      "extensions": [],
+      "extraIds": []
+    },
+    {
+      "grade": 2,
+      "live": false,
+      "routes": [
+        {
+          "until": false,
+          "sequence": [
+            "PLACE",
+            "TRIQUAD",
+            "CAPCAL",
+            "CHARTCOPY",
+            "ADDUNDO",
+            "MUL",
+            "B",
+            "TIMEU"
+          ],
+          "first": 5
+        },
+        {
+          "until": true,
+          "sequence": [
+            "PLACE",
+            "TRIQUAD",
+            "CAPCAL",
+            "CHARTCOPY",
+            "ADDUNDO",
+            "MUL",
+            "T",
+            "LENDIFF",
+            "B"
+          ],
+          "first": 5
+        }
+      ],
+      "wideCap": 12,
+      "fineCap": 6,
+      "softSeconds": [
+        480,
+        300
+      ],
+      "back": {},
+      "rules": [],
+      "extensions": [],
+      "extraIds": []
+    },
+    {
+      "grade": 3,
+      "live": true,
+      "routes": [
+        {
+          "until": false,
+          "sequence": [
+            "DFACT",
+            "G3CIRCLE",
+            "G3B3TICKS",
+            "G3BAR",
+            "G3B2BOX",
+            "G3DUNIT",
+            "G3FSUM",
+            "G3B2REM",
+            "G3B2ELAP"
+          ],
+          "first": 5
+        },
+        {
+          "until": true,
+          "sequence": [
+            "DFACT",
+            "G3CIRCLE",
+            "G3B3TICKS",
+            "G3BAR",
+            "G3B2BOX",
+            "G3DUNIT",
+            "G3FSUM",
+            "MUL",
+            "T",
+            "TIMEU"
+          ],
+          "first": 5
+        }
+      ],
+      "wideCap": 5,
+      "fineCap": 4,
+      "softSeconds": [
+        240,
+        180
+      ],
+      "back": {
+        "DFACT": "KUKU",
+        "G3B3TICKS": "LENDIFF",
+        "G3BAR": "G3B3BARREAD",
+        "G3B2BOX": "ADDUNDO",
+        "G3DUNIT": "G3DMEAN",
+        "G3FSUM": "G3FUNIT",
+        "G3B2REM": "DIV",
+        "G3B2ELAP": "TIMEU",
+        "G3B2SCALE": "G3B3BARSCALE"
+      },
+      "rules": [
+        {
+          "id": "bar0",
+          "omit": "G3B3BARREAD-1",
+          "need": [
+            "G3B3TICKS-1",
+            "G3BAR-1",
+            "V3-D-01"
+          ],
+          "watch": [
+            "G3B3BARREAD",
+            "G3B3BARSCALE",
+            "G3B2SCALE"
+          ],
+          "label": "0からの ぼうの 読み方",
+          "why": "テープ、人数のちがい、本のグラフを 自分で とけた",
+          "risk": "高さを見積もっただけでも当たり得る。ほかの棒は未確認。"
+        },
+        {
+          "id": "bar1",
+          "omit": "G3B3BARSCALE-1",
+          "need": [
+            "G3B3TICKS-1",
+            "G3BAR-1",
+            "V3-D-01"
+          ],
+          "watch": [
+            "G3B3BARREAD",
+            "G3B3BARSCALE",
+            "G3B2SCALE"
+          ],
+          "label": "0からの ひと目もり",
+          "why": "テープ、人数のちがい、本のグラフを 自分で とけた",
+          "risk": "割合で求めた可能性。最初が0以外の目盛りは未確認。"
+        }
+      ],
+      "extensions": [
+        "DIV",
+        "G3B2REM",
+        "G3B2ELAP",
+        "G3B2SCALE"
+      ],
+      "extraIds": []
+    },
+    {
+      "grade": 4,
+      "live": false,
+      "routes": [
+        {
+          "until": false,
+          "sequence": [
+            "A",
+            "G4DECUNIT",
+            "G4PART",
+            "G4LINE",
+            "G4B4ORDER",
+            "G4B2DIV",
+            "G4B3ANGLE",
+            "G4EQUIV",
+            "G4RULE"
+          ],
+          "first": 5
+        },
+        {
+          "until": true,
+          "sequence": [
+            "A",
+            "G4DECUNIT",
+            "G4PART",
+            "G4LINE",
+            "G4B4ORDER",
+            "G4B2DIV",
+            "G3DUNIT",
+            "MUL",
+            "LENDIFF",
+            "G4RULE"
+          ],
+          "first": 5
+        }
+      ],
+      "wideCap": 12,
+      "fineCap": 6,
+      "softSeconds": [
+        480,
+        300
+      ],
+      "back": {},
+      "rules": [],
+      "extensions": [],
+      "extraIds": []
+    },
+    {
+      "grade": 5,
+      "live": true,
+      "routes": [
+        {
+          "until": false,
+          "sequence": [
+            "G5B2MULT",
+            "G5B4AREA",
+            "R",
+            "G5MEAN",
+            "G5B2EXPR",
+            "F",
+            "G5B3CONCLUDE",
+            "G5B2MUL",
+            "G5RATIO",
+            "G5SPEED"
+          ],
+          "first": 5
+        },
+        {
+          "until": true,
+          "sequence": [
+            "G5B2MULT",
+            "G5B4AREA",
+            "R",
+            "G5MEAN",
+            "G5B2EXPR",
+            "F",
+            "G5B3FRACMEAN",
+            "G5B2MUL",
+            "G5RATIO",
+            "G5B3CONCLUDE",
+            "G5SPEED"
+          ],
+          "first": 5
+        }
+      ],
+      "wideCap": 12,
+      "fineCap": 6,
+      "softSeconds": [
+        480,
+        300
+      ],
+      "back": {
+        "G5B2MULT": "KUKU",
+        "G5B4AREA": "A",
+        "R": "G4PART",
+        "G5MEAN": "DIV",
+        "G5B2EXPR": "MUL",
+        "F": "G4EQUIV",
+        "G5B3FRACMEAN": "G4PART",
+        "G5B2MUL": "G4DECUNIT",
+        "G5RATIO": "G4B2RELATED",
+        "G5B3CONCLUDE": "G4PART",
+        "G5SPEED": "G5B2PERONE",
+        "G5REDUCE": "G5DIVISOR",
+        "G5COMMON": "G5B2MULT",
+        "G5B2INTFRAC": "G3FUNIT",
+        "G5B3BAND": "R"
+      },
+      "rules": [
+        {
+          "id": "part",
+          "omit": "G4PART-1",
+          "need": [
+            "R1",
+            "G5B3FRACMEAN-1"
+          ],
+          "watch": [
+            "G5B3CONCLUDE",
+            "G5RATIO",
+            "G5B3BAND"
+          ],
+          "label": "全体のうちのいくつ分",
+          "why": "カードで百分率、リボンで分数を自力で表した",
+          "risk": "25％の暗記と分数への転記でも通る。全体を1とする説明は未確認。"
+        },
+        {
+          "id": "equiv",
+          "audit": true,
+          "omit": "G4EQUIV-1",
+          "need": [
+            "F1",
+            "G5REDUCE-1",
+            "G5B2INTFRAC-1"
+          ],
+          "watch": [
+            "G5COMMON"
+          ],
+          "label": "分数の大きさを保つ",
+          "why": "異分母の和・約分・整数の分数表示を自力で解いた",
+          "risk": "交差積と機械的な操作でも通る。指定分母への拡大は要監査。"
+        },
+        {
+          "id": "percent",
+          "omit": "R4",
+          "need": [
+            "R1",
+            "G5B3BAND-1",
+            "G5RATIO-1"
+          ],
+          "watch": [
+            "G5B3CONCLUDE",
+            "G5B3FRACMEAN",
+            "G4PART"
+          ],
+          "label": "部分を％で表す別例",
+          "why": "全体の違う二つの割合と、元の量を自力で求めた",
+          "risk": "20%を同じように扱えるとは限らない。作図・100％超は対象外。"
+        }
+      ],
+      "extensions": [],
+      "extraIds": [
+        "G5REDUCE-1",
+        "G5B3BAND-1",
+        "G5COMMON-1",
+        "G5B2INTFRAC-1"
+      ]
+    },
+    {
+      "grade": 6,
+      "live": false,
+      "routes": [
+        {
+          "until": false,
+          "sequence": [
+            "G6FMULINT",
+            "G6PRISM",
+            "P",
+            "D",
+            "G6SUBST",
+            "G6FDIV",
+            "G6HIST",
+            "G6REQ",
+            "G6SYM",
+            "G6PAIR"
+          ],
+          "first": 5
+        },
+        {
+          "until": true,
+          "sequence": [
+            "G6FMULINT",
+            "G6PRISM",
+            "P",
+            "D",
+            "G6SUBST",
+            "G6FDIV",
+            "G6HIST",
+            "R",
+            "F",
+            "G4LINE",
+            "G6REQ",
+            "G6SYM"
+          ],
+          "first": 5
+        }
+      ],
+      "wideCap": 12,
+      "fineCap": 6,
+      "softSeconds": [
+        480,
+        300
+      ],
+      "back": {},
+      "rules": [],
+      "extensions": [],
+      "extraIds": []
+    }
+  ],
+  "combined": {
+    "id": "V3-D-01",
+    "edition": 1,
+    "role": "combined",
+    "format": "integer",
+    "owner": "G3B3BARREAD",
+    "prompt": "図書室で かりた 本の 数です。\n目もりの 間は 同じです。\n何さつ かりましたか。",
+    "unit": "さつ",
+    "max": 35,
+    "intervals": 7,
+    "height": 3,
+    "answer": "15",
+    "predictions": {
+      "count": "3",
+      "one": "5",
+      "top": "35"
+    },
+    "needs": [
+      "目もりの幅",
+      "0から棒の先までの区間",
+      "数に直す"
+    ],
+    "alternative": "35の4/7、5ずつの暗算、概算からの予想",
+    "excluded": [
+      "途中起点",
+      "作図",
+      "異なる単位への換算",
+      "1目もりを言葉で説明する"
+    ]
+  },
+  "reviewed": [
+    {
+      "code": "TEN",
+      "grade": 1,
+      "id": "TEN1",
+      "concept": "o1-compose10",
+      "title": "10になる組み合わせ",
+      "needs": "合わせて10・補数",
+      "other": "指で順に数える",
+      "excluded": "繰上がりの自動化",
+      "contrast": "7をそのまま書く／合計17。別の組で足りない数を確認",
+      "answer": "3",
+      "predictions": {
+        "H1": "7",
+        "H2": "17"
+      },
+      "probe": {
+        "H1": "TEN3",
+        "H2": "TEN3"
+      },
+      "confirmation": [
+        "TEN5",
+        "TEN6"
+      ]
+    },
+    {
+      "code": "KUKU",
+      "grade": 2,
+      "id": "KUKU1",
+      "concept": "o2-kuku",
+      "title": "九九を使う",
+      "needs": "7の段・4つ分",
+      "other": "倍の倍",
+      "excluded": "立式・全段の流暢性",
+      "contrast": "21は一段前、11は和。異なる段と同数累加で確認",
+      "answer": "28",
+      "predictions": {
+        "H1": "21",
+        "H2": "11"
+      },
+      "probe": {
+        "H1": "KUKU2",
+        "H2": "KUKU2"
+      },
+      "confirmation": [
+        "KUKU5",
+        "KUKU6"
+      ]
+    },
+    {
+      "code": "DIV",
+      "grade": 3,
+      "id": "DIV1",
+      "concept": "o3-div-meaning",
+      "title": "分け方とわり算",
+      "needs": "1袋分・総数・袋数",
+      "other": "3ずつ引く",
+      "excluded": "等分除の意味",
+      "contrast": "3は袋の中身、12は一度引いた残り。1人分を問う話と対照",
+      "answer": "5",
+      "predictions": {
+        "H1": "3",
+        "H2": "12"
+      },
+      "probe": {
+        "H1": "DIV2",
+        "H2": "DIV2"
+      },
+      "confirmation": [
+        "DIV5",
+        "DIV6"
+      ]
+    },
+    {
+      "code": "G3MCOL",
+      "grade": 3,
+      "id": "G3MCOL-1",
+      "concept": "o3-mul-column",
+      "title": "かけ算の筆算",
+      "needs": "部分積・十の位",
+      "other": "分配して暗算",
+      "excluded": "筆算での位の配置",
+      "contrast": "156は十の位置、104は一段のみ。途中式を別課題で見る",
+      "answer": "624",
+      "predictions": {
+        "H1": "156",
+        "H2": "104"
+      },
+      "probe": {
+        "H1": "G3MCOL-2",
+        "H2": "G3MCOL-3"
+      },
+      "confirmation": [
+        "G3MCOL-5",
+        "G3MCOL-6"
+      ]
+    },
+    {
+      "code": "G3B2SCALE",
+      "grade": 3,
+      "id": "G3B2SCALE-1",
+      "concept": "me3-weight-measure",
+      "title": "はかりの目もりを読む",
+      "needs": "幅・針までの区間・g",
+      "other": "300の3分の2",
+      "excluded": "途中起点",
+      "contrast": "4は区間数、250は線を数えた候補。起点100の別図と照合",
+      "answer": "200",
+      "predictions": {
+        "H1": "4",
+        "H2": "250"
+      },
+      "probe": {
+        "H1": "G3B2SCALE-3",
+        "H2": "G3B2SCALE-3"
+      },
+      "confirmation": [
+        "G3B2SCALE-5",
+        "G3B2SCALE-6"
+      ]
+    },
+    {
+      "code": "G3B3BARSCALE",
+      "grade": 3,
+      "id": "G3B3BARSCALE-1",
+      "concept": "d3-bar-scale",
+      "title": "棒グラフ一目もりの値を決める",
+      "needs": "両端の差・区間数",
+      "other": "36を3等分する暗記",
+      "excluded": "非零の起点",
+      "contrast": "9は4本の線、36は端。1区間の図と非零の起点で分ける",
+      "answer": "12",
+      "predictions": {
+        "H1": "36",
+        "H2": "9"
+      },
+      "probe": {
+        "H1": "G3B3BARSCALE-3",
+        "H2": "G3B3BARSCALE-3"
+      },
+      "confirmation": [
+        "G3B3BARSCALE-5",
+        "G3B3BARSCALE-6"
+      ]
+    },
+    {
+      "code": "G3B3BARREAD",
+      "grade": 3,
+      "id": "G3B3BARREAD-1",
+      "concept": "d3-bar-read",
+      "title": "棒一つが表す値を読む",
+      "needs": "区間数・1目もりの量",
+      "other": "2ずつ数える",
+      "excluded": "目盛り幅の決定",
+      "contrast": "6は区間、14は0を含む可能性。幅1と別倍率を比べる",
+      "answer": "12",
+      "predictions": {
+        "H1": "6",
+        "H2": "14"
+      },
+      "probe": {
+        "H1": "G3B3BARREAD-3",
+        "H2": "G3B3BARREAD-3"
+      },
+      "confirmation": [
+        "G3B3BARREAD-5",
+        "G3B3BARREAD-6"
+      ]
+    },
+    {
+      "code": "G3B2ANG",
+      "grade": 3,
+      "id": "G3B2ANG-1",
+      "concept": "g3-angle",
+      "title": "辺の長さを変えて角をくらべる",
+      "needs": "開き・辺の長さの独立",
+      "other": "直角を見つける",
+      "excluded": "分度器操作",
+      "contrast": "誤答1は2説に共通。長い側に小角を置く図を反転し、選択だけで認定しない",
+      "answer": "2",
+      "predictions": {
+        "H1": "1",
+        "H2": "1"
+      },
+      "probe": {
+        "H1": "G3B2ANG-2",
+        "H2": "G3B2ANG-2"
+      },
+      "confirmation": [
+        "G3B2ANG-5",
+        "G3B2ANG-6"
+      ]
+    },
+    {
+      "code": "G3B3TAPE",
+      "grade": 3,
+      "id": "G3B3TAPE-1",
+      "concept": "x3-diagram-expression",
+      "title": "テープ図から知らない部分を求める",
+      "needs": "全体・部分の差",
+      "other": "□に足し上げる",
+      "excluded": "文からの作図",
+      "contrast": "37は和、8は等分の可能性。同じ長さでない別図で□を入れ替える",
+      "answer": "21",
+      "predictions": {
+        "H1": "37",
+        "H2": "8"
+      },
+      "probe": {
+        "H1": "G3B3TAPE-3",
+        "H2": "G3B3TAPE-3"
+      },
+      "confirmation": [
+        "G3B3TAPE-5",
+        "G3B3TAPE-6"
+      ]
+    },
+    {
+      "code": "G4B2READ",
+      "grade": 4,
+      "id": "G4B2READ-1",
+      "concept": "d4-line-read",
+      "title": "折れ線の点と目盛りを読む",
+      "needs": "曜日・縦の目盛り",
+      "other": "点の段数を数え倍にする",
+      "excluded": "増減",
+      "contrast": "5は段数、4は曜日のずれ。倍率と曜日を別々に変更",
+      "answer": "10",
+      "predictions": {
+        "H1": "5",
+        "H2": "4"
+      },
+      "probe": {
+        "H1": "G4B2READ-2",
+        "H2": "G4B2READ-3"
+      },
+      "confirmation": [
+        "G4B2READ-5",
+        "G4B2READ-6"
+      ]
+    },
+    {
+      "code": "G5DIVCALC",
+      "grade": 5,
+      "id": "G5DIVCALC-1",
+      "concept": "f5-dec-div",
+      "title": "小数でわる計算",
+      "needs": "両数の10倍・商の小数点",
+      "other": "見積もって位を補正",
+      "excluded": "手順の説明",
+      "contrast": "78と0.78。数直線の概算と整数除法を分ける",
+      "answer": "7.8",
+      "predictions": {
+        "H1": "78",
+        "H2": "0.78"
+      },
+      "probe": {
+        "H1": "G5DIVCALC-2",
+        "H2": "G5DIVCALC-3"
+      },
+      "confirmation": [
+        "G5DIVCALC-5",
+        "G5DIVCALC-6"
+      ]
+    },
+    {
+      "code": "G6MODE",
+      "grade": 6,
+      "id": "G6MODE-1",
+      "concept": "d6-mode",
+      "title": "最頻値を冊数で答える",
+      "needs": "値と度数・最多",
+      "other": "見た目のくり返し",
+      "excluded": "同率複数の処理",
+      "contrast": "3は度数、10は最大。最多と最大を入れ替えた別表で再確認",
+      "answer": "6",
+      "predictions": {
+        "H1": "3",
+        "H2": "10"
+      },
+      "probe": {
+        "H1": "G6MODE-2",
+        "H2": "G6MODE-3"
+      },
+      "confirmation": [
+        "G6MODE-5",
+        "G6MODE-6"
+      ]
+    }
+  ],
+  "priority": [
+    {
+      "id": "P1",
+      "why": "話や数が読めずに止まる・教具を使って戻る"
+    },
+    {
+      "id": "P2",
+      "why": "上級でも頻用する位・単位・等値・関係"
+    },
+    {
+      "id": "P3",
+      "why": "未確認に残る領域・代表から遠い接続を点検"
+    }
+  ],
+  "pending": [
+    {
+      "code": "L",
+      "grade": 3,
+      "id": "L1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "NCMP",
+      "grade": 1,
+      "id": "NCMP1",
+      "tier": "P1",
+      "reviewed": false
+    },
+    {
+      "code": "SUB",
+      "grade": 1,
+      "id": "SUB1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "SHIFT",
+      "grade": 3,
+      "id": "SHIFT1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "REPEAT",
+      "grade": 1,
+      "id": "REPEAT1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "SHAREEQ",
+      "grade": 1,
+      "id": "SHAREEQ1",
+      "tier": "P1",
+      "reviewed": false
+    },
+    {
+      "code": "CAPMATCH",
+      "grade": 1,
+      "id": "CAPMATCH1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "NEARH",
+      "grade": 1,
+      "id": "NEARH1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "PARTS",
+      "grade": 1,
+      "id": "PARTS1",
+      "tier": "P1",
+      "reviewed": false
+    },
+    {
+      "code": "KEEP",
+      "grade": 1,
+      "id": "KEEP1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "EDGES",
+      "grade": 2,
+      "id": "EDGES1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "LENMM",
+      "grade": 2,
+      "id": "LENMM1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "LENUNIT",
+      "grade": 2,
+      "id": "LENUNIT1",
+      "tier": "P1",
+      "reviewed": false
+    },
+    {
+      "code": "AREAG",
+      "grade": 1,
+      "id": "AREAG1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "JOINSH",
+      "grade": 1,
+      "id": "JOINSH1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "POSROW",
+      "grade": 1,
+      "id": "POSROW1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "CLOCKH",
+      "grade": 1,
+      "id": "CLOCKH1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "KILO",
+      "grade": 2,
+      "id": "KILO1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "CAL3",
+      "grade": 2,
+      "id": "CAL31",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "MULEX",
+      "grade": 2,
+      "id": "MULEX1",
+      "tier": "P1",
+      "reviewed": false
+    },
+    {
+      "code": "MULSTEP",
+      "grade": 2,
+      "id": "MULSTEP1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "ITERATE",
+      "grade": 2,
+      "id": "ITERATE1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "UNITPACK",
+      "grade": 2,
+      "id": "UNITPACK1",
+      "tier": "P1",
+      "reviewed": false
+    },
+    {
+      "code": "G3FUNIT",
+      "grade": 3,
+      "id": "G3FUNIT-1",
+      "tier": "P1",
+      "reviewed": false
+    },
+    {
+      "code": "G3FWHOLE",
+      "grade": 3,
+      "id": "G3FWHOLE-1",
+      "tier": "P2",
+      "reviewed": false
+    },
+    {
+      "code": "G3DMEAN",
+      "grade": 3,
+      "id": "G3DMEAN-1",
+      "tier": "P1",
+      "reviewed": false
+    },
+    {
+      "code": "G3CLASS",
+      "grade": 3,
+      "id": "G3CLASS-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G3FCMP",
+      "grade": 3,
+      "id": "G3FCMP-1",
+      "tier": "P2",
+      "reviewed": false
+    },
+    {
+      "code": "G3MAN",
+      "grade": 3,
+      "id": "G3MAN-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G3DECOP",
+      "grade": 3,
+      "id": "G3DECOP-1",
+      "tier": "P2",
+      "reviewed": false
+    },
+    {
+      "code": "TRACE",
+      "grade": 1,
+      "id": "TRACE1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "EQSETS",
+      "grade": 2,
+      "id": "EQSETS1",
+      "tier": "P1",
+      "reviewed": false
+    },
+    {
+      "code": "EQUALPIECE",
+      "grade": 2,
+      "id": "EQUALPIECE1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G3B2INV",
+      "grade": 3,
+      "id": "G3B2INV-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G3B2SORO",
+      "grade": 3,
+      "id": "G3B2SORO-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G3B2REL",
+      "grade": 3,
+      "id": "G3B2REL-1",
+      "tier": "P1",
+      "reviewed": false
+    },
+    {
+      "code": "G3B2TENTH",
+      "grade": 3,
+      "id": "G3B2TENTH-1",
+      "tier": "P2",
+      "reviewed": false
+    },
+    {
+      "code": "G3B2TRI",
+      "grade": 3,
+      "id": "G3B2TRI-1",
+      "tier": "P3",
+      "reviewed": false
+    },
+    {
+      "code": "G3B2KM",
+      "grade": 3,
+      "id": "G3B2KM-1",
+      "tier": "P1",
+      "reviewed": false
+    },
+    {
+      "code": "G3B2GKG",
+      "grade": 3,
+      "id": "G3B2GKG-1",
+      "tier": "P1",
+      "reviewed": false
+    },
+    {
+      "code": "G3B3UNDO",
+      "grade": 3,
+      "id": "G3B3UNDO-1",
+      "tier": "P1",
+      "reviewed": false
+    },
+    {
+      "code": "G3B3EXPR",
+      "grade": 3,
+      "id": "G3B3EXPR-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G3B3MODEL",
+      "grade": 3,
+      "id": "G3B3MODEL-1",
+      "tier": "P1",
+      "reviewed": false
+    },
+    {
+      "code": "G3B3BARMAKE",
+      "grade": 3,
+      "id": "G3B3BARMAKE-1",
+      "tier": "P1",
+      "reviewed": false
+    },
+    {
+      "code": "G3B3SPHERE",
+      "grade": 3,
+      "id": "G3B3SPHERE-1",
+      "tier": "P3",
+      "reviewed": false
+    },
+    {
+      "code": "G3B3KILO",
+      "grade": 3,
+      "id": "G3B3KILO-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G3B3METRIC",
+      "grade": 3,
+      "id": "G3B3METRIC-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G3B3SEC",
+      "grade": 3,
+      "id": "G3B3SEC-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G3B3OKU",
+      "grade": 3,
+      "id": "G3B3OKU-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G3B3BIGCALC",
+      "grade": 3,
+      "id": "G3B3BIGCALC-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G3B3CHECK",
+      "grade": 3,
+      "id": "G3B3CHECK-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G3B3DIST",
+      "grade": 3,
+      "id": "G3B3DIST-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G3B3EST",
+      "grade": 3,
+      "id": "G3B3EST-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G3B3REL",
+      "grade": 3,
+      "id": "G3B3REL-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "ATTRIBUTE",
+      "grade": 1,
+      "id": "ATTRIBUTE1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "GROUPALL",
+      "grade": 1,
+      "id": "GROUPALL1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "ORDERNUM",
+      "grade": 1,
+      "id": "ORDERNUM1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "TWOFORM",
+      "grade": 1,
+      "id": "TWOFORM1",
+      "tier": "P1",
+      "reviewed": false
+    },
+    {
+      "code": "TENSOP",
+      "grade": 1,
+      "id": "TENSOP1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "ADDTRIO",
+      "grade": 1,
+      "id": "ADDTRIO1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "BOXFACES",
+      "grade": 2,
+      "id": "BOXFACES1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "RIGHTFORM",
+      "grade": 2,
+      "id": "RIGHTFORM1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "CAPUNIT",
+      "grade": 2,
+      "id": "CAPUNIT1",
+      "tier": "P1",
+      "reviewed": false
+    },
+    {
+      "code": "UNITFIT",
+      "grade": 2,
+      "id": "UNITFIT1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "ADDEST",
+      "grade": 2,
+      "id": "ADDEST1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "RANGESEL",
+      "grade": 2,
+      "id": "RANGESEL1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "PICTEQ",
+      "grade": 1,
+      "id": "PICTEQ1",
+      "tier": "P1",
+      "reviewed": false
+    },
+    {
+      "code": "EQSCENE",
+      "grade": 1,
+      "id": "EQSCENE1",
+      "tier": "P1",
+      "reviewed": false
+    },
+    {
+      "code": "GROUPSTRAT",
+      "grade": 2,
+      "id": "GROUPSTRAT1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "COUNT100",
+      "grade": 2,
+      "id": "COUNT1001",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "TRADE10",
+      "grade": 2,
+      "id": "TRADE101",
+      "tier": "P1",
+      "reviewed": false
+    },
+    {
+      "code": "ADDASSOC",
+      "grade": 2,
+      "id": "ADDASSOC1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "ADDSWAP",
+      "grade": 2,
+      "id": "ADDSWAP1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "MULSWAP",
+      "grade": 2,
+      "id": "MULSWAP1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "TENPRODUCT",
+      "grade": 2,
+      "id": "TENPRODUCT1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "PRODUCTVIEW",
+      "grade": 2,
+      "id": "PRODUCTVIEW1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "MULREAD",
+      "grade": 2,
+      "id": "MULREAD1",
+      "tier": "P1",
+      "reviewed": false
+    },
+    {
+      "code": "BOXPAREN",
+      "grade": 2,
+      "id": "BOXPAREN1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "WORDOP",
+      "grade": 2,
+      "id": "WORDOP1",
+      "tier": "P1",
+      "reviewed": false
+    },
+    {
+      "code": "G4DECTIMES",
+      "grade": 4,
+      "id": "G4DECTIMES-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G4COVARY",
+      "grade": 4,
+      "id": "G4COVARY-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G4EDGES",
+      "grade": 4,
+      "id": "G4EDGES-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G4RANGE",
+      "grade": 4,
+      "id": "G4RANGE-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G4SWAP",
+      "grade": 4,
+      "id": "G4SWAP-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G4FRACFORM",
+      "grade": 4,
+      "id": "G4FRACFORM-1",
+      "tier": "P2",
+      "reviewed": false
+    },
+    {
+      "code": "G4LINEPAIR",
+      "grade": 4,
+      "id": "G4LINEPAIR-1",
+      "tier": "P3",
+      "reviewed": false
+    },
+    {
+      "code": "G6RUNIT",
+      "grade": 6,
+      "id": "G6RUNIT-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G6SCALE",
+      "grade": 6,
+      "id": "G6SCALE-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G6RSHARE",
+      "grade": 6,
+      "id": "G6RSHARE-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G6REP",
+      "grade": 6,
+      "id": "G6REP-1",
+      "tier": "P3",
+      "reviewed": false
+    },
+    {
+      "code": "G6DIVMEAN",
+      "grade": 6,
+      "id": "G6DIVMEAN-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G6FMUL",
+      "grade": 6,
+      "id": "G6FMUL-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G6FMULMEAN",
+      "grade": 6,
+      "id": "G6FMULMEAN-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G6CORR",
+      "grade": 6,
+      "id": "G6CORR-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G6LETTER",
+      "grade": 6,
+      "id": "G6LETTER-1",
+      "tier": "P2",
+      "reviewed": false
+    },
+    {
+      "code": "G6LIST",
+      "grade": 6,
+      "id": "G6LIST-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G6MEAN",
+      "grade": 6,
+      "id": "G6MEAN-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G4B2QUAD",
+      "grade": 4,
+      "id": "G4B2QUAD-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G4B2ROUND",
+      "grade": 4,
+      "id": "G4B2ROUND-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G4B2DIVPROP",
+      "grade": 4,
+      "id": "G4B2DIVPROP-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G4B2RELATED",
+      "grade": 4,
+      "id": "G4B2RELATED-1",
+      "tier": "P2",
+      "reviewed": false
+    },
+    {
+      "code": "G4B2PAIRS",
+      "grade": 4,
+      "id": "G4B2PAIRS-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G4B2TREND",
+      "grade": 4,
+      "id": "G4B2TREND-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G4B2REASON",
+      "grade": 4,
+      "id": "G4B2REASON-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G4B2AREA",
+      "grade": 4,
+      "id": "G4B2AREA-1",
+      "tier": "P2",
+      "reviewed": false
+    },
+    {
+      "code": "G4B2PLOT",
+      "grade": 4,
+      "id": "G4B2PLOT-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G4B2TWO",
+      "grade": 4,
+      "id": "G4B2TWO-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G4B2CROSS",
+      "grade": 4,
+      "id": "G4B2CROSS-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G4B2DECOPS",
+      "grade": 4,
+      "id": "G4B2DECOPS-1",
+      "tier": "P2",
+      "reviewed": false
+    },
+    {
+      "code": "G4B2DECDIV",
+      "grade": 4,
+      "id": "G4B2DECDIV-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G4B3DMUL",
+      "grade": 4,
+      "id": "G4B3DMUL-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G4B3MIX",
+      "grade": 4,
+      "id": "G4B3MIX-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G4B3PLANE",
+      "grade": 4,
+      "id": "G4B3PLANE-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G4B3NET",
+      "grade": 4,
+      "id": "G4B3NET-1",
+      "tier": "P3",
+      "reviewed": false
+    },
+    {
+      "code": "G4B3POS",
+      "grade": 4,
+      "id": "G4B3POS-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G4B3DIAG",
+      "grade": 4,
+      "id": "G4B3DIAG-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G4B3AREAS",
+      "grade": 4,
+      "id": "G4B3AREAS-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G4B3EST",
+      "grade": 4,
+      "id": "G4B3EST-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G4B3OKU",
+      "grade": 4,
+      "id": "G4B3OKU-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G4B3PURPOSE",
+      "grade": 4,
+      "id": "G4B3PURPOSE-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G4B3INVAR",
+      "grade": 4,
+      "id": "G4B3INVAR-1",
+      "tier": "P2",
+      "reviewed": false
+    },
+    {
+      "code": "G4B4DIST",
+      "grade": 4,
+      "id": "G4B4DIST-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G4B4BEAD",
+      "grade": 4,
+      "id": "G4B4BEAD-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G4B4CHANGE",
+      "grade": 4,
+      "id": "G4B4CHANGE-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G4B4DIFF",
+      "grade": 4,
+      "id": "G4B4DIFF-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G4B4GRAPH",
+      "grade": 4,
+      "id": "G4B4GRAPH-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G4B4EXPLAIN",
+      "grade": 4,
+      "id": "G4B4EXPLAIN-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G4B4MODEL",
+      "grade": 4,
+      "id": "G4B4MODEL-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G4B4REFLECT",
+      "grade": 4,
+      "id": "G4B4REFLECT-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G4B4FORM",
+      "grade": 4,
+      "id": "G4B4FORM-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G4B4GENERAL",
+      "grade": 4,
+      "id": "G4B4GENERAL-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G4B4SYM",
+      "grade": 4,
+      "id": "G4B4SYM-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G5DIVMEAN",
+      "grade": 5,
+      "id": "G5DIVMEAN-1",
+      "tier": "P2",
+      "reviewed": false
+    },
+    {
+      "code": "G5MULMEAN",
+      "grade": 5,
+      "id": "G5MULMEAN-1",
+      "tier": "P2",
+      "reviewed": false
+    },
+    {
+      "code": "G5FEQ",
+      "grade": 5,
+      "id": "G5FEQ-1",
+      "tier": "P2",
+      "reviewed": false
+    },
+    {
+      "code": "G5CHART",
+      "grade": 5,
+      "id": "G5CHART-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G5CUBUNIT",
+      "grade": 5,
+      "id": "G5CUBUNIT-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G5BOX",
+      "grade": 5,
+      "id": "G5BOX-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G5PROP",
+      "grade": 5,
+      "id": "G5PROP-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G5DIVISOR",
+      "grade": 5,
+      "id": "G5DIVISOR-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G5B2DIVFRAC",
+      "grade": 5,
+      "id": "G5B2DIVFRAC-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G5B2CIRCLE",
+      "grade": 5,
+      "id": "G5B2CIRCLE-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G5B2GRAPHTOTAL",
+      "grade": 5,
+      "id": "G5B2GRAPHTOTAL-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G5B2TRI",
+      "grade": 5,
+      "id": "G5B2TRI-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G5B2POLY",
+      "grade": 5,
+      "id": "G5B2POLY-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G5B2SOLID",
+      "grade": 5,
+      "id": "G5B2SOLID-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G5B2PERONE",
+      "grade": 5,
+      "id": "G5B2PERONE-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G5B2MEASURE",
+      "grade": 5,
+      "id": "G5B2MEASURE-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G5B2BASE",
+      "grade": 5,
+      "id": "G5B2BASE-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G5B2LCM",
+      "grade": 5,
+      "id": "G5B2LCM-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G6CRIT",
+      "grade": 6,
+      "id": "G6CRIT-1",
+      "tier": "P3",
+      "reviewed": false
+    },
+    {
+      "code": "G6SPREAD",
+      "grade": 6,
+      "id": "G6SPREAD-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G6DOT",
+      "grade": 6,
+      "id": "G6DOT-1",
+      "tier": "P3",
+      "reviewed": false
+    },
+    {
+      "code": "G6MIX",
+      "grade": 6,
+      "id": "G6MIX-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G6FDIVINT",
+      "grade": 6,
+      "id": "G6FDIVINT-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G6SURVEY",
+      "grade": 6,
+      "id": "G6SURVEY-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G6AXIS",
+      "grade": 6,
+      "id": "G6AXIS-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G6APPROX",
+      "grade": 6,
+      "id": "G6APPROX-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G6CIRCLE",
+      "grade": 6,
+      "id": "G6CIRCLE-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G6FRULE",
+      "grade": 6,
+      "id": "G6FRULE-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G6INV",
+      "grade": 6,
+      "id": "G6INV-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G6PROP",
+      "grade": 6,
+      "id": "G6PROP-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G6RSCALE",
+      "grade": 6,
+      "id": "G6RSCALE-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G5B3ANALYZE",
+      "grade": 5,
+      "id": "G5B3ANALYZE-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G5B3CYCLE",
+      "grade": 5,
+      "id": "G5B3CYCLE-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G5B3PLAN",
+      "grade": 5,
+      "id": "G5B3PLAN-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G5B3PROBLEM",
+      "grade": 5,
+      "id": "G5B3PROBLEM-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G5B3FRACORDER",
+      "grade": 5,
+      "id": "G5B3FRACORDER-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G5B3FRACDEC",
+      "grade": 5,
+      "id": "G5B3FRACDEC-1",
+      "tier": "P2",
+      "reviewed": false
+    },
+    {
+      "code": "G5B3QUAD",
+      "grade": 5,
+      "id": "G5B3QUAD-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G5B3DIAM",
+      "grade": 5,
+      "id": "G5B3DIAM-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G5B3CONGR",
+      "grade": 5,
+      "id": "G5B3CONGR-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G5B3NET",
+      "grade": 5,
+      "id": "G5B3NET-1",
+      "tier": "P3",
+      "reviewed": false
+    },
+    {
+      "code": "G5B4CENTER",
+      "grade": 5,
+      "id": "G5B4CENTER-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G5B4PARITY",
+      "grade": 5,
+      "id": "G5B4PARITY-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G5B4GCD",
+      "grade": 5,
+      "id": "G5B4GCD-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G5B4CAP",
+      "grade": 5,
+      "id": "G5B4CAP-1",
+      "tier": "P3",
+      "reviewed": false
+    },
+    {
+      "code": "G5B4VOL",
+      "grade": 5,
+      "id": "G5B4VOL-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G5B4SCALE",
+      "grade": 5,
+      "id": "G5B4SCALE-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G5B4LAW",
+      "grade": 5,
+      "id": "G5B4LAW-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G5B4PERAREA",
+      "grade": 5,
+      "id": "G5B4PERAREA-1",
+      "tier": "P2",
+      "reviewed": false
+    },
+    {
+      "code": "G5B4PERCENT",
+      "grade": 5,
+      "id": "G5B4PERCENT-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G5B4PROPASSUME",
+      "grade": 5,
+      "id": "G5B4PROPASSUME-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G5B4SPEED",
+      "grade": 5,
+      "id": "G5B4SPEED-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "G5B4EXPRREAD",
+      "grade": 5,
+      "id": "G5B4EXPRREAD-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "XGADD",
+      "grade": null,
+      "id": "XGADD-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "XGSUB",
+      "grade": null,
+      "id": "XGSUB-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "XGSUMDIFF",
+      "grade": null,
+      "id": "XGSUMDIFF-1",
+      "tier": "未順位",
+      "reviewed": false
+    },
+    {
+      "code": "XGEXPR",
+      "grade": null,
+      "id": "XGEXPR-1",
+      "tier": "未順位",
+      "reviewed": false
+    }
+  ],
+  "runs": [
+    {
+      "name": "すべて一致",
+      "path": [
+        "DFACT1",
+        "G3CIRCLE-1",
+        "G3B3TICKS-1",
+        "G3BAR-1",
+        "G3B2BOX-1",
+        "V3-D-01",
+        "G3DUNIT-1",
+        "G3FSUM-1",
+        "G3B2REM-1",
+        "G3B2ELAP-1",
+        "DIV1",
+        "G3B2SCALE-1"
+      ],
+      "count": 12,
+      "deferred": [
+        "G3B3BARREAD-1",
+        "G3B3BARSCALE-1"
+      ],
+      "missed": null,
+      "firstOffer": null
+    },
+    {
+      "name": "読みづらい",
+      "path": [
+        "DFACT1",
+        "G3CIRCLE-1",
+        "G3B3TICKS-1",
+        "G3BAR-1",
+        "G3B2BOX-1",
+        "G3DUNIT-1",
+        "G3FSUM-1",
+        "G3B2REM-1",
+        "G3B2ELAP-1",
+        "DIV1",
+        "G3B2SCALE-1",
+        "G3B3BARREAD-1",
+        "G3B3BARSCALE-1"
+      ],
+      "count": 13,
+      "deferred": [],
+      "missed": null,
+      "firstOffer": 3
+    },
+    {
+      "name": "入力に困る",
+      "path": [
+        "DFACT1",
+        "G3CIRCLE-1",
+        "G3B3TICKS-1",
+        "G3BAR-1",
+        "G3B2BOX-1",
+        "G3DUNIT-1",
+        "G3FSUM-1",
+        "G3B2REM-1",
+        "G3B2ELAP-1",
+        "DIV1",
+        "G3B2SCALE-1",
+        "G3B3BARREAD-1",
+        "G3B3BARSCALE-1"
+      ],
+      "count": 13,
+      "deferred": [],
+      "missed": null,
+      "firstOffer": 4
+    },
+    {
+      "name": "棒が違う",
+      "path": [
+        "DFACT1",
+        "G3CIRCLE-1",
+        "G3B3TICKS-1",
+        "G3BAR-1",
+        "G3B2BOX-1",
+        "G3BAR-2",
+        "G3BAR-4",
+        "G3DUNIT-1",
+        "G3FSUM-1",
+        "G3BAR-5",
+        "G3BAR-6",
+        "G3B2REM-1",
+        "G3B2ELAP-1",
+        "DIV1",
+        "G3B2SCALE-1",
+        "G3B3BARREAD-1",
+        "G3B3BARSCALE-1"
+      ],
+      "count": 17,
+      "deferred": [],
+      "missed": null,
+      "firstOffer": 4
+    },
+    {
+      "name": "幅を答える",
+      "path": [
+        "DFACT1",
+        "G3CIRCLE-1",
+        "G3B3TICKS-1",
+        "G3BAR-1",
+        "G3B2BOX-1",
+        "V3-D-01",
+        "G3DUNIT-1",
+        "G3FSUM-1",
+        "G3B2REM-1",
+        "G3B3BARREAD-1",
+        "G3B2ELAP-1",
+        "DIV1",
+        "G3B2SCALE-1",
+        "G3B3BARSCALE-1"
+      ],
+      "count": 14,
+      "deferred": [],
+      "missed": null,
+      "firstOffer": 6
+    },
+    {
+      "name": "段を数えた",
+      "path": [
+        "DFACT1",
+        "G3CIRCLE-1",
+        "G3B3TICKS-1",
+        "G3BAR-1",
+        "G3B2BOX-1",
+        "V3-D-01",
+        "G3DUNIT-1",
+        "G3FSUM-1",
+        "G3B2REM-1",
+        "G3B3BARSCALE-1",
+        "G3B2ELAP-1",
+        "DIV1",
+        "G3B2SCALE-1",
+        "G3B3BARREAD-1"
+      ],
+      "count": 14,
+      "deferred": [],
+      "missed": null,
+      "firstOffer": 6
+    },
+    {
+      "name": "推測を申告",
+      "path": [
+        "DFACT1",
+        "G3CIRCLE-1",
+        "G3B3TICKS-1",
+        "G3BAR-1",
+        "G3B2BOX-1",
+        "V3-D-01",
+        "G3DUNIT-1",
+        "G3FSUM-1",
+        "G3B2REM-1",
+        "G3B2ELAP-1",
+        "DIV1",
+        "G3B2SCALE-1",
+        "G3B3BARREAD-1",
+        "G3B3BARSCALE-1"
+      ],
+      "count": 14,
+      "deferred": [],
+      "missed": null,
+      "firstOffer": 6
+    },
+    {
+      "name": "一見一致して幅に穴",
+      "path": [
+        "DFACT1",
+        "G3CIRCLE-1",
+        "G3B3TICKS-1",
+        "G3BAR-1",
+        "G3B2BOX-1",
+        "V3-D-01",
+        "G3DUNIT-1",
+        "G3FSUM-1",
+        "G3B2REM-1",
+        "G3B2ELAP-1",
+        "DIV1",
+        "G3B2SCALE-1"
+      ],
+      "count": 12,
+      "deferred": [
+        "G3B3BARREAD-1",
+        "G3B3BARSCALE-1"
+      ],
+      "missed": "G3B3BARSCALE-1",
+      "firstOffer": null
+    }
+  ]
+}

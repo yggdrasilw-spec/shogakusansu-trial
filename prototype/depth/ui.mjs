@@ -1,11 +1,13 @@
 import {withPublishedBank,grade3BatchFiles,upperBatchFiles,responseUnit} from '../checkup/batches.mjs';
 import {renderQuestionDiagram} from '../checkup/diagram-svg.mjs';
 import {pilot,labels,lanes} from './engine.mjs';
-import {rules,back} from './q.mjs';
+import {combined} from './courses.mjs';
+import {worked,bar,illustration} from './examples.mjs';
+const year=Number(document.documentElement.dataset.grade||5),third=year===3;
 import {practiceUrl,help,drills} from './practice.mjs';
 const fetchJson=async path=>{const r=await fetch(path);if(!r.ok)throw Error(path);return r.json()};
 const files=ds=>Promise.all(ds.map(f=>fetchJson('../checkup/'+f)));
-const app=document.querySelector('#app'),key='step:two-depth:5:2';
+const app=document.querySelector('#app'),key='step:two-depth:'+year+':2';
 let s,p,graph,view='home',saved,draft='',began=0,notice='',memoryOnly=false;
 const el=(tag,text='',cls='')=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e};
 function btn(text,click,primary=false){const b=el('button',text,primary?'primary':'');b.type='button';b.onclick=click;return b}
@@ -13,7 +15,7 @@ function link(text,href){const a=el('a',text+' ↗');a.href=href;a.target='_blan
 function fold(title){const e=el('details');e.append(el('summary',title));return e}
 const short=c=>p.family(c).title;
 function load(){
- try{const o=JSON.parse(localStorage.getItem(key));if(o?.s?.v===2&&o.s.log.every(r=>p.q(r.id)&&(p.q(r.id).edition||0)===r.edition))saved=o}
+ try{const o=JSON.parse(localStorage.getItem(key));if(o?.s?.v===2&&(o.s.gradeLevel??5)===year&&o.s.log.every(r=>p.q(r.id)&&(p.q(r.id).edition||0)===r.edition))saved=o}
  catch{memoryOnly=true}
 }
 function save(){
@@ -34,9 +36,10 @@ function readButton(text){
  return b;
 }
 function home(card){
- card.append(el('h1','どこから始めよう？'),el('p','最初の 5 問で分野を一回り。わからないときは、そこで練習できます。時間は競いません。'));
+ if(third)card.append(el('h1','まずは 5問'),el('p','いろいろな もんだいが 1つずつ 出ます。こまったら「おしえて」を おしてね。'));
+ else card.append(el('h1','どこから始めよう？'),el('p','最初の 5 問で分野を一回り。わからないときは、そこで練習できます。時間は競いません。'));
  const range=el('select');range.setAttribute('aria-label','範囲');
- for(const [v,t] of [['yes','小5までの復習'],['no','小5で習うこと']])range.add(new Option(t,v));
+ for(const [v,t] of [['yes','小'+year+'までの復習'],['no','小'+year+'で習うこと']])range.add(new Option(t,v));
  const sync=el('input');sync.type='checkbox';
  const label=el('label');label.append(sync,' この端末の総チェックを参考にする');
  const begin=mode=>{
@@ -46,12 +49,19 @@ function home(card){
    go();
  };
  if(saved)card.append(btn('つづきから',()=>{({s,draft}=saved);go(saved.view==='pause'?'run':saved.view)},true));
+ if(third){
+   card.append(range,el('p'),btn('5問 はじめる',()=>begin('wide'),!saved),readButton('こまったら、おしえてを おしてね。'));
+   const how=fold('ほかの はじめ方');
+   how.append(btn('くわしく 4問ずつ',()=>begin('fine')),el('p','お話は、ほかの もんだいの 前にも ためせます。'),link('お話で ためす','./stories.html'),el('p'),label);
+   card.append(how,el('small','小3の おわりごろの 問題です。きろくは この たんまつだけに のこります。'));return
+ }
+ card.append(link('小3の 5問へ','./three.html'));
  card.append(range,el('p',''),btn('ざっくり 始める',()=>begin('wide'),!saved),el('p','いろいろな分野を一つずつ。途中で休めます。','minor'));
  card.append(btn('くわしく 確かめる',()=>begin('fine')),el('p','6 問ずつ。気になったことを別の問題で見直します。','minor'),label,el('p'),link('小3 お話でためす','./stories.html'),
    el('p','記録はこの端末だけ。共有端末では、終わったら試作の記録を消せます。','minor'),readButton('まずは 5 問。ざっくり始める を押します。わからないときは練習できます。'));
 }
 function take(card,task){
- const q=p.q(task.id),c=p.of.get(q.id),figure=renderQuestionDiagram(q);
+ const q=p.q(task.id),c=p.of.get(q.id),figure=q===combined?{prompt:q.prompt,svg:bar(q)}:renderQuestionDiagram(q);
  const count=s.log.filter(x=>x.stage==='wide').length;
  const title=s.mode==='wide'?'ざっくり':'くわしく';
  card.append(el('small',title+'　この回の '+(s.used+1)+' 問目 ・ 最大 '+s.limit+' 問'));
@@ -67,22 +77,24 @@ function take(card,task){
      input.onchange=()=>{draft=v;save()};l.append(input,' '+(q.labels?.[i]||v));form.append(l);
    });
  }else{
-   const unit=responseUnit(q)||'';
+   const unit=q===combined?q.unit:(responseUnit(q)||'');
    field=el('input');field.autocomplete='off';field.value=draft;field.inputMode=q.format==='fraction'?'text':q.format==='integer'?'numeric':'decimal';
    field.oninput=()=>{draft=field.value;save()};
    const l=el('label');l.append(q.format==='fraction'?'分数で入力（分子 / 分母）':'答えを数字で入力',el('br'),field,' '+unit);form.append(l);
  }
- const send=(reason='')=>{
+ const send=(reason='',teach=false)=>{
    const answer=draft;
    if((!reason||reason==='guess'||reason==='support')&&!answer.trim()){err.textContent='答えを入れるか、保留を選んでください。';return}
    if(!q.choices&&(!reason||['guess','support'].includes(reason))&&q.format==='fraction'&&!/^\d+\s*\/\s*[1-9]\d*$/.test(answer.normalize('NFKC').trim())){err.textContent='分子と分母の間に / を入れます。分母は 1 以上です。';return}
    let r;
    try{r=p.answer(s,q.id,answer,reason,Date.now(),(performance.now()-began)/1000)}catch{err.textContent='入力を確認してください。記録は変わっていません。';return}
-   notice=r.kind==='correct'?(p.status(s,c)==='pair'?'★ 別の問題でもできました。2日後にもう一度。':'○ この問題は正解。'):r.kind==='wrong'?'今回は合いませんでした。':'支援・保留として記録しました。';
+   notice=r.kind==='correct'?(p.status(s,c)==='pair'?'★ 別の問題でもできました。2日後にもう一度。':'○ 前の問題は正解。'):r.kind==='wrong'?'今回は合いませんでした。':'支援・保留として記録しました。';
+   if(teach&&s.offer&&p.reserve(s,c,'repair').length){p.decide(s,'learn');notice='手順を 見てから、べつの 問題を ためします。'}
    draft='';go();
  };
  const ok=el('button',q.choices?'これにする':'答える','primary');ok.type='submit';form.onsubmit=e=>{e.preventDefault();send()};
  form.append(err,ok,btn('わからない・保留',()=>send('unsure')));
+ if(third&&p.reserve(s,c,'repair').length)form.append(btn('おしえて',()=>send('unsure',true)));
  const access=fold('読み方・入力で困ったとき');
  for(const [r,name] of [['reading','文や図が読みづらい'],['input','答えを入れにくい'],['guess','予想で答えた'],['support','助けてもらった']])access.append(btn(name,()=>send(r)));
  card.append(form,readButton([figure.prompt,figure.svg?.getAttribute('aria-label'),q.labels?.join('、')].filter(Boolean).join('。')),btn('ここで休む',()=>go('pause')),access);
@@ -98,20 +110,31 @@ function offer(card){
  card.append(btn('あとで見る',()=>choose('later')),btn('休む',()=>go('pause')));
 }
 function lesson(card){
- const c=s.lesson,f=p.family(c),message=help[c]||f.practice;
- card.append(el('h1',short(c)),el('p','別の例で、やり方を見よう。'),el('aside',message),readButton(message));
+ const c=s.lesson,f=p.family(c),steps=third&&worked[c],message=steps?steps.join(' '):help[c]||f.practice;
+ card.append(el('h1',short(c)),el('p','別の例で、やり方を見よう。'),el('aside',steps?steps[0]:message));
+ if(steps){const fig=illustration(c);if(fig)card.append(fig);card.append(el('p',steps[1]))}
+ card.append(readButton(message));
  const url=practiceUrl(f);
  if(url)card.append(link('道具で練習',url),el('p','別のタブで開きます。終わったらこのタブに戻ります。','minor'));
  card.append(btn('別の問題を自分で解く',()=>{p.leaveLesson(s);notice='';go()},true),btn('休む',()=>go('pause')));
 }
 function summary(card){
  card.append(el('h1','ここまでの記録'),el('p','自分で正解した問題 '+s.log.filter(x=>x.kind==='correct').length+' 問。空いている所は、まだ調べていません。'));
+ if(third){
+   const line=el('div','','tiles');
+   for(const id of p.config.routes[+s.until].sequence.slice(0,5)){
+     const cell=el('div','','tile');
+     cell.append(el('strong',({DFACT:'数と計算',G3CIRCLE:'形',G3B3TICKS:'長さ',G3BAR:'グラフ',G3B2BOX:'お話と式'})[id]),el('span',mark(p.status(s,id))));
+     line.append(cell)
+   }
+   card.append(line,el('p','まだの所は、あとで ためせます。','minor'))
+ }
  const trial=structuredClone(s);p.resume(trial);
- if(p.plan(trial))card.append(btn('くわしく 続ける',()=>{p.resume(s);go()},true));
+ if(p.plan(trial))card.append(btn('くわしく 続ける',()=>{notice='';p.resume(s);go()},true));
  const wide=structuredClone(s);p.resume(wide,'wide');
- if(p.plan(wide))card.append(btn('ざっくりに戻る',()=>{p.resume(s,'wide');go()}));
+ if(p.plan(wide))card.append(btn('ざっくりに戻る',()=>{notice='';p.resume(s,'wide');go()}));
  for(const r of p.deferred(s,Date.now())){
-   const block=el('aside');block.append(el('strong','◇ 今回は省略　'+r.label),el('p',r.why+'ためです。省略した問いは未回答です。'),btn('この問題も解く',()=>{p.request(s,r.omit);go()}));card.append(block);
+   const block=el('aside');block.append(el('strong',(third?'◇ 今回は とばす　':'◇ 今回は省略　')+r.label),el('p',r.why+(third?'からです。2日後に べつの 図で ためせます。':'ためです。省略した問いは未回答です。')),btn('この問題も解く',()=>{p.request(s,r.omit);go()}));card.append(block);
  }
  const untested=graph.filter(x=>p.available(s,x.code)&&p.status(s,x.code)==='unknown');
  if(untested.length){
@@ -122,15 +145,16 @@ function summary(card){
    more.append(select,btn('ここを確かめる',()=>{p.inspect(s,select.value);go()}));card.append(more);
  }
  for(const c of Object.keys(s.due))card.append(el('p',short(c)+'　次の復習 '+new Date(s.due[c]).toLocaleDateString('ja-JP')));
+ if(third)card.append(link('お話を ためす','./stories.html'));
  card.append(btn('終わる',()=>{s=null;view='home';render()}));
 }
 function local(){
- const section=el('section'),last=s.log.at(-1),code=s.lesson||last?.c||'G5B2MULT';
+ const section=el('section'),last=s.log.at(-1),code=s.lesson||last?.c||(third?'DFACT':'G5B2MULT');
  const root=graph.find(x=>x.code===code),near=root.incoming.find(([x,t])=>t==='hard'&&graph.find(y=>y.code===x)?.grade);
- const next=graph.find(x=>x.grade<=5&&x.grade&&x.incoming.some(([c,t])=>c===code&&t==='hard'));
+ const next=graph.find(x=>x.grade<=year&&x.grade&&x.incoming.some(([c,t])=>c===code&&t==='hard'));
  section.append(el('h2','いまのつながり'));
  const box=el('div','','tiles');
- for(const [c,name] of [[near?.[0]||back[code],'もとになる考え'],[code,'いま見たこと'],[next?.code,'次の候補']]){
+ for(const [c,name] of [[near?.[0]||p.config.back[code],'もとになる考え'],[code,'いま見たこと'],[next?.code,'次の候補']]){
    if(!c)continue;
    const st=p.status(s,c),ok=['correct','pair','later'].includes(st);
    const node=el('div','','tile '+(ok?'good':st==='inferred'?'maybe':st==='unknown'?'':'check')+(c===code&&ok?' pop':''));
@@ -159,7 +183,7 @@ function allMap(){
 function render(){
  window.speechSynthesis?.cancel();
  app.replaceChildren();
- const top=el('header');top.append(el('strong','算数ステップ'),el('small','小5 ・ 試作'));app.append(top);
+ const top=el('header');top.append(el('strong','算数ステップ'),el('small','小'+year+' ・ 試作'));app.append(top);
  if(memoryOnly)app.append(el('aside','記録はこの画面だけです。閉じると続きは残りません。'));
  if(s&&notice){const note=el('aside',notice);note.setAttribute('role','status');app.append(note)}
  const card=el('section');app.append(card);
@@ -183,6 +207,6 @@ function render(){
 }
 async function init(){
  const [[seed],g,u,catalog]=await Promise.all([files(['bank.json']),files(grade3BatchFiles),files(upperBatchFiles),fetchJson('catalog.json')]);
- graph=catalog.graph;p=pilot(withPublishedBank(seed,g,u));load();render()
+ graph=catalog.graph;p=pilot(withPublishedBank(seed,g,u),year);load();render()
 }
 init().catch(()=>{app.textContent='教材を開けませんでした。接続を確認して、もう一度開いてください。'});

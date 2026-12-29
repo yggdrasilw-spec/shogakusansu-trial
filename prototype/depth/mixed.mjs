@@ -17,7 +17,7 @@ const data=[
  ['left','SUB',81,'鳥が 18 わ いました。8 わ 飛んでいきました。今は 何わ いますか？','18-8','□+8=18|8+□=18|18-□=8','18+8','今の数|前の数|飛んだ数','前の数から 飛んだ分を のぞく|前の数に 飛んだ分を たす','今 10わ いる|10わ 飛んだ','15-6'],
  ['before','G3B2BOX',81,'鳥が 6 わ 飛んでいきました。今は 13 わ。飛ぶ前は 何わ いましたか？','13+6','□-6=13|□-13=6','13-6','前の数|今の数|飛んだ数','今の数に 飛んだ分を もどす|今の数から 飛んだ分を のぞく','前は 19わ|今は 19わ','18+5'],
  ['share','DIV',164,'28 本の 花を 4 つの 花びんに 同じ数ずつ さします。1 つの 花びんに 何本？','28÷4','□×4=28|4×□=28|□+□+□+□=28','28×4','1つ分の花の数|花びんの数|全部の花の数','4は 花びんの数|4は 1つ分の花の数','1つに 7本|花びんが 7つ','32÷4'],
- ['groups','DIV',164,'花が 30 本。5 本で 1 たば 作ります。何たば できますか？','30÷5','5×□=30|□×5=30','30×5','たばの数|1たばの本数|全部の本数','5本は 1たばの本数|5は はじめから 分かっていた たばの数','6たば できる|6本 あまる','18÷6'],
+ ['groups','DIV',164,'花が 30 本。5 本で 1 たば 作ります。何たば できますか？','30÷5','5×□=30|□×5=30','30×5','たばの数|1たばの本数|全部の本数','5本は 1たばの本数|5は はじめから 分かっていた たばの数','6たば できる|1たばに 6本','18÷6'],
  ['total','MUL',185,'4 人が えんぴつを 5 本ずつ 持っています。みんなで 何本 持っていますか？','5×4','5+5+5+5|□÷4=5|□÷5=4','5+4','全部の本数|人数|1人分の本数','5本が 4人分|人数と 本数を たす','みんなで 20本|1人に 20本','7×4']
 ];
 export function calc(x){
@@ -63,7 +63,39 @@ export const proficiency={channels:['accuracy','mental','written'],minIndependen
 export const examples={
  left:['シールが 8 まい。2 まい使うと、その分へります。8 − 2 ＝ 6 まい がのこります。','鳥が 11 わ。4 わ飛ぶと、11 − 4 ＝ 7 わ です。'],
  before:['2 まい使って 8 まいのこったら、使った分をもどします。8 ＋ 2 ＝ 10 まい が はじめの数です。','4 わ飛んで 7 わいるなら、飛ぶ前は 7 ＋ 4 ＝ 11 わ です。'],
- share:['8 こを 2 人に同じ数ずつ。●●●● ｜ ●●●●　2人に分けた 1人分は 8 ÷ 2 ＝ 4こ。','花 15 本を 3 つの花びんに同じ数ずつ。1つ分は 15 ÷ 3 ＝ 5 本 です。'],
- groups:['8 こを 2 こずつ。●● ｜ ●● ｜ ●● ｜ ●●　2こがいくつ分かを数えます。8 ÷ 2 ＝ 4 ふくろ。','花 15 本を 3 本ずつたばにします。15 ÷ 3 ＝ 5 たば です。'],
- total:['2 こずつ 4 ふくろ。●● ｜ ●● ｜ ●● ｜ ●●　2 ＋ 2 ＋ 2 ＋ 2 ＝ 8。短く書くと 2 × 4 ＝ 8 こ です。','1 人 3 本ずつ 5 人なら、3 × 5 ＝ 15 本 です。']
+ share:['8 こを 2 人に同じ数ずつ。2人に分けた 1人分は 8 ÷ 2 ＝ 4こ。','花 15 本を 3 つの花びんに同じ数ずつ。1つ分は 15 ÷ 3 ＝ 5 本 です。'],
+ groups:['8 こを 2 こずつ。2こがいくつ分かを数えます。8 ÷ 2 ＝ 4 ふくろ。','花 15 本を 3 本ずつたばにします。15 ÷ 3 ＝ 5 たば です。'],
+ total:['2 こずつ 4 ふくろ。2 ＋ 2 ＋ 2 ＋ 2 ＝ 8。短く書くと 2 × 4 ＝ 8 こ です。','1 人 3 本ずつ 5 人なら、3 × 5 ＝ 15 本 です。']
 };
+// Never project a numerical match onto a relationship or a method.
+export function evidence(s,id){
+ const rows=[...s.previous,...s.rows].filter(r=>r.id===id);
+ return Object.fromEntries(phases.map(k=>[k,rows.find(r=>r.step===k)||{id,step:k,result:'unknown'}]));
+}
+export function nextHelp(s,id){
+ const a=evidence(s,id);
+ if(Object.values(a).some(r=>r.hold==='input'||r.hold==='reading'))return 'access';
+ if(a.target.result==='contrast')return 'target';
+ if(a.relation.result==='contrast')return 'relation';
+ if(a.form.result==='review')return 'review';
+ if(a.form.result==='contrast')return 'form';
+ if(a.answer.result==='contrast'&&a.check.result==='contrast')return 'calculation';
+ if(a.meaning.result==='contrast')return 'meaning';
+ return 'open';
+}
+export function pathLabel(s,id){
+ if(s.supported?.includes(id))return '＋ 説明を開いた';
+ const observations=[...(s.previous||[]),...s.rows].filter(r=>r.id===id);
+ if(!observations.length)return id>=5&&s.supported?.includes(id-5)?'説明のあとの 別のお話 ・ まだ':'・ まだ';
+ if(observations.every(r=>r.result==='held'))return 'Ⅱ いまは お休み';
+ if(id>=5&&s.supported?.includes(id-5))return '◇ 説明のあとの 別のお話';
+ return '自分で 試したお話';
+}
+// Only after the five independent expressions are frozen. Do not use the
+// other answers to impute missing dimensions of unselected stories.
+export function focusOne(s,id){
+ if(s.rows.length!==5||s.rows.some(r=>r.step!=='form')||!s.rows.some(r=>r.id===id)||!s.pause)throw Error('not_frozen');
+ const tasks=s.queue.filter(t=>t.id===id);
+ if(tasks.length!==5||tasks.some((t,i)=>t.step!==phases[i+1]))throw Error('incomplete');
+ s.focus=id;s.queue=tasks;s.pause=false;
+}
