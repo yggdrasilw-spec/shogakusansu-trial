@@ -230,14 +230,14 @@
     },
     {
       "grade": 4,
-      "live": false,
+      "live": true,
       "routes": [
         {
           "until": false,
           "sequence": [
             "A",
             "G4DECUNIT",
-            "G4PART",
+            "G4B4DIFF",
             "G4LINE",
             "G4B4ORDER",
             "G4B2DIV",
@@ -252,7 +252,7 @@
           "sequence": [
             "A",
             "G4DECUNIT",
-            "G4PART",
+            "G4B4DIFF",
             "G4LINE",
             "G4B4ORDER",
             "G4B2DIV",
@@ -264,16 +264,31 @@
           "first": 5
         }
       ],
-      "wideCap": 12,
-      "fineCap": 6,
+      "wideCap": 5,
+      "fineCap": 3,
       "softSeconds": [
-        480,
-        300
+        300,
+        210
       ],
-      "repeatEvidence": null,
-      "back": {},
+      "repeatEvidence": [
+        "G4B2DIV"
+      ],
+      "back": {
+        "G4DECUNIT": "G3DUNIT",
+        "G4LINE": "G4B2READ",
+        "G4B4DIFF": "G3B2REL",
+        "G4RULE": "G4B2PAIRS",
+        "G4B2DIV": "G4B2DIVPROP"
+      },
       "rules": [],
-      "extensions": [],
+      "extensions": [
+        "G4B2READ",
+        "G4B2PAIRS",
+        "G4COVARY",
+        "G4B2DIVPROP",
+        "G4B3ANGLE",
+        "G4EQUIV"
+      ],
       "extraIds": []
     },
     {
@@ -399,7 +414,7 @@
     },
     {
       "grade": 6,
-      "live": false,
+      "live": true,
       "routes": [
         {
           "until": false,
@@ -436,16 +451,32 @@
           "first": 5
         }
       ],
-      "wideCap": 12,
-      "fineCap": 6,
+      "wideCap": 5,
+      "fineCap": 3,
       "softSeconds": [
-        480,
-        300
+        300,
+        210
       ],
-      "repeatEvidence": null,
-      "back": {},
+      "repeatEvidence": [
+        "G6FDIV"
+      ],
+      "back": {
+        "G6SUBST": "G4B4ORDER",
+        "G6RSHARE": "G6REQ",
+        "G6HIST": "G6DOT",
+        "G6FDIV": "G6FDIVINT",
+        "G6DIVMEAN": "G6FMULMEAN"
+      },
       "rules": [],
-      "extensions": [],
+      "extensions": [
+        "G6FMULMEAN",
+        "G6DIVMEAN",
+        "G6RSHARE",
+        "G6INV",
+        "G6PAIR",
+        "G6FDIVINT",
+        "G6DOT"
+      ],
       "extraIds": []
     }
   ],

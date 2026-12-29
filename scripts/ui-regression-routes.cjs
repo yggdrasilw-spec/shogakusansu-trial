@@ -25,6 +25,8 @@ module.exports = {
       paths: { math: [...lecture, ...diagnostic], practice } },
     { id: 'diagnostic-evidence', app: 'math', script: 'prototype/checkup-recovery-browser.cjs',
       paths: { math: diagnostic } },
+    { id: 'teacher-demo-grades', app: 'math', script: 'prototype/depth/all-grades-browser.mjs',
+      paths: { math: ['prototype/depth/', 'docs/teacher-demo/', 'scripts/teacher-demo.mjs'] } },
     { id: 'learning-guide', app: 'practice', smoke: true, script: 'tests/neutral-learning-guide-browser.cjs',
       paths: { practice } },
     { id: 'supported-retry', app: 'practice', script: 'tests/measure-exchange-support-browser.cjs', paths: { practice } },

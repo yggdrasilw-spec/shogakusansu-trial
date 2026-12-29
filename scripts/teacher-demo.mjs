@@ -14,7 +14,7 @@ const runtimeFiles = [
   'catalog.json', 'courses.mjs', 'early-content.mjs', 'early-lab.mjs', 'early-pictures.mjs',
   'early.html', 'early.mjs', 'engine.mjs', 'examples.mjs', 'index.html',
   'mixed.mjs', 'order.mjs', 'practice.mjs', 'q.mjs', 'response-feedback.mjs', 'stories.html', 'stories.mjs',
-  'three.html', 'ui.mjs',
+  'three.html', 'ui.mjs', 'upper-guides.mjs', 'upper-stories.mjs', 'upper-visual.mjs', 'upper.html', 'upper.mjs',
 ];
 const bankFiles = [
   'bank.json', 'batches.mjs', 'contrast-items.mjs', 'cross-grade.mjs', 'diagram-data.mjs',

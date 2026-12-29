@@ -18,12 +18,12 @@ const crossRules=['G3B3BARREAD-1','G3B3BARSCALE-1'].map((omit,i)=>({
 }));
 export const back3={DFACT:'KUKU',G3B3TICKS:'LENDIFF',G3BAR:'G3B3BARREAD',G3B2BOX:'ADDUNDO',G3DUNIT:'G3DMEAN',G3FSUM:'G3FUNIT',G3B2REM:'DIV',G3B2ELAP:'TIMEU',G3B2SCALE:'G3B3BARSCALE'};
 export const tracks=[1,2,3,4,5,6].map(grade=>({
- grade,live:grade<=3||grade===5,
+ grade,live:true,
  routes:[false,true].map(until=>({until,sequence:prefix(grade,until),first:5})),
- wideCap:grade<=3?5:12,fineCap:grade<=2?3:grade===3?4:6,softSeconds:grade<=2?[210,150]:grade===3?[240,180]:[480,300],
- repeatEvidence:grade<=2?['NCOUNT','T','B']:null,
- back:grade===1?{MATCH:'NCOUNT',PICT:'NCOUNT',LENDIFF:'ALIGN',SUB:'MATCH',ADD:'NCOUNT'}:grade===2?{PLACE:'T',CHARTCOPY:'PICT',ADDUNDO:'SUB',MUL:'EQSETS',B:'TEN',CAPCAL:'CAPUNIT',LENMM:'LENDIFF'}:grade===3?back3:grade===5?earlier:{},rules:grade===3?crossRules:grade===5?five:[],
- extensions:grade===1?['SUB','CLOCKH','TEN','PICTEQ']:grade===2?['LENMM','TIMEU','MUL','B','EQSETS','MULREAD','CAPUNIT']:grade===3?['DIV','G3B2REM','G3B2ELAP','G3B2SCALE']:[],
+ wideCap:grade===5?12:5,fineCap:grade===3?4:grade===5?6:3,softSeconds:grade<=2?[210,150]:grade===3?[240,180]:grade===5?[480,300]:[300,210],
+ repeatEvidence:grade<=2?['NCOUNT','T','B']:grade===4?['G4B2DIV']:grade===6?['G6FDIV']:null,
+ back:grade===1?{MATCH:'NCOUNT',PICT:'NCOUNT',LENDIFF:'ALIGN',SUB:'MATCH',ADD:'NCOUNT'}:grade===2?{PLACE:'T',CHARTCOPY:'PICT',ADDUNDO:'SUB',MUL:'EQSETS',B:'TEN',CAPCAL:'CAPUNIT',LENMM:'LENDIFF'}:grade===3?back3:grade===5?earlier:grade===4?{G4DECUNIT:'G3DUNIT',G4LINE:'G4B2READ',G4B4DIFF:'G3B2REL',G4RULE:'G4B2PAIRS',G4B2DIV:'G4B2DIVPROP'}:{G6SUBST:'G4B4ORDER',G6RSHARE:'G6REQ',G6HIST:'G6DOT',G6FDIV:'G6FDIVINT',G6DIVMEAN:'G6FMULMEAN'},rules:grade===3?crossRules:grade===5?five:[],
+ extensions:grade===1?['SUB','CLOCKH','TEN','PICTEQ']:grade===2?['LENMM','TIMEU','MUL','B','EQSETS','MULREAD','CAPUNIT']:grade===3?['DIV','G3B2REM','G3B2ELAP','G3B2SCALE']:grade===4?['G4B2READ','G4B2PAIRS','G4COVARY','G4B2DIVPROP','G4B3ANGLE','G4EQUIV']:grade===6?['G6FMULMEAN','G6DIVMEAN','G6RSHARE','G6INV','G6PAIR','G6FDIVINT','G6DOT']:[],
  extraIds:grade===5?extras:[]
 }));
 export function course(grade){

@@ -23,7 +23,7 @@ export function pilot(bank,gradeLevel=5){
    const item=q(id),c=of.get(id);
    if(!item||!['','input','reading','unsure','support','guess'].includes(reason))throw Error('invalid_input');
    // Asking to see an example before attempting is not a scored answer.
-   if(gradeLevel<=2&&reason==='support'&&!value)return {kind:'help',reason,matches:[]};
+   if(config.repeatEvidence&&reason==='support'&&!value)return {kind:'help',reason,matches:[]};
    if(item===combined){
      const x=String(value).normalize('NFKC').trim();
      if(!reason&&!/^\d+$/.test(x))throw Error('invalid_input');
@@ -110,7 +110,7 @@ export function pilot(bank,gradeLevel=5){
    const candidates=[...s.bookmarks,...s.broad,...extra,...rules.map(r=>r.omit)];
    for(const id of candidates){
      if(!allowed(s,of.get(id))||seen(s,id))continue;
-     if(gradeLevel<=2&&s.history?.recent.includes(of.get(id))&&s.due[of.get(id)]>now&&!trail(s,of.get(id)).length)continue;
+     if(config.repeatEvidence&&s.history?.recent.includes(of.get(id))&&s.due[of.get(id)]>now&&!trail(s,of.get(id)).length)continue;
      const rule=ruleFor(id);
      if(rule&&decision(s,rule,now)==='defer')continue;
      return node(id,'fine',rule?'省略せず、この内容を直接確認':'まだ見ていない内容を確認');
@@ -197,7 +197,7 @@ export function pilot(bank,gradeLevel=5){
      enqueue(s,fresh);
    }else if(action==='later'){
      if(branch)s.focus.push(branch);
-     else if(!(gradeLevel<=3&&['held','help'].includes(o.kind))&&!['probe','access'].includes(s.log.at(-1)?.stage))s.focus.push(...reserve(s,c,'fresh'));
+     else if(!(gradeLevel!==5&&['held','help'].includes(o.kind))&&!['probe','access'].includes(s.log.at(-1)?.stage))s.focus.push(...reserve(s,c,'fresh'));
    }else throw Error('action');
    s.offer=null;
  }

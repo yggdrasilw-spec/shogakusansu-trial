@@ -128,8 +128,8 @@
       "sha256": "17c293185eedd807356b65781a30c7e406baea268aeb118b1537eddd146e7850"
     },
     "courses.mjs": {
-      "bytes": 4357,
-      "sha256": "ed20e484ba8e08aee54f3aa527ab1cbfd021e23a5bdd5ae548f49be2f1997a49"
+      "bytes": 4777,
+      "sha256": "bc55e57b8244e7f865837dafa7b58f809dcdcf22d31257e5efa7edac45cf9493"
     },
     "early-content.mjs": {
       "bytes": 8805,
@@ -152,8 +152,8 @@
       "sha256": "a8195037cc79df0403acf71322e97a0b3d9f43491fa973e550a6610827a0fe81"
     },
     "engine.mjs": {
-      "bytes": 14149,
-      "sha256": "1170e1976a4d40f721c72940f6fc4617515a4ecf54f508c02c4269a5be3e8913"
+      "bytes": 14166,
+      "sha256": "c8c3f1543dd44b6f4b3c89b8414f1ec2652008185ad68063c992aa5dcc3354f2"
     },
     "examples.mjs": {
       "bytes": 4992,
@@ -168,8 +168,8 @@
       "sha256": "1914675029c0b9f07edb1754f54d98474444c01d41cee1b2920fd39bf1c29ead"
     },
     "order.mjs": {
-      "bytes": 4576,
-      "sha256": "57938ba4e62c1920ce695a4d25f409dccbdf06851849c2024276e3afc1b26949"
+      "bytes": 4580,
+      "sha256": "9199822556e7c96dd9f38c882804f73a822757e4fce7d0ca8a1130a025badaf1"
     },
     "practice.mjs": {
       "bytes": 2802,
@@ -198,6 +198,26 @@
     "ui.mjs": {
       "bytes": 15680,
       "sha256": "ca3b1adafddbe796ab80619b1d43df825a07d2c71ac2643cc8b63ec0d2604f9b"
+    },
+    "upper-guides.mjs": {
+      "bytes": 9485,
+      "sha256": "268a82286d6b9bc178daef62bcc626fd8a3ab568e73c9dca501b462b726f033d"
+    },
+    "upper-stories.mjs": {
+      "bytes": 8550,
+      "sha256": "d729f1644bede4e3e70b9ab168db0485f558b0162bc3e2b66054052f967e0112"
+    },
+    "upper-visual.mjs": {
+      "bytes": 4721,
+      "sha256": "3fc532726a85c7d87b19d2ad704100517aebdddf3520eb36555153cb8b348ce2"
+    },
+    "upper.html": {
+      "bytes": 3022,
+      "sha256": "3b4511134267a6e5b853112e8320c50e61c6bde195a68284ce72b13a67ee6207"
+    },
+    "upper.mjs": {
+      "bytes": 18889,
+      "sha256": "cc989dd65805231f9c477afc4d65c5bb0b18ddd37976d306533b99b967f8194b"
     }
   }
 }

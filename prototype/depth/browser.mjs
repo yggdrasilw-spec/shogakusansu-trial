@@ -84,7 +84,7 @@ try{
    await p.goto(lobby);
    await p.getByRole('heading',{name:'教員向け 算数診断デモ'}).waitFor();
    const links=await p.getByRole('main').locator('a').evaluateAll(a=>a.map(link=>link.href));
-   assert.deepEqual(links,[lobby+'depth/early.html?g=1',lobby+'depth/early.html?g=2',lobby+'depth/three.html',lobby+'depth/stories.html',base]);
+   assert.deepEqual(links,[lobby+'depth/early.html?g=1',lobby+'depth/early.html?g=2',lobby+'depth/three.html',lobby+'depth/stories.html',lobby+'depth/upper.html?g=4',base,lobby+'depth/upper.html?g=6']);
    assert.match(await p.locator('meta[name=robots]').getAttribute('content'),/noindex/);
    await shot('teacher-demo-entry');
    await p.getByRole('link',{name:'小5の粗・精密診断'}).tap();
