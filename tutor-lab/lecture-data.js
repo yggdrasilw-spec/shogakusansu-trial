@@ -196,5 +196,9 @@ const shows=[
  ["chopack","n4-oku-cho","億を 集めて 兆へ","1万こで ひと組","tb-n4-oku-cho","large-numbers/2",[[1,0],[1,3],[2,3]],"1億の札を2500枚ずつ4箱で1兆。余りの億を含めて逆向きにも読む。","位取り表 #21 gatherDigits / GradeFourLarge.units"],
  ["beamfive","o3-soroban","はりに よった 玉","上の 玉は 5","tb-o3-soroban","soroban-g3/1",[[0,3],[0,8],[2,8]],"同じ3個の下玉に上玉を寄せて5を足す。十の位だけ2を足すと20増える。","SorobanData.move / sb-rod / 5のまとまり"],
  ["beamdecimal","o4-soroban","そろばんで 小数を 読む","小数点の 右","tb-o4-soroban","soroban-g4/3",[[0,0,7],[0,7,0],[1,0,7]],"同じ7でも寄せる軸で0.07と0.7になる。何も寄せない軸は0。","SorobanData.board / placeName / hundredths"],
+ ["plotday","d4-line-create","表から 点を 打つ","日と 数の 出会う ところ","tb-d4-line-create","line-graph/1",[[1,6],[2,6],[2,0]],"曜日の縦線と数の横線が出会う場所に点を打つ。ボール2個で1目盛りを作り、0個も点で残す。","一次関数ラボ plotLab / GradeFourLineGraph.plotStep"],
+ ["tickread","d4-line-read","目もりと 点の 高さ","同じ 高さでも","tb-d4-line-read","line-graph/6",[[1],[2],[3]],"同じ3目盛りが何個になるか、1目盛りの数を変え、点から左へ戻る。","一次関数ラボ renderLab / GradeFourLineGraph.tick"],
+ ["twinlines","d4-multiseries","2本の 線を くらべる","同じ 日で くらべる","tb-d4-multiseries","line-graph/9",[[2],[8],[6]],"火曜日に絞って丸と四角を読む。2列のボールを対応させ、差と同じ数を示す。","GradeFourLineGraph.second / record-scenes.dayriseStory"],
+ ["startstep","r4-linegraph-relation","点に 合う 式","はじめと 1回分","tb-r4-linegraph-relation","line-graph/13",[[2,1],[2,2],[0,2]],"カードの初期枚数と毎回の追加を分離し、0回、1回、2回の点と式の対応を示す。","一次関数ラボ rate / GradeFourLineGraph.relation"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows

@@ -310,6 +310,10 @@ const variants={
  chopack:{"name":"億で 数える","heading":"兆を ほどく","base":"okutrade","reason":"兆の右を詰めるときは、4けたの箱を億の枚数へ読み替える。"},
  beamfive:{"name":"まるで 見る","heading":"上の 玉を ほどく","base":"beamfive","reason":"上玉も1個と数える時は丸5個の束に置き直す。"},
  beamdecimal:{"name":"ますで 見る","heading":"1を 100ますに","base":"beamfive","reason":"0.07と0.7を混同するときは、7ますと7列を見比べる。"},
+ plotday:{"name":"玉で 見る","heading":"2こで 1目もり","base":"dayrise","reason":"高さが合わない時は、2個入りを積んで上端に点を置く。"},
+ tickread:{"name":"組で 数える","heading":"1目もりの 中","base":"plotday","reason":"線の本数を読む時は、間を一組として玉に置き換える。"},
+ twinlines:{"name":"玉で 比べる","heading":"ペア","base":"tickread","reason":"一番高い点を選ぶ時は、火曜日だけ取り出して1対1で並べる。"},
+ startstep:{"name":"点で 見る","heading":"0回の 点から","base":"tickread","reason":"初めの枚数を忘れる時は、0回の点から右に1回分進め、縦に増えた分をたどる。"},
  patchwork:{"name":"しかくで みる","heading":"あいた ところ","base":"patchwork","reason":"ななめの辺の向きが難しい時は四角でへこみや穴を埋める。"},
  loopside:{"name":"ひらいた 線で 見る","heading":"はしと はし","base":"patchwork","reason":"線の本数だけで決める時は最後の辺をつないで閉じる。"},
  papercorner:{"name":"へんで 見る","heading":"本数と 長さ","base":"loopside","reason":"直角だけで決めてしまう時は辺の数と長さを見比べる。"},
@@ -510,6 +514,10 @@ function sequence(show,index,alt){
   case 'chopack':return chopackStory(value,alt)
   case 'beamfive':return beamfiveStory(value,alt)
   case 'beamdecimal':return beamdecimalStory(value,alt)
+  case 'plotday':return plotdayStory(value,alt)
+  case 'tickread':return tickreadStory(value,alt)
+  case 'twinlines':return twinlinesStory(value,alt)
+  case 'startstep':return startstepStory(value,alt)
   case 'patchwork':return patchworkStory(value,alt)
   case 'loopside':return loopsideStory(value,alt)
   case 'papercorner':return papercornerStory(value,alt)
