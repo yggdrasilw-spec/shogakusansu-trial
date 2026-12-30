@@ -246,5 +246,8 @@ const shows=[
  ["floorpin","g4-position-coordinate","点の 位置を 表す","横・たて・高さ","tb-g4-position-coordinate","solid-space/8",[[2,1,1],[2,1,3],[2,3,1]],"ゆかの点まで進み、そこから高さを読む。上から同じに見える2点を比べる。","taiseki_koushiki.project / grade-four-solids.positionTask"],
  ["axisgap","g6-symmetry-properties","軸までの 長さ","直角に 数える","tb-g6-symmetry-properties","shape-symmetry/2",[[0,3,5],[0,3,0],[1,3,5]],"元の点から対称軸までを数え、反対側へ同じ長さを移す。","grade6-geometry-data.mirror / grade6-geometry-app.coordinateControls"],
  ["foldspin","g6-symmetry","折る・半回転する","二つを 別々に 試す","tb-g6-symmetry","shape-symmetry/7",[[0],[1],[2]],"同じ図に折り返しと半回転をそれぞれ試す。両方当てはまる長方形も示す。","shikitsume_art.rot180_point / grade6-geometry-data.classify"],
+ ["tenshift","n3-times10","整数を 10倍","10組を まとめる","s3-times10","multiply/9",[[13],[23],[20]],"10組を横に並べ、束とばらのそれぞれを新しい位にまとめる。","10bai.buildStepsMultiply / multiply-app.placeBoard"],
+ ["betweenprod","o3-estimate","かけ算の 見当","左右の 十で はさむ","tb-o3-estimate","grade-three-operations/4",[[24,2],[27,2],[27,3]],"左右の十と真ん中の数を同じ倍にする。積は両端の積の間にある。","ookii_kazu_lab.miniConceptLineHTML / grade-three-operation-model.estimate"],
+ ["unitquot","o4-div-properties","束で わり算","商と あまり","tb-o4-div-properties","division-column/11",[[8,4,10],[9,4,10],[9,4,100]],"同じ大きさの束で考え、商と残った束の元の量を分ける。","waru_zero_keshi.group, renderChips / grade-four-division.invariant"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows

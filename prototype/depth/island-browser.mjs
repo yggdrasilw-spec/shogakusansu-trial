@@ -127,14 +127,14 @@ try{
  await shot('island-six');await p.setViewportSize({width:320,height:650});
  await btn('先生・大人の 系統図').press('Space');
  await p.locator('select').selectOption('G6FDIV');await shot('island-small');
- const newFilms={...{"KEEP":"stonepath","ATTRIBUTE":"whattool","BOXPAREN":"innercard","G4B4REFLECT":"restorecheck","G5B3CYCLE":"votesteps","G5B3PROBLEM":"canask","G5B3PLAN":"fairtime","G5B3ANALYZE":"chooseview","G4B2REASON":"twobounds","G3B3SPHERE":"sphereview","PARTS":"inout","SHAREEQ":"dishturn","UNITPACK":"fullset","ADDEST":"nearsum","G3B3EXPR":"readmove","G3B3UNDO":"rewindtwo","G4B3POS":"floorpin","G6AXIS":"axisgap","G6SYM":"foldspin"},G6SCALE:'gridzoom',G6CORR:'edgezoom',G6SURVEY:'mapwalk',G6RSCALE:'mapback',
+ const newFilms={...{"KEEP":"stonepath","ATTRIBUTE":"whattool","BOXPAREN":"innercard","G4B4REFLECT":"restorecheck","G5B3CYCLE":"votesteps","G5B3PROBLEM":"canask","G5B3PLAN":"fairtime","G5B3ANALYZE":"chooseview","G4B2REASON":"twobounds","G3B3SPHERE":"sphereview","PARTS":"inout","SHAREEQ":"dishturn","UNITPACK":"fullset","ADDEST":"nearsum","G3B3EXPR":"readmove","G3B3UNDO":"rewindtwo","G4B3POS":"floorpin","G6AXIS":"axisgap","G6SYM":"foldspin","SHIFT":"tenshift","G3B3EST":"betweenprod","G4B2DIVPROP":"unitquot"},G6SCALE:'gridzoom',G6CORR:'edgezoom',G6SURVEY:'mapwalk',G6RSCALE:'mapback',
    G6LETTER:'boxletter',G6SUBST:'insertcard',G6PAIR:'pairflags',G6LIST:'listcheck'};
  const before=(await state()).a;
  for(const [code,film] of Object.entries(newFilms)){
    await p.locator('select').selectOption(code);
    assert.equal(await p.locator('.tools a').first().getAttribute('href'),
      'https://yggdrasilw-spec.github.io/shogakusansu-trial/tutor-lab/#watch/'+film);
-   const goal={"KEEP":"keep-count/1","ATTRIBUTE":"what-measure/1","BOXPAREN":"parentheses-box/1","G4B4REFLECT":"subtraction-check/1","G5B3CYCLE":"stat-study-steps/1","G5B3PROBLEM":"stat-questions/1","G5B3PLAN":"fair-study-plan/1","G5B3ANALYZE":"stat-record-analysis/1","G4B2REASON":"rounding/15","G3B3SPHERE":"circle/8","PARTS":"group/4","SHAREEQ":"share-equally/1","UNITPACK":"make-units/1","ADDEST":"g2-add-estimate/1","G3B3EXPR":"grade-three-operations/2","G3B3UNDO":"grade-three-operations/1","G4B3POS":"solid-space/8","G6AXIS":"shape-symmetry/2","G6SYM":"shape-symmetry/7"}[code];
+   const goal={"KEEP":"keep-count/1","ATTRIBUTE":"what-measure/1","BOXPAREN":"parentheses-box/1","G4B4REFLECT":"subtraction-check/1","G5B3CYCLE":"stat-study-steps/1","G5B3PROBLEM":"stat-questions/1","G5B3PLAN":"fair-study-plan/1","G5B3ANALYZE":"stat-record-analysis/1","G4B2REASON":"rounding/15","G3B3SPHERE":"circle/8","PARTS":"group/4","SHAREEQ":"share-equally/1","UNITPACK":"make-units/1","ADDEST":"g2-add-estimate/1","G3B3EXPR":"grade-three-operations/2","G3B3UNDO":"grade-three-operations/1","G4B3POS":"solid-space/8","G6AXIS":"shape-symmetry/2","G6SYM":"shape-symmetry/7","SHIFT":"multiply/9","G3B3EST":"grade-three-operations/4","G4B2DIVPROP":"division-column/11"}[code];
    if(goal)assert.ok((await p.locator('.tools a').last().getAttribute('href')).endsWith('via=map#'+goal));
    else assert.match(await p.locator('.tools a').last().getAttribute('href'), /via=map#(?:scale-drawings[/](3|5|7)|letter-expressions[/][12]|counting-cases[/][45])$/);
  }
