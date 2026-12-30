@@ -90,7 +90,7 @@ const shows=require('./lecture-data.js'),out=path.resolve(__dirname,'../../sansu
   for(let k=0;k<20&&!await p.locator('#follow').isVisible();k++)await p.locator('#filmNext').press('Enter')
   await p.waitForSelector('#follow')
   const solo={twobounds:'#rounding/16',sphereview:'#circle/9'}[g.id]
-  if(["reachsix","picksum","whichleft","blanktime"].includes(g.id))assert.equal(await p.locator('#follow a[href^="../?topic="]').count(),0)
+  if(["reachsix","picksum","whichleft","blanktime","pricecard","everybox"].includes(g.id))assert.equal(await p.locator('#follow a[href^="../?topic="]').count(),0)
   else if(solo)assert.equal(new URL(await p.locator('#follow').getByRole('link',{name:'じぶんで たしかめる'}).getAttribute('href'),p.url()).hash,solo)
   else assert.equal(await p.locator('#follow a[href^="../?topic="]').getAttribute('href'),'../?topic='+(g.id==='tenthex'?'s3-dec-sub':g.topic))
   assert.deepEqual(await events(),previous)

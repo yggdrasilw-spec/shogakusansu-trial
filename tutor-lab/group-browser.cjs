@@ -41,7 +41,7 @@ const server=require('./preview.cjs')()
   console.log('PASS audio/restore/independent',g.id,g.topic)
   continue
  }
- if(["reachsix","picksum","whichleft","blanktime"].includes(g.id)){
+ if(["reachsix","picksum","whichleft","blanktime","pricecard","everybox"].includes(g.id)){
   const direct=new URL(await p.locator('#follow a[href$="#'+g.route+'"]').getAttribute('href'),p.url())
   assert.equal(direct.searchParams.get('topic'),g.topic)
   // Reset voice and per-page play events before the next hash-only navigation.

@@ -198,12 +198,12 @@
       "sha256": "1cf5288b252f0bab2b9022c87077303e695c8b5c78ea7d9a7df3e070ec491ea1"
     },
     "island-links.json": {
-      "bytes": 67671,
-      "sha256": "33100ab3ec9ced30dd7c29ed03ee1958a6ee753450d856254a863632ab7edacf"
+      "bytes": 67633,
+      "sha256": "250c0ad729247deec613933670136b912066b59dd0962a4ab49486131206b5a4"
     },
     "island-model.mjs": {
-      "bytes": 41245,
-      "sha256": "4643f8f2581dea6aa3db850cb1b6ef3fd8b4db5e34ed82cab03c5a0ea60cf0de"
+      "bytes": 41300,
+      "sha256": "1675ec4d01f63c2830809538979ac8c9c08fc628b850c018e5417401b86fd56f"
     },
     "island-ui.mjs": {
       "bytes": 18082,

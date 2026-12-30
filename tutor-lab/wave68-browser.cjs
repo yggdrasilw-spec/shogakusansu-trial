@@ -98,8 +98,8 @@ const {exerciseSteps}=require(path.resolve(process.env.LECTURE_PRACTICE_ROOT,'db
    assert.equal(new URL(p.url()).searchParams.get('topic'),g.topic)
    assert.equal(new URL(await p.locator('.lesson-db a').getAttribute('href')).searchParams.get('topic'),g.topic)
    if(process.env.QTY68_SHOTS)await p.screenshot({path:process.env.QTY68_SHOTS+'/exercise68-'+index+'.png'})
-   if(g.id==='everybox')await p.tap('#g4next-trace')
-   else {await p.tap('#g4-tool');await p.tap('#g4-mark')}
+   for(let n=0;n<3;n++)await p.tap('[data-action="intro"]')
+   await p.tap(g.id==='everybox'?'[data-action="dcopen-0"]':'[data-action="dcprice-1"]')
    await p.locator('a[href*="return=practice"]').tap()
    await p.waitForSelector('#follow')
    assert.equal(await p.locator('#filmCaption').innerText(),last)

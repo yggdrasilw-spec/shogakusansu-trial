@@ -29,8 +29,8 @@ const server=require('./preview.cjs')()
   if(id==='everybox')assert.equal(await p.locator('a[href$="#watch/times"]').count(),1)
 
 
-  const route={"G4B4MODEL":"calculation-rules/6","G4B4FORM":"area-measure/3"}[code]
-  assert.equal(await p.locator('a[href$="#'+route+'"]').count(),0)
+  const route={"G4B4MODEL":"g4-every-box/1","G4B4FORM":"g4-buy-now/1"}[code]
+  assert.equal(await p.locator('a[href$="#'+route+'"]').count(),1)
 
   const before=await state()
   assert.equal(before.answers.at(-1).reason,'hint')

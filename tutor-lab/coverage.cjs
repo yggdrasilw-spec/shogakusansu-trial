@@ -15,7 +15,7 @@ const {exerciseSteps,gradeOneGoal}=require(path.resolve(practice||resolve('../..
 const worked=table(resolve('../WORKED-EXAMPLE-ASSETS.tsv'))
 const ids=graph.nodes.filter(n=>n.active&&n.kind==='concept').map(n=>n.id)
 assert.deepEqual(ids.sort(),original.map(r=>r.概念ID).sort())
-assert.deepEqual([ids.length,exerciseSteps.length,worked.length,cards.length,units.length],[260,945,281,114,112])
+assert.deepEqual([ids.length,exerciseSteps.length,worked.length,cards.length,units.length],[260,947,281,114,112])
 const plans={
  pourleft:"整数を忘れたとき、長い目盛りから端数の分だけ進む。",
  tenthex:"10枚を1に戻せないとき、1を通る数直線で着地点を見る。",
@@ -559,7 +559,7 @@ const rows=original.map(r=>{
   else assert(routes.includes(card.route),id+' '+routes)
  }
  const assets=(r.ポートフォリオ既存対応.match(/app-\d+/g)||[]).filter(k=>cards.some(c=>c.カードID===k))
- const focused=stories.find(c=>targeted.has(c.id))
+ const focused=stories.find(c=>targeted.has(c.id)||["everybox","pricecard"].includes(c.id))
  return [id,group.map(w=>w.label).join(' / ')||r.診断系列,status,edges('hard'),edges('support'),topics.join(' '),(focused?routes.filter(k=>focused.id==='twobounds'?['rounding/15','rounding/16'].includes(k):focused.id==='sphereview'?['circle/8','circle/9'].includes(k):k.split('/')[0]===focused.route.split('/')[0]):routes).join(' '),focused?.route||goal?.route||r.明記された診断練習入口,assets.join(' '),field(c=>c.id),field(c=>c.source),field(c=>c.route),field(c=>c.purpose),field(c=>plans[c.id]),stories.length?'学習効果未検証':!topics.length?'固有の確認先を要照合':!routes.length?'固有の練習先を要照合':!assets.length?'専用の説明部品を要探索':'動作・誤概念との対応を要精査',...[0,1,2].map(i=>field(c=>variations[c.id]?.[i]))]
 })
 console.log(hist)
