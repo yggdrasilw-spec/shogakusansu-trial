@@ -50,9 +50,12 @@ function stepFor(f,g){
  if(!g.practice)return '';
  const [href,name]=g.practice,url=new URL(href),id=url.hash.slice(1);
  assert.equal(url.origin+url.pathname,'https://yggdrasilw-spec.github.io/sansu-hitotsuzutsu/');
- assert.equal(url.searchParams.get('topic'),f.topic);
+ const owned=registry.gradeOneGoal?.(f.code,f.target);
+ const topic=owned?.topic||f.topic;
+ if(owned)assert.equal(id,owned.route);
+ assert.equal(url.searchParams.get('topic'),topic);
  assert.equal(url.searchParams.get('via'),'map');
- assert.ok(registry.exerciseSteps.some(([k,t,...topics])=>k===id&&t===name&&topics.includes(f.topic)),f.code+' '+id);
+ assert.ok(registry.exerciseSteps.some(([k,t,...topics])=>k===id&&t===name&&topics.includes(topic)),f.code+' '+id);
  return id
 }
 function returnPath(p,f,a){

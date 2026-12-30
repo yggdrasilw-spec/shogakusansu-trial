@@ -255,8 +255,8 @@
   "G5B4PROPASSUME":{"practice":["https://yggdrasilw-spec.github.io/sansu-hitotsuzutsu/?topic=tb-r5-proportional-assumption&via=map#simple-proportion/6","同じ増え方でも比例するか"],"films":["startgift"],"names":["はじめの シール ・ 同じずつ ふえても"]},
   "G5B4SPEED":{"practice":["https://yggdrasilw-spec.github.io/sansu-hitotsuzutsu/?topic=tb-r5-speed-three&via=map#unit-speed/8","道のりと 速さから 時間を 求める"],"films":["triptime"],"names":["何秒で つくのかな ・ 1秒の 道のりを 数える"]},
   "G5B4EXPRREAD":{"practice":["https://yggdrasilw-spec.github.io/sansu-hitotsuzutsu/?topic=tb-x5-expression-read-general&via=map#simple-proportion/9","式の 数と 場面を むすぶ"]},
-  "XGADD":{},
-  "XGSUB":{},
-  "XGSUMDIFF":{},
-  "XGEXPR":{}
+  "XGADD":{"practice":["https://yggdrasilw-spec.github.io/sansu-hitotsuzutsu/?topic=o1-add-meaning&via=map#combine/6","ぜんぶに はいる ぶんを えらぶ"],"goal":"o1-add-meaning","related":["together","あわせて いくつ ・ つづきから かぞえる"]},
+  "XGSUB":{"practice":["https://yggdrasilw-spec.github.io/sansu-hitotsuzutsu/?topic=o1-sub-meaning&via=map#which-subtraction-part/1","のこり・ちがい・たりない ぶん"],"goal":"o1-sub-meaning","related":["takeout","とった あとに のこる かず ・ とった かずと のこり"]},
+  "XGSUMDIFF":{"practice":["https://yggdrasilw-spec.github.io/sansu-hitotsuzutsu/?topic=n1-number-as-sumdiff&via=map#make-same-number/1","おなじ かずを たし算と ひき算で"],"goal":"n1-number-as-sumdiff","related":["inout","ぜんぶと のこり ・ わくの そと"]},
+  "XGEXPR":{"practice":["https://yggdrasilw-spec.github.io/sansu-hitotsuzutsu/?topic=o1-addsub-expression&via=map#which-equation-part/1","□は おはなしの どの かず？"],"goal":"o1-addsub-expression","related":["storysign","しきから おはなしへ ・ いれる と とりだす"]}
 }

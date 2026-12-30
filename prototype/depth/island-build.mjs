@@ -34,10 +34,17 @@ export function register({html,tsv}=sources()){
  for(const f of bank.families){
    const r=rows[f.code]={};
    const direct={...{"KEEP":"keep-count/1","ATTRIBUTE":"what-measure/1","BOXPAREN":"parentheses-box/1","G4B4REFLECT":"subtraction-check/1","G5B3CYCLE":"stat-study-steps/1","G5B3PROBLEM":"stat-questions/1","G5B3PLAN":"fair-study-plan/1","G5B3ANALYZE":"stat-record-analysis/1","G4B2REASON":"rounding/15","G3B3SPHERE":"circle/8","PARTS":"group/4","SHAREEQ":"share-equally/1","UNITPACK":"make-units/1","ADDEST":"g2-add-estimate/1","G3B3EXPR":"grade-three-operations/2","G3B3UNDO":"grade-three-operations/1"},ADDSWAP:'g2-inverse-parts/1',G3B2KM:'measure-length/6'}[f.code];
-   const step=direct?links.exerciseSteps.find(([id,,...topics])=>id===direct&&topics.includes(f.topic)):resolvedPracticeStep(f,links);
-   if(step&&links.exerciseSteps.some(([id,,...topics])=>id===step[0]&&topics.includes(f.topic))){
-     const url=new URL(links.appUrl(step[0],f.topic));
+   const primary=links.gradeOneGoal?.(f.code,f.target);
+   const topic=primary?.topic||f.topic;
+   const step=primary?.step || (direct?links.exerciseSteps.find(([id,,...topics])=>id===direct&&topics.includes(f.topic)):resolvedPracticeStep(f,links));
+   if(step&&links.exerciseSteps.some(([id,,...topics])=>id===step[0]&&topics.includes(topic))){
+     const url=new URL(links.appUrl(step[0],topic));
      url.searchParams.set('via','map');r.practice=[url.href,step[1]]
+   }
+   if(primary&&r.practice){
+     if(!titles.has(primary.lecture))throw Error('unknown related lecture '+primary.lecture);
+     r.goal=primary.topic;
+     r.related=[primary.lecture,titles.get(primary.lecture)];
    }
    const films=sets.get(f.target);
    if(films.length){r.films=films;r.names=films.map(x=>titles.get(x))}

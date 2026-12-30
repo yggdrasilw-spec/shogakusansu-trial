@@ -140,6 +140,23 @@ try{
  }
  assert.deepEqual((await state()).a, before);
 
+ const goals=createRequire(import.meta.url)('../../docs/sansu-db-links.js').gradeOneGoals;
+ for(const [code,goal] of Object.entries(goals)){
+   await p.locator('select').selectOption(code);
+   const practice=p.locator('.tools a[href$="#'+goal.route+'"]');
+   const url=new URL(await practice.getAttribute('href'));
+   assert.equal(url.searchParams.get('topic'),goal.topic);
+   assert.equal(url.searchParams.get('via'),'map');
+   await p.locator('.tools a[href$="#watch/'+goal.lecture+'"]').waitFor();
+   const opened=p.context().waitForEvent('page');
+   await practice.tap();
+   await (await opened).close();
+   const after=(await state()).a;
+   assert.deepEqual(after.log,before.log);
+   assert.deepEqual(after.due,before.due);
+   assert.deepEqual([after.events.at(-1).type,after.events.at(-1).via,after.events.at(-1).c],['visit','practice',code]);
+ }
+
  await start(1);await tap('おしえて');await tap('つぎへ');
  await p.getByRole('heading',{name:'やりかたを 見よう'}).waitFor();
  const learned=(await state()).a;

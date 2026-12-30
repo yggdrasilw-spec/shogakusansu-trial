@@ -147,7 +147,7 @@ export function showMap({s,p,net,links,save,page,render,el,add,b,line,title,acti
    if(p?.family(n.code))return portfolioGuide(p,a,n.code,entry,state(n.code).key);
    return {why:p?'この回の はんいの 外です。':'ちずだけ 見られます。',
      relatedFilms:reviewedStops[n.code]?.base?.length===0?[]:entry?.films||[],
-     practice:gaps[n.code]?null:entry?.practice}
+     practice:gaps[n.code]&&!entry?.goal?null:entry?.practice}
  };
  function resources(n){
    const c=n.code,bar=el('div','','tools'),g=plan(n);
@@ -175,6 +175,10 @@ export function showMap({s,p,net,links,save,page,render,el,add,b,line,title,acti
      const more=el('div','','other-ways');more.append(el('small','ほかの えらび方'),...options);bar.append(more)
    }
    const registered=links[c];
+   if(registered?.related){
+     const [id,label]=registered.related;
+     bar.append(link(home+'tutor-lab/#watch/'+id,'関連する おはなし　'+label,()=>open(c,'watch')));
+   }
    const otherFilms=g.relatedFilms.filter(id=>id!==g.watch?.[0]);
    if(otherFilms.length){
      const library=fold('同じ単元の ほかの 説明');

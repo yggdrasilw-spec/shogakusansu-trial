@@ -15,6 +15,9 @@ const SansuDbLinks = (() => {
     "fair-study-plan": "公平な 調査の 計画",
     "share-equally": "おなじ かずずつ わける",
     "relative-place": "まえ・うしろと ひだり・みぎ、うえ・した",
+    "which-subtraction-part": "のこり・ちがい・たりない ぶん",
+    "make-same-number": "おなじ かずを たし算と ひき算で",
+    "which-equation-part": "□は おはなしの どの かず？",
     "equation-scene": "しきに あう おはなし",
     "measure-tiles": "こまを ならべて ながさを はかる",
     "cover-colour": "いろの ついた ところの ひろさ",
@@ -172,6 +175,9 @@ const SansuDbLinks = (() => {
   const steps = [
     ["share-equally/1","おなじ かずずつ わける","tb-n1-equal-share","s1-group-visual"],
     ["relative-place/1","まえ・うしろと ひだり・みぎ、うえ・した","tb-g1-position"],
+    ["which-subtraction-part/1","のこり・ちがい・たりない ぶん","o1-sub-meaning"],
+    ["make-same-number/1","おなじ かずを たし算と ひき算で","n1-number-as-sumdiff"],
+    ["which-equation-part/1","□は おはなしの どの かず？","o1-addsub-expression"],
     ["equation-scene/1","しきに あう おはなし","tb-x1-read-expression"],
     ["measure-tiles/1","こまを ならべて ながさを はかる","tb-me1-arbitrary-unit"],
     ["cover-colour/1","いろの ついた ところの ひろさ","tb-me1-area-compare"],
@@ -330,6 +336,7 @@ const SansuDbLinks = (() => {
     ["combine/3","あとから きた ぶんを たす","tb-x1-picture-to-expression","a-basic"],
     ["combine/4","おはなしを まとまりと しきに","tb-x1-picture-to-expression"],
     ["combine/5","からの まとまりも しきに","a-basic","tb-x1-picture-to-expression","s1-count-visual"],
+    ["combine/6","ぜんぶに はいる ぶんを えらぶ","o1-add-meaning"],
     ["sort/1","えを ひとつずつ ならべる","tb-d1-picture"],
     ["sort/2","はしを そろえて ならべる","tb-d1-picture","s1-match-visual"],
     ["sort/3","ばしょが かわっても せいりする","tb-d1-picture","s1-count-visual"],
@@ -1164,10 +1171,26 @@ const SansuDbLinks = (() => {
     if (!step) return null;
     const topics = step.slice(2);
     const url = new URL(dbBase);
-    url.searchParams.set("topic", topics.includes(requestedTopic) ? requestedTopic : topics[0]);
+    const topic = topics.includes(requestedTopic) ? requestedTopic : topics[0];
+    const goal = Object.values(gradeOneGoals).find(goal=>goal.route===route&&goal.topic===topic);
+    url.searchParams.set("topic", goal?.dbTopic || topic);
     return url.href;
   }
 
-  return { units, steps: catalog, exerciseSteps: steps, appUrl, dbUrl };
+  // These families use related DB topics for diagnosis. Their native practices
+  // bind to the exact target, not to any other family sharing that DB topic.
+  const gradeOneGoals = {
+    XGADD: {topic:"o1-add-meaning", dbTopic:"tb-m-partwhole", route:"combine/6", lecture:"together"},
+    XGSUB: {topic:"o1-sub-meaning", dbTopic:"tb-m-partwhole", route:"which-subtraction-part/1", lecture:"takeout"},
+    XGSUMDIFF: {topic:"n1-number-as-sumdiff", dbTopic:"a-complement", route:"make-same-number/1", lecture:"inout"},
+    XGEXPR: {topic:"o1-addsub-expression", dbTopic:"tb-x1-picture-to-expression", route:"which-equation-part/1", lecture:"storysign"},
+  };
+  function gradeOneGoal(code,target) {
+    const goal = Object.hasOwn(gradeOneGoals,code) && gradeOneGoals[code];
+    if (!goal || goal.topic!==target) return undefined;
+    const step=steps.find(([route,,...topics])=>route===goal.route&&topics.includes(target));
+    return step?{...goal, step}:undefined;
+  }
+  return { units, steps: catalog, exerciseSteps: steps, appUrl, dbUrl, gradeOneGoals, gradeOneGoal };
 })();
 if (typeof module === "object") module.exports = SansuDbLinks;

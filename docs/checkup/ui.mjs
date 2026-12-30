@@ -996,17 +996,19 @@ function practice(){
   const related=Object.values(pack.topics).find(t=>t.owner===f.related)?.id;
   const goalStep={"KEEP":"keep-count/1","ATTRIBUTE":"what-measure/1","BOXPAREN":"parentheses-box/1","G4B4REFLECT":"subtraction-check/1","G5B3CYCLE":"stat-study-steps/1","G5B3PROBLEM":"stat-questions/1","G5B3PLAN":"fair-study-plan/1","G5B3ANALYZE":"stat-record-analysis/1","G4B2REASON":"rounding/15","G3B3SPHERE":"circle/8","PARTS":"group/4","SHAREEQ":"share-equally/1","UNITPACK":"make-units/1","ADDEST":"g2-add-estimate/1","G3B3EXPR":"grade-three-operations/2","G3B3UNDO":"grade-three-operations/1"}[f.code];
   // Keep the reviewed prerequisite when the paired practice update isn't available.
-  const direct=goalStep&&registry?.steps?.find(([id,,...topics])=>id===goalStep&&topics.includes(f.topic));
+  const ownedGoal=registry?.gradeOneGoal?.(f.code,f.target);
+  const direct=ownedGoal?.step || (goalStep&&registry?.steps?.find(([id,,...topics])=>id===goalStep&&topics.includes(f.topic)));
   const step=direct||(reviewed?reviewed.step:goalStep?null:resolvedPracticeStep(focus?{...f,stage:focus.stage}:f,registry)??resolvedPracticeStep(f,registry));
-  const topic=direct?f.topic:reviewed?.topic||f.topic;
+  const topic=ownedGoal?.topic || (direct?f.topic:reviewed?.topic||f.topic);
   const local=topic=>'../?topic='+encodeURIComponent(topic);
   const href=step ? new URL(registry.appUrl(step[0],topic)) : local(topic);
   if(step)href.searchParams.set('via','checkup');
-  const out=link(reviewed?(step?'ひとつずつで「'+step[1]+'」':'算数ステップで「'+pack.topics[topic].label+'」')+'（別タブ）':f.grade===null
+  const out=link(ownedGoal?'ひとつずつで「'+step[1]+'」（別タブ）':reviewed?(step?'ひとつずつで「'+step[1]+'」':'算数ステップで「'+pack.topics[topic].label+'」')+'（別タブ）':f.grade===null
     ? '関連する練習：'+pack.topics[f.topic].label+'（別タブ）'
     : step?'さんすうひとつずつで練習（別タブ）':'算数ステップで練習（別タブ）',href);
   const links=goalStep&&!step&&!reviewed?[]:[out];
   const lessonHref=id=>'../tutor-lab/'+(saved?'?from=checkup':'')+'#watch/'+id;
+  if(ownedGoal)links.push(link('関連する おはなしを 見る（別タブ）',lessonHref(ownedGoal.lecture)));
   if(f.items[0].boxTask){
     const stage='diagram/6',topic='tb-o2-addsub-properties';
     if(registry?.steps.some(([id,,...topics])=>id===stage&&topics.includes(topic))){

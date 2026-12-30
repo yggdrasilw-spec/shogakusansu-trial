@@ -31,7 +31,7 @@ test('map edges are real and the neighbourhood uses only tested grades; no inven
 });
 test('resources match the existing registered topic, lecture inventory and deployed player',()=>{
  const links=register();assert.equal(read('island-links.json'),serialize(links));
- assert.equal(Object.values(links).filter(x=>x.practice).length,256);
+ assert.equal(Object.values(links).filter(x=>x.practice).length,260);
  const expectedFilms = {};
  for (const lecture of lectures) (expectedFilms[lecture.concept] ??= []).push(lecture.id);
  const actualFilms = {};
@@ -43,7 +43,13 @@ test('resources match the existing registered topic, lecture inventory and deplo
    const entry=links[n.code];
    if(entry.practice){
      const url=new URL(entry.practice[0]);assert.equal(url.hostname,'yggdrasilw-spec.github.io');
-     assert.equal(url.searchParams.get('topic'),bank.families.find(f=>f.code===n.code).topic);
+     const family=bank.families.find(f=>f.code===n.code);
+     assert.equal(url.searchParams.get('topic'),entry.goal||family.topic);
+     if(entry.goal){
+       assert.equal(entry.goal,family.target);
+       assert.ok(lectures.some(l=>l.id===entry.related[0]));
+       assert.ok(!entry.films);
+     }
      assert.ok(url.hash.length>2)
    }
  }
