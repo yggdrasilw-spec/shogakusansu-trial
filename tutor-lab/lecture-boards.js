@@ -360,6 +360,9 @@ const variants={
  picksum:{"name":"1の しかくで みる","heading":"1こが 1まい","reason":"全部の果物を数えたときは1枚1個の対応で指定分だけを集める。"},
  whichleft:{"name":"おびで みる","heading":"ながさで みる","reason":"3が何の量か曖昧なときは帯を切る、端をそろえる、塗り残しを示す。"},
  blanktime:{"name":"だす ばめん","heading":"ひきざんで みる","reason":"□を答えの位置だけに置いたとき、出す場面でも時間順に対応させる。"},
+ beadformula:{"name":"式から 帯へ","heading":"1こが 1ます","reason":"かける範囲を迷ったときは式から袋の長さを繰り返す。"},
+ rimback:{"name":"矢印で 見る","heading":"行きと 帰り","reason":"かけてしまうときは逆向きの矢印で戻し、かけて確かめる。"},
+ predictpath:{"name":"表で 見る","heading":"1秒の 列","reason":"秒を足したぶんだけ距離を足すとき、上下を同じ数で割り、同じ倍にする。"},
  floorpin:{"name":"上から 見る","heading":"上から","reason":"奥と高さが重なって見えるときは平面と高さを分ける。"},
  axisgap:{"name":"目もりで 見る","heading":"目もり","reason":"軸の位置を0と思ったら、二つの目盛りの差で長さを確かめる。"},
  foldspin:{"name":"印で 見る","heading":"角の 印","reason":"色の重なりが見にくいときは頂点の印がずれるか確かめる。"},
@@ -617,6 +620,9 @@ function sequence(show,index,alt){
   case 'picksum':return picksumStory(value,alt)
   case 'whichleft':return whichleftStory(value,alt)
   case 'blanktime':return blanktimeStory(value,alt)
+  case 'beadformula':return beadformulaStory(value,alt)
+  case 'rimback':return rimbackStory(value,alt)
+  case 'predictpath':return predictpathStory(value,alt)
   case 'floorpin':return floorpinStory(value,alt)
   case 'axisgap':return axisgapStory(value,alt)
   case 'foldspin':return foldspinStory(value,alt)

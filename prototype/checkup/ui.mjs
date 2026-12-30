@@ -994,7 +994,7 @@ function practice(){
   if(f.items[0].inverseTask)body.append(el('p',partial?'この表し方では、たてが x、横が y です。':'袋の数を x、1 袋の枚数を y とすると、x × y は全部の枚数です。','note'));
   if(f.review?.bridge)body.append(el('p',f.review.bridge,'note'));
   const related=Object.values(pack.topics).find(t=>t.owner===f.related)?.id;
-  const goalStep={"KEEP":"keep-count/1","ATTRIBUTE":"what-measure/1","BOXPAREN":"parentheses-box/1","G4B4REFLECT":"subtraction-check/1","G5B3CYCLE":"stat-study-steps/1","G5B3PROBLEM":"stat-questions/1","G5B3PLAN":"fair-study-plan/1","G5B3ANALYZE":"stat-record-analysis/1","G4B2REASON":"rounding/15","G3B3SPHERE":"circle/8","PARTS":"group/4","SHAREEQ":"share-equally/1","UNITPACK":"make-units/1","ADDEST":"g2-add-estimate/1","G3B3EXPR":"grade-three-operations/2","G3B3UNDO":"grade-three-operations/1","G4B3POS":"solid-space/8","G6AXIS":"shape-symmetry/2","G6SYM":"shape-symmetry/7","SHIFT":"multiply/9","G3B3EST":"grade-three-operations/4","G4B2DIVPROP":"division-column/11"}[f.code];
+  const goalStep={"KEEP":"keep-count/1","ATTRIBUTE":"what-measure/1","BOXPAREN":"parentheses-box/1","G4B4REFLECT":"subtraction-check/1","G5B3CYCLE":"stat-study-steps/1","G5B3PROBLEM":"stat-questions/1","G5B3PLAN":"fair-study-plan/1","G5B3ANALYZE":"stat-record-analysis/1","G4B2REASON":"rounding/15","G3B3SPHERE":"circle/8","PARTS":"group/4","SHAREEQ":"share-equally/1","UNITPACK":"make-units/1","ADDEST":"g2-add-estimate/1","G3B3EXPR":"grade-three-operations/2","G3B3UNDO":"grade-three-operations/1","G4B3POS":"solid-space/8","G6AXIS":"shape-symmetry/2","G6SYM":"shape-symmetry/7","SHIFT":"multiply/9","G3B3EST":"grade-three-operations/4","G4B2DIVPROP":"division-column/11","G5B4EXPRREAD":"simple-proportion/9","G6PROP":"proportional-change/3"}[f.code];
   // Keep the reviewed prerequisite when the paired practice update isn't available.
   const ownedGoal=registry?.gradeOneGoal?.(f.code,f.target);
   const direct=ownedGoal?.step || (goalStep&&registry?.steps?.find(([id,,...topics])=>id===goalStep&&topics.includes(f.topic)));
@@ -1088,7 +1088,7 @@ function practice(){
     links.push(link(name+'（別タブ）',lessonHref(id)));
   }
   // Only inside practice, after the item is closed. Never pass learner state.
-  const story=new Map([
+  const stories=new Map([
     ["g3-isosceles-equilateral",["sidestick","辺の長さで見分ける"]],
     ["g3-angle",["fanopen","角の開きをくらべる"]],
     ["me4-angle-measure",["zeroray","分度器のどちらの0°"]],
@@ -1231,6 +1231,9 @@ function practice(){
     ["o1-add-meaning",["picksum","あわせるのは どれ"]],
     ["o1-sub-meaning",["whichleft","ひいた こたえ"]],
     ["o1-addsub-expression",["blanktime","□の ばしょ"]],
+    ["x5-expression-read-general",["beadformula","式の 数を 絵で 読む"]],
+    ["g5-circumference-diameter",["rimback","円周から 直径へ"]],
+    ["r6-prop-apply",["predictpath","比例で 先を 読む"]],
     ["g4-position-coordinate",["floorpin","点の 位置を 表す"]],
     ["g6-symmetry-properties",["axisgap","軸までの 長さ"]],
     ["g6-symmetry",["foldspin","折る・半回転する"]],
@@ -1264,7 +1267,8 @@ function practice(){
     ['f5-frac-equivalence-order',['halfmark','半分を目じるしに比べる']],
     ['f5-frac-to-dec',['decimalmark','分数を小数で読む']],
     ['f5-frac-meaning-integrate',['threeways','長さ・商・割合を見比べる']]
-  ]).get(f.items[0].diameterTask?(!partial&&guideKey===f.hypotheses[0]?'g3-circle-elements':'g5-pi'):f.target);
+  ]);
+  const story=stories.get(f.items[0].diameterTask?(!partial&&guideKey===f.hypotheses[0]?'g3-circle-elements':'g5-pi'):f.target);
   // Keep the targeted prerequisite first. The conversion story uses other examples.
   if(story&&(ownedGoal||!lesson||((f.code==='G5B3FRACDEC'||f.code==='G5FEQ'||f.code==='G5CUBUNIT'||f.code==='G5B2MUL'||f.code==='G5DIVCALC'||f.code==='G6MEAN')&&lesson[0]!==story[0]))){
     const caption=story[0]==='levelmean'?'別の見方　玉をならして、もとの数と比べる（別タブ）':
@@ -1282,6 +1286,11 @@ function practice(){
     const storyLink=link(caption,lessonHref(story[0]));
     if(ownedGoal||f.items[0].swapTask||f.items[0].lengthGap)links.unshift(storyLink);
     else links.push(storyLink);
+  }
+  // Preserve the selected prerequisite (radius or wheel) before the full calculation.
+  if(f.items[0].diameterTask){
+    const [film,title]=stories.get(f.target);
+    links.push(link(title+'の計算を見る（別タブ）',lessonHref(film)));
   }
   if(f.items[0].lineRead?.change||f.items[0].barTask)
     links.push(link('目もりで迷ったら、棒グラフで 1目もりの大きさを見る（別タブ）',lessonHref('tickgap')));

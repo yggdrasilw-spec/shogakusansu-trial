@@ -253,5 +253,8 @@ const shows=[
  ["picksum","o1-add-meaning","あわせるのは どれ","となりは べつ","o1-add-meaning","combine/6",[[0],[1],[2]],"指定された皿や来た分だけを下へ集める。となりの1個は動かさない。","combine-data #6 / fruit"],
  ["whichleft","o1-sub-meaning","ひいた こたえ","のこり・ちがい・あといくつ","o1-sub-meaning","which-subtraction-part/1",[[0],[1],[2]],"5−2で出した3を、残る玉、対応しない玉、まだない場所の3通りで示す。","foundation-operations.subtractionExample, subtractionBoard"],
  ["blanktime","o1-addsub-expression","□の ばしょ","はじめ・うごき・あと","o1-addsub-expression","which-equation-part/1",[[0],[1],[2]],"初め・変化・結果から式を作り、一つの数を隠して元の絵を示す。","foundation-operations.equationPartExample, equationPart"],
+ ["beadformula","x5-expression-read-general","式の 数を 絵で 読む","1袋分・袋の数・ばら","tb-x5-expression-read-general","simple-proportion/9",[[3,3,1],[4,3,1],[4,3,2]],"1袋の玉、袋の数、袋に入らない分に式を対応させる。","grade-five-practice-four-data / tblgrow.bag / bead29"],
+ ["rimback","g5-circumference-diameter","円周から 直径へ","1つ分に もどす","tb-g5-circumference-diameter","circle-perimeter/6",[[4],[7],[10]],"伸ばした1周に重なる直径の1本を中心に戻し、逆の計算と検算を見せる。","rollrimStory / grade-five-geometry.roll / ring24"],
+ ["predictpath","r6-prop-apply","比例で 先を 読む","1秒分から 予測","tb-r6-prop-apply","proportional-change/3",[[3,5],[3,8],[4,8]],"2秒分を等分し、1秒の長さを繰り返して表にない距離を予測する。","ichiji_kansu_lab_v11.renderLab / relationTable"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows
