@@ -5,6 +5,7 @@ const lecture=(()=>{
  const byId=id=>shows.find(c=>c.id===id)
  const film=document.getElementById('movie'),back=document.getElementById('close-film')
  const key='sansu.lecture.v1'
+ const reviewPreview = new URLSearchParams(location.search).has('example');
  let positions={}
  try{
   const p=JSON.parse(localStorage.getItem(key))
@@ -389,6 +390,7 @@ const lecture=(()=>{
   animations.forEach(a=>a.cancel());animations=[]
  }
  function saveFrame(){
+  if(reviewPreview)return;
   positions[show.id]={index,part,other,done:part===frames.length-1,...(dialogue?{dialogue:1,voice}:{})}
   positions.last=show.id
   try{localStorage.setItem(key,JSON.stringify(positions))}catch{}
@@ -871,6 +873,14 @@ ${canTalk()?'<div class="talkChoice">':''}
   other=!!(variants[key]&&(mode==='other'||(view==='other'||(view!=='main'&&saved?.other))))
   const changedView=!!saved&&other!==!!saved.other
   part=returnLesson||mode==='other'||changedView||(saved?.done&&mode!=='resume'&&!fromPractice)?0:saved?.part||0
+  const review=query.get('example')?.match(/^([1-9][0-9]?)-(main|alt|talk)$/);
+  if (review && show.examples[Number(review[1])-1]) {
+   index=Number(review[1])-1;
+   other=review[2]==='alt'&&!!variants[key];
+   dialogue=review[2]==='talk'&&canTalk();
+   const frame=Number(query.get('frame'));
+   part=Number.isInteger(frame)&&frame>0?frame-1:0;
+  }
   if(mode&&!returnLesson)history.replaceState(null,'',location.pathname+location.search+'#watch/'+key)
   document.body.classList.add('showing')
   film.hidden=false;back.hidden=false;root.hidden=true
@@ -949,5 +959,9 @@ ${canTalk()?'<div class="talkChoice">':''}
  document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend()})
  addEventListener('hashchange',enter)
  window.speechSynthesis?.addEventListener?.('voiceschanged',readVoice)
+ window.eduTeacherContext=()=>show?{
+  unit:show.id,concept:show.concept,problem:show.id+'-example-'+(index+1),step:String(part+1),
+  detail:(index+1)+'-'+(dialogue?'talk':other?'alt':'main'),state:'explanation'
+ }:!home&&s?{unit:s.id,step:String(s.step+1),state:s.phase==='demo'?'example':s.phase==='help'?'hint':'practice'}:{};
  return {enter,catalogue,sequence,shows}
 })()

@@ -71,6 +71,7 @@ async function act(action,data={},after=null){
     $('support').hidden=false;const lesson=s.storyboard?structuredClone(s.storyboard):null;
     if(lesson)lesson.frames.forEach(f=>f.caption=friendly(f.caption));renderTextbookLesson(lesson,$('textbook-lesson'));
    }
+   $('support-dialog').dataset.reviewState=data.kind==='answer'?'explanation':data.demo?'example':'hint';
    openDialog('support-dialog');
   }
   else{closeSupport();$('node-dialog').close();render(action.startsWith('detour-')||action==='pause');window.scrollTo(0,0);after?.();}
@@ -132,7 +133,9 @@ function renderDetour(d) {
   }
   if(actions.children.length)host.append(actions);
 }
-let requestedTopic = new URLSearchParams(location.search).get('topic');
+const reviewLocation = new URLSearchParams(location.search);
+let requestedTopic = reviewLocation.get('topic');
+if (reviewLocation.get('view')==='map') screen='map';
 const requestedContent = () => state.topics.find(t=>t.id===requestedTopic);
 function selectRequestedTopic() {
   const topic=requestedContent();
@@ -156,6 +159,20 @@ function renderTopicHandoff(host,currentTopic) {
   }));
   host.prepend(notice);
 }
+window.eduTeacherContext = () => {
+ const feedback = !$('result-screen').hidden ? state?.feedback : null;
+ const current = feedback || state?.pending;
+ const unit = current?.topic || (screen==='map' ? selectedNode : requestedContentSafe());
+ const concept = state?.topics.find(topic=>topic.id===unit)?.owner;
+ const problem = current?.item?.item_id?.match(/:([a-f0-9]{64})$/)?.[1];
+ const view = $('support-dialog').open ? $('support-dialog').dataset.reviewState :
+   feedback ? (feedback.status==='correct' ? 'correct' : 'incorrect') :
+   current ? (state?.pending?.hint_used ? 'hint' : 'question') : screen==='map' ? 'map' : 'entry';
+ const step = current ? String(Math.max(1,(state?.session?.count || 0)+(feedback ? 0 : 1))) : undefined;
+ return {surface:screen==='map'&&!current?'step-map':'step',unit,concept,problem,state:view,step};
+};
+function requestedContentSafe(){return state?.topics.find(t=>t.id===requestedTopic)?.id}
+
 function render(focusDetour=false){
  $('linked-topic-notice')?.remove();
  const p=state.pending,s=state.session,d=detour();

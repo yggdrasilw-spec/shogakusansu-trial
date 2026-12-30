@@ -263,6 +263,16 @@ function feedback(box){
  }
  box.append(button('つぎへ',()=>{stopCorrectSound();delete s.feedback;finish()},'primary'),button('休む',pause))
 }
+window.eduTeacherContext=()=>{
+ const unit='g'+grade;
+ if(!s) return {unit};
+ const next=s.screen==="run"&&s.a&&!s.a.lesson&&!s.a.offer?api?.plan(s.a):null;
+ const problem=s.feedback?.questionId||s.feedback?.question||next?.id;
+ const status=s.feedback?.result||s.feedback?.kind;
+ return {unit,concept:problem?api?.of.get(problem):undefined,problem,step:next?.stage||s.screen,
+  state:s.feedback?(status==='correct'?'correct':status==='wrong'?'incorrect':'hint'):
+    s.lesson||s.a?.lesson?'explanation':s.screen==='pause'?'paused':next?'question':'entry'};
+};
 function draw(){
  window.speechSynthesis?.cancel();root.replaceChildren();
  const head=el('header');head.append(el('strong','算数ステップ'),el('small','小'+grade+' ・ 試作'));root.append(head);

@@ -290,6 +290,16 @@ function story(box){
  controls(box,r=>send('',r))
 }
 let since=0;
+window.eduTeacherContext=()=>{
+ const unit='g'+year;
+ if(!s) return {unit};
+ const next=s.screen==="run"&&s.check&&!s.check.lesson&&!s.check.offer?p?.plan(s.check):null;
+ const problem=s.feedback?.questionId||s.feedback?.question||next?.id;
+ const status=s.feedback?.result||s.feedback?.kind;
+ return {unit,concept:problem?p?.of.get(problem):undefined,problem,step:next?.stage||s.screen,
+  state:s.feedback?(status==='correct'?'correct':status==='wrong'?'incorrect':'hint'):
+    s.lesson||s.check?.lesson?'explanation':s.screen==='pause'?'paused':next?'question':'entry'};
+};
 function render(){
  window.speechSynthesis?.cancel();root.replaceChildren();
  const head=el('header');head.append(el('strong','さんすう ステップ'),el('small',year+'ねん ・ 教員向け試作'));root.append(head);

@@ -1,7 +1,7 @@
 <!doctype html><html lang="ja">
 <meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width, initial-scale=1"><title>さんすうステップ trial｜小1〜小6の算数</title><link rel="stylesheet" href="./understanding-trial.css"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="./curriculum-trial.css"><link rel="stylesheet" href="./relearning.css">
 <body><header><a class="brand" href="./">✦ さんすうステップ <small>trial</small></a><nav aria-label="メニュー"><button id="go-home" class="nav active">はじめる</button><button id="go-map" class="nav">学びのマップ</button><button id="go-review" class="nav">おさらい <span id="due-count"></span></button></nav><button id="menu-toggle" class="menu-toggle secondary" aria-label="メニューと表示設定を開く" aria-haspopup="dialog" aria-controls="settings-drawer" aria-expanded="false"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span><span>メニュー</span></button>
-<span data-edu-feedback="edu-app-72" data-edu-title="さんすうステップ trial" data-edu-version="24a8c4d"></span></header>
+<span data-edu-feedback="edu-app-72" data-edu-title="さんすうステップ trial" data-edu-version="math-69-review1" data-edu-teacher-review="step" data-edu-compact=""></span></header>
 <main><p class="trial-banner">試験公開版 · 小1〜小6の281内容 · <a href="./arithmetic/">四則の練習室はこちら</a></p><div id="error" role="alert" hidden></div><div id="feedback" role="status" hidden></div>
 <section id="home"><section class="learning-entry" aria-labelledby="learning-entry-title">
 <h1 id="learning-entry-title">算数を はじめよう</h1>
@@ -62,5 +62,21 @@
 <label>よいところ・次に確かめたいこと<textarea id="reason-review-comment" maxlength="4000"></textarea></label><button id="reason-save-review" type="button">確認結果を保存する</button><p class="format">確認者の名前は端末内の記録です。本人性や正式な教師承認を証明するものではありません。</p></div>
 <button id="understanding-back-history" type="button" class="secondary">記録の一覧へ</button></section>
 <p id="understanding-status" role="status"></p><div class="understanding-tools"><h3>作図・説明の記録を持ち運ぶ</h3><button id="export-understanding" type="button" class="secondary">作図・説明の記録を書き出す</button><label for="import-understanding">作図・説明の記録を追加する（今の記録は残す）<input id="import-understanding" type="file" accept=".json,application/json"></label><button id="clear-understanding" type="button" class="quiet">作図・説明の記録を消す</button><p class="format">説明文・確認者名・コメントも書き出しに含まれます。送信はしません。計算の記録の書き出し・復元はメニューからできます。</p></div><button id="understanding-done" type="button" class="wide">閉じて戻る</button></dialog><script src="./understanding-trial.js"></script>
+<script>
+(() => {
+ const anchor=document.querySelector('header [data-edu-feedback]'), home=anchor.parentNode;
+ const overlays=[...document.querySelectorAll('#support-dialog,#node-dialog,#understanding-dialog')];
+ const attempt=document.querySelector('#attempt'), result=document.querySelector('#result-screen');
+ const place=()=>{
+  const destination=overlays.find(dialog=>dialog.open) ||
+   (!result.hidden ? result.querySelector('.result-actions') :
+      !attempt.hidden ? attempt.querySelector('.attempt-top') : home);
+  if (anchor.parentNode!==destination) destination.append(anchor);
+ };
+ const observer=new MutationObserver(place);
+ for(const node of [...overlays,attempt,result])observer.observe(node,{attributes:true,attributeFilter:['open','hidden']});
+ place();
+})();
+</script>
 <script type="module" data-edu-feedback-loader src="https://yggdrasilw-spec.github.io/sonohoka/edu-feedback/v1/feedback.mjs"></script>
 </body></html>

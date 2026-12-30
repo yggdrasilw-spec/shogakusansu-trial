@@ -184,6 +184,16 @@ function allMap(){
  for(const x of graph.filter(x=>x.grade===null))cross.append(el('p',x.title));
  tree.append(cross);app.append(tree);
 }
+window.eduTeacherContext=()=>{
+ const unit='g'+year;
+ if(!s) return {unit};
+ const next=!s.offer&&!s.lesson?p?.plan(s):null;
+ const problem=s.feedback?.questionId||s.feedback?.question||next?.id;
+ const status=s.feedback?.result||s.feedback?.kind;
+ return {surface:third?"teacher-three":"teacher-five",unit,concept:problem?p?.of.get(problem):undefined,problem,step:next?.stage||view,
+  state:s.feedback?(status==='correct'?'correct':status==='wrong'?'incorrect':'hint'):
+    s.lesson||s.a?.lesson?'explanation':view==='pause'?'paused':next?'question':'entry'};
+};
 function render(){
  window.speechSynthesis?.cancel();
  app.replaceChildren();

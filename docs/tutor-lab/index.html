@@ -175,7 +175,7 @@ body.showing #history,body.showing #status,body.showing #home{display:none}
 <body>
 <header><span class="brand"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><rect x="0" y="21" width="9" height="9" rx="2" fill="#f4a444"/><rect x="11" y="12" width="9" height="18" rx="2" fill="#149085"/><rect x="22" y="2" width="9" height="28" rx="2" fill="#105b62"/></svg>算数ステップ</span><button data-act="home" id="home">もくじ</button><button type="button" id="close-film" hidden>もくじ</button></header><main id="movie" hidden></main>
 <main id="root"></main>
-<footer><p id="status" role="status"></p><details id="history"><summary>取り組みの記録を見る</summary><div id="entries"></div></details><span data-edu-feedback="edu-app-72" data-edu-title="さんすうステップ trial" data-edu-version="path-v2"></span><details><summary>おはなしの声について</summary>HTS Voice “Mei” © 2009–2013 Nagoya Institute of Technology, Department of Computer Science. <a href="https://www.mmdagent.jp/">MMDAgent Project Team</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a><p>解説用に合成し、話速・高さ・音量を調整しました。</p></details></footer>
+<footer><p id="status" role="status"></p><details id="history"><summary>取り組みの記録を見る</summary><div id="entries"></div></details><span data-edu-feedback="edu-app-72" data-edu-title="さんすうステップ trial" data-edu-version="lecture-69-review1" data-edu-teacher-review="lecture" data-edu-compact=""></span><details><summary>おはなしの声について</summary>HTS Voice “Mei” © 2009–2013 Nagoya Institute of Technology, Department of Computer Science. <a href="https://www.mmdagent.jp/">MMDAgent Project Team</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a><p>解説用に合成し、話速・高さ・音量を調整しました。</p></details></footer>
 <script>
 'use strict'
 const {build,gcd}=(()=>{
@@ -12141,6 +12141,7 @@ function sequence(show,index,alt){
  const byId=id=>shows.find(c=>c.id===id)
  const film=document.getElementById('movie'),back=document.getElementById('close-film')
  const key='sansu.lecture.v1'
+ const reviewPreview = new URLSearchParams(location.search).has('example');
  let positions={}
  try{
   const p=JSON.parse(localStorage.getItem(key))
@@ -12525,6 +12526,7 @@ function sequence(show,index,alt){
   animations.forEach(a=>a.cancel());animations=[]
  }
  function saveFrame(){
+  if(reviewPreview)return;
   positions[show.id]={index,part,other,done:part===frames.length-1,...(dialogue?{dialogue:1,voice}:{})}
   positions.last=show.id
   try{localStorage.setItem(key,JSON.stringify(positions))}catch{}
@@ -13007,6 +13009,14 @@ ${canTalk()?'<div class="talkChoice">':''}
   other=!!(variants[key]&&(mode==='other'||(view==='other'||(view!=='main'&&saved?.other))))
   const changedView=!!saved&&other!==!!saved.other
   part=returnLesson||mode==='other'||changedView||(saved?.done&&mode!=='resume'&&!fromPractice)?0:saved?.part||0
+  const review=query.get('example')?.match(/^([1-9][0-9]?)-(main|alt|talk)$/);
+  if (review && show.examples[Number(review[1])-1]) {
+   index=Number(review[1])-1;
+   other=review[2]==='alt'&&!!variants[key];
+   dialogue=review[2]==='talk'&&canTalk();
+   const frame=Number(query.get('frame'));
+   part=Number.isInteger(frame)&&frame>0?frame-1:0;
+  }
   if(mode&&!returnLesson)history.replaceState(null,'',location.pathname+location.search+'#watch/'+key)
   document.body.classList.add('showing')
   film.hidden=false;back.hidden=false;root.hidden=true
@@ -13085,6 +13095,10 @@ ${canTalk()?'<div class="talkChoice">':''}
  document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend()})
  addEventListener('hashchange',enter)
  window.speechSynthesis?.addEventListener?.('voiceschanged',readVoice)
+ window.eduTeacherContext=()=>show?{
+  unit:show.id,concept:show.concept,problem:show.id+'-example-'+(index+1),step:String(part+1),
+  detail:(index+1)+'-'+(dialogue?'talk':other?'alt':'main'),state:'explanation'
+ }:!home&&s?{unit:s.id,step:String(s.step+1),state:s.phase==='demo'?'example':s.phase==='help'?'hint':'practice'}:{};
  return {enter,catalogue,sequence,shows}
 })()
 

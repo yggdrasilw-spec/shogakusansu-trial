@@ -112,6 +112,8 @@ function home(){
  const range=el('input'),sync=el('input');
  range.type=sync.type='checkbox';range.checked=true;
  const label=(x,t)=>{const l=el('label');l.append(x,' '+t);return l};
+ const reviewGrade=Number(new URLSearchParams(location.search).get('g'));
+ if(Number.isInteger(reviewGrade)&&reviewGrade>=1&&reviewGrade<=6)add(line('確認する学年：'+reviewGrade+'年'));
  const grid=el('div','','grade');
  for(let g=1;g<=6;g++)grid.append(b(g+'年',()=>{
    let history=null;
@@ -434,6 +436,17 @@ function word(){
  }
  add(b('きろくへ もどる',()=>page('result')))
 }
+window.eduTeacherContext=()=>{
+ const isMap=s?.screen==='map'||!s&&mapFirst;
+ if(isMap) return {surface:'child-map',concept:s?.map?.code,unit:s?.g?'g'+s.g:undefined,
+  step:s?.map?.view,state:s?.map?.code?'detail':'map'};
+ const row=s?.screen==='feedback'?s.a.log.at(-1):null;
+ const next=s?.screen==='run'&&!s.a.offer&&!s.a.lesson?p?.plan(s.a):null;
+ const problem=row?.id||next?.id;
+ return {unit:s?.g?'g'+s.g:undefined,concept:problem?p?.of.get(problem):undefined,
+  problem,step:next?.stage||s?.screen,state:row?(row.kind==='correct'?'correct':row.kind==='held'||row.kind==='help'?'hint':'incorrect'):
+    s?.a.lesson?'explanation':next?'question':s?.screen==='result'?'results':s?.screen==='pause'?'paused':'entry'};
+};
 function render(){
  if(!s?.diffResult&&s?.screen!=='feedback'&&!(s?.screen==='word'&&s.words.feedback))stopCorrectSound();
  window.speechSynthesis?.cancel();out.replaceChildren();

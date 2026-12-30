@@ -32,7 +32,7 @@ const html=read('tutor-lab/index.html')
  .replace('個別レッスン　試作版','手を うごかす 練習')
  .replace('同じ式で ちがう分け方','わり算の 2つの 分け方')
  .replace('このブラウザーに きろくします。','このブラウザーに きろくします。通常練習や 総チェックとは 別のきろくです。')
- .replace('</footer>',mount[0].replace('24a8c4d','path-v2')+'<details><summary>おはなしの声について</summary>HTS Voice “Mei” © 2009–2013 Nagoya Institute of Technology, Department of Computer Science. <a href="https://www.mmdagent.jp/">MMDAgent Project Team</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a><p>解説用に合成し、話速・高さ・音量を調整しました。</p></details></footer>')
+ .replace('</footer>',mount[0].replace('math-69-review1','lecture-69-review1').replace('data-edu-teacher-review="step"','data-edu-teacher-review="lecture"')+'<details><summary>おはなしの声について</summary>HTS Voice “Mei” © 2009–2013 Nagoya Institute of Technology, Department of Computer Science. <a href="https://www.mmdagent.jp/">MMDAgent Project Team</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a><p>解説用に合成し、話速・高さ・音量を調整しました。</p></details></footer>')
  .replace('</body>',loader[0]+'\n</body>')
 assert(html.includes('const localPreview=true')&&!html.includes('localhost'))
 const manifest=JSON.parse(read('docs/manifest.json'))
@@ -41,7 +41,7 @@ if(process.argv.includes('--write')){
  fs.mkdirSync(path.dirname(output),{recursive:true})
  fs.writeFileSync(output,html)
  for(const key of Object.keys(manifest.files))if(key.startsWith('tutor-lab/voice/'))delete manifest.files[key]
- for(const key of [...files,'index.html','sansu-db-links.js','relearning.css','checkup/ui.mjs','tutor-lab/index.html']){
+ for(const key of [...files,'index.html','sansu-db-links.js','relearning.css','relearning-ui.js','checkup/index.html','checkup/ui.mjs','tutor-lab/index.html']){
   const data=fs.readFileSync('docs/'+key)
   manifest.files[key]={bytes:data.length,sha256:sha(data)}
  }

@@ -189,6 +189,9 @@ function scope(){
     return {option,f};
   });
   menu.append(...[...groups].sort(([a],[b])=>a-b).map(([,group])=>group));
+  const review=new URLSearchParams(location.search).get('review-topic');
+  const reviewFamily=foundationOptions.find(({f})=>f.code===review||f.target===review);
+  if(reviewFamily){menu.value=reviewFamily.f.code;foundation.open=true;}
   foundation.append(menuLabel,actionRow(menu,button('この内容を始める',()=>dispatch('start',{code:menu.value}))));
   const help=el('details');help.append(el('summary','使い方と記録について'),el('p','答えを入力して記録します。迷った問題は保留にでき、人や道具の助けを借りた答えも分けて記録できます。休むと続きから再開できます。'),el('p','練習の後、別の問題で確かめられます。'));
   const across=el('details',undefined,'scope-across');
@@ -1366,6 +1369,16 @@ function answerFeedback(){
   body.append(actionRow(nextButton));
   frame(row.gridEvidence?'途中まで 合っています':row.sameValue?'大きさは 同じです':headings[row.result],body,fullCorrect(row));
 }
+window.eduTeacherContext = () => {
+ if (!s || !bank) return {};
+ const row=s.feedbackRevision===s.revision?s.answers.at(-1):null;
+ const q=!row&&s.step==='question'?current(bank,s):null;
+ const unit=row?.code||s.focus;
+ return {unit, concept:family(unit)?.target||unit, problem:row?.item||q?.id, step:q?.role||s.step,
+   state:row ? (/correct$/.test(row.result)?'correct':/wrong$/.test(row.result)?'incorrect':'hint') :
+     s.step==='summary'?'results':s.step==='paused'?'paused':s.step==='practice'?'practice':q?'question':'entry',
+   detail:row?.reason||q?.edition};
+};
 function render(){
   if(Number.isInteger(s.feedbackRevision)&&s.feedbackRevision===s.revision&&s.answers.length)answerFeedback();
   else if(s.step==='question')question();

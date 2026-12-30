@@ -118,6 +118,12 @@ function task(box){
  for(const [k,v] of Object.entries({reading:'よむのが むずかしい',input:'書けない',guess:'あてずっぽう',unsure:'あとで'}))more.append(button(v,()=>send('',k)));
  box.append(more);
 }
+window.eduTeacherContext=()=>{
+ const queued=s?.queue?.[0];
+ const problem=s?.feedback?.questionId ?? s?.lesson ?? queued?.id;
+ return {unit:'g3',problem:problem==null?undefined:'story-'+problem,step:queued?.step,
+   state:s?.feedback?'hint':s?.lesson!=null?'explanation':s?.pause?'paused':queued?'question':'entry'};
+};
 function render(){
  window.speechSynthesis?.cancel();app.replaceChildren();app.append(el('header','小3 ・ 教員向け試作'));const box=el('section');app.append(box);
  if(s)save();
