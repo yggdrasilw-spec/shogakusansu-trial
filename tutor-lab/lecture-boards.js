@@ -366,6 +366,9 @@ const variants={
  namebase:{"name":"目もりで 見る","heading":"長さと 倍","reason":"長い方を1倍に固定したら、同じ長さの下に1倍の印を移す。"},
  countunits:{"name":"切って 重ねる","heading":"同じ 長さの 本数","reason":"長さを答えたら切り分けた同じ長さの本数を数える。"},
  bluepart:{"name":"目もりで 見る","heading":"枚数と 倍","reason":"青と白を比べたら上の全部の枚数と下の1を対応させる。"},
+ fairtray:{"name":"列で 見る","heading":"高さを そろえる","reason":"合計だけで決めたら列の高さをそろえて同じ数の繰り返しを読む。"},
+ provearea:{"name":"マスを 並べる","heading":"同じ幅に 並べ直す","reason":"1辺だけを見たら同じ大きさのマスを同じ幅に並べて比べる。"},
+ matchscale:{"name":"目もりで 見る","heading":"同じ 場所を 読む","reason":"単位が違うまま比べたら上と下の目盛りを対応させる。"},
  floorpin:{"name":"上から 見る","heading":"上から","reason":"奥と高さが重なって見えるときは平面と高さを分ける。"},
  axisgap:{"name":"目もりで 見る","heading":"目もり","reason":"軸の位置を0と思ったら、二つの目盛りの差で長さを確かめる。"},
  foldspin:{"name":"印で 見る","heading":"角の 印","reason":"色の重なりが見にくいときは頂点の印がずれるか確かめる。"},
@@ -629,6 +632,9 @@ function sequence(show,index,alt){
   case 'namebase':return namebaseStory(value,alt)
   case 'countunits':return countunitsStory(value,alt)
   case 'bluepart':return bluepartStory(value,alt)
+  case 'fairtray':return fairtrayStory(value,alt)
+  case 'provearea':return proveareaStory(value,alt)
+  case 'matchscale':return matchscaleStory(value,alt)
   case 'floorpin':return floorpinStory(value,alt)
   case 'axisgap':return axisgapStory(value,alt)
   case 'foldspin':return foldspinStory(value,alt)

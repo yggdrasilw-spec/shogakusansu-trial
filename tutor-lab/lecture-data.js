@@ -259,5 +259,8 @@ const shows=[
  ["namebase","r4-find-related-quantity","何を 1倍に する？","3本の ひも","tb-r4-find-related-quantity","multiples/1",[[1,2],[2,1],[0,1]],"文で指定されたひもの長さに1倍の印を移し、関係しない1本を外す。","wariai-lab.diagram / GradeFourMultiples.selectBase"],
  ["countunits","m-relative","差と 何倍の ちがい","12 cmを 分ける","tb-m-relative","times-comparison/3",[[3],[6],[4]],"余りの長さと全体に入る組数を対比して、同じ12cmを切り重ねる。","fitband / bai_hikaku_houtai / times-comparison"],
  ["bluepart","r4-simple-ratio","全部の 何倍","青い カード","tb-r4-simple-ratio","multiples/10",[[10,3],[10,5],[10,10],[20,6]],"全部に青も含めて10等分し、1組の枚数だけを変えて同じ0.3倍を示す。","wariai-lab.diagram / GradeFourMultiples.decimalRate"],
+ ["fairtray","m-model","どの 皿も 同じ 数ずつ","あめを 移す","tb-m-model","multiply/2",[[3,3],[4,3],[3,4]],"合計を変えずに1個を移し、どの皿にも同じ数ずつあるときの式を作る。","kakezan_bunshodai.fig / tape-diagram / MultiplyData.build"],
+ ["provearea","x-all-communicate","広さが 同じと いえる わけ","紙を 比べる","tb-x-all-communicate","concept-bridges/1",[[6,2,4,3],[6,2,5,3],[6,2,3,4]],"1辺や辺の和では判定できない。等大のマスを並べ直して両方の面積を根拠にする。","GradeFourConceptBridges.rectangle / g4bridge-grid / allrows"],
+ ["matchscale","m-equivalence","単位を そろえる わけ","長さと 時間","tb-m-equivalence","unit-speed/10",[[2,100,170],[2,100,200],[2,60,135]],"同じ区間を保って単位を書き直す。数だけを比べず、分と秒では60ずつに切替。","tan_i_master.length2_long / GradeFivePracticeFour.match-measures"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows
