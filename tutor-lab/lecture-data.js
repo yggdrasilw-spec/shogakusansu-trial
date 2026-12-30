@@ -262,5 +262,8 @@ const shows=[
  ["fairtray","m-model","どの 皿も 同じ 数ずつ","あめを 移す","tb-m-model","multiply/2",[[3,3],[4,3],[3,4]],"合計を変えずに1個を移し、どの皿にも同じ数ずつあるときの式を作る。","kakezan_bunshodai.fig / tape-diagram / MultiplyData.build"],
  ["provearea","x-all-communicate","広さが 同じと いえる わけ","紙を 比べる","tb-x-all-communicate","concept-bridges/1",[[6,2,4,3],[6,2,5,3],[6,2,3,4]],"1辺や辺の和では判定できない。等大のマスを並べ直して両方の面積を根拠にする。","GradeFourConceptBridges.rectangle / g4bridge-grid / allrows"],
  ["matchscale","m-equivalence","単位を そろえる わけ","長さと 時間","tb-m-equivalence","unit-speed/10",[[2,100,170],[2,100,200],[2,60,135]],"同じ区間を保って単位を書き直す。数だけを比べず、分と秒では60ずつに切替。","tan_i_master.length2_long / GradeFivePracticeFour.match-measures"],
+ ["faceprint","g1-shape-features","たいらな ところ","はんこに なる ところ","tb-g1-shape-features","solid/2",[[0],[1],[2]],"箱、缶、球の紙に当たる部分を下から見直す。","SolidData.inspect / solid-app"],
+ ["edgewalk","g2-elements","へんと ちょう点","一周する","tb-g2-elements","review/3",[[0],[1],[2]],"角から角へ一周。線の本数と出発した角を一度ずつ数える。","review-data.shape / ReviewApp"],
+ ["twoends","n2-classify-number","二つの やくそく","はしの 数","tb-n2-classify-number","g2-number-range/1",[[5,0],[5,1],[16,0]],"上下の条件を重ねる。包含する端だけ残す。","G2NumberOperations.belongs / g2-number-range"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows
