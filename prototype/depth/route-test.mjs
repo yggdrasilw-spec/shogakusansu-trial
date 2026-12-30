@@ -74,9 +74,9 @@ test('targeted goals recommend only their own films and exercises',()=>{
  }
 });
 test('no rectangle-area lesson for a purchase or division check for subtraction; prioritize the named measurement',()=>{
- for(const c of ['G4B4FORM']){
+ for(const c of ['G4B4FORM','G4B4MODEL']){
    const g=respond(c,p.q(p.anchor(c)).predictions.H1).result();
-   assert.ok(!g.watch&&!g.practice);assert.equal(g.action,'check')
+   assert.equal(g.watch[0],c==='G4B4FORM'?'pricecard':'everybox');assert.equal(g.practice,null);assert.equal(g.action,'watch')
  }
  assert.equal(11-3,8);
  assert.match(respond('L','11').result().practice[0],/#measure-length\/5$/);

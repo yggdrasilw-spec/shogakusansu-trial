@@ -265,5 +265,7 @@ const shows=[
  ["faceprint","g1-shape-features","たいらな ところ","はんこに なる ところ","tb-g1-shape-features","solid/2",[[0],[1],[2]],"箱、缶、球の紙に当たる部分を下から見直す。","SolidData.inspect / solid-app"],
  ["edgewalk","g2-elements","へんと ちょう点","一周する","tb-g2-elements","review/3",[[0],[1],[2]],"角から角へ一周。線の本数と出発した角を一度ずつ数える。","review-data.shape / ReviewApp"],
  ["twoends","n2-classify-number","二つの やくそく","はしの 数","tb-n2-classify-number","g2-number-range/1",[[5,0],[5,1],[16,0]],"上下の条件を重ねる。包含する端だけ残す。","G2NumberOperations.belongs / g2-number-range"],
+ ["everybox","x-all-model","どの 箱も 同じ？","毎回 取る？ 一度だけ？","tb-x-all-model","calculation-rules/6",[[4,1,3,1],[4,1,3,0],[5,2,3,1]],"各箱から取る時だけ同じ残りをくり返す。1箱からだけ取る時と対比。","kakezan_bunshodai.fig / GradeFourCalculation.story"],
+ ["pricecard","x4-formula","式に 入れる 数","今 買う 分だけ","tb-x4-formula","area-measure/3",[[6,3,1],[6,4,1],[5,4,2]],"単価と買う個数に対応する数を入れる。別表示では同じ数値で長方形の公式に意味を移す。","kakezan_bunshodai.hints / rectangle / GradeFourArea"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows

@@ -372,6 +372,8 @@ const variants={
  faceprint:{"name":"下から みる","heading":"かみと つく ところ","reason":"輪郭で答えたら底から面を見せる。"},
  edgewalk:{"name":"ぼうで 見る","heading":"角で つなぐ","reason":"向きで決めたら辺を一本ずつ組み立てる。"},
  twoends:{"name":"カードで 見る","heading":"入る 数だけ 残す","reason":"端で迷ったらカードを二段階で分ける。"},
+ everybox:{"name":"帯で 見る","heading":"同じ 長さか くらべる","reason":"合計だけを見たら箱ごとの残りを帯で比べる。"},
+ pricecard:{"name":"面積の 式で 見る","heading":"同じ 数で 別の 公式","reason":"式に入れる数を取り違えたら、同じ数値を別の公式で対応づける。"},
  floorpin:{"name":"上から 見る","heading":"上から","reason":"奥と高さが重なって見えるときは平面と高さを分ける。"},
  axisgap:{"name":"目もりで 見る","heading":"目もり","reason":"軸の位置を0と思ったら、二つの目盛りの差で長さを確かめる。"},
  foldspin:{"name":"印で 見る","heading":"角の 印","reason":"色の重なりが見にくいときは頂点の印がずれるか確かめる。"},
@@ -641,6 +643,8 @@ function sequence(show,index,alt){
   case 'faceprint':return faceprintStory(value,alt)
   case 'edgewalk':return edgewalkStory(value,alt)
   case 'twoends':return twoendsStory(value,alt)
+  case 'everybox':return everyboxStory(value,alt)
+  case 'pricecard':return pricecardStory(value,alt)
   case 'floorpin':return floorpinStory(value,alt)
   case 'axisgap':return axisgapStory(value,alt)
   case 'foldspin':return foldspinStory(value,alt)

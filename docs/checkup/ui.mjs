@@ -1006,7 +1006,7 @@ function practice(){
   const out=link(ownedGoal?'ひとつずつで「'+step[1]+'」（別タブ）':reviewed?(step?'ひとつずつで「'+step[1]+'」':'算数ステップで「'+pack.topics[topic].label+'」')+'（別タブ）':f.grade===null
     ? '関連する練習：'+pack.topics[f.topic].label+'（別タブ）'
     : step?'さんすうひとつずつで練習（別タブ）':'算数ステップで練習（別タブ）',href);
-  const links=goalStep&&!step&&!reviewed?[]:[out];
+  const links=['G4B4FORM','G4B4MODEL'].includes(f.code)||goalStep&&!step&&!reviewed?[]:[out];
   const lessonHref=id=>'../tutor-lab/'+(saved?'?from=checkup':'')+'#watch/'+id;
   if(ownedGoal)links.push(link('関連する おはなしを 見る（別タブ）',lessonHref(ownedGoal.lecture)));
   if(f.items[0].boxTask){
@@ -1243,6 +1243,8 @@ function practice(){
     ["g1-shape-features",["faceprint","たいらな ところ"]],
     ["g2-elements",["edgewalk","へんと ちょう点"]],
     ["n2-classify-number",["twoends","二つの やくそく"]],
+    ["x-all-model",["everybox","どの 箱も 同じ？"]],
+    ["x4-formula",["pricecard","式に 入れる 数"]],
     ["g4-position-coordinate",["floorpin","点の 位置を 表す"]],
     ["g6-symmetry-properties",["axisgap","軸までの 長さ"]],
     ["g6-symmetry",["foldspin","折る・半回転する"]],
@@ -1279,7 +1281,7 @@ function practice(){
   ]);
   const story=stories.get(f.items[0].diameterTask?(!partial&&guideKey===f.hypotheses[0]?'g3-circle-elements':'g5-pi'):f.target);
   // Keep the targeted prerequisite first. The conversion story uses other examples.
-  if(story&&(ownedGoal||!lesson||((f.code==='G5B3FRACDEC'||f.code==='G5FEQ'||f.code==='G5CUBUNIT'||f.code==='G5B2MUL'||f.code==='G5DIVCALC'||f.code==='G6MEAN')&&lesson[0]!==story[0]))){
+  if(story&&(ownedGoal||!lesson||((f.code==='G4B4MODEL'||f.code==='G5B3FRACDEC'||f.code==='G5FEQ'||f.code==='G5CUBUNIT'||f.code==='G5B2MUL'||f.code==='G5DIVCALC'||f.code==='G6MEAN')&&lesson[0]!==story[0]))){
     const caption=story[0]==='levelmean'?'別の見方　玉をならして、もとの数と比べる（別タブ）':
       story[0]==='watertrade'?'「1Lと10dLの交換」で 水の ふえ方と へり方を 見る（別タブ）':
       story[0]==='boxstory'?'「□はどこの数？」で、□ の場所を見くらべる（別タブ）':
@@ -1293,7 +1295,7 @@ function practice(){
       story[0]==='dotspan'?'「記録の広がり」で両はしの点を見比べる（別タブ）':
       (lesson?'別の見方　':'')+story[1]+'説明を見る（別タブ）';
     const storyLink=link(caption,lessonHref(story[0]));
-    if(ownedGoal||f.items[0].swapTask||f.items[0].lengthGap)links.unshift(storyLink);
+    if(ownedGoal||f.code==='G4B4MODEL'||f.items[0].swapTask||f.items[0].lengthGap)links.unshift(storyLink);
     else links.push(storyLink);
   }
   // Preserve the selected prerequisite (radius or wheel) before the full calculation.
