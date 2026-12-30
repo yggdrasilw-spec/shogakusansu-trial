@@ -256,5 +256,8 @@ const shows=[
  ["beadformula","x5-expression-read-general","式の 数を 絵で 読む","1袋分・袋の数・ばら","tb-x5-expression-read-general","simple-proportion/9",[[3,3,1],[4,3,1],[4,3,2]],"1袋の玉、袋の数、袋に入らない分に式を対応させる。","grade-five-practice-four-data / tblgrow.bag / bead29"],
  ["rimback","g5-circumference-diameter","円周から 直径へ","1つ分に もどす","tb-g5-circumference-diameter","circle-perimeter/6",[[4],[7],[10]],"伸ばした1周に重なる直径の1本を中心に戻し、逆の計算と検算を見せる。","rollrimStory / grade-five-geometry.roll / ring24"],
  ["predictpath","r6-prop-apply","比例で 先を 読む","1秒分から 予測","tb-r6-prop-apply","proportional-change/3",[[3,5],[3,8],[4,8]],"2秒分を等分し、1秒の長さを繰り返して表にない距離を予測する。","ichiji_kansu_lab_v11.renderLab / relationTable"],
+ ["namebase","r4-find-related-quantity","何を 1倍に する？","3本の ひも","tb-r4-find-related-quantity","multiples/1",[[1,2],[2,1],[0,1]],"文で指定されたひもの長さに1倍の印を移し、関係しない1本を外す。","wariai-lab.diagram / GradeFourMultiples.selectBase"],
+ ["countunits","m-relative","差と 何倍の ちがい","12 cmを 分ける","tb-m-relative","times-comparison/3",[[3],[6],[4]],"余りの長さと全体に入る組数を対比して、同じ12cmを切り重ねる。","fitband / bai_hikaku_houtai / times-comparison"],
+ ["bluepart","r4-simple-ratio","全部の 何倍","青い カード","tb-r4-simple-ratio","multiples/10",[[10,3],[10,5],[10,10],[20,6]],"全部に青も含めて10等分し、1組の枚数だけを変えて同じ0.3倍を示す。","wariai-lab.diagram / GradeFourMultiples.decimalRate"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows
