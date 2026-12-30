@@ -74,6 +74,9 @@ const plans={
  nearsum:"目盛りで近さが読めないときは十の枠を満たすか、端を外すかを見る。",
  readmove:"矢印の先の数をたしたら、丸の位置からいくつ進んだかを数え直す。",
  rewindtwo:"前から戻したら、右端から戻す矢印を順に見せる。",
+ floorpin:"奥と高さが重なって見えるときは平面と高さを分ける。",
+ axisgap:"軸の位置を0と思ったら、二つの目盛りの差で長さを確かめる。",
+ foldspin:"色の重なりが見にくいときは頂点の印がずれるか確かめる。",
  votesteps:"最後の班だけを見たら、列の合計で2班分を比べる。",
  canask:"別の組や理由を言い切ったら、いつ・どこ・何の欄に記録があるかを見る。",
  fairtime:"全員に聞けば良いと思ったら、そろっていない終点を二行の札で比べる。",
@@ -312,6 +315,9 @@ const variations={
  nearsum:["片方ずつ十の境目をまたぐ","二つとも先に近い十へ","見当はぴったりの答えとは限らない"],
  readmove:["同じ数から方向を反転、次に移動量と出発点を変更","はじめは丸、着いた所は三角","＋と−は向き、次の数は間の数"],
  rewindtwo:["増減の順、戻る量","先に最後の変化を取り消す","同じ数の増減は打ち消すが途中は変わる"],
+ floorpin:["高さだけ、次に奥だけを最初の例から変更","原点、進む順、横2","平面位置だけでは高さは決まらない"],
+ axisgap:["軸に対する向きと距離、縦と横の軸","対称軸に直角な距離は左右・上下で等しい","点の座標と軸からの距離は違う"],
+ foldspin:["二等辺三角形、斜めの平行四辺形、長方形","同じ図に縦の折り返しと半回転を別々に試す","一方だけの場合と両方の場合がある"],
  votesteps:["班ごとの票、星が多い・同じ・花が多い","2班各4人、同じ二択と1人1票","全部を集めてから比べる"],
  canask:["最高、別の組、理由","今朝の1組の3本と高さ","記録のないことは次に調べる"],
  fairtime:["聞く相手、測る終点、くじの利用","通学時間を2組で比較する","参加の機会とはかり方を別々に点検する"],
@@ -493,7 +499,7 @@ const variations={
  times:['2個を3皿、3個を2皿、3個を4皿','どの皿も同数。テープの1マスはいつも1個','同じ6個でも一皿分と皿数は別。皿が増えれば一皿分ずつ増える']
 }
 // Legacy diagnostic anchors for these families point to broader topics.
-const targeted=new Set(['stonepath','whattool','innercard','restorecheck','votesteps','canask','fairtime','chooseview','twobounds','sphereview','inout','dishturn','fullset','nearsum','readmove','rewindtwo'])
+const targeted=new Set(['stonepath','whattool','innercard','restorecheck','votesteps','canask','fairtime','chooseview','twobounds','sphereview','inout','dishturn','fullset','nearsum','readmove','rewindtwo','floorpin','axisgap','foldspin'])
 const hist={}
 const rows=original.map(r=>{
  const id=r.概念ID,group=worked.filter(w=>w.concept_id===id),topics=group.map(w=>w.topic_id)

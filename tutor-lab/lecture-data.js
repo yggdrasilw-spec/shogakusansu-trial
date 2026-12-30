@@ -243,5 +243,8 @@ const shows=[
  ["nearsum","n2-add-estimate","たす 前の 見当","近い 十を さがす","tb-n2-add-estimate","g2-add-estimate/1",[[22,13],[28,13],[28,16]],"たす前に左右の十までの距離を比べる。見当と実際の答えにずれがある。","ookii_kazu_lab.miniConceptLineHTML / g2-activities-app.operationBoard"],
  ["readmove","m-represent","矢印を 式に する","はじめと うごき","tb-m-represent","grade-three-operations/2",[[6,3],[6,-3],[9,-4]],"玉を出し入れしてから、丸から三角へ進む間を数える。","memoori_tantei.getTickValue・drawHintGuideLine / grade-three-operation-model.expression"],
  ["rewindtwo","m-inverse-operation","さいごから もどす","二つの うごき","tb-m-inverse-operation","grade-three-operations/1",[[6,3,-2],[6,-3,2],[6,3,-3]],"二つの操作を見て、最後の操作から逆にたどり、途中と最初の数を確かめる。","grade-three-operation-model.undo / grade-three-operations.undo"],
+ ["floorpin","g4-position-coordinate","点の 位置を 表す","横・たて・高さ","tb-g4-position-coordinate","solid-space/8",[[2,1,1],[2,1,3],[2,3,1]],"ゆかの点まで進み、そこから高さを読む。上から同じに見える2点を比べる。","taiseki_koushiki.project / grade-four-solids.positionTask"],
+ ["axisgap","g6-symmetry-properties","軸までの 長さ","直角に 数える","tb-g6-symmetry-properties","shape-symmetry/2",[[0,3,5],[0,3,0],[1,3,5]],"元の点から対称軸までを数え、反対側へ同じ長さを移す。","grade6-geometry-data.mirror / grade6-geometry-app.coordinateControls"],
+ ["foldspin","g6-symmetry","折る・半回転する","二つを 別々に 試す","tb-g6-symmetry","shape-symmetry/7",[[0],[1],[2]],"同じ図に折り返しと半回転をそれぞれ試す。両方当てはまる長方形も示す。","shikitsume_art.rot180_point / grade6-geometry-data.classify"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows

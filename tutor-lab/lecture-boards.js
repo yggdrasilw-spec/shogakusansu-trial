@@ -353,6 +353,9 @@ const variants={
  nearsum:{"name":"十の まとまり","heading":"十の まとまり","reason":"目盛りで近さが読めないときは十の枠を満たすか、端を外すかを見る。"},
  readmove:{"name":"矢印で 見る","heading":"数直線","reason":"矢印の先の数をたしたら、丸の位置からいくつ進んだかを数え直す。"},
  rewindtwo:{"name":"図で もどす","heading":"矢印の 図","reason":"前から戻したら、右端から戻す矢印を順に見せる。"},
+ floorpin:{"name":"上から 見る","heading":"上から","reason":"奥と高さが重なって見えるときは平面と高さを分ける。"},
+ axisgap:{"name":"目もりで 見る","heading":"目もり","reason":"軸の位置を0と思ったら、二つの目盛りの差で長さを確かめる。"},
+ foldspin:{"name":"印で 見る","heading":"角の 印","reason":"色の重なりが見にくいときは頂点の印がずれるか確かめる。"},
  votesteps:{"name":"表で 見る","heading":"表","base":"sortmarks","reason":"最後の班だけを見たら、列の合計で2班分を比べる。"},
  canask:{"name":"記録札で 見る","heading":"記録札","base":"onlyseen","reason":"別の組や理由を言い切ったら、いつ・どこ・何の欄に記録があるかを見る。"},
  fairtime:{"name":"表で 見る","heading":"表","base":"votesteps","reason":"全員に聞けば良いと思ったら、そろっていない終点を二行の札で比べる。"},
@@ -600,6 +603,9 @@ function sequence(show,index,alt){
   case 'nearsum':return nearsumStory(value,alt)
   case 'readmove':return readmoveStory(value,alt)
   case 'rewindtwo':return rewindtwoStory(value,alt)
+  case 'floorpin':return floorpinStory(value,alt)
+  case 'axisgap':return axisgapStory(value,alt)
+  case 'foldspin':return foldspinStory(value,alt)
   case 'votesteps':return votestepsStory(value,alt)
   case 'canask':return canaskStory(value,alt)
   case 'fairtime':return fairtimeStory(value,alt)
