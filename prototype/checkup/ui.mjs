@@ -1227,6 +1227,10 @@ function practice(){
     ["n3-times10",["tenshift","整数を 10倍"]],
     ["o3-estimate",["betweenprod","かけ算の 見当"]],
     ["o4-div-properties",["unitquot","束で わり算"]],
+    ["n1-number-as-sumdiff",["reachsix","6こに しよう"]],
+    ["o1-add-meaning",["picksum","あわせるのは どれ"]],
+    ["o1-sub-meaning",["whichleft","ひいた こたえ"]],
+    ["o1-addsub-expression",["blanktime","□の ばしょ"]],
     ["g4-position-coordinate",["floorpin","点の 位置を 表す"]],
     ["g6-symmetry-properties",["axisgap","軸までの 長さ"]],
     ["g6-symmetry",["foldspin","折る・半回転する"]],
@@ -1262,7 +1266,7 @@ function practice(){
     ['f5-frac-meaning-integrate',['threeways','長さ・商・割合を見比べる']]
   ]).get(f.items[0].diameterTask?(!partial&&guideKey===f.hypotheses[0]?'g3-circle-elements':'g5-pi'):f.target);
   // Keep the targeted prerequisite first. The conversion story uses other examples.
-  if(story&&(!lesson||((f.code==='G5B3FRACDEC'||f.code==='G5FEQ'||f.code==='G5CUBUNIT'||f.code==='G5B2MUL'||f.code==='G5DIVCALC'||f.code==='G6MEAN')&&lesson[0]!==story[0]))){
+  if(story&&(ownedGoal||!lesson||((f.code==='G5B3FRACDEC'||f.code==='G5FEQ'||f.code==='G5CUBUNIT'||f.code==='G5B2MUL'||f.code==='G5DIVCALC'||f.code==='G6MEAN')&&lesson[0]!==story[0]))){
     const caption=story[0]==='levelmean'?'別の見方　玉をならして、もとの数と比べる（別タブ）':
       story[0]==='watertrade'?'「1Lと10dLの交換」で 水の ふえ方と へり方を 見る（別タブ）':
       story[0]==='boxstory'?'「□はどこの数？」で、□ の場所を見くらべる（別タブ）':
@@ -1276,7 +1280,7 @@ function practice(){
       story[0]==='dotspan'?'「記録の広がり」で両はしの点を見比べる（別タブ）':
       (lesson?'別の見方　':'')+story[1]+'説明を見る（別タブ）';
     const storyLink=link(caption,lessonHref(story[0]));
-    if(f.items[0].swapTask||f.items[0].lengthGap)links.unshift(storyLink);
+    if(ownedGoal||f.items[0].swapTask||f.items[0].lengthGap)links.unshift(storyLink);
     else links.push(storyLink);
   }
   if(f.items[0].lineRead?.change||f.items[0].barTask)

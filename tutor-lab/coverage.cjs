@@ -11,11 +11,11 @@ const read=n=>table(path.join(source,fs.readdirSync(source).find(f=>f.startsWith
 const original=read('01'),units=read('02'),cards=read('03')
 const shows=require('./lecture-data.js')
 const graph=require(path.resolve(db||resolve('../../sansu-title-sync-db'),'concept-map/index.json'))
-const {exerciseSteps}=require(path.resolve(practice||resolve('../../sansu-lecture-17-practice'),'db-links.js'))
+const {exerciseSteps,gradeOneGoal}=require(path.resolve(practice||resolve('../../sansu-lecture-17-practice'),'db-links.js'))
 const worked=table(resolve('../WORKED-EXAMPLE-ASSETS.tsv'))
 const ids=graph.nodes.filter(n=>n.active&&n.kind==='concept').map(n=>n.id)
 assert.deepEqual(ids.sort(),original.map(r=>r.概念ID).sort())
-assert.deepEqual([ids.length,exerciseSteps.length,worked.length,cards.length,units.length],[260,941,281,114,112])
+assert.deepEqual([ids.length,exerciseSteps.length,worked.length,cards.length,units.length],[260,945,281,114,112])
 const plans={
  pourleft:"整数を忘れたとき、長い目盛りから端数の分だけ進む。",
  tenthex:"10枚を1に戻せないとき、1を通る数直線で着地点を見る。",
@@ -77,6 +77,10 @@ const plans={
  tenshift:"0を付けるだけと思ったときに元の0と空位を分ける。",
  betweenprod:"2つの目盛りを両方同じ倍にする理由を帯で見る。",
  unitquot:"余った束の数をそのまま答えたら単位を戻す矢印を見る。",
+ reachsix:"たすかひくか迷ったら6の左右から進む向きを見せる。",
+ picksum:"全部の果物を数えたときは1枚1個の対応で指定分だけを集める。",
+ whichleft:"3が何の量か曖昧なときは帯を切る、端をそろえる、塗り残しを示す。",
+ blanktime:"□を答えの位置だけに置いたとき、出す場面でも時間順に対応させる。",
  floorpin:"奥と高さが重なって見えるときは平面と高さを分ける。",
  axisgap:"軸の位置を0と思ったら、二つの目盛りの差で長さを確かめる。",
  foldspin:"色の重なりが見にくいときは頂点の印がずれるか確かめる。",
@@ -321,6 +325,10 @@ const variations={
  tenshift:["十の数、次に一の数を変更","10組を位ごとにまとめる","一の位が0でも十の位に動き、一の位は新しい0"],
  betweenprod:["24から27、次に2組から3組","どの行も同じ数の帯","間にある数を同じ倍にすると積も間にある"],
  unitquot:["余りの有無、次に束の大きさ","1組4束、できるのは2組","組数は変わらず余った1束の量は変わる"],
+ reachsix:["4→8→3から始める","着く先は6","足りなければ足す、多ければ引く"],
+ picksum:["同時にある2皿、後から来た2個、0個","最初の3個と対象外の1個","場面で足すものを決める。0個も足す数"],
+ whichleft:["渡す、比べる、補う","5−2＝3","残った量、差、不足のどれを指すか場面で変わる"],
+ blanktime:["□を初め、変化、結果に移す","動くのは2個。加減ごとに一つの場面を固定","式のどこにも□を置ける"],
  floorpin:["高さだけ、次に奥だけを最初の例から変更","原点、進む順、横2","平面位置だけでは高さは決まらない"],
  axisgap:["軸に対する向きと距離、縦と横の軸","対称軸に直角な距離は左右・上下で等しい","点の座標と軸からの距離は違う"],
  foldspin:["二等辺三角形、斜めの平行四辺形、長方形","同じ図に縦の折り返しと半回転を別々に試す","一方だけの場合と両方の場合がある"],
@@ -509,6 +517,8 @@ const targeted=new Set(['stonepath','whattool','innercard','restorecheck','votes
 const hist={}
 const rows=original.map(r=>{
  const id=r.概念ID,group=worked.filter(w=>w.concept_id===id),topics=group.map(w=>w.topic_id)
+ const goal=gradeOneGoal(r.診断系列,id)
+ if(goal){assert.equal(goal.topic,id);topics.push(goal.topic)}
  const routes=exerciseSteps.filter(([k,t,...ts])=>ts.some(t=>topics.includes(t))).map(a=>a[0])
  const stories=shows.filter(s=>s.concept===id)
  const field=fn=>stories.map(fn).join(' ／ ')
@@ -522,7 +532,7 @@ const rows=original.map(r=>{
  }
  const assets=(r.ポートフォリオ既存対応.match(/app-\d+/g)||[]).filter(k=>cards.some(c=>c.カードID===k))
  const focused=stories.find(c=>targeted.has(c.id))
- return [id,group.map(w=>w.label).join(' / ')||r.診断系列,status,edges('hard'),edges('support'),topics.join(' '),(focused?routes.filter(k=>focused.id==='twobounds'?['rounding/15','rounding/16'].includes(k):focused.id==='sphereview'?['circle/8','circle/9'].includes(k):k.split('/')[0]===focused.route.split('/')[0]):routes).join(' '),focused?.route||r.明記された診断練習入口,assets.join(' '),field(c=>c.id),field(c=>c.source),field(c=>c.route),field(c=>c.purpose),field(c=>plans[c.id]),stories.length?'学習効果未検証':!topics.length?'固有の確認先を要照合':!routes.length?'固有の練習先を要照合':!assets.length?'専用の説明部品を要探索':'動作・誤概念との対応を要精査',...[0,1,2].map(i=>field(c=>variations[c.id]?.[i]))]
+ return [id,group.map(w=>w.label).join(' / ')||r.診断系列,status,edges('hard'),edges('support'),topics.join(' '),(focused?routes.filter(k=>focused.id==='twobounds'?['rounding/15','rounding/16'].includes(k):focused.id==='sphereview'?['circle/8','circle/9'].includes(k):k.split('/')[0]===focused.route.split('/')[0]):routes).join(' '),focused?.route||goal?.route||r.明記された診断練習入口,assets.join(' '),field(c=>c.id),field(c=>c.source),field(c=>c.route),field(c=>c.purpose),field(c=>plans[c.id]),stories.length?'学習効果未検証':!topics.length?'固有の確認先を要照合':!routes.length?'固有の練習先を要照合':!assets.length?'専用の説明部品を要探索':'動作・誤概念との対応を要精査',...[0,1,2].map(i=>field(c=>variations[c.id]?.[i]))]
 })
 console.log(hist)
 assert.equal(hist['講義あり'],new Set(shows.map(s=>s.concept)).size)

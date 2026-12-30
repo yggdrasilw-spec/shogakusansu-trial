@@ -356,6 +356,10 @@ const variants={
  tenshift:{"name":"位の 表で 見る","heading":"数字の うごき","reason":"0を付けるだけと思ったときに元の0と空位を分ける。"},
  betweenprod:{"name":"帯で 見る","heading":"ならべた 長さ","reason":"2つの目盛りを両方同じ倍にする理由を帯で見る。"},
  unitquot:{"name":"式で 見る","heading":"同じ 数で わる","reason":"余った束の数をそのまま答えたら単位を戻す矢印を見る。"},
+ reachsix:{"name":"かずの せんで みる","heading":"6までの あいだ","reason":"たすかひくか迷ったら6の左右から進む向きを見せる。"},
+ picksum:{"name":"1の しかくで みる","heading":"1こが 1まい","reason":"全部の果物を数えたときは1枚1個の対応で指定分だけを集める。"},
+ whichleft:{"name":"おびで みる","heading":"ながさで みる","reason":"3が何の量か曖昧なときは帯を切る、端をそろえる、塗り残しを示す。"},
+ blanktime:{"name":"だす ばめん","heading":"ひきざんで みる","reason":"□を答えの位置だけに置いたとき、出す場面でも時間順に対応させる。"},
  floorpin:{"name":"上から 見る","heading":"上から","reason":"奥と高さが重なって見えるときは平面と高さを分ける。"},
  axisgap:{"name":"目もりで 見る","heading":"目もり","reason":"軸の位置を0と思ったら、二つの目盛りの差で長さを確かめる。"},
  foldspin:{"name":"印で 見る","heading":"角の 印","reason":"色の重なりが見にくいときは頂点の印がずれるか確かめる。"},
@@ -609,6 +613,10 @@ function sequence(show,index,alt){
   case 'tenshift':return tenshiftStory(value,alt)
   case 'betweenprod':return betweenprodStory(value,alt)
   case 'unitquot':return unitquotStory(value,alt)
+  case 'reachsix':return reachsixStory(value,alt)
+  case 'picksum':return picksumStory(value,alt)
+  case 'whichleft':return whichleftStory(value,alt)
+  case 'blanktime':return blanktimeStory(value,alt)
   case 'floorpin':return floorpinStory(value,alt)
   case 'axisgap':return axisgapStory(value,alt)
   case 'foldspin':return foldspinStory(value,alt)

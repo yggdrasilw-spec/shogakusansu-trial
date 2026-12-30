@@ -11,7 +11,7 @@ const root='https://yggdrasilw-spec.github.io'
  const base=origin+'/shogakusansu-trial/'
  const browser=await chromium.launch({channel:'chrome'})
  try{
-  for(const [code,goal] of Object.entries(registry.gradeOneGoals)){
+  for(const [code,goal] of Object.entries(registry.gradeOneGoals))for(const film of [goal.lecture,{"XGSUMDIFF":"reachsix","XGADD":"picksum","XGSUB":"whichleft","XGEXPR":"blanktime"}[code]]){
    const ctx=await browser.newContext({viewport:{width:320,height:740},hasTouch:true})
    await ctx.route('https://**',r=>{
     const url=new URL(r.request().url())
@@ -45,7 +45,7 @@ const root='https://yggdrasilw-spec.github.io'
    assert.equal(arrived.searchParams.get('via'),'checkup')
    assert.equal(arrived.hash,'#'+goal.route)
    await directTab.close()
-   const story=p.locator('a[href$="#watch/'+goal.lecture+'"]').first()
+   const story=p.locator('a[href$="#watch/'+film+'"]').first()
    const [tab]=await Promise.all([ctx.waitForEvent('page'),story.tap()])
    await tab.locator('#filmCaption').waitFor()
    for(let i=0;i<12&&!await tab.locator('#follow').isVisible();i++)await tab.locator('#filmNext').press('Enter')
@@ -56,7 +56,7 @@ const root='https://yggdrasilw-spec.github.io'
    assert.equal(new URL(tab.url()).hash,'#'+goal.route)
    await tab.locator('a[href*="return=practice"]').tap()
    await tab.locator('#follow').waitFor()
-   assert.equal(new URL(tab.url()).hash,'#watch/'+goal.lecture)
+   assert.equal(new URL(tab.url()).hash,'#watch/'+film)
    await tab.close()
    await p.reload({waitUntil:'domcontentloaded'})
    await direct.waitFor()

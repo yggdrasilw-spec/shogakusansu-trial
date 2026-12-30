@@ -48,7 +48,7 @@ test('resources match the existing registered topic, lecture inventory and deplo
      if(entry.goal){
        assert.equal(entry.goal,family.target);
        assert.ok(lectures.some(l=>l.id===entry.related[0]));
-       assert.ok(!entry.films);
+       assert.deepEqual(entry.films,[{"XGSUMDIFF":"reachsix","XGADD":"picksum","XGSUB":"whichleft","XGEXPR":"blanktime"}[n.code]]);
      }
      assert.ok(url.hash.length>2)
    }

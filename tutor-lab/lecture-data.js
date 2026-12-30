@@ -249,5 +249,9 @@ const shows=[
  ["tenshift","n3-times10","整数を 10倍","10組を まとめる","s3-times10","multiply/9",[[13],[23],[20]],"10組を横に並べ、束とばらのそれぞれを新しい位にまとめる。","10bai.buildStepsMultiply / multiply-app.placeBoard"],
  ["betweenprod","o3-estimate","かけ算の 見当","左右の 十で はさむ","tb-o3-estimate","grade-three-operations/4",[[24,2],[27,2],[27,3]],"左右の十と真ん中の数を同じ倍にする。積は両端の積の間にある。","ookii_kazu_lab.miniConceptLineHTML / grade-three-operation-model.estimate"],
  ["unitquot","o4-div-properties","束で わり算","商と あまり","tb-o4-div-properties","division-column/11",[[8,4,10],[9,4,10],[9,4,100]],"同じ大きさの束で考え、商と残った束の元の量を分ける。","waru_zero_keshi.group, renderChips / grade-four-division.invariant"],
+ ["reachsix","n1-number-as-sumdiff","6こに しよう","いれる・だす","n1-number-as-sumdiff","make-same-number/1",[[4],[8],[3]],"6枠の空きと余りを玉で埋めたり外したりし、違う式が同じ数に着く。","foundation-operations.makeNumberExample / stepmark"],
+ ["picksum","o1-add-meaning","あわせるのは どれ","となりは べつ","o1-add-meaning","combine/6",[[0],[1],[2]],"指定された皿や来た分だけを下へ集める。となりの1個は動かさない。","combine-data #6 / fruit"],
+ ["whichleft","o1-sub-meaning","ひいた こたえ","のこり・ちがい・あといくつ","o1-sub-meaning","which-subtraction-part/1",[[0],[1],[2]],"5−2で出した3を、残る玉、対応しない玉、まだない場所の3通りで示す。","foundation-operations.subtractionExample, subtractionBoard"],
+ ["blanktime","o1-addsub-expression","□の ばしょ","はじめ・うごき・あと","o1-addsub-expression","which-equation-part/1",[[0],[1],[2]],"初め・変化・結果から式を作り、一つの数を隠して元の絵を示す。","foundation-operations.equationPartExample, equationPart"],
 ].map(([id,concept,title,sub,topic,route,examples,purpose,source])=>({id,concept,title,sub,topic,route,examples,purpose,source}))
 if(typeof module!=='undefined')module.exports=shows

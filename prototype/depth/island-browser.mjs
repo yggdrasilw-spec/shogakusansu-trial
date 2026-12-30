@@ -147,6 +147,7 @@ try{
    const url=new URL(await practice.getAttribute('href'));
    assert.equal(url.searchParams.get('topic'),goal.topic);
    assert.equal(url.searchParams.get('via'),'map');
+   await p.locator('.tools a[href$="#watch/'+{"XGSUMDIFF":"reachsix","XGADD":"picksum","XGSUB":"whichleft","XGEXPR":"blanktime"}[code]+'"]').waitFor();
    await p.locator('.tools a[href$="#watch/'+goal.lecture+'"]').waitFor();
    const opened=p.context().waitForEvent('page');
    await practice.tap();
