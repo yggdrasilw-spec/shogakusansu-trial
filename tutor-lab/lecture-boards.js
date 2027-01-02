@@ -81,18 +81,28 @@ function bundle(n){
  const out=[]
  for(let k=0;k<=4;k++){
   const tied=k>=2,placed=k>=3
-  let art=k===1?halo(38,48,196,117):''
-  if(placed)art+=box(22,6,356,158,'#fff',ink)+line(200,6,200,164)+word(111,32,'十の くらい',19)+word(290,32,'一の くらい',19)
+  const cue=(key,svg)=>'<g data-ten="'+key+'">'+svg+'</g>'
+  const oneX=290-(ones-1)*9.5
+  let art=k===1?cue('ten',halo(38,48,196,117)):''
+  if(placed)art+=box(22,6,356,158,'#fff',ink)+
+   cue('column',box(24,8,174,154,'#e4f2ff','#e4f2ff'))+
+   line(200,6,200,164)+word(111,32,'十の くらい',19,navy)+word(290,32,'一の くらい',19)
   for(let i=0;i<n;i++){
    const loose=i>=10
-   const x=loose?(placed?221:252)+19*(i-10):tied?(placed?57:83)+12*i:51+i*19
-   art+=at('stick'+i,x,placed?95:104,box(-5,-45,10,90,loose&&k?'#ffca6e':'#66c6b5',loose&&k?'#984505':'#166354',4))
+   // Tie the ten in their final column. Adding the place-value chart must
+   // not jiggle the bundle or shift the remaining sticks a second time.
+   const x=loose?(tied?oneX:252)+19*(i-10):tied?57+12*i:51+i*19
+   art+=at('stick'+i,x,tied?95:104,box(-5,-45,10,90,loose&&k?'#ffca6e':'#66c6b5',loose&&k?'#984505':'#166354',4))
   }
-  if(tied)art+=at('cord',placed?111:137,placed?97:107,box(-63,-9,126,18,'#2864ae',navy,4))
+  if(tied)art+=at('cord',111,97,cue('tie',box(-63,-9,126,18,'#2864ae',navy,4)))
   if(k===1)art+=word(142,37,'10ぽん')
-  if(k===2)art+=word(136,195,'1たば')+word(300,195,'ばら '+ones+'ほん',19)
-  if(k===3)art+=word(110,199,tens,31)+word(290,199,ones,31)
-  if(k===4)art+=word(200,202,'10 ＋ '+ones+' ＝ '+n,29)
+  if(k===2)art+=cue('one',word(111,195,'1たば',23,navy))+word(290,195,'ばら '+ones+'ほん',19)
+  if(k===3){
+   art+=cue('one',word(111,202,tens,32,navy))+word(290,202,ones,32)
+   art+='<g data-ten="link" fill="none" stroke="'+navy+'" stroke-width="3" stroke-linecap="round"><path d="M111 171 V153 H52 V145"/><path d="M111 171 V153 H170 V145"/></g>'
+   art+=cue('tag',word(111,103,'10ぽん',16,'#fff'))
+  }
+  if(k===4)art+=word(200,202,'<tspan data-ten="ten" fill="'+navy+'">10</tspan><tspan data-ten="loose" fill="#894000"> ＋ '+ones+'</tspan><tspan data-ten="total"> ＝ '+n+'</tspan>',29)
   out.push(frame(['ぼうを まとめて みよう。','左の 10ぽんに ちゅうもく。','10ぽんを ひもで まとめると、1たば。','十の くらいの 1 は、10ぽんの たばが ひとつ。','1たばは 10ぽん。ばらと あわせて '+n+'ほん。'][k],art))
  }
  return out

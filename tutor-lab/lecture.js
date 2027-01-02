@@ -378,7 +378,49 @@ const lecture=(()=>{
  }
  const node=id=>document.getElementById(id)
  const data=(action,title)=>`<button type="button" data-movie="${action}">${title}</button>`
+ // The two bundle stories use the same recorded phrases until the final
+ // number. Keep the visual cue on the media clock, including buffering.
+ let bundleTick=0
+ function stopBundleClock(){
+  cancelAnimationFrame(bundleTick)
+  bundleTick=0
+ }
+ function followBundle(stamp){
+  if(show.id!=='bundle'||!animations.length)return
+  const group=animations.slice()
+  for(const a of group){a.pause();a.currentTime=0}
+  const tick=()=>{
+   if(stamp!==generation)return
+   const time=audio.currentTime*1000
+   for(const a of group)a.currentTime=Math.min(time,a.effect.getComputedTiming().endTime)
+   bundleTick=requestAnimationFrame(tick)
+  }
+  bundleTick=requestAnimationFrame(tick)
+ }
+ function bundleCues(){
+  const el=key=>node('filmBoard').querySelector('[data-ten="'+key+'"]')
+  const cue=(key,frames,delay,duration)=>animations.push(el(key).animate(frames,{delay,duration,fill:'both',easing:'ease-in-out'}))
+  const reveal=(key,delay,duration)=>cue(key,[{opacity:0},{opacity:1}],delay,duration)
+  if(part===1)reveal('ten',80,520)
+  if(part===2){
+   cue('tie',[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],1080,720)
+   reveal('one',2130,240)
+  }
+  if(part===3){
+   // “十のくらいの1” then trace from that 1 to the ten tied sticks.
+   reveal('column',80,520)
+   cue('one',[{opacity:.28},{opacity:1}],700,340)
+   cue('link',[{strokeDasharray:'86',strokeDashoffset:'86'},{strokeDasharray:'86',strokeDashoffset:'0'}],1120,640)
+   reveal('tag',1760,200)
+  }
+  if(part===4){
+   reveal('ten',380,450)
+   reveal('loose',1570,350)
+   reveal('total',2590,330)
+  }
+ }
  function halt(){
+  stopBundleClock()
   pausedLine=false;rest=null
   generation++
   clearTimeout(timer)
@@ -441,9 +483,10 @@ const lecture=(()=>{
    caption.setAttribute('aria-live',voice?'off':'polite')
   }
   // Keep spoken fraction names together on a narrow display.
-  caption.style.wordBreak=['farther','join','redivide','ribbon','boundary','unbundle','quotient','integers','reduce','common','order','faircut','halfmark','decimalmark','threeways','repeatfrac','sharefrac','blendfrac','splitprod','sidestick','fanopen','zeroray','straightcorners','slideguide','sidepairs','tilehalf','buildbox','needleturn','equalturn','rollrim','morelayers','foldpair','cubicstep','fanstrip','tripile','strawbox','edgegap','twocaps','wrapwalls','perbox','yardrate','pacecar','triptime','switchref','goalpct','warimark','findbase','endmark','frontback','samepack','splitpool','tblgrow','startgift','waterline','fixedshare','classmark','midpair','tallest','pollpair','tickgap','barcap','dotstack','dotspan','fruitrow','namegrid','bargap','dayrise','readtray','turntray','cuttray','tenpacks','storysign','storyop','backpart','boxstory','tilepair','twoarrivals','swapadd','pairfirst','takeout','stepmark','takepacks','clothpart','endrank','twoplaces','crosshundred','lengthgap','roweq','addrow','emptyplate','lastbox','retie','stride','fitband','gaprate','metreeye','sameedge','roadkm','watertrade','prefix','landunit','innerbox','roughgrid','crossmid','wholeturn','walkrim','pairedoff','nearstep','roundspan','enoughyen','nearprod','pourleft','tenthex','stacktenth','sharetenth','baseband','piecesize','tinysquare','bothmove','bothparts','patchwork','loopside','papercorner','turnbox','manroom','okutrade','chopack','beamfive','beamdecimal','plotday','tickread','twinlines','startstep','rectpair','sidemove','outerjoin','stairgain','striprule','gridzoom','edgezoom','mapwalk','mapback','boxletter','insertcard','pairflags','listcheck','bartop','bandall','bandjoin','bandpart','sortmarks','meetcell','levelmean','whichstat','onlyseen','firstgroup','cutcolumns','signbags','unitbag','allrows','stonepath','whattool','innercard','restorecheck','votesteps','canask','fairtime','chooseview','twobounds','sphereview','inout','dishturn','fullset','nearsum','readmove','rewindtwo','floorpin','axisgap','foldspin','tenshift','betweenprod','unitquot','reachsix','picksum','whichleft','blanktime','beadformula','rimback','predictpath','namebase','countunits','bluepart','fairtray','provearea','matchscale','faceprint','edgewalk','twoends','everybox','pricecard'].includes(show.id)?'keep-all':''
+  caption.style.wordBreak=['bundle','farther','join','redivide','ribbon','boundary','unbundle','quotient','integers','reduce','common','order','faircut','halfmark','decimalmark','threeways','repeatfrac','sharefrac','blendfrac','splitprod','sidestick','fanopen','zeroray','straightcorners','slideguide','sidepairs','tilehalf','buildbox','needleturn','equalturn','rollrim','morelayers','foldpair','cubicstep','fanstrip','tripile','strawbox','edgegap','twocaps','wrapwalls','perbox','yardrate','pacecar','triptime','switchref','goalpct','warimark','findbase','endmark','frontback','samepack','splitpool','tblgrow','startgift','waterline','fixedshare','classmark','midpair','tallest','pollpair','tickgap','barcap','dotstack','dotspan','fruitrow','namegrid','bargap','dayrise','readtray','turntray','cuttray','tenpacks','storysign','storyop','backpart','boxstory','tilepair','twoarrivals','swapadd','pairfirst','takeout','stepmark','takepacks','clothpart','endrank','twoplaces','crosshundred','lengthgap','roweq','addrow','emptyplate','lastbox','retie','stride','fitband','gaprate','metreeye','sameedge','roadkm','watertrade','prefix','landunit','innerbox','roughgrid','crossmid','wholeturn','walkrim','pairedoff','nearstep','roundspan','enoughyen','nearprod','pourleft','tenthex','stacktenth','sharetenth','baseband','piecesize','tinysquare','bothmove','bothparts','patchwork','loopside','papercorner','turnbox','manroom','okutrade','chopack','beamfive','beamdecimal','plotday','tickread','twinlines','startstep','rectpair','sidemove','outerjoin','stairgain','striprule','gridzoom','edgezoom','mapwalk','mapback','boxletter','insertcard','pairflags','listcheck','bartop','bandall','bandjoin','bandpart','sortmarks','meetcell','levelmean','whichstat','onlyseen','firstgroup','cutcolumns','signbags','unitbag','allrows','stonepath','whattool','innercard','restorecheck','votesteps','canask','fairtime','chooseview','twobounds','sphereview','inout','dishturn','fullset','nearsum','readmove','rewindtwo','floorpin','axisgap','foldspin','tenshift','betweenprod','unitquot','reachsix','picksum','whichleft','blanktime','beadformula','rimback','predictpath','namebase','countunits','bluepart','fairtray','provearea','matchscale','faceprint','edgewalk','twoends','everybox','pricecard'].includes(show.id)?'keep-all':''
   node('voiceStatus').textContent=''
   if(from&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   if(forward&&show.id==='bundle')bundleCues()
    if(forward&&show.id==='tensrow'&&part===3){
     const zero=film.querySelector('[data-piece="unitZero"]')
     if(zero)animations.push(zero.animate([{opacity:0},{opacity:0,offset:.75},{opacity:1}],{duration:810}))
@@ -586,6 +629,11 @@ const lecture=(()=>{
     }
     if(g.hasAttribute('data-turn')){animateGeometry22(g,start,end,animations);continue}
     const translate=([x,y])=>'translate('+x+'px,'+y+'px)'
+    if(show.id==='bundle'){
+     if(forward&&part===2)animations.push(g.animate([start,end].map(p=>({transform:translate(p)})),
+      {delay:170,duration:920,fill:'both',easing:'ease-in-out'}))
+     continue
+    }
     if(show.id==='dishturn'&&g.dataset.piece.startsWith('apple59-')){
      moveApple59(g,start,end,forward,other,part,show.examples[index][1],animations)
      continue
@@ -739,6 +787,10 @@ const lecture=(()=>{
   function after(delay){
    if(finished||stamp!==generation)return
    finished=true;clearTimeout(timer)
+   if(bundleTick){
+    stopBundleClock()
+    animations.forEach(a=>a.cancel())
+   }
    const advance=()=>{
     if(stamp!==generation)return
     if(auto&&!last())jump(part+1,true)
@@ -752,6 +804,10 @@ const lecture=(()=>{
    if(stamp!==generation||finished)return
    audio.onended=audio.onerror=null
    audio.pause()
+   if(bundleTick){
+    stopBundleClock()
+    animations.forEach(a=>a.cancel())
+   }
    const v=localVoice()
    if(v){
    try{
@@ -770,6 +826,7 @@ const lecture=(()=>{
   let failed=false
   const fail=()=>{if(!failed){failed=true;fallback()}}
   audio.src='./voice/'+clips[current.spoken]+'.mp3'
+  followBundle(stamp)
   audio.onended=()=>after(dialogue?(current.hold?1500:current.speaker==='ami'?380:710):875)
   audio.onerror=fail
   timer=setTimeout(fail,16000)
